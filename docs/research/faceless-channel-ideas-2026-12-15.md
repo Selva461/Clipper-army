@@ -8,6 +8,88 @@ Tags used: **VERIFIED** = read on an official page or confirmed by a second inde
 
 Build **long-form documentary channels whose visuals are made by code from public-domain data** (accident reports, government data, maps), narrated by our TTS, 15-30 minutes, 1-2 videos a week per channel. That format is (a) where new faceless channels are breaking out in late 2026, (b) the safest under YouTube's July 2026 "inauthentic content" rules, (c) a natural fit for the laptop pipeline we already have, and (d) the only path that clears the new monetization bar. Ranked: **1. US aviation and engineering accident breakdowns, 2. sea, ice and mountain disasters with maps, 3. data "autopsies" of dead US chains and places, 4. "every X explained" science and space simulations, 5. US money mechanics explainers.** Stop treating Shorts as income: they are trailers.
 
+## THE PICK: one global channel, "how machines work" in 3D (Avles, 15 Dec)
+
+Avles asked for one worldwide idea in the style of the tank video he liked, but with no war content. The tank video was not in the project files, so this assumes the well-known style: a 3D "how does a tank work" cutaway (Jared Owen's "How does a Tank work? (M1A2 Abrams)" has 62.9M views, TRACKER). **The idea: 3D animated cutaways of how the world's machines and structures work: everyday, giant and extreme, never weapons.**
+
+**Why this one.**
+- **Global by nature.** The picture does the explaining, so it travels across countries and languages. Professor Of How (India) has 16.2M subs and Zack D. Films 29.5M with short 3D explainers (makeviral.ai, 2 Nov 2026).
+- **High-value, proven demand.** Jared Owen: 4.4M subs, 548M+ views (his own site). Animagraffs: 1.94M subs, about 4.7M views per video, 35-55 min videos (TubeGrade/YT Pro Analytics, TRACKER). Education & Science is the best measured RPM category ($10.22 median, AIR).
+- **The leaders barely upload.** Animagraffs posts about 0.6 videos a month, Jared Owen every 1-3 months. Demand is far bigger than supply.
+- **New channels still break in.** Discover Inside started May 2026 and has 106K subs; its ATM video has 38.3M views. @trialandeureka started on TikTok in Oct 2026 and has a 10.9M-play video (makeviral.ai, TRACKER).
+- **Safest originality.** Our own 3D animation is clearly original work. No reused footage, no AI persona, no AI-video labelling needed.
+- **Fits our tools.** The 3D work already under way in the low-poly thread carries over.
+
+**Channel concept (names not yet checked):** "Inside the Machine", "Cutaway World" or "How It Turns". Long videos of 12-25 min explain one machine end to end. 30-50 s Shorts each show one "aha" moment and point to the long video.
+
+**First 12 topics (no weapons):** escalator, elevator safety brakes, jet engine, ATM, Panama Canal locks, tunnel boring machine, container ship, mechanical watch, nuclear power plant, Mars rover, combine harvester, Bagger 288 excavator. Later: dams, bridges, rockets, F1 car, submarine (civil), roller coaster, space station toilet.
+
+**Example titles.**
+- How an Escalator Actually Works (and Why It Almost Never Falls)
+- What's Inside a Jet Engine, Part by Part
+- How the Panama Canal Lifts a 100,000-Ton Ship
+- The Machine That Digs Tunnels Under Cities
+- How a Mechanical Watch Keeps Time With No Battery
+- Inside the World's Biggest Land Vehicle
+
+**Production recipe (free).**
+- **3D:** Blender (free) driven by Python scripts that Claude writes. Machines are built from code: gears, pistons, shafts and cutaway shells. Free CC0 models (Kenney, Quaternius, Poly Haven) and Poly Haven CC0 textures and sky lighting fill in the rest. Fast Eevee renders on the laptop GPU.
+- **Labels:** labels, arrows and callouts made with Manim or HyperFrames.
+- **Script:** written from public engineering sources and manufacturer specs, with every number checked by a second model. Write in simple English for a global audience.
+- **Voice:** Qwen3-TTS or Kokoro.
+- **Music:** YouTube Audio Library.
+- **Shorts:** 30-50 s Shorts cut from the long render, following the Zack D. Films pattern (a question hook and a new detail every second).
+
+**Expected RPM.** $3-8 long-form with a global English audience (estimate). Shorts give reach, not money. Education sponsors fit this audience well (UNVERIFIED).
+
+**Honest risks.**
+1. **Quality bar.** Viewers compare us with Animagraffs and Jared Owen. The first video must look clean, even if simple: Jared Owen's style is simple and clean, not photoreal.
+2. **Render and build time.** Each new machine is a new 3D build, about 1-2 videos a week at most.
+3. **Accuracy.** Engineers will correct mistakes in the comments.
+4. **Kids audience.** It may attract kids. Mark the channel as not made for kids, and keep the scripts aimed at adults.
+5. **Copycats.** Paid "3D explainer" tools now exist (makeviral.ai sells them), so copycat Shorts will grow. Long, accurate videos are the moat.
+
+**30-day test.**
+- **Output:** 4 long videos of 12-20 min, plus 8-12 Shorts cut from them.
+- **Pass:** CTR >= 5%, average view duration >= 40%, one long video over 10K views, one Short over 100K, and 300+ watch hours.
+- **Stop:** CTR under 3% on all 4 long videos. Then switch topics before changing the style.
+
+**Next step:** build one 3D sample first (the escalator: simple, universal, satisfying) and show it before posting anything.
+
+## Re-ranked for a global audience (Avles, 15 Dec)
+
+Avles asked for topics everyone enjoys, not only Americans. That is the better plan: an English video on a universal topic still gets US, UK, Canadian and Australian viewers (the high payers) **plus** everyone else, and global topics have a bigger pool of hits. The cost: a wider mix of countries lowers the average RPM, so the planning ranges below are about 20-30% under the US-heavy ones (estimate). Keep narration in clear, simple English and post at US evening time so the first push comes from high-paying viewers.
+
+| # | Global channel idea | Why everyone watches | RPM, mixed global English audience (est.) | Change from the US-first list |
+|---|---|---|---|---|
+| 1 | "Every X explained" science, space and nature simulations | Curiosity has no country; best measured RPM category (Education & Science $10.22 median, mixed geographies) | $3-8 | Was #4, now #1 |
+| 2 | Shipwrecks, mountain, cave and polar disasters worldwide (Titanic, Everest, Thai cave rescue, Edmund Fitzgerald) | Universal survival drama; highest view median of any narrative niche (24,250, TRACKER) | $2.5-5 | Was #2 (US-only), now worldwide |
+| 3 | Plane crash breakdowns worldwide | Everyone flies; Mentour Pilot's audience is global | $2.5-5 | Was #1 (US-only), now worldwide |
+| 4 | How the world's biggest things are built and why some fail (megaprojects, bridges, dams, tunnels) | Visual, no local knowledge needed; 26 of 40 new engineering channels hit 2x outliers (Cook Studio, TRACKER) | $2-5 | New |
+| 5 | Rise and fall of brands the whole world knows (Nokia, Kodak, Blockbuster, BlackBerry, Toys R Us) | Every country owned a Nokia; business rise-and-fall is a 15.3x outlier niche (Returbe, TRACKER) | $3-6 | Replaces US-only dead chains |
+
+Dropped from the top 5: US money mechanics (too US-specific; keep as a possible later US-only channel).
+
+**Data sources for worldwide disasters (checked 15 Dec 2026):**
+- UK AAIB reports: Open Government Licence v3.0, commercial reuse allowed with attribution (VERIFIED, gov.uk/aaib-reports).
+- Australian ATSB reports: Creative Commons BY 4.0, commercial reuse allowed with credit, but not their logo or third-party photos (VERIFIED, atsb.gov.au/copyright-statement).
+- US NTSB, Coast Guard, NOAA, USGS, NASA: public domain (VERIFIED earlier).
+- France BEA: commercial reuse of its content needs a licence (VERIFIED, bea.aero/mentions-legales). Use facts only and redraw every visual ourselves; never copy BEA figures or video.
+- Other countries' reports: state facts in our own words and draw our own visuals; check each licence before reusing any figure.
+
+**Example titles, global versions:**
+- Every Type of Volcano Explained in One Hour
+- What If the Moon Was Twice as Close? Hour by Hour
+- The Titanic's Last 160 Minutes, Mapped Minute by Minute
+- 12 Boys, 1 Flooded Cave: How the Rescue Actually Worked
+- Why Planes Almost Never Crash Like This Anymore
+- How Do You Build a Bridge Across 50 km of Sea?
+- Nokia Owned Half the World's Phones. Then It Made One Choice
+
+**What stays the same:** long-form first, code-made visuals from real data, one channel at a time, the same 30-day test bars (CTR >= 5%, average view duration >= 35%, one video over 10K views). New suggested order: launch #1 (science simulations) or #2 (sea and mountain disasters) first; both reuse the same map/chart/simulation pipeline.
+
+The sections below are the original US-first analysis; the evidence, recipes and risks in them still apply.
+
 ## Four facts that decide everything (all VERIFIED)
 
 1. **YouTube's bar doubles on 1 Feb 2027.** New applicants need 1,000 subs plus **8,000 watch hours in 365 days, or 20M Shorts views in 90 days** (blog.youtube, 10 Aug 2026; support.google.com/youtube/answer/12843009). Only channels already in YPP are grandfathered; nothing is said about pending applications, and review takes about a month, so every new channel should plan for 8,000 hours. Every channel, old or new, also needs **10M Shorts views per 90 days** to get any Shorts ad revenue in a month. The 500-sub tier (memberships, Super Thanks, Shopping) does not change.
