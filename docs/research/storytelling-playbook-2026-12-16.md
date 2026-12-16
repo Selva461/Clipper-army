@@ -219,7 +219,7 @@ About 500 words: about 1:50 at 280 words a minute, or about 2:45 at our current 
 >
 > The cuffs came off me and went straight onto Gary.
 >
-> The truck went back to its owner, a farmer two towns over. He'd offered a two-thousand-dollar reward. That paid my fine ten times over. The committee cancelled the fine anyway. And then they had a problem. They needed a new president.
+> The truck went back to its owner, a farmer two towns over. He'd offered a two-thousand-dollar reward. That paid my fine ten times over. The committee cancelled the fine anyway. But now they had a problem. They needed a new president.
 > Mrs. Patel nominated me. She showed her video at the meeting.
 > I won by eleven votes.
 >
