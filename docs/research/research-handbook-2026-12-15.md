@@ -28,6 +28,7 @@ This handbook collects everything Clipper Army has researched, built and decided
 | Story Shorts viral study and safety report | 15 Dec | [artifact](https://claude.ai/artifact/Qbzjy9gihAwAM1ZkYw4gMR) |
 | Video-to-money map (28 sections, 18k words) | 15 Dec | [artifact](https://claude.ai/artifact/QzvxGhxofCuNwdo3VamJPC), repo docs/research/video-to-money-map.md |
 | Best faceless channel ideas | 15 Dec | [artifact](https://claude.ai/artifact/Ei8ttbiAA7Z4545rFwC1zu), repo docs/research/faceless-channel-ideas-2026-12-15.md |
+| Storytelling playbook (12 rules, beat sheet, twist and ending toolkits, before/after rewrite) | 16 Dec | repo docs/research/storytelling-playbook-2026-12-16.md |
 
 Facts age quickly. Anything older than about 30 days should be re-checked before a big decision.
 
@@ -265,6 +266,19 @@ For the 3-minute stories it is adapted: 3 story beats and sentences mostly under
 ### 6.6 Creative formats proposed
 
 Verdict host persona, group-chat drama, evidence pop-ups, loophole stories, two sides of one story, a "same building" anthology, multi-voice drama and an AskReddit-question format. None has data yet.
+
+### 6.7 Storytelling craft (16 Dec playbook)
+
+Full report: docs/research/storytelling-playbook-2026-12-16.md. It explains why stories hold people and gives rules for our scripts. Nothing in the pipeline has changed yet.
+
+- **Three engines:** suspense (delay the outcome), curiosity (show a strange result first), surprise (an unexpected event). Adding a surprise raised liking and memory most (VERIFIED, peer-reviewed).
+- **Don't spoil the twist in the hook:** three of four spoiler studies found spoilers reduce enjoyment (VERIFIED).
+- **More turns win:** the most downloaded books had two or more ups and downs, not one (VERIFIED, downloads as proxy).
+- **Equal justice:** endings where the punishment fits the crime are liked most; too much revenge makes the villain sympathetic (VERIFIED).
+- **Therefore or but, never "and then"** between beats (Parker and Stone; craft advice).
+- **Plant and pay off; luck can get the hero into trouble, never out** (Pixar; craft advice).
+- **Worldwide:** "reward good, punish bad" is the pattern shared across cultures; explain or swap local terms such as "HOA" (VERIFIED, folktale research).
+- **Score sheet:** 12 checks, ship at 18 of 24. The 30 s Gary script scored 9; the playbook rewrite scored 22 (our own score, to be tested on retention graphs).
 
 ## 7. Money and monetisation
 
