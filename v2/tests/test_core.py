@@ -19,3 +19,20 @@ def test_line_words_fill_each_line_span_in_order():
 def test_sentence_case_fixes_lowercase_speech():
     ws = sentence_case([{"text": t} for t in ["so", "i'm", "out.", "bye"]])
     assert [w["text"] for w in ws] == ["So", "I'm", "out.", "Bye"]
+
+
+def test_llm_skips_a_reply_cut_off_at_the_token_cap_and_asks_gemini_low_thinking(monkeypatch):
+    from clipper import llm as L
+    import core
+    calls = []
+
+    def fake_call(p, system, blocks, max_tokens, model, thinking=None):
+        calls.append((p, max_tokens, thinking))
+        L.LAST.clear()
+        L.LAST.update(provider=p, model="m", finish="length" if p == "groq" else "STOP")
+        return "cut" if p == "groq" else '{"ok": 1}'
+
+    monkeypatch.setattr(L, "providers", lambda: ["gemini", "groq"])
+    monkeypatch.setattr(L, "_call", fake_call)
+    assert core.llm("", "hi", max_tokens=1000) == {"ok": 1}
+    assert calls == [("groq", 1000, None), ("gemini", 3000, "low")]

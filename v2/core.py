@@ -94,7 +94,10 @@ def sentence_case(ws: list[dict]) -> list[dict]:
 
 
 def llm(system: str, text: str, images: list[Path] = (), max_tokens: int = 3000, raw: bool = False):
-    """Gemini/Groq free tier through the old app's raw call (no usage/cache files written)."""
+    """Gemini/Groq free tier through the old app's raw call (no usage/cache files written).
+    Each call logs provider, model, finish reason and size to stderr. A reply cut off by its token cap counts as a
+    failure and the next provider is tried. Gemini thinks at "low" with 3x the budget, because its thinking counts
+    toward the cap (17 Dec: medium thinking left ~700 characters of a 4,500-token story)."""
     from clipper import llm as L
     blocks = [{"type": "text", "text": text}] + [L.image_block(p) for p in images]
     last = None
@@ -103,9 +106,17 @@ def llm(system: str, text: str, images: list[Path] = (), max_tokens: int = 3000,
         order = sorted(order, key=lambda p: p != "groq")
     for p in order:
         try:
-            out = L._call(p, system, blocks if p == "gemini" else blocks[:1], max_tokens, None)
+            gem = p == "gemini"
+            out = L._call(p, system, blocks if gem else blocks[:1], max_tokens * 3 if gem else max_tokens, None,
+                          thinking="low" if gem else None)
+            info = dict(L.LAST)
+            print(f"  llm: {p} {info.get('model')} finish={info.get('finish')} chars={len(out)} "
+                  f"out_tokens={info.get('out_tokens')} thought_tokens={info.get('thought_tokens')}", file=sys.stderr)
+            if str(info.get("finish")).upper() in ("MAX_TOKENS", "LENGTH"):
+                raise RuntimeError(f"{p} reply cut off at its token cap ({len(out)} characters)")
             return out if raw else L.parse_json(out)  # raw: plain text, for storycraft's llm(prompt) -> str
         except Exception as e:  # next provider
+            print(f"  llm: {p} failed: {str(e)[:200]}", file=sys.stderr)
             last = e
     raise RuntimeError(f"no LLM answered: {last}")
 

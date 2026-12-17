@@ -34,6 +34,7 @@ ORDER = ["gemini", "groq", "openrouter", "ollama", "anthropic"]  # Gemini Flash 
 _LOCK = threading.Lock()
 _MODELS: dict[str, str | None] = {}
 _OLLAMA_UP: list[bool] = []
+LAST: dict = {}  # the last _call's provider, model, finish reason and token use, for callers' logs
 CACHE_DIR = DATA_DIR / "ai_cache"
 USAGE = DATA_DIR / "ai_usage.json"
 CACHE_DAYS = 7
@@ -140,7 +141,11 @@ def _strip_think(text: str) -> str:
     return re.sub(r"<think>.*?</think>", "", text, flags=re.S).strip()
 
 
-def _call(p: str, system: str, blocks: list[dict], max_tokens: int, model: str | None) -> str:
+def _call(p: str, system: str, blocks: list[dict], max_tokens: int, model: str | None,
+          thinking: str | None = None) -> str:
+    """thinking: Gemini thinkingLevel ("low", ...). Gemini 3.x Flash thinks at "medium" by default and its thinking
+    counts toward maxOutputTokens, so a long reply can stop after a few hundred characters (v2, 17 Dec)."""
+    LAST.clear()
     text = "\n\n".join(b["text"] for b in blocks if b.get("type") == "text")
     images = [b["source"] for b in blocks if b.get("type") == "image"]
     if p == "anthropic":
@@ -156,9 +161,14 @@ def _call(p: str, system: str, blocks: list[dict], max_tokens: int, model: str |
         parts = [{"text": text}] + [{"inline_data": {"mime_type": s["media_type"], "data": s["data"]}} for s in images]
         body = {"systemInstruction": {"parts": [{"text": system}]}, "contents": [{"role": "user", "parts": parts}],
                 "generationConfig": {"maxOutputTokens": max_tokens, "temperature": 0.4}}
+        if thinking:
+            body["generationConfig"]["thinkingConfig"] = {"thinkingLevel": thinking}
         data = http_json("POST", f"{GEMINI}/models/{model}:generateContent", json_body=body, timeout=300, retries=1,
                          headers={"x-goog-api-key": env("GEMINI_API_KEY"), "content-type": "application/json"})
         cand = (data.get("candidates") or [{}])[0]
+        use = data.get("usageMetadata", {})
+        LAST.update(provider=p, model=model, finish=cand.get("finishReason"), out_tokens=use.get("candidatesTokenCount"),
+                    thought_tokens=use.get("thoughtsTokenCount"))
         return "".join(x.get("text", "") for x in cand.get("content", {}).get("parts", []) if not x.get("thought"))
     if p == "ollama":  # images only reach vision models, so text only here
         body = {"model": model, "stream": False, "options": {"num_predict": max_tokens, "temperature": 0.4},
@@ -175,7 +185,10 @@ def _call(p: str, system: str, blocks: list[dict], max_tokens: int, model: str |
         body["reasoning_format"] = "hidden"
     data = http_json("POST", base + "/chat/completions", json_body=body, timeout=300,
                      headers={"Authorization": f"Bearer {env(key)}", "content-type": "application/json"})
-    return _strip_think(((data.get("choices") or [{}])[0].get("message") or {}).get("content") or "")
+    choice = (data.get("choices") or [{}])[0]
+    LAST.update(provider=p, model=model, finish=choice.get("finish_reason"),
+                out_tokens=data.get("usage", {}).get("completion_tokens"))
+    return _strip_think((choice.get("message") or {}).get("content") or "")
 
 
 def _tokens(*texts: str) -> int:
