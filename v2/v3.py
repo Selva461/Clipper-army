@@ -336,11 +336,19 @@ def meta(folder: Path, ch: str, s: dict, secs: float) -> None:
 
 
 def make(ch: str, n: int = 1) -> list[Path]:
+    done = load(f"v3_{ch}.json", [])
+    return render_stories(ch, [s for s in (write(ch, [d["title"] for d in done]) for _ in range(n)) if s])
+
+
+def render_stories(ch: str, stories: list[dict]) -> list[Path]:
+    """Voice and render already-written stories (from write() or the fastcraft bank) into new numbered folders.
+    No AI call happens here, so rendering never waits on a model's rate limit."""
+    if not stories:
+        return []
     t0, c = time.perf_counter(), CH[ch]
     log = f"v3_{ch}.json"
     done = load(log, [])
     base = WORK / f"{c['dir']}_v3"
-    stories = [s for s in (write(ch, [d["title"] for d in done]) for _ in range(n)) if s]
     jobs, plan = [], []
     for i, s in enumerate(stories):
         f = base / f"{len(done) + i + 1:03d}"

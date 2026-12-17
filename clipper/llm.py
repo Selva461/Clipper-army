@@ -142,9 +142,10 @@ def _strip_think(text: str) -> str:
 
 
 def _call(p: str, system: str, blocks: list[dict], max_tokens: int, model: str | None,
-          thinking: str | None = None) -> str:
+          thinking: str | None = None, retries: int | None = None) -> str:
     """thinking: Gemini thinkingLevel ("low", ...). Gemini 3.x Flash thinks at "medium" by default and its thinking
-    counts toward maxOutputTokens, so a long reply can stop after a few hundred characters (v2, 17 Dec)."""
+    counts toward maxOutputTokens, so a long reply can stop after a few hundred characters (v2, 17 Dec).
+    retries: HTTP retries on 429/5xx; 0 for callers that track rate limits themselves (each retry spends quota)."""
     LAST.clear()
     text = "\n\n".join(b["text"] for b in blocks if b.get("type") == "text")
     images = [b["source"] for b in blocks if b.get("type") == "image"]
@@ -163,8 +164,8 @@ def _call(p: str, system: str, blocks: list[dict], max_tokens: int, model: str |
                 "generationConfig": {"maxOutputTokens": max_tokens, "temperature": 0.4}}
         if thinking:
             body["generationConfig"]["thinkingConfig"] = {"thinkingLevel": thinking}
-        data = http_json("POST", f"{GEMINI}/models/{model}:generateContent", json_body=body, timeout=300, retries=1,
-                         headers={"x-goog-api-key": env("GEMINI_API_KEY"), "content-type": "application/json"})
+        data = http_json("POST", f"{GEMINI}/models/{model}:generateContent", json_body=body, timeout=300,
+                         retries=1 if retries is None else retries, headers={"x-goog-api-key": env("GEMINI_API_KEY"), "content-type": "application/json"})
         cand = (data.get("candidates") or [{}])[0]
         use = data.get("usageMetadata", {})
         LAST.update(provider=p, model=model, finish=cand.get("finishReason"), out_tokens=use.get("candidatesTokenCount"),
@@ -184,7 +185,7 @@ def _call(p: str, system: str, blocks: list[dict], max_tokens: int, model: str |
     elif p == "groq" and ("qwen3" in m or "deepseek-r1" in m):
         body["reasoning_format"] = "hidden"
     data = http_json("POST", base + "/chat/completions", json_body=body, timeout=300,
-                     headers={"Authorization": f"Bearer {env(key)}", "content-type": "application/json"})
+                     **({} if retries is None else {"retries": retries}), headers={"Authorization": f"Bearer {env(key)}", "content-type": "application/json"})
     choice = (data.get("choices") or [{}])[0]
     LAST.update(provider=p, model=model, finish=choice.get("finish_reason"),
                 out_tokens=data.get("usage", {}).get("completion_tokens"))
