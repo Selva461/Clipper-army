@@ -5,6 +5,7 @@ import json
 import re
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 V2 = Path(__file__).resolve().parent
@@ -93,31 +94,65 @@ def sentence_case(ws: list[dict]) -> list[dict]:
     return out
 
 
+class QuotaSpent(RuntimeError):
+    """Every model's free daily quota is used up: stop for today, because retrying only burns time."""
+
+
+_SPENT: set[str] = set()  # providers whose daily quota ran out during this run
+MINUTE_WAIT_S, MINUTE_WAITS = 65, 3  # per-minute limits (Groq free: 10 requests / 8,000 tokens a minute) refill in 60 s
+
+
+def limit_kind(err: str) -> str | None:
+    """'day' for a spent daily quota, 'minute' for a per-minute rate limit, None for any other error.
+    A 429 that names neither (Gemini's short "exceeded your current quota") counts as per-minute: the caller waits a
+    bounded number of times and then stops."""
+    low = err.lower()
+    if not ("429" in low or "quota" in low or "rate limit" in low):
+        return None
+    flat = low.replace(" ", "")
+    return "day" if any(k in flat for k in ("perday", "(rpd)", "(tpd)", "daily")) else "minute"
+
+
 def llm(system: str, text: str, images: list[Path] = (), max_tokens: int = 3000, raw: bool = False):
     """Gemini/Groq free tier through the old app's raw call (no usage/cache files written).
     Each call logs provider, model, finish reason and size to stderr. A reply cut off by its token cap counts as a
     failure and the next provider is tried. Gemini thinks at "low" with 3x the budget, because its thinking counts
-    toward the cap (17 Dec: medium thinking left ~700 characters of a 4,500-token story)."""
+    toward the cap (17 Dec: medium thinking left ~700 characters of a 4,500-token story).
+    Rate limits: a provider out of daily quota is skipped for the rest of the run, QuotaSpent is raised when all are,
+    and when only per-minute limits block, the call waits 65 s and tries again (at most 3 times)."""
     from clipper import llm as L
     blocks = [{"type": "text", "text": text}] + [L.image_block(p) for p in images]
     last = None
     order = L.providers()
     if not images:  # text only: Groq answers in ~2 s; Gemini was hanging ~200 s on HTTP 503 retries (15 Dec)
         order = sorted(order, key=lambda p: p != "groq")
-    for p in order:
-        try:
-            gem = p == "gemini"
-            out = L._call(p, system, blocks if gem else blocks[:1], max_tokens * 3 if gem else max_tokens, None,
-                          thinking="low" if gem else None)
-            info = dict(L.LAST)
-            print(f"  llm: {p} {info.get('model')} finish={info.get('finish')} chars={len(out)} "
-                  f"out_tokens={info.get('out_tokens')} thought_tokens={info.get('thought_tokens')}", file=sys.stderr)
-            if str(info.get("finish")).upper() in ("MAX_TOKENS", "LENGTH"):
-                raise RuntimeError(f"{p} reply cut off at its token cap ({len(out)} characters)")
-            return out if raw else L.parse_json(out)  # raw: plain text, for storycraft's llm(prompt) -> str
-        except Exception as e:  # next provider
-            print(f"  llm: {p} failed: {str(e)[:200]}", file=sys.stderr)
-            last = e
+    for wait in range(MINUTE_WAITS + 1):
+        minute = False
+        for p in [p for p in order if p not in _SPENT]:
+            try:
+                gem = p == "gemini"
+                out = L._call(p, system, blocks if gem else blocks[:1], max_tokens * 3 if gem else max_tokens, None,
+                              thinking="low" if gem else None)
+                info = dict(L.LAST)
+                print(f"  llm: {p} {info.get('model')} finish={info.get('finish')} chars={len(out)} "
+                      f"out_tokens={info.get('out_tokens')} thought_tokens={info.get('thought_tokens')}", file=sys.stderr)
+                if str(info.get("finish")).upper() in ("MAX_TOKENS", "LENGTH"):
+                    raise RuntimeError(f"{p} reply cut off at its token cap ({len(out)} characters)")
+                return out if raw else L.parse_json(out)  # raw: plain text, for storycraft's llm(prompt) -> str
+            except Exception as e:  # next provider
+                kind = limit_kind(str(e))
+                print(f"  llm: {p} failed ({kind or 'error'} limit): {str(e)[:2000]}" if kind else
+                      f"  llm: {p} failed: {str(e)[:2000]}", file=sys.stderr)
+                if kind == "day":
+                    _SPENT.add(p)
+                minute |= kind == "minute"
+                last = e
+        if all(p in _SPENT for p in order):
+            raise QuotaSpent(f"daily free quota used up on {', '.join(order)}: {last}")
+        if not minute or wait == MINUTE_WAITS:
+            break
+        print(f"  llm: per-minute limit, waiting {MINUTE_WAIT_S} s ({wait + 1}/{MINUTE_WAITS})", file=sys.stderr)
+        time.sleep(MINUTE_WAIT_S)
     raise RuntimeError(f"no LLM answered: {last}")
 
 

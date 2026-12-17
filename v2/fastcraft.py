@@ -75,6 +75,7 @@ class Draft:
     verdict: str
     report: object = None
     wpm: int = rules.DEFAULT_WPM
+    topic: str = ""
 
 
 def items(reply: str, key: str = "stories") -> list[dict]:
@@ -160,30 +161,34 @@ def _judge_group(drafts: list[Draft], ask) -> None:
         d.report = build(text, check_plan(d.plan), judged, weakest_fix=fix)
 
 
-def write_batch(channel: str, seeds: list[str], ask, host: dict, rewrites: int = 1) -> list[Draft]:
-    """Write one story per seed (one call each), judge them in groups, rewrite the failures in pairs.
-    Returns only PASS drafts. `ask(prompt, max_tokens) -> str` is any text model (v2: core.llm with raw=True)."""
+def write_drafts(channel: str, seeds: list[str], ask, host: dict) -> list[Draft]:
+    """One AI call per seed; returns the well-formed drafts, not yet judged.
+    `ask(prompt, max_tokens) -> str` is any text model (v2: core.llm with raw=True)."""
     lo_w, hi_w = word_range()
-    banned = ", ".join(rules.BANNED_PHRASES)
     plan_rules = PLAN_PROMPT.format(channel=channel, topic="one per seed below")
-    stories = []
+    drafts = []
     for seed in seeds:
-        reply = ask(BATCH_PROMPT.format(plan_rules=plan_rules, lo_w=lo_w, hi_w=hi_w, banned=banned,
+        reply = ask(BATCH_PROMPT.format(plan_rules=plan_rules, lo_w=lo_w, hi_w=hi_w, banned=", ".join(rules.BANNED_PHRASES),
                                         seed=seed, host=host["name"], take=host["take"]), WRITE_TOKENS)
         got = items(reply)
         if not got:  # what the model sent, for diagnosis (story text only, never keys)
             print(f"  fastcraft: no story in a {len(reply)}-character reply: {reply[:160]!r}")
-        stories += got[:1]
-    drafts = []
-    for st in stories:
-        plan = {k: v for k, v in st.items() if k not in ("script", "verdict")} if isinstance(st, dict) else None
+            continue
+        st = got[0]
+        plan = {k: v for k, v in st.items() if k not in ("script", "verdict")}
         if validate(plan) or not st.get("script") or not str(st.get("verdict", "")).startswith("Verdict:"):
             print(f"  fastcraft: dropped a malformed story ({'; '.join(validate(plan)) or 'no script/verdict'})")
             continue
         plan = _hide_twist(plan)
-        drafts.append(Draft(plan, keep_title(st["script"], plan["title"]), st["verdict"].strip()))
+        drafts.append(Draft(plan, keep_title(st["script"], plan["title"]), st["verdict"].strip(), topic=seed))
+    return drafts
+
+
+def review(drafts: list[Draft], ask, rewrites: int = 1) -> list[Draft]:
+    """Judge drafts in groups, rewrite the failures in pairs, judge those again. Returns only PASS drafts."""
     if not drafts:
         return []
+    lo_w, hi_w = word_range()
     _judge_all(drafts, ask)
     for _ in range(rewrites):
         failing = [d for d in drafts if d.report.verdict != "PASS"]
@@ -192,7 +197,8 @@ def write_batch(channel: str, seeds: list[str], ask, host: dict, rewrites: int =
         for pair in _chunks(failing, REWRITE_GROUP):
             body = "\n\n".join(f"=== STORY {i} ===\nPROBLEMS:\n{_problems(d.report)}\nSCRIPT:\n{d.script}"
                                for i, d in enumerate(pair, 1))
-            new = items(ask(BATCH_REWRITE.format(lo_w=lo_w, hi_w=hi_w, banned=banned, stories=body), REWRITE_TOKENS))
+            new = items(ask(BATCH_REWRITE.format(lo_w=lo_w, hi_w=hi_w, banned=", ".join(rules.BANNED_PHRASES),
+                                                 stories=body), REWRITE_TOKENS))
             by_id = {int(e.get("id", 0)): e.get("script", "") for e in new}
             for i, d in enumerate(pair, 1):
                 if by_id.get(i):
@@ -202,6 +208,11 @@ def write_batch(channel: str, seeds: list[str], ask, host: dict, rewrites: int =
         if d.report.verdict != "PASS":
             print(f"  fastcraft held ({d.report.verdict}, {d.report.total}/24): {d.plan['title']}")
     return [d for d in drafts if d.report.verdict == "PASS"]
+
+
+def write_batch(channel: str, seeds: list[str], ask, host: dict, rewrites: int = 1) -> list[Draft]:
+    """Write one story per seed, judge them in groups, rewrite the failures in pairs. Returns only PASS drafts."""
+    return review(write_drafts(channel, seeds, ask, host), ask, rewrites)
 
 
 def _mood(t: str) -> str:
@@ -223,12 +234,35 @@ def bank_dir(ch: str) -> Path:
     return BANK / f"bank_{ch}"
 
 
-def put(ch: str, story: dict) -> Path:
-    folder = bank_dir(ch)
+def park_dir(ch: str) -> Path:
+    """Written but not yet judged stories: kept when a run stops mid-way (quota spent), judged first next run."""
+    return BANK / f"bank_{ch}_unjudged"
+
+
+def _next(folder: Path) -> Path:
     folder.mkdir(parents=True, exist_ok=True)
     n = max((int(p.stem) for p in folder.glob("*.json")), default=0) + 1
-    out = folder / f"{n:03d}.json"
+    return folder / f"{n:03d}.json"
+
+
+def put(ch: str, story: dict) -> Path:
+    out = _next(bank_dir(ch))
     out.write_text(json.dumps(story, indent=1, ensure_ascii=False), encoding="utf-8")
+    return out
+
+
+def park(ch: str, d: Draft) -> Path:
+    out = _next(park_dir(ch))
+    out.write_text(json.dumps({"plan": d.plan, "script": d.script, "verdict": d.verdict, "topic": d.topic},
+                              indent=1, ensure_ascii=False), encoding="utf-8")
+    return out
+
+
+def parked(ch: str) -> list[tuple[Path, Draft]]:
+    out = []
+    for f in sorted(park_dir(ch).glob("*.json")):
+        x = json.loads(f.read_text(encoding="utf-8"))
+        out.append((f, Draft(x["plan"], x["script"], x["verdict"], topic=x.get("topic", ""))))
     return out
 
 
@@ -242,10 +276,28 @@ def take(ch: str) -> dict | None:
     return story
 
 
-def fill(ch: str, n: int, batch: int = 3) -> int:
-    """Bank n PASS stories for channel a or b. Laptop only (needs the v2 venv and .env keys)."""
+def bank_round(ch: str, want: int, channel: str, topics: list[str], ask, host: dict) -> int:
+    """Write stories until `want` are parked (each saved the moment it's written), then judge every parked story.
+    PASS -> bank; anything judged -> leaves the park. Returns how many were banked. Quota errors propagate with
+    the written stories still parked."""
     import random
-    from core import llm
+    need = want - len(parked(ch))
+    for seed in random.sample(topics, max(0, min(need, len(topics)))):
+        for d in write_drafts(channel, [seed], ask, host):
+            park(ch, d)
+    batch = parked(ch)
+    passed = review([d for _, d in batch], ask)
+    for d in passed:
+        print(f"  banked {put(ch, to_story(d, d.topic)).name}: {d.report.total}/24 {d.plan['title']}")
+    for f, _ in batch:
+        f.unlink()
+    return len(passed)
+
+
+def fill(ch: str, n: int, batch: int = 3) -> int:
+    """Bank n PASS stories for channel a or b. Laptop only (needs the v2 venv and .env keys).
+    Stops cleanly when every model's daily quota is spent; written stories stay parked for the next run."""
+    from core import QuotaSpent, llm
     from v3 import HOSTS, TOPICS, load
     host = HOSTS[ch]
     name = {"a": "Plot Twist Daily (everyday drama)", "b": "Peak Stream (revenge and rule loopholes)"}[ch]
@@ -258,15 +310,13 @@ def fill(ch: str, n: int, batch: int = 3) -> int:
     got, rounds = 0, 0
     while got < n and rounds < 2 * n + 1:  # bounded: free models can keep failing all day
         rounds += 1
-        topics = random.sample(TOPICS[ch], min(batch, n - got, len(TOPICS[ch])))
         try:
-            passed = write_batch(channel, topics, ask, host)
-        except RuntimeError as e:  # every free model busy: the next round tries again
-            print(f"  fastcraft: {str(e)[:200]}")
-            continue
-        for d, topic in zip(passed, topics):
-            print(f"  banked {put(ch, to_story(d, topic)).name}: {d.report.total}/24 {d.plan['title']}")
-            got += 1
+            got += bank_round(ch, min(batch, n - got), channel, TOPICS[ch], ask, host)
+        except QuotaSpent as e:
+            print(f"  fastcraft: stopping, {str(e)[:300]}. {len(parked(ch))} written stories are kept for the next run.")
+            break
+        except RuntimeError as e:  # models busy even after the per-minute waits: the next round tries again
+            print(f"  fastcraft: {str(e)[:300]}")
     return got
 
 

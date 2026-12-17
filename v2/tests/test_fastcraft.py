@@ -105,6 +105,45 @@ class Pace(unittest.TestCase):
         self.assertLessEqual(hi / fastcraft.PACE_WPM[1] * 60, rules.TARGET_SECONDS[1])
 
 
+class Quota(Exception):
+    pass
+
+
+class BankRound(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.old, fastcraft.BANK = fastcraft.BANK, Path(self.tmp.name)
+
+    def tearDown(self):
+        fastcraft.BANK = self.old
+        self.tmp.cleanup()
+
+    def test_written_story_survives_a_judge_failure_and_is_judged_first_next_run(self):
+        one = json.dumps({"stories": [story()]})
+        ai = FakeAI(one)
+        ai.replies.append(Quota())  # judging hits the daily quota
+
+        def ask(prompt, tokens):
+            r = ai(prompt, tokens)
+            if isinstance(r, Exception):
+                raise r
+            return r
+        with self.assertRaises(Quota):
+            fastcraft.bank_round("a", 1, "x", ["seed"], ask, HOST)
+        self.assertEqual(len(fastcraft.parked("a")), 1)
+        ai2 = FakeAI(judged([1], 2))  # next run: no write call, straight to judging
+        self.assertEqual(fastcraft.bank_round("a", 1, "x", ["seed"], ai2, HOST), 1)
+        self.assertEqual(len(ai2.prompts), 1)
+        self.assertEqual(fastcraft.parked("a"), [])
+        self.assertEqual(fastcraft.take("a")["topic"], "seed")
+
+    def test_held_story_leaves_the_park(self):
+        one = json.dumps({"stories": [story()]})
+        ai = FakeAI(one, judged([1], 0), json.dumps({"stories": []}), judged([1], 0))
+        self.assertEqual(fastcraft.bank_round("a", 1, "x", ["seed"], ai, HOST), 0)
+        self.assertEqual(fastcraft.parked("a"), [])
+
+
 class Bank(unittest.TestCase):
     def test_take_returns_oldest_then_empties(self):
         with tempfile.TemporaryDirectory() as tmp:

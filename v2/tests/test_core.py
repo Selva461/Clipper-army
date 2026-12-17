@@ -36,3 +36,49 @@ def test_llm_skips_a_reply_cut_off_at_the_token_cap_and_asks_gemini_low_thinking
     monkeypatch.setattr(L, "_call", fake_call)
     assert core.llm("", "hi", max_tokens=1000) == {"ok": 1}
     assert calls == [("groq", 1000, None), ("gemini", 3000, "low")]
+
+
+def test_limit_kind_reads_groq_and_gemini_429s():
+    from core import limit_kind
+    assert limit_kind("HTTP 429: Rate limit reached for model openai/gpt-oss-120b on requests per day (RPD)") == "day"
+    assert limit_kind("HTTP 429: Rate limit reached ... on tokens per minute (TPM): Limit 8000") == "minute"
+    assert limit_kind('HTTP 429: quota "GenerateRequestsPerDayPerProjectPerModel-FreeTier"') == "day"
+    assert limit_kind("HTTP 429: You exceeded your current quota") == "minute"
+    assert limit_kind("HTTP 503: overloaded") is None
+
+
+def _fake(monkeypatch, errors):
+    from clipper import llm as L
+    import core
+    monkeypatch.setattr(core, "_SPENT", set())
+    monkeypatch.setattr(L, "providers", lambda: ["gemini", "groq"])
+    calls = []
+
+    def fake_call(p, system, blocks, max_tokens, model, thinking=None):
+        calls.append(p)
+        err = errors[p].pop(0) if errors[p] else None
+        if err:
+            raise RuntimeError(err)
+        L.LAST.clear()
+        L.LAST.update(finish="STOP")
+        return '{"ok": 1}'
+    monkeypatch.setattr(L, "_call", fake_call)
+    return core, calls
+
+
+def test_llm_stops_with_quota_spent_when_every_daily_quota_is_gone(monkeypatch):
+    import pytest
+    core, calls = _fake(monkeypatch, {"groq": ["429 requests per day (RPD)"], "gemini": ["429 PerDay quota"]})
+    with pytest.raises(core.QuotaSpent):
+        core.llm("", "hi")
+    with pytest.raises(core.QuotaSpent):  # later calls in the same run don't knock again
+        core.llm("", "hi")
+    assert calls == ["groq", "gemini"]
+
+
+def test_llm_waits_out_a_per_minute_limit(monkeypatch):
+    core, calls = _fake(monkeypatch, {"groq": ["429 tokens per minute (TPM)"], "gemini": ["429 per minute"]})
+    slept = []
+    monkeypatch.setattr(core.time, "sleep", slept.append)
+    assert core.llm("", "hi") == {"ok": 1}
+    assert slept == [core.MINUTE_WAIT_S] and calls == ["groq", "gemini", "groq"]
