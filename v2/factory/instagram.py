@@ -14,6 +14,8 @@ from pathlib import Path
 from clipper import publish_instagram as ig
 from clipper.common import ClipperError, env, require_env
 
+from .blame import blame
+
 
 def account() -> str:
     return require_env("IG_USER_ID", "Your Instagram professional account ID (see README).")
@@ -40,7 +42,8 @@ def create(caption: str, *, ai_label: bool, trial: bool) -> str:
     except ig.ReconnectNeeded:
         raise
     except ClipperError as e:
-        raise (ig.TrialRefused(str(e)) if trial else e) from e
+        # an outage or account block is not Instagram saying no to trials: it is retried as it is
+        raise (ig.TrialRefused(str(e)) if trial and blame(str(e)) == "item" else e) from e
 
 
 def send(container: str, video: Path) -> str:

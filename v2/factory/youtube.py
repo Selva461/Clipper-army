@@ -12,6 +12,8 @@ from datetime import datetime
 from pathlib import Path
 
 from clipper.common import ClipperError, http_json
+
+from .blame import blame
 from clipper import publish_youtube as old  # only its stateless pieces: client id, token form, sign-in scopes
 
 API = "https://www.googleapis.com/youtube/v3"
@@ -28,6 +30,14 @@ class Refused(ClipperError):
 
 class UploadLimit(Refused):
     """The channel's own daily upload limit (uploadLimitExceeded)."""
+
+
+class Blocked(ClipperError):
+    """The upload could not start for a reason that is not this video's: an outage, a dropped connection, a spent
+    API quota (quota=True) or a channel-wide 401/403. Nothing was created; the video keeps all its tries."""
+    def __init__(self, msg: str, quota: bool = False):
+        super().__init__(msg)
+        self.quota = quota
 
 
 class Channel:
@@ -63,13 +73,21 @@ class Channel:
                 "status": {"privacyStatus": "private", "selfDeclaredMadeForKids": False,
                            "publishAt": publish_at.strftime("%Y-%m-%dT%H:%M:%SZ")}}
         size = video.stat().st_size
-        r = requests.post("https://www.googleapis.com/upload/youtube/v3/videos",
-                          params={"uploadType": "resumable", "part": "snippet,status"}, json=meta, timeout=60,
-                          headers={**self._h(), "X-Upload-Content-Type": "video/mp4", "X-Upload-Content-Length": str(size)})
+        try:
+            r = requests.post("https://www.googleapis.com/upload/youtube/v3/videos",
+                              params={"uploadType": "resumable", "part": "snippet,status"}, json=meta, timeout=60,
+                              headers={**self._h(), "X-Upload-Content-Type": "video/mp4",
+                                       "X-Upload-Content-Length": str(size)})
+        except requests.RequestException as e:
+            raise Blocked(f"Network error starting the upload: {e}") from e
         if r.status_code >= 400:
             if "uploadLimitExceeded" in r.text or "exceeded the number of videos" in r.text:
                 raise UploadLimit(r.text[:300])
-            raise Refused(f"YouTube refused the upload: HTTP {r.status_code} {r.text[:300]}")
+            msg = f"YouTube refused the upload: HTTP {r.status_code} {r.text[:300]}"
+            whose = blame(msg)
+            if whose != "item":
+                raise Blocked(msg, quota="quotaexceeded" in r.text.lower())
+            raise Refused(msg)
         with open(video, "rb") as f:
             up = requests.put(r.headers["Location"], data=f, timeout=1800,
                               headers={**self._h(), "Content-Type": "video/mp4"})

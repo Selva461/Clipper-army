@@ -272,7 +272,7 @@ def test_meta_error_gets_a_fresh_container_then_gives_up(env, clip):
         stages.instagram(l, c, d)
     p = l.post("t_v3/000", "instagram")
     assert p["state"] == "failed" and len(d.instagram.created) == 3 and not d.instagram.published
-    assert not l.health("ig:trial")["ok"]  # trial refused once: normal Reels from then on
+    assert l.cooling("ig:trial")  # trial refused: normal Reels for a week, then trials are asked again
 
 
 def test_expired_instagram_login_is_shown(env, clip):
@@ -368,3 +368,139 @@ def test_a_failing_stage_is_recorded_and_the_rest_still_run(env, clip, monkeypat
     out = runner.tick(l, cfg(), d)
     assert out["boom"].startswith("error") and out["youtube"] == 1
     assert not l.health("stage:boom")["ok"] and l.lease("tick", 1)  # lease was released
+
+
+
+# ------------------------------------------------------------------ sabotage audit (17 Dec): root-cause fixes
+def test_scheduled_task_without_a_console_still_runs(tmp_path):
+    """pythonw.exe (the scheduled task) has sys.stdout/sys.stderr = None: the run must not die on import."""
+    code = ("import sys, runpy; sys.stdout = None; sys.stderr = None; sys.argv = ['factory', '--help']; "
+            "runpy.run_module('factory', run_name='__main__')")
+    r = subprocess.run([sys.executable, "-c", code], cwd=V2, capture_output=True, text=True)
+    assert r.returncode == 0, r.stderr
+    assert "python -m factory" in (V2 / "data" / "factory.console.log").read_text(encoding="utf-8")
+
+
+def test_a_broken_provider_ends_the_ask_instead_of_looping(tmp_path):
+    l, clock, calls = Ledger(tmp_path / "l.db"), Clock(), []
+
+    def call(p, system, prompt, mt):
+        calls.append(p)
+        raise ClipperError("HTTP 404: models/gemini-x-flash is not found")
+    a = ai_mod.AI(l, {}, ["groq", "gemini"], call=call, clock=clock, sleep=clock.sleep)
+    with pytest.raises(ai_mod.BudgetSpent):
+        a.ask("hi", 10)
+    assert calls == ["groq", "gemini"]  # each tried once, then the tick moves on
+    assert not l.health("ai:gemini")["ok"]
+
+
+def test_a_key_shared_with_another_app_stops_after_three_minute_refusals(tmp_path):
+    l, clock, calls = Ledger(tmp_path / "l.db"), Clock(), []
+
+    def call(p, system, prompt, mt):
+        calls.append(p)
+        raise ClipperError("HTTP 429: Rate limit reached on tokens per minute (TPM)")
+    a = ai_mod.AI(l, {}, ["groq"], call=call, clock=clock, sleep=clock.sleep)
+    with pytest.raises(ai_mod.BudgetSpent):
+        a.ask("hi", 10)
+    assert len(calls) == ai_mod.MINUTE_HITS
+
+
+def test_late_numbers_are_filed_under_their_true_age_only():
+    pub = datetime(2026, 12, 1, tzinfo=timezone.utc)
+    assert plan.metric_ages(pub, pub + timedelta(hours=10), set()) == []
+    assert plan.metric_ages(pub, pub + timedelta(hours=30), set()) == ["24h"]
+    assert plan.metric_ages(pub, pub + timedelta(days=8), set()) == ["7d"]  # laptop off all week: no fake 24h/72h
+    assert plan.metric_ages(pub, pub + timedelta(days=4), {"72h"}) == []
+
+
+@pytest.mark.parametrize("err,who", [
+    ("Network error calling https://x: timed out", "outage"), ("HTTP 503 from x: backend error", "outage"),
+    ("HTTP 429 from x: slow down", "outage"), ("HTTP 403 from x: quotaExceeded", "account"),
+    ("HTTP 401 from x: invalid credentials", "account"), ("HTTP 400 from x: invalidTitle", "item")])
+def test_failures_are_blamed_on_the_right_thing(err, who):
+    from factory.blame import blame
+    assert blame(err) == who
+
+
+def test_youtube_outage_or_spent_quota_never_holds_a_video(env, clip):
+    from factory.youtube import Blocked
+    l, d, yt, _ = env
+    _ready(env, clip, 2)
+
+    def down(*a):
+        raise Blocked("YouTube refused the upload: HTTP 403 quotaExceeded", quota=True)
+    yt.upload = down
+    for _ in range(5):  # five bad ticks: before the fix the third one held the video for good
+        l.db.execute("DELETE FROM cooldowns")
+        stages.youtube(l, cfg(), d)
+    assert l.video("t_v3/000")["state"] == "ready" and l.cooling("yt:t")  # video kept, channel rests to the reset
+    assert not l.health("yt:t")["ok"] and "quota" in l.health("yt:t")["detail"]
+
+
+def test_instagram_outage_does_not_use_up_a_reels_tries(env, clip):
+    l, d, _, work = env
+    ig = FakeIG([])
+    ig.send = lambda cid, f: (_ for _ in ()).throw(ClipperError("Network error calling rupload: reset"))
+    d.instagram = ig
+    c = cfg(instagram=IG)
+    make_folder(work, "t_v3/000", clip, title="Reel")
+    stages.import_videos(l, c, d)
+    stages.check(l, c, d)
+    for _ in range(6):
+        stages.instagram(l, c, d)
+        l.db.execute("UPDATE posts SET next_try_at=''")
+    p = l.post("t_v3/000", "instagram")
+    assert p["state"] == "container" and p["attempts"] == 0
+
+
+def test_trial_refusal_from_an_outage_does_not_turn_trials_off(monkeypatch):
+    from factory import instagram as fig
+    monkeypatch.setattr(fig, "account", lambda: "1")
+    monkeypatch.setattr(fig.ig, "token", lambda: "t")
+    monkeypatch.setattr(fig.ig, "graph", lambda: "https://graph")
+
+    def boom(*a, **k):
+        raise ClipperError("HTTP 500 from graph: An unexpected error has occurred")
+    monkeypatch.setattr(fig.ig, "_call", boom)
+    with pytest.raises(ClipperError) as e:
+        fig.create("c", ai_label=True, trial=True)
+    assert not isinstance(e.value, TrialRefused)
+
+
+def test_unreadable_file_gets_more_tries_before_it_is_held(env, tmp_path):
+    l, d, _, work = env
+    f = work / "t_v3/000"
+    f.mkdir(parents=True)
+    (f / "final.mp4").write_bytes(b"not a video yet")  # e.g. still being written
+    (f / "meta.json").write_text(json.dumps({"title": "Half", "status": "ready"}))
+    stages.import_videos(l, cfg(), d)
+    stages.check(l, cfg(), d)
+    assert l.video("t_v3/000")["state"] == "new"
+    for _ in range(stages.CHECK_TRIES):
+        stages.check(l, cfg(), d)
+    assert l.video("t_v3/000")["state"] == "held"
+
+
+def test_stories_the_renderer_skips_are_kept_not_deleted(env, clip, monkeypatch):
+    import fastcraft
+    l, d, _, work = env
+    bank = work.parent / "bank"
+    monkeypatch.setattr(fastcraft, "bank_dir", lambda w: bank)
+    bank.mkdir()
+    for i, title in enumerate(["Long one", "Too short"]):
+        (bank / f"{i:03d}.json").write_text(json.dumps({"title": title}))
+
+    def render(w, stories):
+        f = make_folder(work, "t_v3/000", clip, title="Long one")
+        return [f / "final.mp4"]
+    d.render = render
+    assert stages.render(l, cfg(writer="a"), d) == 1
+    assert not list(bank.glob("*.json")) and [p.name for p in (bank / "not_rendered").glob("*.json")] == ["001.json"]
+
+
+def test_install_switches_off_every_older_clipper_task():
+    from factory import task
+    names = ["\\ClipperArmyDaily", "\\ClipperArmy_youtube_1", "\\Clipper Army factory", "\\Clipper Army 9 AM",
+             "\\GoogleUpdateTask"]
+    assert task.legacy(names) == ["\\ClipperArmyDaily", "\\ClipperArmy_youtube_1", "\\Clipper Army 9 AM"]

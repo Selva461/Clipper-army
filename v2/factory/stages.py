@@ -12,12 +12,16 @@ from typing import Any, Callable
 from clipper.common import ClipperError
 
 from . import media, plan
+from .blame import blame
 from .ledger import Ledger, iso, now, parse
 
 YT_TAGS = ["storytime", "shorts"]
 RECONCILE_AFTER = timedelta(minutes=20)  # an upload older than this with no answer was cut off by a crash
 IG_RETRIES = 2                           # fresh containers after Meta's own ERROR status (nothing was posted)
 YT_REFUSALS = 3                          # refused uploads before the video is held for a person to look at
+CHECK_TRIES = 3                          # unreadable file / failed encode: tries before the video is held
+TRIAL_REST = timedelta(days=7)           # after Instagram refuses a trial Reel, normal Reels until this passes
+YT_QUOTA_RESET = "08:00Z"                # YouTube Data API quota resets at midnight Pacific
 
 
 @dataclass
@@ -101,8 +105,12 @@ def check(l: Ledger, cfg: dict, d: Deps) -> int:
         ch = cfg["channels"][v["channel"]]
         try:
             why = _problems(v, ch, d)
-        except RuntimeError as e:  # unreadable file or failed encode: this video is held, the others go on
-            why = [str(e)[:500]]
+        except RuntimeError as e:  # unreadable file or failed encode: often a file still being written
+            tries = l.q("SELECT COUNT(*) n FROM events WHERE video_id=? AND kind='check:retry'", v["id"])[0]["n"] + 1
+            if tries < CHECK_TRIES:
+                l.event("check:retry", str(e)[:500], v["id"])
+                continue  # stays new: the next tick looks again
+            why = [f"{str(e)[:500]} ({tries} tries)"]
         l.move_video(v["id"], "new", "held" if why else "ready", "; ".join(why))
         done += 1
     return done
@@ -175,16 +183,30 @@ def render(l: Ledger, cfg: dict, d: Deps) -> int:
             continue
         stories = [json.loads(f.read_text(encoding="utf-8")) for f in files]
         outs = d.render(w, stories)
-        for f in files:  # only after the render returned: a crash keeps the stories for the next tick
-            f.unlink()
+        rendered = {_title(o) for o in outs}
+        skipped = fastcraft.bank_dir(w) / "not_rendered"
+        for f, s in zip(files, stories):  # only after the render returned: a crash keeps the stories for the next tick
+            if s.get("title") in rendered:
+                f.unlink()
+            else:  # the renderer skipped it (voiced too short): keep the written story, never delete AI work unseen
+                skipped.mkdir(exist_ok=True)
+                f.replace(skipped / f.name)
         made += len(outs)
-        l.event("render", f"{key}: {len(outs)} of {len(files)} banked stories rendered")
+        lost = len(files) - len(outs)
+        l.event("render", f"{key}: {len(outs)} of {len(files)} banked stories rendered"
+                + (f"; {lost} skipped by the renderer, kept in {skipped}" if lost else ""))
     return made
+
+
+def _title(final: Path) -> str:
+    m = final.parent / "meta.json"
+    return json.loads(m.read_text(encoding="utf-8")).get("title", "") if m.exists() else ""
 
 
 # ---------------------------------------------------------------------------------------------- youtube
 def youtube(l: Ledger, cfg: dict, d: Deps) -> int:
-    from .youtube import AuthBroken, Refused, UploadLimit
+    from .ai import next_reset
+    from .youtube import AuthBroken, Blocked, Refused, UploadLimit
     sent = 0
     t = now()
     l.db.execute("UPDATE posts SET state='published', updated_at=? WHERE platform='youtube' AND state='scheduled' "
@@ -205,6 +227,7 @@ def youtube(l: Ledger, cfg: dict, d: Deps) -> int:
                 "SELECT p.publish_at FROM posts p JOIN videos v ON v.id=p.video_id WHERE v.channel=? AND "
                 "p.platform='youtube' AND p.publish_at!=''", key)]
             slots = plan.youtube_slots(t, taken, slots_utc=y["slots_utc"], buffer_days=y["buffer_days"])
+            blocked = ""
             queue = l.q("SELECT * FROM videos v WHERE channel=? AND state='ready' AND NOT EXISTS (SELECT 1 FROM posts p "
                         "WHERE p.video_id=v.id AND p.platform='youtube') ORDER BY lane, id", key)
             for slot, v in zip(slots, queue):
@@ -222,9 +245,16 @@ def youtube(l: Ledger, cfg: dict, d: Deps) -> int:
                     l.release(v["id"], "youtube", str(e))
                     l.cool(f"yt:{key}", (t + timedelta(hours=24)).timestamp(), "YouTube upload limit for this channel")
                     break
+                except Blocked as e:  # not this video's fault: it keeps its tries, the channel rests
+                    l.release(v["id"], "youtube", f"blocked: {e}")
+                    until = next_reset(t.timestamp(), YT_QUOTA_RESET) if e.quota else (t + timedelta(minutes=30)).timestamp()
+                    l.cool(f"yt:{key}", until, str(e)[:300])
+                    blocked = str(e)[:400]
+                    break
                 except Refused as e:
                     l.release(v["id"], "youtube", str(e))
-                    refused = l.q("SELECT COUNT(*) n FROM events WHERE video_id=? AND kind='youtube:released'", v["id"])
+                    refused = l.q("SELECT COUNT(*) n FROM events WHERE video_id=? AND kind='youtube:released' AND "
+                              "detail NOT LIKE 'blocked:%'", v["id"])
                     if refused[0]["n"] >= YT_REFUSALS:
                         l.move_video(v["id"], "ready", "held", f"YouTube refused it {YT_REFUSALS} times: {e}")
                     continue
@@ -233,7 +263,8 @@ def youtube(l: Ledger, cfg: dict, d: Deps) -> int:
                 mirror(v, "youtube", id=vid_id, url=f"https://youtube.com/shorts/{vid_id}", publish_at=iso(slot))
                 d.log(f"  YouTube {key}: {v['title']} -> {vid_id} at {slot:%a %H:%M} UTC")
                 sent += 1
-            l.set_health(f"yt:{key}", True, f"{len(slots)} free slots, {day} uploads in 24 h")
+            l.set_health(f"yt:{key}", not blocked, f"blocked, resting: {blocked}" if blocked else
+                         f"{len(slots)} free slots, {day} uploads in 24 h")
         except AuthBroken as e:
             for r in l.q("SELECT p.video_id FROM posts p JOIN videos v ON v.id=p.video_id WHERE v.channel=? AND "
                          "p.platform='youtube' AND p.state='uploading' AND p.remote_id=''", key):
@@ -291,11 +322,12 @@ def instagram(l: Ledger, cfg: dict, d: Deps) -> int:
                      None)
             if v is None:
                 continue
-            trial = conf["trial"] and not (l.health("ig:trial") and not l.health("ig:trial")["ok"])
+            trial = conf["trial"] and not l.cooling("ig:trial")
             try:
                 cid = ig.create(v["description"], ai_label=conf["ai_label"], trial=trial)
-            except TrialRefused as e:
-                l.set_health("ig:trial", False, f"trial Reels refused, posting normal Reels: {e}")
+            except TrialRefused as e:  # asked again after TRIAL_REST: one refusal must not end the trial bet
+                l.cool("ig:trial", (now() + TRIAL_REST).timestamp(), f"trial Reels refused: {e}")
+                l.event("instagram:trial_off", f"normal Reels until {iso(now() + TRIAL_REST)}: {e}", v["id"], "instagram")
                 cid = ig.create(v["description"], ai_label=conf["ai_label"], trial=False)
                 trial = False
             l.claim(v["id"], "instagram", "container", container_id=cid)
@@ -357,7 +389,8 @@ def _advance(l: Ledger, d: Deps, p, conf: dict) -> int:
         from clipper.publish_instagram import ReconnectNeeded
         if isinstance(e, ReconnectNeeded):
             raise
-        l.fail_step(vid, "instagram", str(e), retry_in_s=30 * 60, max_attempts=4)
+        # an outage doesn't use up the Reel's tries; its own problems (and account blocks) do
+        l.fail_step(vid, "instagram", str(e), retry_in_s=30 * 60, max_attempts=4, counts=blame(str(e)) != "outage")
     return 0
 
 
@@ -388,6 +421,7 @@ def collect(l: Ledger, cfg: dict, d: Deps) -> int:
             hint = " Sign in again with the Analytics box ticked." if "403" in str(e) else ""
             l.set_health(key, False, f"{str(e)[:300]}{hint}")
             continue
+        data["hours"] = round((t - published).total_seconds() / 3600, 1)  # the true age of these numbers
         for age in ages:
             l.db.execute("INSERT OR REPLACE INTO metrics VALUES (?,?,?,?,?,?)",
                          (p["video_id"], p["platform"], age, json.dumps(data), json.dumps(curve), iso(t)))

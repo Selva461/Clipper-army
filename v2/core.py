@@ -11,7 +11,8 @@ from pathlib import Path
 V2 = Path(__file__).resolve().parent
 ROOT = V2.parent
 sys.path.insert(0, str(ROOT))
-sys.stdout.reconfigure(encoding="utf-8", errors="replace")  # clip titles carry emoji; the Windows console is cp1252
+if sys.stdout is not None:  # None under pythonw.exe (the scheduled task has no console)
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")  # clip titles carry emoji; the Windows console is cp1252
 from clipper.common import load_env  # noqa: E402
 
 load_env()

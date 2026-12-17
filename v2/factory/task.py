@@ -46,6 +46,27 @@ def xml(python: Path, workdir: Path, user: str) -> str:
 """
 
 
+def legacy(names: list[str]) -> list[str]:
+    """Older Clipper Army tasks (the 9 AM v2 task, ClipperArmyDaily, ClipperArmy_youtube_1, the old `today` task):
+    left on, they post the same channels a second way. Every task with 'clipper' in its name but this one."""
+    return [n for n in names if "clipper" in n.lower() and n.strip("\\").lower() != NAME.lower()]
+
+
+def _disable_legacy() -> list[str]:
+    import csv
+    r = subprocess.run(["schtasks", "/Query", "/FO", "CSV", "/NH"], capture_output=True, text=True)
+    if r.returncode:
+        raise RuntimeError(f"schtasks could not list tasks: {r.stderr.strip() or r.stdout.strip()}")
+    names = sorted({row[0] for row in csv.reader(r.stdout.splitlines()) if row})
+    off = []
+    for n in legacy(names):  # disabled, not deleted: `schtasks /Change /TN <name> /ENABLE` brings one back
+        d = subprocess.run(["schtasks", "/Change", "/TN", n, "/DISABLE"], capture_output=True, text=True)
+        if d.returncode:
+            raise RuntimeError(f"could not switch off old task {n}: {d.stderr.strip() or d.stdout.strip()}")
+        off.append(n)
+    return off
+
+
 def install(v2: Path) -> str:
     """Write the task file and register it (Windows only). Returns what was done."""
     import getpass
@@ -58,4 +79,6 @@ def install(v2: Path) -> str:
     r = subprocess.run(["schtasks", "/Create", "/TN", NAME, "/XML", str(out), "/F"], capture_output=True, text=True)
     if r.returncode:
         raise RuntimeError(f"schtasks refused: {r.stderr.strip() or r.stdout.strip()}")
-    return f"registered '{NAME}': runs at log-on and every 30 minutes, catches up missed starts"
+    off = _disable_legacy()
+    return (f"registered '{NAME}': runs at log-on and every 30 minutes, catches up missed starts"
+            + (f"; switched off older tasks: {', '.join(off)}" if off else "; no older Clipper Army tasks found"))
