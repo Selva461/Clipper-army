@@ -1,0 +1,85 @@
+{
+  "_note": "Settings for `python -m clipper daily` (the autopilot). `setup` edits this for you. sources: crowd_clips (Twitch/Kick viewer clips), most_replayed (YouTube), vod_radar (full radar scan; 'fallback' = only for streamers the other sources found nothing for), live (moments the live watcher cut), trending (off unless trending.enabled), archive (all-time favourites from old streams: archive.per_day slots a day, and they fill the day when fresh sources come up short; skip_most_viewed skips each streamer's most-reposted classics).",
+  "streamers": [
+    "ishowspeed",
+    "kaicenat",
+    "adinross",
+    "n3on",
+    "rampagejackson",
+    "lospollostv",
+    "marlon",
+    "caseoh",
+    "rakai",
+    "jasontheween",
+    "jynxzi",
+    "lacy",
+    "plaqueboymax",
+    "dukedennis",
+    "fanum",
+    "agent00",
+    "shanestoffer"
+  ],
+  "paused_streamers": [
+    "xqc"
+  ],
+  "sources": [
+    "crowd_clips",
+    "most_replayed",
+    "vod_radar",
+    "live",
+    "archive",
+    "trending"
+  ],
+  "vod_radar": "fallback",
+  "vod_radar_max_hours": 8,
+  "clips_per_day": 15,
+  "max_topups": 4,
+  "kai_bonus": {"crew": ["dukedennis", "fanum", "agent00"], "x": 1.25},
+  "lookback_fallback_hours": [54, 78],
+  "angle": false,
+  "follow_talk_s": 45,
+  "max_len_s": 90,
+  "youtube_max_s": 90,
+  "allocation": "merit",
+  "max_clips_per_streamer": 3,
+  "max_clips_per_vod": 3,
+  "spare_candidates": 3,
+  "platforms": [
+    "youtube",
+    "instagram"
+  ],
+  "lookback_hours": 30,
+  "layout": "fit",
+  "use_llm": false,
+  "hook_llm": true,
+  "hashtags": [],
+  "window_before_s": 12,
+  "window_after_s": 45,
+  "judge_pad_s": 25,
+  "include_live_moments": true,
+  "instagram_autopublish": false,
+  "trending": {
+    "enabled": false,
+    "platforms": "youtube",
+    "per_search": 30,
+    "min_score": 5.0,
+    "max_checked": 6
+  },
+  "proven": {
+    "days": 30,
+    "min_views": 1000000,
+    "shorts_per_streamer": 12,
+    "max_streamers": 3,
+    "max_new_vods": 2
+  },
+  "archive": {
+    "enabled": true,
+    "per_day": 1,
+    "fill_when_quiet": true,
+    "skip_most_viewed": 0,
+    "max_candidates_per_streamer": 15,
+    "youtube_top_vods": 20,
+    "min_age_days": 7,
+    "cache_days": 7
+  }
+}

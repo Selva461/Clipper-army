@@ -1,0 +1,10 @@
+.env
+data/
+posts/
+__pycache__/
+*.pyc
+.pytest_cache/
+run_daily.bat
+*.transcript.json
+_private/
+client_secret*.json
