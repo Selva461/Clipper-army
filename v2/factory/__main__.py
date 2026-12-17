@@ -16,6 +16,24 @@ import time
 from pathlib import Path
 
 V2 = Path(__file__).resolve().parents[1]
+CONSOLE = V2 / "data" / "factory.console.log"
+
+
+def _no_console_output() -> None:
+    """The scheduled task runs pythonw.exe, which has no console: sys.stdout and sys.stderr are None, so the first
+    print or reconfigure killed every run before it could log anything. Send both to a file instead, so prints,
+    warnings and a crash's traceback are all kept."""
+    if sys.stdout is not None and sys.stderr is not None:
+        return
+    CONSOLE.parent.mkdir(parents=True, exist_ok=True)
+    if CONSOLE.exists() and CONSOLE.stat().st_size > 2_000_000:
+        CONSOLE.replace(CONSOLE.with_suffix(".old.log"))
+    out = open(CONSOLE, "a", encoding="utf-8", errors="replace", buffering=1)
+    sys.stdout = sys.stdout or out
+    sys.stderr = sys.stderr or out
+
+
+_no_console_output()
 sys.path.insert(0, str(V2))
 import core  # noqa: E402  (loads .env, puts the old app on the path)
 

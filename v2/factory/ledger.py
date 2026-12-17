@@ -183,11 +183,12 @@ class Ledger:
             raise StaleMove(f"{platform} post of {vid} was not uploading")
         self.event(f"{platform}:released", reason, vid, platform)
 
-    def fail_step(self, vid: str, platform: str, error: str, *, retry_in_s: float, max_attempts: int) -> bool:
+    def fail_step(self, vid: str, platform: str, error: str, *, retry_in_s: float, max_attempts: int,
+                  counts: bool = True) -> bool:
         """Record a failed attempt on a post without moving it; after max_attempts it moves to failed.
-        Returns True when it gave up."""
+        counts=False (an outage): retried later without using up a try. Returns True when it gave up."""
         row = self.post(vid, platform)
-        attempts = row["attempts"] + 1
+        attempts = row["attempts"] + int(counts)
         if attempts >= max_attempts:
             self.move_post(vid, platform, row["state"], "failed", attempts=attempts, last_error=error[:1000])
             return True

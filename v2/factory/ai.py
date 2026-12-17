@@ -17,6 +17,8 @@ from datetime import datetime, timedelta, timezone
 from .ledger import Ledger
 
 MAX_WAIT_S = 90  # wait in-line only for a per-minute window; anything longer goes to a later tick
+BROKEN_REST_S = 15 * 60  # a provider whose call failed for another reason (bad model name, bad key, outage)
+MINUTE_HITS = 3          # per-minute refusals in one ask before that provider is left alone (another app shares the key)
 
 
 class BudgetSpent(RuntimeError):
@@ -81,16 +83,24 @@ class AI:
         self.l.db.execute("INSERT INTO ai_calls VALUES (?,?,?,?)", (self.clock(), p, n, outcome))
 
     def ask(self, prompt: str, max_tokens: int, system: str = "") -> str:
+        """One reply. Each provider is tried while it has room; one that keeps failing is left out of this ask, so
+        a bad model name or a dead key ends the ask (BudgetSpent) instead of retrying every minute for hours while
+        the tick holds its lease and no other tick can post."""
         need = tokens(system, prompt) + max_tokens
         errors: list[str] = []
-        cut: set[str] = set()  # providers that cut this reply off: a retry would cut it again
+        cut: set[str] = set()     # providers that cut this reply off: a retry would cut it again
+        broken: set[str] = set()  # providers that failed or kept refusing in this ask
+        minute_hits: dict[str, int] = {}
         while True:
-            if len(cut) == len(self.order):
+            left = [p for p in self.order if p not in cut | broken]
+            if not left:
+                if broken:
+                    raise BudgetSpent(min(self.room_at(p, need) for p in broken), "; ".join(errors[-3:]))
                 raise RuntimeError("every provider cut its reply off: " + "; ".join(errors))
-            free = {p: self.room_at(p, need) for p in self.order if p not in cut}
+            free = {p: self.room_at(p, need) for p in left}
             ready = [p for p in free if free[p] <= self.clock()]
             if not ready:
-                soonest = min(free.values()) if free else self.clock() + 3600
+                soonest = min(free.values())
                 if soonest - self.clock() <= MAX_WAIT_S:
                     self.sleep(soonest - self.clock())
                     continue
@@ -105,19 +115,27 @@ class AI:
                     rule = self.limits.get(p, {}).get("day_reset")
                     until = next_reset(self.clock(), rule) if rule else self.clock() + 86400
                     self.l.cool(f"ai:{p}", until, str(e)[:300])
-                else:  # per-minute limit or a server error: rest this provider for one minute
+                    broken.add(p)
+                elif kind == "minute":
                     self.l.cool(f"ai:{p}", self.clock() + 60, str(e)[:300])
+                    minute_hits[p] = minute_hits.get(p, 0) + 1
+                    if minute_hits[p] >= MINUTE_HITS:
+                        broken.add(p)
+                else:  # not a limit: it won't mend in a minute; shown on the dashboard until a call works
+                    self.l.cool(f"ai:{p}", self.clock() + BROKEN_REST_S, str(e)[:300])
+                    self.l.set_health(f"ai:{p}", False, f"call failed, resting {BROKEN_REST_S // 60} min: {str(e)[:300]}")
+                    broken.add(p)
                 errors.append(f"{p}: {str(e)[:200]}")
                 print(f"  ai: {p} failed ({kind or 'error'}): {str(e)[:300]}", file=sys.stderr)
                 continue
             self._record(p, used or need, "ok" if out.strip() else "empty")
+            self.l.set_health(f"ai:{p}", True, "last call worked")
             if str(finish).upper() in ("MAX_TOKENS", "LENGTH") or not out.strip():
                 errors.append(f"{p}: reply cut off or empty")
                 cut.add(p)
                 continue
             print(f"  ai: {p} ok, ~{used or need} tokens", file=sys.stderr)
             return out
-
 
 def strip_markdown_title(text: str) -> str:
     """Free models wrap the title line in **bold**; the story checks rightly read that as a different line 1."""

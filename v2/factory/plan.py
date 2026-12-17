@@ -32,7 +32,12 @@ def instagram_due(now: datetime, posted: list[datetime], *, per_day: int, min_ga
     return meta_limit is None or meta_used < meta_limit
 
 
+AGES = [("24h", timedelta(hours=24)), ("72h", timedelta(hours=72)), ("7d", timedelta(days=7))]
+
+
 def metric_ages(published: datetime, now: datetime, have: set[str]) -> list[str]:
-    """Which snapshots (24h, 72h, 7d) are due and not yet taken."""
-    ages = {"24h": timedelta(hours=24), "72h": timedelta(hours=72), "7d": timedelta(days=7)}
-    return [a for a, d in ages.items() if a not in have and now - published >= d]
+    """The snapshot due now, if not yet taken: only the window the video is in (24h until 72h, 72h until 7 days,
+    then 7d). A window missed while the laptop was off stays empty: filling it with later numbers taught the learner
+    that a video's 7-day views were its first-day views."""
+    age = next((a for a, d in reversed(AGES) if now - published >= d), None)
+    return [age] if age and age not in have else []
