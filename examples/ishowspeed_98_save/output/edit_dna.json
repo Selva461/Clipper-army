@@ -1,0 +1,125 @@
+{
+  "schema": "edit-dna/1",
+  "mode": "annotated",
+  "provenance": "Timestamps, labels and the 0:04 drop were supplied by the user in the build request (2026-11-26). They are not machine-measured. The hook line is a suggestion written for this example. Roles (stakes/tension/payoff/reaction) are this tool's reading of the labels.",
+  "assumptions": [
+    "clip starts at clip_start and has no internal cuts (only measurable with the clip file)"
+  ],
+  "setup_start": {
+    "clip_t": 0.0,
+    "src_tc": "03:28:08.0",
+    "why": "first frame of the clip"
+  },
+  "stakes": {
+    "clip_t": 3.5,
+    "src_tc": "03:28:11.5",
+    "what": "98% save highlighted"
+  },
+  "payoff": {
+    "clip_t": 9.0,
+    "src_tc": "03:28:17.0",
+    "what": "two 57% slots, 98% gone"
+  },
+  "reaction": {
+    "clip_t": 13.5,
+    "src_tc": "03:28:21.5",
+    "what": "Speed turns to neighbor / reaction"
+  },
+  "end": {
+    "clip_t": null,
+    "why": null
+  },
+  "beats": [
+    {
+      "clip_t": 3.5,
+      "src_tc": "03:28:11.5",
+      "role": "stakes",
+      "what": "98% save highlighted",
+      "edit": []
+    },
+    {
+      "clip_t": 5.5,
+      "src_tc": "03:28:13.5",
+      "role": "tension",
+      "what": "overwrite warning framed for phone",
+      "edit": [
+        "crop",
+        "zoom"
+      ]
+    },
+    {
+      "clip_t": 9.0,
+      "src_tc": "03:28:17.0",
+      "role": "payoff",
+      "what": "two 57% slots, 98% gone",
+      "edit": []
+    },
+    {
+      "clip_t": 13.5,
+      "src_tc": "03:28:21.5",
+      "role": "reaction",
+      "what": "Speed turns to neighbor / reaction",
+      "edit": []
+    }
+  ],
+  "gaps": [
+    {
+      "from": "98% save highlighted",
+      "to": "overwrite warning framed for phone",
+      "seconds": 2.0
+    },
+    {
+      "from": "overwrite warning framed for phone",
+      "to": "two 57% slots, 98% gone",
+      "seconds": 3.5
+    },
+    {
+      "from": "two 57% slots, 98% gone",
+      "to": "Speed turns to neighbor / reaction",
+      "seconds": 4.5
+    }
+  ],
+  "framing_edits": [
+    {
+      "clip_t": 5.5,
+      "src_tc": "03:28:13.5",
+      "edit": [
+        "crop",
+        "zoom"
+      ],
+      "label": "overwrite warning framed for phone"
+    }
+  ],
+  "kept": null,
+  "cut": null,
+  "reordered": null,
+  "captions": null,
+  "sfx": null,
+  "unknown": [
+    "kept/cut/reordered (needs the viral clip file + source window)",
+    "crop/zoom positions, captions, SFX (needs the clip file)",
+    "end time (needs the clip file)"
+  ],
+  "rule_checks": [
+    {
+      "rule": "stakes visible <= 1.5 s",
+      "pass": false,
+      "detail": "stakes at 0:03.5: 2.0s late; trim >= 2.0s of setup or open cold"
+    },
+    {
+      "rule": "no dead air in setup",
+      "pass": null,
+      "detail": "needs the clip/source audio to measure"
+    },
+    {
+      "rule": "ends on reaction (<= 4 s)",
+      "pass": null,
+      "detail": "clip end unknown (needs the clip file)"
+    },
+    {
+      "rule": "payoff -> reaction gap",
+      "pass": null,
+      "detail": "4.5s between payoff and reaction: check it's visible processing, not dead air (needs footage)"
+    }
+  ]
+}

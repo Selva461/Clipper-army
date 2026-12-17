@@ -1,0 +1,26 @@
+{
+  "title": "My neighbor parked across my driveway for forty-one days straight. On day forty-two, I found out why.",
+  "ending": "Turns out his new parking spot has bars on it. And nobody's coming out in five minutes.",
+  "final_twist_words": ["stolen", "framed", "arrested", "plates"],
+  "plants": {
+    "nose_in": "the truck is always parked nose in",
+    "forty_one": "forty-one days of blocking",
+    "camera": "she buys a camera to fight the fine",
+    "five_minutes": "Gary's 'Five minutes' line",
+    "patel_phone": "Mrs. Patel films the arrest"
+  },
+  "beats": [
+    {"text": "Night nurse; Gary's truck blocks her driveway every evening, nose in.", "join": "start", "kind": "setup", "plants": ["nose_in", "forty_one"]},
+    {"text": "She asks nicely; 'Five minutes' becomes forty; she is written up.", "join": "but", "kind": "rise", "plants": ["five_minutes"]},
+    {"text": "She goes to the neighborhood committee.", "join": "therefore", "kind": "rise"},
+    {"text": "The committee president is Gary.", "join": "but", "kind": "twist", "pays_off": ["five_minutes"]},
+    {"text": "She is fined 200 dollars for parking on the street.", "join": "therefore", "kind": "fall"},
+    {"text": "She buys a camera for proof.", "join": "therefore", "kind": "rise", "plants": ["camera"], "hero_action": true},
+    {"text": "The camera shows Gary swapping plates at 3:12 a.m.; the truck was stolen 41 days ago and sits at her address.", "join": "but", "kind": "twist", "pays_off": ["nose_in", "forty_one"]},
+    {"text": "She calls the police.", "join": "therefore", "kind": "rise"},
+    {"text": "Gary tells police it's her truck; she is handcuffed while Mrs. Patel films.", "join": "but", "kind": "low", "plants": ["patel_phone"]},
+    {"text": "Her own camera proves it was Gary.", "join": "but", "kind": "payoff", "pays_off": ["camera"], "hero_action": true},
+    {"text": "Gary is arrested; reward pays her fine ten times; she is elected president with Mrs. Patel's video.", "join": "therefore", "kind": "justice", "pays_off": ["patel_phone"]},
+    {"text": "Callback punchline on five minutes.", "join": "therefore", "kind": "punchline"}
+  ]
+}

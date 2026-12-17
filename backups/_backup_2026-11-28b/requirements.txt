@@ -1,0 +1,8 @@
+# core (Python 3.10+). Also install ffmpeg (see README) and, for YouTube downloads, Deno or Node 20+.
+requests>=2.31
+numpy>=1.24
+yt-dlp[default]>=2025.11.12      # YouTube needs a JS runtime since 2025.11.12 (README -> Install)
+opencv-python-headless>=4.8,<5   # crop/zoom tracking + face framing (4.x still bundles the face cascades)
+curl_cffi>=0.7                   # Kick's web API sits behind Cloudflare
+chat-downloader>=0.2.8           # YouTube/Twitch chat replays -> chat-spike highlight signal
+websocket-client>=1.7            # Kick live chat (Pusher websocket)

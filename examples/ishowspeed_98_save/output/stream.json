@@ -1,0 +1,31 @@
+{
+  "streamer": "IShowSpeed",
+  "caption": "IShowSpeed 98% save deletion",
+  "creator": "ishowspeed",
+  "keywords": [
+    "98%",
+    "save",
+    "deletion"
+  ],
+  "platform": null,
+  "vod_id": null,
+  "vod_title": null,
+  "stream_url": null,
+  "timestamp": "03:28:08.0",
+  "timestamp_sec": 12488.0,
+  "url_at_timestamp": null,
+  "window": {
+    "start": "03:27:38.0",
+    "end": "03:28:38.0",
+    "start_sec": 12458.0,
+    "end_sec": 12518.0
+  },
+  "method": "user_supplied",
+  "confidence": "as given",
+  "evidence": [],
+  "candidates": [],
+  "download_cmd": null,
+  "notes": [
+    "Offline run: VOD lookup skipped. With YOUTUBE_API_KEY set, find-stream lists Speed's VOD parts; add --clip-url ... --refine and the audio check picks the part that contains this moment."
+  ]
+}
