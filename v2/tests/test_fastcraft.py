@@ -1,0 +1,99 @@
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+import fastcraft
+from storycraft import rules
+
+FIX = Path(__file__).parent / "fixtures"
+SCRIPT = (FIX / "gary_after.txt").read_text(encoding="utf-8")
+PLAN = json.loads((FIX / "gary_after_plan.json").read_text(encoding="utf-8"))
+HOST = {"name": "Maya", "take": "warm"}
+
+
+def story(script=SCRIPT, **kw):
+    return {**PLAN, "script": script, "verdict": "Verdict: fair.", **kw}
+
+
+def judged(ids, score):
+    return json.dumps({"stories": [{"id": i, "scores": {k: {"score": score, "why": "x"} for k in rules.SHEET},
+                                    "weakest_fix": "Sharper hook."} for i in ids]})
+
+
+class FakeAI:
+    """Answers each prompt kind in turn and counts calls."""
+
+    def __init__(self, *replies):
+        self.replies, self.prompts = list(replies), []
+
+    def __call__(self, prompt):
+        self.prompts.append(prompt)
+        return self.replies.pop(0)
+
+
+class WriteBatch(unittest.TestCase):
+    def test_three_good_stories_take_two_calls(self):
+        ai = FakeAI(json.dumps({"stories": [story(), story(), story()]}), judged([1, 2, 3], 2))
+        got = fastcraft.write_batch("Plot Twist Daily", ["a", "b", "c"], ai, HOST)
+        self.assertEqual(len(got), 3)
+        self.assertEqual(len(ai.prompts), 2)
+        self.assertTrue(all(d.report.verdict == "PASS" for d in got))
+
+    def test_failures_are_rewritten_together_in_one_call(self):
+        ai = FakeAI(json.dumps({"stories": [story(), story()]}),
+                    json.dumps({"stories": [json.loads(judged([1], 2))["stories"][0],
+                                            json.loads(judged([2], 0))["stories"][0] | {"id": 2}]}),
+                    json.dumps({"stories": [{"id": 1, "script": SCRIPT}]}), judged([1], 2))
+        got = fastcraft.write_batch("x", ["a", "b"], ai, HOST)
+        self.assertEqual(len(ai.prompts), 4)
+        self.assertIn("=== STORY 1 ===", ai.prompts[2])
+        self.assertNotIn("=== STORY 2 ===", ai.prompts[2])
+        self.assertEqual(len(got), 2)
+
+    def test_story_the_judge_skipped_is_held(self):
+        ai = FakeAI(json.dumps({"stories": [story(), story()]}), judged([1], 2),
+                    json.dumps({"stories": []}), judged([], 2))
+        got = fastcraft.write_batch("x", ["a", "b"], ai, HOST)
+        self.assertEqual(len(got), 1)
+
+    def test_malformed_story_is_dropped_without_a_judge_call(self):
+        bad = dict(story(), beats=[{"text": "x", "join": "and then", "kind": "setup"}])
+        ai = FakeAI(json.dumps({"stories": [bad, story(verdict="no prefix")]}))
+        self.assertEqual(fastcraft.write_batch("x", ["a", "b"], ai, HOST), [])
+        self.assertEqual(len(ai.prompts), 1)
+
+    def test_reworded_title_line_is_put_back(self):
+        loose = "Gary Blocked My Driveway\n" + "\n".join(SCRIPT.splitlines()[1:])
+        ai = FakeAI(json.dumps({"stories": [story(script=loose)]}), judged([1], 2))
+        got = fastcraft.write_batch("x", ["a"], ai, HOST)
+        self.assertEqual(got[0].script.splitlines()[0], PLAN["title"])
+
+
+class Pace(unittest.TestCase):
+    def test_pace_is_clamped(self):
+        self.assertEqual(fastcraft.pace("w " * 100), fastcraft.PACE_WPM[0])
+        self.assertEqual(fastcraft.pace("w " * 5000), fastcraft.PACE_WPM[1])
+
+    def test_word_range_fits_the_target_at_both_paces(self):
+        lo, hi = fastcraft.word_range()
+        self.assertGreaterEqual(lo / fastcraft.PACE_WPM[0] * 60, rules.TARGET_SECONDS[0])
+        self.assertLessEqual(hi / fastcraft.PACE_WPM[1] * 60, rules.TARGET_SECONDS[1])
+
+
+class Bank(unittest.TestCase):
+    def test_take_returns_oldest_then_empties(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            old, fastcraft.BANK = fastcraft.BANK, Path(tmp)
+            try:
+                fastcraft.put("a", {"title": "one"})
+                fastcraft.put("a", {"title": "two"})
+                self.assertEqual(fastcraft.take("a")["title"], "one")
+                self.assertEqual(fastcraft.take("a")["title"], "two")
+                self.assertIsNone(fastcraft.take("a"))
+            finally:
+                fastcraft.BANK = old
+
+
+if __name__ == "__main__":
+    unittest.main()
