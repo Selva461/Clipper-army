@@ -1,0 +1,6 @@
+Drop: 0:04.0 (given by the user)
+Next key beat: 'overwrite warning framed for phone' at 0:05.5 — viewers leave 1.5s before it.
+Fix: trim 2.0s from the setup (in-point 03:28:08.0 -> 03:28:10.0) so it lands at 0:03.5, 0.5s before the old drop.
+New timings: 98% save highlighted 0:01.5 | overwrite warning framed for phone 0:03.5 | two 57% slots, 98% gone 0:07.0 | Speed turns to neighbor / reaction 0:11.5
+Hook rule (stakes <= 1.5 s): PASS (0:01.5)
+Caveat: this moves the beat before the OLD drop; the new version gets its own curve — check it after posting.

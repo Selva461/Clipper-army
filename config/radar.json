@@ -1,0 +1,26 @@
+{
+  "_note": "Moment Radar weights. Crowd signals (viewer clips, Most Replayed, chat) outrank the streamer's own loudness because the audience already voted. These are starting points taken from how existing tools describe their methods, not measured truths: tune them with `track` results. Each signal is 0-5 per 5 s bin; score = sum(weight x signal), x (1 + heatmap_boost x Most Replayed). A peak needs score >= min_score and >= min_rel x this stream's median score. When chat authors are known each person counts once per 5 s bin.",
+  "bin_s": 5,
+  "weights": {
+    "clips": 3.0,
+    "chat_velocity": 2.0,
+    "laugh": 1.5,
+    "clip_call": 1.5,
+    "hype": 1.0,
+    "shock": 1.0,
+    "copypasta": 1.0,
+    "loudness": 1.0,
+    "viewers": 1.5,
+    "sad": 0.5,
+    "cringe": 0.5
+  },
+  "heatmap_boost": 0.6,
+  "peak_gap_s": 45,
+  "min_score": 3.0,
+  "chat_lag_s": 19,
+  "window_before_s": 20,
+  "window_after_s": 10,
+  "min_rel": 3.0,
+  "lookback_s": 35,
+  "live_min_score": 6.0
+}
