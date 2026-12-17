@@ -4,11 +4,14 @@ Why (17 Dec, read from v3.write_storycraft + storycraft.writer): every story mak
 calls, then up to 5 rounds of "fix the length" + judge + rewrite, and is tried 3 times. That is up to ~45 free-tier
 calls for one story, each resending the whole script, and most of the wait is 429/503 back-off, not writing.
 Three changes remove almost all of it:
-  1. One call writes several complete stories (plan + script + verdict), and one call judges all of them.
+  1. One call writes a complete story (plan + script + verdict) and one call judges up to 3 stories. Sizes fit
+     Groq's free plan (8,000 tokens a minute, input plus output, and 100 requests a day since 14 Dec 2026), the
+     first model core.llm tries; a 3-story write (17 Dec live run) went over it and came back with no JSON.
   2. Length is never sent back to the AI. The voice is sped up per story anyway (v3.speed_up), so each story is
      checked at the pace it will be read (PACE_WPM), and only a story too long even at the fastest pace fails.
   3. Stories are banked ahead (`bank`), so the 9 AM posting run voices and renders from stock with no AI wait.
-A rewrite round is still one call for every failing story, plus one judge call. The 24-point sheet and the ship
+A rewrite round is one call per 2 failing stories, plus one judge call. A reply cut off mid-list keeps every
+complete story before the cut. The 24-point sheet and the ship
 bar (rules.PASS_SCORE) are unchanged.
   python v2/fastcraft.py bank a|b [n]   -> v2/data/bank_<ch>/<nnn>.json, PASS stories ready to voice
 """
@@ -26,17 +29,19 @@ from storycraft.judge import JUDGE_PROMPT, parse_reply
 from storycraft.plan_check import check_plan, validate
 from storycraft.report import build
 from storycraft.script_check import check_script
-from storycraft.writer import PLAN_PROMPT, _json, _problems
+from storycraft.writer import PLAN_PROMPT, _problems
 
 V2 = Path(__file__).parent
 BANK = V2 / "data"
+WRITE_TOKENS = 4500   # one story's plan + script + verdict is ~2,300 tokens; gpt-oss also spends some on reasoning
+JUDGE_GROUP, JUDGE_TOKENS = 3, 2000      # 3 scripts in (~3,300 tokens) + scores out stays under 8,000
+REWRITE_GROUP, REWRITE_TOKENS = 2, 3500  # 2 scripts in and 2 out
 PACE_WPM = (230, 300)  # Kokoro stays natural up to ~260-270 wpm after atempo; winners ran 260-335 (15 Dec study)
 
 BATCH_PROMPT = """{plan_rules}
-Do the steps above for {k} DIFFERENT stories, one per seed below, then write each story's narration.
+Do the steps above for the seed below, then write the story's narration.
 
-Seeds:
-{seeds}
+Seed: {seed}
 
 Narration rules for "script":
 - Line 1 is the title, word for word. Then the story, one or more sentences per line.
@@ -72,6 +77,35 @@ class Draft:
     wpm: int = rules.DEFAULT_WPM
 
 
+def items(reply: str, key: str = "stories") -> list[dict]:
+    """Every complete object in the reply's `key` list, in order. A reply cut off mid-list keeps the objects before
+    the cut; a reply that is one bare object (no list) counts as one item. Fences and chatter around it are skipped."""
+    dec, out = json.JSONDecoder(), []
+    i = reply.find(f'"{key}"')
+    j = reply.find("[", i) + 1 if i >= 0 else 0
+    if j > 0:
+        while True:
+            while j < len(reply) and reply[j] in " \t\r\n,":
+                j += 1
+            if j >= len(reply) or reply[j] != "{":
+                return out
+            try:
+                obj, j = dec.raw_decode(reply, j)
+            except json.JSONDecodeError:
+                return out
+            out.append(obj)
+    start = reply.find("{")
+    try:
+        obj = dec.raw_decode(reply, start)[0] if start >= 0 else None
+    except json.JSONDecodeError:
+        obj = None
+    return [obj] if isinstance(obj, dict) and key not in obj else []
+
+
+def _chunks(xs: list, n: int) -> list[list]:
+    return [xs[i:i + n] for i in range(0, len(xs), n)]
+
+
 def keep_title(script: str, title: str) -> str:
     """Line 1 must be the plan's title word for word (free models reword it); a reworded title line is replaced."""
     rows = script.strip().splitlines()
@@ -103,13 +137,18 @@ def _hide_twist(plan: dict) -> dict:
 
 
 def _judge_all(drafts: list[Draft], ask) -> None:
-    """One AI call scores every draft; each draft gets its full report (text + plan + judge checks)."""
+    """One AI call per JUDGE_GROUP drafts; each draft gets its full report (text + plan + judge checks)."""
+    for group in _chunks(drafts, JUDGE_GROUP):
+        _judge_group(group, ask)
+
+
+def _judge_group(drafts: list[Draft], ask) -> None:
     one = JUDGE_PROMPT.split("Reply with JSON only")[0].replace("{items}", "\n".join(
         f"- {k}: {t}" for k, t in rules.SHEET.items())).replace("{{", "{").replace("}}", "}")
     body = "\n\n".join(f"=== STORY {i} ===\nTITLE: {d.plan['title']}\nSCRIPT:\n{d.script}"
                        for i, d in enumerate(drafts, 1))
-    reply = _json(ask(BATCH_JUDGE.format(instructions=one, stories=body)))
-    by_id = {int(e.get("id", 0)): e for e in reply.get("stories", []) if isinstance(e, dict)}
+    by_id = {int(e.get("id", 0)): e for e in items(ask(BATCH_JUDGE.format(instructions=one, stories=body),
+                                                         JUDGE_TOKENS))}
     for i, d in enumerate(drafts, 1):
         d.wpm = pace(d.script)
         text = check_script(d.script, title=d.plan["title"], wpm=d.wpm,
@@ -122,16 +161,21 @@ def _judge_all(drafts: list[Draft], ask) -> None:
 
 
 def write_batch(channel: str, seeds: list[str], ask, host: dict, rewrites: int = 1) -> list[Draft]:
-    """Plan + write len(seeds) stories in one call, judge them in one call, rewrite the failures together.
-    Returns only PASS drafts. `ask(prompt) -> str` is any text model (v2: core.llm with raw=True)."""
+    """Write one story per seed (one call each), judge them in groups, rewrite the failures in pairs.
+    Returns only PASS drafts. `ask(prompt, max_tokens) -> str` is any text model (v2: core.llm with raw=True)."""
     lo_w, hi_w = word_range()
     banned = ", ".join(rules.BANNED_PHRASES)
     plan_rules = PLAN_PROMPT.format(channel=channel, topic="one per seed below")
-    reply = _json(ask(BATCH_PROMPT.format(plan_rules=plan_rules, k=len(seeds), lo_w=lo_w, hi_w=hi_w, banned=banned,
-                                          seeds="\n".join(f"{i}. {s}" for i, s in enumerate(seeds, 1)),
-                                          host=host["name"], take=host["take"])))
+    stories = []
+    for seed in seeds:
+        reply = ask(BATCH_PROMPT.format(plan_rules=plan_rules, lo_w=lo_w, hi_w=hi_w, banned=banned,
+                                        seed=seed, host=host["name"], take=host["take"]), WRITE_TOKENS)
+        got = items(reply)
+        if not got:  # what the model sent, for diagnosis (story text only, never keys)
+            print(f"  fastcraft: no story in a {len(reply)}-character reply: {reply[:160]!r}")
+        stories += got[:1]
     drafts = []
-    for st in reply.get("stories", []):
+    for st in stories:
         plan = {k: v for k, v in st.items() if k not in ("script", "verdict")} if isinstance(st, dict) else None
         if validate(plan) or not st.get("script") or not str(st.get("verdict", "")).startswith("Verdict:"):
             print(f"  fastcraft: dropped a malformed story ({'; '.join(validate(plan)) or 'no script/verdict'})")
@@ -145,13 +189,14 @@ def write_batch(channel: str, seeds: list[str], ask, host: dict, rewrites: int =
         failing = [d for d in drafts if d.report.verdict != "PASS"]
         if not failing:
             break
-        body = "\n\n".join(f"=== STORY {i} ===\nPROBLEMS:\n{_problems(d.report)}\nSCRIPT:\n{d.script}"
-                           for i, d in enumerate(failing, 1))
-        new = _json(ask(BATCH_REWRITE.format(lo_w=lo_w, hi_w=hi_w, banned=banned, stories=body)))
-        by_id = {int(e.get("id", 0)): e.get("script", "") for e in new.get("stories", []) if isinstance(e, dict)}
-        for i, d in enumerate(failing, 1):
-            if by_id.get(i):
-                d.script = keep_title(by_id[i], d.plan["title"])
+        for pair in _chunks(failing, REWRITE_GROUP):
+            body = "\n\n".join(f"=== STORY {i} ===\nPROBLEMS:\n{_problems(d.report)}\nSCRIPT:\n{d.script}"
+                               for i, d in enumerate(pair, 1))
+            new = items(ask(BATCH_REWRITE.format(lo_w=lo_w, hi_w=hi_w, banned=banned, stories=body), REWRITE_TOKENS))
+            by_id = {int(e.get("id", 0)): e.get("script", "") for e in new}
+            for i, d in enumerate(pair, 1):
+                if by_id.get(i):
+                    d.script = keep_title(by_id[i], d.plan["title"])
         _judge_all(failing, ask)
     for d in drafts:
         if d.report.verdict != "PASS":
@@ -206,17 +251,17 @@ def fill(ch: str, n: int, batch: int = 3) -> int:
     name = {"a": "Plot Twist Daily (everyday drama)", "b": "Peak Stream (revenge and rule loopholes)"}[ch]
     used = [d["title"] for d in load(f"v3_{ch}.json", [])] + \
         [json.loads(p.read_text(encoding="utf-8"))["title"] for p in bank_dir(ch).glob("*.json")]
-    ask = lambda p: re.sub(r"^\s*(?:#+\s*)?\*\*(.+?)\*\*\s*$", r"\1", llm("", p, max_tokens=16000, raw=True),
-                           flags=re.M)
+    ask = lambda p, tokens: re.sub(r"^\s*(?:#+\s*)?\*\*(.+?)\*\*\s*$", r"\1",
+                                   llm("", p, max_tokens=tokens, raw=True), flags=re.M)
     channel = (f"{name}. Narrator is {'female' if host['sex'] == 'f' else 'male'}. "
                f"Don't repeat these plots: {'; '.join(used[-15:]) or 'none'}")
     got, rounds = 0, 0
-    while got < n and rounds < max(3, n):  # bounded: free models can keep failing all day
+    while got < n and rounds < 2 * n + 1:  # bounded: free models can keep failing all day
         rounds += 1
         topics = random.sample(TOPICS[ch], min(batch, n - got, len(TOPICS[ch])))
         try:
             passed = write_batch(channel, topics, ask, host)
-        except (ValueError, RuntimeError) as e:  # no JSON, or every free model busy: next round tries again
+        except RuntimeError as e:  # every free model busy: the next round tries again
             print(f"  fastcraft: {str(e)[:200]}")
             continue
         for d, topic in zip(passed, topics):
