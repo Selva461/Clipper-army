@@ -294,24 +294,31 @@ def bank_round(ch: str, want: int, channel: str, topics: list[str], ask, host: d
     return len(passed)
 
 
-def fill(ch: str, n: int, batch: int = 3) -> int:
-    """Bank n PASS stories for channel a or b. Laptop only (needs the v2 venv and .env keys).
-    Stops cleanly when every model's daily quota is spent; written stories stay parked for the next run."""
-    from core import QuotaSpent, llm
+def brief(ch: str) -> tuple[str, dict, list[str]]:
+    """(channel description for the writer, host, topic seeds) for channel a or b; already-used plots are named so
+    the model doesn't repeat them."""
     from v3 import HOSTS, TOPICS, load
     host = HOSTS[ch]
     name = {"a": "Plot Twist Daily (everyday drama)", "b": "Peak Stream (revenge and rule loopholes)"}[ch]
     used = [d["title"] for d in load(f"v3_{ch}.json", [])] + \
         [json.loads(p.read_text(encoding="utf-8"))["title"] for p in bank_dir(ch).glob("*.json")]
-    ask = lambda p, tokens: re.sub(r"^\s*(?:#+\s*)?\*\*(.+?)\*\*\s*$", r"\1",
-                                   llm("", p, max_tokens=tokens, raw=True), flags=re.M)
     channel = (f"{name}. Narrator is {'female' if host['sex'] == 'f' else 'male'}. "
                f"Don't repeat these plots: {'; '.join(used[-15:]) or 'none'}")
+    return channel, host, TOPICS[ch]
+
+
+def fill(ch: str, n: int, batch: int = 3) -> int:
+    """Bank n PASS stories for channel a or b. Laptop only (needs the v2 venv and .env keys).
+    Stops cleanly when every model's daily quota is spent; written stories stay parked for the next run."""
+    from core import QuotaSpent, llm
+    ask = lambda p, tokens: re.sub(r"^\s*(?:#+\s*)?\*\*(.+?)\*\*\s*$", r"\1",
+                                   llm("", p, max_tokens=tokens, raw=True), flags=re.M)
+    channel, host, topics = brief(ch)
     got, rounds = 0, 0
     while got < n and rounds < 2 * n + 1:  # bounded: free models can keep failing all day
         rounds += 1
         try:
-            got += bank_round(ch, min(batch, n - got), channel, TOPICS[ch], ask, host)
+            got += bank_round(ch, min(batch, n - got), channel, topics, ask, host)
         except QuotaSpent as e:
             print(f"  fastcraft: stopping, {str(e)[:300]}. {len(parked(ch))} written stories are kept for the next run.")
             break

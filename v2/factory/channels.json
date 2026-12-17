@@ -1,0 +1,52 @@
+{
+  "_doc": "One entry per channel. Times are UTC. Change numbers here, not in code. See factory/config.py.",
+  "ai": {
+    "order": ["groq", "gemini"],
+    "limits": {
+      "groq": {"rpm": 30, "tpm": 8000, "rpd": 100, "tpd": 200000},
+      "gemini": {"rpm": 10, "rpd": 250, "day_reset": "08:00Z"}
+    }
+  },
+  "channels": {
+    "story": {
+      "name": "Plot Twist Daily",
+      "yt_token": "yt_story.json",
+      "folders": ["stories_v3/*", "stories_series/*/long", "stories/*"],
+      "writer": "a",
+      "bank_target": 14,
+      "youtube": {"slots_utc": ["23:00", "02:00"], "buffer_days": 3, "max_uploads_24h": 8},
+      "instagram": null,
+      "policy": {"min_s": 60, "max_s": 180, "needs_ok": false}
+    },
+    "story_b": {
+      "name": "Peak Stream",
+      "yt_token": "yt_story_b.json",
+      "folders": ["stories_b_v3/*", "stories_b_series/*/long", "stories_b/*"],
+      "writer": "b",
+      "bank_target": 14,
+      "youtube": {"slots_utc": ["23:30", "02:30"], "buffer_days": 3, "max_uploads_24h": 8},
+      "instagram": null,
+      "policy": {"min_s": 60, "max_s": 180, "needs_ok": false}
+    },
+    "chatclipit": {
+      "name": "ChatClipIt",
+      "yt_token": "yt_chatclipit.json",
+      "folders": ["stories_c_v3/*", "stories_c_series/*/long", "stories_c/*"],
+      "writer": null,
+      "bank_target": 0,
+      "youtube": {"slots_utc": ["00:00", "03:00"], "buffer_days": 3, "max_uploads_24h": 8},
+      "instagram": {"per_day": 2, "min_gap_h": 4, "trial": true, "ai_label": true},
+      "policy": {"min_s": 60, "max_s": 180, "needs_ok": false}
+    },
+    "emperors": {
+      "name": "Emperors at War",
+      "yt_token": "yt_emperors.json",
+      "folders": ["emperors/*"],
+      "writer": null,
+      "bank_target": 0,
+      "youtube": {"slots_utc": ["14:00"], "buffer_days": 3, "max_uploads_24h": 4},
+      "instagram": null,
+      "policy": {"min_s": 15, "max_s": 180, "needs_ok": true}
+    }
+  }
+}
