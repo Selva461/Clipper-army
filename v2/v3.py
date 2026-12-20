@@ -25,6 +25,8 @@ from bgsat import montage
 
 V2 = Path(__file__).parent
 TEMPO = 1.5           # Kokoro is clean at 1.1x; ffmpeg's atempo then speeds it up without changing the pitch
+TEMPO_MIN = 1.15      # slowest speed-up for short stories: ~225 wpm (1.5 measured 291 wpm on 20 Dec)
+TARGET_MIN_S = 155    # storycraft's target starts at 155 s (rules.TARGET_SECONDS)
 MIN_S, MAX_S = 140, 178.5  # YouTube Shorts end at 3:00; Instagram shows Reels over 3 min only to followers
 BANNED = ["delve", "furthermore", "moreover", "in conclusion", "unlock", "game-changer", "game changer",
           "revolutionize", "elevate", "embark", "tapestry", "landscape", "crucial", "pivotal",
@@ -113,6 +115,46 @@ def mood_of(t: str) -> str:
     return "suspense" if t.endswith("...") else "excited" if t.endswith("!") else "curious" if t.endswith("?") else "calm"
 
 
+SC_WORDS = (630, 700)  # 155-171 s at 245 wpm: inside storycraft's 155-180 s target with room for the verdict
+
+
+def keep_title(script: str, title: str) -> str:
+    """Line 1 must be the plan's title word for word; free models reword it on every rewrite (17 Dec: 9 of 12 FIX)."""
+    rows = script.strip().splitlines()
+    if rows and rows[0].strip() != title:
+        rows = rows[1:] if (rows[0].strip() and len(rows[0].split()) <= 22 and not rows[0].rstrip().endswith(".")) else rows
+        rows = [title] + rows
+    return "\n".join(rows)
+
+
+def polish(plan, script, report, ask, tries: int = 4):
+    """storycraft's own rewrite loop, plus the mechanical guards free models need (17 Dec diagnosis): the title stays
+    line 1 and never names the final twist, the length stays in SC_WORDS, and banned words are asked out."""
+    from storycraft import writer
+    from storycraft.rules import BANNED_PHRASES
+    lo, hi = SC_WORDS
+    twist = [w.lower() for w in plan.get("final_twist_words", [])]
+    if any(w in plan["title"].lower() for w in twist):  # pick a planned hook that hides the twist, if there is one
+        plan["title"] = next((h for h in plan.get("alt_hooks", []) if not any(w in h.lower() for w in twist)),
+                             plan["title"])
+    title = plan["title"]
+    for i in range(tries + 1):
+        script = keep_title(script, title)
+        n = len(script.split())
+        if not lo <= n <= hi:  # fix length first: an over-long script is an automatic FIX
+            script = keep_title(ask(f"{'Cut' if n > hi else 'Expand'} this story script to {lo}-{hi} words "
+                                    f"(it is {n}). Keep line 1 exactly, the plot, every twist and the last line. "
+                                    f"Reply with the full script only.\n\n{script}"), title)
+        report = writer.check(script, ask, plan)
+        if report.verdict == "PASS" or i == tries:  # the last rewrite is always checked before returning
+            break
+        script = ask(writer.REWRITE_PROMPT.format(problems=writer._problems(report) +
+                                                  f"\n- Keep it {lo}-{hi} words and keep line 1 exactly: {title}"
+                                                  f"\n- Never use these words: {', '.join(BANNED_PHRASES)}",
+                                                  script=script))
+    return plan, script, report
+
+
 def write_storycraft(ch: str, done: list[str]) -> dict | None:
     """Plot Twist Daily / Peak Stream: the storycraft playbook writer (Avles approved 16 Dec). It plans, writes,
     checks and rewrites; only a PASS story is used. The host's verdict is added after the story's last line."""
@@ -123,9 +165,15 @@ def write_storycraft(ch: str, done: list[str]) -> dict | None:
     name = {"a": "Plot Twist Daily (everyday drama)", "b": "Peak Stream (revenge and rule loopholes)"}[ch]
     try:
         plan, script, report = storycraft.write_story(f"{name}. Narrator is {'female' if host['sex'] == 'f' else 'male'}. "
-                                                      f"Don't repeat: {'; '.join(done[-15:]) or 'none'}", topic, ask)
-    except ValueError as e:  # no valid plan after the retry: skip this story
+                                                      f"Don't repeat: {'; '.join(done[-15:]) or 'none'}", topic, ask,
+                                                      max_rewrites=0)
+    except (ValueError, RuntimeError) as e:  # no valid plan after the retry: skip this story
         print(f"  storycraft: {e}")
+        return None
+    try:
+        plan, script, report = polish(plan, script, report, ask)
+    except RuntimeError as e:  # every free model busy (Gemini 503 + Groq limit): skip, the next run tries again
+        print(f"  storycraft: {e}"[:200])
         return None
     if report.verdict != "PASS":
         print(f"  storycraft held a story ({report.verdict}, {report.total}/24): {plan.get('title')}")
@@ -144,11 +192,12 @@ def write_storycraft(ch: str, done: list[str]) -> dict | None:
 
 def write(ch: str, done: list[str]) -> dict | None:
     if ch in ("a", "b"):
-        for _ in range(3):  # the checker holds many drafts (free models drift on title/length): try fresh ones
-            s = write_storycraft(ch, done)
-            if s:
-                return s
-        return None
+        import fastcraft  # 17 Dec: stories banked by the daily batch writer (2-4 AI calls per 3), oldest first
+        s = fastcraft.take(ch)
+        if s:
+            return s
+        # one slow-path try only: it can spend ~20-57 AI calls and Groq's free plan allows 100 requests a day (17 Dec)
+        return write_storycraft(ch, done)
     host = HOSTS[ch]
     topic, hook = random.choice(TOPICS[ch]), random.choice(HOOKS)
     two = ch == "a" and random.random() < 0.25
@@ -208,6 +257,14 @@ def lines_for(ch: str, s: dict) -> list[dict]:
         voice[name] = pool.get(sx, pool["f"]).pop(0) if pool.get(sx, pool["f"]) else random.choice(VOICES["m"])
     return first + [{"text": m["text"], "mood": m.get("mood", "calm"), "voice": voice.get(m["from"], VOICES["m"][0]),
                      "who": m["from"]} for m in s["messages"]] + last
+
+
+def tempo_for(raw: float) -> float:
+    """The atempo that lands a voice-over of `raw` seconds in the Shorts window: TEMPO when that already fits,
+    slower (down to TEMPO_MIN) when a short story would end under TARGET_MIN_S, faster when it would pass 176 s.
+    20 Dec: a fixed floor of 1.5 turned ~600-word stories into 125-131 s videos, under MIN_S, and they were skipped."""
+    target = min(max(raw / TEMPO, TARGET_MIN_S), 176.0)  # 176: never over 3:00 with the outro pad
+    return max(raw / target, TEMPO_MIN)
 
 
 def speed_up(folder: Path, tempo: float) -> float:
@@ -336,11 +393,19 @@ def meta(folder: Path, ch: str, s: dict, secs: float) -> None:
 
 
 def make(ch: str, n: int = 1) -> list[Path]:
+    done = load(f"v3_{ch}.json", [])
+    return render_stories(ch, [s for s in (write(ch, [d["title"] for d in done]) for _ in range(n)) if s])
+
+
+def render_stories(ch: str, stories: list[dict]) -> list[Path]:
+    """Voice and render already-written stories (from write() or the fastcraft bank) into new numbered folders.
+    No AI call happens here, so rendering never waits on a model's rate limit."""
+    if not stories:
+        return []
     t0, c = time.perf_counter(), CH[ch]
     log = f"v3_{ch}.json"
     done = load(log, [])
     base = WORK / f"{c['dir']}_v3"
-    stories = [s for s in (write(ch, [d["title"] for d in done]) for _ in range(n)) if s]
     jobs, plan = [], []
     for i, s in enumerate(stories):
         f = base / f"{len(done) + i + 1:03d}"
@@ -356,7 +421,7 @@ def make(ch: str, n: int = 1) -> list[Path]:
     outs = []
     for f, s, spoken in plan:
         raw = dur(f / "vo.wav")
-        secs = speed_up(f, max(TEMPO, raw / 176.0))  # never over 3:00 with the outro pad
+        secs = speed_up(f, tempo_for(raw))
         if secs < MIN_S:
             print(f"  skip {f.name}: {secs:.0f} s is under {MIN_S} s")
             continue
