@@ -50,9 +50,20 @@ Narration rules for "script":
 - Never use: {banned}.
 - The last line is exactly the planned ending. Nothing after it. No question, no moral, no "part 2".
 "verdict": the channel host {host} ({take}) gives an opinion in 1 or 2 sentences, under 25 words, starting "Verdict:".
+{hook_rules}
+Reply in exactly two parts:
+1. JSON only: {{"angles": [...], "ending": "...", "final_twist_words": [...], "beats": [...], "plants": {{...}},
+ "hooks": [...], "title": "...", "alt_hooks": [...], "verdict": "Verdict: ..."}}
+2. Then a line with only === SCRIPT === and under it the narration as plain text (not inside the JSON)."""
 
-Reply with JSON only: {{"stories": [{{"angles": [...], "ending": "...", "final_twist_words": [...], "beats": [...],
- "plants": {{...}}, "hooks": [...], "title": "...", "alt_hooks": [...], "script": "...", "verdict": "Verdict: ..."}}]}}"""
+# Hook rules spelled out because "contains a number" alone made the model write listicles ("5 Ways My Neighbour...",
+# 20 Dec): a list is not a story, and the judge scores it low.
+HOOK_RULES = """Hook rules for "hooks", "title" and "alt_hooks": one first-person sentence that drops the viewer into the
+conflict, the way you'd tell a friend what happened, e.g. "My sister sold my car for $900 while I was at her wedding."
+The number is a concrete detail inside the sentence (money, an age, minutes, a count), never a list: no "5 ways",
+"3 things", "7 reasons", no "here's how", no tag after a dash or colon like "- he got caught!"."""
+LISTICLE = re.compile(r"^\W*\d+\s+(ways?|things?|reasons?|times?|signs?|tips?|secrets?|lessons?|rules?|steps?)\b"
+                      r"|here'?s how|\s[-\u2013\u2014:]\s*(he|she|they|it|i|we)\s+got\b", re.I)
 
 BATCH_JUDGE = """Score EACH story below separately, exactly as these instructions say for one story.
 {instructions}
@@ -61,10 +72,16 @@ Reply with JSON only, one entry per story, every item key in "scores", each scor
 
 {stories}"""
 
-BATCH_REWRITE = """Rewrite each story script below to fix the problems listed under it. Keep line 1 (the title) word
-for word, the plot and the last line, unless a problem names them. Keep each script {lo_w}-{hi_w} words.
-Never use: {banned}.
-Reply with JSON only: {{"stories": [{{"id": 1, "script": "the full new script"}}]}}, one entry per story.
+BATCH_REWRITE = """Rewrite each story script below to fix the problems listed under it. Keep the plot and the last
+line unless a problem names them. Line 1 is the title: keep it word for word, unless a problem is about the hook;
+then write a better title by these rules and make it line 1.
+{hook_rules}
+Keep each script {lo_w}-{hi_w} words. Never use: {banned}.
+Reply with each full new script as plain text (not JSON) under its own marker line, exactly like:
+=== STORY 1 ===
+(the full script)
+=== STORY 2 ===
+(the full script)
 
 {stories}"""
 
@@ -134,13 +151,33 @@ def word_range() -> tuple[int, int]:
     return math.ceil(PACE_WPM[0] * lo / 60), round(PACE_WPM[1] * hi / 60 * 0.95)
 
 
-def _hide_twist(plan: dict) -> dict:
-    """Swap in an alt hook when the title gives the final twist away (a hard fail the AI can't be trusted to fix)."""
+def title_ok(title: str, plan: dict) -> bool:
+    """A usable title: under the hook word cap, not a listicle, and doesn't give the final twist away."""
     twist = [w.lower() for w in plan.get("final_twist_words", [])]
-    if any(w in plan["title"].lower() for w in twist):
-        plan["title"] = next((h for h in plan.get("alt_hooks", []) if not any(w in h.lower() for w in twist)),
-                             plan["title"])
-    return plan
+    return (0 < len(title.split()) <= rules.HOOK_MAX_WORDS and not LISTICLE.search(title)
+            and not any(w in title.lower() for w in twist))
+
+
+def _pick_title(plan: dict) -> dict | None:
+    """The first usable title among the planned ones (title, alt hooks, hooks); None when there is none."""
+    pool = [plan.get("title", "")] + list(plan.get("alt_hooks") or []) + list(plan.get("hooks") or [])
+    best = next((t for t in pool if isinstance(t, str) and title_ok(t, plan)), None)
+    return dict(plan, title=best) if best else None
+
+
+def _lost(plan: dict) -> int:
+    """Sheet points the plan alone already costs (the judge can only score lower; a rewrite can't fix the plan)."""
+    return sum(2 - c.score for c in check_plan(plan) if c.item in rules.SHEET)
+
+
+def _scripts(reply: str) -> dict[int, str]:
+    """Plain-text scripts under "=== STORY n ===" marker lines."""
+    parts = re.split(r"^\s*=+\s*STORY\s+(\d+)\s*=+\s*$", reply, flags=re.M)
+    return {int(n): _unfence(s) for n, s in zip(parts[1::2], parts[2::2]) if _unfence(s)}
+
+
+def _unfence(s: str) -> str:
+    return re.sub(r"^\s*```\w*\s*$", "", s, flags=re.M).strip()
 
 
 def _judge_all(drafts: list[Draft], ask) -> None:
@@ -176,22 +213,32 @@ def write_drafts(channel: str, seeds: list[str], ask, host: dict) -> list[Draft]
     drafts = []
     for seed in seeds:
         reply = ask(BATCH_PROMPT.format(plan_rules=plan_rules, lo_w=lo_w, hi_w=hi_w, banned=", ".join(rules.BANNED_PHRASES),
-                                        seed=seed, host=host["name"], take=host["take"]), WRITE_TOKENS)
-        got = items(reply)
-        if not got:  # what the model sent, for diagnosis (story text only, never keys)
-            print(f"  fastcraft: no story in a {len(reply)}-character reply: {reply[:160]!r}")
+                                        seed=seed, host=host["name"], take=host["take"], hook_rules=HOOK_RULES),
+                    WRITE_TOKENS)
+        # The script comes as plain text after the JSON: an 850-word story inside a JSON string broke (escaping,
+        # dropped key) and came back "no script" on 20 Dec.
+        head, _, script = reply.partition("=== SCRIPT ===")
+        got, script = items(head), _unfence(script)
+        st = got[0] if got else {}
+        plan = {k: v for k, v in st.items() if k != "verdict"}
+        why = "; ".join(validate(plan)) if got else "no JSON plan"
+        why = why or ("" if script else "no script after === SCRIPT ===") or \
+            ("" if str(st.get("verdict", "")).startswith("Verdict:") else "no verdict")
+        if why:  # what the model sent, for diagnosis (story text only, never keys)
+            print(f"  fastcraft: dropped a malformed story ({why}); {len(reply)}-character reply starts {reply[:160]!r}")
             continue
-        st = got[0]
-        plan = {k: v for k, v in st.items() if k not in ("script", "verdict")}
-        if validate(plan) or not st.get("script") or not str(st.get("verdict", "")).startswith("Verdict:"):
-            print(f"  fastcraft: dropped a malformed story ({'; '.join(validate(plan)) or 'no script/verdict'})")
+        picked = _pick_title(plan)
+        if not picked:
+            print(f"  fastcraft: dropped, no usable title (listicle or twist in all hooks): {plan['title']}")
             continue
-        plan = _hide_twist(plan)
-        drafts.append(Draft(plan, keep_title(st["script"], plan["title"]), st["verdict"].strip(), topic=seed))
+        if 2 * len(rules.SHEET) - _lost(picked) < rules.PASS_SCORE:
+            print(f"  fastcraft: dropped, the plan alone can't reach {rules.PASS_SCORE}/24: {picked['title']}")
+            continue
+        drafts.append(Draft(picked, keep_title(script, picked["title"]), st["verdict"].strip(), topic=seed))
     return drafts
 
 
-def review(drafts: list[Draft], ask, rewrites: int = 1) -> list[Draft]:
+def review(drafts: list[Draft], ask, rewrites: int = 2) -> list[Draft]:
     """Judge drafts in groups, rewrite the failures in pairs, judge those again. Returns only PASS drafts."""
     if not drafts:
         return []
@@ -204,20 +251,25 @@ def review(drafts: list[Draft], ask, rewrites: int = 1) -> list[Draft]:
         for pair in _chunks(failing, REWRITE_GROUP):
             body = "\n\n".join(f"=== STORY {i} ===\nPROBLEMS:\n{_problems(d.report)}\nSCRIPT:\n{d.script}"
                                for i, d in enumerate(pair, 1))
-            new = items(ask(BATCH_REWRITE.format(lo_w=lo_w, hi_w=hi_w, banned=", ".join(rules.BANNED_PHRASES),
-                                                 stories=body), REWRITE_TOKENS))
-            by_id = {int(e.get("id", 0)): e.get("script", "") for e in new}
+            new = _scripts(ask(BATCH_REWRITE.format(lo_w=lo_w, hi_w=hi_w, banned=", ".join(rules.BANNED_PHRASES),
+                                                    hook_rules=HOOK_RULES, stories=body), REWRITE_TOKENS))
             for i, d in enumerate(pair, 1):
-                if by_id.get(i):
-                    d.script = keep_title(by_id[i], d.plan["title"])
+                if i not in new:
+                    continue
+                first = new[i].splitlines()[0].strip()
+                if first != d.plan["title"] and title_ok(first, d.plan) and d.report.sheet["hook"][0] != 2:
+                    d.plan = dict(d.plan, title=first)  # the hook was the problem: take the rewrite's new title
+                d.script = keep_title(new[i], d.plan["title"])
         _judge_all(failing, ask)
     for d in drafts:
         if d.report.verdict != "PASS":
-            print(f"  fastcraft held ({d.report.verdict}, {d.report.total}/24): {d.plan['title']}")
+            weak = [f"{k} {s}/2" for k, (s, _) in d.report.sheet.items() if s is not None and s < 2]
+            print(f"  fastcraft held ({d.report.verdict}, {d.report.total}/24): {d.plan['title']}"
+                  f" | weak: {', '.join(weak)} | must fix: {'; '.join(c.item for c in d.report.hard_fails) or 'none'}")
     return [d for d in drafts if d.report.verdict == "PASS"]
 
 
-def write_batch(channel: str, seeds: list[str], ask, host: dict, rewrites: int = 1) -> list[Draft]:
+def write_batch(channel: str, seeds: list[str], ask, host: dict, rewrites: int = 2) -> list[Draft]:
     """Write one story per seed, judge them in groups, rewrite the failures in pairs. Returns only PASS drafts."""
     return review(write_drafts(channel, seeds, ask, host), ask, rewrites)
 

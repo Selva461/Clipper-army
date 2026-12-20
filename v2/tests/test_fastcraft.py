@@ -12,8 +12,13 @@ PLAN = json.loads((FIX / "gary_after_plan.json").read_text(encoding="utf-8"))
 HOST = {"name": "Maya", "take": "warm"}
 
 
-def story(script=SCRIPT, **kw):
-    return {**PLAN, "script": script, "verdict": "Verdict: fair.", **kw}
+def written(script=SCRIPT, verdict="Verdict: fair.", **plan):
+    """A writer reply in the prompted two-part shape: plan JSON, then the plain-text script."""
+    return json.dumps({**PLAN, "verdict": verdict, **plan}) + "\n=== SCRIPT ===\n" + script
+
+
+def rewritten(*scripts):
+    return "".join(f"=== STORY {i} ===\n{s}\n" for i, s in enumerate(scripts, 1))
 
 
 def judged(ids, score):
@@ -35,7 +40,7 @@ class FakeAI:
 
 class WriteBatch(unittest.TestCase):
     def test_three_good_stories_take_one_write_each_and_one_judge(self):
-        one = json.dumps({"stories": [story()]})
+        one = written()
         ai = FakeAI(one, one, one, judged([1, 2, 3], 2))
         got = fastcraft.write_batch("Plot Twist Daily", ["a", "b", "c"], ai, HOST)
         self.assertEqual(len(got), 3)
@@ -43,40 +48,39 @@ class WriteBatch(unittest.TestCase):
         self.assertTrue(all(d.report.verdict == "PASS" for d in got))
 
     def test_failures_are_rewritten_together_in_one_call(self):
-        one = json.dumps({"stories": [story()]})
+        one = written()
         ai = FakeAI(one, one,
                     json.dumps({"stories": [json.loads(judged([1], 2))["stories"][0],
                                             json.loads(judged([2], 0))["stories"][0] | {"id": 2}]}),
-                    json.dumps({"stories": [{"id": 1, "script": SCRIPT}]}), judged([1], 2))
+                    rewritten(SCRIPT), judged([1], 2))
         got = fastcraft.write_batch("x", ["a", "b"], ai, HOST)
         self.assertEqual(len(ai.prompts), 5)
-        self.assertIn("=== STORY 1 ===", ai.prompts[3])
-        self.assertNotIn("=== STORY 2 ===", ai.prompts[3])
+        self.assertIn("=== STORY 1 ===\nPROBLEMS", ai.prompts[3])
+        self.assertNotIn("=== STORY 2 ===\nPROBLEMS", ai.prompts[3])
         self.assertEqual(len(got), 2)
 
     def test_story_the_judge_skipped_is_held(self):
-        one = json.dumps({"stories": [story()]})
-        ai = FakeAI(one, one, judged([1], 2), json.dumps({"stories": []}), judged([], 2))
+        one = written()
+        ai = FakeAI(one, one, judged([1], 2), "", judged([], 2), "", judged([], 2))
         got = fastcraft.write_batch("x", ["a", "b"], ai, HOST)
         self.assertEqual(len(got), 1)
 
     def test_malformed_story_is_dropped_without_a_judge_call(self):
-        bad = dict(story(), beats=[{"text": "x", "join": "and then", "kind": "setup"}])
-        ai = FakeAI(json.dumps({"stories": [bad]}), json.dumps({"stories": [story(verdict="no prefix")]}))
+        bad = written(beats=[{"text": "x", "join": "and then", "kind": "setup"}])
+        ai = FakeAI(bad, written(verdict="no prefix"))
         self.assertEqual(fastcraft.write_batch("x", ["a", "b"], ai, HOST), [])
         self.assertEqual(len(ai.prompts), 2)
 
     def test_every_call_fits_groq_free_8000_tokens_a_minute(self):
-        one = json.dumps({"stories": [story()]})
-        ai = FakeAI(one, one, one, judged([1, 2, 3], 0), json.dumps({"stories": []}), json.dumps({"stories": []}),
-                    judged([1, 2, 3], 0))
+        one = written()
+        ai = FakeAI(one, one, one, judged([1, 2, 3], 0), "", "", judged([1, 2, 3], 0), "", "", judged([1, 2, 3], 0))
         fastcraft.write_batch("Plot Twist Daily", ["a", "b", "c"], ai, HOST)
         for prompt, budget in zip(ai.prompts, ai.budgets):
             self.assertLess(len(prompt) / 3.5 + budget, 8000)  # ~3.5-4 characters per token in English
 
     def test_reworded_title_line_is_put_back(self):
         loose = "Gary Blocked My Driveway\n" + "\n".join(SCRIPT.splitlines()[1:])
-        ai = FakeAI(json.dumps({"stories": [story(script=loose)]}), judged([1], 2))
+        ai = FakeAI(written(script=loose), judged([1], 2))
         got = fastcraft.write_batch("x", ["a"], ai, HOST)
         self.assertEqual(got[0].script.splitlines()[0], PLAN["title"])
 
@@ -137,7 +141,7 @@ class BankRound(unittest.TestCase):
         self.tmp.cleanup()
 
     def test_written_story_survives_a_judge_failure_and_is_judged_first_next_run(self):
-        one = json.dumps({"stories": [story()]})
+        one = written()
         ai = FakeAI(one)
         ai.replies.append(Quota())  # judging hits the daily quota
 
@@ -156,8 +160,8 @@ class BankRound(unittest.TestCase):
         self.assertEqual(fastcraft.take("a")["topic"], "seed")
 
     def test_held_story_leaves_the_park(self):
-        one = json.dumps({"stories": [story()]})
-        ai = FakeAI(one, judged([1], 0), json.dumps({"stories": []}), judged([1], 0))
+        one = written()
+        ai = FakeAI(one, judged([1], 0), "", judged([1], 0), "", judged([1], 0))
         self.assertEqual(fastcraft.bank_round("a", 1, "x", ["seed"], ai, HOST), 0)
         self.assertEqual(fastcraft.parked("a"), [])
 
@@ -178,3 +182,42 @@ class Bank(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Titles(unittest.TestCase):
+    def test_listicle_and_tagged_titles_are_rejected(self):
+        for bad in ("5 Ways My Entitled Neighbour Tried to Steal My Garden – He Got Caught!",
+                    "3 things my landlord hid", "Here's how I beat my boss"):
+            self.assertFalse(fastcraft.title_ok(bad, PLAN), bad)
+        self.assertTrue(fastcraft.title_ok("My sister sold my car for $900 while I was at her wedding.", PLAN))
+
+    def test_listicle_title_is_swapped_for_a_story_hook(self):
+        hook = "My neighbour charged me $40 to park in my own driveway."
+        ai = FakeAI(written(title="5 Ways My Neighbour Stole My Driveway", alt_hooks=[hook]), judged([1], 2))
+        got = fastcraft.write_batch("x", ["a"], ai, HOST)
+        self.assertEqual(got[0].plan["title"], hook)
+        self.assertEqual(got[0].script.splitlines()[0], hook)
+
+    def test_only_listicle_titles_drop_the_story_before_judging(self):
+        ai = FakeAI(written(title="5 Ways My Neighbour Stole My Driveway", alt_hooks=[], hooks=["7 reasons I moved"]))
+        self.assertEqual(fastcraft.write_batch("x", ["a"], ai, HOST), [])
+        self.assertEqual(len(ai.prompts), 1)
+
+    def test_rewrite_can_replace_a_weak_hook(self):
+        new = "Gary blocked my driveway for 41 days, and his excuse was always five minutes."
+        body = "\n".join(SCRIPT.splitlines()[1:])
+        weak_hook = json.loads(judged([1], 1))
+        weak_hook["stories"][0]["scores"]["hook"]["score"] = 0
+        ai = FakeAI(written(), json.dumps(weak_hook), rewritten(new + "\n" + body), judged([1], 2))
+        got = fastcraft.write_batch("x", ["a"], ai, HOST)
+        self.assertEqual(got[0].plan["title"], new)
+        self.assertEqual(got[0].script.splitlines()[0], new)
+
+
+class PlanGate(unittest.TestCase):
+    def test_plan_that_cannot_reach_the_bar_is_dropped_before_judging(self):
+        flat = [{"text": "x", "join": "start", "kind": "setup"}] + \
+            [{"text": "y", "join": "start", "kind": "rise"} for _ in range(5)]
+        ai = FakeAI(written(beats=flat))
+        self.assertEqual(fastcraft.write_batch("x", ["a"], ai, HOST), [])
+        self.assertEqual(len(ai.prompts), 1)
