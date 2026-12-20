@@ -81,6 +81,24 @@ class WriteBatch(unittest.TestCase):
         self.assertEqual(got[0].script.splitlines()[0], PLAN["title"])
 
 
+class JudgePrompt(unittest.TestCase):
+    def test_batch_judge_prompt_shows_the_score_object_shape_for_every_item(self):
+        seen = []
+        d = fastcraft.Draft(PLAN, SCRIPT, "Verdict: x")
+        fastcraft._judge_all([d], lambda p, t: seen.append(p) or judged([1], 2))
+        for key in rules.SHEET:
+            self.assertIn(f'"{key}": {{"score": 0, "why":', seen[0])
+
+    def test_reply_in_the_prompted_shape_is_fully_scored(self):
+        seen = []
+        d = fastcraft.Draft(PLAN, SCRIPT, "Verdict: x")
+        fastcraft._judge_all([d], lambda p, t: seen.append(p) or judged([1], 2))
+        shape = json.loads(seen[0].split('"scores": ', 1)[1].rsplit(', "weakest_fix"', 1)[0])
+        answer = json.dumps({"stories": [{"id": 1, "scores": shape, "weakest_fix": "x"}]})
+        fastcraft._judge_all([d], lambda p, t: answer)
+        self.assertTrue(d.report.complete)
+
+
 class Items(unittest.TestCase):
     def test_cut_off_reply_keeps_complete_stories(self):
         full = json.dumps({"stories": [{"id": 1, "script": "a"}, {"id": 2, "script": "b"}]})

@@ -34,7 +34,7 @@ from storycraft.writer import PLAN_PROMPT, _problems
 V2 = Path(__file__).parent
 BANK = V2 / "data"
 WRITE_TOKENS = 4500   # one story's plan + script + verdict is ~2,300 tokens; gpt-oss also spends some on reasoning
-JUDGE_GROUP, JUDGE_TOKENS = 3, 2000      # 3 scripts in (~3,300 tokens) + scores out stays under 8,000
+JUDGE_GROUP, JUDGE_TOKENS = 3, 3000      # 3 scripts in (~3,300 tokens) + 36 scored items out stays under 8,000
 REWRITE_GROUP, REWRITE_TOKENS = 2, 3500  # 2 scripts in and 2 out
 PACE_WPM = (230, 300)  # Kokoro stays natural up to ~260-270 wpm after atempo; winners ran 260-335 (15 Dec study)
 
@@ -56,7 +56,8 @@ Reply with JSON only: {{"stories": [{{"angles": [...], "ending": "...", "final_t
 
 BATCH_JUDGE = """Score EACH story below separately, exactly as these instructions say for one story.
 {instructions}
-Reply with JSON only: {{"stories": [{{"id": 1, "scores": {{...}}, "weakest_fix": "..."}}]}}, one entry per story.
+Reply with JSON only, one entry per story, every item key in "scores", each score an object exactly like this:
+{{"stories": [{{"id": 1, "scores": {shape}, "weakest_fix": "the single most useful rewrite, one sentence"}}]}}
 
 {stories}"""
 
@@ -66,6 +67,11 @@ Never use: {banned}.
 Reply with JSON only: {{"stories": [{{"id": 1, "script": "the full new script"}}]}}, one entry per story.
 
 {stories}"""
+
+
+# The single-story judge prompt's reply shape is cut off with its "Reply with JSON only" line, so the batch prompt
+# spells it out: without it (17-20 Dec) models answered "hook": 2, parse_reply rejected every story, all PARTIAL.
+SCORE_SHAPE = json.dumps({k: {"score": 0, "why": "one short sentence"} for k in rules.SHEET})
 
 
 @dataclass
@@ -148,8 +154,8 @@ def _judge_group(drafts: list[Draft], ask) -> None:
         f"- {k}: {t}" for k, t in rules.SHEET.items())).replace("{{", "{").replace("}}", "}")
     body = "\n\n".join(f"=== STORY {i} ===\nTITLE: {d.plan['title']}\nSCRIPT:\n{d.script}"
                        for i, d in enumerate(drafts, 1))
-    by_id = {int(e.get("id", 0)): e for e in items(ask(BATCH_JUDGE.format(instructions=one, stories=body),
-                                                         JUDGE_TOKENS))}
+    reply = ask(BATCH_JUDGE.format(instructions=one, stories=body, shape=SCORE_SHAPE), JUDGE_TOKENS)
+    by_id = {int(e.get("id", 0)): e for e in items(reply)}
     for i, d in enumerate(drafts, 1):
         d.wpm = pace(d.script)
         text = check_script(d.script, title=d.plan["title"], wpm=d.wpm,
@@ -158,6 +164,7 @@ def _judge_group(drafts: list[Draft], ask) -> None:
             judged, fix = parse_reply(json.dumps(by_id[i]))
         except (KeyError, ValueError) as e:  # the judge skipped or mangled this story: it can't pass unjudged
             judged, fix = [], f"judge gave no valid scores ({e})"
+            print(f"  fastcraft: judge reply unusable for story {i} ({e}); reply starts {reply[:300]!r}")
         d.report = build(text, check_plan(d.plan), judged, weakest_fix=fix)
 
 
@@ -294,24 +301,31 @@ def bank_round(ch: str, want: int, channel: str, topics: list[str], ask, host: d
     return len(passed)
 
 
-def fill(ch: str, n: int, batch: int = 3) -> int:
-    """Bank n PASS stories for channel a or b. Laptop only (needs the v2 venv and .env keys).
-    Stops cleanly when every model's daily quota is spent; written stories stay parked for the next run."""
-    from core import QuotaSpent, llm
+def brief(ch: str) -> tuple[str, dict, list[str]]:
+    """(channel description for the writer, host, topic seeds) for channel a or b; already-used plots are named so
+    the model doesn't repeat them."""
     from v3 import HOSTS, TOPICS, load
     host = HOSTS[ch]
     name = {"a": "Plot Twist Daily (everyday drama)", "b": "Peak Stream (revenge and rule loopholes)"}[ch]
     used = [d["title"] for d in load(f"v3_{ch}.json", [])] + \
         [json.loads(p.read_text(encoding="utf-8"))["title"] for p in bank_dir(ch).glob("*.json")]
-    ask = lambda p, tokens: re.sub(r"^\s*(?:#+\s*)?\*\*(.+?)\*\*\s*$", r"\1",
-                                   llm("", p, max_tokens=tokens, raw=True), flags=re.M)
     channel = (f"{name}. Narrator is {'female' if host['sex'] == 'f' else 'male'}. "
                f"Don't repeat these plots: {'; '.join(used[-15:]) or 'none'}")
+    return channel, host, TOPICS[ch]
+
+
+def fill(ch: str, n: int, batch: int = 3) -> int:
+    """Bank n PASS stories for channel a or b. Laptop only (needs the v2 venv and .env keys).
+    Stops cleanly when every model's daily quota is spent; written stories stay parked for the next run."""
+    from core import QuotaSpent, llm
+    ask = lambda p, tokens: re.sub(r"^\s*(?:#+\s*)?\*\*(.+?)\*\*\s*$", r"\1",
+                                   llm("", p, max_tokens=tokens, raw=True), flags=re.M)
+    channel, host, topics = brief(ch)
     got, rounds = 0, 0
     while got < n and rounds < 2 * n + 1:  # bounded: free models can keep failing all day
         rounds += 1
         try:
-            got += bank_round(ch, min(batch, n - got), channel, TOPICS[ch], ask, host)
+            got += bank_round(ch, min(batch, n - got), channel, topics, ask, host)
         except QuotaSpent as e:
             print(f"  fastcraft: stopping, {str(e)[:300]}. {len(parked(ch))} written stories are kept for the next run.")
             break
