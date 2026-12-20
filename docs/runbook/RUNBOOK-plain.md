@@ -1,0 +1,158 @@
+# Clipper Army: how we do everything (plain version)
+
+Version 1.0, 20 Dec 2026. This is the version for Avles to read and check. Claude follows a more detailed twin
+(`RUNBOOK-machine.md`) with the exact commands and file names. Both say the same thing. If you change a step here,
+Claude changes it in both.
+
+## 1. The ground rules
+
+- **Claude follows these steps every time.** No making it up as it goes. A step only changes when you say so.
+- **If a step is missing,** Claude first checks what we already researched. If it's still unknown, it studies how the
+  best creators do it (the outliers, not the average), copies the method and fits it to our setup, then writes the new
+  step into both versions and tells you.
+- **Your newest message always wins.** Then the hard limits below. Then this runbook. Then old notes.
+- **Hard limits nobody breaks:** nothing that can get a channel banned (no other people's clips, music or footage, no
+  fake engagement, no copy-paste videos), nothing illegal, nudity means skip, no paid services or card details, keys
+  stay in the .env file, no phone or remote-control apps, no war videos except on Emperors at War.
+- **Go crazy, with a stop line.** Every new idea aims high, has a clear "if it does worse than X by day Y, we kill it"
+  line, and we run several at once.
+
+## 2. What we have
+
+| Channel | What it posts | Status |
+|---|---|---|
+| Plot Twist Daily | Everyday drama stories, about 3 minutes, using the new storytelling rules | Test group until 24 Dec |
+| Peak Stream | Revenge and "was I wrong" stories | Control group until 24 Dec (left unchanged to compare) |
+| ChatClipIt | Group-chat drama Shorts and stories | Instagram profile still has the "unoriginal" flag |
+| Emperors at War | History battles, facts only | Posting since 20 Dec; you OK each video first |
+
+Everything runs on the laptop in `C:\clipper-army\v2`. One program (the "factory") does all the steps and keeps one
+record book of every video. The dashboard "My Channels" (Desktop shortcut) shows it all and never needs a refresh.
+
+## 3. Every day, automatically
+
+1. Every 30 minutes while the laptop is on (and right after you log in), the factory runs once.
+2. It writes new stories, turns them into videos, checks them, and schedules YouTube uploads **3 days ahead**, so
+   YouTube keeps posting even when the laptop is off. Instagram and Facebook wait until the laptop is back on.
+3. It collects the numbers for each video at 1 day, 3 days and 7 days.
+4. Before Claude does any posting work, it checks the dashboard first: is there 3 days of videos queued, is anything
+   stuck, has any login expired. It fixes the real cause, not a quick patch.
+
+## 4. Finding ideas
+
+- Stories are written by our own AI writer, never copied from Reddit.
+- 70% of new stories copy the *ingredients* of our best-performing videos (setting, kind of twist, kind of villain).
+  30% are wild new ideas. We never re-post or re-cut the same story.
+- Every story's ingredients are logged, and the same combination can't repeat within 30 stories or across channels.
+  This matters because YouTube refuses to pay channels whose stories "only differ on the surface".
+- Each channel has its own voice, background style and title style, so they don't look like a copy-paste network.
+- When you ask for a reel script by hand, Claude uses your 2-stage method: a data pack first (5 angles, 5 hooks, 3
+  key points), stop and show you, then the final script with 2 backup hooks and none of the banned robot words.
+
+## 5. Writing a 3-minute story Short
+
+1. The writer decides the **ending and the final twist first**, then plans the beats, then writes.
+2. **The title is the first spoken line.** It has a number, a person and a strange fact, and never gives away the twist.
+   Example: "My neighbor parked across my driveway for 41 days. On day 42, I found out why."
+3. The story is about 2:35-3:00 long, one complete story, told as scenes with real details and short dialogue.
+4. Shape: we take sides in the first 20 seconds, a twist by 25 seconds, a new question around a minute, a second twist,
+   the lowest moment about two-thirds in, the hero wins by something **they** did earlier (never luck), the villain gets
+   exactly what he deserved (not more), and it ends on a punchline that calls back to the start. Then it stops. No
+   moral, no "part 2", no question.
+5. An AI judge scores each story on 12 points (0-2 each). 18 out of 24 or more, with no zero, goes in the queue. Lower
+   gets rewritten twice at most, then dropped.
+6. The score measures craft, not views. Only real numbers tell us what works.
+
+## 6. Long videos and Emperors at War
+
+- **Long videos (20-35 min)** are where the money is. Each one is a single complete story, not a playlist.
+- It opens on the most intense scene, then "to understand why, let's go back...". 8-12 named chapters. A slower voice
+  (150-170 words a minute). It ends by calling back to the opening.
+- Peak Stream: 25-32 min drama with a different voice for each character. Plot Twist Daily: 25-35 min first-person story.
+  Emperors: 18-25 min per battle, with animated maps and old paintings. ChatClipIt: no long videos.
+- Every long video must be a different kind of story (YouTube stopped paying for "same situation, same outcome").
+- At most 1 long video per channel per day, a full story-style description, and auto-dubbing turned on.
+- **Emperors facts:** every number, name and date must come from a source listed in the description. Where old sources
+  disagree, the video says so. No legends presented as fact, no gore, no modern politics. You OK each video.
+
+## 7. Voice, pictures and the finished video
+
+- Voice: Kokoro (free, on the laptop). Each channel has its own voice. Shorts are fast but natural; long videos slower.
+- Instagram gets the "AI" label on every Reel automatically, because Instagram requires it for AI voices.
+- Backgrounds must be fun to watch **with the sound off**, changing every 2-3 seconds.
+- Only footage we're allowed to use: Pexels, Pixabay, our own recordings, free 3D models, public-domain paintings,
+  maps and our own animations. Never other people's Minecraft parkour or GTA footage.
+- Story look: cartoon style, comic as backup. Every story Short opens with our title card, which is also its cover.
+- Captions: one word at a time, inside the safe area, names properly capitalised.
+- Before anything is queued, a checker looks at length, picture, sound level and blank frames. If it fails, the video
+  is held with a reason and the cause gets fixed. We never lower the bar to let it through.
+- Any brand-new style or format: Claude makes 1-3 samples and shows you before switching a channel to it.
+
+## 8. Posting
+
+- **YouTube:** 2 Shorts a day per story channel at fixed US-evening times, plus at most 1 long video. Never the same video
+  on two of our channels. Each Short links to the channel's newest long video.
+- **New: title and thumbnail testing.** For every long video, Claude prepares 3 titles and 3 thumbnails. YouTube's own
+  "Test & compare" tool (in Studio, on a computer) shows them to different viewers and keeps the one people watch
+  longest. It takes a few days to 2 weeks and doesn't work for Shorts or through the API, so it's set in Studio.
+- **New: thumbnails.** In a big July 2026 study of 500 breakout videos, most top thumbnails had a face. For us that means
+  a cartoon character face with a clear emotion (or one bold object for Emperors), a bright subject on a dark
+  background, and at most 5 words that add to the title.
+- **Instagram:** Reels up to 3 minutes, max 5 hashtags, AI label on, no "comment for part 2". Meta sometimes says
+  "processing failed" but posts anyway, so the system keeps checking. ChatClipIt: only original posts for 30 days, then
+  you press Review.
+- **Facebook:** Reels on each channel's Page.
+
+## 9. Measuring
+
+- At 1 day, 3 days and 7 days, for every video.
+- For Shorts, two numbers only YouTube Studio shows: **"Shown in feed"** (did YouTube show it?) and **"Stayed to watch"**
+  (did people stay? aim for 70%+). If it wasn't shown, the problem is the channel, not the video. If it was shown but
+  people swiped, the opening is the problem.
+- For long videos: how many are still watching at 30 seconds, the average watch time (stop line 25%), and the dips.
+- **New: reading the retention graph.** A drop early = the opening didn't match the title. A dip in the middle = that
+  part was boring, so we cut that kind of beat in future stories. A bump = people rewatched (great, or confusing). A
+  slow slide is normal, so we add a new question every 20-30 seconds. Fixes go into the *next* videos; we never
+  re-upload the same one.
+- You get a short report every 3 days and a weekly summary.
+
+## 10. Learning and bets
+
+- Before each new experiment: what we're betting on, the target, the stop line, and the day we judge it.
+- Default stop line: under 30% watched, or nothing above our usual views after about 10 posts or 3 days. Killed the same
+  day, lesson written down, next idea started.
+- After about 20 measured videos per channel, the system learns which ingredients hold people and makes more of them.
+- Running now: Plot Twist Daily vs Peak Stream (judged 24 Dec), the long-video lane, the Emperors launch.
+
+## 11. New channels, logins and fixing problems
+
+- **New channel:** pick a different, high-ceiling idea, give it its own name, voice, look and avatar (you make
+  illustrated avatars in Gemini), you create the account, Claude connects it and shows samples first, then 1 a day.
+- **Logins:** YouTube logins expire every 7 days until you press "Publish" on the Google app (fill in the Branding page
+  first). Custom thumbnails need the channel phone-verified (youtube.com/verify). Instagram/Facebook share one token in
+  .env; if it expires, you redo the token steps.
+- **When something breaks,** Claude looks it up in the machine runbook's fix table (for example: a login expired, a
+  daily upload limit hit, Meta "processing failed", stories coming out too short) and fixes the cause.
+- **Code changes:** backup first, smallest complete fix, tested, no shortcuts.
+
+## 12. Money
+
+- From 1 Feb 2027, YouTube pays new channels after 1,000 subscribers plus either 8,000 hours of long-video watch time in
+  a year or 20 million Shorts views in 90 days. That's why long videos matter most.
+- Accept YouTube's new terms by 31 Jan 2027; check status around 20-25 Jan.
+- When it gets close: AdSense in your PAN name, the W-8BEN tax form (15% on US earnings), bank wire.
+- No one can promise views or money. The plan is to test fast and keep what the numbers prove.
+
+## Waiting on you (20 Dec)
+
+1. Press **Publish** on the Google app (after filling in Branding), so logins stop expiring.
+2. Sign YouTube in again with Analytics allowed, so we can read retention.
+3. Phone-verify Emperors at War at youtube.com/verify (custom thumbnails).
+4. Your verdict on the Cannae long-video sample.
+5. Turn on auto-dubbing in YouTube Studio.
+
+## What changed
+
+| Date | Version | Change |
+|---|---|---|
+| 20 Dec 2026 | 1.0 | First version, from all research so far, plus 3 new steps: title/thumbnail testing, thumbnail recipe, reading the retention graph |

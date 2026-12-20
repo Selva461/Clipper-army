@@ -1,0 +1,460 @@
+# Clipper Army master runbook: machine version
+
+Version 1.0, 20 Dec 2026. Owner: Avles. Readers: Claude sessions, project threads, any coding agent.
+Plain-English twin: `docs/runbook/RUNBOOK-plain.md` (same steps, same numbers, written for Avles to check).
+
+---
+
+## R0. How to use this runbook (read first, every session)
+
+R0.1 **This runbook is the process.** Every create / script / voice / render / check / post / measure / learn step
+follows the step here. Do not improvise a step that exists here, and do not "improve" a step silently.
+(STANDING, Avles 20 Dec 2026.)
+
+R0.2 **Precedence**, highest first:
+1. Avles's newest message in the current thread (his words beat everything below it).
+2. Hard limits (R1.1). Nothing overrides them, including Avles's "go crazy" rule.
+3. This runbook.
+4. Project memory `/channel_private/` notes and research docs (`docs/research/`). They feed the runbook; where they
+   disagree with it, the runbook wins until the runbook is changed.
+5. Your own judgment.
+
+R0.3 **Unknown step procedure** (when a task needs a step that is not written here):
+1. Search this runbook, then memory (`memory_list /channel_private/ include_preview`), then repo `docs/research/`,
+   then the research handbook. Reuse what is already known. Never re-research a settled fact.
+2. If still unknown: research how the best creators do it. Rule from `bold-bets-rule.md`: study outliers (10x+
+   their own channel median), not averages. Prefer official pages (YouTube Help, Meta docs) for rules.
+3. Copy the method, adapt it to our system, tag every claim VERIFIED / UNVERIFIED / MODELLED / DECIDED.
+4. Do the task with the new step.
+5. Add the step to BOTH runbook versions (same PR), add a line to R22 change log, save the finding to memory
+   (summary) and repo `docs/research/` (full doc).
+
+R0.4 **Changing the runbook.** Only Avles changes a step, or a step is added via R0.3. Every change: edit both
+versions, bump the version, add a change-log line (date, what, why, who). A step marked PROPOSED is not in force
+until Avles says yes; a step marked CURRENT is in force.
+
+R0.5 **Tags:** VERIFIED = official page or our own measured data. UNVERIFIED = third-party/single source.
+MODELLED = our maths. DECIDED = Avles's choice. CURRENT = in force now. PROPOSED = not yet approved.
+
+R0.6 **Before you change more than 2 files**: re-read `AGENTS.md` / `CLAUDE.md` (project quality rule).
+
+---
+
+## R1. Hard limits and standing rules
+
+### R1.1 Hard limits (never broken, by anyone)
+- Nothing that risks a ban/strike: no reused/others' content, no copyright music or footage, no fake engagement,
+  no spam, no mass-identical uploads. One terminated channel bars the owner from every channel (VERIFIED, YT).
+- Nothing illegal. No race-bait or humiliation-by-race shock (DECIDED 20 Dec).
+- Nudity: skip the item. A blur is never enough. Hard-R slur rejects the item; other slurs masked + bleeped.
+- No paid services, no card details. Keys only in `C:\clipper-army\.env`. Never print, log or ask Avles to paste a key.
+- No phone/remote-access apps (Tailscale, ntfy, Telegram...). GitHub is allowed ONLY for code backup and docs.
+- Never overwrite working code: back up first into `C:\clipper-army\backups\_backup_<date><letter>\`; never paste
+  an older copy over a newer file.
+- No war content outside the Emperors at War history channel; topics must work worldwide (DECIDED 15 Dec).
+
+### R1.2 Standing decisions (in force until Avles changes them)
+| Rule | Source |
+|---|---|
+| Go crazy: pick the highest-ceiling option, run 3-5 bets in parallel, each with a kill line; never fall back to a "safe" version | bold-bets-rule.md, 17 Dec |
+| /sharpen or /in-your-own-words from Avles = act immediately, craziest option for every [your call] | 17 Dec |
+| Avles's ideas are inputs: judge, merge, replace, or open a new account; don't replace a working channel blindly | 15 Dec |
+| Rebuild on good system design; fix root causes, never stack patches | 17 Dec |
+| Answer from existing research first; save findings to memory + repo docs/research + laptop docs/research | 15 Dec |
+| Research in saved chunks so a usage-limit stop loses nothing | 15 Dec |
+| Code: Karpathy guidelines + Ponytail + no stubs/TODOs + never weaken tests (AGENTS.md) | 29 Nov, 10 Dec |
+| Proper capitals on all on-screen text (names right, rest sentence case) | 30 Nov |
+| Story backgrounds must be watchable muted on their own | 17 Dec |
+| Reddit-style title card is the thumbnail/cover of every story Short/Reel | 17 Dec |
+| 3D/animated story house style = cartoon look, comic as backup; code-drawn flat icons/cartoons rejected | 3, 17, 20 Dec |
+| Panel/dashboard never needs a manual refresh | 30 Nov |
+| Storage: do nothing until `C:\clipper-army` (excl. .venv) passes 15-20 GB; cleanup plan is draft only | 30 Nov |
+| Emperors at War: facts only; Avles OKs before posting (channels.json `needs_ok: true`) | 16 Dec |
+| Every reel script Avles asks for by hand uses his 2-stage method (R4.6) | 15 Dec |
+
+---
+
+## R2. System map (where everything is)
+
+### R2.1 Machines
+- **Laptop** (Windows, `RANJJAN-M1QNLOSS`), root `C:\clipper-army`. Mostly off overnight; Avles at it after 11 PM IST.
+  The laptop thread "Build a new clip posting setup" OWNS laptop code. Other threads send laptop work there
+  (via the coordinator) instead of editing the laptop themselves.
+- **Cloud sessions**: can't reach youtube.com pages, Wikimedia, Hugging Face. Use the laptop's built-in browser for
+  reading YouTube pages (transcript panel in the UI, videos played MUTED).
+- **Repo** `Selva461/Clipper-army`: docs (research, runbook) via PRs into `main`; laptop code backup branch
+  `laptop-backup` pushed by the laptop task (laptop git authed as Selva461).
+
+### R2.2 Laptop layout (CURRENT)
+| Path | What |
+|---|---|
+| `v2\` | Story system. Run commands from here with `..\.venv\Scripts\python.exe` |
+| `v2\factory\` | The factory: `python -m factory tick|status|ok|hold|login|budget|install-task` |
+| `v2\factory\channels.json` | All per-channel numbers (slots UTC, buffer, policy, AI limits). Change numbers here, not in code |
+| `v2\data\ledger.db` | SQLite ledger: videos, posts, metrics, retention, bets, genes, events, tokens. Single source of truth |
+| `v2\data\factory.log`, `factory.console.log` | Run logs (console log = scheduled pythonw runs) |
+| `v2\data\bank_<a|b>\` (+ `_unjudged`, `not_rendered`) | Written stories waiting to render |
+| `v2\data\yt_story.json`, `yt_story_b.json`, `yt_chatclipit.json`, `yt_emperors.json` | YouTube logins |
+| `v2\fastcraft.py`, `v2\v3.py`, `v2\storycraft\` | Writer, renderer, checker |
+| `v2\work\emperors\inbox\` | Drop folder for Emperors episodes |
+| `v2\dashboard\` | "My Channels" dashboard, http://127.0.0.1:8765 (Desktop shortcut) |
+| `docs\research\`, `docs\runbook\` | Laptop copies of research and this runbook |
+| `docs\posting-process.md` | Older posting process note (superseded by R10-R12 of this runbook) |
+| `backups\` | All backups |
+| `clipper\` | Old v1 stream-clip app (left running untouched; v1 rules in R1.1 still apply to it) |
+| `.env` | Keys: Gemini, Groq, `IG_ACCESS_TOKEN_STORY`, Pixabay, `LOGIN_HINT_<CHANNEL>` |
+
+### R2.3 Channels (CURRENT, 20 Dec)
+| Key | Name | Account email | Content | Platforms |
+|---|---|---|---|---|
+| `story` | Plot Twist Daily (PTD) | plottwistdaily16 | Everyday drama, first person; TEST arm (playbook stories) | YT, IG, FB |
+| `story_b` | Peak Stream | peakstream27 | Revenge / "was I wrong"; CONTROL arm until 24 Dec | YT, IG, FB |
+| `chatclipit` | ChatClipIt | main account | Group-chat drama Shorts, stories; IG profile has "Unoriginal" flag | YT, IG, FB |
+| `emperors` | Emperors at War (@EmperorsAtWarHQ, UC1VfaeGRTQf-yOWHpTO3V2g) | Worldhistory0007 | History battles, facts only, needs_ok | YT, IG, FB |
+
+### R2.4 Pipeline states (ledger)
+`idea → scripted → gated → voiced → rendered → checked → queued → scheduled/posted → live → measured(24h/72h/7d) → scored`.
+`failed` after 3 tries that are the item's fault. Outages, quota and account problems never use up an item's tries
+(`factory/blame.py`).
+
+---
+
+## R3. Daily operating loop (CURRENT)
+
+R3.1 The Windows task runs `python -m factory tick` at log-on and every 30 min (StartWhenAvailable catches up missed
+runs). One tick order: import new folders → check → YouTube (keep 3 days scheduled ahead) → Instagram (one step per
+Reel) → Facebook → write (fastcraft bank within AI budget) → render → import/check → collect numbers → health.
+A lease stops two ticks overlapping.
+
+R3.2 Each Claude session that touches posting starts with:
+1. `cd C:\clipper-army\v2` → `..\.venv\Scripts\python.exe -m factory status`.
+2. Read: buffer days per channel (target ≥3), held videos + reasons, failed posts, sign-in ages, AI budget.
+3. Fix anything red using R19 (recovery). Root cause, not patch.
+4. Only then do the task you were asked.
+
+R3.3 Laptop off = YouTube keeps posting from the 3-day scheduled buffer; Instagram/Facebook pause until it's back.
+
+R3.4 Never run a second posting path (old 9 AM task, `ClipperArmyDaily`, `post.py` loops). `install-task` disables
+every other task with "clipper" in its name. `post.py` is manual-only.
+
+---
+
+## R4. Ideas and premises
+
+R4.1 **Story Shorts (PTD, Peak Stream, ChatClipIt).** Premise sources, in order:
+1. Our own retention winners (top 20% by % watched): new stories with the same "genes" (setting, twist type,
+   villain type), never re-cuts or variations of the same story (DECIDED 1 Dec: no reused variations).
+2. Outlier patterns from `story-shorts-viral-research.md`: universal settings (neighbors, family, work, weddings,
+   money, inheritance, school), a number + person + strange fact.
+3. 30% wild cards: premises unlike anything we've posted (evolution rule: 70% children of top 20% + 30% wild).
+4. Never scrape Reddit (blocked + not ours). Stories are written original by our writer.
+
+R4.2 **Variation log (anti-spam, mandatory).** Every story stores setting, villain type, twist type (R5.6 toolkit),
+outcome type. The writer must not reuse the same (setting, twist, outcome) triple within the last 30 stories of that
+channel, and no two channels may share a premise. Reason: YT YPP "narrated stories with only superficial
+differences" and July 2026 "same situation, same outcome" (VERIFIED).
+
+R4.3 **Channel lanes must look different:** different voice, background family, caption look, title style per
+channel (VERIFIED spam-network risk).
+
+R4.4 **Emperors at War:** pick battles with a clear underdog/turn, exact numbers, and public-domain imagery.
+Series parts allowed (one empire/war per series). Topic must have ≥2 reliable sources (R6.3).
+
+R4.5 **New channels**: see R15.
+
+R4.6 **Avles's hand-asked reel scripts** (2-stage method, @ajaydhisone): ask niche/topic/length/audience if missing →
+DATA PACK (5 viral angles, 5 hook patterns with why + 5-10 word fill, exactly 3 core points) → STOP and show →
+FINAL SCRIPT (hook <2 s, 3 points in order, one mid rhetorical question, contractions, sentences <12 words, no
+facts outside the 3 points) + 2 alternate hooks. Banned words (all scripts): delve, furthermore, moreover, in
+conclusion, unlock, game-changer, revolutionize, elevate, embark, tapestry, landscape, crucial, pivotal,
+in today's digital age. For automated 3-min stories the method is merged (3 beats, sentences mostly <15 words);
+its 25 s / 12-word limits do not apply.
+
+---
+
+## R5. Scripting a story Short (CURRENT)
+
+R5.1 **Tooling.** `python v2/fastcraft.py bank a|b N` writes N stories into `v2/data/bank_<ch>/` (factory's write stage
+does this automatically to `bank_target` in channels.json). 1 story per write call (~4.5K tokens), judge 3 per call,
+rewrite 2 per call, 2 rewrite rounds. Groq first, Gemini second (`channels.json ai.order`).
+Peak Stream (control arm) keeps the old `story.py` writer until the 24 Dec verdict.
+
+R5.2 **Order of writing** (storycraft/playbook): ending + final twist FIRST → beat plan (therefore/but joins, plants
+listed) → script → text checks → AI judge → rewrite weak items → bank.
+
+R5.3 **Spec** (PTD test format, playbook):
+- One complete story, 155-180 s spoken (policy min 140 s, cap 176-180 s). ~750-850 words.
+- Line 1 = the title, spoken word for word: number + person + strange fact; hides the last twist.
+- Scenes with time/place/objects/dialogue, not summary. First person, past tense; present tense for big moments.
+- 2-3 named characters max. A catchphrase to call back.
+- Ends on a callback punchline, then hard stop. No moral, no question, no "Part 2", no "follow for more".
+
+R5.4 **Beat sheet (3-min Short)**: 0-3 s title line | 3-20 s hero & villain by actions + first plant | 20-30 s twist 1
+(the obvious fix fails) | 30-60 s hero acts, cost rises, plant 2 | 50-70 s re-hook (new question) | 70-100 s twist 2
+recontextualises | 100-125 s lowest point (~65%) | 125-150 s payoff by hero's own earlier action | 150-170 s equal
+justice + reward | last 3-5 s callback punchline, stop.
+
+R5.5 **The 12 rules** (check each): 1 therefore/but never "and then"; 2 ending first; 3 hook = concrete question not a
+label; 4 sides taken by actions in 20 s; 5 stakes rise in steps with numbers; 6 two falls, lowest ~60-70%; 7 every twist
+planted earlier; 8 luck may cause trouble, never rescue; 9 a turn every 20-30 s; 10 scenes not summary; 11 equal
+justice then callback punchline; 12 understandable worldwide (explain local terms in 4 words or swap: "neighborhood
+committee" not just "HOA").
+
+R5.6 **Twist toolkit** (rotate, log in variation log): hidden role | hidden motive | reversal (hero blamed) | plant pays
+off | ironic justice (villain's own rule) | wholesome turn (villain had a kind reason, no punishment).
+
+R5.7 **Score sheet** (judge, 0-2 each, ship ≥18/24 AND no item at 0): title line concrete & hides twist | therefore/but |
+sides by actions in 20 s | stakes ≥3 steps | ≥2 planted twists | turn every 30 s | two falls, low ~60-70% | hero
+escapes by own action | justice = crime | callback punchline + stop | scenes not summary | worldwide.
+Verdicts: PASS → bank; REWRITE (<18) → rewrite round (max 2) → still <18 → drop, log reason; PARTIAL/malformed → re-ask
+once, then drop.
+
+R5.8 **Title rules**: no listicles ("5 ways"), no twist leaks (`title_ok` guard), ≤45 chars for Shorts where possible
+(PROPOSED from critique-merge; currently a target not a gate), proper capitals.
+
+R5.9 **Honest framing**: the score measures craft, not views. Views are decided by R13 data.
+
+---
+
+## R6. Long-form and Emperors scripting
+
+R6.1 **Long-form lane (CURRENT spec, relayed to laptop 20 Dec; Avles's verdict on the Cannae sample pending).**
+Common: ONE complete story per video (no multi-story sets, no sleep compilations); cold open = the peak scene in the
+first 45-90 s, then an explicit rewind line ("To understand why, go back…"); 8-12 named chapters (history 12-16) as
+description timestamps; 150-170 wpm (NOT the Shorts pace); a new twist or question every 2-3 min; ending = callback
+to the cold open + one-line moral, or next-part tease (history); every video a different premise AND arc.
+| Channel | Length | Format | Title pattern |
+|---|---|---|---|
+| Peak Stream | 25-32 min | Multi-voice dialogue drama, one Kokoro voice per character, minimal narrator | `[Villain] [did X] — Unaware/Until [reveal]` (vary arcs) |
+| PTD | 25-35 min | First-person, other characters voiced in dialogue | `My [Relative] [Did X] And Texted, "[Q]" — I Replied, "[Q]"` |
+| Emperors | 18-25 min per battle; one 60-90 min full doc per finished series | Animated maps + PD paintings, series parts | `[Side] Mocked/Ignored [X] — Until [Y]`; `They Found [N] [Thing]…` |
+| ChatClipIt | none | Shorts only | - |
+Max 1 long video/day/channel. Description: 600+ char blurb (names, place, stakes) + chapters + 10 specific tags.
+Turn on auto-dubbing (Studio; manual for Avles if no API).
+
+R6.2 **Don't copy the humiliation-reveal template every time** (YT July 2026 "emotionally manipulative formulas"):
+alternate arcs (revenge, mystery, wholesome, redemption, comedy of errors).
+
+R6.3 **Emperors fact rules (CURRENT):**
+1. (Source list added 20 Dec.) Every number, name, date and place in narration/caption/description must trace to a source listed in the
+   description (prefer academic/encyclopedic: Britannica, Livius.org, primary ancient authors via Perseus/Lacus Curtius).
+2. Where ancient sources disagree (troop numbers), say so in one line ("Ancient writers claim…; modern historians
+   estimate…"). Never present a legend as fact.
+3. No modern politics, no glorifying atrocity, no gore detail.
+4. Video lands in the ledger as `held` (`needs_ok`); post only after `python -m factory ok <id>` on Avles's OK.
+   (He pre-OK'd the 11 episodes + 16-min video on 20 Dec.)
+5. Captions/descriptions top quality, facts only (DECIDED 16 Dec).
+
+---
+
+## R7. Voice
+
+R7.1 Kokoro TTS (Apache, free, local GPU). Pin the version and check the model file SHA-256 (its HF account was hijacked
+Nov 2026). Model files live in `v2\models`.
+R7.2 Pace: Shorts 225-290 wpm; `v3.tempo_for(raw)` uses 1.5x if the story fits, else slows to ≥1.15x (~225 wpm) to reach
+155 s, cap 176 s. Natural ceiling ~250-270 wpm (above it sounds robotic). Long-form 150-170 wpm (e.g. bm_george 0.95 ≈151).
+R7.3 One voice per channel (different from every other channel). Long-form drama: one voice per character.
+R7.4 IG: every Reel with Kokoro voice is posted with `is_ai_generated=true` (VERIFIED requirement since 2 Dec 2026).
+YT: AI disclosure optional for TTS fiction; tick "altered/synthetic" for realistic AI actors/voices in long-form.
+
+---
+
+## R8. Visuals and backgrounds
+
+R8.1 **Watchable muted** test (STANDING): a muted viewer must stay for the visuals alone. Cut/change every 2-3 s
+(Shorts), 3-5 s (long-form scenes).
+R8.2 **Allowed sources only**: Pexels, Pixabay (key in .env), our own recorded gameplay (incl. our own Minecraft), CC0
+models (Quaternius, Kenney, KayKit, Poly Haven), public-domain archival/paintings, Natural Earth maps, code-rendered
+graphics. **Banned**: others' Minecraft parkour, GTA footage (non-commercial), Google Earth Studio, any clip we did not
+make or license. Steep OK muted (our recording).
+R8.3 House styles: story 3D/animated = cartoon look, comic backup (DECIDED 17 Dec). Emperors = animated maps with date
+badge + PD paintings with slow pan. Code-drawn flat icons/cartoons are rejected (do not make).
+R8.4 Animation quality: follow `docs/research/animation-principles-2026-12-17.md` (Disney's 12 as render checks + 8 phone
+rules).
+R8.5 Title card: our own-brand Reddit-style title card is the first frame and the cover/thumbnail of every story
+Short/Reel (STANDING 17 Dec). (Critique-merge PROPOSED: own-brand card, not a fake Reddit UI.)
+R8.6 Captions: word-by-word, synced, inside safe zone x 65-888, y 288-1248 (1080x1920). Proper capitals.
+ChatClipIt group-chat: chat UI under half the frame + motion underneath (IG "text montage" not-monetisable rule).
+
+---
+
+## R9. Render, export and pre-post checks
+
+R9.1 Export spec: 1080x1920 (long-form 1920x1080), 30 fps, H.264 High, closed GOP 15, BT.709, AAC 48 kHz, `+faststart`.
+YT 1080p ≈8 Mbps. Audio −14 LUFS integrated, −1 dBTP peak, music 18-24 dB under voice. Music only from YT Audio Library
+or our own synthesized score.
+R9.2 Rendering: `v3.render_stories(ch, stories)` from the bank; no AI calls inside render. `factory/media.py` checks every
+file against spec and makes ONE spec encode if needed.
+R9.3 Pre-post gate (automatic, in tick): storycraft `precheck` (script_check + plan_check + video_check: length,
+format, black frames, sound starts at 0, LUFS) → report verdict. Policy from channels.json (`min_s`, `max_s`,
+`needs_ok`). Anything failing → `held` with reason; fix the cause, never lower the gate.
+R9.4 Safety gate: nudity → skip; slur rules (R1.1); copyright words in speech → hold.
+R9.5 Sample before scale: any NEW format/look is rendered as 1-3 samples, shown to Avles (file attached), and only
+then switched on for a channel. Exception: /sharpen and /in-your-own-words tasks (act now, show after).
+
+---
+
+## R10. Posting on YouTube (CURRENT)
+
+R10.1 Factory keeps 3 days of uploads scheduled ahead per channel (`publishAt`), slots in channels.json (UTC):
+PTD 23:00, 02:00 | Peak 23:30, 02:30 | ChatClipIt 00:00, 03:00 | Emperors 14:00 (episodes 7:30 PM IST). = 2 Shorts/day
+per story channel (17 Dec test volume). Long-form max 1/day/channel on top.
+R10.2 Limits: API videos.insert = own bucket, 100 uploads/day per project (VERIFIED). Channel cap ~10 uploads/day
+(observed). `max_uploads_24h` in channels.json.
+R10.3 Upload fields: title (R5.8 / R6.1), description (Shorts: empty or one line; long: R6.1 blurb), not made for kids,
+category Entertainment (Emperors: Education; added 20 Dec, confirm the factory sets it), Shorts → set "Related video" to that channel's newest long video once
+it exists (YT calls it the best Shorts→long bridge, VERIFIED). Custom thumbnail for long-form (needs phone-verified
+channel).
+R10.4 One post per (video, platform) is a ledger primary key. Never upload the same video to two of our channels.
+R10.5 **Title/thumbnail test (new step, researched 20 Dec, VERIFIED YT Help 16391400):** every long-form video gets
+YouTube Studio "Test & compare": up to 3 titles and/or thumbnails, winner chosen by watch-time share, runs a few days
+to 2 weeks; not for Shorts, made-for-kids, age-restricted or private; needs advanced features; desktop Studio only, no
+API. So: the factory writes 3 title options + 3 thumbnails into the video folder; Avles (or a laptop session in the
+built-in browser) sets the test in Studio. Don't edit title/thumbnail during a test (it stops it). Log the winner as
+a gene.
+R10.6 **Thumbnail recipe for long-form (new step, researched 20 Dec):** vidIQ July 2026 study of 500 breakout videos:
+faces in 69-80% of top thumbnails; text median 5 words, 28% none; high contrast is baseline only (UNVERIFIED third-party).
+For our faceless channels: a character face from our own cartoon/comic style showing clear emotion, OR one bold object
+(Emperors: map/army shape), bright subject on darker background, ≤5 words that add to the title (never repeat it),
+avoid YouTube red/white/black. Test 3 versions via R10.5.
+
+---
+
+## R11. Posting on Instagram (CURRENT)
+
+R11.1 One user token `IG_ACCESS_TOKEN_STORY` covers all 4 IG accounts + FB Pages (Page tokens derived, never expire).
+Old ChatClipIt IG long-lived token expires 27 Jan 2027 (reminder 20 Jan).
+R11.2 Steps, one per tick (`factory/instagram.py`): create container (`is_ai_generated=true`, trial Reel where enabled)
+→ send → poll status → publish when FINISHED. ProcessingFailedError on Reels > ~30-45 s is a Meta bug since mid-Nov
+2026; keep polling, many still finish. Only Meta's own ERROR status allows a new container. Outages don't use tries.
+R11.3 Rules: Reels ≤3 min (longer not recommended to non-followers; skip very long videos), max 5 hashtags, no
+"comment PART 2" bait, AI label always on. Limits: read `content_publishing_limit` (50-100/24h, Meta pages disagree).
+R11.4 ChatClipIt "Unoriginal" profile: post only originals; 30 rolling days original; check Account Status weekly;
+press Review only after ~2 weeks of clean originals (Avles presses it). Trial Reels: after a real refusal rest 7 days.
+R11.5 Sends-per-reach is IG's top signal for non-followers (VERIFIED Mosseri): end lines/titles that people want to send.
+
+## R12. Posting on Facebook (CURRENT since 20 Dec)
+R12.1 FB Reels per channel Page via the derived Page token (needs `pages_manage_posts` on the token). Same video
+as YT/IG for that channel only. 1/day/channel unless channels.json says otherwise.
+
+---
+
+## R13. Measuring
+
+R13.1 Snapshots per video at 24 h, 72 h, 7 d (ledger `metrics`, true age stored in `hours`). Laptop-off late numbers
+fill only the window the video is in.
+R13.2 **Read for every Short (Studio-only, not in the API):** Shown in feed, Stayed to watch (target ≥70%), % viewed.
+API has views, engagedViews, AVD, avg % viewed. Until a Studio reader exists, a laptop session reads Studio in the
+built-in browser (Avles signed in) once per 72 h report.
+R13.3 **Long-form**: intro = % still watching at 30 s (VERIFIED definition, YT Help 9314415); key moments (top moments,
+spikes, dips) show only for videos ≥60 s with ≥100 views. AVD target ≥25% (kill line), CTR ≥5% good (3D test bar).
+R13.4 **Retention diagnosis (new step, from YT Help 9314415):**
+| Graph shows | Means | Action in the next videos (never re-upload the same video) |
+|---|---|---|
+| Low intro (big drop before 30 s) | Title/thumbnail promise ≠ opening | Open on the exact thing the title promises; start mid-motion |
+| Early top moment late in video | Best part buried | Move that kind of beat earlier (cold open) |
+| Spike | Rewatched/shared, or confusing | Check which: if confusing, simplify that beat type |
+| Dip | Skipped / lost interest | Find the beat type at that second; cut or replace it in future scripts |
+| Gradual decline | Normal | Add re-hooks every 20-30 s (Shorts) / 2-3 min (long) |
+| Shorts: low "Shown in feed" vs views | Distribution problem (not the video) | Check channel health/originality, not the script |
+| Shorts: shown but low "Stayed to watch" | First 1-2 s lose people | Change hook pattern / first frame |
+R13.5 Map drop seconds to beats: the ledger holds the beat plan + word timings, so a drop at second X = beat Y. Log it.
+R13.6 Report cadence: 72 h report per test, 7-day summary, per channel and platform. Plain words, numbers, one next step.
+
+## R14. Learning loop and bets
+
+R14.1 **Bet card before every new swing** (bold-bets rule): bet name, channel, ceiling target (views/retention/money),
+kill line, data source, start date, judge date. Store in ledger `bets` + memory.
+R14.2 **Default kill line**: <30% watched, OR no post above our channel median after ~10 posts / 3 days. Long-form: after
+5 videos or 7 days, AVD <25% or no video beats the channel's Shorts median. Emperors: <100 views in 72 h on a 20-min
+video → swap visual bet before killing topic. IG trial lab: reach <100 after 10.
+R14.3 Kill the same day the line is hit; log the lesson (memory + `docs/research/`); start the next crazy bet. Never
+fall back to a safer version.
+R14.4 Genes: every video tagged (hook pattern, twist type, setting, length, wpm, voice, background family, title
+pattern, thumbnail). After ≥20 measured videos per channel, fit genes vs % watched (`storycraft/calibrate.py`); next
+batch = 70% children of the top 20% + 30% wild. Kill the learner if no +10 pt % watched lift after 60 videos.
+R14.5 **Active tests (20 Dec):** PTD test vs Peak Stream control, judge 24 Dec (win = beats control on views AND % watched;
+kill <30% watched or none above median; win → all story channels switch). Long-form lane (kill per R14.2). Emperors launch.
+R14.6 Running 3-5 bets at once is the default. Candidate next bets (critique-merge): B1 Studio eyes, B2 manual vs API
+upload control, B3 45-60 s cartoon/chat burner at ~200 wpm, B4 local LLM on laptop GPU, B5 Avles's own voice ×10 (needs
+his yes); 3D "how machines work" channel; "same building" anthology; wholesome-twist IG.
+
+## R15. Launching a new channel
+1. Pick the idea by the bold-bets rule (outlier ceiling, why others don't do it) from `faceless-niches-research.md`
+   / research; must be a different format/look from every existing channel (spam-network rule).
+2. Write the bet card (R14.1) and identity kit: name, voice, visual style, caption look, title style, About text.
+3. Avles creates the Google account + YT channel (and IG/FB if wanted); adds the email as OAuth Test user (until the
+   app is published). Profile images: Pinterest-style illustrated character avatars (Avles makes them in Gemini);
+   code-drawn icons rejected.
+4. `python -m factory login <channel>` (LOGIN_HINT in .env), add the channel to channels.json, 1-3 samples → Avles verdict.
+5. Ramp: 1/day → 2/day after the channel's first 1k views. Add channels one at a time.
+
+## R16. Accounts, tokens, logins
+| Item | Rule / fix |
+|---|---|
+| Google OAuth app "ChatClipIt Poster" | In Testing = 7-day token expiry. Fix once: fill Branding page → Publish to "In production" (no review under 100 users). Avles does it |
+| YT login broken/expired | `python -m factory login <channel>`; pick "Use another account" if it lands on ChatClipIt. Must include Analytics scope (needed for retention) |
+| YT custom thumbnails refused | Channel not phone-verified: Avles verifies at youtube.com/verify signed in as that channel |
+| IG/FB token | `IG_ACCESS_TOKEN_STORY` in .env (Graph Explorer → needed permissions incl. pages_manage_posts → generate → extend → .env). Any session-expired error → tell Avles to repeat |
+| Keys | Only in .env; never ask Avles to paste a key in chat |
+
+## R17. Changing code
+1. Read AGENTS.md (R0.6). Laptop code changes go through the laptop thread.
+2. Back up every file you change into `backups\_backup_<date><letter>\`.
+3. Smallest complete change, root cause; test that reproduces a bug first; run only the changed tests.
+4. No stubs, TODOs, mocked logic, empty catches; never weaken tests.
+5. Cloud-side code goes into the repo via PR (assign Selva461). Laptop task pushes backups to `laptop-backup`.
+
+## R18. Research and saving it
+1. Check existing research first (R0.3). Research outliers, official pages for rules.
+2. Save: summary → memory file (one per subject, <4 KB) + index pointer; full doc → repo `docs/research/<topic>-<date>.md`
+   via PR; copy → laptop `C:\clipper-army\docs\research\` when online; update the research handbook section.
+3. Work in chunks; save each chunk before the next (usage limits reset every 5 h).
+
+## R19. Recovery (symptom → cause → fix)
+| Symptom | Likely cause | Fix |
+|---|---|---|
+| Nothing posts, buffer <3 days | Task not running / laptop off / lease stuck | `schtasks /query` for the factory task; run `factory tick` by hand; read factory.console.log |
+| YT 401/403 | Login expired (Testing app) or Analytics scope missing | R16 login; push Avles to publish the OAuth app |
+| YT quotaExceeded / uploadLimitExceeded | Daily cap | Nothing: blame.py rests channel to reset; never retry in a loop |
+| 0 views on YT Shorts | Undiagnosed: read Shown in feed first (R13.4) | Distribution → originality/health; swipe → hook |
+| IG ProcessingFailedError | Meta bug on longer Reels | Keep polling container; publish if FINISHED; check file meets spec |
+| IG "Unoriginal" | Reused/template content | R11.4 |
+| FB can't post | Token lacks pages_manage_posts | Avles regenerates token with it (R16) |
+| AI writer returns 0 banked | Quota (Groq 8K TPM/100 RPD; Gemini quota), malformed JSON, judge shape lost | `factory budget`; check logs for 429/finish reason; fix prompt shape, never loop |
+| Gemini replies cut short | Thinking tokens count toward maxOutputTokens | thinking low + bigger budget (already in core.llm) |
+| Stories too short (<140 s) | Tempo too high | v3.tempo_for slows to ≥1.15x |
+| Video held "file still writing" | ffprobe failed once | Auto-retries 3 ticks; then inspect |
+| Two systems posting | Old tasks enabled | `factory install-task` (disables others) |
+| Dashboard stale | Must never need refresh | Bug: fix the dashboard, don't tell Avles to refresh |
+| Disk >15 GB | Storage rule | Remind Avles; no auto-delete |
+
+## R20. Talking to Avles
+Strict honest teacher, one next step at a time, flag anything unverified, concise (he's often on mobile), lead with the
+result, times in IST, never promise views or money. He's only at the laptop after 11 PM IST. Show samples as files, not
+mockups. Keep threads lean on tokens.
+
+## R21. Money milestones
+- YPP from 1 Feb 2027: 1k subs + 8,000 public long-form hours/365 d OR 20M engaged Shorts views/90 d; Shorts ad revenue
+  needs 10M/90 d. Accept new terms by 31 Jan 2027. Check status 20-25 Jan; apply same day only if old bar met.
+- Long-form is the money engine (RPM ~$2-4 story, MODELLED); Shorts are ads for the long videos.
+- When YPP gets close: AdSense (name = PAN), W-8BEN with PAN (15% on US earnings), bank wire, $100 threshold.
+- Fastest cash outside YT: clipping campaigns, digital products, services (video-to-money-map).
+
+## R22. Open items (20 Dec) and change log
+Open, waiting on Avles: publish OAuth app; YT re-login with Analytics; phone-verify Emperors (thumbnails); verdict on
+Cannae long-form sample and v3 samples; Emperors IG confirmation; auto-dubbing on in Studio.
+Open, Claude: Studio reader (Shown in feed); engagedViews in factory; single-story long videos for PTD/Peak; stop very
+long ChatClipIt items going to IG; Related-video links; Test & compare titles/thumbnails written per long video.
+
+| Date | Version | Change | Who |
+|---|---|---|---|
+| 20 Dec 2026 | 1.0 | First runbook built from all research to date + 3 new steps (R10.5 Test & compare, R10.6 thumbnails, R13.4 retention diagnosis) | Claude, asked by Avles |
+
+## Sources
+Memory: bold-bets-rule, system-design, storytelling-playbook, story-shorts-viral-research, long-form-outliers,
+video-to-money-map, critique-merge, pipeline-speed-and-animation, faceless-niches-research, MEMORY.md.
+Repo: docs/research/* (handbook, playbook, system design, long-form outliers, critique merge, animation), v2/factory/README.md,
+AGENTS.md. New 20 Dec: [YT Help: A/B test titles & thumbnails](https://support.google.com/youtube/answer/16391400),
+[YT Help: key moments for audience retention](https://support.google.com/youtube/answer/9314415),
+[vidIQ thumbnail study, July 2026](https://vidiq.com/research/youtube-thumbnail-study/).
