@@ -1,6 +1,6 @@
 # Clipper Army master runbook: machine version
 
-Version 1.1, 21 Dec 2026. Owner: Avles. Readers: Claude sessions, project threads, any coding agent.
+Version 1.2, 21 Dec 2026. Owner: Avles. Readers: Claude sessions, project threads, any coding agent.
 Plain-English twin: `docs/runbook/RUNBOOK-plain.md` (same steps, same numbers, written for Avles to check).
 
 ---
@@ -219,16 +219,16 @@ R5.9 **Honest framing**: the score measures craft, not views. Views are decided 
 
 ## R6. Long-form and Emperors scripting
 
-R6.1 **Long-form lane (CURRENT spec, relayed to laptop 20 Dec; Avles's verdict on the Cannae sample pending).**
+R6.1 **Long-form lane (CURRENT, v1.2 21 Dec).** LENGTH RULE (Avles 21 Dec): match normal animated-video lengths, never 20-40 min. Stories 8-12 min, Emperors battles 10-15 min (laptop research: docs/research/animated-video-lengths-2026-12-21.md). The 20 Dec outlier study's 22-35 min finding is overruled.
 Common: ONE complete story per video (no multi-story sets, no sleep compilations); cold open = the peak scene in the
-first 45-90 s, then an explicit rewind line ("To understand why, go back…"); 8-12 named chapters (history 12-16) as
+first 20-45 s, then an explicit rewind line ("To understand why, go back…"); 5-8 named chapters as
 description timestamps; 150-170 wpm (NOT the Shorts pace); a new twist or question every 2-3 min; ending = callback
 to the cold open + one-line moral, or next-part tease (history); every video a different premise AND arc.
 | Channel | Length | Format | Title pattern |
 |---|---|---|---|
-| Peak Stream | 25-32 min | Multi-voice dialogue drama, one Kokoro voice per character, minimal narrator | `[Villain] [did X] — Unaware/Until [reveal]` (vary arcs) |
-| PTD | 25-35 min | First-person, other characters voiced in dialogue | `My [Relative] [Did X] And Texted, "[Q]" — I Replied, "[Q]"` |
-| Emperors | 18-25 min per battle; one 60-90 min full doc per finished series | Animated maps + PD paintings, series parts | `[Side] Mocked/Ignored [X] — Until [Y]`; `They Found [N] [Thing]…` |
+| Peak Stream | 8-12 min | Multi-voice dialogue drama, one Kokoro voice per character, minimal narrator | `[Villain] [did X] — Unaware/Until [reveal]` (vary arcs) |
+| PTD | 8-12 min | First-person, other characters voiced in dialogue | `My [Relative] [Did X] And Texted, "[Q]" — I Replied, "[Q]"` |
+| Emperors | 10-15 min per battle (no 60-90 min full docs) | Animated maps + PD paintings, series parts | `[Side] Mocked/Ignored [X] — Until [Y]`; `They Found [N] [Thing]…` |
 | ChatClipIt | none | Shorts only | - |
 Max 1 long video/day/channel. Description: 600+ char blurb (names, place, stakes) + chapters + 10 specific tags.
 Turn on auto-dubbing (Studio; manual for Avles if no API).
@@ -434,7 +434,7 @@ R13.6 Report cadence: 72 h report per test, 7-day summary, per channel and platf
 R14.1 **Bet card before every new swing** (bold-bets rule): bet name, channel, ceiling target (views/retention/money),
 kill line, data source, start date, judge date. Store in ledger `bets` + memory.
 R14.2 **Default kill line**: <30% watched, OR no post above our channel median after ~10 posts / 3 days. Long-form: after
-5 videos or 7 days, AVD <25% or no video beats the channel's Shorts median. Emperors: <100 views in 72 h on a 20-min
+5 videos or 7 days, AVD <25% or no video beats the channel's Shorts median. Emperors: <100 views in 72 h on a long
 video → swap visual bet before killing topic. IG trial lab: reach <100 after 10.
 R14.3 Kill the same day the line is hit; log the lesson (memory + `docs/research/`); start the next crazy bet. Never
 fall back to a safer version.
@@ -518,6 +518,7 @@ long ChatClipIt items going to IG; Related-video links; Test & compare titles/th
 
 | Date | Version | Change | Who |
 |---|---|---|---|
+| 21 Dec 2026 | 1.2 | Long-form shortened (Avles): stories 8-12 min, Emperors 10-15 min per battle, no 60-90 min docs; cold open 20-45 s, 5-8 chapters | Laptop thread + Claude, asked by Avles |
 | 21 Dec 2026 | 1.1 | Audience changed to the whole world (Avles /sharpen): new R12A (global English, auto-dubbing, own Kokoro dubs, translated titles, Meta AI translations, 3-window posting plan, world measurement, bets W1-W3) | Claude, asked by Avles |
 | 20 Dec 2026 | 1.0 | First runbook built from all research to date + 3 new steps (R10.5 Test & compare, R10.6 thumbnails, R13.4 retention diagnosis) | Claude, asked by Avles |
 

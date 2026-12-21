@@ -1,6 +1,6 @@
 # Clipper Army: how we do everything (plain version)
 
-Version 1.1, 21 Dec 2026. This is the version for Avles to read and check. Claude follows a more detailed twin
+Version 1.2, 21 Dec 2026. This is the version for Avles to read and check. Claude follows a more detailed twin
 (`RUNBOOK-machine.md`) with the exact commands and file names. Both say the same thing. If you change a step here,
 Claude changes it in both.
 
@@ -65,11 +65,11 @@ record book of every video. The dashboard "My Channels" (Desktop shortcut) shows
 
 ## 6. Long videos and Emperors at War
 
-- **Long videos (20-35 min)** are where the money is. Each one is a single complete story, not a playlist.
-- It opens on the most intense scene, then "to understand why, let's go back...". 8-12 named chapters. A slower voice
+- **Long videos (8-12 min, like normal animated videos; you said 20-40 min is too long)** are where the money is. Each one is a single complete story, not a playlist.
+- It opens on the most intense scene, then "to understand why, let's go back...". 5-8 named chapters. A slower voice
   (150-170 words a minute). It ends by calling back to the opening.
-- Peak Stream: 25-32 min drama with a different voice for each character. Plot Twist Daily: 25-35 min first-person story.
-  Emperors: 18-25 min per battle, with animated maps and old paintings. ChatClipIt: no long videos.
+- Peak Stream: 8-12 min drama with a different voice for each character. Plot Twist Daily: 8-12 min first-person story.
+  Emperors: 10-15 min per battle, with animated maps and old paintings. ChatClipIt: no long videos.
 - Every long video must be a different kind of story (YouTube stopped paying for "same situation, same outcome").
 - At most 1 long video per channel per day, a full story-style description, and auto-dubbing turned on.
 - **Emperors facts:** every number, name and date must come from a source listed in the description. Where old sources
@@ -169,5 +169,6 @@ You changed the target from the US to the whole world. This is how every channel
 
 | Date | Version | Change |
 |---|---|---|
+| 21 Dec 2026 | 1.2 | Long videos shortened: stories 8-12 min, Emperors 10-15 min per battle |
 | 21 Dec 2026 | 1.1 | Target is now the whole world: new section 8b |
 | 20 Dec 2026 | 1.0 | First version, from all research so far, plus 3 new steps: title/thumbnail testing, thumbnail recipe, reading the retention graph |
