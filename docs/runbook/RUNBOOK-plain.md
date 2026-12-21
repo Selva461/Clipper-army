@@ -1,6 +1,6 @@
 # Clipper Army: how we do everything (plain version)
 
-Version 1.2, 21 Dec 2026. This is the version for Avles to read and check. Claude follows a more detailed twin
+Version 1.3, 21 Dec 2026. This is the version for Avles to read and check. Claude follows a more detailed twin
 (`RUNBOOK-machine.md`) with the exact commands and file names. Both say the same thing. If you change a step here,
 Claude changes it in both.
 
@@ -42,7 +42,7 @@ record book of every video. The dashboard "My Channels" (Desktop shortcut) shows
 
 - Stories are written by our own AI writer, never copied from Reddit.
 - 70% of new stories copy the *ingredients* of our best-performing videos (setting, kind of twist, kind of villain).
-  30% are wild new ideas. We never re-post or re-cut the same story.
+  30% are wild new ideas. We never re-post or re-cut the same story, except proven winners (section 10b).
 - Every story's ingredients are logged, and the same combination can't repeat within 30 stories or across channels.
   This matters because YouTube refuses to pay channels whose stories "only differ on the surface".
 - Each channel has its own voice, background style and title style, so they don't look like a copy-paste network.
@@ -138,6 +138,19 @@ You changed the target from the US to the whole world. This is how every channel
 - After about 20 measured videos per channel, the system learns which ingredients hold people and makes more of them.
 - Running now: Plot Twist Daily vs Peak Stream (judged 24 Dec), the long-video lane, the Emperors launch.
 
+## 10b. Winner re-run (new, 21 Dec)
+
+When one of our videos gets popular, we post it again on the same channel with real changes, like Cadel and Mia do with their own skits.
+
+- **Only our own videos**, never other people's footage, and only on the same channel.
+- **When:** after 3 days the video has 3x the channel's usual views and people watched it at least as long as usual.
+- **Each repost changes at least 3 things:** a new opening, new hook text, a new title and caption, different music, a re-edit or new background. The story stays the same.
+- **Never tricks** like speeding it up, flipping it or cropping it to fool YouTube. YouTube bans that as spam.
+- **How many:** 3 reposts, at least a week apart. Reposts stay under a fifth of a channel's videos. More only if the numbers hold.
+- **Stop at once** if YouTube or Instagram shows any warning, if two reposts in a row get under half the original's views, or if the channel's other videos start dropping.
+- **No Butter.** Its many-accounts, "bypass shadowbans" and proxy approach is exactly what YouTube's spam rules ban.
+- No reposts on ChatClipIt's Instagram while its "unoriginal" flag is on.
+
 ## 11. New channels, logins and fixing problems
 
 - **New channel:** pick a different, high-ceiling idea, give it its own name, voice, look and avatar (you make
@@ -169,6 +182,7 @@ You changed the target from the US to the whole world. This is how every channel
 
 | Date | Version | Change |
 |---|---|---|
+| 21 Dec 2026 | 1.3 | New section 10b: Winner re-run |
 | 21 Dec 2026 | 1.2 | Long videos shortened: stories 8-12 min, Emperors 10-15 min per battle |
 | 21 Dec 2026 | 1.1 | Target is now the whole world: new section 8b |
 | 20 Dec 2026 | 1.0 | First version, from all research so far, plus 3 new steps: title/thumbnail testing, thumbnail recipe, reading the retention graph |

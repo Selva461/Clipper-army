@@ -1,6 +1,6 @@
 # Clipper Army master runbook: machine version
 
-Version 1.2, 21 Dec 2026. Owner: Avles. Readers: Claude sessions, project threads, any coding agent.
+Version 1.3, 21 Dec 2026. Owner: Avles. Readers: Claude sessions, project threads, any coding agent.
 Plain-English twin: `docs/runbook/RUNBOOK-plain.md` (same steps, same numbers, written for Avles to check).
 
 ---
@@ -144,7 +144,7 @@ every other task with "clipper" in its name. `post.py` is manual-only.
 
 R4.1 **Story Shorts (PTD, Peak Stream, ChatClipIt).** Premise sources, in order:
 1. Our own retention winners (top 20% by % watched): new stories with the same "genes" (setting, twist type,
-   villain type), never re-cuts or variations of the same story (DECIDED 1 Dec: no reused variations).
+   villain type), never re-cuts or variations of the same story, EXCEPT proven winners via R14A Winner re-run (Avles 21 Dec).
 2. Outlier patterns from `story-shorts-viral-research.md`: universal settings (neighbors, family, work, weddings,
    money, inheritance, school), a number + person + strange fact.
 3. 30% wild cards: premises unlike anything we've posted (evolution rule: 70% children of top 20% + 30% wild).
@@ -447,6 +447,35 @@ R14.6 Running 3-5 bets at once is the default. Candidate next bets (critique-mer
 upload control, B3 45-60 s cartoon/chat burner at ~200 wpm, B4 local LLM on laptop GPU, B5 Avles's own voice ×10 (needs
 his yes); 3D "how machines work" channel; "same building" anthology; wholesome-twist IG.
 
+## R14A. Winner re-run (CURRENT, Avles 21 Dec 2026)
+
+Re-post a proven winner on the same channel with real changes, the way Cadel and Mia re-post their own skits. Full analysis:
+`docs/research/winner-rerun-2026-12-21.md`. YT spam policy: "posting a few variations of a video is ok", flooding with
+repetitive content is not, and technical tricks "designed to bypass abuse detection" are banned (VERIFIED 21 Dec).
+
+R14A.1 **Only our own original videos.** Never other people's footage, never stream clips. Shorts/Reels only.
+R14A.2 **Trigger** (checked by the 72 h snapshot): views ≥3x the channel's median AND % watched (Stayed to watch for Shorts)
+at or above the channel median. Mark the video `winner` in the ledger.
+R14A.3 **Same channel only.** Never to another of our channels, never via Butter or any multi-account/proxy tool. Original
+stays live.
+R14A.4 **Every re-run changes at least 3 of these** (substantive, not cosmetic): new opening 2-3 s (re-cut or re-voiced
+first line), new on-screen hook text angle, new title and caption angle, different music bed, re-edited structure (new cold
+open / beat order), new background footage. The story itself stays.
+**Banned changes** (detection evasion = spam policy): speed-up/pitch shift, mirror/flip, crop/zoom to dodge matching, heavy
+filters, noise overlays, metadata-only changes.
+R14A.5 **Dose:** start with 3 re-runs per winner, at least 7 days apart, never 2 re-runs of the same video in one day.
+Re-runs ≤20% of a channel's uploads in any 30 days (our cap, MODELLED, so the channel never looks like one template).
+Scale to more re-runs only if R14A.7 shows each held up.
+R14A.6 **Instagram/Facebook:** same rules; Instagram only recommends the original among identical items, so the R14A.4
+changes are mandatory. No re-runs on ChatClipIt IG while its "Unoriginal" flag stands.
+R14A.7 **Measure each re-run** (24 h/72 h): views vs the original's 72 h views, % watched, shares; channel median of
+non-re-run videos. Log which change set (hook, title, music...) won: these are genes for R14.4.
+R14A.8 **Kill** (stop all re-runs on that channel the same day): any reused/inauthentic/spam/recommendation warning in
+Studio or IG Account Status; two re-runs in a row under 50% of the original's 72 h views; the channel's non-re-run median
+drops >30% vs the 14 days before re-runs began; comments calling out reposts.
+R14A.9 **Keep sources:** a `winner` keeps its script, voice, background and project files (exempt from any storage cleanup)
+so re-runs can be re-made properly.
+
 ## R15. Launching a new channel
 1. Pick the idea by the bold-bets rule (outlier ceiling, why others don't do it) from `faceless-niches-research.md`
    / research; must be a different format/look from every existing channel (spam-network rule).
@@ -518,6 +547,7 @@ long ChatClipIt items going to IG; Related-video links; Test & compare titles/th
 
 | Date | Version | Change | Who |
 |---|---|---|---|
+| 21 Dec 2026 | 1.3 | New R14A Winner re-run (Avles's Cadel and Mia method, judged vs YT/IG policy; Butter rejected); R4.1 exception | Claude, asked by Avles |
 | 21 Dec 2026 | 1.2 | Long-form shortened (Avles): stories 8-12 min, Emperors 10-15 min per battle, no 60-90 min docs; cold open 20-45 s, 5-8 chapters | Laptop thread + Claude, asked by Avles |
 | 21 Dec 2026 | 1.1 | Audience changed to the whole world (Avles /sharpen): new R12A (global English, auto-dubbing, own Kokoro dubs, translated titles, Meta AI translations, 3-window posting plan, world measurement, bets W1-W3) | Claude, asked by Avles |
 | 20 Dec 2026 | 1.0 | First runbook built from all research to date + 3 new steps (R10.5 Test & compare, R10.6 thumbnails, R13.4 retention diagnosis) | Claude, asked by Avles |
