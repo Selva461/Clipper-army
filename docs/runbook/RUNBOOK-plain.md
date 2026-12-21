@@ -1,6 +1,6 @@
 # Clipper Army: how we do everything (plain version)
 
-Version 1.0, 20 Dec 2026. This is the version for Avles to read and check. Claude follows a more detailed twin
+Version 1.1, 21 Dec 2026. This is the version for Avles to read and check. Claude follows a more detailed twin
 (`RUNBOOK-machine.md`) with the exact commands and file names. Both say the same thing. If you change a step here,
 Claude changes it in both.
 
@@ -90,7 +90,7 @@ record book of every video. The dashboard "My Channels" (Desktop shortcut) shows
 
 ## 8. Posting
 
-- **YouTube:** 2 Shorts a day per story channel at fixed US-evening times, plus at most 1 long video. Never the same video
+- **YouTube:** 2 Shorts a day per story channel, spread over Asia, Europe and Americas evenings (section 8b), plus at most 1 long video. Never the same video
   on two of our channels. Each Short links to the channel's newest long video.
 - **New: title and thumbnail testing.** For every long video, Claude prepares 3 titles and 3 thumbnails. YouTube's own
   "Test & compare" tool (in Studio, on a computer) shows them to different viewers and keeps the one people watch
@@ -102,6 +102,20 @@ record book of every video. The dashboard "My Channels" (Desktop shortcut) shows
   "processing failed" but posts anyway, so the system keeps checking. ChatClipIt: only original posts for 30 days, then
   you press Review.
 - **Facebook:** Reels on each channel's Page.
+
+## 8b. Reaching the whole world (new, 21 Dec)
+
+You changed the target from the US to the whole world. This is how every channel now reaches it:
+
+- **Stories written for everyone.** Still in English, but plain English with no slang and no US-only things (like HOAs or Thanksgiving) unless explained. Character names come from many cultures.
+- **YouTube dubbing on.** YouTube can dub our videos into 20 languages for free (Spanish, Portuguese, Hindi, Indonesian, Arabic, French and more). You or Claude switch it on once per channel in Studio. Our long videos qualify. Our fast Shorts may be "too fast to dub", so we test slower ones.
+- **Our own dubs for winners.** For our best videos, Claude makes Spanish, Portuguese or Hindi voice tracks with our free voice and adds them in Studio. Viewers hear their own language automatically.
+- **Translated titles and descriptions** on every YouTube upload, in 10 languages, so people see the title in their language.
+- **Instagram and Facebook** have free "Meta AI translations" for Reels. We switch it on where we can.
+- **Posting times cover three evenings:** Asia (about 7 PM India), Europe and the Americas. Each channel posts in two different ones. Plot Twist Daily and Peak Stream switch after the 24 Dec test so the test stays fair.
+- **What we measure:** top countries and which audio language people watched in.
+- **Honest money note:** a view from India pays much less than a view from the US, but every country's views and hours count toward YouTube paying us. More countries = faster to that line.
+- **New bets:** dubbing slower Shorts, our own dubs on the top 3 videos per channel, and later maybe a channel written in Spanish, Portuguese or Hindi (you'd create that account).
 
 ## 9. Measuring
 
@@ -155,4 +169,5 @@ record book of every video. The dashboard "My Channels" (Desktop shortcut) shows
 
 | Date | Version | Change |
 |---|---|---|
+| 21 Dec 2026 | 1.1 | Target is now the whole world: new section 8b |
 | 20 Dec 2026 | 1.0 | First version, from all research so far, plus 3 new steps: title/thumbnail testing, thumbnail recipe, reading the retention graph |

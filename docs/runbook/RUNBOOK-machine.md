@@ -1,6 +1,6 @@
 # Clipper Army master runbook: machine version
 
-Version 1.0, 20 Dec 2026. Owner: Avles. Readers: Claude sessions, project threads, any coding agent.
+Version 1.1, 21 Dec 2026. Owner: Avles. Readers: Claude sessions, project threads, any coding agent.
 Plain-English twin: `docs/runbook/RUNBOOK-plain.md` (same steps, same numbers, written for Avles to check).
 
 ---
@@ -71,6 +71,7 @@ R0.6 **Before you change more than 2 files**: re-read `AGENTS.md` / `CLAUDE.md` 
 | Storage: do nothing until `C:\clipper-army` (excl. .venv) passes 15-20 GB; cleanup plan is draft only | 30 Nov |
 | Emperors at War: facts only; Avles OKs before posting (channels.json `needs_ok: true`) | 16 Dec |
 | Every reel script Avles asks for by hand uses his 2-stage method (R4.6) | 15 Dec |
+| **Audience = the whole world, not US-first** (replaces "US/high-paying preferred"). Every channel follows R12A | 21 Dec |
 
 ---
 
@@ -297,8 +298,8 @@ then switched on for a channel. Exception: /sharpen and /in-your-own-words tasks
 ## R10. Posting on YouTube (CURRENT)
 
 R10.1 Factory keeps 3 days of uploads scheduled ahead per channel (`publishAt`), slots in channels.json (UTC):
-PTD 23:00, 02:00 | Peak 23:30, 02:30 | ChatClipIt 00:00, 03:00 | Emperors 14:00 (episodes 7:30 PM IST). = 2 Shorts/day
-per story channel (17 Dec test volume). Long-form max 1/day/channel on top.
+see R12A.6 for the worldwide slot plan (current US-evening slots: PTD 23:00, 02:00 | Peak 23:30, 02:30 | ChatClipIt
+00:00, 03:00 | Emperors 14:00). = 2 Shorts/day per story channel (17 Dec test volume). Long-form max 1/day/channel on top.
 R10.2 Limits: API videos.insert = own bucket, 100 uploads/day per project (VERIFIED). Channel cap ~10 uploads/day
 (observed). `max_uploads_24h` in channels.json.
 R10.3 Upload fields: title (R5.8 / R6.1), description (Shorts: empty or one line; long: R6.1 blurb), not made for kids,
@@ -336,6 +337,73 @@ R11.5 Sends-per-reach is IG's top signal for non-followers (VERIFIED Mosseri): e
 ## R12. Posting on Facebook (CURRENT since 20 Dec)
 R12.1 FB Reels per channel Page via the derived Page token (needs `pages_manage_posts` on the token). Same video
 as YT/IG for that channel only. 1/day/channel unless channels.json says otherwise.
+
+---
+
+## R12A. Reaching the whole world (CURRENT, Avles 21 Dec 2026)
+
+Goal: every video can be found, understood and enjoyed in any country. Researched 21 Dec; tags per line.
+
+R12A.1 **One English master per video, written for the world.** English stays the master language (largest second-
+language audience). Plain global English: no idioms or slang, no US-only systems (HOA, 401k, SSN, Thanksgiving, grade
+names, tipping rules) unless explained in 4 words; names drawn from many cultures, not all-American every story;
+settings anyone has (family, work, neighbours, weddings, money, inheritance, school). Story rule 12 and score item 12
+enforce this; the judge fails a story with an unexplained local term.
+
+R12A.2 **YouTube auto-dubbing ON for every channel** (VERIFIED, YT Help 15569972). Studio on a computer → Settings →
+Channel → Dubbing and languages → "Allow automatic dubbing" (publish automatically). From English it dubs into 20
+languages incl. Spanish, Portuguese, Hindi, Indonesian, Arabic, French, German, Japanese, Korean, Russian, Bengali,
+Tamil, Telugu. NOT dubbed: videos >120 min, little speech, copyright claims, or "speech too fast for a listenable dub".
+Our long-form (150-170 wpm) qualifies; our Shorts (225-290 wpm) may be refused as too fast (UNVERIFIED threshold) →
+log which videos got dubs; if Shorts get none, run the bet in R12A.9.
+Avles or a laptop browser session flips the switch once per channel (Studio-only, no API).
+
+R12A.3 **Our own dubs for winners (bet).** Multi-language audio tracks: any channel with advanced features may upload
+its own tracks to a video OR a Short (VERIFIED, YT Help 13338784); file = audio-only, about the video's length; an
+existing auto-dub in that language must be deleted first; viewers get the track matching their language. Upload is a
+Studio step (API support not found). Kokoro speaks Spanish, Portuguese (BR), Hindi, French, Italian, Japanese,
+Mandarin → for a video in our top 20% by % watched, render Kokoro dubs (AI-translated script, translation checked
+by a second AI pass for twist leaks and names) in the top 3 languages from that channel's geography report. Better
+pacing than auto-dub; costs a manual upload.
+
+R12A.4 **Translated titles and descriptions on every YouTube upload** (VERIFIED: YT Help 6300772 shows them to viewers
+in their language; API `videos.insert/update` part `localizations` + `snippet.defaultLanguage="en"`). Factory writes
+translations for: es, pt, hi, id, ar, fr, de, ja, ru, bn (match the auto-dub languages). Checks: no twist leak, names
+unchanged, length ≤100 chars. Shorts: localizations allowed by the API (behaviour on Shorts not documented).
+
+R12A.5 **Instagram and Facebook: Meta AI translations** (VERIFIED, Meta newsroom Oct 2025 + 2026 updates): free; all
+public IG accounts, FB creators with 1,000+ followers; languages incl. English, Spanish, Hindi, Portuguese, Bengali,
+Tamil, Telugu, Marathi, Kannada, and on IG French, German, Italian, Japanese, Korean. Reels are labelled "Translated
+with Meta AI". Turned on per Reel in the app (API switch not found) → laptop browser/app step; check once whether the
+Graph API exposes it before making it manual.
+
+R12A.6 **Posting times cover three evenings, not one.** Windows (UTC): Asia evening 13:30-14:30 (7-8 PM IST), Europe/
+Africa evening 18:30-19:30, Americas evening 00:30-01:30. Each channel's 2 daily Shorts go in two DIFFERENT windows and
+the four channels together cover all three:
+| Channel | Slots UTC | When |
+|---|---|---|
+| ChatClipIt | 13:30, 18:30 | now |
+| Emperors at War | 14:00 (keep) | now |
+| Plot Twist Daily | 18:30, 00:30 | from 25 Dec (after the 24 Dec A/B verdict, so the test stays clean) |
+| Peak Stream | 14:00, 01:00 | from 25 Dec |
+Long-form: 18:30 UTC (Europe evening, Americas afternoon, Asia late night). After 14 days per channel, re-set slots from
+Studio "When your viewers are on YouTube" + geography report.
+
+R12A.7 **Burned-in captions stay English** (they drive retention). Known clash: a dubbed viewer sees English words. YT
+on-screen text translation is experimental (select channels). Track: if a channel's dubbed-audio views exceed 30%,
+test a captions-light version on new videos (PROPOSED).
+
+R12A.8 **Measure the world.** 7-day report adds per channel: top 10 countries, audio-language split (YT Insights shows
+views and watch time by audio language), share of views from outside the US. Honest money note: worldwide views pay
+less per view (Shorts RPM US ~$0.08-0.33 vs India ~$0.008, UNVERIFIED), but YPP's 1,000 subs / 8,000 hours / 20M
+Shorts views count every country, so worldwide reach gets us to YPP faster; long-form + dubs is still the money route.
+
+R12A.9 **Worldwide bets (bold-bets, each with a kill line):**
+- W1 Auto-dub Shorts: 5 Shorts per channel at ~200-225 wpm to see if YouTube dubs them; kill if none get dubs in 7 days.
+- W2 Own Kokoro dubs on the top 3 videos per channel; kill if dubbed-audio views <5% of their views after 14 days.
+- W3 Native-language story channel (Spanish or Portuguese or Hindi): stories WRITTEN in that language (not uploads of
+  our English videos, which would be duplicate content), Kokoro native voice, own identity → new channel via R15,
+  needs Avles to create the account. Kill line per R14.2.
 
 ---
 
@@ -438,6 +506,7 @@ mockups. Keep threads lean on tokens.
 - YPP from 1 Feb 2027: 1k subs + 8,000 public long-form hours/365 d OR 20M engaged Shorts views/90 d; Shorts ad revenue
   needs 10M/90 d. Accept new terms by 31 Jan 2027. Check status 20-25 Jan; apply same day only if old bar met.
 - Long-form is the money engine (RPM ~$2-4 story, MODELLED); Shorts are ads for the long videos.
+- Audience is worldwide (R12A): lower pay per view outside rich markets, but every country counts toward YPP.
 - When YPP gets close: AdSense (name = PAN), W-8BEN with PAN (15% on US earnings), bank wire, $100 threshold.
 - Fastest cash outside YT: clipping campaigns, digital products, services (video-to-money-map).
 
@@ -449,6 +518,7 @@ long ChatClipIt items going to IG; Related-video links; Test & compare titles/th
 
 | Date | Version | Change | Who |
 |---|---|---|---|
+| 21 Dec 2026 | 1.1 | Audience changed to the whole world (Avles /sharpen): new R12A (global English, auto-dubbing, own Kokoro dubs, translated titles, Meta AI translations, 3-window posting plan, world measurement, bets W1-W3) | Claude, asked by Avles |
 | 20 Dec 2026 | 1.0 | First runbook built from all research to date + 3 new steps (R10.5 Test & compare, R10.6 thumbnails, R13.4 retention diagnosis) | Claude, asked by Avles |
 
 ## Sources
@@ -458,3 +528,6 @@ Repo: docs/research/* (handbook, playbook, system design, long-form outliers, cr
 AGENTS.md. New 20 Dec: [YT Help: A/B test titles & thumbnails](https://support.google.com/youtube/answer/16391400),
 [YT Help: key moments for audience retention](https://support.google.com/youtube/answer/9314415),
 [vidIQ thumbnail study, July 2026](https://vidiq.com/research/youtube-thumbnail-study/).
+New 21 Dec: [YT Help: automatic dubbing](https://support.google.com/youtube/answer/15569972), [YT Help: multi-language audio](https://support.google.com/youtube/answer/13338784),
+[YT Help: localizing video metadata](https://support.google.com/youtube/answer/6300772), [YT API videos.update](https://developers.google.com/youtube/v3/docs/videos/update),
+[Meta: Reels with Meta AI translation](https://about.fb.com/news/2025/10/discover-reels-around-world-meta-ai-translation/).
