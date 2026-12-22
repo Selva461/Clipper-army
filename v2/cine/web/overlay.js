@@ -3,6 +3,7 @@ import { clamp, smooth } from './world.js';
 import * as THREE from 'three';
 
 const GOLD = '#e9c878', IVORY = '#f7f0dd';
+const said = s => s.includes('"') ? s.replace(/"([^"]*)"/g, '\u201c$1\u201d') : '\u201c' + s + '\u201d';     // two people talking keep their own quote marks
 export class Overlay {
   constructor(w, h) { this.c = Object.assign(document.createElement('canvas'), { width: w, height: h }); this.x = this.c.getContext('2d', { alpha: false }); this.w = w; this.h = h; this.tall = h > w; this.u = Math.min(w, h * 1.1) / 1080; this.v = new THREE.Vector3(); }
   frame(gl) { this.x.globalAlpha = 1; this.x.drawImage(gl, 0, 0); this.boxes = []; }
@@ -74,11 +75,11 @@ export class Overlay {
     const px = 96 * this.u; this.even(this.wrap(name, 'name', px, this.w * .86), name, 'name', px, this.w * .86).forEach((ln, i) => this.text(ln, this.w / 2, y + 22 * this.u + i * px * 1.1, 'name', px, { a: k, track: 2 + 8 * (1 - k) })); }
   quote(s, src, a, t, person) {
     if (person) { // somebody's words, or a story about them: they stand beside it
-      const c = this.x, tall = this.tall, px = (tall ? 60 : 58) * (tall ? this.w / 1080 : this.u), lines = this.wrap('\u201c' + s + '\u201d', 'italic', px, this.w * (tall ? .84 : .42)), small = px * .46, notes = this.wrap(src, 'name', small, this.w * (tall ? .84 : .42)), x = tall ? this.w / 2 : 96 * this.u, y0 = this.h * (tall ? .16 : .42) - lines.length * px * .5, align = tall ? 'center' : 'left';
+      const c = this.x, tall = this.tall, px = (tall ? 60 : 58) * (tall ? this.w / 1080 : this.u), lines = this.wrap(said(s), 'italic', px, this.w * (tall ? .84 : .42)), small = px * .46, notes = this.wrap(src, 'name', small, this.w * (tall ? .84 : .42)), x = tall ? this.w / 2 : 96 * this.u, y0 = this.h * (tall ? .16 : .42) - lines.length * px * .5, align = tall ? 'center' : 'left';
       const g = tall ? c.createLinearGradient(0, 0, 0, this.h * .42) : c.createLinearGradient(0, 0, this.w * .6, 0); g.addColorStop(0, `rgba(6,5,8,${.72 * a})`); g.addColorStop(1, 'rgba(6,5,8,0)'); c.fillStyle = g; tall ? c.fillRect(0, 0, this.w, this.h * .42) : c.fillRect(0, 0, this.w * .6, this.h);
       lines.forEach((ln, i) => this.text(ln, x, y0 + i * px * 1.25, 'italic', px, { a: smooth(clamp(t * 1.1 - i * .55)) * a, align })); notes.forEach((ln, i) => this.text(ln, x, y0 + lines.length * px * 1.25 + small * (.6 + i * 1.35), 'name', small, { color: GOLD, a: a * smooth(clamp(t - lines.length * .45)), align })); return;
     }
-    const c = this.x, px = (this.tall ? 58 : 62) * this.u; c.fillStyle = `rgba(6,5,8,${.46 * smooth(a)})`; c.fillRect(0, 0, this.w, this.h); const lines = this.wrap('\u201c' + s + '\u201d', 'italic', px, this.w * (this.tall ? .84 : .7)), y0 = this.h * .47 - lines.length * px * .6;
+    const c = this.x, px = (this.tall ? 58 : 62) * this.u; c.fillStyle = `rgba(6,5,8,${.46 * smooth(a)})`; c.fillRect(0, 0, this.w, this.h); const lines = this.wrap(said(s), 'italic', px, this.w * (this.tall ? .84 : .7)), y0 = this.h * .47 - lines.length * px * .6;
     lines.forEach((ln, i) => { const k = smooth(clamp(t * 1.1 - i * .55)) * a; this.text(ln, this.w / 2, y0 + i * px * 1.28 + (1 - k) * 16, 'italic', px, { a: k }); }); this.text(src, this.w / 2, y0 + lines.length * px * 1.28 + 30 * this.u, 'name', 27 * this.u, { color: GOLD, a: a * smooth(clamp(t - lines.length * .45)), track: 1 }); }
   stat(lines, a, side = 0) { // figures panel, lower left
     if (a <= .01) return; const c = this.x, k = smooth(a), px = 40 * this.u, w = Math.max(...lines.map(l => this.measure(l, 'text', px))) + 64 * this.u, h = lines.length * px * 1.34 + 40 * this.u, x = this.tall ? (this.w - w) / 2 : 84 * this.u - 30 * (1 - k), y = this.tall ? this.h * .57 : this.h * .86 - h;

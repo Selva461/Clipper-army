@@ -211,8 +211,9 @@ function human(b, k, l, { dy = 0, mounted = false, z0 = 0 } = {}) {
   }
   const hx = -0.265, hyW = 1.09, hz = 0.3, wood = '#6a4a2a', steel = { metal: 0.95, rough: 0.25 };
   const pole = (len, up) => { // spear held upright-ish; the shader levels it through the arm bone
-    b.add(cyl(0.024, 0.026, len, l === 0 ? 1 : 2), wood, AR, { at: o(hx, hyW + up, hz), rot: [0, 0, 0] });
-    b.add(new THREE.ConeGeometry(l === 2 ? 0.055 : 0.052, 0.3, 4), '#cfd3d6', AR, { at: o(hx, hyW + up + len / 2 + 0.1, hz), ...steel });
+    const lean = star ? .17 : 0, lx = Math.sin(lean), ly = Math.cos(lean), tip = up + len / 2 + 0.1;     // a hero's spear leans out, clear of the face
+    b.add(cyl(0.024, 0.026, len, l === 0 ? 1 : 2), wood, AR, { at: o(hx - lx * up, hyW + ly * up, hz), rot: [0, 0, lean] });
+    b.add(new THREE.ConeGeometry(l === 2 ? 0.055 : 0.052, 0.3, 4), '#cfd3d6', AR, { at: o(hx - lx * tip, hyW + ly * tip, hz), rot: [0, 0, lean], ...steel });
   };
   if (k.weapon === 'spear') pole(2.3, 0.35);
   if (k.weapon === 'sarissa') pole(5.4, 1.75);
@@ -313,7 +314,7 @@ function chariot(b, k, l) {
 function plate(b, k, l, o, body) {
   const g = { metal: .92, rough: .28 }, trim = k.trim || '#ffc83a';
   for (const s of [1, -1]) {
-    b.add(sph(0.088, l), k.armorColor, body, { at: o(.078 * s, 1.31, .115), scale: [1.05, .8, .5], ...g });
+    b.add(sph(0.1, l), k.armorColor, body, { at: o(.07 * s, 1.31, .098), scale: [1.02, .62, .56], ...g });
     b.add(sph(0.105, l), trim, body, { at: o(.228 * s, 1.4, 0), scale: [1.05, .72, 1.12], ...g });
   }
   b.add(sph(0.05, l), k.badge || trim, body, { at: o(0, 1.2, .165), scale: [1.15, 1.15, .45], ...g });
