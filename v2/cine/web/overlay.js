@@ -27,6 +27,34 @@ export class Overlay {
     c.shadowColor = 'rgba(0,0,0,.55)'; c.shadowBlur = 16 * this.u; c.fillStyle = 'rgba(16,13,12,.86)'; c.fillRect(x, y, w, h); c.shadowBlur = 0; c.fillStyle = color; c.fillRect(x, y, 6 * this.u, h); c.restore();
     this.text(name.toUpperCase(), x + w / 2 + 3 * this.u, y + (sub ? px * .85 : h / 2 + px * .04), 'name', px, { a, track: px * .06, shadow: .3 }); if (sub) this.text(sub, x + w / 2 + 3 * this.u, y + px * 1.85, 'italic', px * .86, { a, color: GOLD, shadow: .3 });
   }
+  // the one idea of the moment, in words anyone knows; red and blue words are always the red and blue army
+  tint(w) { const k = w.replace(/[^A-Z0-9']/g, ''); return /^(ROME|ROME'S|ROMAN|ROMANS|SCIPIO|SCIPIO'S|MASINISSA|LAELIUS|RED)$/.test(k) ? '#ff5a4c' : /^(HANNIBAL|HANNIBAL'S|CARTHAGE|CARTHAGE'S|BLUE)$/.test(k) ? '#6fa4ff' : /\d/.test(k) ? '#ffcf5a' : '#fffaf0'; }
+  // lines of about equal length, never one word alone on the last line
+  even(L, s, style, px, max) { if (L.length > 1) for (let m = max * .95; m > max * .4; m *= .95) { const next = this.wrap(s, style, px, m); if (next.length > L.length || next.some(l => this.measure(l, style, px) > m)) break; L = next; } return L; }
+  headline(s, a) {
+    if (a <= .01) return; const c = this.x, max = this.w * (this.tall ? .9 : .8); let px = (this.tall ? 84 : 68) * this.u * (this.tall ? this.w / 1080 / this.u : 1), L; do { L = this.wrap(s, 'black', px, max); px *= .95; } while (L.length > (this.tall ? 3 : 1) || L.some(l => this.measure(l, 'black', px / .95) > max)); px /= .95;
+    L = this.even(L, s, 'black', px, max);
+    const y0 = this.h * (this.tall ? .175 : .895), lh = px * 1.12, pop = .94 + .06 * smooth(a); if (this.tall) { const g = c.createLinearGradient(0, 0, 0, this.h * .34); g.addColorStop(0, `rgba(6,5,8,${.34 * a})`); g.addColorStop(1, 'rgba(6,5,8,0)'); c.fillStyle = g; c.fillRect(0, 0, this.w, this.h * .34); } else this.shade(this.h * .72, this.h, .74 * a);
+    L.forEach((line, i) => { const y = y0 + (i - (L.length - 1) / 2) * lh, f = px * pop, sp = this.measure('a b', 'black', f) - this.measure('ab', 'black', f), ws = line.split(' '); let x = this.w / 2 - (ws.reduce((m, w) => m + this.measure(w, 'black', f), 0) + sp * (ws.length - 1)) / 2;
+      for (const w of ws) { c.save(); c.globalAlpha = a; c.font = this.font('black', f); c.textAlign = 'left'; c.textBaseline = 'middle'; c.lineJoin = 'round'; c.lineWidth = f * .15; c.strokeStyle = 'rgba(8,6,8,.92)'; c.shadowColor = 'rgba(0,0,0,.6)'; c.shadowBlur = f * .25; c.strokeText(w, x, y); c.shadowBlur = 0; c.fillStyle = this.tint(w); c.fillText(w, x, y); c.restore(); x += this.measure(w, 'black', f) + sp; } });
+  }
+  // "this one, here": a bouncing arrow with a name in a solid team-coloured tag
+  pointer(at, cam, name, color, a, t, up) {
+    if (a <= .01) return; const v = this.v.set(at[0], at[1] + up, at[2]).project(cam); if (v.z > 1 || Math.abs(v.x) > .96 || v.y > 1.2 || v.y < -.9) return;
+    const c = this.x, k = this.tall ? this.w / 1080 : this.u, px = 40 * k, s = name.toUpperCase(), w = this.measure(s, 'name', px, px * .04) + px * 1.3, h = px * 1.65, X = (v.x * .5 + .5) * this.w, Y = clamp((-v.y * .5 + .5) * this.h, this.h * (this.tall ? .36 : .17), this.h * (this.tall ? .62 : .74)), x = clamp(X - w / 2, 20 * k, this.w - w - 20 * k), b = Math.abs(Math.sin(t * 3.4)) * 9 * k, y = Y - 34 * k - h - b;
+    this.boxes.push([x, y, w, h + 40 * k]); c.save(); c.globalAlpha = a; c.shadowColor = 'rgba(0,0,0,.55)'; c.shadowBlur = 18 * k; c.fillStyle = color; c.beginPath(); c.roundRect(x, y, w, h, 12 * k); c.fill(); c.shadowBlur = 0; c.beginPath(); c.moveTo(X - 24 * k, y + h - 1); c.lineTo(X + 24 * k, y + h - 1); c.lineTo(X, y + h + 28 * k); c.fill(); c.lineWidth = 3 * k; c.strokeStyle = 'rgba(255,250,240,.9)'; c.beginPath(); c.roundRect(x + 4 * k, y + 4 * k, w - 8 * k, h - 8 * k, 9 * k); c.stroke(); c.restore();
+    this.text(s, x + w / 2, y + h / 2 + px * .05, 'name', px, { a, track: px * .04, shadow: .45 });
+  }
+  team(at, cam, name, color, a) { // whose army this is, written on the ground behind it
+    const v = this.v.set(...at).project(cam); if (v.z > 1) return; const px = (this.tall ? 40 * this.w / 1080 : 44 * this.u), s = name.toUpperCase(), w = this.measure(s, 'black', px, px * .08), X = clamp((v.x * .5 + .5) * this.w, w / 2 + 20, this.w - w / 2 - 20), Y = clamp((-v.y * .5 + .5) * this.h, this.h * (this.tall ? .37 : .07), this.h * (this.tall ? .66 : .8));
+    if (this.boxes.some(b => X + w / 2 > b[0] && X - w / 2 < b[0] + b[2] && Y + px * .6 > b[1] && Y - px * .6 < b[1] + b[3])) return; const c = this.x, W = w + px * .9, H = px * 1.5; c.save(); c.globalAlpha = a * .94; c.shadowColor = 'rgba(0,0,0,.5)'; c.shadowBlur = px * .4; c.fillStyle = color; c.beginPath(); c.roundRect(X - W / 2, Y - H / 2, W, H, px * .22); c.fill(); c.restore(); this.text(s, X, Y + px * .04, 'black', px, { a, track: px * .08, shadow: .35 }); this.boxes.push([X - w / 2, Y - px * .6, w, px * 1.2]);
+  }
+  card(name, line, color, a, quiet = 0) { // meet a person: name, and who they are in one line
+    if (a <= .01) return; const c = this.x, k = this.tall ? this.w / 1080 : this.u, tall = this.tall, px = (tall ? 128 : 140) * k, x = tall ? this.w / 2 : 96 * k - 40 * k * (1 - a), y = this.h * (tall ? .19 : .42), al = tall ? 'center' : 'left', A = tall ? a * (1 - quiet) : a;
+    const g = tall ? c.createLinearGradient(0, 0, 0, this.h * .36) : c.createLinearGradient(0, 0, this.w * .56, 0); g.addColorStop(0, `rgba(6,5,8,${.66 * a})`); g.addColorStop(1, 'rgba(6,5,8,0)'); c.fillStyle = g; tall ? c.fillRect(0, 0, this.w, this.h * .36) : c.fillRect(0, 0, this.w * .56, this.h);
+    c.save(); c.globalAlpha = A; c.fillStyle = color; if (tall) c.fillRect(this.w / 2 - 130 * k, y + px * .56, 260 * k, 8 * k); else c.fillRect(x, y + px * .56, 210 * k * a, 9 * k); c.restore();
+    this.text(name, x, y, 'black', px, { a: A, align: al, track: 4 * k }); this.wrap(line, 'text', 52 * k, this.w * (tall ? .84 : .40)).forEach((ln, i) => this.text(ln, x, y + px * .56 + (56 + i * 58) * k, 'text', 52 * k, { a: A, align: al }));
+  }
   caption(s, a) { // lower-third explainer (landscape)
     if (a <= .01) return; const px = (this.tall ? 40 : 42) * this.u, y = this.h * (this.tall ? .30 : .905), lines = this.wrap(s, 'text', px, this.w * .82), k = smooth(a);
     if (!this.tall) this.shade(this.h * .74, this.h, .62 * k);
@@ -41,7 +69,7 @@ export class Overlay {
   }
   chapter(num, name, a) { const c = this.x, k = smooth(a), y = this.h * .5; if (a <= .01) return; c.fillStyle = `rgba(6,5,8,${.42 * k})`; c.fillRect(0, 0, this.w, this.h);
     this.text(num.toUpperCase(), this.w / 2, y - 92 * this.u, 'name', 34 * this.u, { color: GOLD, a: k, track: 12 * this.u }); const L = 190 * this.u * k; c.save(); c.globalAlpha = k; c.fillStyle = GOLD; c.fillRect(this.w / 2 - L, y - 54 * this.u, L * 2, 2 * this.u); c.restore();
-    const px = 96 * this.u; this.wrap(name, 'name', px, this.w * .86).forEach((ln, i) => this.text(ln, this.w / 2, y + 22 * this.u + i * px * 1.1, 'name', px, { a: k, track: 2 + 8 * (1 - k) })); }
+    const px = 96 * this.u; this.even(this.wrap(name, 'name', px, this.w * .86), name, 'name', px, this.w * .86).forEach((ln, i) => this.text(ln, this.w / 2, y + 22 * this.u + i * px * 1.1, 'name', px, { a: k, track: 2 + 8 * (1 - k) })); }
   quote(s, src, a, t) { const c = this.x, px = (this.tall ? 58 : 62) * this.u; c.fillStyle = `rgba(6,5,8,${.46 * smooth(a)})`; c.fillRect(0, 0, this.w, this.h); const lines = this.wrap('\u201c' + s + '\u201d', 'italic', px, this.w * (this.tall ? .84 : .7)), y0 = this.h * .47 - lines.length * px * .6;
     lines.forEach((ln, i) => { const k = smooth(clamp(t * 1.1 - i * .55)) * a; this.text(ln, this.w / 2, y0 + i * px * 1.28 + (1 - k) * 16, 'italic', px, { a: k }); }); this.text(src, this.w / 2, y0 + lines.length * px * 1.28 + 30 * this.u, 'name', 27 * this.u, { color: GOLD, a: a * smooth(clamp(t - lines.length * .45)), track: 1 }); }
   stat(lines, a, side = 0) { // figures panel, lower left
@@ -57,5 +85,5 @@ export class Overlay {
     const total = lines.reduce((s, l) => s + l[1] * k * 1.06, 0); let y = this.h * .46 - total / 2;
     for (const [s, size, color] of lines) { let px = size * k * 1.12; while (this.measure(s, 'black', px) > this.w * .62) px *= .96; y += size * k * .53; c.save(); c.font = this.font('black', px); c.textAlign = 'left'; c.textBaseline = 'middle'; c.lineJoin = 'round'; c.lineWidth = px * .13; c.strokeStyle = 'rgba(8,6,6,.95)'; c.shadowColor = 'rgba(0,0,0,.8)'; c.shadowBlur = 24 * k; c.strokeText(s, 56 * k, y); c.shadowBlur = 0; c.fillStyle = color; c.fillText(s, 56 * k, y); c.restore(); y += size * k * .53; }
     this.text('EMPERORS AT WAR', 58 * k, this.h - 54 * k, 'name', 30 * k, { color: GOLD, align: 'left', track: 4 * k }); }
-  mark(tall) { this.text('EMPERORS AT WAR', this.tall ? this.w / 2 : 70 * this.u, this.h * (this.tall ? .925 : .945), 'name', (this.tall ? 28 : 22) * this.u, { a: .55, align: this.tall ? 'center' : 'left', track: 4, shadow: .4 }); }
+  mark(tall) { this.text('EMPERORS AT WAR', this.tall ? this.w / 2 : 60 * this.u, this.h * (this.tall ? .925 : .055), 'name', (this.tall ? 28 : 22) * this.u, { a: .55, align: this.tall ? 'center' : 'left', track: 4, shadow: .4 }); }
 }

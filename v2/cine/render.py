@@ -55,6 +55,16 @@ def crescent(state, n=11):
     return s
 
 
+def load(name):
+    """An episode with its on-screen words (`{LIKE THIS}` in the narration) taken out of the spoken text into BEATS."""
+    ep = importlib.import_module(f"episodes.{name}")
+    if not hasattr(ep, "BEATS"):
+        parts = [(vis, *voice.split_beats(text)) for vis, text in ep.SEGMENTS]
+        ep.BEATS = [beats for _, _, beats in parts]
+        ep.SEGMENTS = [(vis, spoken) for vis, spoken, _ in parts]
+    return ep
+
+
 def battle_job(ep_name, battle):
     cast = casting.CAST.get(ep_name) or casting.default_cast(battle)
     phases, order = {}, cast["order"]
@@ -66,9 +76,15 @@ def battle_job(ep_name, battle):
     labels = {k: v for k, v in {**battle["labels"], **cast.get("labels", {})}.items() if v}
     units = cast["units"]
     looks = {n: dict(casting.LOOKS[n], tag=css(next(colors[k] for k, u in units.items() if u == n and k in colors)) if any(u == n and k in colors for k, u in units.items()) else None) for n in set(units.values())}
-    tags = {k: css(colors.get(k, (214, 178, 98))) for k in units}
-    return dict(phases=phases, units=units, looks=looks, labels=labels, tags=tags, alias=cast["alias"], leaders=cast["leaders"],
-                sides={k: 0 if k in cast["north"] else 1 for k in units}, ground=cast.get("ground", "dry"), hills=cast.get("hills", 1), seed=cast.get("seed", 1),
+    teams = [dict(name=n, color=c) for n, c in cast.get("teams", [])]            # north, south: one colour each, everywhere
+    side = {k: 0 if k in cast["north"] else 1 for k in units}
+    tags = {k: teams[side[k]]["color"] if teams else css(colors.get(k, (214, 178, 98))) for k in units}
+    if teams:
+        for n, look in looks.items():
+            look["tag"] = next(teams[side[k]]["color"] for k, u in units.items() if u == n)
+    looks.update({h: {k: v for k, v in casting.LOOKS[h].items() if k != "mount"} | {"portrait": True} for h in casting.HEROES})
+    return dict(phases=phases, units=units, looks=looks, labels=labels, tags=tags, teams=teams, alias=cast["alias"], leaders=cast["leaders"],
+                sides=side, ground=cast.get("ground", "dry"), hills=cast.get("hills", 1), seed=cast.get("seed", 1),
                 river=battle.get("river"))
 
 
@@ -113,6 +129,9 @@ def scenes_for(episode, cast, lead=0.15):
             s.update(num=num, name=name, phase=cast.get("quote") or cast["order"][0], mood="dawn", fadeIn=True, fadeOut=True)
         elif kind == "quote":
             s.update(text=vis[1].strip("\u201c\u201d"), source=vis[2], phase=cast.get("quote") or cast["order"][0], mood="dawn", fadeIn=True, fadeOut=True)
+        elif kind == "hero":
+            s.update(hero=vis[1], name=vis[2], line=vis[3], phase=vis[4], mood="dawn")
+        s["beats"] = [dict(t0=cues[min(n, len(cues) - 1)][0], text=words.lstrip("^ "), top=words.startswith("^")) for n, words in episode.BEATS[i]] if cues else []
         out.append(s)
     if out:
         out[-1]["fadeOut"] = True
@@ -126,7 +145,7 @@ def shorts_of(ep_name, episode):
 
 
 def make_job(ep_name, quality="film", size=(1920, 1080), short=None, extra=None):
-    episode = importlib.import_module(f"episodes.{ep_name}")
+    episode = load(ep_name)
     cast = casting.CAST.get(ep_name) or casting.default_cast(episode.BATTLE)
     scenes = scenes_for(episode, cast)
     if short:
@@ -134,7 +153,7 @@ def make_job(ep_name, quality="film", size=(1920, 1080), short=None, extra=None)
         scenes = [scenes[i] for i in idx]
         t = 0.0
         for k, s in enumerate(scenes):
-            s.update(words=words_of(s["cues"]), hook=hook if k == 0 else "", hookEnd=5.0, fadeIn=False, fadeOut=False, first=k == 0)
+            s.update(words=words_of(s["cues"]), hook=hook if k == 0 else "", hookEnd=3.2, fadeIn=False, fadeOut=False, first=k == 0)
             t += s["dur"]
         scenes[-1]["end"] = ["Emperors at War", "Full battle on the channel"]
         scenes[-1]["dur"] = round((scenes[-1]["dur"] + 1.6) * FPS) / FPS
@@ -246,7 +265,7 @@ def has_nvenc():
 
 
 def encoder(out, nvenc):
-    codec = ["-c:v", "h264_nvenc", "-preset", "p6", "-tune", "hq", "-rc", "vbr", "-cq", "19", "-b:v", "0", "-maxrate", "24M", "-bufsize", "48M"] if nvenc else \
+    codec = ["-c:v", "h264_nvenc", "-preset", "p6", "-tune", "hq", "-rc", "vbr", "-cq", "23", "-b:v", "0", "-maxrate", "14M", "-bufsize", "28M"] if nvenc else \
             ["-c:v", "libx264", "-preset", "medium", "-crf", "17"]
     return subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "mjpeg", "-framerate", str(FPS), "-i", "-",
                              "-vf", "scale=in_range=full:out_range=tv:out_color_matrix=bt709,format=yuv420p", *codec, "-profile:v", "high", "-g", "15",

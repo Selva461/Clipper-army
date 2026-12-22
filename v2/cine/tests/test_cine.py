@@ -1,5 +1,4 @@
 """Checks that need no graphics card: every battle maps cleanly onto the engine, and the text and sound pieces add up."""
-import importlib
 import json
 import sys
 from pathlib import Path
@@ -20,7 +19,7 @@ EPISODES = ["zama", "cannae", "gaugamela"]
 
 
 def ep(name):
-    return importlib.import_module(f"episodes.{name}")
+    return render.load(name)
 
 
 @pytest.fixture(autouse=True)
@@ -44,7 +43,7 @@ def test_every_block_has_a_look_and_a_side(name):
     assert used <= set(job["units"]), used - set(job["units"])
     assert {job["sides"][k] for k in used} == {0, 1}
     assert all(set(ph["a"]) == set(ph["b"]) for ph in job["phases"].values())
-    assert set(job["alias"].values()) <= set(job["units"])
+    assert {k.split("#")[0] for k in job["alias"].values()} <= set(job["units"])
 
 
 @pytest.mark.parametrize("name", EPISODES)
@@ -134,3 +133,18 @@ def test_finish_keeps_post_records_and_skips_work_already_done(monkeypatch, tmp_
         make.finish([scene], job, e, folder, dict(title="T"))
     meta = json.loads((folder / "meta.json").read_text())
     assert len(calls) == 1 and meta["youtube"]["id"] == "abc" and meta["title"] == "T"
+
+
+def test_big_words_are_shown_but_never_spoken():
+    spoken, beats = voice.split_beats("{ONE} First this. {^TWO} Then that. And more. {THREE}")
+    assert spoken == "First this. Then that. And more." and beats == [(0, "ONE"), (1, "^TWO"), (3, "THREE")]
+    for name in EPISODES:
+        assert not any(c in text for _, text in ep(name).SEGMENTS for c in "{}^")
+
+
+def test_zama_is_told_in_plain_words():
+    text = " ".join(t for _, t in ep("zama").SEGMENTS)
+    lengths = [len(s.split()) for s in voice.sentences(text)]
+    assert sum(lengths) / len(lengths) < 13 and max(lengths) <= 32
+    hard = {"hastati", "principes", "triarii", "maniple", "velites", "tribune", "infantry", "cavalry", "stade", "mercenaries"}
+    assert not hard & set(text.lower().replace(",", " ").replace(".", " ").split())

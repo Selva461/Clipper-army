@@ -23,6 +23,21 @@ def path(text):
     return CACHE / (hashlib.sha1(f"{VOICE}|{SPEED}|{text}".encode()).hexdigest()[:12] + ".wav")
 
 
+def split_beats(text):
+    """"{BIG WORDS} Spoken words." -> the words to speak, and [(sentence number, BIG WORDS)] to show on screen."""
+    spoken, beats = "", []
+    for i, part in enumerate(re.split(r"\{([^{}]*)\}", text)):
+        if i % 2:
+            beats.append((len(sentences(spoken)), part.strip()))
+        else:
+            spoken += part if not spoken else " " + part.strip() if part.strip() else ""
+    return re.sub(r"\s+", " ", spoken).strip(), beats
+
+
+def sentences(text):
+    return [s for s in re.split(r"(?<=[.?!:])\s+", text.strip()) if s.strip()]
+
+
 def say(text):
     """Voice one narration segment, sentence by sentence, and remember when each sentence is spoken."""
     import numpy as np
@@ -31,7 +46,7 @@ def say(text):
     if f.exists() and f.with_suffix(".json").exists():
         return f
     parts, spans, t, sr = [], [], 0.0, 24000
-    for s in (s for s in re.split(r"(?<=[.?!:])\s+", text) if s.strip()):
+    for s in sentences(text):
         a, sr = _kokoro().create(s, voice=VOICE, speed=SPEED, lang="en-gb")
         spans.append([round(t, 3), round(t + len(a) / sr, 3), s])
         parts += [a, np.zeros(int(GAP_S * sr), np.float32)]
@@ -52,7 +67,6 @@ def spans(text):
 
 
 if __name__ == "__main__":
-    import importlib
     sys.path.insert(0, str(HERE))
-    ep = importlib.import_module(f"episodes.{sys.argv[1]}")
-    print(round(sum(duration(t) for _, t in ep.SEGMENTS if t) / 60, 2), "minutes")
+    import render
+    print(round(sum(duration(t) for _, t in render.load(sys.argv[1]).SEGMENTS if t) / 60, 2), "minutes")

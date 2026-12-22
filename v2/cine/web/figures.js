@@ -117,18 +117,22 @@ function human(b, k, l, { dy = 0, mounted = false, z0 = 0 } = {}) {
   }
   // neck, head
   b.add(cyl(0.06, 0.07, 0.12, l), skin, body, { at: o(0, 1.5, 0) });
-  const H = B.HEAD, hy = 1.66;
-  b.add(sph(0.118, l), skin, H, { at: o(0, hy, 0.005), scale: [0.92, 1.12, 1] });
-  if (cl) {
-    b.add(box(0.026, 0.05, 0.035), skin, H, { at: o(0, hy - 0.012, 0.122), rot: [-0.25, 0, 0] });
+  // characters, not mannequins: the head is a size and a half, with eyes you can read from across a field
+  const H = B.HEAD, hy = 1.66, G = l === 2 ? 1.45 : 1.62, neck = 1.5 + dy, plain = b;
+  b = { add(geo, color, bone, t = {}) { if (bone !== H) return plain.add(geo, color, bone, t); const [x, y, z] = t.at, r = t.scale || [1, 1, 1]; return plain.add(geo, color, bone, { ...t, at: [x * G, neck + (y - neck) * G, z0 + (z - z0) * G], scale: r.map(v => v * G) }); } };
+  b.add(sph(0.118, l), skin, H, { at: o(0, hy, 0.005), scale: [1.0, 1.06, 1] });
+  if (mid) {
     for (const s of [1, -1]) {
-      b.add(sph(0.0135, 1), '#1a120c', H, { at: o(0.043 * s, hy + 0.02, 0.104) });
-      b.add(box(0.045, 0.011, 0.012), k.beard || '#3a2616', H, { at: o(0.043 * s, hy + 0.05, 0.108), rot: [0, 0.25 * s, 0.1 * s] });
-      b.add(sph(0.024, 1), skin, H, { at: o(0.11 * s, hy, 0), scale: [0.5, 1.1, 0.8] });
+      b.add(sph(0.031, 1), '#fbf6ea', H, { at: o(0.044 * s, hy + 0.008, 0.099), scale: [0.95, 1.2, 0.55], rough: 0.3 });
+      b.add(sph(0.0165, 1), '#1a1210', H, { at: o(0.040 * s, hy + 0.004, 0.1155), scale: [1, 1.25, 0.5], rough: 0.2 });
+      b.add(box(0.062, 0.017, 0.02), k.beard || k.hair || '#3a2616', H, { at: o(0.045 * s, hy + 0.052, 0.112), rot: [0.1, 0.3 * s, 0.30 * s] });
+      if (cl) b.add(sph(0.0055, 1), '#ffffff', H, { at: o(0.040 * s + 0.006, hy + 0.013, 0.123), rough: 0.2 });
+      if (cl) b.add(sph(0.026, 1), skin, H, { at: o(0.116 * s, hy, 0), scale: [0.5, 1.1, 0.8] });
     }
-    b.add(box(0.05, 0.01, 0.012), '#8a4a3a', H, { at: o(0, hy - 0.055, 0.108) });
+    b.add(sph(0.021, 1), skin, H, { at: o(0, hy - 0.022, 0.125), scale: [1, 0.95, 1.1] });
+    if (cl) b.add(cap(0.007, 0.04, 1), '#6e2f28', H, { at: o(0, hy - 0.062, 0.106), rot: [0, 0, Math.PI / 2] });
   }
-  if (k.beard && mid) b.add(sph(0.085, l), k.beard, H, { at: o(0, hy - 0.075, 0.045), scale: [0.95, 0.75, 0.8] });
+  if (k.beard && mid) b.add(sph(0.085, l), k.beard, H, { at: o(0, hy - 0.092, 0.042), scale: [1.12, 0.72, 0.86] });
   const hc = k.helmetColor || '#c08a3e', hm = { metal: 0.95, rough: 0.28 };
   if (k.helmet === 'monte' || k.helmet === 'thracian') {
     b.add(new THREE.SphereGeometry(0.142, SEG[l] + 2, l ? 4 : 9, 0, Math.PI * 2, 0, Math.PI * 0.52), hc, H, { at: o(0, hy + 0.035, -0.004), scale: [0.95, 1.2, 1.06], ...hm });
@@ -154,9 +158,9 @@ function human(b, k, l, { dy = 0, mounted = false, z0 = 0 } = {}) {
   // arms: left holds the shield forward, right holds the weapon
   const AL = B.ARM_L, AR = B.ARM_R;
   for (const [s, bone] of [[1, AL], [-1, AR]]) {
-    b.add(loft([[.215 * s, 1.44, 0, .07, .075], [.25 * s, 1.36, .008, .074, .08], [.262 * s, 1.24, .03, .056, .062], [.266 * s, 1.14, .055, .05, .054]], l), k.sleeves || armor ? k.tunic : skin, bone, { at: o(0, 0, 0), tint: k.sleeves || armor ? 1 : 0 });
-    b.add(cap(0.044, 0.22, l), k.sleeves ? k.tunic : skin, bone, { at: o(0.265 * s, 1.13, 0.16), rot: [-1.25, 0, 0], tint: k.sleeves ? 1 : 0 });
-    if (mid) b.add(sph(0.05, l), skin, bone, { at: o(0.265 * s, 1.09, 0.3) });
+    b.add(loft([[.215 * s, 1.44, 0, .07, .075], [.25 * s, 1.36, .008, .08, .085], [.262 * s, 1.24, .03, .066, .072], [.266 * s, 1.14, .055, .058, .062]], l), k.sleeves || armor ? k.tunic : skin, bone, { at: o(0, 0, 0), tint: k.sleeves || armor ? 1 : 0 });
+    b.add(cap(0.052, 0.21, l), k.sleeves ? k.tunic : skin, bone, { at: o(0.265 * s, 1.13, 0.16), rot: [-1.25, 0, 0], tint: k.sleeves ? 1 : 0 });
+    if (mid) b.add(sph(0.066, l), skin, bone, { at: o(0.265 * s, 1.09, 0.3) });
   }
   const sd = k.shield;
   if (sd) {
@@ -177,14 +181,14 @@ function human(b, k, l, { dy = 0, mounted = false, z0 = 0 } = {}) {
   }
   const hx = -0.265, hyW = 1.09, hz = 0.3, wood = '#6a4a2a', steel = { metal: 0.95, rough: 0.25 };
   const pole = (len, up) => { // spear held upright-ish; the shader levels it through the arm bone
-    b.add(cyl(0.017, 0.019, len, l === 0 ? 1 : 2), wood, AR, { at: o(hx, hyW + up, hz), rot: [0, 0, 0] });
-    b.add(new THREE.ConeGeometry(l === 2 ? 0.045 : 0.035, 0.24, 4), '#cfd3d6', AR, { at: o(hx, hyW + up + len / 2 + 0.1, hz), ...steel });
+    b.add(cyl(0.024, 0.026, len, l === 0 ? 1 : 2), wood, AR, { at: o(hx, hyW + up, hz), rot: [0, 0, 0] });
+    b.add(new THREE.ConeGeometry(l === 2 ? 0.055 : 0.052, 0.3, 4), '#cfd3d6', AR, { at: o(hx, hyW + up + len / 2 + 0.1, hz), ...steel });
   };
   if (k.weapon === 'spear') pole(2.3, 0.35);
   if (k.weapon === 'sarissa') pole(5.4, 1.75);
   if (k.weapon === 'javelin') { pole(1.6, 0.3); if (mid) b.add(cyl(0.013, 0.013, 1.5, 2), wood, AL, { at: o(0.3, 1.2, 0.26), rot: [0.1, 0, 0.12] }); }
   if (k.weapon === 'sword') {
-    b.add(box(0.045, 0.6, 0.012), '#d9dde0', AR, { at: o(hx, hyW + 0.36, hz + 0.02), rot: [0.15, 0, 0], ...steel });
+    b.add(box(0.075, 0.62, 0.018), '#d9dde0', AR, { at: o(hx, hyW + 0.36, hz + 0.02), rot: [0.15, 0, 0], ...steel });
     if (mid) { b.add(box(0.12, 0.025, 0.04), '#b98a3a', AR, { at: o(hx, hyW + 0.06, hz), metal: 0.9, rough: 0.3 }); b.add(sph(0.026, 1), '#b98a3a', AR, { at: o(hx, hyW - 0.09, hz), metal: 0.9, rough: 0.3 }); }
   }
   if (k.weapon === 'standard') {        // standard bearer: tall pole with a cloth flag
@@ -384,9 +388,11 @@ export function crowdMaterial(kind, shared, tag, coats, envIntensity = 1) {
         diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.42,.33,.22), .16*fract(vRand*11.3)); // campaign dust
         // woven mail, cloth folds and leather grain, fading out before they could shimmer
         float near = smoothstep(26.,7.,length(vViewPosition)), mail = step(.70,vMat.x)*step(vMat.x,.80); vec2 mq = vec2(atan(vP0.x,vP0.z)*22.,vP0.y*70.); mq.x += .5*floor(mq.y);
-        diffuseColor.rgb *= mix(1., mail>.5 ? .52+.75*smoothstep(.5,.16,abs(length(fract(mq)-.5)-.26)) : 1.-.16*(1.-vMat.x)*smoothstep(.2,.9,sin(vP0.x*46.+vP0.z*38.+sin(vP0.y*9.)*2.)), near); if(mail>.5) diffuseColor.rgb *= .72;
+        diffuseColor.rgb *= mix(1., mail>.5 ? .52+.75*smoothstep(.5,.16,abs(length(fract(mq)-.5)-.26)) : 1.-.07*(1.-vMat.x)*smoothstep(.2,.9,sin(vP0.x*46.+vP0.z*38.+sin(vP0.y*9.)*2.)), near); if(mail>.5) diffuseColor.rgb *= .72;
         diffuseColor.rgb = mix(diffuseColor.rgb, uTag*(.75+.6*k), uTac*.72);`)
       .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = vMat.x>.70 && vMat.x<.80 ? .62 : vMat.y;')
+      .replace('#include <opaque_fragment>', `{ float rim = pow(1.-clamp(dot(normalize(vNormal),normalize(vViewPosition)),0.,1.),3.); outgoingLight += (uTag*.5+.12)*rim*.55*(1.-uTac); }
+        #include <opaque_fragment>`)
       .replace('#include <metalnessmap_fragment>', 'float metalnessFactor = vMat.x>.70 && vMat.x<.80 ? .55 : vMat.x;');
   };
   mat.defines = { ...mat.defines, ...(coats ? { COATS: 1 } : {}) };

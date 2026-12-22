@@ -10,7 +10,6 @@ Nothing is posted from here. The factory holds each new Emperors video until it 
 """
 import argparse
 import hashlib
-import importlib
 import json
 import os
 import subprocess
@@ -122,7 +121,7 @@ def main():
     a = ap.parse_args()
     if a.quality == "draft" and "CINE_WORK" not in os.environ:
         sys.exit("draft videos must not reach the posting folders: set CINE_WORK to a scratch folder first")
-    episode = importlib.import_module(f"episodes.{a.episode}")
+    episode = render.load(a.episode)
     shorts = render.shorts_of(a.episode, episode)
     if a.list:
         return print("\n".join(["long: " + episode.TITLE] + [f"{s['name']}: {s['title']}" for s in shorts]))

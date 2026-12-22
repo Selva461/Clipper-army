@@ -5,14 +5,19 @@ captions, soundtrack and description. **It makes no AI calls**: rendering costs 
 
 ## Install (Windows laptop)
 
-Needs what the v2 pipeline already has: the Python venv, ffmpeg, the Kokoro models in `v2\models`, and Chrome or Edge.
-The only Python packages used are `numpy scipy soundfile pillow kokoro_onnx` (and `pytest` for the tests).
+Needs ffmpeg, the Kokoro models in `v2\models`, Chrome or Edge, and its own small Python setup:
 
     cd C:\clipper-army\v2\cine
-    ..\..\.venv\Scripts\python.exe -m pytest -q tests
-    ..\..\.venv\Scripts\python.exe render.py zama --still 18:11      # one picture, in build\zama\stills
+    python -m venv .venv
+    .venv\Scripts\python.exe -m pip install numpy scipy soundfile pillow kokoro_onnx pytest
+    .venv\Scripts\python.exe -m pytest -q tests
+    .venv\Scripts\python.exe render.py zama --still 20:11     # one picture, in build\zama\stills
+
+Measured on the laptop's graphics card: 6.6 full-quality vertical frames a second, so a 74 second Short takes about 6 minutes.
 
 ## Use
+
+`python` below means `.venv\Scripts\python.exe`.
 
     python make.py zama --list                    what one battle gives (1 long film, about 10 Shorts)
     python make.py zama --only zama_elephants     one Short
@@ -27,7 +32,9 @@ The first run needs the internet for map relief and coastlines; they are cached 
 
 ## A new battle
 
-1. Write `episodes/<name>.py` (same format as `zama.py`), every fact with its source.
+1. Write `episodes/<name>.py` (same format as `zama.py`), every fact with its source. Write it so that someone with no history
+   knowledge follows it: everyday words, short sentences, one idea at a time, questions to the viewer. Put the big on-screen words
+   in braces in front of the sentence they belong to: `{THE TRICK: LEAVE GAPS} So Scipio has an idea.` A `^` in front (`{^THE TRICK}`) shows that moment from above.
 2. Add a `CAST` entry in `casting.py`: which look each block wears, who stands in the north, which spoken words point at which
    block. Without one, `default_cast` picks looks from the labels.
 3. Add extra Shorts and the thumbnail moment to `SHORTS` and `THUMBS`.

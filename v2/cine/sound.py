@@ -348,7 +348,7 @@ def master(src, dst):
     want = "loudnorm=I=-14:TP=-1.2:LRA=11"
     squeeze = "acompressor=threshold=-20dB:ratio=2.2:attack=8:release=160:makeup=1.5,alimiter=limit=0.7:attack=3:release=60:level=false"
     r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(src), "-af", f"{squeeze},{want}:print_format=json", "-f", "null", "-"], capture_output=True, text=True, check=True)
-    m = json.loads(r.stderr[r.stderr.rindex("{"):])
+    m = json.loads(r.stderr[r.stderr.rindex("{"):r.stderr.rindex("}") + 1])
     seen = f"measured_I={m['input_i']}:measured_TP={m['input_tp']}:measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true"
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(src), "-af", f"{squeeze},{want}:{seen}", "-ar", str(SR), "-c:a", "pcm_s16le", str(dst)], check=True)
 

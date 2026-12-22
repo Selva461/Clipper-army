@@ -1,6 +1,6 @@
 // Entry point: loads job.json (written by render.py), draws frames, and posts them back.
 import * as THREE from 'three';
-import { World, clamp, smooth } from './world.js';
+import { World, MOODS, clamp, smooth } from './world.js';
 import { Overlay } from './overlay.js';
 import { Battle } from './battle.js';
 import { Atlas } from './atlas.js';
@@ -15,14 +15,14 @@ const visible = kind => { if (battle) battle.group.visible = kind !== 'map'; if 
 async function enter(seg) {
   if (current === seg) return; current = seg;
   if (seg.kind === 'map') { atlas ??= new Atlas(world, job); world.setMood('atlas'); await atlas.setView(seg); }
-  else { battle ??= new Battle(world, job.battle, q); battle.setPhase(seg.phase); world.setMood(seg.mood || 'day'); battle.plan(seg); }
+  else { battle ??= new Battle(world, job.battle, q); battle.setPhase(seg.phase); battle.introduce(seg); world.setMood(battle.hero ? { ...MOODS.dawn, az: battle.hero.f > 0 ? 332 : 118, el: 24 } : seg.mood || 'day'); battle.plan(seg); }
   visible(seg.kind); world.fogOn = seg.kind === 'map' ? 0 : 1;
 }
 
 function pose(seg, t) { // everything that moves, at scene time t
   const p = clamp(t / seg.dur);
   if (seg.kind === 'map') { world.shared.uTac.value = 0; atlas.update(seg, t); return {}; }
-  const v = battle.shoot(t, seg.dur); battle.arrowA = seg.kind === 'battle' ? v.wide : 0; world.shared.uTac.value = v.shot.type === 'tactic' && seg.kind === 'battle' ? 1 : 0; battle.update(p, t + seg.clock, seg.dur, world.camera); return v;
+  const v = battle.shoot(t, seg.dur); battle.arrowA = seg.kind === 'battle' ? v.wide : 0; world.shared.uTac.value = v.shot.type === 'tactic' && seg.kind === 'battle' ? 1 : 0; battle.update(seg.kind === 'hero' ? 1 : p, t + seg.clock, seg.dur, world.camera); return v;
 }
 
 function overlay(seg, t, v) {
@@ -32,13 +32,15 @@ function overlay(seg, t, v) {
   if (seg.kind === 'map') atlas.labels(ui, seg, t);
   if (seg.kind === 'chapter') { ui.chapter(seg.num, seg.name, inOut(.15, seg.dur - .1, .6)); return; }
   if (seg.kind === 'quote') { ui.quote(seg.text, seg.source, inOut(0, seg.dur, .5), t); return; }
-  if (seg.kind === 'battle') {
-    const lab = v.wide; // unit names in wide shots; the unit being talked about is also named in close shots
-    for (const A of battle.live) { const n = A.u.leader || B.labels[A.u.key]; if (!n || A.R.al < .1) continue; const only = !v.wide && v.shot.key === A.u.key && v.shot.type !== 'clash' && !tall, a = v.wide ? lab : only ? smooth((t - v.shot.t0 - .35) * 2.5) * smooth((v.shot.t1 - t) * 3) : 0; if (a <= 0) continue;
-      if (v.wide) ui.plate([A.R.x, battle.height(A.R.x, A.R.z) + 2.4, A.R.z], world.camera, n, B.tags[A.u.key], a * clamp(A.R.al * 3), { size: 1, lift: 34 }); }
-    if (!v.wide && !tall) { const n = B.labels[v.shot.key], a = smooth((t - v.shot.t0 - .3) * 2.4) * smooth((v.shot.t1 - t) * 3); if (n && v.shot.type !== 'clash' && a > 0) { const px = 40 * ui.u; ui.shade(H * .70, H, .55 * a); ui.x.save(); ui.x.globalAlpha = a; ui.x.fillStyle = B.tags[v.shot.key]; ui.x.fillRect(70 * ui.u, H * .85 - px * .6, 6 * ui.u, px * 1.2); ui.x.restore(); ui.text(n.toUpperCase(), 92 * ui.u + 10 * (1 - a), H * .85, 'name', px, { a, align: 'left', track: 3 }); } }
-    if (!seg.words) for (const [text, p0] of seg.caps || []) if (v.wide) ui.caption(text, v.wide * smooth((p - Math.min(p0, .02)) * 9));
+  const beats = seg.beats || [], b = beats.findLastIndex(x => t >= x.t0 - .1), beat = b < 0 ? null : beats[b], beatA = beat ? smooth((t - beat.t0 + .1) / .22) * smooth((Math.min(beats[b + 1]?.t0 ?? 1e9, seg.dur, beat.t0 + 6.5) - t) / .2) : 0, hooked = seg.words && seg.hook && t < seg.hookEnd;
+  if (seg.kind === 'hero') ui.card(seg.name, seg.line, B.teams[battle.hero.f > 0 ? 0 : 1]?.color || '#e9c878', smooth((t - .25) / .5), beatA);
+  if (seg.kind === 'battle') { // say little: the two armies, and whoever is being talked about right now
+    const key = v.shot.heard, A = battle.live.find(x => x.u.key === key), name = key && (B.labels[key] || A?.u.leader), a = smooth((t - v.shot.t0 - .15) * 3) * smooth((v.shot.t1 - t) * 4), top = A && { foot: 3.0, horse: 4.0, elephant: 5.4, chariot: 4.2 }[A.u.kind];
+    if (name && A.R.al > .1) ui.pointer(battle.anchor(A, world.camera, v.shot), world.camera, name, B.tags[key], a, t, v.wide > 0 || v.shot.type === 'tactic' ? 5 : top);
+    if (v.wide > 0) for (const s of [0, 1]) { const team = B.teams[s], L = battle.live.filter(x => x.u.side === s && !x.u.leader && x.R.al > .1); if (!team || !L.length) continue; const z = s ? Math.max(...L.map(x => x.R.z + x.R.h / 2)) + 9 : Math.min(...L.map(x => x.R.z - x.R.h / 2)) - 9, w = L.reduce((m, x) => m + x.R.w * x.R.h, 0), x = L.reduce((m, q) => m + q.R.x * q.R.w * q.R.h, 0) / w; ui.team([x, battle.height(x, z), z], world.camera, team.name, team.color, v.wide); }
+    if (!beats.length && !B.teams.length && !seg.words) for (const [text, p0] of seg.caps || []) if (v.wide) ui.caption(text, v.wide * smooth((p - Math.min(p0, .02)) * 9));
   }
+  if (beat && !hooked) ui.headline(beat.text, beatA);
   if (seg.words) ui.spoken(seg.words, t, seg.hook || '', seg.hook ? smooth(((seg.hookEnd ?? 1e9) - t) / .4) : 0); else if (!seg.clean) ui.mark();
   if (seg.end) { const a = smooth((t - seg.dur + 2.2) / .5); if (a > 0) { ui.x.fillStyle = `rgba(6,5,8,${.55 * a})`; ui.x.fillRect(0, 0, W, H); ui.title(seg.end[0], seg.end[1], a, .46); } }
 }

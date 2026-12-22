@@ -57,7 +57,7 @@ REAR = st(MEET, mas=(560, 920, 300, 60, 1), lae=(1360, 920, 300, 60, 1))
 END = st(REAR, c3=(960, 845, 900, 60, 0.35))
 
 PHASES = {
-    "z_coldopen": (BROKEN, REFORM, [], [("Scipio stops his army and rebuilds it", 0.1)]),
+    "z_coldopen": (CLASH1, REFORM, [], [("Scipio stops his army and rebuilds it", 0.1)]),
     "z_coldopen_trap": (MEET, REAR, [([(250, 200), (250, 800), (560, 915)], 0.1, 0.7, ROME_C), ([(1680, 200), (1680, 800), (1360, 915)], 0.1, 0.7, ROME_C)],
                         [("The Roman cavalry come back", 0.3)]),
     "z_deploy_c": (S0, CARTH, [], [("Elephants, then three lines of infantry", 0.2)]),
@@ -90,119 +90,111 @@ def ch(n, name):
     return (("chapter", f"Chapter {n}: {name}"), "")
 
 
+# Written so that anyone can follow it: everyday words, short sentences, one idea at a time. {WORDS IN BRACES} are not spoken:
+# they appear big on screen from the sentence they stand in front of until the next ones.
+# A ^ in front shows that moment from high above, for ideas that are easiest to see as a plan.
 SEGMENTS = [
     (("battle", "z_coldopen"),
-     "Autumn, two hundred and two B C. A plain in North Africa, a few days' march from Carthage. "
-     "The ground between two armies is so thick with bodies and blood that the Roman soldiers cannot keep their ranks. "
-     "So the Roman general does something almost unheard of in the middle of a battle. He stops. "
-     "He pulls his front line back, moves his second and third lines out to the wings, and rebuilds his whole army into one long line, while the enemy watches."),
+     "{THE MIDDLE OF A HUGE BATTLE} Two giant armies are fighting. Red is Rome. Blue is Hannibal, the most feared general alive. "
+     "{^THEN ROME STOPS} And right in the middle of the fight, the Roman general does something crazy. He tells his army to stop. "
+     "{^HE MOVES EVERYONE AROUND} Not to run away. To move everyone around, like pieces on a chess board, while the enemy stands there and watches."),
     (("battle", "z_coldopen_trap"),
-     "In front of him stand the best soldiers Carthage has left, veterans who have fought in Italy for fifteen years under the man who destroyed the Romans at Cannae. "
-     "The two lines meet, and for a long time neither gives way. What decides it is a cloud of dust behind the Carthaginians. "
-     "The Roman cavalry, who had chased the enemy horsemen off the field, are coming back."),
-    (("map", AFRICA, [("mark", "Carthage", "Carthage", "carthage"), ("pulse", "Zama"), ("title", "ZAMA", "202 BC"), ("date", "202 BC")]),
-     "The Roman general was Publius Cornelius Scipio. His enemy was Hannibal. Fourteen years earlier, Scipio had been a young officer at Cannae and had survived it. "
-     "This is the story of the battle of Zama, and of how the student finally beat the teacher."),
+     "{NOBODY IS WINNING} Then the two armies crash together, and nobody can win. They push, and push, and push. "
+     "{WHAT IS THAT DUST?} And then Hannibal's men see dust rising behind them. It is horses. Thousands of them. {ARE THEY FRIENDS OR ENEMIES?} And in a moment, they will find out whose side those riders are on."),
+    (("hero", "scipio", "SCIPIO", "He leads Rome, the red army", "z_deploy_r"),
+     "To understand this, you only need to know two people. This is Scipio. He leads the Romans. He is about thirty four, he is clever, and he has one big thing in his favour. {HE LEARNS FROM HIS ENEMY} He has spent years studying the man he has to beat."),
+    (("hero", "hannibal", "HANNIBAL", "He leads Carthage, the blue army", "z_deploy_c"),
+     "And this is Hannibal. He leads the army of Carthage, a rich city in Africa. Years ago he took elephants over the snowy Alps, and he beat the Romans again and again. {ROME'S WORST NIGHTMARE} To Rome, he is the monster under the bed."),
+    (("map", AFRICA, [("mark", "Carthage", "Carthage", "carthage"), ("pulse", "Zama"), ("title", "ZAMA", "202 BC")]),
+     "They met here, in North Africa, more than two thousand years ago, near a place called Zama. And this is the story of how the student finally beat the teacher."),
 
-    ch(1, "The survivor"),
-    (("map", MED, [("tint", "rome_italy", "rome"), ("mark", "Cannae", "Cannae", "rome"), ("date", "216 BC")]),
-     "After Cannae, Livy says, a group of young Roman nobles talked about abandoning Italy altogether. "
-     "A military tribune of about twenty, Publius Scipio, walked into the room with his sword drawn and made them swear they would never desert Rome. "
-     "His father and his uncle were Roman commanders fighting the Carthaginians in Spain."),
-    (("map", SPAIN, [("tint", "barcid_spain", "carthage"), ("mark", "New Carthage", "New Carthage", "carthage", "l"), ("mark", "Tarraco", "Tarraco", "rome"), ("date", "211 BC")]),
-     "In two hundred and eleven, both of them were killed there, in separate battles, within a few weeks. Rome's war in Spain collapsed. "
-     "The next year, the Roman people gave command of what was left to the son, who was then only about twenty five, younger than any Roman who had held such a command."),
-    (("map", SPAIN, [("tint", "barcid_spain", "carthage"), ("route", ["Tarraco", (0.4, 40.2), (-0.6, 38.6), "New Carthage"], "rome"), ("pulse", "New Carthage"), ("date", "209 BC")]),
-     "Scipio struck where nobody expected. He marched straight at New Carthage, the Carthaginian capital in Spain, with its treasury and its harbour. "
-     "Polybius says he had learned from fishermen that the lagoon behind the city walls became shallow at low tide. "
-     "While his main army attacked the front, a column waded through the lagoon and climbed the undefended wall behind. The city fell in a single day."),
+    ch(1, "The boy who would not quit"),
+    (("map", MED, [("tint", "rome_italy", "rome"), ("mark", "Cannae", "Cannae", "rome")]),
+     "Let's go back fourteen years. {ROME'S WORST DAY} At a place called Cannae, Hannibal surrounded a giant Roman army and destroyed it in one day. Scipio was there. He was about nineteen, and he got out alive. "
+     "{SOME WANTED TO GIVE UP} Soon after, a writer called Livy tells us, a few young nobles wanted to give up and leave Italy for good. {SCIPIO SAID NO} Scipio walked in, pulled out his sword, and made every one of them promise to stay and fight."),
+    (("map", SPAIN, [("tint", "barcid_spain", "carthage"), ("mark", "New Carthage", "New Carthage", "carthage", "l"), ("mark", "Tarraco", "Tarraco", "rome")]),
+     "Then it got worse for him. {HE LOST HIS FATHER} His father and his uncle were fighting in Spain, and within a few weeks, both of them were killed. The Roman army in Spain was nearly finished. Who would want that job now? "
+     "{HE TOOK THE JOB AT 25} Scipio did. He was only about twenty five, and Rome had never trusted a job that big to someone so young."),
+    (("map", SPAIN, [("tint", "barcid_spain", "carthage"), ("route", ["Tarraco", (0.4, 40.2), (-0.6, 38.6), "New Carthage"], "rome"), ("pulse", "New Carthage")]),
+     "{HIS TARGET: THE ENEMY'S MAIN CITY} So what did he do first? He went straight for the enemy's most important city in Spain. It had big walls on one side, and water on the other. Nobody guarded the water. Why would they? "
+     "{THE SECRET: THE WATER GETS SHALLOW} But Scipio had talked to the local fishermen, and they told him a secret. At certain times, that water gets so low that you can walk through it. "
+     "{THEY WALKED IN THE BACK} So while his army made lots of noise at the front, a small group walked through the water and climbed in at the back. The city fell in one day."),
 
-    ch(2, "Hannibal's own tricks"),
-    (("map", SPAIN, [("tint", "barcid_spain", "carthage"), ("swords", "Ilipa", "Ilipa, 206 BC"), ("date", "206 BC")]),
-     "Scipio had studied his enemy. At Ilipa, in southern Spain, he faced a larger Carthaginian army. For days he drew up his army the same way, with his best Roman troops in the centre. "
-     "Then, on the day of battle, he swapped them. His Spanish allies went in the middle, his Roman legions on the wings, and he attacked early, before the enemy had eaten. "
-     "The Carthaginian army was broken, and Carthage lost Spain for good."),
-    (("map", AFRICA, [("mark", "Carthage", "Carthage", "carthage"), ("route", [(11.6, 37.6), "Utica"], "rome"), ("mark", "Utica", "Utica", "rome", "l"), ("mark", "Cirta", "Masinissa's Numidia", "gold", "r"), ("date", "204 - 203 BC")]),
-     "In two hundred and four, Scipio landed in Africa, near the city of Utica. He found an ally in Masinissa, a Numidian prince and one of the finest cavalry leaders of the age. "
-     "One night in two hundred and three, Scipio's men set fire to the reed-and-wood camps of the two armies sent against him. Polybius says thousands died in the flames and the panic. "
-     "Carthage had only one card left. It called Hannibal home."),
+    ch(2, "Stealing Hannibal's tricks"),
+    (("map", SPAIN, [("tint", "barcid_spain", "carthage"), ("swords", "Ilipa", "Ilipa, 206 BC")]),
+     "Scipio loved a good trick. {DAY AFTER DAY, THE SAME PLAN} In his biggest battle in Spain, he lined up his army the same way every day. Best soldiers in the middle. Every single day. So the enemy got used to it, and put their best men in the middle too. "
+     "{THEN HE SWAPPED THEM} Then one morning he came out very early, before the enemy had eaten breakfast, and he had swapped everyone around. Now his best soldiers were on the sides, facing the enemy's weaker men. "
+     "{SPAIN WAS HIS} It worked, and Carthage lost Spain for good."),
+    (("map", AFRICA, [("mark", "Carthage", "Carthage", "carthage"), ("route", [(11.6, 37.6), "Utica"], "rome"), ("mark", "Utica", "Utica", "rome", "l"), ("mark", "Cirta", "Masinissa", "gold", "r")]),
+     "{HE TOOK THE WAR TO AFRICA} Next, Scipio sailed to Africa, right next to Carthage itself. That is like walking up to someone's front door. {HIS NEW FRIEND: MASINISSA} There he made a friend, a prince called Masinissa, who had some of the best horse riders in the world. Remember him. He is going to matter. "
+     "{ONE NIGHT, TWO CAMPS ON FIRE} Two armies came to stop Scipio. They slept in huts made of wood and dry reeds. So one night, his men set the huts on fire, and both armies were ruined. "
+     "{CARTHAGE CALLED FOR HELP} Carthage was scared now. There was only one man left to call. Hannibal."),
 
-    ch(3, "Two generals"),
-    (("map", MED, [("tint", "rome_italy", "rome"), ("route", [(16.5, 39.0), (14.0, 37.0), "Hadrumetum"], "carthage"), ("mark", "Hadrumetum", "Hadrumetum", "carthage", "l"), ("date", "203 BC")]),
-     "Hannibal had been in Italy for fifteen years. He had won almost every battle he fought there, and he had never taken Rome. "
-     "In two hundred and three he sailed home and landed at Hadrumetum, on the coast south of Carthage. Some of the men who stepped off the ships with him had been fighting at his side since the Alps."),
-    (("quote", "Hannibal offered to give up Spain, Sicily, Sardinia and every island between Italy and Africa. Scipio refused.",
-      "the meeting before the battle, after Polybius 15.6-8"),
-     "Before the battle, the two generals met in the open ground between their armies, each with an interpreter. Polybius records the conversation. "
-     "Hannibal offered peace. Carthage would give up Spain, Sicily, Sardinia and every island between Italy and Africa. "
-     "Scipio refused. Carthage had already broken one truce that year by seizing Roman supply ships. Tomorrow, he said, they would fight."),
+    ch(3, "Face to face"),
+    (("map", MED, [("tint", "rome_italy", "rome"), ("route", [(16.5, 39.0), (14.0, 37.0), "Hadrumetum"], "carthage"), ("mark", "Hadrumetum", "Hannibal lands", "carthage", "l")]),
+     "{15 YEARS FAR FROM HOME} Hannibal had been fighting in Italy for fifteen years. Fifteen years, far from home, winning battle after battle, but never taking the city of Rome. Now he got on a ship and sailed back to Africa. Some of the men with him had been at his side since the very start."),
+    (("quote", "Hannibal asked for peace. Scipio said no.",
+      "the meeting before the battle, retold from Polybius 15.6-8"),
+     "And then something amazing happened. Before the battle, the two generals walked out between their armies and talked. Just the two of them, and their translators. "
+     "Hannibal said, let's have peace. You can keep Spain, and all the islands. But Scipio said no. Carthage had already broken one promise that year, and he did not trust them with another. So there was only one way left to settle it."),
 
-    ch(4, "Elephants and lanes"),
+    ch(4, "80 elephants"),
     (("battle", "z_deploy_c"),
-     "Hannibal drew up his army in three lines, with more than eighty war elephants in front of them. The first line was mercenaries: Ligurians, Gauls, Balearic slingers and Moors. "
-     "The second was newly raised Carthaginians and Libyans. The third, held back more than a stade behind the others, was the army he had brought from Italy. "
-     "His Carthaginian cavalry stood on his right, his Numidian horsemen on his left."),
+     "This is Hannibal's army. {80 WAR ELEPHANTS} Right at the front, he puts more than eighty war elephants. Each one is as heavy as a small truck, and they are all pointing at the Romans. "
+     "{^HIS BEST MEN WAIT AT THE BACK} Behind the elephants stand three lines of soldiers. First, hired fighters. Then, new soldiers. And at the very back, his best men, the ones who came home with him from Italy. On both sides, he has his riders."),
     (("battle", "z_deploy_r"),
-     "Scipio placed his heavy infantry in its usual three lines: the young hastati in front, the principes behind them, the veteran triarii at the back. "
-     "But he did not stagger the units in the usual chequerboard. He placed each maniple directly behind the one in front of it, "
-     "so that clear lanes ran from the front of his army all the way to the back."),
+     "Now, imagine you are Scipio. Eighty elephants are about to run at you. What do you do? You can't stop them. They are too big. "
+     "{^THE TRICK: LEAVE GAPS} So Scipio has an idea, and it is beautifully simple. Don't stop them. Let them through. Romans normally stand like a chess board, with every gap covered. This time, he leaves long, straight, empty paths, all the way through his army."),
     (("battle", "z_lanes"),
-     "He filled those lanes with his light troops, the velites, and told them what to do when the elephants came. "
-     "Masinissa and his Numidians took the right wing. Scipio's friend Gaius Laelius took the Italian cavalry on the left."),
+     "{HIDE THE GAPS} Then he hides those paths. He fills them with light soldiers who are quick on their feet, so from the front, Hannibal can't see a thing. "
+     "{^HORSES ON BOTH SIDES} And on the two ends, he puts his riders. Masinissa is on one side. On the other is Laelius, Scipio's best friend."),
 
     ch(5, "The charge"),
     (("battle", "z_elephants"),
-     "The battle began with the elephants. As they moved forward, Polybius says, the Romans blew trumpets and horns all along the line. "
-     "Some of the elephants panicked at the noise and turned back, straight into Hannibal's own Numidian cavalry on his left. "
-     "Others charged the Roman line and found the lanes. The velites ran in front of them, threw javelins into their flanks, and ducked aside, and the animals thundered through the gaps and out the back."),
+     "{HERE THEY COME} Here come the elephants. The ground is shaking. But elephants have a weakness. They hate loud noise. {THE ROMANS MAKE NOISE} So the Romans blow every trumpet they have. "
+     "{SOME TURN BACK} Some of the elephants panic, turn around, and run straight into Hannibal's own riders. {^THE REST RUN INTO THE GAPS} The others keep coming, and then they see the empty paths. And what would you do, if you were an elephant? You would take the easy way. "
+     "The light soldiers jump aside, and the elephants run through the gaps, and out the back. {80 ELEPHANTS. ONE SIMPLE TRICK.} Hannibal's scariest weapon is gone."),
     (("battle", "z_cavalry"),
-     "Masinissa charged the disordered Numidians on Hannibal's left. Laelius charged the Carthaginian cavalry on the right. "
-     "Both wings of Hannibal's cavalry were driven off the field, and both wings of Roman cavalry rode after them, out of sight. "
-     "It is the opposite of Cannae. This time it is Hannibal who has lost his horsemen."),
+     "{NOW THE HORSES} Now Scipio sends in his horses. Masinissa charges on one side. Laelius charges on the other. Hannibal's riders are already in a mess, because their own elephants just ran into them. So they turn and run. "
+     "{^THE ROMAN HORSES ARE GONE TOO} But here is the problem. Scipio's riders chase after them, and they all disappear. Now Scipio has no horses either. Will they come back in time?"),
 
-    ch(6, "The three lines"),
+    ch(6, "Hannibal's army breaks"),
     (("battle", "z_clash"),
-     "Now the infantry met. The hastati crashed into Hannibal's mercenaries, and Polybius describes the Romans shouting together and clashing swords on shields as they pushed forward. "
-     "The mercenaries fought well at first, but the second line of Carthaginians and Libyans did not move up to help them."),
+     "{FOOT SOLDIERS CRASH TOGETHER} So now it is down to the men on foot. The Roman front line runs forward, shouting, banging their swords on their shields. They crash into Hannibal's hired fighters. "
+     "{NOBODY COMES TO HELP} The hired fighters are good. They hold on. But they look behind them for help, and the new soldiers in the second line are just standing there."),
     (("battle", "z_break"),
-     "The mercenaries believed they had been abandoned, and Polybius says they turned and attacked the second line. "
-     "Both lines broke, and the fugitives ran back towards the third line. Hannibal's veterans lowered their spears and would not let them through. "
-     "The survivors scattered to the wings and away."),
+     "{THEY FEEL BETRAYED} How would you feel? They feel betrayed. {^BLUE FIGHTS BLUE} They get so angry that they turn around and attack their own side. Now Hannibal's army is fighting itself. "
+     "Both lines fall apart, and everyone runs for safety, back to Hannibal's best men. {HANNIBAL'S BEST MEN SAY NO} But his best men point their spears and say, no. You are not bringing that mess in here. Go around."),
 
-    ch(7, "The field of bodies"),
+    ch(7, "The strangest move of the day"),
     (("battle", "z_reform"),
-     "This is where our story began. Between the Romans and Hannibal's last line lay a field of dead and wounded men, slippery with blood. "
-     "A charge across it would arrive in pieces. So Scipio stopped. He had the wounded carried to the rear, pulled the hastati back, "
-     "and sent the principes and the triarii out to either side, until his whole army stood in one long line."),
+     "This is the moment from the start of our story. {HANNIBAL'S BEST MEN ARE STILL FRESH} Hannibal's best men have not fought yet. They are not even tired. The Romans are. And the ground between them is a terrible mess. If the Romans run across it, they will arrive in little groups, and lose. "
+     "{SO SCIPIO STOPS} So Scipio stops. He helps the wounded to the back. He keeps his front line in the middle, and moves the lines behind it out to the left and to the right. {^THREE SHORT LINES BECOME ONE LONG LINE} Three short lines become one long line. Now he is ready."),
     (("battle", "z_meet"),
-     "Then the two best infantry forces of the age advanced over the bodies and met. Polybius says they were equal in numbers, in courage and in weapons, "
-     "and that the fight went on for a long time without either side giving way."),
+     "{THE BEST AGAINST THE BEST} And now it is the best against the best. Polybius, a writer who talked to men who were there, says the two sides were equal. Same number of men. Same courage. Same weapons. {NOBODY MOVES BACK} For a long time, nobody takes a single step back. Somebody needs a miracle."),
 
-    ch(8, "The return"),
+    ch(8, "The dust cloud"),
     (("battle", "z_rear"),
-     "Then, as Polybius puts it, Laelius and Masinissa arrived at just the right moment. Their cavalry came back from the chase and charged Hannibal's veterans from behind. "
-     "It was the move that had won Cannae, done to the man who invented it."),
+     "{LOOK BEHIND HANNIBAL} And then, dust. Behind Hannibal. The riders are back. But whose riders? {^THEY ARE ROMAN} It is Masinissa and Laelius, and they hit Hannibal's best men from behind. "
+     "{HANNIBAL'S OWN TRICK} Do you remember Cannae, Rome's worst day? That is exactly how Hannibal won it, with horses from behind. Scipio just beat him with his own trick."),
     (("battle", "z_end"),
-     "Most of the veterans died where they stood. Polybius says more than twenty thousand Carthaginians were killed and almost as many captured, "
-     "and that about fifteen hundred Romans died. Hannibal escaped with a few horsemen to Hadrumetum. He told the Carthaginian senate there was no choice now but to make peace."),
+     "{THE BATTLE IS OVER} It is over. Polybius says more than twenty thousand of Hannibal's men died, and almost as many were captured. Rome lost about fifteen hundred. {HANNIBAL GETS AWAY} Hannibal gets away with a few riders. And when he gets home, he tells his leaders the truth. We lost. It is time to make peace."),
 
-    ch(9, "Africanus"),
-    (("map", MED, [("tint", "rome_italy", "rome"), ("tint", "carthage_africa", "carthage"), ("box", ["Peace of 201 BC (Polybius 15.18):", "10,000 talents over 50 years", "all but 10 warships, all elephants", "no war without Rome's consent"]), ("date", "201 BC")]),
-     "The peace of two hundred and one stripped Carthage bare. It paid ten thousand talents of silver over fifty years. It handed over its war elephants and all but ten of its warships. "
-     "And it could no longer make war on anyone without Rome's permission. Scipio came home to a triumph and a new name: Africanus."),
-    (("map", MED, [("mark", "Carthage", "Carthage", "carthage"), ("mark", "Bithynia", "Bithynia", "ink", "l"), ("date", "c. 183 BC")]),
-     "Hannibal did not disappear. He became the chief magistrate of Carthage, was driven into exile by Roman pressure, and spent his last years advising Rome's enemies in the east. "
-     "Around one hundred and eighty three, cornered in Bithynia, he took poison rather than be handed over. Scipio, sidelined at home, died at around the same time."),
+    ch(9, "What happened next"),
+    (("map", MED, [("tint", "rome_italy", "rome"), ("tint", "carthage_africa", "carthage"), ("box", ["What Carthage had to do:", "pay Rome for 50 years", "give up its elephants", "give up almost all its warships", "ask Rome before any war"])]),
+     "Carthage had to pay Rome a mountain of silver, every year, for fifty years. It had to give up its elephants and almost all of its warships. And it could not start a war unless Rome said yes. "
+     "{A NEW NAME: AFRICANUS} Scipio went home a hero, and people gave him a new name. Scipio Africanus. Scipio, the man who won Africa."),
+    (("map", MED, [("mark", "Carthage", "Carthage", "carthage"), ("mark", "Bithynia", "Hannibal's last home", "ink", "l")]),
+     "And Hannibal? {HANNIBAL NEVER STOPPED} He became a leader in Carthage, and he was good at it. So good that Rome got nervous, and he had to run. For years he moved from king to king, helping anyone who stood up to Rome. "
+     "When the Romans finally found him, he took poison, so that they could never catch him. {THEY DIED AT ABOUT THE SAME TIME} And Scipio, the man who finally beat him, died at around the same time."),
     (("battle", "z_lanes"),
-     "At Zama, Scipio beat Hannibal by learning from him. He took away the cavalry advantage that had won Cannae, gave the elephants somewhere harmless to go, "
-     "and kept his nerve long enough to rebuild his army in the middle of the fight."),
-    (("map", (40.0, 36.5, 2200), [("title", "NEXT: GAUGAMELA", "Alexander and the battlefield Darius built for him")]),
-     "Next time on Emperors at War: a king who flattened a whole plain so his chariots could win, and the young man who simply refused to fight on it. "
-     "Subscribe so you don't miss it."),
+     "{HOW DO YOU BEAT A GENIUS?} So how do you beat a genius? Scipio showed us three things. {1. LEARN HIS TRICKS} One, learn from him. {^2. MAKE ROOM FOR THE ELEPHANTS} Two, if something is too big to stop, get out of its way. {3. STAY CALM} And three, when everybody else is rushing, stay calm and fix your plan."),
+    (("map", (40.0, 36.5, 2200), [("title", "NEXT: GAUGAMELA", "Alexander against the biggest army he ever faced")]),
+     "Next time, a king makes a whole field flat, just so his chariots can go faster. And one young man beats him, by not standing where he is supposed to. Subscribe, so you don't miss it."),
 ]
 
-BATTLE_CHAPTERS = ("Chapter 5: The charge", "Chapter 6: The three lines", "Chapter 7: The field of bodies", "Chapter 8: The return")
-SHORTS = [("zama_coldopen", [0, 1, 2], "He stopped the battle in the middle"), ("zama_elephants", [15, 16, 18], "80 war elephants vs one simple trick")]
+BATTLE_CHAPTERS = ("Chapter 5: The charge", "Chapter 6: Hannibal's army breaks", "Chapter 7: The strangest move of the day", "Chapter 8: The dust cloud")
+SHORTS = [("zama_coldopen", [0, 1, 2], "He stopped in the middle of a battle"), ("zama_elephants", [16, 17, 18, 20], "How do you stop 80 elephants?")]
 
 COLD_OPEN = "The general who stopped the battle"
 BLURB = ("Zama, North Africa, 202 BC. Hannibal, undefeated in Italy for fifteen years, faced Publius Cornelius Scipio with 80 war elephants "

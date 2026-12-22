@@ -28,10 +28,10 @@ export function noiseTexture(n = 512, seed = 5) {
 
 // sun: azimuth/elevation in degrees; colours are linear light
 export const MOODS = {
-  dawn:   { az: 118, el: 13, sun: [4.9, 3.75, 2.65], sky: [.20, .33, .58], hor: [.90, .70, .50], amb: 1.0, fog: .0021, cloud: .5, expo: 1.02 },
-  day:    { az: 140, el: 33, sun: [5.0, 4.2, 3.15], sky: [.14, .31, .62], hor: [.72, .74, .72], amb: 1.1, fog: .0014, cloud: .45, expo: .95 },
-  haze:   { az: 205, el: 22, sun: [4.9, 3.85, 2.75], sky: [.27, .36, .48], hor: [.86, .74, .57], amb: 1.05, fog: .0036, cloud: .55, expo: .98 },
-  dusk:   { az: 248, el: 8, sun: [4.8, 3.0, 1.75], sky: [.13, .19, .40], hor: [.92, .58, .36], amb: .85, fog: .0026, cloud: .62, expo: 1.08 },
+  dawn:   { az: 118, el: 13, sun: [4.9, 3.75, 2.65], sky: [.15, .33, .72], hor: [1.0, .74, .50], amb: 1.08, fog: .0016, cloud: .5, expo: 1.1 },
+  day:    { az: 140, el: 33, sun: [5.0, 4.2, 3.15], sky: [.09, .30, .78], hor: [.66, .77, .86], amb: 1.15, fog: .0011, cloud: .45, expo: .95 },
+  haze:   { az: 205, el: 22, sun: [4.9, 3.85, 2.75], sky: [.17, .35, .66], hor: [.92, .78, .56], amb: 1.1, fog: .0026, cloud: .55, expo: 1.04 },
+  dusk:   { az: 248, el: 8, sun: [4.6, 3.25, 2.15], sky: [.13, .23, .52], hor: [.95, .62, .42], amb: .85, fog: .0026, cloud: .62, expo: 1.08 },
   night:  { az: 215, el: 34, sun: [.62, .82, 1.25], sky: [.012, .022, .055], hor: [.045, .065, .11], amb: .6, fog: .002, cloud: .5, expo: 1.5 },
   atlas:  { az: 318, el: 36, sun: [4.4, 3.8, 3.0], sky: [.10, .20, .34], hor: [.46, .52, .56], amb: .9, fog: 0, cloud: 0, expo: 1.0 },
 };
@@ -132,8 +132,8 @@ export class World {
         vec3 bl=(texture2D(t,vUv+vec2(uE.x,0.)).rgb+texture2D(t,vUv-vec2(uE.x,0.)).rgb+texture2D(t,vUv+vec2(0.,uE.y)).rgb+texture2D(t,vUv-vec2(0.,uE.y)).rgb)*.25; s=max(s+(s-bl)*.22,0.);
         s+=texture2D(tQ,vUv).rgb*.10+texture2D(tE,vUv).rgb*.13+texture2D(tR,vUv).rgb*.30;
         s*=uExpo; s*=mix(1.,smoothstep(1.02,.28,length(c*vec2(mix(1.,uAsp,.35),mix(1.,1./uAsp,.35)))),.62*uVig);
-        s=aces(s*1.12); s=pow(s,vec3(1./2.2));
-        float l=dot(s,vec3(.299,.587,.114)); s=mix(vec3(l),s,1.12); s+=mix(vec3(-.012,.004,.020),vec3(.018,.006,-.016),smoothstep(.12,.75,l)); s=mix(s,s*s*(3.-2.*s),.28);
+        s=aces(s*1.2); s=pow(s,vec3(1./2.2));
+        float l=dot(s,vec3(.299,.587,.114)); s=mix(vec3(l),s,1.3); s+=mix(vec3(-.012,.004,.020),vec3(.018,.006,-.016),smoothstep(.12,.75,l)); s=mix(s,s*s*(3.-2.*s),.28);
         float g=fract(sin(dot(gl_FragCoord.xy+uSeed*17.3,vec2(12.9898,78.233)))*43758.5453)-.5; s+=g*.022*(1.-l*.6);
         gl_FragColor=vec4(clamp(s,0.,1.)*uFade*uW,uW); }`, { blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor, blendEquation: THREE.AddEquation, transparent: true });
     this.pCopy = pass({ t: { value: this.rtAcc.texture } }, 'uniform sampler2D t; void main(){ gl_FragColor=vec4(texture2D(t,vUv).rgb,1.); }');
