@@ -1,6 +1,6 @@
 # Clipper Army master runbook: machine version
 
-Version 1.5, 22 Dec 2026. Owner: Avles. Readers: Claude sessions, project threads, any coding agent.
+Version 1.6, 22 Dec 2026. Owner: Avles. Readers: Claude sessions, project threads, any coding agent.
 Plain-English twin: `docs/runbook/RUNBOOK-plain.md` (same steps, same numbers, written for Avles to check).
 
 ---
@@ -260,6 +260,15 @@ audience; do NOT target or label videos as made for kids (YouTube limits those).
 4. The picture always shows who or what the voice is naming at that second. Ideas that are a plan are shown from above.
 5. Ask the viewer questions they can answer, and end with a lesson they can repeat. They should feel smart without effort.
 6. Simple never means wrong: R6.3 fact rules still apply.
+
+R6.5 **Main characters stand out (STANDING, Avles 22 Dec 2026: "main hero should be unique armor or something. Same for other
+people ... Every character should not be the same. Remember that from now on").** Every video, every channel. Checks:
+1. Each person the story is about has one look (headwear, outfit, cape or colour, horse or prop) that nobody else in any video
+   wears, recognisable from far away and the same every time they return. Take real details from the sources when there are any.
+2. They are introduced alone by name and face, and are visibly inside the action afterwards, with a name tag.
+3. The picture goes to them when the voice names them; nobody blocks them.
+4. Ordinary people differ from each other too (face, hair, skin tone, height).
+In the Emperors engine: `star` looks and `characters` in `casting.py`; a test fails if two main characters look alike.
 
 ---
 
@@ -569,6 +578,7 @@ long ChatClipIt items going to IG; Related-video links; Test & compare titles/th
 
 | Date | Version | Change | Who |
 |---|---|---|---|
+| 22 Dec 2026 | 1.6 | R6.5 Main characters stand out (Avles's standing rule) | Claude, asked by Avles |
 | 22 Dec 2026 | 1.5 | Merged two parallel 1.4 edits (1.4a Drive-then-delete from the laptop thread, 1.4b R6.4 + R8.3A from the animation thread); no rule changed | Claude, asked by the coordinator |
 | 22 Dec 2026 | 1.4a | Storage: per-video Drive-then-delete after a video is live everywhere (no daily cleanup job); R3.3a Drive sign-in | Claude, asked by Avles |
 | 22 Dec 2026 | 1.4b | R6.4 Easy for anyone (Avles's rule on storytelling); R8.3A Emperors film engine, look awaiting his OK | Claude, asked by Avles |

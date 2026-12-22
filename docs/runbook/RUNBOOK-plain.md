@@ -1,6 +1,6 @@
 # Clipper Army: how we do everything (plain version)
 
-Version 1.5, 22 Dec 2026. This is the version for Avles to read and check. Claude follows a more detailed twin
+Version 1.6, 22 Dec 2026. This is the version for Avles to read and check. Claude follows a more detailed twin
 (`RUNBOOK-machine.md`) with the exact commands and file names. Both say the same thing. If you change a step here,
 Claude changes it in both.
 
@@ -80,6 +80,8 @@ record book of every video. The dashboard "My Channels" (Desktop shortcut) shows
 - **Easy for anyone (your rule, 22 Dec):** a person who knows no history must get it the first time. Everyday words, short
   sentences, one idea at a time with a few big words on screen, two team colours, and only the names that matter. The picture
   always shows what the voice is talking about. Simple and fun, but still true.
+- **Main characters stand out (your rule, 22 Dec):** the hero and every other important person has their own armor, headwear, cape
+  and horse that nobody else wears, a name tag, and a close shot when they are named. Ordinary people differ from each other too.
 - **New Emperors look (waiting for your OK):** 3D cartoon armies made on your laptop, with no AI cost for each video. One command
   makes the long film and 9-10 Shorts, and it carries on by itself if the laptop was shut down.
 
@@ -190,6 +192,7 @@ When one of our videos gets popular, we post it again on the same channel with r
 
 | Date | Version | Change |
 |---|---|---|
+| 22 Dec 2026 | 1.6 | Section 6: "Main characters stand out" rule |
 | 22 Dec 2026 | 1.5 | Joined the two 1.4 changes below into one version |
 | 22 Dec 2026 | 1.4a | Posted videos are saved to Drive, then deleted from the laptop |
 | 22 Dec 2026 | 1.4b | Section 6: "Easy for anyone" rule, and the new Emperors look (waiting for your OK) |
