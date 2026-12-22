@@ -97,13 +97,13 @@ def ch(n, name):
 
 SEGMENTS = [
     (("battle", "g_coldopen"),
-     "{ONE HUGE ARMY} Two armies on a big, flat field. Green is Persia, the biggest empire in the world. Purple is a young king called Alexander. Green has far more soldiers. "
+     "{PURPLE AGAINST GREEN} Two armies on a big, flat field. Green is Persia, the biggest empire in the world. Purple is a young king called Alexander. Green has far more soldiers. "
      "{^LOOK. A GAP.} And then, just for a moment, a hole opens in the green line. And Alexander sees it."),
     (("battle", "g_coldopen_flee"),
      "{HE GOES STRAIGHT FOR IT} He turns his horses, and he races straight into the gap, straight at the king of Persia. {THE KING RUNS} And the most powerful man in the world turns his chariot around, and runs away."),
-    (("hero", "alexander", "ALEXANDER", "He leads Macedon, the purple army", "g_deploy_m"),
+    (("hero", "alexander", "ALEXANDER", "He leads the purple army", "g_deploy_m"),
      "This is Alexander. He is twenty five years old, and he is king of a small country called Macedon, north of Greece. {HE ALWAYS GOES FIRST} When there is a fight, he does not watch from a hill. He rides in front."),
-    (("hero", "darius", "DARIUS", "He rules Persia, the green army", "g_deploy_p"),
+    (("hero", "darius", "DARIUS", "He leads the green army", "g_deploy_p"),
      "And this is Darius. He is the king of kings. His empire once went all the way from Egypt almost to India. {HE HAS EVERYTHING} He has more land, more gold, and many more soldiers. So how does he lose?"),
     (("map", MESO, [("tint", "persia", "persia"), ("pulse", "Gaugamela"), ("title", "GAUGAMELA", "1 October 331 BC")]),
      "They met in what is now the north of Iraq, at a place called Gaugamela. Darius had built the perfect battlefield. And Alexander beat him with one very simple idea. He did not stand where he was supposed to."),

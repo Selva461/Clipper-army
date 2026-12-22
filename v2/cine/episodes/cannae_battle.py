@@ -19,11 +19,11 @@ def st(**kw):
 FULL = dict(rinf=(960, 300, 480, 300, 1), rcav=(440, 300, 150, 90, 1), acav=(1480, 300, 190, 90, 1), hcav=(440, 760, 170, 90, 1),
             ncav=(1480, 760, 190, 90, 1), afl=(610, 700, 120, 190, 1), afr=(1310, 700, 120, 190, 1), cres=(960, 700, 0, 0, 1),
             bulge=(110, 0, 0, 0, 0), han=(960, 735, 0, 0, 1))
-PUSH = dict(FULL, rinf=(960, 420, 470, 300, 1), bulge=(20, 0, 0, 0, 0), rcav=(440, 300, 150, 90, 0), acav=(1480, 300, 190, 90, 0),
+PUSH = dict(FULL, rinf=(960, 480, 470, 300, 1), bulge=(20, 0, 0, 0, 0), rcav=(440, 300, 150, 90, 0), acav=(1480, 300, 190, 90, 0),
             hcav=(1250, 130, 170, 90, 1), ncav=(1650, 250, 190, 90, 0.0))
-SAG = dict(PUSH, rinf=(960, 520, 400, 330, 1), bulge=(-120, 0, 0, 0, 0), hcav=(1250, 130, 170, 90, 1))
-TRAP = dict(SAG, afl=(700, 560, 120, 230, 1), afr=(1220, 560, 120, 230, 1), hcav=(960, 300, 380, 80, 1))
-RING = dict(TRAP, rinf=(960, 530, 360, 300, 1), afl=(735, 560, 110, 260, 1), afr=(1185, 560, 110, 260, 1), hcav=(960, 345, 360, 70, 1), cres=(960, 700, 0, 0, 1))
+SAG = dict(PUSH, rinf=(960, 590, 400, 320, 1), bulge=(-120, 0, 0, 0, 0), hcav=(1250, 130, 170, 90, 1))
+TRAP = dict(SAG, afl=(700, 600, 120, 230, 1), afr=(1220, 600, 120, 230, 1), hcav=(960, 385, 380, 80, 1))
+RING = dict(TRAP, rinf=(960, 595, 360, 300, 1), afl=(725, 600, 110, 260, 1), afr=(1195, 600, 110, 260, 1), hcav=(960, 405, 360, 70, 1), cres=(960, 700, 0, 0, 1))
 
 PHASES = {
     # name: (start state, end state, arrows [(points, start_p, end_p, colour)], captions [(text, start_p)])
@@ -52,9 +52,9 @@ PHASES = {
                     dict(PUSH, hcav=(1250, 130, 170, 90, 1)), [([(960, 300), (960, 430)], 0.0, 0.7, ROME_C)], [("The crescent is pushed flat, then hollow", 0.3)]),
     "center_sag": (dict(PUSH, hcav=(1250, 130, 170, 90, 1)), SAG, [([(960, 420), (960, 530)], 0.0, 0.6, ROME_C)], [("The Romans crowd into the hollow", 0.25)]),
     "center_sag_hold": (SAG, SAG, [], [("The crescent bends but does not break", 0.2)]),
-    "africans_turn": (SAG, dict(SAG, afl=(700, 560, 120, 230, 1), afr=(1220, 560, 120, 230, 1)),
+    "africans_turn": (SAG, dict(SAG, afl=(700, 600, 120, 230, 1), afr=(1220, 600, 120, 230, 1)),
                       [([(610, 700), (690, 580)], 0.1, 0.5, CARTH_C), ([(1310, 700), (1230, 580)], 0.1, 0.5, CARTH_C)], [("The Africans turn inwards", 0.2)]),
-    "rear_charge": (dict(SAG, afl=(700, 560, 120, 230, 1), afr=(1220, 560, 120, 230, 1)), TRAP, [([(1250, 130), (1100, 220), (960, 290)], 0.1, 0.6, CARTH_C)],
+    "rear_charge": (dict(SAG, afl=(700, 600, 120, 230, 1), afr=(1220, 600, 120, 230, 1)), TRAP, [([(1250, 130), (1100, 220), (960, 290)], 0.1, 0.6, CARTH_C)],
                     [("Hasdrubal strikes the Roman rear", 0.2)]),
     "encircled": (TRAP, RING, [], [("Surrounded", 0.2)]),
 }

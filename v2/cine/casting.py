@@ -88,7 +88,7 @@ CAST = {
         units={"rinf": "hastati", "rcav": "roman_horse", "acav": "allied_horse", "hcav": "carth_horse", "ncav": "numidian", "afl": "veteran", "afr": "veteran",
                "han": "hannibal", **{f"cres{i}": ("gaul" if i % 2 == 0 else "spaniard") for i in range(11)}},
         north={"rinf", "rcav", "acav"}, leaders={"han": "Hannibal"},
-        labels={"rinf": "Roman foot soldiers", "rcav": "Roman riders", "acav": "Roman riders", "hcav": "Hannibal's heavy riders", "ncav": "Hannibal's fast riders",
+        labels={"rinf": "Romans", "rcav": "Roman riders", "acav": "Roman riders", "hcav": "Hannibal's heavy riders", "ncav": "Hannibal's fast riders",
                 "afl": "Hannibal's best men", "afr": "Hannibal's best men", "cres5": "Men from Gaul and Spain"},
         alias={"roman riders over there": "acav", "roman rider": "rcav", "one group": "rcav", "heavy": "hcav", "hannibal's heavy riders": "hcav", "these ones": "hcav", "his riders": "hcav", "ride all the way": "hcav",
                "horses come back": "hcav", "his horses": "hcav", "fast ones": "ncav", "best men": "afl", "best soldiers": "cres5", "two ends": "afl", "gaul": "cres5", "his middle": "cres5", "his line": "cres5", "the bent line": "cres5",
@@ -112,7 +112,7 @@ CAST = {
         scenes={"g_deploy_p": dict(mood="dawn"), "g_deploy_m": dict(mood="dawn"), "g_oblique": dict(mood="day"), "g_chariots": dict(mood="day"), "g_gap": dict(mood="day"),
                 "g_wedge": dict(mood="haze"), "g_flee": dict(mood="haze"), "g_crisis": dict(mood="haze", exit={"pc": "rout"}), "g_return": dict(mood="dusk"), "g_end": dict(mood="dusk"),
                 "g_coldopen": dict(mood="haze"), "g_coldopen_flee": dict(mood="haze")},
-        order=["g_chariots", "g_gap", "g_wedge", "g_flee", "g_crisis", "g_return", "g_end"], quote="g_deploy_p"),
+        order=["g_chariots", "g_gap", "g_wedge", "g_flee", "g_crisis", "g_return", "g_end"], quote="g_deploy_m"),
 }
 
 

@@ -145,7 +145,7 @@ export class Battle {
     const list = [], o = {}; for (const h of this.job.phases[name].history || []) { const ph = this.job.phases[h]; for (const u of this.units) { const a = ph.a[u.key], b = ph.b[u.key]; if (!a || u.leader || b[4] >= a[4] - .02) continue; for (const s of u.sol) { this.soldier(u, s, ph, 1, 12, o); if (o.on && o.fall >= 1) list.push({ unit: u, s, x: o.x, z: o.z, h: s.r * 6.28 }); } } } return list;
   }
   update(p, t, dur, cam) {
-    const ph = this.ph, o = {}, live = this.units.map(u => ({ u, R: this.rect(u, ph, p) })).filter(e => e.R && Math.max(e.R.a, e.R.b) > .05), eng = []; this.live = live; this.w.shared.uTime.value = t;
+    const ph = this.ph, o = {}, live = this.units.map(u => ({ u, R: this.rect(u, ph, p) })).filter(e => e.R && (!this.hero || e.u.side === (this.hero.f > 0 ? 0 : 1)) && Math.max(e.R.a, e.R.b) > .05), eng = []; this.live = live; this.w.shared.uTime.value = t;
     for (const c of Object.values(this.crowds)) c.begin();
     for (const A of live) { A.foes = live.filter(B => B.u.side !== A.u.side && !B.u.leader && B.R.al > .12 && A.R.al > .12); A.gap = 1e9;
       for (const B of A.foes) { const gx = Math.max(0, Math.abs(A.R.x - B.R.x) - (A.R.w + B.R.w) / 2), gz = Math.max(0, Math.abs(A.R.z - B.R.z) - (A.R.h + B.R.h) / 2), g = Math.hypot(gx, gz); if (g < A.gap) { A.gap = g; A.foe = B; } } if (A.gap < 9 && !A.u.leader) eng.push(A); }
@@ -210,6 +210,7 @@ export class Battle {
       const near = cuts.findIndex((c, i) => i > 0 && Math.abs(c - b.t0) < 1.6); if (near > 0) cuts[near] = b.t0; else cuts.push(b.t0);
       cuts.sort((a, b) => a - b);
     }
+    for (const b of tops) for (let i = cuts.length - 1; i > 0; i--) if (cuts[i] > b.t0 + .01 && cuts[i] < b.t0 + 4.2 && !beats.some(q => Math.abs(q.t0 - cuts[i]) < .01)) cuts.splice(i, 1);     // time to take the plan in
     // who the voice is talking about between two moments; a name that only comes up near the end of a shot belongs to the next one
     const names = []; for (const [t0, t1, text] of cues) { const low = text.toLowerCase(), taken = []; for (const word of Object.keys(A).sort((a, b) => b.length - a.length)) for (const m of low.matchAll(new RegExp('\\b' + word, 'g'))) { const [key, group] = A[word].split('#'); if (taken.some(([a, b]) => m.index < b && m.index + word.length > a) || !strong.some(u => u.key === key) || (group && !ph.flows?.[key])) continue; taken.push([m.index, m.index + word.length]); names.push([t0 + (t1 - t0) * m.index / low.length, A[word]]); } } names.sort((a, b) => a[0] - b[0]);
     const said = (t0, t1) => names.find(([t]) => t >= t0 - .4 && t < t0 + (t1 - t0) * .6)?.[1] ?? null;
@@ -219,7 +220,7 @@ export class Battle {
       const t1 = cuts[i + 1] ?? dur, pm = (t0 + t1) / 2 / dur, [heard, grp] = (subject = said(t0, t1) || subject || names.find(([t]) => t >= t0 && t < t1)?.[1] || '').split('#'), key = heard || movers[i % Math.max(1, Math.min(3, movers.length))]?.[0].key, u = this.units.find(v => v.key === key) || strong[0], r = R(u.key, pm), el = this.live0(pm).filter(e => e.gap < 9);
       // a close-up of the fight only when the ones being talked about are in it; elephants and chariots always get their own picture
       const mine = el.filter(e => e.u.key === u.key || e.foe.u.key === u.key), brawl = !(heard && (u.kind === 'elephant' || u.kind === 'chariot')) && (!heard || mine.length > 0), pick = heard && mine.length ? mine : el;
-      let type; const fighting = el.length > 0, moving = movers[0] && movers[0][1] > 60 && pm < .72, above = tops.find(b => t0 >= b.t0 - .05 && t0 < b.t0 + 1), wideDue = tops.length ? !!above : i === 0 ? !seg.first && !heard : i === 1 ? lastWide < 0 : i - lastWide >= 4;
+      let type; const fighting = el.length > 0, moving = movers[0] && movers[0][1] > 60 && pm < .72, above = tops.find(b => t0 >= b.t0 - .5 && t0 < b.t0 + 1), wideDue = tops.length ? !!above : i === 0 ? !seg.first && !heard : i === 1 ? lastWide < 0 : i - lastWide >= 4;
       if (above) type = 'tactic'; else if (seg.first && i === 0) type = fighting ? 'clash' : 'front'; else if (wideDue) type = 'tactic';
       else if (fighting && brawl && (i + (id > .5 ? 1 : 0)) % 2) type = 'clash'; else if (moving && r.al > .1 && (u.kind !== 'foot' || i % 2)) type = 'chase'; else type = (u.kind === 'elephant' || u.kind === 'chariot' ? ['front', 'hero', 'chase', 'hero'] : ['front', 'hero', 'front', 'over'])[(i + Math.floor(id * 4)) % 4];
       if (type === 'tactic') lastWide = i; shots.push({ t0, t1, type, key: u.key, heard: heard && r.al > .1 ? heard : null, i, dirn: hash(i, seg.index, 3) > .5 ? 1 : -1, grp: ph.flows?.[u.key] ? +(grp ?? i % ph.flows[u.key].length) : null, fight: pick.length ? pick[Math.floor(hash(i, 4) * pick.length)] : null });
