@@ -10,12 +10,13 @@ HERE = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(HERE))
 import atlas_layers  # noqa: E402
 import casting  # noqa: E402
+import library  # noqa: E402
 import make  # noqa: E402
 import render  # noqa: E402
 import sound  # noqa: E402
 import voice  # noqa: E402
 
-EPISODES = ["zama", "cannae", "gaugamela"]
+EPISODES = ["zama", "cannae", "gaugamela", *library.names()]
 
 
 def ep(name):
@@ -168,3 +169,15 @@ def test_main_characters_look_like_nobody_else(name):
     for n in fought:
         assert seen.count(silhouette(casting.LOOKS[n])) == 1, n
         assert capes.count(casting.LOOKS[n]["cape"]) == 1, n
+
+
+def test_a_battle_file_says_what_is_wrong_with_it():
+    text = (library.BATTLES / "marathon.txt").read_text(encoding="utf-8")
+    ep_, cast, looks, shorts, thumb = library.build("x", text)
+    a, b, *_ = ep_.BATTLE["phases"]["charge"]
+    assert a["mid"][1] < b["mid"][1] < b["best"][1] and len(shorts) == 4 and cast["scenes"]["win"]["exit"] == {"pl": "rout", "pr": "rout"}
+    for good, bad, says in [("mid meets best", "mid meets nobody", "meets whom"), ("| hoplite | Thin", "| wizard | Thin", "soldiers are"), ("[battle win]", "[battle won]", "no phase"),
+                            ("[hero datis stand]", "[hero cyrus stand]", "no hero"), ("source: Herodotus", "// source: Herodotus", "missing line 'source")]:
+        assert good in text
+        with pytest.raises(library.Mistake, match=says):
+            library.build("x", text.replace(good, bad, 1))

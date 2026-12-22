@@ -32,17 +32,32 @@ The first run needs the internet for map relief and coastlines; they are cached 
 
 ## A new battle
 
-1. Write `episodes/<name>.py` (same format as `zama.py`), every fact with its source. Write it so that someone with no history
-   knowledge follows it: everyday words, short sentences, one idea at a time, questions to the viewer. Put the big on-screen words
-   in braces in front of the sentence they belong to: `{THE TRICK: LEAVE GAPS} So Scipio has an idea.` A `^` in front (`{^THE TRICK}`) shows that moment from above.
-2. Add a `CAST` entry in `casting.py`: which look each block wears, who stands in the north, which spoken words point at which
-   block. Without one, `default_cast` picks looks from the labels.
-   **Main characters stand out (Avles's rule).** Everybody the story is about gets their own `star` look in `LOOKS`: a head, armour,
-   cape and horse that nobody else wears, true to what the sources say about them where they say anything (Hannibal lost an eye). List
-   them under `characters` with the unit each one `leads`; they then ride in front of it with a gold ring and name tag, the camera goes
-   to them when the voice names them, and no two people may look alike (`test_main_characters_look_like_nobody_else`).
-3. Add extra Shorts and the thumbnail moment to `SHORTS` and `THUMBS`.
-4. `python make.py <name>`.
+Write one text file, `battles/<name>.txt` (copy `battles/marathon.txt`, about 90 lines), then `python make.py <name>`. Nothing else.
+The library supplies the looks, formations, moves, arrows, labels, name tags, maps, camera and Shorts, and stops with a plain message
+that names the wrong line if there is a mistake.
+
+- **Facts:** every fact needs a source line. Everyday words, short sentences, one idea at a time, questions to the viewer.
+- **Armies:** `north: Greeks | blue` and `south: ...`. Colours: red, blue, green, purple, orange, teal.
+- **Blocks of men:** `unit: key | north/south | kind | label | place | words the voice uses for them`. Kinds: hoplite, legionary, spearman,
+  guard, swordsman, pikeman, light, rider, light_rider, chariot, elephant. Places: far-left, left, mid-left, middle, mid-right, right,
+  far-right, then `row 1` (nearest the enemy) and a size such as `420x60`. Left and right are as seen on screen.
+- **Main characters:** `hero: Name | unit he leads | card line | look`. Give every one a different helmet or crown, crest, armour, cape and horse:
+  `helmet=monte|thracian|conic crest=side|wings|lion crown=laurel|band|feathers|tiara armor=plate|scale cape=#.. coat=#.. beard=#.. curls=yes eyepatch=yes fur=#..`.
+  A test fails if two people look alike.
+- **What happens:** `phase name mood: order; order`. Moods: dawn, day, haze, dusk. Orders: `a meets b`, `a behind b`, `a left-of b`, `a right-of b`,
+  `a forward 90`, `a back 90`, `a left 90`, `a right 90`, `a enters`, `a flees`, `a falls 40` (40 of 100 stay), `a gone`, `a home`, `a becomes 300x60`.
+  `a+b` moves both. Each phase starts where the last one ended, or `phase x day from y`.
+- **Story:** `# Chapter | hook | Short title` starts a chapter; the first is the opening. Every chapter with a hook becomes a Short (15 to 180 s).
+  Scenes: `[battle phase]`, `[hero name phase]`, `[quote name | words | source]`, `[map lon lat km: mark Place | Label | blue; route A > B red; swords Place; pulse Place]`.
+  `{BIG WORDS}` appear on screen with the sentence after them, `{^BIG WORDS}` also show that moment from above.
+- `long: no` makes Shorts only.
+
+The first three battles are older Python files in `episodes/` with their cast in `casting.py`.
+
+**Main characters stand out (Avles's rule).** Everybody the story is about gets their own `star` look in `LOOKS`: a head, armour,
+cape and horse that nobody else wears, true to what the sources say about them where they say anything (Hannibal lost an eye). List
+them under `characters` with the unit each one `leads`; they then ride in front of it with a gold ring and name tag, the camera goes
+to them when the voice names them, and no two people may look alike (`test_main_characters_look_like_nobody_else`).
 
 ## Files
 
@@ -50,6 +65,7 @@ The first run needs the internet for map relief and coastlines; they are cached 
 | --- | --- |
 | `make.py` | the one command |
 | `render.py` | episode to job, headless browser, ffmpeg, resume |
+| `library.py`, `battles/` | a whole battle from one text file |
 | `casting.py` | looks, sides, light, Shorts, thumbnails |
 | `voice.py` | Kokoro narration, cached |
 | `sound.py` | score, battle sound, mastering to -14 LUFS |

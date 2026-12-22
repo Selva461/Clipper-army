@@ -1,0 +1,70 @@
+// Facts: Herodotus, Histories 6.102-117 (Perseus and LacusCurtius translations, checked 22 Dec 2026).
+// He gives no size for either army, so none is given here. The runner to Athens is a later legend, and the story says so.
+title: Everyone Thought the Greeks Were Crazy — Until They Started Running
+opening: The army that ran at the enemy
+about: Marathon, Greece, 490 BC. A small Greek army looks down at a giant one, and does something nobody has seen before. It runs.
+about: This episode follows Herodotus: the plea to Sparta, the weak middle and the strong sides, the charge, and the fight at the ships.
+source: Herodotus, The Histories, book 6 (6.102-117)
+tags: #history #marathon #ancientgreece #persia #battle
+thumb: THEY RAN / AT A GIANT ARMY / AND WON
+thumb scene: charge 4
+long: no
+north: Greeks | blue
+south: Persians | orange
+place: Athens, 23.73, 37.98
+place: Sparta, 22.43, 37.08
+place: Marathon, 23.97, 38.13
+
+unit: mid | north | hoplite | Thin middle | middle row 1 420x30 | middle, greek, greece, small army
+unit: left | north | hoplite | Strong side | right row 1 250x95 | strong sides, two sides, the sides, friends from plataea
+unit: right | north | hoplite | | left row 1 250x95
+unit: best | south | guard | Persia's best men | middle row 1 420x80 | persian, persians, persia, best soldiers, best men
+unit: pl | south | spearman | | left row 1 260x70
+unit: pr | south | spearman | Persian side | right row 1 260x70 | weaker soldiers
+hero: Miltiades | mid | He leads the Greeks, the blue army | helmet=thracian helmetColor=#c98a4a crest=side plume=#ffffff armorColor=#c98a4a cape=#12b5c9 beard=#3a2114 coat=#e9e2d6 mane=#ffffff
+hero: Datis | best | He leads the Persians, the orange army | helmet=conic helmetColor=#ffd05a armor=scale armorColor=#ff9a2e cape=#b8400c fur=#fff4dc beard=#17100a hair=#17100a skin=#9c7458 legs=trousers legColor=#8a3c10 sleeves=yes coat=#2a1a12
+
+phase stand dawn: mid back 60; left back 60; right back 60; best back 40; pl back 40; pr back 40
+phase charge day: mid meets best; left meets pr; right meets pl
+phase bend haze: best forward 120; mid back 120; mid falls 70; pl falls 60; pr falls 60
+phase win haze: pl flees; pr flees
+phase close haze: left right-of best 95x200; right left-of best 95x200
+phase ships dusk: best falls 25; best back 130; mid meets best; left meets best 250x70; right meets best 250x70; left right 340; right left 340
+
+# Opening | An army that ran at a giant | They Ran Straight at a Giant Army
+[battle stand]
+{TWO ARMIES, ONE BEACH} Two armies are standing near a beach. Orange is Persia, the biggest empire in the world. Blue is Greece, and there are far fewer of them.
+{NOBODY EXPECTED THIS} Then the small army does something so strange that the big army thinks they have gone crazy.
+[battle charge]
+{THEY RUN} They run. In heavy armour, straight at the enemy. And before the day is over, the most feared army in the world is running back to its ships.
+[hero miltiades stand]
+This is Miltiades. He is one of the Greek generals. {HE KNOWS THE ENEMY} The others are not sure they should fight at all. He says, if we wait, we lose.
+[hero datis stand]
+And this is Datis. He leads the Persians. {HE ALREADY BURNED ONE CITY} He has already burned one Greek city this year. Athens is next.
+
+# The run nobody talks about | The real Marathon run | The Real Marathon Runner Did Not Run to Athens
+[map 23.2 37.7 330: route Athens > 23.0,37.95 > 22.75,37.6 > Sparta blue; mark Athens | Athens | blue; mark Sparta | Sparta | red | l; swords Marathon | Marathon]
+{ATHENS NEEDS HELP} Before the battle, Athens needs help, and fast. So they send a runner to Sparta, the best fighters in Greece. {HE GETS THERE THE NEXT DAY} A writer called Herodotus says he got there the very next day. That is more than two hundred kilometres, on foot.
+And what does Sparta say? {SPARTA SAYS: NOT YET} We will come, but not yet. We have to wait for the full moon. It is our law. So Athens is on its own, with only its friends from Plataea.
+[map 23.85 38.05 120: mark Athens | Athens | blue; pulse Marathon; swords Marathon | Marathon]
+{THE FAMOUS RUN IS A LEGEND} You may have heard about another runner, who ran from Marathon to Athens, said we won, and died. That is a great story. But Herodotus never mentions it. It was written down hundreds of years later. The race we run today is named after the legend.
+
+# The trick in the middle | He made his own middle weak | Why the Greeks Made Their Own Army Weak
+[battle stand]
+{^THE BLUE LINE IS TOO SHORT} Now look from above. The Persian line is long. If the Greek line is shorter, the enemy can walk around the end of it. So what do they do?
+{THIN IN THE MIDDLE} They stretch. They make the middle very thin, only a few men deep. {^STRONG ON THE SIDES} And they keep the two sides thick and strong. Remember that, because it wins the battle.
+[battle charge]
+{NOW THEY RUN} Then the signal comes, and the Greeks run. Herodotus says the enemy was almost a mile away. The Persians look at them and think they are mad. No horses. No archers. Just men, running.
+And then they crash into the Persian line, all together.
+
+# The trap closes | Losing in the middle, winning the war | They Lost the Middle and Won the Battle
+[battle bend]
+{THE MIDDLE BREAKS} It does not start well. Persia's best soldiers stand in the middle, and they break right through the thin Greek middle, and chase it back. If you were Miltiades, would you be scared now?
+[battle win]
+{BUT LOOK AT THE SIDES} But look at the two sides. The strong sides are winning. The Persians in front of them turn and run. And now comes the clever part. {THEY DO NOT CHASE} The Greeks do not chase them. They stop.
+[battle close]
+{^THE SIDES TURN INWARD} They turn around, and they close in on Persia's best men, from the left and from the right. It is like two hands clapping together.
+[battle ships]
+{RUN FOR THE SHIPS} The Persians run for the beach, and the Greeks run after them, all the way into the water. They grab the ships with their bare hands, and they take seven of them.
+Herodotus says about six thousand four hundred Persians died that day. Athens lost one hundred and ninety two.
+{BEING FEWER IS NOT THE END} So how does a small army beat a giant? It does not try to be strong everywhere. It chooses where to be strong. And then, it runs.

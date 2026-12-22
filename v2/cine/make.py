@@ -124,7 +124,7 @@ def main():
     episode = render.load(a.episode)
     shorts = render.shorts_of(a.episode, episode)
     if a.list:
-        return print("\n".join(["long: " + episode.TITLE] + [f"{s['name']}: {s['title']}" for s in shorts]))
+        return print("\n".join((["long: " + episode.TITLE] if getattr(episode, "LONG", True) else []) + [f"{s['name']}: {s['title']}" for s in shorts]))
     if a.only not in (None, "long", "shorts"):
         shorts = [s for s in shorts if s["name"] == a.only]
         if not shorts:
@@ -132,7 +132,7 @@ def main():
     if a.only != "long":                                 # Shorts first: they are quick and feed the daily slots
         for s in shorts:
             make_short(a.episode, episode, s, a.quality)
-    if a.only in (None, "long"):
+    if a.only in (None, "long") and getattr(episode, "LONG", True):
         make_long(a.episode, episode, a.quality)
 
 

@@ -1,0 +1,292 @@
+"""The battle library: a whole new battle from one short text file, `battles/<name>.txt`. No code, no AI calls.
+
+The file names the two armies, the main characters and the blocks of men, says in a few words how they move, and tells the
+story. Looks, formations, camera, arrows, labels, maps, Shorts and the checks all come from here and from the engine.
+README.md ("A new battle") explains the format; `battles/marathon.txt` is an example.
+"""
+import re
+import types
+from pathlib import Path
+
+import casting
+
+BATTLES = Path(__file__).resolve().parent / "battles"
+CREAM, GOLD, IRON = "#f0e2ba", "#ffd05a", "#d8dde2"
+TEAM = {"red": "#e02b24", "blue": "#2f6fe8", "green": "#1c9a52", "purple": "#9a35d6", "orange": "#e8791c", "teal": "#159a9a"}
+SIDE_COLOR = {"red": "rome", "blue": "carthage", "purple": "macedon", "green": "persia"}       # colour words a map line may use
+FIELD_X = {"far-left": 230, "left": 480, "mid-left": 720, "middle": 960, "mid-right": 1200, "right": 1440, "far-right": 1690}
+
+
+def shade(color, k):
+    """k below 1 darkens, above 1 lightens."""
+    v = [int(color[i:i + 2], 16) for i in (1, 3, 5)]
+    return "#%02x%02x%02x" % tuple(round(c * k) if k <= 1 else round(c + (255 - c) * (k - 1)) for c in v)
+
+
+def _shield(shape):
+    return lambda c: casting.sh(shape, c, CREAM)
+
+
+# Kinds of soldier. Every one of them takes the colour of the army he is in, so one kind serves any battle.
+SOLDIERS = {
+    "hoplite": dict(armor="linen", armorColor="#e4dcc6", helmet="thracian", plume="team", shield=_shield("round"), weapon="spear", greaves=casting.BRONZE),
+    "legionary": dict(armor="mail", helmet="monte", plume="#7d1613", shield=_shield("oval")),
+    "spearman": dict(helmet="conic", helmetColor=casting.STEEL, shield=_shield("oval"), weapon="spear", sleeves=True, legs="trousers", legColor="#6a5a44", beard="#1c120c"),
+    "guard": dict(armor="scale", armorColor="#e0b050", helmet="conic", helmetColor="#e0b050", shield=_shield("round"), weapon="spear", sleeves=True, legs="trousers", legColor="#8a5a2c", beard="#17100a"),
+    "swordsman": dict(helmet="conic", helmetColor=casting.STEEL, shield=_shield("round"), legs="trousers", legColor="#4b4a3c", beard="#a8692e", hair="#a8692e", sleeves=True),
+    "pikeman": dict(armor="linen", armorColor="#ded3b4", helmet="thracian", shield=_shield("small"), weapon="sarissa", greaves=casting.BRONZE),
+    "light": dict(shield=_shield("small"), weapon="javelin", hair="#3a2114"),
+    "rider": dict(armor="linen", armorColor="#efe6d2", helmet="thracian", weapon="spear", mount="horse", coat="#7a5232"),
+    "light_rider": dict(shield=_shield("small"), weapon="javelin", hair="#17100c", mount="horse", coat="#a88a66"),
+    "chariot": dict(weapon="spear", mount="chariot", coat="#5a3a26"),
+    "elephant": dict(weapon="javelin", mount="elephant", clothTrim="#e9c050"),
+}
+
+
+def dress(kind, color):
+    parts = dict(SOLDIERS[kind])
+    if "shield" in parts:
+        parts["shield"] = parts["shield"](color)
+    if parts.get("plume") == "team":
+        parts["plume"] = shade(color, .7)
+    if parts.get("mount"):
+        parts["cloth"] = shade(color, .75)
+    return casting.look(color, flag=None if parts.get("mount") else color, **parts)
+
+
+def hero_look(color, words):
+    """A main character: gold plate armour, a cape and a horse, changed by whatever `key=value` words the file gives."""
+    d = dict(star=True, armor="plate", armorColor=GOLD, badge=color, cape=color, capeTrim=GOLD, greaves=GOLD, mount="horse", coat="#5a3820", cloth=color, oneCoat=True)
+    for w in words.split():
+        k, _, v = w.partition("=")
+        d[k] = {"yes": True, "no": None}.get(v, v)
+    return casting.look(d.pop("tunic", color), **d)
+
+
+class Mistake(ValueError):
+    pass
+
+
+def _parts(text, n, line):
+    p = [x.strip() for x in text.split("|")]
+    if len(p) < n:
+        raise Mistake(f"needs {n} parts between '|': {line!r}")
+    return p
+
+
+def _size(word):
+    m = re.fullmatch(r"(\d+)x(\d+)", word)
+    return (int(m[1]), int(m[2])) if m else None
+
+
+def _place(words, north, line):
+    """`middle row 2 700x56` -> x, y, w, h. Row 1 is the one nearest the enemy."""
+    x, row, size = 960, 1, (420, 60)
+    ws = words.split()
+    for i, w in enumerate(ws):
+        if w in FIELD_X:
+            x = FIELD_X[w]
+        elif w == "row":
+            row = int(ws[i + 1])
+        elif _size(w):
+            size = _size(w)
+        elif not (w.isdigit() and i and ws[i - 1] == "row"):
+            raise Mistake(f"unknown place {w!r} in {line!r}")
+    return (x, (360 - 95 * (row - 1)) if north else (700 + 95 * (row - 1)), *size, 1)
+
+
+def _move(state, start, key, words, north, line):
+    """One order, such as `front meets c1` or `riders behind c3`. Returns the block after it, and whether it runs away."""
+    if key not in state:
+        raise Mistake(f"no unit called {key!r} in {line!r}")
+    x, y, w, h, a = state[key]
+    ws, ahead, flees = words.split(), 1 if key in north else -1, False
+    verb = ws.pop(0) if ws else ""
+    arg = ws[0] if ws else ""
+    if verb in ("meets", "behind", "left-of", "right-of") and arg not in state:
+        raise Mistake(f"{verb} whom? {line!r}")
+    if verb == "enters":
+        a = 1
+    elif verb == "meets":                                       # stand face to face, close enough to fight
+        t = state[arg]
+        y = t[1] - ahead * ((t[3] + h) / 2 + 22)
+    elif verb == "behind":                                      # ride round to the enemy's back
+        t = state[arg]
+        x, y = t[0] + (x - t[0]) * .5, t[1] + ahead * ((t[3] + h) / 2 + 24)
+        w = min(w * 1.4, max(w, t[2] * .4))
+    elif verb in ("left-of", "right-of"):                       # close in on the end of a line
+        t = state[arg]
+        x, y = t[0] + (-1 if verb == "left-of" else 1) * ((t[2] + w) / 2 + 20), t[1]
+    elif verb in ("forward", "back"):
+        y += (ahead if verb == "forward" else -ahead) * int(arg)
+    elif verb in ("left", "right"):
+        x += (-1 if verb == "left" else 1) * int(arg)
+    elif verb == "home":
+        x, y, w, h, _ = start[key]
+    elif verb == "flees":
+        y, a, flees = y - ahead * 330, 0, True
+    elif verb == "gone":
+        a = 0
+    elif verb == "falls":                                       # `falls 40` leaves 40 of every 100 standing
+        a = int(arg) / 100
+    elif verb != "becomes":
+        raise Mistake(f"unknown order {verb!r} in {line!r}")
+    size = next((s for s in map(_size, ws) if s), None)         # any order may end with a new size
+    w, h = size or (w, h)
+    return (round(x), round(min(1050, max(30, y))), round(w), round(h), a), flees
+
+
+def _map_items(text, line):
+    out = []
+    for item in filter(None, (i.strip() for i in text.split(";"))):
+        kind, _, rest = item.partition(" ")
+        if kind == "title":
+            out.append(("title", *_parts(rest, 2, line)))
+        elif kind == "route":
+            m = re.fullmatch(r"(.+) (\w+)", rest)
+            stops = [tuple(map(float, s.split(","))) if re.match(r"-?[\d.]+,", s) else s for s in (x.strip() for x in m[1].split(">"))]
+            out.append(("route", stops, SIDE_COLOR.get(m[2], m[2])))
+        elif kind in ("mark", "swords", "pulse"):
+            p = [x.strip() for x in rest.split("|")]
+            out.append((kind, p[0], *(p[1:2] or ([] if kind == "pulse" else [p[0]])), *([SIDE_COLOR.get(p[2], p[2])] if len(p) > 2 else [])))
+        else:
+            raise Mistake(f"unknown map item {kind!r} in {line!r}")
+    return out
+
+
+def build(name, text):
+    """Text file -> (episode, cast, shorts, thumbnail moment)."""
+    head, units, heroes, looks, phases, places, labels, alias, teams = {}, {}, {}, {}, {}, {}, {}, {}, {}
+    start, state, north, scenes, segments, chapters = {}, None, set(), {}, [], []
+    color = lambda k: TEAM[teams["north" if k in north else "south"][1]]
+    lines, story = text.splitlines(), next((i for i, l in enumerate(text.splitlines()) if l.startswith("# ")), None)
+    if story is None:
+        raise Mistake("no story: start it with a '# ' line")
+    for line in lines[:story]:
+        if not line.strip() or line.startswith("//"):
+            continue
+        key, sep, rest = line.partition(":")
+        key, rest = key.strip(), rest.strip()
+        if not sep:
+            raise Mistake(f"no ':' in {line!r}")
+        if key in ("north", "south"):
+            n, c = _parts(rest, 2, line)
+            if c not in TEAM:
+                raise Mistake(f"team colours are {', '.join(TEAM)}: {line!r}")
+            teams[key] = (n, c)
+        elif key == "unit":
+            k, side, kind, label, place, *say = _parts(rest, 5, line)
+            if kind not in SOLDIERS:
+                raise Mistake(f"soldiers are {', '.join(SOLDIERS)}: {line!r}")
+            if side == "north":
+                north.add(k)
+            start[k] = _place(place, side == "north", line)
+            units[k], looks[f"{name}_{k}"], labels[k] = f"{name}_{k}", dress(kind, color(k)), label or None
+            alias.update({w.strip().lower(): k for w in (say[0].split(",") if say else []) + [label] if w.strip()})
+        elif key == "hero":
+            who, leads, line_, words = _parts(rest, 4, line)
+            if leads not in units:
+                raise Mistake(f"{who} leads nobody: {line!r}")
+            k = who.lower().replace(" ", "_")
+            heroes[f"_{k}"] = dict(name=who, look=k, leads=leads, line=line_)
+            looks[k] = hero_look(color(leads), words)
+            alias[re.escape(who.lower()) + "(?!')"] = f"_{k}"
+        elif key == "place":
+            n, lon, lat = _parts(rest.replace(",", "|"), 3, line)
+            places[n] = (float(lon), float(lat))
+        elif key.startswith("phase "):
+            _, p, *hints = key.split()
+            state = dict(state or start)
+            if "from" in hints:                                 # `phase rerun day from ring`: starts where that phase ended
+                src = hints[hints.index("from") + 1]
+                if src not in phases:
+                    raise Mistake(f"no phase {src!r} above {line!r}")
+                state = dict(phases[src][1])
+            a, b, routs = dict(state), dict(state), {}
+            for order in filter(None, (o.strip() for o in rest.split(";"))):
+                who, _, words = order.partition(" ")
+                for k in who.split("+"):
+                    if words.split()[:1] == ["enters"]:
+                        a[k] = (*a[k][:4], 0)
+                    b[k], flees = _move(b, start, k, words, north, line)
+                    if flees:
+                        routs[k] = "rout"
+            arrows = [([a[k][:2], b[k][:2]], .05, .65, tuple(int(color(k)[i:i + 2], 16) for i in (1, 3, 5))) for k in a if a[k][4] and b[k][4] and abs(a[k][0] - b[k][0]) + abs(a[k][1] - b[k][1]) > 150]
+            phases[p], state = (a, b, arrows, []), b
+            scenes[p] = dict(mood=next((h for h in hints if h in ("dawn", "day", "haze", "dusk")), "day"), **({"exit": routs} if routs else {}))
+        else:
+            head[key] = f"{head[key]}\n{rest}" if key in head else rest
+    for need in ("title", "opening", "about", "source", "tags", "thumb", "thumb scene"):
+        if need not in head:
+            raise Mistake(f"missing line '{need}: ...'")
+    if set(teams) != {"north", "south"} or not phases:
+        raise Mistake("needs a north and a south army, and at least one phase")
+
+    vis, words = None, []
+
+    def close():
+        if vis:
+            segments.append((vis, " ".join(words)))
+            chapters[-1]["scenes"].append(len(segments) - 1)
+    for line in lines[story:] + ["# "]:
+        s = line.strip()
+        if s.startswith("#"):
+            close()
+            vis, words = None, []
+            if s == "#":
+                break
+            title, hook, short = (_parts(s[1:], 1, line) + ["", ""])[:3]
+            chapters.append(dict(scenes=[], hook=hook, title=short))
+            if len(chapters) > 1:                               # the first one is the opening and has no title card
+                segments.append((("chapter", f"Chapter {len(chapters) - 1}: {title}"), ""))
+        elif s.startswith("["):
+            close()
+            words = []
+            kind, _, rest = s.strip("[]").partition(" ")
+            if kind == "battle":
+                vis = ("battle", rest)
+            elif kind == "hero":
+                k, p = rest.split()
+                vis = ("hero", k, k.replace("_", " ").upper(), heroes.get(f"_{k}", {}).get("line"), p)
+            elif kind == "quote":
+                k, said, source = _parts(rest, 3, line)
+                vis = ("quote", said, source, k)
+            elif kind == "map":
+                view, _, items_ = rest.partition(":")
+                vis = ("map", tuple(float(v) for v in view.split()), _map_items(items_, line))
+            else:
+                raise Mistake(f"scenes are battle, hero, quote and map: {line!r}")
+            if kind in ("hero", "quote") and f"_{k}" not in heroes:
+                raise Mistake(f"no hero called {k!r}: {line!r}")
+            if kind in ("battle", "hero") and vis[-1] not in phases:
+                raise Mistake(f"no phase called {vis[-1]!r}: {line!r}")
+        elif s and not s.startswith("//"):
+            words.append(s)
+    order = list(phases)
+    cast = dict(ground=head.get("ground", "dry"), hills=float(head.get("hills", .8)), seed=sum(map(ord, name)) % 97, teams=[(teams[s][0], TEAM[teams[s][1]]) for s in ("north", "south")],
+                units=units, north=north, characters=heroes, labels=labels, alias=alias, scenes=scenes, order=order, quote=order[0])
+    shorts = [(f"part{i}", c["scenes"], c["hook"], c["title"]) for i, c in enumerate(chapters) if c["title"]]
+    moment, sec = head["thumb scene"].split()
+    ep = types.SimpleNamespace(TITLE=head["title"], COLD_OPEN=head["opening"], BLURB=head["about"].replace("\n", "\n\n"), SOURCES=head["source"], TAGS=head["tags"], PLACES=places, REGIONS={},
+                               MAP_LABELS=[], SEGMENTS=segments, SHORTS=[], LONG=head.get("long", "yes") != "no", THUMB=dict(lines=[(t.strip(), n, c) for t, n, c in zip(head["thumb"].split("/"), (120, 120, 84), ((245, 236, 210), (245, 236, 210), (220, 50, 40)))]),
+                               BATTLE=dict(phases=phases, labels=labels, colors={}, big=(), crescent=False, river=None))
+    thumb = next((i for i, (v, _) in enumerate(segments) if v == ("battle", moment)), None)
+    if thumb is None:
+        raise Mistake(f"thumb scene {moment!r} is not a battle scene of the story")
+    return ep, cast, looks, shorts, (thumb, float(sec))
+
+
+def names():
+    return sorted(p.stem for p in BATTLES.glob("*.txt"))
+
+
+def load(name):
+    """Read a battle file and hand its cast to the engine."""
+    ep, cast, looks, shorts, thumb = build(name, (BATTLES / f"{name}.txt").read_text(encoding="utf-8"))
+    taken = {k for k in looks if k in casting.LOOKS and casting.LOOKS[k] != looks[k]}
+    if taken:
+        raise Mistake(f"already somebody else's look: {', '.join(taken)}")
+    casting.LOOKS.update(looks)
+    casting.HEROES = tuple(n for n, l in casting.LOOKS.items() if l.get("star"))
+    casting.CAST[name], casting.SHORTS[name], casting.THUMBS[name] = cast, shorts, thumb
+    return ep

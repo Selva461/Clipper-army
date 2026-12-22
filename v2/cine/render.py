@@ -29,6 +29,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import atlas_layers  # noqa: E402
 import casting  # noqa: E402
+import library  # noqa: E402
 import voice  # noqa: E402
 
 FPS = 30
@@ -55,9 +56,14 @@ def crescent(state, n=11):
     return s
 
 
+LOADED = {}
+
+
 def load(name):
     """An episode with its on-screen words (`{LIKE THIS}` in the narration) taken out of the spoken text into BEATS."""
-    ep = importlib.import_module(f"episodes.{name}")
+    if name not in LOADED:
+        LOADED[name] = library.load(name) if (library.BATTLES / f"{name}.txt").exists() else importlib.import_module(f"episodes.{name}")
+    ep = LOADED[name]
     if not hasattr(ep, "BEATS"):
         parts = [(vis, *voice.split_beats(text)) for vis, text in ep.SEGMENTS]
         ep.BEATS = [beats for _, _, beats in parts]
