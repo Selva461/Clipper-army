@@ -165,6 +165,16 @@ function human(b, k, l, { dy = 0, mounted = false, z0 = 0 } = {}) {
   } else if (k.helmet === 'conic') {
     b.add(new THREE.ConeGeometry(0.142, 0.3, SEG[l] + 2), hc, H, { at: o(0, hy + 0.17, 0), ...hm });
     if (mid) b.add(cyl(0.146, 0.146, 0.035, l), hc, H, { at: o(0, hy + 0.035, 0), ...hm });
+  } else if (k.helmet === 'visor') {    // a knight's closed steel helmet: pointed top, long snout, a dark slit for the eyes
+    b.add(new THREE.SphereGeometry(0.15, SEG[l] + 3, l ? 5 : 10), hc, H, { at: o(0, hy + 0.0, 0), scale: [0.95, 1.08, 1.05], ...hm }); b.add(new THREE.ConeGeometry(0.12, 0.2, SEG[l] + 3), hc, H, { at: o(0, hy + 0.2, -0.02), ...hm });
+    if (mid) { b.add(new THREE.ConeGeometry(0.1, 0.2, SEG[l] + 3), hc, H, { at: o(0, hy - 0.03, 0.17), rot: [Math.PI / 2 + .1, 0, 0], ...hm }); b.add(box(0.2, 0.018, 0.05), '#0c0a0a', H, { at: o(0, hy + 0.052, 0.125) }); b.add(cyl(0.14, 0.2, 0.14, l), hc, H, { at: o(0, hy - 0.17, 0), ...hm }); }
+    if (k.plume) b.add(new THREE.ConeGeometry(0.045, 0.36, 5), k.plume, H, { at: o(0, hy + 0.4, -0.07), rot: [-.3, 0, 0], opt: pick(5) });
+  } else if (k.helmet === 'kettle') {   // an archer's or foot soldier's iron hat with a wide brim
+    b.add(new THREE.SphereGeometry(0.142, SEG[l] + 2, l ? 4 : 8, 0, Math.PI * 2, 0, Math.PI * 0.5), hc, H, { at: o(0, hy + 0.05, 0), scale: [0.96, 1.1, 1.04], ...hm }); b.add(cyl(0.15, 0.225, 0.045, l), hc, H, { at: o(0, hy + 0.045, 0), ...hm });
+  } else if (k.helmet === 'turban') {   // cloth wound round a pointed steel cap
+    b.add(new THREE.ConeGeometry(0.11, 0.2, SEG[l] + 2), '#c9ccd0', H, { at: o(0, hy + 0.24, 0), ...hm });
+    for (const [y, r] of l === 2 ? [[.07, .125]] : [[.045, .122], [.1, .13], [.15, .108]]) b.add(new THREE.TorusGeometry(r, 0.045, l === 2 ? 4 : 7, SEG[l] + 6), hc, H, { at: o(0, hy + y, -0.005), rot: [Math.PI / 2 + (l === 2 ? 0 : (y * 40 % 2 - 1) * .1), 0, 0], tint: star ? 0 : .5 });
+    if (k.gem) b.add(sph(0.03, 1), k.gem, H, { at: o(0, hy + 0.1, 0.17), rough: .2 });
   } else if (k.helmet === 'cap') {      // soft felt cap or hood with neck flaps (Persian tiara)
     b.add(sph(0.142, l), k.helmetColor, H, { at: o(0, hy + 0.07, -0.02), scale: [0.98, 1.05, 1.05], tint: 1 });
     if (mid) { b.add(sph(0.07, l), k.helmetColor, H, { at: o(0, hy + 0.2, 0.03), tint: 1 }); b.add(box(0.21, 0.24, 0.07), k.helmetColor, H, { at: o(0, hy - 0.06, -0.1), tint: 1 }); }
@@ -180,6 +190,7 @@ function human(b, k, l, { dy = 0, mounted = false, z0 = 0 } = {}) {
   // signature helmets, worn by one character each
   if (k.crest === 'wings') for (const s of [1, -1]) for (let i = 0; i < 4; i++) b.add(new THREE.ConeGeometry(0.05, 0.42 - i * .07, 5), '#ffffff', H, { at: o((.13 + i * .035) * s, hy + 0.27 - i * .055, -.03 - i * .03), rot: [-.25, 0, -(.18 + i * .22) * s], scale: [.8, 1, .35] });
   if (k.crest === 'side') { b.add(new THREE.TorusGeometry(0.19, 0.05, l === 2 ? 3 : 6, 16, Math.PI), k.plume, H, { at: o(0, hy + 0.09, -0.01), rot: [0, 0, 0], scale: [1.15, 1.2, .9] }); if (mid) b.add(new THREE.TorusGeometry(0.15, 0.022, 5, 16, Math.PI), '#ffc83a', H, { at: o(0, hy + 0.085, -0.01), scale: [1.05, 1.15, 1], ...hm }); }
+  if (k.crest === 'crown') { b.add(cyl(0.152, 0.146, 0.075, l), '#ffc83a', H, { at: o(0, hy + 0.09, 0), ...hm }); if (mid) for (let i = 0; i < 8; i++) { const a = i / 8 * 6.283; b.add(new THREE.ConeGeometry(0.034, 0.11, 4), '#ffc83a', H, { at: o(Math.sin(a) * .148, hy + .175, Math.cos(a) * .148), ...hm }); b.add(sph(0.018, 1), i % 2 ? '#e02b24' : '#3aa0ff', H, { at: o(Math.sin(a) * .152, hy + .09, Math.cos(a) * .152), rough: .2 }); } }
   if (k.crest === 'lion' && mid) { // a golden lion's face looking out over the brow, with its mane around the head
     for (let r = 0; r < 2; r++) for (let i = 0; i < 14; i++) { const a = -.95 + i / 13 * (Math.PI + 1.9), R = r ? .15 : .115; b.add(new THREE.ConeGeometry(0.05, r ? .17 : .13, 5), (i + r) % 2 ? '#a8480f' : '#d9741a', H, { at: o(Math.cos(a) * R, hy + .2 + Math.sin(a) * R, r ? -.005 : .05), rot: [0, 0, a - Math.PI / 2] }); }
     b.add(sph(0.085, l), '#f5b83c', H, { at: o(0, hy + 0.185, 0.085), scale: [1.05, .85, 1], metal: .35, rough: .45 }); b.add(sph(0.045, 1), '#ffe2a0', H, { at: o(0, hy + 0.165, 0.16), scale: [1.1, .75, .9] }); b.add(sph(0.017, 1), '#3a1c0c', H, { at: o(0, hy + 0.18, 0.2) });
@@ -193,7 +204,11 @@ function human(b, k, l, { dy = 0, mounted = false, z0 = 0 } = {}) {
     if (mid) b.add(sph(0.066, l), skin, bone, { tint: SK, at: o(0.265 * s, 1.09, 0.3) });
   }
   const sd = k.shield;
-  if (sd) {
+  if (sd?.shape === 'heater') { // a knight's shield: flat top, pointed foot, a cross on it if `cross` says so
+    const f = q => { const g = new THREE.Shape(); g.moveTo(-.3 * q, .36 * q); g.lineTo(.3 * q, .36 * q); g.lineTo(.3 * q, .02 * q); g.quadraticCurveTo(.27 * q, -.3 * q, 0, -.52 * q); g.quadraticCurveTo(-.27 * q, -.3 * q, -.3 * q, .02 * q); g.closePath(); return new THREE.ExtrudeGeometry(g, { depth: .03, bevelEnabled: false, curveSegments: l === 2 ? 1 : 4 }); };
+    b.add(f(1), sd.trim, AL, { at: o(.2, 1.12, .36), rough: .6 }); b.add(f(.9), sd.color, AL, { at: o(.2, 1.12, .375), rough: .55, tint: sd.cross ? 0 : 1 });
+    if (sd.cross) { b.add(box(.1, .72, .012), sd.cross, AL, { at: o(.2, 1.08, .412), rough: .6 }); b.add(box(.5, .1, .012), sd.cross, AL, { at: o(.2, 1.2, .412), rough: .6 }); }
+  } else if (sd) {
     const sz = 0.37, sx = 0.2;
     const dims = { oval: [0.68, 1.16, 0.12], round: [0.86, 0.86, 0.07], small: [0.58, 0.58, 0.04], wicker: [0.72, 1.2, 0.03] }[sd.shape];
     const sy = sd.shape === 'oval' || sd.shape === 'wicker' ? 1.0 : 1.14, isRect = sd.shape === 'wicker';
@@ -218,6 +233,7 @@ function human(b, k, l, { dy = 0, mounted = false, z0 = 0 } = {}) {
   if (k.weapon === 'spear') pole(2.3, 0.35);
   if (k.weapon === 'sarissa') pole(5.4, 1.75);
   if (k.weapon === 'javelin') { pole(1.6, 0.3); if (mid) b.add(cyl(0.013, 0.013, 1.5, 2), wood, AL, { at: o(0.3, 1.2, 0.26), rot: [0.1, 0, 0.12] }); }
+  if (k.weapon === 'bow') { const g = new THREE.TorusGeometry(.78, .02, 4, l === 0 ? 14 : 7, 2.1); g.rotateZ(-1.05); g.rotateY(-Math.PI / 2); b.add(g, wood, AL, { at: o(.27, 1.15, -.06) }); if (mid) { b.add(cyl(.005, .005, 1.35, 2), '#e8dcc0', AL, { at: o(.27, 1.15, .33) }); b.add(cap(.055, .4, l), '#6b3f1f', body, { at: o(-.1, 1.25, -.2), rot: [0, 0, .5] }); } }
   if (k.weapon === 'sword') {
     b.add(box(0.075, 0.62, 0.018), '#d9dde0', AR, { at: o(hx - (star ? .13 : 0), hyW + 0.36 - (star ? .03 : 0), hz + 0.02), rot: [0.15, 0, star ? .4 : 0], ...steel });     // a hero's sword leans out, clear of the face
     if (mid) { b.add(box(0.12, 0.025, 0.04), '#b98a3a', AR, { at: o(hx, hyW + 0.06, hz), metal: 0.9, rough: 0.3 }); b.add(sph(0.026, 1), '#b98a3a', AR, { at: o(hx, hyW - 0.09, hz), metal: 0.9, rough: 0.3 }); }

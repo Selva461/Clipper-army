@@ -56,7 +56,7 @@ export class Overlay {
     if (a <= .01) return; const c = this.x, k = this.tall ? this.w / 1080 : this.u, tall = this.tall, px = (tall ? 128 : 140) * k, x = tall ? this.w / 2 : 96 * k - 40 * k * (1 - a), y = this.h * (tall ? .19 : .42), al = tall ? 'center' : 'left', A = tall ? a * (1 - quiet) : a;
     const g = tall ? c.createLinearGradient(0, 0, 0, this.h * .36) : c.createLinearGradient(0, 0, this.w * .56, 0); g.addColorStop(0, `rgba(6,5,8,${.66 * a})`); g.addColorStop(1, 'rgba(6,5,8,0)'); c.fillStyle = g; tall ? c.fillRect(0, 0, this.w, this.h * .36) : c.fillRect(0, 0, this.w * .56, this.h);
     c.save(); c.globalAlpha = A; c.fillStyle = color; if (tall) c.fillRect(this.w / 2 - 130 * k, y + px * .56, 260 * k, 8 * k); else c.fillRect(x, y + px * .56, 210 * k * a, 9 * k); c.restore();
-    this.text(name, x, y, 'black', px, { a: A, align: al, track: 4 * k }); this.wrap(line, 'text', 52 * k, this.w * (tall ? .84 : .40)).forEach((ln, i) => this.text(ln, x, y + px * .56 + (56 + i * 58) * k, 'text', 52 * k, { a: A, align: al }));
+    this.text(name, x, y, 'black', Math.min(px, this.w * (tall ? .94 : .54) / (.8 * name.length)), { a: A, align: al, track: 4 * k }); this.wrap(line, 'text', 52 * k, this.w * (tall ? .84 : .40)).forEach((ln, i) => this.text(ln, x, y + px * .56 + (56 + i * 58) * k, 'text', 52 * k, { a: A, align: al }));
   }
   caption(s, a) { // lower-third explainer (landscape)
     if (a <= .01) return; const px = (this.tall ? 40 : 42) * this.u, y = this.h * (this.tall ? .30 : .905), lines = this.wrap(s, 'text', px, this.w * .82), k = smooth(a);

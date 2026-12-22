@@ -181,3 +181,22 @@ def test_a_battle_file_says_what_is_wrong_with_it():
         assert good in text
         with pytest.raises(library.Mistake, match=says):
             library.build("x", text.replace(good, bad, 1))
+
+
+def test_things_on_the_field_reach_the_engine_only_when_a_battle_asks_for_them():
+    """Battles without woods, walls or bows keep the very same drawing job, so their finished scenes stay valid."""
+    text = (library.BATTLES / "marathon.txt").read_text(encoding="utf-8")
+    assert "props" not in library.build("x", text)[1] and "props" not in render.battle_job("zama", ep("zama").BATTLE)
+    more = text.replace("phase stand dawn:", "forest: 10-400 60-1040\nwall: 100-900 500 in charge, bend\nstakes: 440-760 575 north\ntent: 960 880 #aa2211\nphase stand storm:", 1)
+    props = library.build("x", more)[1]["props"]
+    assert props["forest"] == [dict(at=[10, 400, 60, 1040], phases=None)] and props["wall"] == [dict(at=[100, 900, 500], phases=["charge", "bend"])]
+    assert props["stakes"][0]["face"] == "north" and props["tent"][0]["color"] == "#aa2211" and props["rain"] == ["stand"]
+    for bad, says in [("wall: 100-900 500 in charge, bend", "wall: 100 500"), ("in charge, bend", "in charge, nowhere")]:
+        with pytest.raises(library.Mistake, match="needs its place|no phase called nowhere"):
+            library.build("x", more.replace(bad, says, 1))
+
+
+def test_men_who_are_not_there_yet_leave_no_bodies_behind():
+    text = (library.BATTLES / "marathon.txt").read_text(encoding="utf-8").replace("phase stand dawn: mid back 60", "phase stand dawn: best gone; mid back 60", 1)
+    a, b, *_ = library.build("x", text)[0].BATTLE["phases"]["stand"]
+    assert a["best"][4] == b["best"][4] == 0 and a["mid"][4] == b["mid"][4] == 1

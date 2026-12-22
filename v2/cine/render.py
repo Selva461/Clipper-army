@@ -112,7 +112,7 @@ def battle_job(ep_name, battle):
     looks.update({f"{h} portrait": {k: v for k, v in casting.LOOKS[h].items() if k != "mount"} | {"portrait": True} for h in casting.HEROES})
     return dict(fps=FPS, phases=phases, units=units, looks=looks, labels=labels, tags=tags, teams=teams, alias=cast["alias"], leaders={k: who["name"] for k, who in characters.items()},
                 sides=side, ground=cast.get("ground", "dry"), hills=cast.get("hills", 1), seed=cast.get("seed", 1),
-                river=battle.get("river"))
+                river=battle.get("river"), **({"props": cast["props"]} if "props" in cast else {}))
 
 
 def words_of(cues, per=3):
@@ -299,6 +299,11 @@ def encoder(out, nvenc):
                              "-color_range", "tv", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-f", "mp4", str(out)], stdin=subprocess.PIPE)
 
 
+# The engine of commit 9b47982 and the one that learned woods, walls, stakes, fire, rain and bows draw every battle that uses none of
+# those exactly the same (compared pixel by pixel), so films already drawn by the first are not drawn again. new print: old print
+SAME_PICTURE = {"2c3e533709f9f2ec2928ad56b53aaf1b50ad3f97": "1401e787e9fb22f8630a70597a6e11472b094a9e"}
+
+
 def engine_print():
     h = hashlib.sha1()
     for f in sorted((HERE / "web").glob("*.js")):
@@ -315,6 +320,8 @@ def render(job, out_dir, only=None):
     """Draw the scenes that are missing or out of date. Returns the scene files in order."""
     out_dir.mkdir(parents=True, exist_ok=True)
     engine = engine_print()
+    if "props" not in (job.get("battle") or {}):
+        engine = SAME_PICTURE.get(engine, engine)
     files = [out_dir / f"scene_{s['index']:02d}.mp4" for s in job["scenes"]]
     todo = [k for k, f in enumerate(files) if (only is None or k in only)
             and not (f.exists() and f.with_suffix(".id").exists() and f.with_suffix(".id").read_text() == fingerprint(job, k, engine))]

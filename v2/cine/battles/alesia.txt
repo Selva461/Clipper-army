@@ -1,0 +1,121 @@
+// Facts: Caesar, Gallic War 7.63-90 (Wikisource translation, checked 22 Dec 2026); Plutarch, Caesar 27; Cassius Dio 40.39-41 and 43.19 for the surrender and the end.
+// Caesar's figure for the relief army is his own and most historians think it is too high; the story says so.
+title: He Was Surrounded While Surrounding Them — Caesar's Craziest Battle
+opening: The man between two walls
+about: Alesia, France, 52 BC. Caesar locks an army inside a hill town. Then a giant army arrives behind him.
+about: This episode follows Caesar's own book: the two rings of walls, the hidden traps, the hungry town, three attacks, and the red cloak that ended it.
+source: Julius Caesar, The Gallic War, book 7 (7.63-90); Plutarch, Life of Caesar 27; Cassius Dio 40.39-41, 43.19
+tags: #history #caesar #alesia #rome #battle
+thumb: TWO ARMIES / ONE CAESAR / NO WAY OUT
+thumb scene: both 5
+ground: green
+hills: .7
+wall: 160-1760 665 in build, hungry, arrive, both, night, hidden, cracking, cloak, behind, won, end
+wall: 160-1760 415 in hungry, arrive, both, night, hidden, cracking, cloak, behind, won, end
+north: Gauls | blue
+south: Romans | red
+place: Rome, 12.48, 41.90
+place: Alesia, 4.50, 47.54
+place: Gaul, 2.4, 46.6
+
+unit: relief | north | noble | Help from outside | middle row 3 900x90 | giant army, help, helpers, new army
+unit: rl | north | tribesman | | left row 2 400x90
+unit: rr | north | tribesman | | right row 2 400x90
+unit: chosen | north | noble | Sixty thousand picked men | far-right row 3 260x90 | picked men, sixty thousand, his cousin
+unit: town | north | noble | Gauls inside the town | middle row 1 620x80 | the town, inside, gauls, gaul, gallic
+unit: line | south | legionary | Caesar's men, in the middle | middle row 1 760x44 | roman, romans, rome, his men, caesar's men
+unit: ll | south | legionary | | left row 1 330x44
+unit: lr | south | legionary | The weak spot | right row 1 330x44 | weak spot
+unit: horse | south | rider | Caesar's riders | far-left row 1 130x46 | riders, horsemen
+hero: Caesar | line | He leads the Romans, the red army | crown=laurel armorColor=#f4d27a cape=#ff2e3a coat=#f2efe8 mane=#ffffff
+hero: Vercingetorix | town | He leads the Gauls, the blue army | helmet=monte helmetColor=#f0b428 crest=wings beard=#d08a3a hair=#d08a3a armor=mail armorColor=#8fa3b8 cape=#2fae8a legs=trousers legColor=#4d5a78 sleeves=yes coat=#3a2a20 mane=#e8d6a8
+
+phase road day: town forward 490 620x70; line+ll+lr+horse forward 145; relief+rl+rr+chosen gone
+phase locked day: town forward 30; line+ll+lr+horse forward 15
+phase build day: line becomes 820x40; ll becomes 330x40
+phase hungry dusk: town becomes 520x60
+phase arrive haze: relief+rl+rr enters; relief forward 20; rl forward 20; rr forward 20
+phase both haze from arrive: relief+rl+rr forward 125; town back 140
+phase night dusk from arrive: rl forward 125; relief forward 125; town back 120; rl+relief falls 70; line falls 90
+phase hidden dawn from arrive: rl+relief falls 70; chosen enters; chosen meets lr 300x80; lr falls 60
+phase cracking haze: relief+rl+rr forward 125; town back 145; lr falls 35; line+ll falls 75; chosen meets lr
+phase cloak day: line right 40; horse gone
+phase behind day: horse enters; horse behind chosen 260x46; chosen falls 45
+phase won day: chosen flees; relief flees; rl flees; rr flees; town forward 60
+phase end dusk: town falls 60
+
+# Opening | Trapped between two armies | He Was Surrounded While Surrounding Them
+[battle both]
+{CAESAR IS IN THE MIDDLE} Look at this. In the middle, in red, is Julius Caesar. In front of him is an army. Behind him is another army. He is trapped between the two.
+{HE BUILT THIS HIMSELF} And here is the crazy part. He built this. He put himself there on purpose. This is the story of the strangest battle Rome ever fought, and how one red cloak ended it.
+
+# The rebel | He united a whole country | The Rebel Who Almost Beat Julius Caesar
+[map 4.2 46.0 1300: mark Rome | Rome | red; mark Gaul | Gaul | blue; swords Alesia | Alesia; title Caesar's war | 52 BC]
+{THIS IS GAUL} We are in the land that is now France. Back then it was called Gaul. Caesar has been fighting here for six years, tribe by tribe. The tribes never help each other. So he wins every time.
+[hero vercingetorix locked]
+{THEN ONE MAN CHANGES THAT} Then a young chief stands up. His name is Vercingetorix. He says, alone, each of us will lose. Together, we can throw Rome out. And for the first time, they listen.
+{BURN THE FOOD} He does not run straight at Caesar. He burns the farms, so the Romans get hungry. And then he does something almost nobody has done. In an attack on a town called Gergovia, he beats Caesar.
+[hero caesar locked]
+{CAESAR NEEDS A WIN} So this is Caesar now. He has just lost. His friends in Gaul are changing sides. If he loses again, everything he won in six years is gone.
+
+# A wall around a town | He did not attack. He built. | Caesar Did Not Attack. He Built a Wall.
+[battle locked]
+{A TOWN ON A HILL} After a fight between their riders, Vercingetorix pulls back into Alesia. It is a town on top of a steep hill. He has eighty thousand men with him. That number comes from Caesar, so be a little careful with it.
+{HOW DO YOU TAKE A HILL?} Now, what would you do? Run up the hill? Caesar just tried that at the last town, and it went very wrong.
+[battle build]
+{BUILD} So he tells his men to put down their swords, and pick up their shovels. {^A WALL AROUND THE TOWN} They build a wall around the whole hill. It is about sixteen kilometres long. With towers all along it, and deep ditches in front.
+{NO ONE GETS OUT} The idea is simple. Nobody gets out. No food gets in. And then you wait.
+[hero vercingetorix build]
+{ONE LAST CHANCE} But before the wall is closed, Vercingetorix sends his riders out at night, through the last gap. He tells them, go home. Bring everyone who can hold a weapon. I have food for thirty days. Hurry.
+
+# A second wall | Then he built another wall | Why Caesar Locked Himself In
+[hero caesar build]
+{CAESAR FINDS OUT} Some Gauls run away from the town, and they tell Caesar the plan. A giant army is coming, and it will hit him from behind. Most generals would leave now. Caesar does not leave.
+[battle build]
+{^A SECOND WALL} He builds a second wall. This one is even longer, about twenty one kilometres, and it looks the other way, to the outside. So one wall keeps the town in. The other wall keeps the help out. And the Romans live between them, like in a ring.
+{THE TRAPS} And in front of the walls, he hides traps. Sharp branches, tied down so you cannot pull them out. Round holes with a pointed stake inside, covered with leaves. And iron hooks, hidden in the grass.
+{THE SOLDIERS GAVE THEM NAMES} The soldiers even gave them funny names. They called the holes lilies, because they looked like the flower. Then they collected food for thirty days, and waited.
+
+# Thirty days | The town runs out of food | The Saddest Part of Caesar's Famous Battle
+[battle hungry]
+{DAY THIRTY} The thirty days pass. The food is gone. And nobody has come. Inside the town, nobody knows what is going on outside. Did they forget us?
+{A TERRIBLE CHOICE} So the fighters make a hard choice. They send out everyone who cannot fight. The old people, the women, the children. They walk down to the Roman wall, and they beg. Please, take us in. Just give us food.
+{NOBODY OPENS THE GATE} Caesar puts guards on the wall, and says no. And the town does not take them back. He writes this in his own book, in one short line. He does not say what happened to them.
+[battle arrive]
+{THEN, ON THE HILLS} And then, one morning, the people in the town look up. The hills are full of men. They came. There is shouting, and people hug each other.
+{^A GIANT ARMY} Caesar says it was almost a quarter of a million men. Most historians think that is too many. But it was huge, and much bigger than his own army. Now he is the one who is trapped.
+
+# Two attacks | Traps in the dark | They Attacked at Midnight and Stepped Into Traps
+[battle both]
+{ATTACK ONE} The first day, the riders fight, from noon until almost sunset. Everybody can see it, so nobody wants to look weak. In the end, Caesar's horsemen win. The Gauls go back to their camp.
+[battle night]
+{ATTACK TWO: MIDNIGHT} So the next time, they come at midnight. Very quietly, with ladders and long hooks. Then they shout, all together, so that the town can hear them. And from the town, a trumpet answers.
+{WHAT IS UNDER MY FEET?} As long as they are far away, it works. They throw stones, they shoot arrows. But then they come closer, in the dark. And they find the traps. By sunrise, they have to go back again.
+
+# The weak spot | They found the hole in the wall | They Found the One Weak Spot in Caesar's Wall
+[battle hidden]
+{ONE BAD PLACE} Now the Gauls do something smart. They ask the people who live here. Is there a weak place? And there is. On the north side is a hill that was too big to put inside the wall. So the Roman camp there sits on a slope, below the hill.
+{SIXTY THOUSAND MEN} They pick sixty thousand of their best men. The leader is a cousin of Vercingetorix. They walk all night, they hide behind the hill, and they rest. And at noon, they come down.
+[battle cracking]
+{EVERYTHING AT ONCE} And now, everybody attacks at the same time. From the outside. From the inside. Vercingetorix sees it from the town, and he runs out with all his men.
+{THE NOISE BEHIND YOU} Imagine you are a Roman soldier. You are fighting the man in front of you. And behind your back, you hear screaming. You cannot turn around. Your life depends on the men behind you, and theirs depends on you.
+{THE WALL IS BREAKING} At the weak spot, the Gauls throw earth on the traps, and walk right over them. The Romans have no spears left, and no strength. Caesar sends more men. Then more. It is not enough.
+
+# The red cloak | They knew him by his cloak | The Red Cloak That Won the War
+[hero caesar cloak]
+{NOW HE GOES HIMSELF} So Caesar goes himself. He takes the last men he can find. And he wears his bright cloak, the one he always wears in battle. Everybody can see who it is.
+[battle cloak]
+{HERE HE COMES} His soldiers see the colour, and they shout. The Gauls see it too, and they shout back. The Romans drop their spears, and take their swords. This is the last fight. Everyone knows it.
+[battle behind]
+{BUT WHERE ARE HIS RIDERS?} But Caesar has one more trick. He has sent his riders around, outside the wall. And suddenly, there they are. {^BEHIND THEM} Behind the Gauls.
+[battle won]
+{THEY RUN} The picked men turn around, and there are horses. They run. And when the giant army sees that, it runs too. All of it. By night, the hills are empty.
+{SO CLOSE} Think about how close that was. One hour more, and maybe Caesar is a man you never heard of.
+
+# The last ride | One man gives himself up | He Gave Himself Up to Save Everyone Else
+[hero vercingetorix end]
+{HE STANDS UP} The next morning, Vercingetorix calls everyone together. He says, I did not start this war for myself. I did it for our freedom. But we have lost. So give me to the Romans, dead or alive. Maybe that will save you.
+[battle end]
+{HIS WEAPONS ON THE GROUND} Caesar sits in front of his wall and waits. A Greek writer says that Vercingetorix put on his most beautiful armour, rode in a circle around Caesar, jumped off his horse, and sat down at his feet. Without a word.
+{SIX YEARS IN PRISON} He was a prisoner for six years. Then Caesar showed him to the crowd in Rome, in a big parade, and had him killed.
+{TWO WALLS} Today there is a giant statue of him, on that hill in France. He lost, and he is a hero there. And Caesar? He won because of a shovel. When everyone expected him to run, or to fight, he did something boring. He built a wall. And then he built another one.

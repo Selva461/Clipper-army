@@ -40,7 +40,19 @@ SOLDIERS = {
     "light_rider": dict(shield=_shield("small"), weapon="javelin", hair="#17100c", mount="horse", coat="#a88a66"),
     "chariot": dict(weapon="spear", mount="chariot", coat="#5a3a26"),
     "elephant": dict(weapon="javelin", mount="elephant", clothTrim="#e9c050"),
+    "tribesman": dict(shield=_shield("round"), weapon="spear", legs="trousers", legColor="#5b4a34", beard="#7a4a22", hair="#c08a4a"),
+    "noble": dict(armor="mail", helmet="monte", helmetColor=casting.STEEL, shield=_shield("oval"), legs="trousers", legColor="#5b4a34", beard="#a8692e", sleeves=True),
+    "noble_rider": dict(armor="mail", helmet="monte", helmetColor=casting.STEEL, weapon="spear", legs="trousers", legColor="#5b4a34", beard="#a8692e", mount="horse", coat="#8a6a48"),
+    "archer": dict(helmet="kettle", helmetColor="#8d9094", weapon="bow", legs="trousers", legColor="#4a4238", sleeves=True, hair="#4a2f1c"),
+    "footman": dict(armor="mail", armorColor="#8f9296", helmet="kettle", helmetColor=casting.STEEL, shield=_shield("heater"), weapon="spear", legs="trousers", legColor="#4a4238", sleeves=True),
+    "knight": dict(armor="scale", armorColor="#b9bec4", helmet="visor", helmetColor="#c4c9cf", plume="team", weapon="sword", legs="trousers", legColor="#9aa0a6", sleeves=True, greaves="#b9bec4"),
+    "horse_knight": dict(armor="mail", armorColor="#a4a9ae", helmet="visor", helmetColor="#c4c9cf", plume="team", shield=_shield("heater"), weapon="spear", legs="trousers", legColor="#9aa0a6", sleeves=True, mount="horse", coat="#5a4634"),
+    "turban": dict(armor="scale", armorColor="#a8874e", helmet="turban", helmetColor="#f2e8d0", shield=_shield("round"), weapon="spear", legs="trousers", legColor="#8a7350", beard="#17100a", sleeves=True),
+    "horse_archer": dict(helmet="turban", helmetColor="#f2e8d0", weapon="bow", legs="trousers", legColor="#8a7350", beard="#17100a", sleeves=True, mount="horse", coat="#a88458"),
 }
+# What can stand on the field, and how its place is written: across, then down (0 is the far edge, 1080 the near one).
+PROPS = {"forest": r"(\d+-\d+ \d+-\d+)", "wall": r"(\d+-\d+ \d+)", "stakes": r"(\d+-\d+ \d+) (?P<face>north|south)", "tent": r"(\d+ \d+)(?: (?P<color>#\w{6}))?", "fire": r"(\d+-\d+ \d+)"}
+MOODS = ("dawn", "day", "haze", "dusk", "storm")
 
 
 def dress(kind, color):
@@ -156,7 +168,7 @@ def _map_items(text, line):
 
 def build(name, text):
     """Text file -> (episode, cast, shorts, thumbnail moment)."""
-    head, units, heroes, looks, phases, places, labels, alias, teams = {}, {}, {}, {}, {}, {}, {}, {}, {}
+    head, units, heroes, looks, phases, places, labels, alias, teams, props = {}, {}, {}, {}, {}, {}, {}, {}, {}, {}
     start, state, north, scenes, segments, chapters = {}, None, set(), {}, [], []
     color = lambda k: TEAM[teams["north" if k in north else "south"][1]]
     lines, story = text.splitlines(), next((i for i, l in enumerate(text.splitlines()) if l.startswith("# ")), None)
@@ -194,6 +206,13 @@ def build(name, text):
         elif key == "place":
             n, lon, lat = _parts(rest.replace(",", "|"), 3, line)
             places[n] = (float(lon), float(lat))
+        elif key in PROPS:                                      # `forest: 60-560 90-300`, `wall: 200-1700 470 in siege, attack`
+            where, _, moments = rest.partition(" in ")
+            m = re.fullmatch(PROPS[key], where.strip())
+            if not m:
+                raise Mistake(f"a {key} needs its place, as in the README: {line!r}")
+            props.setdefault(key, []).append(dict(at=[int(v) for v in re.findall(r"\b\d+\b", m[1])], **{k: v for k, v in m.groupdict().items() if v},
+                                                  phases=[p.strip() for p in moments.split(",")] if moments else None))
         elif key.startswith("phase "):
             _, p, *hints = key.split()
             state = dict(state or start)
@@ -208,12 +227,15 @@ def build(name, text):
                 for k in who.split("+"):
                     if words.split()[:1] == ["enters"]:
                         a[k] = (*a[k][:4], 0)
+                    elif words.split()[:1] == ["gone"]:                         # not there at all, so nobody falls or runs
+                        a[k] = b[k] = (*b[k][:4], 0)
+                        continue
                     b[k], flees = _move(b, start, k, words, north, line)
                     if flees:
                         routs[k] = "rout"
             arrows = [([a[k][:2], b[k][:2]], .05, .65, tuple(int(color(k)[i:i + 2], 16) for i in (1, 3, 5))) for k in a if a[k][4] and b[k][4] and abs(a[k][0] - b[k][0]) + abs(a[k][1] - b[k][1]) > 150]
             phases[p], state = (a, b, arrows, []), b
-            scenes[p] = dict(mood=next((h for h in hints if h in ("dawn", "day", "haze", "dusk")), "day"), **({"exit": routs} if routs else {}))
+            scenes[p] = dict(mood=next((h for h in hints if h in MOODS), "day"), **({"exit": routs} if routs else {}))
         else:
             head[key] = f"{head[key]}\n{rest}" if key in head else rest
     for need in ("title", "opening", "about", "source", "tags", "thumb", "thumb scene"):
@@ -265,6 +287,14 @@ def build(name, text):
     order = list(phases)
     cast = dict(ground=head.get("ground", "dry"), hills=float(head.get("hills", .8)), seed=sum(map(ord, name)) % 97, teams=[(teams[s][0], TEAM[teams[s][1]]) for s in ("north", "south")],
                 units=units, north=north, characters=heroes, labels=labels, alias=alias, scenes=scenes, order=order, quote=order[0])
+    for thing in (t for things in props.values() for t in things):
+        if set(thing["phases"] or []) - set(phases):
+            raise Mistake(f"no phase called {', '.join(set(thing['phases']) - set(phases))}: something stands there")
+    wet = [p for p in order if scenes[p]["mood"] == "storm"]
+    if wet:
+        props["rain"] = wet
+    if props or any(looks[n].get("weapon") == "bow" for n in units.values()):
+        cast["props"] = props
     shorts = [(f"part{i}", c["scenes"], c["hook"], c["title"]) for i, c in enumerate(chapters) if c["title"]]
     moment, sec = head["thumb scene"].split()
     ep = types.SimpleNamespace(TITLE=head["title"], COLD_OPEN=head["opening"], BLURB=head["about"].replace("\n", "\n\n"), SOURCES=head["source"], TAGS=head["tags"], PLACES=places, REGIONS={},

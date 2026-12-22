@@ -3,6 +3,7 @@
 import * as THREE from 'three';
 import { Crowd } from './figures.js';
 import { clamp, lerp, smooth, hash, ribbon } from './world.js';
+import { Props } from './props.js';
 
 export const S = 0.22;                         // metres per diagram pixel (1920x1080 diagram = 422 x 238 m)
 const wx = x => (x - 960) * S, wz = y => (y - 540) * S;
@@ -10,6 +11,7 @@ const SPACING = { foot: [1.12, 1.4], horse: [2.3, 3.5], elephant: [7.2, 7], char
 const PALETTES = {
   dry:   { a: [.42, .315, .12], b: [.58, .43, .19], c: [.23, .29, .085], grass: [.40, .43, .12], hill: [.33, .335, .14], tree: [.07, .16, .04] },
   green: { a: [.24, .225, .085], b: [.43, .345, .19], c: [.145, .185, .055], grass: [.27, .31, .085], hill: [.235, .25, .115], tree: [.075, .12, .035] },
+  mud:   { a: [.17, .125, .07], b: [.24, .175, .10], c: [.135, .15, .055], grass: [.20, .23, .075], hill: [.20, .22, .10], tree: [.075, .12, .035] },
   dust:  { a: [.50, .37, .215], b: [.60, .47, .30], c: [.40, .30, .16], grass: [.52, .42, .21], hill: [.47, .36, .235], tree: [.14, .14, .06] },
 };
 // value noise on the CPU for the ground shape
@@ -21,6 +23,7 @@ export class Battle {
     this.w = world; this.job = job; this.q = quality; this.pal = PALETTES[job.ground || 'dry']; this.seed = job.seed || 1;
     this.scene = world.scene; this.group = new THREE.Group(); this.scene.add(this.group);
     this.buildGround(); this.buildUnits(); this.buildPlants(); this.buildDust(); this.buildMissiles();
+    if (job.props) this.props = new Props(this, job.props, { S, wx, wz });
   }
   // ---------------------------------------------------------------- land
   riverX(z) { return wx(170) + 60 * S * Math.sin((z / S + 540) / 170); }
@@ -255,7 +258,7 @@ export class Battle {
   introduce(seg) {
     if (!seg.hero) { this.hero = null; return; }
     const side = this.job.phases[seg.phase] && seg.hero && Object.entries(this.job.units).find(([k, n]) => n === seg.hero)?.[0], south = side ? this.job.sides[side] : seg.side ?? 0, f = south ? -1 : 1;
-    const mine = this.units.filter(u => u.side === south && u.kind === 'foot' && !u.leader).map(u => this.rect(u, this.ph, 1)).filter(r => r && r.al > .1), z = f > 0 ? Math.max(...mine.map(r => r.z + r.h / 2)) : Math.min(...mine.map(r => r.z - r.h / 2));
+    const own = foot => this.units.filter(u => u.side === south && (!foot || u.kind === 'foot') && !u.leader).map(u => this.rect(u, this.ph, 1)).filter(r => r && r.al > .1), mine = own(true).length ? own(true) : own(false).length ? own(false) : [{ z: f * -20, h: 0 }], z = f > 0 ? Math.max(...mine.map(r => r.z + r.h / 2)) : Math.min(...mine.map(r => r.z - r.h / 2));
     this.hero = { ...seg, x: 3, z: z + f * 26, dir: f > 0 ? 0 : Math.PI, f };
   }
   portrait(t, dur) {
