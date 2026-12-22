@@ -1,6 +1,6 @@
 # Clipper Army: how we do everything (plain version)
 
-Version 1.6, 22 Dec 2026. This is the version for Avles to read and check. Claude follows a more detailed twin
+Version 1.7, 22 Dec 2026. This is the version for Avles to read and check. Claude follows a more detailed twin
 (`RUNBOOK-machine.md`) with the exact commands and file names. Both say the same thing. If you change a step here,
 Claude changes it in both.
 
@@ -192,6 +192,7 @@ When one of our videos gets popular, we post it again on the same channel with r
 
 | Date | Version | Change |
 |---|---|---|
+| 22 Dec 2026 | 1.7 | A new battle is one short text file; your laptop makes and checks the videos without Claude |
 | 22 Dec 2026 | 1.6 | Section 6: "Main characters stand out" rule |
 | 22 Dec 2026 | 1.5 | Joined the two 1.4 changes below into one version |
 | 22 Dec 2026 | 1.4a | Posted videos are saved to Drive, then deleted from the laptop |
