@@ -98,7 +98,7 @@ SEGMENTS = [
      "{THE HORSES SHUT THE DOOR} And then the horses come back. They hit the Romans from behind, and the door is shut. {^RED IS SURROUNDED} Front, back, left, and right. A smaller army has surrounded a bigger one."),
     (("battle", "encircled"),
      "{NOWHERE TO GO} The men in the middle can't even reach the enemy. They can only wait. The old writers say it went on until it got dark."),
-    (("quote", "Go and tell Rome to close its gates.", "the consul Paullus, retold from Livy 22.49"),
+    (("quote", "Go and tell Rome to close its gates.", "the consul Paullus, retold from Livy 22.49", "paullus"),
      "Livy, a Roman writer, tells this story. One of the two Roman leaders, Paullus, was hurt, and he was sitting on a rock. A young officer stopped, and said, take my horse. Paullus said no. "
      "Use it to ride home, and tell Rome to get ready. Then he stayed with his men, and he died there."),
 

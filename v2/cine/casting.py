@@ -46,15 +46,28 @@ LOOKS = {
     "persian_foot": look("#1f8f50", skin="#9c7458", armor="scale", armorColor="#a08452", legs="trousers", legColor="#7d4a52", helmet="cap", helmetColor="#cbb894", shield=sh("wicker", "#b98e4c", "#5a3a1e"), weapon="spear", sleeves=True, beard="#17100a", flag="#1f8f50"),
     "persian_horse": look("#2fa863", skin="#9c7458", armor="scale", armorColor="#a89058", legs="trousers", legColor="#8a4a7a", helmet="cap", helmetColor="#d6c7a6", weapon="spear", mount="horse", coat="#8a6240", cloth="#1f8f50", sleeves=True, beard="#17100a"),
     "chariot": look("#1f8f50", skin="#9c7458", armor="scale", armorColor="#a08452", legs="trousers", legColor="#7d4a52", helmet="cap", helmetColor="#cbb894", weapon="spear", mount="chariot", coat="#6a4a30", cloth="#1f8f50", sleeves=True, beard="#17100a"),
-    # leaders
-    "hannibal": look(BLUE, skin="#94705a", armor="scale", armorColor=BRONZE, helmet="thracian", plume=BLUE, shield=sh("round", NAVY, "#e9c050"), mount="horse", coat="#2a1c14", cloth=NAVY, cape=BLUE, beard="#1c120c", oneCoat=True),
-    "scipio": look(RED, armor="scale", armorColor=BRONZE, helmet="monte", plume="#f4ecd8", shield=sh("round", RED, "#e9c050"), mount="horse", coat="#e6ddcc", cloth=RED, cape=RED, oneCoat=True),
-    "alexander": look("#7a2ab4", armor="linen", armorColor="#f4ecd8", helmet="thracian", helmetColor="#e2c06a", plume="#f4ecd8", weapon="spear", mount="horse", coat="#120e0c", cloth="#d8a94e", cape="#8a2fc0", oneCoat=True),
-    "darius": look("#157a44", skin="#9c7458", legs="trousers", legColor="#e2b84a", hair="#17100a", crown=True, weapon="spear", mount="chariot", coat="#e6ddcc", cloth="#157a44", sleeves=True, beard="#17100a"),
+    # Main characters. Each one has a look nobody else in any army wears, readable from far away and the same in every video:
+    # one shape on the head, one armour, one cape, one horse. A test keeps it that way.
+    "scipio": look(RED, star=True, skin="#c99a78", armor="plate", armorColor="#ffd05a", badge="#e02b24", hair="#5a3216", curls=True, crown="laurel", cape="#d81e1e", capeTrim="#ffd05a",
+                   greaves="#ffd05a", mount="horse", coat="#f4efe6", mane="#ffffff", cloth=RED, oneCoat=True),
+    "hannibal": look("#1c4fc0", star=True, skin="#94705a", armor="plate", armorColor="#23262e", trim="#ffc83a", badge="#3f8cff", hair="#17100c", curls=True, beard="#17100c", eyepatch=True, crown="band", gem="#3f8cff",
+                     cape="#1746b4", capeTrim="#ffc83a", fur="#cfc8bc", greaves="#23262e", mount="horse", coat="#15110f", mane="#050404", cloth="#1c4fc0", oneCoat=True),
+    "masinissa": look("#ff8a1e", star=True, skin="#8d6248", hair="#120c09", curls=True, crown="feathers", bandColor="#ffc83a", plume="#ff7a1a", shield=sh("small", "#ff8a1e", "#fff0c8"), weapon="javelin",
+                      cape="#e8b04a", spots=True, mount="horse", coat="#d9b27c", mane="#5a3a20", cloth="#ff8a1e", oneCoat=True),
+    "laelius": look("#a81616", star=True, skin="#d2a283", armor="plate", armorColor="#e4e9ee", trim="#c4201c", badge="#c4201c", helmet="monte", helmetColor="#e4e9ee", crest="side", plume="#ff3a2a", hair="#8a4a1e",
+                    cape="#f4efe6", capeTrim="#c4201c", greaves="#e4e9ee", mount="horse", coat="#7a3414", mane="#2a120a", cloth="#f4efe6", oneCoat=True),
+    "paullus": look("#f4efe6", star=True, skin="#c99a78", armor="plate", armorColor="#c98a4a", badge="#f4efe6", hair="#d9d5cc", curls=True, beard="#d9d5cc", crown="band", gem="#e02b24", cape="#7c1414", capeTrim="#f4efe6",
+                    greaves="#c98a4a", mount="horse", coat="#8f8a84", mane="#4a4744", cloth="#7c1414", oneCoat=True),
+    "alexander": look("#8a2fc0", star=True, skin="#d2a283", armor="plate", armorColor="#ffd05a", badge="#8a2fc0", helmet="thracian", helmetColor="#ffd05a", crest="lion", hair="#d9962e", weapon="spear", cape="#a63ae0", capeTrim="#ffd05a",
+                      greaves="#ffd05a", mount="horse", coat="#0e0c0c", mane="#000000", cloth="#ffd05a", oneCoat=True),
+    "parmenion": look("#5a2a80", star=True, skin="#c99a78", armor="plate", armorColor="#d8dde2", trim="#8a2fc0", badge="#8a2fc0", helmet="monte", helmetColor="#d8dde2", crest="wings", hair="#e6e2da", beard="#e6e2da", shield=sh("round", "#d8dde2", "#8a2fc0"),
+                      weapon="spear", cape="#e6e2da", capeTrim="#8a2fc0", greaves="#d8dde2", mount="horse", coat="#a8a29a", mane="#e6e2da", cloth="#8a2fc0", oneCoat=True),
+    "darius": look("#0f7a40", star=True, skin="#9c7458", armor="scale", armorColor="#ffc83a", legs="trousers", legColor="#ffc83a", hair="#17100a", curls=True, beard="#17100a", crown="tiara", weapon="spear", cape="#0b5c30", capeTrim="#ffc83a", fur="#ffc83a",
+                   mount="chariot", coat="#f4efe6", mane="#ffffff", cloth="#ffc83a", sleeves=True, oneCoat=True),
 }
 
 
-HEROES = ("hannibal", "scipio", "alexander", "darius")        # faces that get their own introduction scene
+HEROES = tuple(n for n, l in LOOKS.items() if l.get("star"))        # the main characters: own look, own introduction, always named and lit up in battle
 
 
 def names(prefix, n, look_name):
@@ -66,14 +79,15 @@ CAST = {
         ground="dry", hills=1.0, seed=7, teams=[("Romans", "#e02b24"), ("Hannibal's army", "#2f6fe8")],
         units={**names("rh", 3, "hastati"), **names("rp", 3, "principes"), **names("rt", 3, "triarii"), **names("vel", 2, "velites"),
                "mas": "numidian_rome", "lae": "roman_horse", "el": "elephant", "c1": "gaul", "c2": "libyan", "c3": "veteran",
-               "cnum": "numidian", "ccav": "carth_horse", "han": "hannibal"},
+               "cnum": "numidian", "ccav": "carth_horse"},
         north={"rh1", "rh2", "rh3", "rp1", "rp2", "rp3", "rt1", "rt2", "rt3", "vel1", "vel2", "mas", "lae"},
-        leaders={"han": "Hannibal"},
+        characters={"sci": dict(name="Scipio", look="scipio", leads="rh2"), "han": dict(name="Hannibal", look="hannibal", leads="c3"),
+                    "masi": dict(name="Masinissa", look="masinissa", leads="mas"), "lael": dict(name="Laelius", look="laelius", leads="lae")},
         labels={**names("rh", 3, None), **names("rp", 3, None), **names("rt", 3, None), "rh2": "Roman front line", "rp2": "Second line", "rt2": "Old soldiers",
                 "vel1": "Light soldiers", "vel2": None, "mas": "Masinissa's riders", "lae": "Laelius's riders", "el": "80 elephants", "c1": "Hired fighters", "c2": "New soldiers",
                 "c3": "Hannibal's best men", "cnum": "Hannibal's riders", "ccav": "Hannibal's riders"},
         alias={"some of the elephants": "el#2", "panic": "el#2", "the others keep": "el#0", "empty paths": "el#0", "run through the gaps": "el#0", "light soldiers jump": "el#0", "elephant": "el", "light soldiers": "vel1", "paths": "vel1", "gaps": "vel1", "hired": "c1", "new soldiers": "c2", "second line": "c2", "best men": "c3", "hannibal's men": "c3",
-               "his own riders": "cnum", "hannibal's own riders": "cnum", "hannibal's riders": "ccav", "masinissa": "mas", "laelius": "lae", "his riders": "ccav", "the riders": "mas", "thousands of them": "mas",
+               "his own riders": "cnum", "hannibal's own riders": "cnum", "hannibal's riders": "ccav", "masinissa": "masi", "laelius": "lael", "scipio(?!')": "sci", "imagine you are scipio": "sci", "red is rome": "rh2", "blue is": "han", "the roman general": "sci", "he tells his army": "sci", "hannibal(?!')": "han", "his riders": "ccav", "the riders": "mas", "thousands of them": "mas",
                "front line": "rh2", "roman": "rh2", "he leaves long": "rp2", "three short lines": "rh2", "one long line": "rh2", "twenty thousand": "c3"},
         scenes={
             "z_deploy_c": dict(mood="dawn"), "z_deploy_r": dict(mood="dawn"), "z_lanes": dict(mood="day"),
@@ -86,11 +100,11 @@ CAST = {
     "cannae": dict(
         ground="dry", hills=.7, seed=3, teams=[("Romans", "#e02b24"), ("Hannibal's army", "#2f6fe8")],
         units={"rinf": "hastati", "rcav": "roman_horse", "acav": "allied_horse", "hcav": "carth_horse", "ncav": "numidian", "afl": "veteran", "afr": "veteran",
-               "han": "hannibal", **{f"cres{i}": ("gaul" if i % 2 == 0 else "spaniard") for i in range(11)}},
-        north={"rinf", "rcav", "acav"}, leaders={"han": "Hannibal"},
+               **{f"cres{i}": ("gaul" if i % 2 == 0 else "spaniard") for i in range(11)}},
+        north={"rinf", "rcav", "acav"}, characters={"han": dict(name="Hannibal", look="hannibal", leads="cres5"), "paul": dict(name="Paullus", look="paullus", leads="rinf")},
         labels={"rinf": "Romans", "rcav": "Roman riders", "acav": "Roman riders", "hcav": "Hannibal's heavy riders", "ncav": "Hannibal's fast riders",
                 "afl": "Hannibal's best men", "afr": "Hannibal's best men", "cres5": "Men from Gaul and Spain"},
-        alias={"roman riders over there": "acav", "roman rider": "rcav", "one group": "rcav", "heavy": "hcav", "hannibal's heavy riders": "hcav", "these ones": "hcav", "his riders": "hcav", "ride all the way": "hcav",
+        alias={"hannibal(?!')": "han", "he stands in the middle": "han", "he is right there": "han", "roman riders over there": "acav", "roman rider": "rcav", "one group": "rcav", "heavy": "hcav", "hannibal's heavy riders": "hcav", "these ones": "hcav", "his riders": "hcav", "ride all the way": "hcav",
                "horses come back": "hcav", "his horses": "hcav", "fast ones": "ncav", "best men": "afl", "best soldiers": "cres5", "two ends": "afl", "gaul": "cres5", "his middle": "cres5", "his line": "cres5", "the bent line": "cres5",
                "they step back": "cres5", "hammer": "rinf", "block": "rinf", "roman": "rinf", "red is rome": "rinf", "blue is": "cres5", "the men in the middle": "rinf"},
         scenes={
@@ -102,13 +116,14 @@ CAST = {
         order=["cav_clash", "cav_rout", "cav_ride", "center_push", "center_sag", "center_sag_hold", "africans_turn", "rear_charge", "encircled"], quote="deploy_rome"),
     "gaugamela": dict(
         ground="dry", hills=.45, seed=11, teams=[("Darius's army", "#1c9a52"), ("Alexander's army", "#9a35d6")],
-        units={"plc": "persian_horse", "pc": "persian_foot", "prc": "persian_horse", "ch": "chariot", "*Darius": "darius", "phal": "phalangite", "hyp": "hypaspist",
-               "comp": "companion", "thess": "thessalian", "res": "hypaspist", "fgr": "thessalian", "fgl": "thessalian", "*Alexander": "alexander", "brk": "persian_horse"},
-        north={"plc", "pc", "prc", "ch", "*Darius", "brk"}, leaders={"*Darius": "Darius", "*Alexander": "Alexander"},
+        units={"plc": "persian_horse", "pc": "persian_foot", "prc": "persian_horse", "ch": "chariot", "phal": "phalangite", "hyp": "hypaspist",
+               "comp": "companion", "thess": "thessalian", "res": "hypaspist", "fgr": "thessalian", "fgl": "thessalian", "brk": "persian_horse"},
+        north={"plc", "pc", "prc", "ch", "brk", "*Darius"}, characters={"*Darius": dict(name="Darius", look="darius"), "*Alexander": dict(name="Alexander", look="alexander"),
+                    "parm": dict(name="Parmenion", look="parmenion", leads="thess")},
         labels={"plc": "Persian riders", "pc": "Darius's guards", "prc": "Persian riders", "ch": "200 chariots", "phal": "Wall of spears", "hyp": "Alexander's guards", "comp": "Alexander's best riders",
                 "thess": "Parmenion's riders", "res": "The second line", "brk": "Persian riders"},
-        alias={"chariot": "ch", "wall of": "phal", "alexander's men": "phal", "his horses": "comp", "best riders": "comp", "his riders": "comp", "alexander": "comp", "the persian riders": "plc", "green riders": "prc", "straight through the line": "brk",
-               "parmenion": "thess", "second line": "res", "green line": "pc", "green is persia": "pc", "green has": "pc", "the king of persia": "pc", "the middle of the persian": "pc", "darius": "pc", "purple": "comp"},
+        alias={"chariot": "ch", "wall of": "phal", "alexander's men": "phal", "his horses": "comp", "best riders": "comp", "his riders": "comp", "alexander(?!')": "*Alexander", "he turns his horses": "*Alexander", "he goes back": "*Alexander", "alexander has to choose": "*Alexander", "the persian riders": "plc", "green riders": "prc", "straight through the line": "brk",
+               "parmenion": "parm", "second line": "res", "green line": "pc", "green is persia": "pc", "green has": "pc", "the king of persia": "*Darius", "the most powerful man": "*Darius", "at the king": "*Darius", "the middle of the persian": "pc", "darius(?!')": "*Darius", "purple": "comp"},
         scenes={"g_deploy_p": dict(mood="dawn"), "g_deploy_m": dict(mood="dawn"), "g_oblique": dict(mood="day"), "g_chariots": dict(mood="day"), "g_gap": dict(mood="day"),
                 "g_wedge": dict(mood="haze"), "g_flee": dict(mood="haze"), "g_crisis": dict(mood="haze", exit={"pc": "rout"}), "g_return": dict(mood="dusk"), "g_end": dict(mood="dusk"),
                 "g_coldopen": dict(mood="haze"), "g_coldopen_flee": dict(mood="haze")},
@@ -175,4 +190,4 @@ def default_cast(battle):
         else:
             units[k] = riding or ("hastati" if k in north else "veteran")
     alias = {w.lower(): k for k in first for w in (labels.get(k) or "").replace("&", " ").split() if len(w) > 4}
-    return dict(units=units, north=north, leaders={k: k[1:] for k in first if k.startswith("*")}, alias=alias, scenes={}, order=list(phases))
+    return dict(units=units, north=north, characters={k: dict(name=k[1:], look=units[k]) for k in first if k.startswith("*")}, alias=alias, scenes={}, order=list(phases))

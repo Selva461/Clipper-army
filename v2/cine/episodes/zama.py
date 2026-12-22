@@ -134,7 +134,7 @@ SEGMENTS = [
     (("map", MED, [("tint", "rome_italy", "rome"), ("route", [(16.5, 39.0), (14.0, 37.0), "Hadrumetum"], "carthage"), ("mark", "Hadrumetum", "Hannibal lands", "carthage", "l")]),
      "{15 YEARS FAR FROM HOME} Hannibal had been fighting in Italy for fifteen years. Fifteen years, far from home, winning battle after battle, but never taking the city of Rome. Now he got on a ship and sailed back to Africa. Some of the men with him had been at his side since the very start."),
     (("quote", "Hannibal asked for peace. Scipio said no.",
-      "the meeting before the battle, retold from Polybius 15.6-8"),
+      "the meeting before the battle, retold from Polybius 15.6-8", "hannibal"),
      "And then something amazing happened. Before the battle, the two generals walked out between their armies and talked. Just the two of them, and their translators. "
      "Hannibal said, let's have peace. You can keep Spain, and all the islands. But Scipio said no. Carthage had already broken one promise that year, and he did not trust them with another. So there was only one way left to settle it."),
 
@@ -194,7 +194,7 @@ SEGMENTS = [
 ]
 
 BATTLE_CHAPTERS = ("Chapter 5: The charge", "Chapter 6: Hannibal's army breaks", "Chapter 7: The strangest move of the day", "Chapter 8: The dust cloud")
-SHORTS = [("zama_coldopen", [0, 1, 2], "He stopped in the middle of a battle"), ("zama_elephants", [16, 17, 18, 20], "How do you stop 80 elephants?")]
+SHORTS = [("zama_coldopen", [0, 1, 2, 3], "He stopped in the middle of a battle"), ("zama_elephants", [16, 17, 18, 20], "How do you stop 80 elephants?")]
 
 COLD_OPEN = "The general who stopped the battle"
 BLURB = ("Zama, North Africa, 202 BC. Hannibal, undefeated in Italy for fifteen years, faced Publius Cornelius Scipio with 80 war elephants "

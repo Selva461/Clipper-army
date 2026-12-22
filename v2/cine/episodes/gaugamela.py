@@ -109,7 +109,7 @@ SEGMENTS = [
      "They met in what is now the north of Iraq, at a place called Gaugamela. Darius had built the perfect battlefield. And Alexander beat him with one very simple idea. He did not stand where he was supposed to."),
 
     ch(1, "The king who would not stop"),
-    (("quote", "The horse was afraid of its own shadow.", "Alexander and Bucephalus, retold from Plutarch, Life of Alexander 6"),
+    (("quote", "The horse was afraid of its own shadow.", "Alexander and Bucephalus, retold from Plutarch, Life of Alexander 6", "alexander"),
      "First, one story, so you know who he is. When Alexander was a boy, somebody brought his father a beautiful, wild horse. Nobody could ride it. All the grown men tried, and it threw every one of them off. "
      "But Alexander noticed something. The horse was afraid of its own shadow. So he gently turned it to face the sun, and the shadow was gone. Then he jumped on, and rode away. "
      "He called the horse Bucephalus, and he was still riding him at Gaugamela."),
@@ -128,7 +128,7 @@ SEGMENTS = [
      "{HE DID NOT CHASE THE KING} Alexander did not run after him. First, he took all the cities by the sea. One of them, Tyre, was on an island. So what did he do? {HE BUILT A ROAD ACROSS THE WATER} He built a road across the water to reach it. It took him seven months. "
      "Then Egypt opened its doors, and he started a city there, and named it after himself. Alexandria. It is still there today."),
     (("quote", "\"I would say yes, if I were you.\" \"So would I, if I were you.\"",
-      "Parmenion and Alexander, retold from Arrian 2.25 and Plutarch"),
+      "Parmenion and Alexander, retold from Arrian 2.25 and Plutarch", "parmenion"),
      "Now Darius was worried, and he offered a deal. A mountain of silver, a huge part of his empire, and his daughter to marry. Just stop. "
      "Alexander had an old general, called Parmenion. He said, if I were Alexander, I would say yes. And Alexander said, so would I, if I were Parmenion. The answer was no."),
 
@@ -148,7 +148,7 @@ SEGMENTS = [
     (("map", FIELD, [("mark", "Gaugamela", "Gaugamela", "persia"), ("pulse", "Gaugamela")]),
      "{ATTACK IN THE DARK?} The night before, Parmenion said, let's attack now, while it is dark. Alexander said no. I will not steal my victory. "
      "{ONE ARMY SLEPT. ONE DID NOT.} But Darius was afraid he would do exactly that. So he made his whole army stand there all night, wide awake, holding their weapons. In the morning, one army had slept. The other one had not."),
-    (("quote", "It feels like we have already won.", "retold from Plutarch, Life of Alexander 32"),
+    (("quote", "It feels like we have already won.", "retold from Plutarch, Life of Alexander 32", "alexander"),
      "And when the sun came up, Alexander was still in bed. He was sleeping so well that Parmenion had to walk into his tent and call his name. How can you sleep like that, he asked, before the biggest fight of your life? "
      "Alexander smiled. He said it felt like they had already won. Because at last, he did not have to run after Darius. Darius was right there."),
     (("battle", "g_deploy_m"),
@@ -194,7 +194,7 @@ SEGMENTS = [
 ]
 
 BATTLE_CHAPTERS = ("Chapter 4: Walking sideways", "Chapter 5: Into the gap", "Chapter 6: The hardest choice")
-SHORTS = [("gaugamela_coldopen", [0, 1, 2], "He found the one gap in a giant army"), ("gaugamela_chariots", [22, 23], "200 chariots with blades vs Alexander")]
+SHORTS = [("gaugamela_coldopen", [0, 1, 2, 3], "He found the one gap in a giant army"), ("gaugamela_chariots", [22, 23], "200 chariots with blades vs Alexander")]
 
 COLD_OPEN = "The gap in a giant army"
 BLURB = ("Gaugamela, northern Mesopotamia, 1 October 331 BC. Darius III chose the battlefield himself. He had the ground levelled so his 200 "

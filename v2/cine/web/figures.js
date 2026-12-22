@@ -11,7 +11,8 @@ const m4 = new THREE.Matrix4(), q4 = new THREE.Quaternion(), e3 = new THREE.Eule
 
 class Builder {
   constructor() { this.pos = []; this.nor = []; this.col = []; this.mat = []; this.bone = []; }
-  add(geo, color, bone, { at = [0, 0, 0], rot = [0, 0, 0], scale = [1, 1, 1], metal = 0, rough = 0.85, tint = 0 } = {}) {
+  add(geo, color, bone, { at = [0, 0, 0], rot = [0, 0, 0], scale = [1, 1, 1], metal = 0, rough = 0.85, tint = 0, opt = 0 } = {}) {
+    if (opt) rough = 1 + opt * .1;      // a part only some soldiers have; the shader decides who (see `has`)
     let g = geo.index ? geo.toNonIndexed() : geo.clone();
     m4.compose(new THREE.Vector3(...at), q4.setFromEuler(e3.set(...rot)), new THREE.Vector3(...scale));
     g.applyMatrix4(m4);
@@ -81,11 +82,13 @@ function shieldGeo(w, h, bend, l, oval) {
 }
 
 // ---------------------------------------------------------------- people
+// Parts that differ from man to man: 1 dark beard, 2 light beard, 3 stern brows, 4 worried brows, 5 plume, 6 moustache.
+// Main characters (`star`) have none of these: their look is fixed, and nobody else in the army wears it.
 // look: skin, tunic, armor (mail|linen|scale|none), armorColor, legs, legColor, helmet, helmetColor, plume,
 //       shield {shape, color, trim}, weapon, cape, beard
 function human(b, k, l, { dy = 0, mounted = false, z0 = 0 } = {}) {
   const o = (x, y, z) => [x, y + dy, z + z0], cl = l === 0, mid = l < 2;
-  const body = B.BODY, skin = k.skin, leg = k.legs === 'trousers' ? k.legColor : skin;
+  const star = !!k.star, SK = star ? 0 : .5, pick = o => star ? 0 : o, body = B.BODY, skin = k.skin, leg = k.legs === 'trousers' ? k.legColor : skin;
   // legs
   for (const s of [1, -1]) {
     const th = s > 0 ? B.THIGH_L : B.THIGH_R, sh = s > 0 ? B.SHIN_L : B.SHIN_R;
@@ -95,8 +98,8 @@ function human(b, k, l, { dy = 0, mounted = false, z0 = 0 } = {}) {
       if (mid) b.add(box(0.09, 0.07, 0.24), k.boots || '#4a3020', body, { at: o(0.36 * s, 0.29, 0.26) });
       continue;
     }
-    b.add(loft([[0, .96, 0, .1, .1], [0, .86, .004, .098, .105], [0, .72, .008, .082, .088], [0, .56, .008, .064, .068], [0, .49, .012, .062, .068]], l), leg, th, { at: o(0.1 * s, 0, 0) });
-    b.add(loft([[0, .53, .012, .058, .064], [0, .45, 0, .058, .062], [0, .35, -.014, .062, .07], [0, .22, -.006, .047, .05], [0, .1, 0, .036, .04], [0, .04, 0, .04, .046]], l), leg, sh, { at: o(0.1 * s, 0, 0) });
+    b.add(loft([[0, .96, 0, .1, .1], [0, .86, .004, .098, .105], [0, .72, .008, .082, .088], [0, .56, .008, .064, .068], [0, .49, .012, .062, .068]], l), leg, th, { at: o(0.1 * s, 0, 0), tint: k.legs ? 0 : SK });
+    b.add(loft([[0, .53, .012, .058, .064], [0, .45, 0, .058, .062], [0, .35, -.014, .062, .07], [0, .22, -.006, .047, .05], [0, .1, 0, .036, .04], [0, .04, 0, .04, .046]], l), leg, sh, { at: o(0.1 * s, 0, 0), tint: k.legs ? 0 : SK });
     if (mid) {
       if (k.greaves) b.add(cyl(0.078, 0.062, 0.34, l), k.greaves, sh, { at: o(0.1 * s, 0.31, 0.012), metal: 0.9, rough: 0.35 });
       b.add(box(0.095, 0.07, 0.25), k.boots || '#4a3020', sh, { at: o(0.1 * s, 0.037, 0.04) });
@@ -106,7 +109,8 @@ function human(b, k, l, { dy = 0, mounted = false, z0 = 0 } = {}) {
   b.add(cyl(0.165, 0.255, 0.36, l, false), k.tunic, body, { at: o(0, 0.86, 0), scale: [1, 1, 0.82], tint: 1 });
   const armor = k.armor && k.armor !== 'none';
   const ac = armor ? k.armorColor : k.tunic, am = k.armor === 'mail' || k.armor === 'scale' ? 0.75 : 0;
-  b.add(loft([[0, .93, 0, .185, .14], [0, 1.03, .004, .172, .132], [0, 1.15, .012, .192, .148], [0, 1.28, .014, .216, .16], [0, 1.38, 0, .222, .14], [0, 1.45, -.006, .15, .1], [0, 1.5, -.004, .075, .075]], l), ac, body, { at: o(0, 0, 0), metal: am, rough: am ? 0.5 : 0.85, tint: armor ? 0 : 1 });
+  b.add(loft([[0, .93, 0, .185, .14], [0, 1.03, .004, .172, .132], [0, 1.15, .012, .192, .148], [0, 1.28, .014, .216, .16], [0, 1.38, 0, .222, .14], [0, 1.45, -.006, .15, .1], [0, 1.5, -.004, .075, .075]], l), ac, body, { at: o(0, 0, 0), metal: k.armor === 'plate' ? .92 : am, rough: k.armor === 'plate' ? .3 : am ? 0.5 : 0.85, tint: armor ? 0 : 1 });
+  if (k.armor === 'plate' && mid) plate(b, k, l, o, body);
   if (armor && mid) {
     b.add(cyl(0.205, 0.235, 0.2, l, true), ac, body, { at: o(0, 0.95, 0), scale: [1, 1, 0.84], metal: am, rough: am ? 0.5 : 0.85 });
     b.add(new THREE.TorusGeometry(0.2, 0.022, 5, SEG[l] + 4), '#3d2414', body, { at: o(0, 1.03, 0), rot: [Math.PI / 2, 0, 0], scale: [1.02, 0.84, 1] });
@@ -120,19 +124,32 @@ function human(b, k, l, { dy = 0, mounted = false, z0 = 0 } = {}) {
   // characters, not mannequins: the head is a size and a half, with eyes you can read from across a field
   const H = B.HEAD, hy = 1.66, G = l === 2 ? 1.45 : 1.62, neck = 1.5 + dy, plain = b;
   b = { add(geo, color, bone, t = {}) { if (bone !== H) return plain.add(geo, color, bone, t); const [x, y, z] = t.at, r = t.scale || [1, 1, 1]; return plain.add(geo, color, bone, { ...t, at: [x * G, neck + (y - neck) * G, z0 + (z - z0) * G], scale: r.map(v => v * G) }); } };
-  b.add(sph(0.118, l), skin, H, { at: o(0, hy, 0.005), scale: [1.0, 1.06, 1] });
+  b.add(sph(0.118, l), skin, H, { at: o(0, hy, 0.005), scale: [1.0, 1.06, 1], tint: SK });
   if (mid) {
     for (const s of [1, -1]) {
+      if (k.eyepatch && s < 0) {
+        b.add(sph(0.04, 1), '#15100e', H, { at: o(-0.044, hy + 0.008, 0.103), scale: [1.05, 1.15, 0.5] });
+        b.add(sph(0.046, 1), k.trim || '#ffc83a', H, { at: o(-0.044, hy + 0.008, 0.098), scale: [1.05, 1.15, 0.45], metal: .6, rough: .35 });     // gold rim, so it reads as a patch and not as a dark eye
+        b.add(new THREE.TorusGeometry(0.121, 0.006, 4, 20), '#15100e', H, { at: o(0, hy + 0.02, 0.004), rot: [Math.PI / 2, 0.6, 0] });
+        continue;
+      }
       b.add(sph(0.031, 1), '#fbf6ea', H, { at: o(0.044 * s, hy + 0.008, 0.099), scale: [0.95, 1.2, 0.55], rough: 0.3 });
       b.add(sph(0.0165, 1), '#1a1210', H, { at: o(0.040 * s, hy + 0.004, 0.1155), scale: [1, 1.25, 0.5], rough: 0.2 });
-      b.add(box(0.062, 0.017, 0.02), k.beard || k.hair || '#3a2616', H, { at: o(0.045 * s, hy + 0.052, 0.112), rot: [0.1, 0.3 * s, 0.30 * s] });
+      const brow = k.beard || k.hair || '#3a2616';
+      b.add(box(0.062, 0.017, 0.02), brow, H, { at: o(0.045 * s, hy + 0.052, 0.112), rot: [0.1, 0.3 * s, 0.30 * s], opt: pick(3) });
+      if (!star) b.add(box(0.058, 0.014, 0.02), brow, H, { at: o(0.045 * s, hy + 0.062, 0.110), rot: [0.1, 0.3 * s, -0.24 * s], opt: 4 });
       if (cl) b.add(sph(0.0055, 1), '#ffffff', H, { at: o(0.040 * s + 0.006, hy + 0.013, 0.123), rough: 0.2 });
-      if (cl) b.add(sph(0.026, 1), skin, H, { at: o(0.116 * s, hy, 0), scale: [0.5, 1.1, 0.8] });
+      if (cl) b.add(sph(0.026, 1), skin, H, { tint: SK, at: o(0.116 * s, hy, 0), scale: [0.5, 1.1, 0.8] });
     }
-    b.add(sph(0.021, 1), skin, H, { at: o(0, hy - 0.022, 0.125), scale: [1, 0.95, 1.1] });
+    b.add(sph(0.021, 1), skin, H, { tint: SK, at: o(0, hy - 0.022, 0.125), scale: [1, 0.95, 1.1] });
     if (cl) b.add(cap(0.007, 0.04, 1), '#6e2f28', H, { at: o(0, hy - 0.062, 0.106), rot: [0, 0, Math.PI / 2] });
   }
   if (k.beard && mid) b.add(sph(0.085, l), k.beard, H, { at: o(0, hy - 0.092, 0.042), scale: [1.12, 0.72, 0.86] });
+  if (!star && !k.beard && mid) {
+    b.add(sph(0.085, l), '#2a1a12', H, { at: o(0, hy - 0.086, 0.044), scale: [1.1, 0.62, 0.86], opt: 1 });
+    b.add(sph(0.083, l), '#8a5226', H, { at: o(0, hy - 0.084, 0.044), scale: [1.1, 0.56, 0.86], opt: 2 });
+    b.add(box(0.085, 0.02, 0.025), '#2a1a12', H, { at: o(0, hy - 0.045, 0.118), opt: 6 });
+  }
   const hc = k.helmetColor || '#c08a3e', hm = { metal: 0.95, rough: 0.28 };
   if (k.helmet === 'monte' || k.helmet === 'thracian') {
     b.add(new THREE.SphereGeometry(0.142, SEG[l] + 2, l ? 4 : 9, 0, Math.PI * 2, 0, Math.PI * 0.52), hc, H, { at: o(0, hy + 0.035, -0.004), scale: [0.95, 1.2, 1.06], ...hm });
@@ -143,8 +160,8 @@ function human(b, k, l, { dy = 0, mounted = false, z0 = 0 } = {}) {
       for (const s of [1, -1]) b.add(box(0.014, 0.13, 0.085), hc, H, { at: o(0.112 * s, hy - 0.045, 0.045), rot: [0, 0.28 * s, 0], ...hm });
     }
     if (k.plume && k.helmet === 'monte') for (const s of l === 2 ? [0] : [-1, 0, 1])
-      b.add(new THREE.ConeGeometry(l === 2 ? 0.05 : 0.026, 0.34, 4), k.plume, H, { at: o(0.055 * s, hy + 0.37, -0.02), rot: [-0.08, 0, -0.2 * s], tint: 0 });
-    if (k.plume && k.helmet === 'thracian') b.add(new THREE.TorusGeometry(0.155, 0.035, l === 2 ? 3 : 6, l === 2 ? 5 : 14, Math.PI * 1.05), k.plume, H, { at: o(0, hy + 0.08, -0.02), rot: [0, Math.PI / 2, 0], scale: [1.1, 1.15, 0.8] });
+      b.add(new THREE.ConeGeometry(l === 2 ? 0.05 : 0.026, 0.34, 4), k.plume, H, { at: o(0.055 * s, hy + 0.37, -0.02), rot: [-0.08, 0, -0.2 * s], opt: pick(5) });
+    if (k.plume && k.helmet === 'thracian') b.add(new THREE.TorusGeometry(0.155, 0.035, l === 2 ? 3 : 6, l === 2 ? 5 : 14, Math.PI * 1.05), k.plume, H, { at: o(0, hy + 0.08, -0.02), rot: [0, Math.PI / 2, 0], scale: [1.1, 1.15, 0.8], opt: pick(5) });
   } else if (k.helmet === 'conic') {
     b.add(new THREE.ConeGeometry(0.142, 0.3, SEG[l] + 2), hc, H, { at: o(0, hy + 0.17, 0), ...hm });
     if (mid) b.add(cyl(0.146, 0.146, 0.035, l), hc, H, { at: o(0, hy + 0.035, 0), ...hm });
@@ -153,14 +170,27 @@ function human(b, k, l, { dy = 0, mounted = false, z0 = 0 } = {}) {
     if (mid) { b.add(sph(0.07, l), k.helmetColor, H, { at: o(0, hy + 0.2, 0.03), tint: 1 }); b.add(box(0.21, 0.24, 0.07), k.helmetColor, H, { at: o(0, hy - 0.06, -0.1), tint: 1 }); }
   } else {
     b.add(sph(0.127, l), k.hair || '#2a1a10', H, { at: o(0, hy + 0.035, -0.022), scale: [0.96, 1.06, 1] });
-    if (k.crown) b.add(new THREE.TorusGeometry(0.128, 0.014, 5, 16), '#e2b84a', H, { at: o(0, hy + 0.07, 0), rot: [Math.PI / 2 - 0.12, 0, 0], ...hm });
+    if (k.curls && mid) for (let i = 0; i < 11; i++) { const a = -.35 + i / 10 * (Math.PI + .7); b.add(sph(0.046, 1), k.hair, H, { at: o(Math.cos(a) * 0.118, hy + 0.02 + (i % 2) * .05, -Math.sin(a) * 0.105) }); if (k.crown !== 'tiara') b.add(sph(0.045, 1), k.hair, H, { at: o(Math.cos(a) * 0.075, hy + 0.145, .03 - Math.sin(a) * 0.09) }); }
+    if (k.crown === 'band') { b.add(new THREE.TorusGeometry(0.133, 0.017, 6, 20), '#ffc83a', H, { at: o(0, hy + 0.075, 0), rot: [Math.PI / 2 - 0.1, 0, 0], ...hm }); b.add(sph(0.026, 1), k.gem || '#e02b24', H, { at: o(0, hy + 0.09, 0.132), rough: .2 }); }
+    else if (k.crown === 'laurel') for (const s of [1, -1]) for (let i = 0; i < 7; i++) { const a = .28 + i * .36; b.add(sph(0.034, 1), i % 2 ? '#ffd24a' : '#f0b428', H, { at: o(Math.sin(a) * 0.134 * s, hy + 0.082 + (i % 2) * .022, Math.cos(a) * 0.13), rot: [0, a * s, .6 * s], scale: [.45, 1.25, .8], metal: .85, rough: .3 }); }
+    else if (k.crown === 'feathers') { b.add(new THREE.TorusGeometry(0.133, 0.02, 6, 20), k.bandColor || '#ffc83a', H, { at: o(0, hy + 0.07, 0), rot: [Math.PI / 2 - 0.1, 0, 0] }); for (let i = -2; i <= 2; i++) b.add(new THREE.ConeGeometry(0.034, 0.34 - Math.abs(i) * .05, 5), i % 2 ? '#ffffff' : k.plume || '#ff7a1a', H, { at: o(i * .045, hy + 0.27 - Math.abs(i) * .03, -.05), rot: [-.12, 0, -.24 * i], scale: [1, 1, .35] }); }
+    else if (k.crown === 'tiara') { b.add(new THREE.CylinderGeometry(0.155, 0.128, 0.24, SEG[l] + 4), '#ffc83a', H, { at: o(0, hy + 0.17, -.01), ...hm }); if (mid) for (let i = 0; i < 8; i++) { const a = i / 8 * 6.283; b.add(new THREE.ConeGeometry(0.03, 0.09, 4), '#ffc83a', H, { at: o(Math.sin(a) * .14, hy + .32, Math.cos(a) * .14 - .01), ...hm }); b.add(sph(0.02, 1), i % 2 ? '#e02b24' : '#3aa0ff', H, { at: o(Math.sin(a) * .15, hy + .17, Math.cos(a) * .15 - .01), rough: .2 }); } }
+    else if (k.crown) b.add(new THREE.TorusGeometry(0.128, 0.014, 5, 16), '#e2b84a', H, { at: o(0, hy + 0.07, 0), rot: [Math.PI / 2 - 0.12, 0, 0], ...hm });
+  }
+  // signature helmets, worn by one character each
+  if (k.crest === 'wings') for (const s of [1, -1]) for (let i = 0; i < 4; i++) b.add(new THREE.ConeGeometry(0.05, 0.42 - i * .07, 5), '#ffffff', H, { at: o((.13 + i * .035) * s, hy + 0.27 - i * .055, -.03 - i * .03), rot: [-.25, 0, -(.18 + i * .22) * s], scale: [.8, 1, .35] });
+  if (k.crest === 'side') { b.add(new THREE.TorusGeometry(0.19, 0.05, l === 2 ? 3 : 6, 16, Math.PI), k.plume, H, { at: o(0, hy + 0.09, -0.01), rot: [0, 0, 0], scale: [1.15, 1.2, .9] }); if (mid) b.add(new THREE.TorusGeometry(0.15, 0.022, 5, 16, Math.PI), '#ffc83a', H, { at: o(0, hy + 0.085, -0.01), scale: [1.05, 1.15, 1], ...hm }); }
+  if (k.crest === 'lion' && mid) { // a golden lion's face looking out over the brow, with its mane around the head
+    for (let r = 0; r < 2; r++) for (let i = 0; i < 14; i++) { const a = -.95 + i / 13 * (Math.PI + 1.9), R = r ? .15 : .115; b.add(new THREE.ConeGeometry(0.05, r ? .17 : .13, 5), (i + r) % 2 ? '#a8480f' : '#d9741a', H, { at: o(Math.cos(a) * R, hy + .2 + Math.sin(a) * R, r ? -.005 : .05), rot: [0, 0, a - Math.PI / 2] }); }
+    b.add(sph(0.085, l), '#f5b83c', H, { at: o(0, hy + 0.185, 0.085), scale: [1.05, .85, 1], metal: .35, rough: .45 }); b.add(sph(0.045, 1), '#ffe2a0', H, { at: o(0, hy + 0.165, 0.16), scale: [1.1, .75, .9] }); b.add(sph(0.017, 1), '#3a1c0c', H, { at: o(0, hy + 0.18, 0.2) });
+    for (const s of [1, -1]) { b.add(sph(0.014, 1), '#1a100a', H, { at: o(.037 * s, hy + .21, .158) }); b.add(sph(0.032, 1), '#e09a2c', H, { at: o(.075 * s, hy + .265, .07) }); }
   }
   // arms: left holds the shield forward, right holds the weapon
   const AL = B.ARM_L, AR = B.ARM_R;
   for (const [s, bone] of [[1, AL], [-1, AR]]) {
     b.add(loft([[.215 * s, 1.44, 0, .07, .075], [.25 * s, 1.36, .008, .08, .085], [.262 * s, 1.24, .03, .066, .072], [.266 * s, 1.14, .055, .058, .062]], l), k.sleeves || armor ? k.tunic : skin, bone, { at: o(0, 0, 0), tint: k.sleeves || armor ? 1 : 0 });
     b.add(cap(0.052, 0.21, l), k.sleeves ? k.tunic : skin, bone, { at: o(0.265 * s, 1.13, 0.16), rot: [-1.25, 0, 0], tint: k.sleeves ? 1 : 0 });
-    if (mid) b.add(sph(0.066, l), skin, bone, { at: o(0.265 * s, 1.09, 0.3) });
+    if (mid) b.add(sph(0.066, l), skin, bone, { tint: SK, at: o(0.265 * s, 1.09, 0.3) });
   }
   const sd = k.shield;
   if (sd) {
@@ -188,7 +218,7 @@ function human(b, k, l, { dy = 0, mounted = false, z0 = 0 } = {}) {
   if (k.weapon === 'sarissa') pole(5.4, 1.75);
   if (k.weapon === 'javelin') { pole(1.6, 0.3); if (mid) b.add(cyl(0.013, 0.013, 1.5, 2), wood, AL, { at: o(0.3, 1.2, 0.26), rot: [0.1, 0, 0.12] }); }
   if (k.weapon === 'sword') {
-    b.add(box(0.075, 0.62, 0.018), '#d9dde0', AR, { at: o(hx, hyW + 0.36, hz + 0.02), rot: [0.15, 0, 0], ...steel });
+    b.add(box(0.075, 0.62, 0.018), '#d9dde0', AR, { at: o(hx - (star ? .13 : 0), hyW + 0.36 - (star ? .03 : 0), hz + 0.02), rot: [0.15, 0, star ? .4 : 0], ...steel });     // a hero's sword leans out, clear of the face
     if (mid) { b.add(box(0.12, 0.025, 0.04), '#b98a3a', AR, { at: o(hx, hyW + 0.06, hz), metal: 0.9, rough: 0.3 }); b.add(sph(0.026, 1), '#b98a3a', AR, { at: o(hx, hyW - 0.09, hz), metal: 0.9, rough: 0.3 }); }
   }
   if (k.weapon === 'standard') {        // standard bearer: tall pole with a cloth flag
@@ -202,8 +232,11 @@ function human(b, k, l, { dy = 0, mounted = false, z0 = 0 } = {}) {
     b.add(e, k.flagMark || '#e2b84a', B.FLAG, { at: o(hx, 3.44, hz + 0.038), rot: [0, Math.PI, 0], rough: 0.6 });
     b.add(sph(0.09, 1), '#e2b84a', AR, { at: o(hx, 3.88, hz), scale: [1, 1.3, 1], ...steel });
   }
+  if (k.fur && mid) for (let i = 0; i < 12; i++) { const a = i / 12 * 6.283; b.add(sph(0.075, 1), i % 2 ? k.fur : '#ffffff', body, { at: o(Math.sin(a) * .185, 1.47 + (i % 2) * .02, Math.cos(a) * .115 - .01) }); }
   if (k.cape && mid) {
-    const c = new THREE.PlaneGeometry(0.52, 1.05, 5, 8); c.translate(0, -0.52, 0);
+    const cw = star ? .8 : .52, ch = star ? 1.22 : 1.05, c = new THREE.PlaneGeometry(cw, ch, 5, 8); c.translate(0, -ch / 2, 0);
+    if (k.capeTrim) { const e = new THREE.PlaneGeometry(cw + .02, .1, 5, 1); e.translate(0, -ch, 0); b.add(e, k.capeTrim, B.CLOTH, { at: o(0, 1.46, -0.19), rot: [0.12, Math.PI, 0] }); b.add(e, k.capeTrim, B.CLOTH, { at: o(0, 1.46, -0.17), rot: [-0.12, 0, 0] }); }
+    if (k.spots) for (let i = 0; i < 26; i++) { const d = new THREE.CircleGeometry(.03 + .012 * (i % 3), 7); d.translate(((i * 37 % 100) / 100 - .5) * cw * .88, -.06 - (i * 61 % 100) / 100 * (ch - .1), 0); b.add(d, '#3a1e0c', B.CLOTH, { at: o(0, 1.46, -0.192), rot: [0.12, Math.PI, 0] }); }
     b.add(c, k.cape, B.CLOTH, { at: o(0, 1.46, -0.185), rot: [0.12, Math.PI, 0] });
     b.add(c, k.cape, B.CLOTH, { at: o(0, 1.46, -0.175), rot: [-0.12, 0, 0] });
   }
@@ -276,6 +309,19 @@ function chariot(b, k, l) {
   b.add(cyl(0.035, 0.035, 2.4, 1), w, B.M_BODY, { at: [0, 0.9, -0.5], rot: [Math.PI / 2, 0, 0] });
 }
 
+// a general's breastplate: chest muscles, a badge, gold edges, shoulder plates and leather strips over the skirt
+function plate(b, k, l, o, body) {
+  const g = { metal: .92, rough: .28 }, trim = k.trim || '#ffc83a';
+  for (const s of [1, -1]) {
+    b.add(sph(0.088, l), k.armorColor, body, { at: o(.078 * s, 1.31, .115), scale: [1.05, .8, .5], ...g });
+    b.add(sph(0.105, l), trim, body, { at: o(.228 * s, 1.4, 0), scale: [1.05, .72, 1.12], ...g });
+  }
+  b.add(sph(0.05, l), k.badge || trim, body, { at: o(0, 1.2, .165), scale: [1.15, 1.15, .45], ...g });
+  b.add(new THREE.TorusGeometry(.105, .016, 5, 18), trim, body, { at: o(0, 1.46, 0), rot: [Math.PI / 2, 0, 0], ...g });
+  for (let i = 0; i < 12; i++) { const a = i / 12 * 6.283; b.add(box(.062, .26, .014), i % 2 ? '#fff4dc' : k.tunic, body, { at: o(Math.sin(a) * .225, .9, Math.cos(a) * .19), rot: [-.16 * Math.cos(a), a, .16 * Math.sin(a)] }); b.add(sph(.02, 1), trim, body, { at: o(Math.sin(a) * .245, .775, Math.cos(a) * .21), ...g }); }
+  b.add(new THREE.TorusGeometry(.2, .02, 5, 20), trim, body, { at: o(0, 1.03, 0), rot: [Math.PI / 2, 0, 0], scale: [1.04, .86, 1], ...g });
+}
+
 export function figure(look, level) {
   const b = new Builder();
   if (look.mount === 'horse') { horse(b, look, level); human(b, look, level, { dy: 0.62, mounted: true, z0: -0.04 }); }
@@ -314,6 +360,7 @@ void ry(inout vec3 p, inout vec3 n, float px, float pz, float a){ float c=cos(a)
 void rz(inout vec3 p, inout vec3 n, float py, float a){ float c=cos(a), s=sin(a);
   p.y -= py; p.xy = vec2(c*p.x - s*p.y, s*p.x + c*p.y); p.y += py; n.xy = vec2(c*n.x - s*n.y, s*n.x + c*n.y); }
 bool is(float b){ return abs(aBone-b)<.5; }
+bool has(float o, float r){ float a=fract(r*13.37), b=fract(r*29.1), c=fract(r*51.7); return o<1.5 ? a<.30 : o<2.5 ? a>.30&&a<.46 : o<3.5 ? b<.6 : o<4.5 ? b>=.6 : o<5.5 ? c<.74 : a>.46&&a<.60; }
 void animate(inout vec3 p, inout vec3 n){
   float ph=iAct.x, w=min(iAct.y,1.), run=clamp(iAct.y-1.,0.,.6)/.6, ft=iAct.z, r=iVar.x, tt=uTime*(3.2+r*1.6)+r*40.;
   float strike = ft*pow(max(0., sin(tt)), 3.);
@@ -357,6 +404,7 @@ void animate(inout vec3 p, inout vec3 n){
     if(is(10.)||is(20.)||is(21.)) rx(p,n,1.5,.6, .09*w*sin(ph+1.)+.05*sin(uTime*.9+r*12.)*(1.-w) - ft*.12*big);
     if(!(aBone>10.5&&aBone<18.5)) { rx(p,n,1.2,0.,rock); p.y += (.02*w+.085*gal)*abs(sin(ph*.5+.3)); }
   } else p.y += .035*w*abs(cos(ph)) + breathe;
+  if(aMat.y>1.05 && !has((aMat.y-1.)*10., r)) p=vec3(0.,uNeck,0.);     // this man has no beard, or no plume
   // casualties: topple about the feet, then settle
   float f=iAct.w;
   if(f>0.){ float e=f*f*(3.-2.*f); float side=r>.5?1.:-1.;
@@ -380,8 +428,8 @@ export function crowdMaterial(kind, shared, tag, coats, envIntensity = 1) {
       .replace('#include <begin_vertex>', 'vec3 transformed = aP;');
     s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vMat; varying float vRand; varying float vShift; varying vec3 vP0; uniform float uTac; uniform vec3 uTag;')
       .replace('#include <color_fragment>', `#include <color_fragment>
-        float k = fract(vRand*7.13); diffuseColor.rgb *= mix(1., mix(.72,1.18,k), .35+.65*vMat.z);
-        diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb*vec3(1.08,.97,.88), vMat.z*fract(vRand*3.7));
+        float k = fract(vRand*7.13); if (abs(vMat.z-.5)<.1) diffuseColor.rgb *= mix(vec3(.60,.50,.44), vec3(1.16,1.10,1.06), fract(vRand*19.7)); else diffuseColor.rgb *= mix(1., mix(.72,1.18,k), .35+.65*vMat.z);
+        diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb*vec3(1.08,.97,.88), step(.6,vMat.z)*fract(vRand*3.7));
         #ifdef COATS
         { float c = fract(vRand*5.31), l; l = .8+.4*fract(vRand*17.1); vec3 coat = c<.30 ? diffuseColor.rgb : c<.54 ? l*vec3(.27,.115,.05) : c<.74 ? l*vec3(.13,.075,.045) : c<.86 ? l*vec3(.46,.43,.39) : l*vec3(.38,.26,.14); diffuseColor.rgb = mix(diffuseColor.rgb, coat, step(.5,vMat.z)*step(.5,vMat.y)*step(vMat.y,.62)); }
         #endif
@@ -390,7 +438,7 @@ export function crowdMaterial(kind, shared, tag, coats, envIntensity = 1) {
         float near = smoothstep(26.,7.,length(vViewPosition)), mail = step(.70,vMat.x)*step(vMat.x,.80); vec2 mq = vec2(atan(vP0.x,vP0.z)*22.,vP0.y*70.); mq.x += .5*floor(mq.y);
         diffuseColor.rgb *= mix(1., mail>.5 ? .52+.75*smoothstep(.5,.16,abs(length(fract(mq)-.5)-.26)) : 1.-.07*(1.-vMat.x)*smoothstep(.2,.9,sin(vP0.x*46.+vP0.z*38.+sin(vP0.y*9.)*2.)), near); if(mail>.5) diffuseColor.rgb *= .72;
         diffuseColor.rgb = mix(diffuseColor.rgb, uTag*(.75+.6*k), uTac*.72);`)
-      .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = vMat.x>.70 && vMat.x<.80 ? .62 : vMat.y;')
+      .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = vMat.x>.70 && vMat.x<.80 ? .62 : vMat.y>1.05 ? .85 : vMat.y;')
       .replace('#include <opaque_fragment>', `{ float rim = pow(1.-clamp(dot(normalize(vNormal),normalize(vViewPosition)),0.,1.),3.); outgoingLight += (uTag*.5+.12)*rim*.55*(1.-uTac); }
         #include <opaque_fragment>`)
       .replace('#include <metalnessmap_fragment>', 'float metalnessFactor = vMat.x>.70 && vMat.x<.80 ? .55 : vMat.x;');

@@ -149,3 +149,22 @@ def test_the_story_is_told_in_plain_words(name):
     assert sum(lengths) / len(lengths) < 13 and max(lengths) <= 32
     hard = {"hastati", "principes", "triarii", "maniple", "velites", "tribune", "infantry", "cavalry", "stade", "mercenaries"}
     assert not hard & set(text.lower().replace(",", " ").replace(".", " ").split())
+
+
+@pytest.mark.parametrize("name", EPISODES)
+def test_main_characters_look_like_nobody_else(name):
+    """Avles's rule of 22 Dec 2026: the important people wear something no other character or soldier wears."""
+    e, cast = ep(name), casting.CAST[name]
+    job = render.battle_job(name, e.BATTLE)
+    met = {v[0][1] for v in e.SEGMENTS if v[0][0] == "hero"} | {v[0][3] for v in e.SEGMENTS if v[0][0] == "quote" and len(v[0]) > 3}
+    fought = {who["look"] for who in cast["characters"].values()}
+    assert met <= fought <= set(casting.HEROES) and len(fought) >= 2
+    assert all(k in job["phases"][p]["a"] for k in cast["characters"] for p in job["phases"])
+
+    def silhouette(look):
+        return (look.get("helmet"), look.get("crest"), look.get("crown"), look.get("eyepatch"), look.get("armor"), look.get("armorColor"))
+    seen = [silhouette(casting.LOOKS[n]) for n in casting.LOOKS]
+    capes = [casting.LOOKS[n]["cape"] for n in casting.HEROES]
+    for n in fought:
+        assert seen.count(silhouette(casting.LOOKS[n])) == 1, n
+        assert capes.count(casting.LOOKS[n]["cape"]) == 1, n

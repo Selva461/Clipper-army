@@ -37,6 +37,10 @@ The first run needs the internet for map relief and coastlines; they are cached 
    in braces in front of the sentence they belong to: `{THE TRICK: LEAVE GAPS} So Scipio has an idea.` A `^` in front (`{^THE TRICK}`) shows that moment from above.
 2. Add a `CAST` entry in `casting.py`: which look each block wears, who stands in the north, which spoken words point at which
    block. Without one, `default_cast` picks looks from the labels.
+   **Main characters stand out (Avles's rule).** Everybody the story is about gets their own `star` look in `LOOKS`: a head, armour,
+   cape and horse that nobody else wears, true to what the sources say about them where they say anything (Hannibal lost an eye). List
+   them under `characters` with the unit each one `leads`; they then ride in front of it with a gold ring and name tag, the camera goes
+   to them when the voice names them, and no two people may look alike (`test_main_characters_look_like_nobody_else`).
 3. Add extra Shorts and the thumbnail moment to `SHORTS` and `THUMBS`.
 4. `python make.py <name>`.
 

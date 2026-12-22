@@ -65,25 +65,46 @@ def load(name):
     return ep
 
 
+def out_front(state, unit, north, north_units):
+    """Where a commander stands: just ahead of the men he leads, or among their first rows when the enemy is close."""
+    x, y, w, h, alpha = state[unit]
+    ahead, edge = (1, y + h / 2) if north else (-1, y - h / 2)
+    foes = [v for k, v in state.items() if (k in north_units) != north and v[4] > 0.1 and v[2] > 0 and abs(v[0] - x) < (v[2] + w) / 2]
+    gap = min((ahead * (v[1] - ahead * v[3] / 2 - edge) for v in foes), default=999)
+    close = gap <= 70                                              # then the two commanders stand a little apart, not on one spot
+    return (x + (w * 0.1 * ahead if close else 0), edge + ahead * (-9 if close else 26), 0, 0, alpha)
+
+
 def battle_job(ep_name, battle):
     cast = casting.CAST.get(ep_name) or casting.default_cast(battle)
     phases, order = {}, cast["order"]
+    characters = cast.get("characters", {})
+    states = [s for p in battle["phases"].values() for s in p[:2]]
+    battle_only = {k for s in states for k, v in s.items() if v[2] == 0 and k not in ("cres", "bulge")} - set(characters)     # leaders nobody cast
     for name, (a, b, arrows, caps) in battle["phases"].items():
         hint = cast["scenes"].get(name, {})
         upto = order.index(hint["after"]) + 1 if "after" in hint else order.index(name) if name in order else 0
-        phases[name] = dict(a=crescent(a), b=crescent(b), arrows=arrows, history=order[:upto], **{k: hint[k] for k in ("exit", "flows", "paths") if k in hint})
+        a, b = crescent(a), crescent(b)
+        for key, who in characters.items():
+            if "leads" in who:
+                a[key], b[key] = (out_front(s, who["leads"], who["leads"] in cast["north"], cast["north"]) for s in (a, b))
+        for s in (a, b):
+            for key in [k for k in s if k in battle_only]:
+                del s[key]
+        phases[name] = dict(a=a, b=b, arrows=arrows, history=order[:upto], **{k: hint[k] for k in ("exit", "flows", "paths") if k in hint})
     colors = dict(battle["colors"])
     labels = {k: v for k, v in {**battle["labels"], **cast.get("labels", {})}.items() if v}
-    units = cast["units"]
+    units = {**cast["units"], **{k: who["look"] for k, who in characters.items()}}
+    north = cast["north"] | {k for k, who in characters.items() if who.get("leads") in cast["north"]}
     looks = {n: dict(casting.LOOKS[n], tag=css(next(colors[k] for k, u in units.items() if u == n and k in colors)) if any(u == n and k in colors for k, u in units.items()) else None) for n in set(units.values())}
     teams = [dict(name=n, color=c) for n, c in cast.get("teams", [])]            # north, south: one colour each, everywhere
-    side = {k: 0 if k in cast["north"] else 1 for k in units}
+    side = {k: 0 if k in north else 1 for k in units}
     tags = {k: teams[side[k]]["color"] if teams else css(colors.get(k, (214, 178, 98))) for k in units}
     if teams:
         for n, look in looks.items():
             look["tag"] = next(teams[side[k]]["color"] for k, u in units.items() if u == n)
-    looks.update({h: {k: v for k, v in casting.LOOKS[h].items() if k != "mount"} | {"portrait": True} for h in casting.HEROES})
-    return dict(phases=phases, units=units, looks=looks, labels=labels, tags=tags, teams=teams, alias=cast["alias"], leaders=cast["leaders"],
+    looks.update({f"{h} portrait": {k: v for k, v in casting.LOOKS[h].items() if k != "mount"} | {"portrait": True} for h in casting.HEROES})
+    return dict(phases=phases, units=units, looks=looks, labels=labels, tags=tags, teams=teams, alias=cast["alias"], leaders={k: who["name"] for k, who in characters.items()},
                 sides=side, ground=cast.get("ground", "dry"), hills=cast.get("hills", 1), seed=cast.get("seed", 1),
                 river=battle.get("river"))
 
@@ -128,7 +149,7 @@ def scenes_for(episode, cast, lead=0.15):
             num, _, name = vis[1].partition(": ")
             s.update(num=num, name=name, phase=cast.get("quote") or cast["order"][0], mood="dawn", fadeIn=True, fadeOut=True)
         elif kind == "quote":
-            s.update(text=vis[1].strip("\u201c\u201d"), source=vis[2], phase=cast.get("quote") or cast["order"][0], mood="dawn", fadeIn=True, fadeOut=True)
+            s.update(text=vis[1].strip("\u201c\u201d"), source=vis[2], hero=vis[3] if len(vis) > 3 else None, phase=cast.get("quote") or cast["order"][0], mood="dawn", fadeIn=True, fadeOut=True)
         elif kind == "hero":
             s.update(hero=vis[1], name=vis[2], line=vis[3], phase=vis[4], mood="dawn")
         s["beats"] = [dict(t0=cues[min(n, len(cues) - 1)][0], text=words.lstrip("^ "), top=words.startswith("^")) for n, words in episode.BEATS[i]] if cues else []
