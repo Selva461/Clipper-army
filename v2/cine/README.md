@@ -40,7 +40,7 @@ that names the wrong line if there is a mistake.
 - **Armies:** `north: Greeks | blue` and `south: ...`. Colours: red, blue, green, purple, orange, teal.
 - **Blocks of men:** `unit: key | north/south | kind | label | place | words the voice uses for them`. Kinds: hoplite, legionary, spearman,
   guard, swordsman, pikeman, light, rider, light_rider, chariot, elephant, tribesman, noble, noble_rider, archer, footman, knight, horse_knight,
-  turban, horse_archer. Places: far-left, left, mid-left, middle, mid-right, right,
+  turban, horse_archer, steppe_rider. Places: far-left, left, mid-left, middle, mid-right, right,
   far-right, then `row 1` (nearest the enemy) and a size such as `420x60`. Left and right are as seen on screen.
 - **Main characters:** `hero: Name | unit he leads | card line | look`. Give every one a different helmet or crown, crest, armour, cape and horse:
   `helmet=monte|thracian|conic crest=side|wings|lion crown=laurel|band|feathers|tiara armor=plate|scale cape=#.. coat=#.. beard=#.. curls=yes eyepatch=yes fur=#..`.

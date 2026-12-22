@@ -13,7 +13,7 @@ import casting
 BATTLES = Path(__file__).resolve().parent / "battles"
 CREAM, GOLD, IRON = "#f0e2ba", "#ffd05a", "#d8dde2"
 TEAM = {"red": "#e02b24", "blue": "#2f6fe8", "green": "#1c9a52", "purple": "#9a35d6", "orange": "#e8791c", "teal": "#159a9a"}
-SIDE_COLOR = {"red": "rome", "blue": "carthage", "purple": "macedon", "green": "persia"}       # colour words a map line may use
+SIDE_COLOR = {"red": "rome", "blue": "carthage", "purple": "macedon", "green": "persia", "orange": "gold", "teal": "persia"}       # colour words a map line may use
 FIELD_X = {"far-left": 230, "left": 480, "mid-left": 720, "middle": 960, "mid-right": 1200, "right": 1440, "far-right": 1690}
 
 
@@ -49,6 +49,7 @@ SOLDIERS = {
     "horse_knight": dict(armor="mail", armorColor="#a4a9ae", helmet="visor", helmetColor="#c4c9cf", plume="team", shield=_shield("heater"), weapon="spear", legs="trousers", legColor="#9aa0a6", sleeves=True, mount="horse", coat="#5a4634"),
     "turban": dict(armor="scale", armorColor="#a8874e", helmet="turban", helmetColor="#f2e8d0", shield=_shield("round"), weapon="spear", legs="trousers", legColor="#8a7350", beard="#17100a", sleeves=True),
     "horse_archer": dict(helmet="turban", helmetColor="#f2e8d0", weapon="bow", legs="trousers", legColor="#8a7350", beard="#17100a", sleeves=True, mount="horse", coat="#a88458"),
+    "steppe_rider": dict(armor="scale", armorColor="#6b4a30", helmet="conic", helmetColor="#8d9094", fur="#6a4526", weapon="bow", legs="trousers", legColor="#4a3a2c", beard="#17100a", sleeves=True, mount="horse", coat="#8a5f3a"),
 }
 # What can stand on the field, and how its place is written: across, then down (0 is the far edge, 1080 the near one).
 PROPS = {"forest": r"(\d+-\d+ \d+-\d+)", "wall": r"(\d+-\d+ \d+)", "stakes": r"(\d+-\d+ \d+) (?P<face>north|south)", "tent": r"(\d+ \d+)(?: (?P<color>#\w{6}))?", "fire": r"(\d+-\d+ \d+)"}
