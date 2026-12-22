@@ -95,7 +95,7 @@ CAST = {
                                 flows={"el": [[(860, 440), (860, 330), (860, 40)], [(1060, 440), (1060, 330), (1060, 40)], [(700, 560), (540, 630), (330, 760)]]}),
             "z_cavalry": dict(mood="day"), "z_clash": dict(mood="haze"), "z_break": dict(mood="haze", exit={"c2": "rout"}),
             "z_reform": dict(mood="haze"), "z_meet": dict(mood="haze"), "z_rear": dict(mood="dusk"), "z_end": dict(mood="dusk"),
-            "z_coldopen": dict(mood="haze", after="z_clash", exit={"c1": "rout", "c2": "rout"}), "z_coldopen_trap": dict(mood="dusk", after="z_meet")},
+            "z_coldopen": dict(mood="haze", after="z_clash", exit={"c1": "rout", "c2": "rout"}), "z_coldopen_trap": dict(mood="dusk", after="z_meet", secret=["mas", "lae", "masi", "lael"])},
         order=["z_elephants", "z_cavalry", "z_clash", "z_break", "z_reform", "z_meet", "z_rear", "z_end"], quote="z_deploy_r"),
     "cannae": dict(
         ground="dry", hills=.7, seed=3, teams=[("Romans", "#e02b24"), ("Hannibal's army", "#2f6fe8")],

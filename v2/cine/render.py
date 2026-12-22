@@ -91,7 +91,7 @@ def battle_job(ep_name, battle):
         for s in (a, b):
             for key in [k for k in s if k in battle_only]:
                 del s[key]
-        phases[name] = dict(a=a, b=b, arrows=arrows, history=order[:upto], **{k: hint[k] for k in ("exit", "flows", "paths") if k in hint})
+        phases[name] = dict(a=a, b=b, arrows=arrows, history=order[:upto], **{k: hint[k] for k in ("exit", "flows", "paths", "secret") if k in hint})
     colors = dict(battle["colors"])
     labels = {k: v for k, v in {**battle["labels"], **cast.get("labels", {})}.items() if v}
     units = {**cast["units"], **{k: who["look"] for k, who in characters.items()}}
@@ -104,7 +104,7 @@ def battle_job(ep_name, battle):
         for n, look in looks.items():
             look["tag"] = next(teams[side[k]]["color"] for k, u in units.items() if u == n)
     looks.update({f"{h} portrait": {k: v for k, v in casting.LOOKS[h].items() if k != "mount"} | {"portrait": True} for h in casting.HEROES})
-    return dict(phases=phases, units=units, looks=looks, labels=labels, tags=tags, teams=teams, alias=cast["alias"], leaders={k: who["name"] for k, who in characters.items()},
+    return dict(fps=FPS, phases=phases, units=units, looks=looks, labels=labels, tags=tags, teams=teams, alias=cast["alias"], leaders={k: who["name"] for k, who in characters.items()},
                 sides=side, ground=cast.get("ground", "dry"), hills=cast.get("hills", 1), seed=cast.get("seed", 1),
                 river=battle.get("river"))
 

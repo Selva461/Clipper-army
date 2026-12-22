@@ -35,11 +35,12 @@ function overlay(seg, t, v) {
   const beats = seg.beats || [], b = beats.findLastIndex(x => t >= x.t0 - .1), beat = b < 0 ? null : beats[b], beatA = beat ? smooth((t - beat.t0 + .1) / .22) * smooth((Math.min(beats[b + 1]?.t0 ?? 1e9, seg.dur, beat.t0 + 6.5) - t) / .2) : 0, hooked = seg.words && seg.hook && t < seg.hookEnd;
   if (seg.kind === 'hero') ui.card(seg.name, seg.line, B.teams[battle.hero.f > 0 ? 0 : 1]?.color || '#e9c878', smooth((t - .25) / .5), beatA);
   if (seg.kind === 'battle') { // say little: the two armies, and whoever is being talked about right now (an army already named by its biggest unit is not named twice)
-    const key = v.shot.type === 'tactic' && v.shot.heard ? battle.names.findLast(n => n[0] <= t + .3)?.[1].split('#')[0] || v.shot.heard : v.shot.heard, A = battle.live.find(x => x.u.key === key), name = key && (B.labels[key] || A?.u.leader), a = smooth((t - v.shot.t0 - .15) * 3) * smooth((v.shot.t1 - t) * 4), top = A && { foot: 3.0, horse: 4.0, elephant: 5.4, chariot: 4.2 }[A.u.kind];
+    const key = v.shot.type === 'tactic' && v.shot.heard ? battle.names.findLast(n => n[0] <= t + .3 && n[0] >= v.shot.t0 - .4)?.[1].split('#')[0] || v.shot.heard : v.shot.heard, A = battle.live.find(x => x.u.key === key), secret = battle.ph.secret || [], name = key && !secret.includes(key) && (B.labels[key] || A?.u.leader), a = smooth((t - v.shot.t0 - .15) * 3) * smooth((v.shot.t1 - t) * 4), top = A && { foot: 3.0, horse: 4.0, elephant: 5.4, chariot: 4.2 }[A.u.kind];
     const high = v.shot.type === 'tactic', crown = u => high ? 14 : { foot: 3.4, horse: 5.0, chariot: 5.2 }[u.kind];
     if (name && A.R.al > .1) ui.pointer(battle.anchor(A, world.camera, v.shot), world.camera, name, B.tags[key], a, t, A.u.leader ? crown(A.u) : high || v.wide > 0 ? 5 : top, !!A.u.leader);
-    if (!high) for (const q of battle.stars) if (q.u.key !== key && Math.hypot(q.x - world.camera.position.x, q.z - world.camera.position.z) < 48) ui.pointer([q.at[0], battle.height(...q.at), q.at[1]], world.camera, q.u.leader, B.tags[q.u.key], smooth((t - v.shot.t0 - .15) * 3) * smooth((v.shot.t1 - t) * 4), t, crown(q.u), true, .8);     // main characters carry their name whenever they are in the picture
-    if (v.wide > 0) for (const s of [0, 1]) { const team = B.teams[s], L = battle.live.filter(x => x.u.side === s && !x.u.leader && x.R.al > .1); if (!team || !L.length) continue; const all = L.reduce((m, x) => m + x.R.w * x.R.h, 0); if (A?.u.side === s && a > .02 && name && A.R.w * A.R.h > all * .55) continue; const z = s ? Math.max(...L.map(x => x.R.z + x.R.h / 2)) + 9 : Math.min(...L.map(x => x.R.z - x.R.h / 2)) - 9, w = L.reduce((m, x) => m + x.R.w * x.R.h, 0), x = L.reduce((m, q) => m + q.R.x * q.R.w * q.R.h, 0) / w; ui.team([x, battle.height(x, z), z], world.camera, team.name, team.color, v.wide); }
+    if (v.shot.type === 'star') for (const q of battle.stars) if (q.u.key !== key && !secret.includes(q.u.key) && Math.hypot(q.x - world.camera.position.x, q.z - world.camera.position.z) < 48) ui.pointer([q.at[0], battle.height(...q.at), q.at[1]], world.camera, q.u.leader, B.tags[q.u.key], smooth((t - v.shot.t0 - .15) * 3) * smooth((v.shot.t1 - t) * 4), t, crown(q.u), true, .8);     // two main characters in one close shot both carry their names
+    if (v.wide > 0) for (const s of [0, 1]) { const team = B.teams[s], L = battle.live.filter(x => x.u.side === s && !x.u.leader && x.R.al > .1); if (!team || !L.length) continue; const all = L.reduce((m, x) => m + x.R.w * x.R.h, 0); if (A?.u.side === s && a > .02 && name && A.R.w * A.R.h > all * .55) continue; const z = s ? Math.max(...L.map(x => x.R.z + x.R.h / 2)) + 9 : Math.min(...L.map(x => x.R.z - x.R.h / 2)) - 9, w = L.reduce((m, x) => m + x.R.w * x.R.h, 0), x = L.reduce((m, q) => m + q.R.x * q.R.w * q.R.h, 0) / w - .27 * Math.max(...L.map(q => q.R.w));     // beside the commander, never on top of them
+      ui.team([x, battle.height(x, z), z], world.camera, team.name, team.color, v.wide); }
     if (!beats.length && !B.teams.length && !seg.words) for (const [text, p0] of seg.caps || []) if (v.wide) ui.caption(text, v.wide * smooth((p - Math.min(p0, .02)) * 9));
   }
   if (beat && !hooked) ui.headline(beat.text, beatA);
@@ -47,8 +48,15 @@ function overlay(seg, t, v) {
   if (seg.end) { const a = smooth((t - seg.dur + 2.2) / .5); if (a > 0) { ui.x.fillStyle = `rgba(6,5,8,${.55 * a})`; ui.x.fillRect(0, 0, W, H); ui.title(seg.end[0], seg.end[1], a, .46); } }
 }
 
+// a fast camera needs more exposures, or its blur falls apart into separate ghost pictures
+function exposures(seg, t) {
+  if (q.sub < 2 || seg.kind === 'map' || battle.hero) return q.sub;
+  const cam = world.camera; battle.shoot(t, seg.dur); const x = cam.position.x, z = cam.position.z; const v = battle.shoot(Math.min(seg.dur, t + .5 / FPS), seg.dur); if (v.shot.type === 'tactic') return q.sub;
+  const px = Math.hypot(cam.position.x - x, cam.position.z - z) / world.focus * H / (2 * Math.tan(cam.fov * Math.PI / 360)); return Math.round(clamp(px / 5, q.sub, q.sub * 3));
+}
+
 window.draw = async (s, i) => { // frame i of scene s
-  const seg = job.scenes[s]; await enter(seg); const t = i / FPS, n = q.sub, cut = Math.min(1, (t + 1 / FPS) / .25), out = Math.min(1, (seg.dur - t) / .25);
+  const seg = job.scenes[s]; await enter(seg); const t = i / FPS, n = exposures(seg, t), cut = Math.min(1, (t + 1 / FPS) / .25), out = Math.min(1, (seg.dur - t) / .25);
   world.fade = Math.min(seg.fadeIn ? smooth(cut) : 1, seg.fadeOut ? smooth(out) : 1); let v; for (let k = 0; k < n; k++) { const tk = Math.max(0, t + (k / n - .5 + .5 / n) * .5 / FPS); v = pose(seg, tk); world.expose(1 / n, k === 0); }
   world.present(); ui.frame(world.renderer.domElement); overlay(seg, t, v);
 };

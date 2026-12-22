@@ -229,7 +229,13 @@ export class Battle {
     for (const b of tops) for (let i = cuts.length - 1; i > 0; i--) if (cuts[i] > b.t0 + .01 && cuts[i] < b.t0 + 4.2 && !beats.some(q => Math.abs(q.t0 - cuts[i]) < .01)) cuts.splice(i, 1);     // time to take the plan in
     // who the voice is talking about between two moments; a name that only comes up near the end of a shot belongs to the next one
     const present = this.units.filter(u => u.leader && ph.a[u.key] && Math.max(ph.a[u.key][4], ph.b[u.key][4]) > .1), known = strong.concat(present), names = []; for (const [t0, t1, text] of cues) { const low = text.toLowerCase(), taken = []; for (const word of Object.keys(A).sort((a, b) => b.length - a.length)) for (const m of low.matchAll(new RegExp('\\b' + word, 'g'))) { const [key, group] = A[word].split('#'); if (taken.some(([a, b]) => m.index < b && m.index + word.length > a) || !known.some(u => u.key === key) || (group && !ph.flows?.[key])) continue; taken.push([m.index, m.index + word.length]); names.push([t0 + (t1 - t0) * m.index / low.length, A[word]]); } } names.sort((a, b) => a[0] - b[0]);
+    // the moment the voice says a main character's name, the picture cuts to them, unless a plan is being shown from above
+    for (const [n, word] of names) {
+      const t = n - .15, i = cuts.findLastIndex(c => c <= t), next = cuts[i + 1] ?? dur; if (!present.some(u => u.key === word) || tops.some(b => t > b.t0 - .5 && t < b.t0 + 4.2) || t - cuts[i] < 1.4) continue;
+      if (next - t > 1.6) cuts.splice(i + 1, 0, t); else if (cuts[i + 1] && !beats.some(b => Math.abs(b.t0 - next) < .01)) cuts[i + 1] = t;
+    }
     this.names = names; const said = (t0, t1) => names.find(([t]) => t >= t0 - .4 && t < t0 + (t1 - t0) * .6)?.[1] ?? null;
+    for (let i = 1; i < cuts.length; i++) cuts[i] = (Math.round(cuts[i] * this.job.fps) - .5) / this.job.fps;     // a cut falls between two frames, never inside the blur of one
     let subject = null;
     const shots = []; let lastWide = -9; const id = hash(seg.index, 5, this.seed);
     cuts.forEach((t0, i) => {
@@ -239,7 +245,10 @@ export class Battle {
       let type; const fighting = el.length > 0, moving = movers[0] && movers[0][1] > 60 && pm < .72, above = tops.find(b => t0 >= b.t0 - .5 && t0 < b.t0 + 1), wideDue = tops.length ? !!above : i === 0 ? !seg.first && !heard : i === 1 ? lastWide < 0 : i - lastWide >= 4;
       if (above) type = 'tactic'; else if (u.leader) type = 'star'; else if (seg.first && i === 0) type = fighting ? 'clash' : 'front'; else if (wideDue) type = 'tactic';
       else if (fighting && brawl && (i + (id > .5 ? 1 : 0)) % 2) type = 'clash'; else if (moving && r.al > .1 && (u.kind !== 'foot' || i % 2)) type = 'chase'; else type = (u.kind === 'elephant' || u.kind === 'chariot' ? ['front', 'hero', 'chase', 'hero'] : ['front', 'hero', 'front', 'over'])[(i + Math.floor(id * 4)) % 4];
-      if (type === 'tactic') lastWide = i; shots.push({ t0, t1, type, key: u.key, heard: heard && r.al > .1 ? heard : null, i, dirn: hash(i, seg.index, 3) > .5 ? 1 : -1, grp: ph.flows?.[u.key] ? +(grp ?? i % ph.flows[u.key].length) : null, fight: pick.length ? pick[Math.floor(hash(i, 4) * pick.length)] : null });
+      if (type === 'front' && u.kind === 'foot' && el.some(e => e.u.key === u.key || e.foe.u.key === u.key)) type = 'over';     // no slow walk along men who are fighting
+      // two pictures in a row of the same person: one longer shot, or the other side of them, but never a jump
+      const last = shots[shots.length - 1], again = type === 'star' && last?.type === 'star' && last.key === u.key; if (again && t1 - last.t0 < 8) { last.t1 = t1; last.heard ??= heard; return; }
+      if (type === 'tactic') lastWide = i; shots.push({ t0, t1, type, key: u.key, heard: heard && r.al > .1 ? heard : null, i, dirn: again ? -last.dirn : hash(i, seg.index, 3) > .5 ? 1 : -1, grp: ph.flows?.[u.key] ? +(grp ?? i % ph.flows[u.key].length) : null, fight: pick.length ? pick[Math.floor(hash(i, 4) * pick.length)] : null });
     }); return this.shots = shots;
   }
   // a character's introduction: standing in front of their own army, with the camera drifting in
@@ -282,11 +291,11 @@ export class Battle {
     else if (s.type === 'star') { // a main character: close, a little from below, the army soft behind them
       const far = unit.kind === 'chariot' ? 8.4 : unit.kind === 'foot' ? 4.2 : 6.2, d = far * (1.12 - .22 * e) * (tall ? 1.12 : 1), a = D * (.62 - .34 * e), hi = unit.kind === 'foot' ? 1.45 : 2.35, side = tall ? 0 : D * .9;
       set(R.x + Math.sin(a) * d, hi * .74, R.z + fz * Math.cos(a) * d, R.x + side, hi * (tall ? 1.14 : 1.1), R.z); fov = tall ? 34 : 33; foc = d; ap = .11; sh = .3; }
-    else if (s.type === 'front') { const x = R.x + D * (.30 - .32 * e) * R.w, off = 4.2 * big; set(x + D * off * 1.2, 1.35 * big, frontZ + fz * off * .95, x - D * 2.6, 1.3 * big, frontZ - fz * 1.2); fov = 32; ap = .10; foc = off * 1.45; sh = .4; }
+    else if (s.type === 'front') { const x = R.x + D * (Math.min(R.w * .28, 22) + Math.min(R.w * .1, 2.4) * (1 - 2 * e)), off = 4.2 * big; set(x + D * off * 1.2, 1.35 * big, frontZ + fz * off * .95, x - D * 2.6, 1.3 * big, frontZ - fz * 1.2); fov = 32; ap = .10; foc = off * 1.45; sh = .4; }
     else if (s.type === 'hero') { const x = R.x + D * .16 * R.w, d = (7.6 - 2.8 * e) * big; set(x + D * d * .45, .62 * big, frontZ + fz * d, x, 1.75 * big, frontZ - fz * 1.5); fov = 30; ap = .10; foc = d; sh = .35; }
     else if (s.type === 'chase') { const x = R.x - D * R.w * .1, ox = D * (R.w * .5 + 9 * big); if (R.w > 60) { set(x + D * (4 - 9 * e), 2.3 * big, frontZ + fz * (13 - 3 * e) * big, x - D * 3, 1.3 * big, frontZ - fz * 3); foc = 12 * big; } else { set(R.x + ox, 2.1 * big, R.z + fz * (R.h * .5 + (big > 1.5 ? 13 - 5 * e : 7 - 9 * e)), R.x, 1.4 * big, R.z + fz * 1.5); foc = Math.abs(ox) - R.w * .4; } fov = 36; ap = .07; sh = 1.3; }
     else if (s.type === 'over') { const x = R.x + D * R.w * .12, b = R.z - fz * (R.h / 2 + 11 - 4 * e); set(x + D * 5, (5.6 + 3.4 * e) * Math.sqrt(big), b, x - D * 9, .4, frontZ + fz * 42); fov = 36; ap = .025; foc = 34; }
-    else { const x = R.x + D * (.55 - 1.0 * e) * Math.min(R.w, 90); set(x, (7.5 + 2.5 * e) * Math.sqrt(big), frontZ + fz * (20 - 3 * e) * Math.sqrt(big), x - D * 9, .8, R.z); fov = 34; ap = .05; foc = 21 * Math.sqrt(big); }
+    else { const x = R.x + D * (.25 * Math.min(R.w, 90) + Math.min(R.w * .3, 9) * (1 - 2 * e)); set(x, (7.5 + 2.5 * e) * Math.sqrt(big), frontZ + fz * (20 - 3 * e) * Math.sqrt(big), x - D * 9, .8, R.z); fov = 34; ap = .05; foc = 21 * Math.sqrt(big); }
     if (tall && s.type !== 'tactic') fov *= unit.kind === 'elephant' && s.type !== 'chase' ? 1.08 : s.type === 'chase' || s.type === 'over' || s.type === 'aerial' ? 1 : 1.2;
     const n = (a, b) => (Math.sin(t * a + b) + .5 * Math.sin(t * a * 2.3 + b * 2)) * sh; P[0] += n(1.7, 1) * .035; P[1] += n(2.3, 2) * .03 * big; T[0] += n(1.9, 4) * .035; T[1] += n(2.9, 5) * .03;
     P[1] = Math.max(P[1], this.height(P[0], P[2]) + .45); cam.position.set(...P); cam.fov = fov; cam.up.set(0, 1, 0); cam.lookAt(...T); cam.near = s.type === 'tactic' ? 4 : .3; cam.far = 9000; cam.updateProjectionMatrix(); cam.updateMatrixWorld();
