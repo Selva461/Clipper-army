@@ -27,8 +27,8 @@ export class Overlay {
     c.shadowColor = 'rgba(0,0,0,.55)'; c.shadowBlur = 16 * this.u; c.fillStyle = 'rgba(16,13,12,.86)'; c.fillRect(x, y, w, h); c.shadowBlur = 0; c.fillStyle = color; c.fillRect(x, y, 6 * this.u, h); c.restore();
     this.text(name.toUpperCase(), x + w / 2 + 3 * this.u, y + (sub ? px * .85 : h / 2 + px * .04), 'name', px, { a, track: px * .06, shadow: .3 }); if (sub) this.text(sub, x + w / 2 + 3 * this.u, y + px * 1.85, 'italic', px * .86, { a, color: GOLD, shadow: .3 });
   }
-  // the one idea of the moment, in words anyone knows; red and blue words are always the red and blue army
-  tint(w) { const k = w.replace(/[^A-Z0-9']/g, ''); return /^(ROME|ROME'S|ROMAN|ROMANS|SCIPIO|SCIPIO'S|MASINISSA|LAELIUS|RED)$/.test(k) ? '#ff5a4c' : /^(HANNIBAL|HANNIBAL'S|CARTHAGE|CARTHAGE'S|BLUE)$/.test(k) ? '#6fa4ff' : /\d/.test(k) ? '#ffcf5a' : '#fffaf0'; }
+  // the one idea of the moment, in words anyone knows; a side's name always has that side's colour
+  tint(w) { const k = w.replace(/[^A-Z0-9']/g, ''); return /^(ROME|ROME'S|ROMAN|ROMANS|SCIPIO|SCIPIO'S|MASINISSA|LAELIUS|RED)$/.test(k) ? '#ff5a4c' : /^(HANNIBAL|HANNIBAL'S|CARTHAGE|CARTHAGE'S|BLUE)$/.test(k) ? '#6fa4ff' : /^(DARIUS|PERSIA|PERSIANS?|GREEN)$/.test(k) ? '#58d68a' : /^(ALEXANDER|ALEXANDER'S|PURPLE)$/.test(k) ? '#cf86ff' : /\d/.test(k) ? '#ffcf5a' : '#fffaf0'; }
   // lines of about equal length, never one word alone on the last line
   even(L, s, style, px, max) { if (L.length > 1) for (let m = max * .95; m > max * .4; m *= .95) { const next = this.wrap(s, style, px, m); if (next.length > L.length || next.some(l => this.measure(l, style, px) > m)) break; L = next; } return L; }
   headline(s, a) {

@@ -142,8 +142,9 @@ def test_big_words_are_shown_but_never_spoken():
         assert not any(c in text for _, text in ep(name).SEGMENTS for c in "{}^")
 
 
-def test_zama_is_told_in_plain_words():
-    text = " ".join(t for _, t in ep("zama").SEGMENTS)
+@pytest.mark.parametrize("name", EPISODES)
+def test_the_story_is_told_in_plain_words(name):
+    text = " ".join(t for _, t in ep(name).SEGMENTS)
     lengths = [len(s.split()) for s in voice.sentences(text)]
     assert sum(lengths) / len(lengths) < 13 and max(lengths) <= 32
     hard = {"hastati", "principes", "triarii", "maniple", "velites", "tribune", "infantry", "cavalry", "stade", "mercenaries"}

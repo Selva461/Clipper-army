@@ -32,25 +32,25 @@ LOOKS = {
     "veteran": look(NAVY, skin="#94705a", armor="mail", helmet="thracian", plume="#e9c050", shield=sh("round", NAVY, "#e9c050"), weapon="spear", greaves=BRONZE, beard="#1c120c", flag=NAVY),
     "libyan": look(BLUE, skin="#94705a", armor="linen", armorColor="#e4dcc6", helmet="conic", shield=sh("round", BLUE, CREAM), weapon="spear", beard="#1c120c", flag=BLUE),
     "gaul": look(SKY, skin="#c49c80", legs="trousers", legColor="#4b4a3c", helmet="conic", helmetColor=STEEL, shield=sh("oval", SKY, CREAM), beard="#a8692e", hair="#a8692e", sleeves=True, flag=SKY),
-    "spaniard": look("#efe6d2", skin="#a07b62", helmet="monte", helmetColor="#6b5a48", hair="#1c120c", shield=sh("oval", "#6a4a86", "#e6d6ae"), beard="#1c120c", flag="#6a4a86"),
+    "spaniard": look("#3b74dc", skin="#a07b62", helmet="monte", helmetColor="#6b5a48", hair="#1c120c", shield=sh("oval", BLUE, "#e6d6ae"), beard="#1c120c", flag=BLUE),
     "numidian": look(SKY, skin="#6f4c3a", shield=sh("small", BLUE, CREAM), weapon="javelin", mount="horse", coat="#8a6a48", cloth=BLUE, mane="#2a1c14"),
     "numidian_rome": look("#d8452e", skin="#6f4c3a", shield=sh("small", RED, CREAM), weapon="javelin", mount="horse", coat="#a88a66", cloth=RED, mane="#3a281c"),
     "carth_horse": look(BLUE, skin="#94705a", armor="scale", armorColor=BRONZE, helmet="thracian", plume="#e9c050", shield=sh("round", NAVY, "#e9c050"), weapon="spear", mount="horse", coat="#5a3a26", cloth=NAVY, cape=BLUE),
     "elephant": look(SKY, skin="#6f4c3a", weapon="javelin", mount="elephant", cloth=BLUE, clothTrim="#e9c050"),
     # Macedon
-    "phalangite": look("#7d2a6c", armor="linen", armorColor="#ded3b4", helmet="thracian", plume="#7d2a6c", shield=sh("small", "#c9a04a", "#7d2a6c"), weapon="sarissa", greaves=BRONZE, flag="#7d2a6c"),
-    "hypaspist": look("#8a3a7c", armor="linen", armorColor="#e4dcc6", helmet="thracian", plume="#e9e2d0", shield=sh("round", "#c9a04a", "#7d2a6c"), weapon="spear", greaves=BRONZE, flag="#8a3a7c"),
-    "companion": look("#6a2160", armor="linen", armorColor="#efe6d2", helmet="thracian", plume="#e9e2d0", weapon="spear", mount="horse", coat="#3a2418", cloth="#d8a94e", cape="#7d2a6c"),
-    "thessalian": look("#8a3a7c", armor="linen", armorColor="#e4dcc6", helmet="thracian", weapon="spear", mount="horse", coat="#7a5232", cloth="#8a3a7c", cape="#8a3a7c"),
+    "phalangite": look("#8a2fc0", armor="linen", armorColor="#ded3b4", helmet="thracian", plume="#8a2fc0", shield=sh("small", "#c9a04a", "#8a2fc0"), weapon="sarissa", greaves=BRONZE, flag="#8a2fc0"),
+    "hypaspist": look("#a04fd8", armor="linen", armorColor="#e4dcc6", helmet="thracian", plume="#e9e2d0", shield=sh("round", "#c9a04a", "#8a2fc0"), weapon="spear", greaves=BRONZE, flag="#a04fd8"),
+    "companion": look("#7a2ab4", armor="linen", armorColor="#efe6d2", helmet="thracian", plume="#e9e2d0", weapon="spear", mount="horse", coat="#3a2418", cloth="#d8a94e", cape="#8a2fc0"),
+    "thessalian": look("#a04fd8", armor="linen", armorColor="#e4dcc6", helmet="thracian", weapon="spear", mount="horse", coat="#7a5232", cloth="#a04fd8", cape="#a04fd8"),
     # Persia
-    "persian_foot": look("#2f7a56", skin="#9c7458", armor="scale", armorColor="#a08452", legs="trousers", legColor="#7d4a52", helmet="cap", helmetColor="#cbb894", shield=sh("wicker", "#b98e4c", "#5a3a1e"), weapon="spear", sleeves=True, beard="#17100a", flag="#2f7a56"),
-    "persian_horse": look("#3a8a64", skin="#9c7458", armor="scale", armorColor="#a89058", legs="trousers", legColor="#8a4a7a", helmet="cap", helmetColor="#d6c7a6", weapon="spear", mount="horse", coat="#8a6240", cloth="#2f7a56", sleeves=True, beard="#17100a"),
-    "chariot": look("#2f7a56", skin="#9c7458", armor="scale", armorColor="#a08452", legs="trousers", legColor="#7d4a52", helmet="cap", helmetColor="#cbb894", weapon="spear", mount="chariot", coat="#6a4a30", cloth="#2c6a50", sleeves=True, beard="#17100a"),
+    "persian_foot": look("#1f8f50", skin="#9c7458", armor="scale", armorColor="#a08452", legs="trousers", legColor="#7d4a52", helmet="cap", helmetColor="#cbb894", shield=sh("wicker", "#b98e4c", "#5a3a1e"), weapon="spear", sleeves=True, beard="#17100a", flag="#1f8f50"),
+    "persian_horse": look("#2fa863", skin="#9c7458", armor="scale", armorColor="#a89058", legs="trousers", legColor="#8a4a7a", helmet="cap", helmetColor="#d6c7a6", weapon="spear", mount="horse", coat="#8a6240", cloth="#1f8f50", sleeves=True, beard="#17100a"),
+    "chariot": look("#1f8f50", skin="#9c7458", armor="scale", armorColor="#a08452", legs="trousers", legColor="#7d4a52", helmet="cap", helmetColor="#cbb894", weapon="spear", mount="chariot", coat="#6a4a30", cloth="#1f8f50", sleeves=True, beard="#17100a"),
     # leaders
     "hannibal": look(BLUE, skin="#94705a", armor="scale", armorColor=BRONZE, helmet="thracian", plume=BLUE, shield=sh("round", NAVY, "#e9c050"), mount="horse", coat="#2a1c14", cloth=NAVY, cape=BLUE, beard="#1c120c", oneCoat=True),
     "scipio": look(RED, armor="scale", armorColor=BRONZE, helmet="monte", plume="#f4ecd8", shield=sh("round", RED, "#e9c050"), mount="horse", coat="#e6ddcc", cloth=RED, cape=RED, oneCoat=True),
-    "alexander": look("#6a2160", armor="linen", armorColor="#f4ecd8", helmet="thracian", helmetColor="#e2c06a", plume="#f4ecd8", weapon="spear", mount="horse", coat="#120e0c", cloth="#d8a94e", cape="#8c2a78", oneCoat=True),
-    "darius": look("#6a2f7a", skin="#9c7458", legs="trousers", legColor="#e2b84a", hair="#17100a", crown=True, weapon="spear", mount="chariot", coat="#e6ddcc", cloth="#6a2f7a", sleeves=True, beard="#17100a"),
+    "alexander": look("#7a2ab4", armor="linen", armorColor="#f4ecd8", helmet="thracian", helmetColor="#e2c06a", plume="#f4ecd8", weapon="spear", mount="horse", coat="#120e0c", cloth="#d8a94e", cape="#8a2fc0", oneCoat=True),
+    "darius": look("#157a44", skin="#9c7458", legs="trousers", legColor="#e2b84a", hair="#17100a", crown=True, weapon="spear", mount="chariot", coat="#e6ddcc", cloth="#157a44", sleeves=True, beard="#17100a"),
 }
 
 
@@ -84,13 +84,15 @@ CAST = {
             "z_coldopen": dict(mood="haze", after="z_clash", exit={"c1": "rout", "c2": "rout"}), "z_coldopen_trap": dict(mood="dusk", after="z_meet")},
         order=["z_elephants", "z_cavalry", "z_clash", "z_break", "z_reform", "z_meet", "z_rear", "z_end"], quote="z_deploy_r"),
     "cannae": dict(
-        ground="dust", hills=.7, seed=3,
+        ground="dry", hills=.7, seed=3, teams=[("Romans", "#e02b24"), ("Hannibal's army", "#2f6fe8")],
         units={"rinf": "hastati", "rcav": "roman_horse", "acav": "allied_horse", "hcav": "carth_horse", "ncav": "numidian", "afl": "veteran", "afr": "veteran",
                "han": "hannibal", **{f"cres{i}": ("gaul" if i % 2 == 0 else "spaniard") for i in range(11)}},
         north={"rinf", "rcav", "acav"}, leaders={"han": "Hannibal"},
-        labels={"cres5": "Gauls & Spaniards"},
-        alias={"romans": "rinf", "legion": "rinf", "roman infantry": "rinf", "gauls": "cres5", "spaniards": "cres6", "centre": "cres5", "crescent": "cres5", "african": "afl",
-               "hasdrubal": "hcav", "numidian": "ncav", "allied cavalry": "acav", "roman cavalry": "rcav", "paullus": "rinf"},
+        labels={"rinf": "Roman foot soldiers", "rcav": "Roman riders", "acav": "Roman riders", "hcav": "Hannibal's heavy riders", "ncav": "Hannibal's fast riders",
+                "afl": "Hannibal's best men", "afr": "Hannibal's best men", "cres5": "Men from Gaul and Spain"},
+        alias={"roman riders over there": "acav", "roman rider": "rcav", "one group": "rcav", "heavy": "hcav", "hannibal's heavy riders": "hcav", "these ones": "hcav", "his riders": "hcav", "ride all the way": "hcav",
+               "horses come back": "hcav", "his horses": "hcav", "fast ones": "ncav", "best men": "afl", "best soldiers": "cres5", "two ends": "afl", "gaul": "cres5", "his middle": "cres5", "his line": "cres5", "the bent line": "cres5",
+               "they step back": "cres5", "hammer": "rinf", "block": "rinf", "roman": "rinf", "red is rome": "rinf", "blue is": "cres5", "the men in the middle": "rinf"},
         scenes={
             "deploy_rome": dict(mood="dawn"), "deploy_rome_cav": dict(mood="dawn"), "deploy_carthage": dict(mood="dawn"), "deploy_africans": dict(mood="day"),
             "deploy_carthage_cav": dict(mood="day"), "cav_clash": dict(mood="day"), "cav_rout": dict(mood="day"),
@@ -99,12 +101,14 @@ CAST = {
             "coldopen": dict(mood="haze"), "coldopen_trap": dict(mood="dusk")},
         order=["cav_clash", "cav_rout", "cav_ride", "center_push", "center_sag", "center_sag_hold", "africans_turn", "rear_charge", "encircled"], quote="deploy_rome"),
     "gaugamela": dict(
-        ground="dust", hills=.45, seed=11,
+        ground="dry", hills=.45, seed=11, teams=[("Darius's army", "#1c9a52"), ("Alexander's army", "#9a35d6")],
         units={"plc": "persian_horse", "pc": "persian_foot", "prc": "persian_horse", "ch": "chariot", "*Darius": "darius", "phal": "phalangite", "hyp": "hypaspist",
                "comp": "companion", "thess": "thessalian", "res": "hypaspist", "fgr": "thessalian", "fgl": "thessalian", "*Alexander": "alexander", "brk": "persian_horse"},
         north={"plc", "pc", "prc", "ch", "*Darius", "brk"}, leaders={"*Darius": "Darius", "*Alexander": "Alexander"},
-        alias={"chariot": "ch", "phalanx": "phal", "companion": "comp", "heavy cavalry": "comp", "wedge": "comp", "bactrian": "plc", "scythian": "plc", "parmenion": "thess",
-               "mazaeus": "prc", "hypaspist": "hyp", "guard": "pc", "second line": "res", "persian line": "pc", "darius": "pc", "alexander": "comp"},
+        labels={"plc": "Persian riders", "pc": "Darius's guards", "prc": "Persian riders", "ch": "200 chariots", "phal": "Wall of spears", "hyp": "Alexander's guards", "comp": "Alexander's best riders",
+                "thess": "Parmenion's riders", "res": "The second line", "brk": "Persian riders"},
+        alias={"chariot": "ch", "wall of": "phal", "alexander's men": "phal", "his horses": "comp", "best riders": "comp", "his riders": "comp", "alexander": "comp", "the persian riders": "plc", "green riders": "prc", "straight through the line": "brk",
+               "parmenion": "thess", "second line": "res", "green line": "pc", "green is persia": "pc", "green has": "pc", "the king of persia": "pc", "the middle of the persian": "pc", "darius": "pc", "purple": "comp"},
         scenes={"g_deploy_p": dict(mood="dawn"), "g_deploy_m": dict(mood="dawn"), "g_oblique": dict(mood="day"), "g_chariots": dict(mood="day"), "g_gap": dict(mood="day"),
                 "g_wedge": dict(mood="haze"), "g_flee": dict(mood="haze"), "g_crisis": dict(mood="haze", exit={"pc": "rout"}), "g_return": dict(mood="dusk"), "g_end": dict(mood="dusk"),
                 "g_coldopen": dict(mood="haze"), "g_coldopen_flee": dict(mood="haze")},
@@ -125,24 +129,24 @@ SHORTS = {
         ("meeting", [13, 14], "The two generals met face to face", "Hannibal and Scipio Met Before the Battle"),
         ("poison", [33], "How Hannibal's story really ended", "Hannibal's Last Choice")],
     "cannae": [
-        ("crescent", [20, 21, 28], "He let the enemy push his centre back", "Why Hannibal Bent His Own Battle Line"),
+        ("crescent", [18, 19, 28], "He let the enemy push his centre back", "Why Hannibal Bent His Own Battle Line"),
         ("alps", [8, 9], "War elephants, rafts, then the Alps", "Hannibal's March Over the Alps"),
         ("ambush", [11], "He hid his whole army in the hills", "Hannibal Hid an Entire Army Above a Road"),
-        ("oath", [5], "He was nine when he swore this oath", "The Oath a 9 Year Old Hannibal Swore"),
-        ("ride", [24, 25, 26], "The cavalry ride that sealed Cannae", "The Ride Behind the Roman Army"),
-        ("ring", [31, 32, 33], "Surrounded by an army half their size", "How 80,000 Romans Were Surrounded"),
-        ("refused", [37], "Rome lost its army and still said no", "Rome Refused to Talk Peace After Cannae")],
+        ("oath", [5, 6], "He was nine when he swore this oath", "The Oath a 9 Year Old Hannibal Swore"),
+        ("ride", [22, 23, 24], "The horse ride that sealed Cannae", "The Ride Behind the Roman Army"),
+        ("ring", [30, 31, 32], "Surrounded by an army half their size", "How 80,000 Romans Were Surrounded"),
+        ("refused", [36], "Rome lost its army and still said no", "Rome Refused to Talk Peace After Cannae")],
     "gaugamela": [
-        ("family", [5], "The king ran and left his family behind", "Darius Fled and Left His Family Behind"),
-        ("offer", [7], "He was offered half an empire", "Alexander's Answer to a Peace Offer"),
-        ("plain", [10, 11], "He levelled a whole plain to win", "Darius Built the Perfect Battlefield"),
-        ("night", [13], "He refused to attack in the dark", "Alexander Would Not Steal His Victory"),
-        ("sideways", [16, 18], "He walked his army sideways on purpose", "Alexander Marched Sideways and Broke an Empire"),
-        ("rescue", [23, 24], "He gave up the chase to save his army", "The Message That Turned Alexander Around"),
-        ("chase", [26], "He rode all night after a king", "Alexander Rode Through the Night After Darius")],
+        ("family", [9], "The king ran and left his family behind", "Darius Fled and Left His Family Behind"),
+        ("offer", [11], "He was offered half an empire", "Alexander's Answer to a Peace Offer"),
+        ("plain", [14, 15], "He levelled a whole plain to win", "Darius Built the Perfect Battlefield"),
+        ("night", [17, 18], "He refused to attack in the dark", "Alexander Would Not Steal His Victory"),
+        ("sideways", [21, 23], "He walked his army sideways on purpose", "Alexander Marched Sideways and Broke an Empire"),
+        ("rescue", [28, 29], "He gave up the chase to save his army", "The Message That Turned Alexander Around"),
+        ("chase", [31, 32], "He rode all night after a king", "Alexander Rode Through the Night After Darius")],
 }
 # which moment makes the thumbnail: scene, seconds
-THUMBS = {"zama": (20, 13.0), "cannae": (28, 14.0), "gaugamela": (20, 6.0)}
+THUMBS = {"zama": (20, 13.0), "cannae": (27, 14.0), "gaugamela": (25, 6.0)}
 
 
 def _match(label, table):

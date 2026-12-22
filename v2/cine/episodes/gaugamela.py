@@ -1,6 +1,6 @@
 """Gaugamela, 331 BC: Alexander against Darius III. About 11 minutes.
 
-Facts follow Arrian, Anabasis of Alexander, books 2-3 (2.11-12, 2.25, 3.7-15, 3.21-22), with Plutarch's Life of Alexander 31-33.
+Facts follow Arrian, Anabasis of Alexander, books 2-3 (2.11-12, 2.25, 3.7-15, 3.21-22), with Plutarch's Life of Alexander 6, 18, 31-33.
 Arrian's army sizes for the Persians are not believed by modern historians; the narration says so.
 Battle screen: Persians at the top facing south, Macedonians at the bottom facing north (Alexander's right = screen right).
 """
@@ -8,7 +8,7 @@ from render_common import MACE_C, PERSIA_C
 
 TITLE = "Darius Built the Perfect Battlefield — Until Alexander Walked Off the Edge of It"
 
-PLACES = {"Pella": (22.52, 40.75), "Hellespont": (26.4, 40.2), "Granicus": (27.3, 40.25), "Issus": (36.2, 36.85),
+PLACES = {"Gordium": (31.99, 39.65), "Pella": (22.52, 40.75), "Hellespont": (26.4, 40.2), "Granicus": (27.3, 40.25), "Issus": (36.2, 36.85),
           "Tyre": (35.2, 33.27), "Gaza": (34.45, 31.5), "Memphis": (31.25, 29.85), "Alexandria": (29.92, 31.2),
           "Thapsacus": (38.2, 35.9), "Gaugamela": (43.4, 36.55), "Arbela": (44.01, 36.19), "Babylon": (44.42, 32.54),
           "Susa": (48.25, 32.19), "Persepolis": (52.89, 29.93), "Ecbatana": (48.5, 34.8)}
@@ -97,104 +97,104 @@ def ch(n, name):
 
 SEGMENTS = [
     (("battle", "g_coldopen"),
-     "The first of October, three hundred and thirty one B C. A wide plain in what is now northern Iraq. "
-     "The Persian king has spent days flattening this ground so his chariots can run on it. His line is far longer than the enemy's. "
-     "And on the far right of the enemy line, a young king has just found a hole in it."),
+     "{ONE HUGE ARMY} Two armies on a big, flat field. Green is Persia, the biggest empire in the world. Purple is a young king called Alexander. Green has far more soldiers. "
+     "{^LOOK. A GAP.} And then, just for a moment, a hole opens in the green line. And Alexander sees it."),
     (("battle", "g_coldopen_flee"),
-     "He turns his heavy cavalry into a wedge and drives it straight through the gap, towards the centre of the Persian line, "
-     "towards the king himself. And the king of kings, ruler of the largest empire the world had yet seen, turns his chariot around and runs."),
-    (("map", MESO, [("tint", "persia", "persia"), ("pulse", "Gaugamela"), ("title", "GAUGAMELA", "1 October 331 BC"), ("date", "331 BC")]),
-     "The Persian king was Darius the Third. The young king was Alexander of Macedon, twenty five years old. "
-     "This is the story of the battle of Gaugamela, and of how Darius built the perfect battlefield, and Alexander simply refused to fight on it."),
+     "{HE GOES STRAIGHT FOR IT} He turns his horses, and he races straight into the gap, straight at the king of Persia. {THE KING RUNS} And the most powerful man in the world turns his chariot around, and runs away."),
+    (("hero", "alexander", "ALEXANDER", "He leads Macedon, the purple army", "g_deploy_m"),
+     "This is Alexander. He is twenty five years old, and he is king of a small country called Macedon, north of Greece. {HE ALWAYS GOES FIRST} When there is a fight, he does not watch from a hill. He rides in front."),
+    (("hero", "darius", "DARIUS", "He rules Persia, the green army", "g_deploy_p"),
+     "And this is Darius. He is the king of kings. His empire once went all the way from Egypt almost to India. {HE HAS EVERYTHING} He has more land, more gold, and many more soldiers. So how does he lose?"),
+    (("map", MESO, [("tint", "persia", "persia"), ("pulse", "Gaugamela"), ("title", "GAUGAMELA", "1 October 331 BC")]),
+     "They met in what is now the north of Iraq, at a place called Gaugamela. Darius had built the perfect battlefield. And Alexander beat him with one very simple idea. He did not stand where he was supposed to."),
 
-    ch(1, "A king who would not stop"),
-    (("map", EAST, [("tint", "persia", "persia"), ("tint", "macedon", "macedon"), ("mark", "Pella", "Pella", "macedon", "l"),
-                    ("route", ["Pella", "Hellespont", "Granicus"], "macedon"), ("swords", "Granicus", "Granicus, 334 BC"), ("date", "334 BC")]),
-     "To understand Gaugamela, go back three years. In three hundred and thirty four, Alexander crossed the Hellespont from Europe into Asia "
-     "with an army of Macedonians and Greeks, to make war on the Persian Empire, which stretched from Egypt and the Aegean to the borders of India. "
-     "At the river Granicus, he led his cavalry across the water into the Persian line and won his first battle in Asia."),
-    (("map", EAST, [("tint", "persia", "persia"), ("route", ["Granicus", (31.0, 38.6), (34.5, 37.3), "Issus"], "macedon"), ("swords", "Issus", "Issus, 333 BC"), ("date", "333 BC")]),
-     "A year later, at Issus, on the coast where Turkey meets Syria, he met Darius himself. Alexander charged towards the king, and Darius fled the field, "
-     "leaving behind his chariot, his bow, and, Arrian says, his mother, his wife and his children, who were taken prisoner and treated with honour."),
+    ch(1, "The king who would not stop"),
+    (("quote", "The horse was afraid of its own shadow.", "Alexander and Bucephalus, retold from Plutarch, Life of Alexander 6"),
+     "First, one story, so you know who he is. When Alexander was a boy, somebody brought his father a beautiful, wild horse. Nobody could ride it. All the grown men tried, and it threw every one of them off. "
+     "But Alexander noticed something. The horse was afraid of its own shadow. So he gently turned it to face the sun, and the shadow was gone. Then he jumped on, and rode away. "
+     "He called the horse Bucephalus, and he was still riding him at Gaugamela."),
+    (("map", EAST, [("tint", "persia", "persia"), ("tint", "macedon", "macedon"), ("mark", "Pella", "Alexander's home", "macedon", "l"),
+                    ("route", ["Pella", "Hellespont", "Granicus"], "macedon"), ("swords", "Granicus", "First win")]),
+     "{A SMALL KING ATTACKS A GIANT} Three years before this, Alexander crossed the sea from Europe into Asia, to attack the Persian Empire. It was like a small dog running at a bear. "
+     "{WIN NUMBER ONE} The first Persian army was waiting for him behind a river. He rode straight through the water, and won."),
+    (("map", EAST, [("tint", "persia", "persia"), ("route", ["Granicus", (29.5, 38.0), "Gordium"], "macedon"), ("mark", "Gordium", "The knot", "macedon")]),
+     "{THE KNOT NOBODY COULD OPEN} Then he came to a town with a famous old knot. People said that whoever opened it would rule all of Asia. Many people had tried, and pulled, and given up. "
+     "{HE CUT IT} The story goes that Alexander looked at it, pulled out his sword, and just cut it in half. Remember that. When a game is too hard, he changes the rules."),
+    (("map", EAST, [("tint", "persia", "persia"), ("route", ["Granicus", (31.0, 38.6), (34.5, 37.3), "Issus"], "macedon"), ("swords", "Issus", "Second win")]),
+     "{WIN NUMBER TWO} The next year, Darius came himself, with a huge army. Alexander charged right at him, and Darius ran. "
+     "{HE LEFT HIS FAMILY BEHIND} He ran so fast that he left his family behind. His mother, his wife, and his children. Arrian, an old writer, says Alexander treated them kindly."),
     (("map", EAST, [("tint", "persia", "persia"), ("tint", "alex_west", "macedon", "grow"), ("route", ["Issus", "Tyre", "Gaza", "Memphis"], "macedon"),
-                    ("mark", "Tyre", "Tyre", "ink", "l"), ("mark", "Alexandria", "Alexandria", "macedon", "l"), ("date", "332 - 331 BC")]),
-     "Alexander did not chase him. He turned south and took the whole coast first. The island city of Tyre held out for seven months, until he built a causeway out to it. "
-     "Egypt surrendered without a fight, and he founded a city there that still carries his name, Alexandria."),
-    (("quote", "\"If I were Alexander, I would accept.\" \"So would I, if I were Parmenion.\"",
-      "Parmenion and Alexander, after Arrian 2.25 and Plutarch"),
-     "Darius offered peace: ten thousand talents, every land west of the Euphrates, and his daughter in marriage. "
-     "Arrian says the old general Parmenion told Alexander that if he were Alexander, he would accept. Alexander replied that so would he, if he were Parmenion."),
+                    ("mark", "Tyre", "Tyre", "ink", "l"), ("mark", "Alexandria", "Alexandria", "macedon", "l")]),
+     "{HE DID NOT CHASE THE KING} Alexander did not run after him. First, he took all the cities by the sea. One of them, Tyre, was on an island. So what did he do? {HE BUILT A ROAD ACROSS THE WATER} He built a road across the water to reach it. It took him seven months. "
+     "Then Egypt opened its doors, and he started a city there, and named it after himself. Alexandria. It is still there today."),
+    (("quote", "\"I would say yes, if I were you.\" \"So would I, if I were you.\"",
+      "Parmenion and Alexander, retold from Arrian 2.25 and Plutarch"),
+     "Now Darius was worried, and he offered a deal. A mountain of silver, a huge part of his empire, and his daughter to marry. Just stop. "
+     "Alexander had an old general, called Parmenion. He said, if I were Alexander, I would say yes. And Alexander said, so would I, if I were Parmenion. The answer was no."),
 
-    ch(2, "The battlefield Darius built"),
+    ch(2, "The perfect battlefield"),
     (("map", MESO, [("tint", "persia", "persia"), ("route", ["Thapsacus", (40.5, 36.6), (42.6, 36.9), "Gaugamela"], "macedon"),
-                    ("mark", "Babylon", "Babylon", "persia", "l"), ("mark", "Arbela", "Arbela", "persia", "r"), ("date", "September 331 BC")]),
-     "Darius used the time to gather an army from every corner of his empire, and to choose his ground. Alexander crossed the Euphrates and then the Tigris. "
-     "A few nights later, Arrian records, there was an eclipse of the moon, which astronomers today date to the twentieth of September, three hundred and thirty one."),
-    (("map", FIELD, [("mark", "Gaugamela", "Gaugamela", "persia"), ("mark", "Arbela", "Arbela", "persia", "l"),
-                     ("box", ["Arrian's figures for Darius:", "40,000 cavalry, 1,000,000 infantry", "200 scythed chariots, 15 elephants"]), ("date", "September 331 BC")]),
-     "Darius waited on a broad plain near a village called Gaugamela. He had the ground levelled so that his two hundred scythed chariots, with blades fixed to their wheels, "
-     "could charge at full speed. Arrian gives him forty thousand cavalry and a million infantry. No modern historian believes that number. "
-     "But his army was certainly far larger than Alexander's, which Arrian puts at about forty thousand infantry and seven thousand cavalry."),
+                    ("mark", "Babylon", "Babylon", "persia", "l"), ("mark", "Arbela", "Arbela", "persia", "r")]),
+     "{DARIUS GETS READY} So Darius got ready for one last, giant fight. He called soldiers from every corner of his empire. And this time, he picked the place. {THE MOON WENT DARK} While Alexander was marching there, the moon went dark in the night sky. It was an eclipse. "
+     "And because we can work out when that happened, we know the date of this battle almost to the day."),
+    (("map", FIELD, [("mark", "Gaugamela", "Gaugamela", "persia"), ("mark", "Arbela", "Arbela", "persia", "l")]),
+     "{HE MADE THE GROUND FLAT} Darius had a secret weapon. Two hundred chariots, with long blades on the wheels. But chariots hate bumps. So he made the whole field flat for them, like a race track. "
+     "{A MILLION SOLDIERS?} Arrian says Darius had a million soldiers. Nobody believes that today. But his army was much bigger. Alexander had about forty seven thousand."),
     (("battle", "g_deploy_p"),
-     "On a plain like this, the bigger army should win. It can stretch its line beyond the enemy's ends, wrap around them, and strike from behind. "
-     "Every Persian advantage, the numbers, the chariots, the horsemen, worked best on exactly this flat ground."),
+     "{THIS LINE IS TOO LONG} Look how long the green line is. That is the danger. If you have more men, you can reach around the other army, on both sides, and hug it to death. "
+     "{BLADES ON THE WHEELS} And in front of them all stand the chariots, waiting for their nice flat road. On this field, Darius should win."),
 
     ch(3, "The night before"),
-    (("map", FIELD, [("mark", "Gaugamela", "Gaugamela", "persia"), ("date", "30 September 331 BC")]),
-     "The night before the battle, Parmenion urged Alexander to attack in the dark. Arrian says Alexander answered that he would not steal his victory. "
-     "Darius, afraid of exactly that night attack, kept his whole army standing in its ranks until dawn. The Persians went into battle having had no sleep."),
+    (("map", FIELD, [("mark", "Gaugamela", "Gaugamela", "persia"), ("pulse", "Gaugamela")]),
+     "{ATTACK IN THE DARK?} The night before, Parmenion said, let's attack now, while it is dark. Alexander said no. I will not steal my victory. "
+     "{ONE ARMY SLEPT. ONE DID NOT.} But Darius was afraid he would do exactly that. So he made his whole army stand there all night, wide awake, holding their weapons. In the morning, one army had slept. The other one had not."),
+    (("quote", "It feels like we have already won.", "retold from Plutarch, Life of Alexander 32"),
+     "And when the sun came up, Alexander was still in bed. He was sleeping so well that Parmenion had to walk into his tent and call his name. How can you sleep like that, he asked, before the biggest fight of your life? "
+     "Alexander smiled. He said it felt like they had already won. Because at last, he did not have to run after Darius. Darius was right there."),
     (("battle", "g_deploy_m"),
-     "Alexander drew up his army with the phalanx of Macedonian pikemen in the centre, the elite infantry called the hypaspists beside them, "
-     "and himself with the Companion cavalry on the right. Parmenion held the left with the Thessalian horse. "
-     "And behind the whole army he placed a second line, with orders to turn around and face backwards if the Persians got behind them."),
+     "Here is Alexander's army. {A WALL OF LONG SPEARS} In the middle, he puts a wall of men with giant spears, longer than a car. Parmenion is on the left. {ALEXANDER IS ON THE RIGHT} Alexander is on the right, with his best riders. "
+     "{^A SECOND LINE, JUST IN CASE} And behind them all, he puts a second line, with one job. If the enemy gets behind us, turn around."),
 
-    ch(4, "Walking off the edge"),
+    ch(4, "Walking sideways"),
     (("battle", "g_oblique"),
-     "When the battle began, Alexander did not advance straight ahead. He led his army forward and to the right, at an angle, edging along the Persian line. "
-     "Darius moved his own left to keep pace. The Macedonians were drifting towards the edge of the ground Darius had levelled, where his chariots would be useless."),
+     "The battle starts. And Alexander does something odd. He does not go forward. {^HE WALKS SIDEWAYS} He walks his army sideways, to the right. Why? Because over there, the ground is not flat. If he gets there, the chariots can't use their race track. "
+     "{DARIUS HAS TO FOLLOW} Darius can see it happening. So he has to stretch his line, to keep up."),
     (("battle", "g_chariots"),
-     "Darius could not let that happen. He sent his cavalry from the left to stop the movement, and launched the scythed chariots. "
-     "They did little harm. Light infantry in front of Alexander's line threw javelins at the horses and pulled the drivers down. "
-     "Where chariots did reach the line, the soldiers opened their ranks, let them through, and the grooms behind caught them."),
+     "{SEND THE CHARIOTS} Darius can't wait any longer. He sends the chariots. Two hundred of them, blades spinning, straight at the wall of spears. {STEP ASIDE} And Alexander's men just step aside. They open their lines, and let them through. "
+     "Others throw spears at the drivers, and grab the horses. {THE SECRET WEAPON FAILS} The secret weapon is finished, and it did almost nothing."),
     (("battle", "g_gap"),
-     "To keep up with Alexander, more and more Persian horsemen rode out to the left. The Persian line stretched, and stretched, "
-     "until a gap opened in it, between the cavalry on the left and the infantry in the centre."),
+     "{STRETCH, STRETCH, STRETCH} But Alexander keeps moving right. And the Persian riders keep following him. The green line stretches, and stretches, like a rubber band. {^SNAP. THERE IS THE GAP.} And then it snaps. A gap opens, right next to the middle."),
 
-    ch(5, "The wedge"),
+    ch(5, "Into the gap"),
     (("battle", "g_wedge"),
-     "This is the moment our story began. Alexander turned the Companion cavalry into a wedge, with part of the phalanx following, "
-     "and drove straight into the gap, heading for the centre, where Darius stood in his chariot."),
+     "This is the moment from the start of our story. {THIS IS WHAT HE WAITED FOR} Alexander has been waiting for this all day. He puts his riders in the shape of an arrow, with himself near the tip. {STRAIGHT AT THE KING} And he charges into the gap. Not at the soldiers. At the king."),
     (("battle", "g_flee"),
-     "Arrian says that Darius, who had been afraid since the start, was the first to turn and flee. For the second time in two years, the Persian king left his army on the field. "
-     "Around him, the centre of the Persian line began to come apart."),
+     "{DARIUS SEES HIM COMING} Darius is standing in his chariot, and he sees them coming, closer and closer. {HE RUNS. AGAIN.} And for the second time, he turns around and leaves. And if you see your own king running away, what do you do? The middle of the Persian army starts to fall apart."),
 
-    ch(6, "The left wing"),
+    ch(6, "The hardest choice"),
     (("battle", "g_crisis"),
-     "But the battle was not over. On the Macedonian left, Parmenion was being pressed hard by the Persian right under Mazaeus. "
-     "Persian and Indian horsemen broke through a gap in the Macedonian line and rode for the baggage camp behind it. "
-     "The second line turned around, as it had been told to, and attacked them from behind."),
+     "{BUT THE LEFT SIDE IS LOSING} But wait. It is not over. On the other side of the field, Parmenion is in big trouble. There are green riders everywhere. {GREEN BREAKS THROUGH} Some of them ride straight through the line, all the way to the camp at the back. "
+     "{^THE SECOND LINE TURNS AROUND} Do you remember the second line, the one with one job? They turn around, and they do it."),
     (("battle", "g_return"),
-     "Parmenion sent riders to Alexander asking for help. Alexander gave up the chase and turned back. On the way he ran into a mass of Persian cavalry trying to escape, "
-     "and Arrian calls what followed the fiercest cavalry fight of the day. About sixty Companions were killed, and his closest friend, Hephaestion, was wounded."),
+     "Parmenion sends for help. {CATCH THE KING, OR SAVE HIS FRIENDS?} And now Alexander has to choose. He can keep chasing Darius. That is what he has wanted for years. Or he can go back, and save his friends. {HE GOES BACK} He goes back. "
+     "And on the way he runs into the hardest horse fight of the whole day. About sixty of his best riders die there. But his army is saved."),
 
-    ch(7, "The empire falls"),
+    ch(7, "King of everything"),
     (("battle", "g_end"),
-     "By evening the Persian army had dissolved. Alexander rode through the night after Darius, as far as Arbela, more than a hundred kilometres away, "
-     "and captured his chariot, his bow and his treasure. Darius himself escaped. Arrian's figures for the dead are not believed by anyone: "
-     "about a hundred Macedonians, and three hundred thousand Persians."),
+     "{THE BATTLE IS WON} By the evening, the giant army is gone. Alexander rides all night after Darius. He finds his chariot, his bow, and his gold. {DARIUS GOT AWAY} But not the king. Darius got away."),
     (("map", MESO, [("tint", "persia", "macedon", "grow"), ("route", ["Gaugamela", "Arbela", "Babylon", "Susa", "Persepolis"], "macedon"),
-                    ("mark", "Babylon", "Babylon", "macedon", "l"), ("mark", "Persepolis", "Persepolis", "macedon"), ("date", "331 - 330 BC")]),
-     "Babylon opened its gates. Susa surrendered its treasury. Persepolis, the ceremonial capital, was taken and burned. "
-     "The next summer, Darius was murdered by his own officers while still running east. The empire he ruled now belonged to Alexander."),
+                    ("mark", "Babylon", "Babylon", "macedon", "l"), ("mark", "Persepolis", "Persepolis", "macedon")]),
+     "{THE CITIES OPEN THEIR GATES} It didn't matter any more. Babylon, one of the greatest cities in the world, just opened its gates. Then came the next city, and the next, full of treasure. "
+     "{THE END OF DARIUS} And Darius? The next summer, his own officers killed him, while he was still running. And Alexander, still in his twenties, ruled it all."),
     (("battle", "g_oblique"),
-     "Darius did everything right before the battle. He chose the ground, levelled it, and brought the bigger army. "
-     "Alexander won by refusing to stand where Darius wanted him, and by waiting for the one moment the bigger army would stretch too far."),
-    (("map", (9.0, 40.5, 2900), [("title", "NEXT ON EMPERORS AT WAR", "Subscribe so you don't miss it")]),
-     "Next time on Emperors at War: another general who won by refusing the fight his enemy wanted. Subscribe so you don't miss it."),
+     "{WHY DID THE BIGGER ARMY LOSE?} So why did the bigger army lose? Darius did a lot of things right. He had more men. He picked the field. He even made it flat. {1. DON'T PLAY HIS GAME} But Alexander did not play his game. He just walked away from it. "
+     "{^2. WAIT FOR THE GAP} Then he waited for one mistake. {3. GO ALL IN} And when it came, he was ready."),
+    (("map", (9.0, 40.5, 2900), [("title", "NEXT: CANNAE", "How do you beat an army twice your size?")]),
+     "Next time, a general lets the enemy win, on purpose. And it turns into one of the most famous traps in history. Subscribe, so you don't miss it."),
 ]
 
-BATTLE_CHAPTERS = ("Chapter 4: Walking off the edge", "Chapter 5: The wedge", "Chapter 6: The left wing")
-SHORTS = [("gaugamela_coldopen", [0, 1, 2], "He found the one gap in a giant army"), ("gaugamela_chariots", [16, 17, 18], "200 scythed chariots vs Alexander")]
+BATTLE_CHAPTERS = ("Chapter 4: Walking sideways", "Chapter 5: Into the gap", "Chapter 6: The hardest choice")
+SHORTS = [("gaugamela_coldopen", [0, 1, 2], "He found the one gap in a giant army"), ("gaugamela_chariots", [22, 23], "200 chariots with blades vs Alexander")]
 
 COLD_OPEN = "The gap in a giant army"
 BLURB = ("Gaugamela, northern Mesopotamia, 1 October 331 BC. Darius III chose the battlefield himself. He had the ground levelled so his 200 "
@@ -204,7 +204,7 @@ BLURB = ("Gaugamela, northern Mesopotamia, 1 October 331 BC. Darius III chose th
          "This episode follows Alexander from Macedon to the Tigris: the victories at the Granicus and Issus, Darius's peace offers, "
          "the chariots, the wedge, the crisis on Parmenion's left wing, and why Alexander turned back instead of chasing Darius.")
 SOURCES = ("Arrian, The Anabasis of Alexander, books 2 and 3 (3.7-3.15)\n"
-           "Plutarch, Life of Alexander (31-33)\n"
+           "Plutarch, Life of Alexander (6, 18, 31-33)\n"
            "Persian army sizes in the ancient sources run into the hundreds of thousands; modern historians do not believe them, "
            "and the episode says so. All numbers are ancient estimates.")
 TAGS = "#history #alexanderthegreat #gaugamela #persia #ancienthistory"

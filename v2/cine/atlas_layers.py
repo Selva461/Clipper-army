@@ -43,11 +43,11 @@ LABELS = [("Mediterranean Sea", (5.5, 38.6), 46), ("Tyrrhenian Sea", (11.6, 40.0
           ("Ionian Sea", (18.5, 38.4), 30), ("HISPANIA", (-3.5, 40.0), 40), ("GALLIA", (3.0, 46.0), 40),
           ("ITALIA", (14.0, 42.2), 38), ("AFRICA", (8.0, 34.8), 40), ("Sicilia", (14.1, 37.55), 28)]
 FIELD_LABELS = [("Adriatic Sea", (16.40, 41.40), 40), ("APULIA", (15.85, 41.12), 36)]
-COLORS = {"rome": "#b22222", "carthage": "#2f55b0", "macedon": "#96287c", "persia": "#2f7d58", "gold": "#d6a93e", "ink": "#4a3a2a"}
+COLORS = {"rome": "#b22222", "carthage": "#2f55b0", "macedon": "#9a35d6", "persia": "#1c9a52", "gold": "#d6a93e", "ink": "#4a3a2a"}
 TOKENS = {"rome": "principes", "carthage": "hannibal", "macedon": "alexander", "persia": "persian_horse", "gold": "numidian_rome", "ink": "numidian"}
 
 
-# ------------------------------------------------------------------ the short names Cannae's script uses, as real layers
+# ------------------------------------------------------------------ short names a script can use, as real layers
 def _t(key, color, *a):
     return ("tint", key, color, *a)
 
