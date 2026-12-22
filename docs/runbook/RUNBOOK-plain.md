@@ -1,6 +1,6 @@
 # Clipper Army: how we do everything (plain version)
 
-Version 1.4, 22 Dec 2026. This is the version for Avles to read and check. Claude follows a more detailed twin
+Version 1.5, 22 Dec 2026. This is the version for Avles to read and check. Claude follows a more detailed twin
 (`RUNBOOK-machine.md`) with the exact commands and file names. Both say the same thing. If you change a step here,
 Claude changes it in both.
 
@@ -77,6 +77,11 @@ record book of every video. The dashboard "My Channels" (Desktop shortcut) shows
 - At most 1 long video per channel per day, a full story-style description, and auto-dubbing turned on.
 - **Emperors facts:** every number, name and date must come from a source listed in the description. Where old sources
   disagree, the video says so. No legends presented as fact, no gore, no modern politics. You OK each video.
+- **Easy for anyone (your rule, 22 Dec):** a person who knows no history must get it the first time. Everyday words, short
+  sentences, one idea at a time with a few big words on screen, two team colours, and only the names that matter. The picture
+  always shows what the voice is talking about. Simple and fun, but still true.
+- **New Emperors look (waiting for your OK):** 3D cartoon armies made on your laptop, with no AI cost for each video. One command
+  makes the long film and 9-10 Shorts, and it carries on by itself if the laptop was shut down.
 
 ## 7. Voice, pictures and the finished video
 
@@ -185,7 +190,9 @@ When one of our videos gets popular, we post it again on the same channel with r
 
 | Date | Version | Change |
 |---|---|---|
-| 22 Dec 2026 | 1.4 | Posted videos are saved to Drive, then deleted from the laptop |
+| 22 Dec 2026 | 1.5 | Joined the two 1.4 changes below into one version |
+| 22 Dec 2026 | 1.4a | Posted videos are saved to Drive, then deleted from the laptop |
+| 22 Dec 2026 | 1.4b | Section 6: "Easy for anyone" rule, and the new Emperors look (waiting for your OK) |
 | 21 Dec 2026 | 1.3 | New section 10b: Winner re-run |
 | 21 Dec 2026 | 1.2 | Long videos shortened: stories 8-12 min, Emperors 10-15 min per battle |
 | 21 Dec 2026 | 1.1 | Target is now the whole world: new section 8b |

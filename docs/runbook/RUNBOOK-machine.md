@@ -1,6 +1,6 @@
 # Clipper Army master runbook: machine version
 
-Version 1.4, 22 Dec 2026. Owner: Avles. Readers: Claude sessions, project threads, any coding agent.
+Version 1.5, 22 Dec 2026. Owner: Avles. Readers: Claude sessions, project threads, any coding agent.
 Plain-English twin: `docs/runbook/RUNBOOK-plain.md` (same steps, same numbers, written for Avles to check).
 
 ---
@@ -248,6 +248,19 @@ R6.3 **Emperors fact rules (CURRENT):**
    (He pre-OK'd the 11 episodes + 16-min video on 20 Dec.)
 5. Captions/descriptions top quality, facts only (DECIDED 16 Dec).
 
+R6.4 **Easy for anyone (STANDING, Avles 22 Dec 2026).** His words: "it is very easy to understand", "the storytelling should be
+easy, attractive. Even kids should like it." Applies to every animated video, all channels. It means simple and fun for a general
+audience; do NOT target or label videos as made for kids (YouTube limits those). Checks:
+1. Someone with no history knowledge follows it on first hearing. Everyday words, average sentence under 13 words, no unit
+   names or jargon (hastati, maniple, cavalry), only the names the story needs (normally 2-4 people).
+2. One idea at a time, and each idea gets one on-screen headline of 2-7 words. Compare new things with daily life
+   ("as heavy as a small truck", "like a rubber band").
+3. Two clear team colours for the whole video, the same in figures, labels, maps and headline words. Introduce the main people
+   by face in the first minute.
+4. The picture always shows who or what the voice is naming at that second. Ideas that are a plan are shown from above.
+5. Ask the viewer questions they can answer, and end with a lesson they can repeat. They should feel smart without effort.
+6. Simple never means wrong: R6.3 fact rules still apply.
+
 ---
 
 ## R7. Voice
@@ -272,6 +285,13 @@ graphics. **Banned**: others' Minecraft parkour, GTA footage (non-commercial), G
 make or license. Steep OK muted (our recording).
 R8.3 House styles: story 3D/animated = cartoon look, comic backup (DECIDED 17 Dec). Emperors = animated maps with date
 badge + PD paintings with slow pan. Code-drawn flat icons/cartoons are rejected (do not make).
+R8.3A **Emperors film engine (BUILT 22 Dec, look awaiting Avles's OK under R9.5; do not post its videos before that).** Repo
+`v2/cine/` (PR #11), laptop `C:\clipper-army\v2\cine` with its own `.venv`. 3D armies, maps, headlines, music and sound, rendered
+on the laptop's graphics card with no AI calls. `python make.py <episode>` gives the long film, thumbnail, text and 9-10 vertical
+Shorts; `--only <name>` gives one; rerun the same command after a shutdown and it continues. It never posts. Steps for a new battle:
+(1) episode file with sources and narration per R6.4, `{HEADLINE}` before the sentence it belongs to and `{^HEADLINE}` for a view
+from above; (2) one CAST entry in `casting.py` (looks, teams, plain labels, spoken words that point at a unit); (3) `pytest -q
+tests`; (4) stills check with `render.py <ep> --still scene:second` on at least 8 moments; (5) render. Details: `v2/cine/README.md`.
 R8.4 Animation quality: follow `docs/research/animation-principles-2026-12-17.md` (Disney's 12 as render checks + 8 phone
 rules).
 R8.5 Title card: our own-brand Reddit-style title card is the first frame and the cover/thumbnail of every story
@@ -549,7 +569,9 @@ long ChatClipIt items going to IG; Related-video links; Test & compare titles/th
 
 | Date | Version | Change | Who |
 |---|---|---|---|
-| 22 Dec 2026 | 1.4 | Storage: per-video Drive-then-delete after a video is live everywhere (no daily cleanup job); R3.3a Drive sign-in | Claude, asked by Avles |
+| 22 Dec 2026 | 1.5 | Merged two parallel 1.4 edits (1.4a Drive-then-delete from the laptop thread, 1.4b R6.4 + R8.3A from the animation thread); no rule changed | Claude, asked by the coordinator |
+| 22 Dec 2026 | 1.4a | Storage: per-video Drive-then-delete after a video is live everywhere (no daily cleanup job); R3.3a Drive sign-in | Claude, asked by Avles |
+| 22 Dec 2026 | 1.4b | R6.4 Easy for anyone (Avles's rule on storytelling); R8.3A Emperors film engine, look awaiting his OK | Claude, asked by Avles |
 | 21 Dec 2026 | 1.3 | New R14A Winner re-run (Avles's Cadel and Mia method, judged vs YT/IG policy; Butter rejected); R4.1 exception | Claude, asked by Avles |
 | 21 Dec 2026 | 1.2 | Long-form shortened (Avles): stories 8-12 min, Emperors 10-15 min per battle, no 60-90 min docs; cold open 20-45 s, 5-8 chapters | Laptop thread + Claude, asked by Avles |
 | 21 Dec 2026 | 1.1 | Audience changed to the whole world (Avles /sharpen): new R12A (global English, auto-dubbing, own Kokoro dubs, translated titles, Meta AI translations, 3-window posting plan, world measurement, bets W1-W3) | Claude, asked by Avles |
