@@ -1,6 +1,6 @@
 # Clipper Army master runbook: machine version
 
-Version 1.3, 21 Dec 2026. Owner: Avles. Readers: Claude sessions, project threads, any coding agent.
+Version 1.4, 22 Dec 2026. Owner: Avles. Readers: Claude sessions, project threads, any coding agent.
 Plain-English twin: `docs/runbook/RUNBOOK-plain.md` (same steps, same numbers, written for Avles to check).
 
 ---
@@ -68,7 +68,7 @@ R0.6 **Before you change more than 2 files**: re-read `AGENTS.md` / `CLAUDE.md` 
 | Reddit-style title card is the thumbnail/cover of every story Short/Reel | 17 Dec |
 | 3D/animated story house style = cartoon look, comic as backup; code-drawn flat icons/cartoons rejected | 3, 17, 20 Dec |
 | Panel/dashboard never needs a manual refresh | 30 Nov |
-| Storage: do nothing until `C:\clipper-army` (excl. .venv) passes 15-20 GB; cleanup plan is draft only | 30 Nov |
+| Storage (Avles 21 Dec, replaces the 30 Nov rule): no scheduled cleanup job. Per video, once it is live on every platform it goes to (YT published + IG/FB published or failed), the factory `archive` stage uploads final.mp4 to that channel's own Google Drive ("<channel> archive" + index.csv), checks the Drive size equals the laptop size, then deletes only the big files (*.mp4, *.wav). Scripts, captions, thumbnails, meta stay (remake sources; R14A.9). Never delete code, .env, sign-ins, models, backups, docs. Emperors finals likewise: Drive first, never deleted before the copy is proven | 21 Dec |
 | Emperors at War: facts only; Avles OKs before posting (channels.json `needs_ok: true`) | 16 Dec |
 | Every reel script Avles asks for by hand uses his 2-stage method (R4.6) | 15 Dec |
 | **Audience = the whole world, not US-first** (replaces "US/high-paying preferred"). Every channel follows R12A | 21 Dec |
@@ -134,6 +134,8 @@ R3.2 Each Claude session that touches posting starts with:
 4. Only then do the task you were asked.
 
 R3.3 Laptop off = YouTube keeps posting from the 3-day scheduled buffer; Instagram/Facebook pause until it's back.
+R3.3a Drive backup needs each channel's Drive sign-in once: `python -m factory drive-login <channel>` (scope drive.file,
+      sees only files the app made; token `data/drive_<yt_token>`). Until signed in, posted files stay on the laptop.
 
 R3.4 Never run a second posting path (old 9 AM task, `ClipperArmyDaily`, `post.py` loops). `install-task` disables
 every other task with "clipper" in its name. `post.py` is manual-only.
@@ -547,6 +549,7 @@ long ChatClipIt items going to IG; Related-video links; Test & compare titles/th
 
 | Date | Version | Change | Who |
 |---|---|---|---|
+| 22 Dec 2026 | 1.4 | Storage: per-video Drive-then-delete after a video is live everywhere (no daily cleanup job); R3.3a Drive sign-in | Claude, asked by Avles |
 | 21 Dec 2026 | 1.3 | New R14A Winner re-run (Avles's Cadel and Mia method, judged vs YT/IG policy; Butter rejected); R4.1 exception | Claude, asked by Avles |
 | 21 Dec 2026 | 1.2 | Long-form shortened (Avles): stories 8-12 min, Emperors 10-15 min per battle, no 60-90 min docs; cold open 20-45 s, 5-8 chapters | Laptop thread + Claude, asked by Avles |
 | 21 Dec 2026 | 1.1 | Audience changed to the whole world (Avles /sharpen): new R12A (global English, auto-dubbing, own Kokoro dubs, translated titles, Meta AI translations, 3-window posting plan, world measurement, bets W1-W3) | Claude, asked by Avles |

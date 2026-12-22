@@ -1,6 +1,6 @@
 # Clipper Army: how we do everything (plain version)
 
-Version 1.3, 21 Dec 2026. This is the version for Avles to read and check. Claude follows a more detailed twin
+Version 1.4, 22 Dec 2026. This is the version for Avles to read and check. Claude follows a more detailed twin
 (`RUNBOOK-machine.md`) with the exact commands and file names. Both say the same thing. If you change a step here,
 Claude changes it in both.
 
@@ -35,6 +35,9 @@ record book of every video. The dashboard "My Channels" (Desktop shortcut) shows
 2. It writes new stories, turns them into videos, checks them, and schedules YouTube uploads **3 days ahead**, so
    YouTube keeps posting even when the laptop is off. Instagram and Facebook wait until the laptop is back on.
 3. It collects the numbers for each video at 1 day, 3 days and 7 days.
+3b. Once a video is live on every platform, it is saved to that channel's own Google Drive (folder "<channel> archive"
+   with an index of titles, dates and links). Only when the Drive copy is checked is the video deleted from the laptop.
+   Scripts, captions and thumbnails stay, so any video can be made again. There is no separate cleanup job.
 4. Before Claude does any posting work, it checks the dashboard first: is there 3 days of videos queued, is anything
    stuck, has any login expired. It fixes the real cause, not a quick patch.
 
@@ -182,6 +185,7 @@ When one of our videos gets popular, we post it again on the same channel with r
 
 | Date | Version | Change |
 |---|---|---|
+| 22 Dec 2026 | 1.4 | Posted videos are saved to Drive, then deleted from the laptop |
 | 21 Dec 2026 | 1.3 | New section 10b: Winner re-run |
 | 21 Dec 2026 | 1.2 | Long videos shortened: stories 8-12 min, Emperors 10-15 min per battle |
 | 21 Dec 2026 | 1.1 | Target is now the whole world: new section 8b |
