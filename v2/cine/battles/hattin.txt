@@ -52,8 +52,8 @@ phase won dusk: kn falls 20; foot falls 15; rear gone; guard forward 40
 {ONE BATTLE, ONE CITY} His name is Saladin. And in two days, he will win a battle that changes the world.
 
 # The promise | He broke a promise to Saladin | One Robbery That Cost a Whole Kingdom
-[map 35.4 32.4 520: mark Jerusalem | Jerusalem | blue | l; mark Damascus | Damascus | green; pulse Hattin; title The Holy Land | 1187]
-{ONE LAND, TWO SIDES} Here is Jerusalem. It is holy for Jews, for Christians, and for Muslims. For eighty eight years, knights from Europe have ruled it. And all around them is the land of Saladin.
+[map 35.4 32.4 520: mark Jerusalem | Jerusalem | blue | l; mark Damascus | Damascus | green; pulse Hattin]
+{ONE LAND, TWO SIDES} It is the year eleven eighty seven. Here is Jerusalem. It is holy for Jews, for Christians, and for Muslims. For eighty eight years, knights from Europe have ruled it. And all around them is the land of Saladin.
 [hero saladin camp]
 Saladin is the sultan of Egypt and Syria. {EVEN HIS ENEMIES LIKE HIM} Even his enemies say that he keeps his word. So when he makes peace with the knights, there is peace.
 [battle camp]
@@ -61,7 +61,7 @@ Saladin is the sultan of Egypt and Syria. {EVEN HIS ENEMIES LIKE HIM} Even his e
 {SALADIN MAKES A PROMISE} Saladin asks for them back, nicely. Raynald says no. So Saladin makes a promise. If I ever get this man, I will kill him with my own hand. Remember that promise.
 
 # The good advice | The right answer, thrown away | He Told the King to Do Nothing, and He Was Right
-[map 35.4 32.78 60: mark Springs | The army, with water | blue | l; mark Tiberias | Tiberias | green; swords Tiberias | Tiberias; title Half a day apart | 2 July 1187]
+[map 35.4 32.78 60: mark Springs | The army, with water | blue | l; swords Tiberias | Tiberias]
 {SALADIN PUTS OUT BAIT} Saladin attacks a town by a big lake. Tiberias. The knights are about a day's walk away. They have a good camp, with springs, and lots of cold water. Between them and the town, there is almost nothing to drink.
 [hero raymond camp]
 {IT IS HIS TOWN} This is Raymond. The town that is burning is his own town. His wife is in the castle. So you would think he shouts, let us go, now!
@@ -118,7 +118,7 @@ And the king changes his mind. In the morning, the whole army walks out.
 {KINGS DO NOT KILL KINGS} The king thinks that he is next. But Saladin tells him, do not be afraid. A king does not kill a king. He let him go, a year later. He was not so kind to everyone. The warrior monks, the knights who never gave up, were killed, about two hundred of them.
 
 # Jerusalem | He took a city without a massacre | He Took Jerusalem, and Then He Let Them Go
-[map 35.4 32.4 520: route Tiberias > 35.07,32.9 > 34.9,32.0 > Jerusalem green; mark Jerusalem | Jerusalem | green | l; swords Hattin | Hattin; title Three months later | October 1187]
+[map 35.4 32.4 520: route Tiberias > 35.07,32.9 > 34.9,32.0 > Jerusalem green; mark Jerusalem | Jerusalem | green | l; swords Hattin | Hattin]
 {NOBODY LEFT TO DEFEND IT} And now every castle was empty, because all the soldiers had been in that army. City after city opened its gates. Three months later, Saladin stood in front of Jerusalem.
 {NO MASSACRE} When the knights took this city, eighty eight years before, they killed most of the people in it. Everyone remembered that. But Saladin made a deal. Pay a small price, and you can leave, safe. Many poor people could not pay, and he let a lot of them go for free. But not all. Thousands were sold as slaves.
 [battle won]

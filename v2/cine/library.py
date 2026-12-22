@@ -248,6 +248,8 @@ def build(name, text):
 
     def close():
         if vis:
+            if vis[0] == "map" and any(i[0] == "title" for i in vis[2]) and any("{" in w for w in words):
+                raise Mistake(f"a map has either a title or {{BIG WORDS}}, they would cover each other: {words[0]!r}")
             segments.append((vis, " ".join(words)))
             chapters[-1]["scenes"].append(len(segments) - 1)
     for line in lines[story:] + ["# "]:

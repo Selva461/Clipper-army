@@ -56,11 +56,11 @@ phase after dusk: k2 gone; k3 flees; al home; ar home
 [hero henry closer]
 This is Henry the Fifth, king of England. He is twenty nine years old. {HE WANTS FRANCE} He says that he should be king of France too, because of his family. France says no.
 {WHY NOW?} And he has picked a good time. The king of France is ill, in his mind. Some days he does not know his own name. And the great lords of France are too busy fighting each other.
-[map 1.6 50.4 460: route London > Harfleur red; mark London | London | red; mark Paris | Paris | blue; swords Harfleur | Harfleur; title Henry lands in France | August 1415]
-{FIVE WEEKS FOR ONE TOWN} He sails over with about twelve thousand men, and he takes one town. Harfleur. But it takes five weeks. And something worse than the French is waiting in the camp. A sickness of the stomach. Many men die. Many more are sent home.
+[map 1.6 50.4 460: route London > Harfleur red; mark London | London | red; mark Paris | Paris | blue; swords Harfleur | Harfleur]
+{FIVE WEEKS FOR ONE TOWN} In August fourteen fifteen, he sails over with about twelve thousand men, and he takes one town. Harfleur. But it takes five weeks. And something worse than the French is waiting in the camp. A sickness of the stomach. Many men die. Many more are sent home.
 
 # The long way home | He walked straight into a trap | A Simple Walk Home That Turned Into a Trap
-[map 1.7 50.3 300: mark Harfleur | Harfleur | red | l; mark Calais | Calais | red; route Harfleur > 1.55,50.12 > 2.3,49.92 > River crossing > Agincourt red; mark River crossing | They cross here | red; swords Agincourt | Agincourt; title Just walk to Calais | October 1415]
+[map 1.7 50.3 300: mark Harfleur | Harfleur | red | l; mark Calais | Calais | red; route Harfleur > 1.55,50.12 > 2.3,49.92 > River crossing > Agincourt red; mark River crossing | They cross here | red; swords Agincourt | Agincourt]
 {GO HOME?} So what now? Everyone tells him, take the ships, go home. But Henry wants to show that he is not afraid. He will walk to Calais, an English town by the sea. It should take eight days.
 {THE RIVER IS GUARDED} But there is a river in the way, and every place where you can cross has French soldiers on the other side. So he walks along the river, the wrong way, deeper and deeper into France, looking for a gap.
 {THE FOOD IS GONE} He finds one, in the end. But now the food is gone. The men eat nuts, and what they find in the fields. It rains, and rains. After more than two weeks, they come over a hill. And there is the whole French army, standing on the road home.

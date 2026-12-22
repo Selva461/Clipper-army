@@ -55,8 +55,8 @@ This is Arminius. He is the son of a German chief. {ROME TRAINED HIM} But he fou
 So he knows how Romans march. He knows how they fight. {HE KNOWS THEIR WEAK SPOT} And he knows the one place where they cannot fight at all. We will get to that.
 [hero varus march]
 And this is Varus. He runs this part of Germany for Rome. {HE THINKS THE WAR IS OVER} He thinks the hard part is done. So he acts like a judge, not like a general. He gives orders. He asks the tribes for money. He listens to their arguments all day.
-[map 9.4 47.6 1400: mark Rome | Rome | red; mark Rhine camp | The Rhine | red | l; pulse Weser; title Rome wants Germany | AD 9]
-{ROME WANTS IT ALL} Look at the map. Rome already owns everything up to the river Rhine. Now it wants the land on the other side too. The tribes there smile, and say yes. But they hate it.
+[map 9.4 47.6 1400: mark Rome | Rome | red; mark Rhine camp | The Rhine | red | l; pulse Weser]
+{ROME WANTS IT ALL} Look at the map. It is the year nine, two thousand years ago. Rome already owns everything up to the river Rhine. Now it wants the land on the other side too. The tribes there smile, and say yes. But they hate it.
 
 # The warning | He was warned at dinner | He Was Warned the Night Before, and He Laughed
 [battle march]
@@ -67,7 +67,7 @@ And this is Varus. He runs this part of Germany for Rome. {HE THINKS THE WAR IS 
 {HE DOES NOT BELIEVE IT} And Varus does nothing. He thinks it is just an angry father telling stories. That is the biggest mistake of his life.
 
 # The fake revolt | One lie moves a whole army | How One Lie Moved Fifteen Thousand Soldiers
-[map 8.0 52.1 330: mark Rhine camp | Roman base | red | l; route Weser > Kalkriese red; mark Weser | Summer camp | red; pulse Kalkriese; title The road home | Autumn, AD 9]
+[map 8.0 52.1 330: mark Rhine camp | Roman base | red | l; route Weser > Kalkriese red; mark Weser | Summer camp | red; pulse Kalkriese]
 {TIME TO GO HOME} Autumn comes. Varus wants to take his army back to the Rhine, to spend the winter there. The safe road is long and open.
 {THEN COMES THE NEWS} But then a message arrives. A tribe far away has risen up against Rome. It sounds serious. Somebody has to go and stop them. It is on the way home, more or less.
 [battle march]
@@ -115,7 +115,7 @@ This is the one place where Romans cannot fight. And who knows that better than 
 {THE NUMBERS ARE NEVER USED AGAIN} The three legions had numbers. Seventeen, eighteen and nineteen. As far as we know, Rome never used those numbers again.
 
 # What we found | A man with a metal detector | A Man With a Metal Detector Found the Lost Battle
-[map 8.13 52.41 60: pulse Kalkriese; swords Kalkriese | Kalkriese | red; title Is this the place? | Found in 1987]
+[map 8.13 52.41 60: pulse Kalkriese; swords Kalkriese | Kalkriese | red]
 {WHERE DID IT HAPPEN?} For hundreds of years, nobody knew where this forest was. Then, in 1987, a British soldier called Tony Clunn went looking with a metal detector. He found Roman coins. Then he found Roman weapons.
 {THOUSANDS OF PIECES} After him came the scientists. They found thousands of pieces, and even a face mask, covered in silver, that a Roman wore. Most historians think this is the place. Some still argue about it.
 [hero arminius silent]

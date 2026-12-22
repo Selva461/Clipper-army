@@ -50,8 +50,8 @@ phase end dusk: town falls 60
 {HE BUILT THIS HIMSELF} And here is the crazy part. He built this. He put himself there on purpose. This is the story of the strangest battle Rome ever fought, and how one red cloak ended it.
 
 # The rebel | He united a whole country | The Rebel Who Almost Beat Julius Caesar
-[map 4.2 46.0 1300: mark Rome | Rome | red; mark Gaul | Gaul | blue; swords Alesia | Alesia; title Caesar's war | 52 BC]
-{THIS IS GAUL} We are in the land that is now France. Back then it was called Gaul. Caesar has been fighting here for six years, tribe by tribe. The tribes never help each other. So he wins every time.
+[map 4.2 46.0 1300: mark Rome | Rome | red; mark Gaul | Gaul | blue; swords Alesia | Alesia]
+{THIS IS GAUL} It is the year fifty two, before Christ. We are in the land that is now France. Back then it was called Gaul. Caesar has been fighting here for six years, tribe by tribe. The tribes never help each other. So he wins every time.
 [hero vercingetorix locked]
 {THEN ONE MAN CHANGES THAT} Then a young chief stands up. His name is Vercingetorix. He says, alone, each of us will lose. Together, we can throw Rome out. And for the first time, they listen.
 {BURN THE FOOD} He does not run straight at Caesar. He burns the farms, so the Romans get hungry. And then he does something almost nobody has done. In an attack on a town called Gergovia, he beats Caesar.
