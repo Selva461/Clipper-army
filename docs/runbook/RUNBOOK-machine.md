@@ -1,6 +1,6 @@
 # Clipper Army master runbook: machine version
 
-Version 1.7, 22 Dec 2026. Owner: Avles. Readers: Claude sessions, project threads, any coding agent.
+Version 1.8, 22 Dec 2026. Owner: Avles. Readers: Claude sessions, project threads, any coding agent.
 Plain-English twin: `docs/runbook/RUNBOOK-plain.md` (same steps, same numbers, written for Avles to check).
 
 ---
@@ -294,7 +294,7 @@ graphics. **Banned**: others' Minecraft parkour, GTA footage (non-commercial), G
 make or license. Steep OK muted (our recording).
 R8.3 House styles: story 3D/animated = cartoon look, comic backup (DECIDED 17 Dec). Emperors = animated maps with date
 badge + PD paintings with slow pan. Code-drawn flat icons/cartoons are rejected (do not make).
-R8.3A **Emperors film engine (BUILT 22 Dec, look awaiting Avles's OK under R9.5; do not post its videos before that).** Repo
+R8.3A **Emperors film engine (BUILT 22 Dec; look OK'd by Avles 22 Dec 13:43 UTC, posting per R9.5 and `needs_ok`).** Repo
 `v2/cine/` (PR #11), laptop `C:\clipper-army\v2\cine` with its own `.venv`. 3D armies, maps, headlines, music and sound, rendered
 on the laptop's graphics card with no AI calls. `python make.py <episode>` gives the long film, thumbnail, text and 9-10 vertical
 Shorts; `--only <name>` gives one; rerun the same command after a shutdown and it continues. It never posts. Steps for a new battle,
@@ -302,7 +302,8 @@ in this order and nothing else (token rule, Avles 22 Dec): (1) write ONE text fi
 `battles/marathon.txt`, with sources and narration per R6.4 and characters per R6.5; (2) `python -m pytest -q tests` and
 `python make.py <name> --list`; (3) on the laptop double-click `Make battle videos.bat`: it renders everything offline and checks
 it; (4) read only `build\all\REPORT.txt`, look only at videos marked CHECK. Do not read the engine or inspect frames one by one.
-Format: `v2/cine/README.md`, "A new battle".
+Format: `v2/cine/README.md`, "A new battle". Which battle next: highest proven YouTube demand first, checked on real view counts
+(22 Dec: Hattin, Agincourt, Caesar, Sparta), never on an AI's word; long films carry the money, Shorts the reach.
 R8.4 Animation quality: follow `docs/research/animation-principles-2026-12-17.md` (Disney's 12 as render checks + 8 phone
 rules).
 R8.5 Title card: our own-brand Reddit-style title card is the first frame and the cover/thumbnail of every story
@@ -580,6 +581,7 @@ long ChatClipIt items going to IG; Related-video links; Test & compare titles/th
 
 | Date | Version | Change | Who |
 |---|---|---|---|
+| 22 Dec 2026 | 1.8 | R8.3A: look approved by Avles; how to pick the next battle | Claude, asked by Avles |
 | 22 Dec 2026 | 1.7 | R8.3A: a new battle is one text file; rendering and checks run offline (fewest tokens) | Claude, asked by Avles |
 | 22 Dec 2026 | 1.6 | R6.5 Main characters stand out (Avles's standing rule) | Claude, asked by Avles |
 | 22 Dec 2026 | 1.5 | Merged two parallel 1.4 edits (1.4a Drive-then-delete from the laptop thread, 1.4b R6.4 + R8.3A from the animation thread); no rule changed | Claude, asked by the coordinator |
