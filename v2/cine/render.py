@@ -1,0 +1,341 @@
+"""Emperors at War film engine: turns an episode's script and block states into a 3D battle film. No AI calls.
+
+    python render.py zama                     every scene, 1920x1080
+    python render.py zama --scenes 0,1,16     some scenes
+    python render.py zama --short zama_elephants     a native vertical Short, 1080x1920
+    python render.py zama --still 16:4.5      one picture (scene 16, 4.5 s in)
+
+A headless Chrome or Edge draws the frames on the graphics card and posts them to this script, which feeds ffmpeg.
+Finished scenes are kept with a fingerprint of everything that went into them, so after a shutdown the next run
+carries on where it stopped.
+"""
+import argparse
+import hashlib
+import importlib
+import json
+import os
+import queue
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import threading
+import time
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import atlas_layers  # noqa: E402
+import casting  # noqa: E402
+import voice  # noqa: E402
+
+FPS = 30
+CHAPTER_S, PAD_S = 3.8, 0.45
+BUILD = Path(os.environ.get("CINE_BUILD", HERE / "build"))
+TYPES = {".html": "text/html", ".js": "text/javascript", ".woff2": "font/woff2", ".json": "application/json", ".png": "image/png", ".bin": "application/octet-stream"}
+
+
+# ------------------------------------------------------------------ episode -> job
+def css(c):
+    return "#%02x%02x%02x" % tuple(min(255, int(v * 1.25 + 18)) for v in c)
+
+
+def crescent(state, n=11):
+    """The old diagram drew Cannae's Gallic crescent from two numbers; give each of its companies a block of its own."""
+    s = {k: v for k, v in state.items() if k not in ("cres", "bulge")}
+    if "cres" in state:
+        cy, alpha, bulge = state["cres"][1], state["cres"][4], state["bulge"][0]
+        for k in range(n):
+            u = k / (n - 1)
+            s[f"cres{k}"] = (700 + u * 520, cy - bulge * (1 - (2 * u - 1) ** 2), 50, 74, alpha)
+        if "han" in s:
+            s["han"] = (960, cy - bulge + 75, 0, 0, s["han"][4])
+    return s
+
+
+def battle_job(ep_name, battle):
+    cast = casting.CAST.get(ep_name) or casting.default_cast(battle)
+    phases, order = {}, cast["order"]
+    for name, (a, b, arrows, caps) in battle["phases"].items():
+        hint = cast["scenes"].get(name, {})
+        upto = order.index(hint["after"]) + 1 if "after" in hint else order.index(name) if name in order else 0
+        phases[name] = dict(a=crescent(a), b=crescent(b), arrows=arrows, history=order[:upto], **{k: hint[k] for k in ("exit", "flows", "paths") if k in hint})
+    colors = dict(battle["colors"])
+    labels = {k: v for k, v in {**battle["labels"], **cast.get("labels", {})}.items() if v}
+    units = cast["units"]
+    looks = {n: dict(casting.LOOKS[n], tag=css(next(colors[k] for k, u in units.items() if u == n and k in colors)) if any(u == n and k in colors for k, u in units.items()) else None) for n in set(units.values())}
+    tags = {k: css(colors.get(k, (214, 178, 98))) for k in units}
+    return dict(phases=phases, units=units, looks=looks, labels=labels, tags=tags, alias=cast["alias"], leaders=cast["leaders"],
+                sides={k: 0 if k in cast["north"] else 1 for k in units}, ground=cast.get("ground", "dry"), hills=cast.get("hills", 1), seed=cast.get("seed", 1),
+                river=battle.get("river"))
+
+
+def words_of(cues, per=3):
+    """Spoken words in groups of up to three, timed by length inside each sentence (the voice gives sentence times)."""
+    groups = []
+    for b, e, text in cues:
+        ws = text.split()
+        weight = [len(re.sub(r"\W", "", w)) + 1.6 + (2.4 if w[-1] in ",;:" else 0) for w in ws]
+        t, total, timed = b, sum(weight), []
+        for w, k in zip(ws, weight):
+            dt = (e - b) * k / total
+            timed.append(dict(s=w, t0=round(t, 3), t1=round(t + dt, 3)))
+            t += dt
+        i = 0
+        while i < len(timed):
+            g = [timed[i]]
+            i += 1
+            while i < len(timed) and len(g) < per and g[-1]["s"][-1] not in ",.;:?!" and len(" ".join(x["s"] for x in g + [timed[i]])) <= 17:
+                g.append(timed[i])
+                i += 1
+            groups.append(dict(t0=g[0]["t0"], t1=g[-1]["t1"], w=g))
+    return groups
+
+
+def scenes_for(episode, cast, lead=0.15):
+    """One scene per narration segment. Scene length = its narration, as in the old engine, so the sound timeline is unchanged."""
+    out, first_battle = [], True
+    moods = cast["scenes"]
+    for i, (vis, text) in enumerate(episode.SEGMENTS):
+        kind = vis[0]
+        dur = CHAPTER_S if kind == "chapter" else voice.duration(text) + PAD_S
+        cues = [[b + lead, e + lead, s] for b, e, s in voice.spans(text)] if text else []
+        s = dict(index=i, kind=kind, dur=round(dur * FPS) / FPS, cues=cues, clock=i * 40.0)
+        if kind == "battle":
+            s.update(phase=vis[1], mood=moods.get(vis[1], {}).get("mood", "day"), caps=episode.BATTLE["phases"][vis[1]][3], first=first_battle)
+            first_battle = False
+        elif kind == "map":
+            s.update(atlas_layers.scene(vis, cues, s["dur"], episode))
+        elif kind == "chapter":
+            num, _, name = vis[1].partition(": ")
+            s.update(num=num, name=name, phase=cast.get("quote") or cast["order"][0], mood="dawn", fadeIn=True, fadeOut=True)
+        elif kind == "quote":
+            s.update(text=vis[1].strip("\u201c\u201d"), source=vis[2], phase=cast.get("quote") or cast["order"][0], mood="dawn", fadeIn=True, fadeOut=True)
+        out.append(s)
+    if out:
+        out[-1]["fadeOut"] = True
+    return out
+
+
+def shorts_of(ep_name, episode):
+    """Every vertical Short this battle can give: the episode's own ones first, then the extra cuts in casting.SHORTS."""
+    own = [dict(name=n, scenes=idx, hook=hook, title=hook) for n, idx, hook in episode.SHORTS]
+    return own + [dict(name=f"{ep_name}_{n}", scenes=idx, hook=hook, title=title) for n, idx, hook, title in casting.SHORTS.get(ep_name, [])]
+
+
+def make_job(ep_name, quality="film", size=(1920, 1080), short=None, extra=None):
+    episode = importlib.import_module(f"episodes.{ep_name}")
+    cast = casting.CAST.get(ep_name) or casting.default_cast(episode.BATTLE)
+    scenes = scenes_for(episode, cast)
+    if short:
+        idx, hook = next((s["scenes"], s["hook"]) for s in shorts_of(ep_name, episode) if s["name"] == short)
+        scenes = [scenes[i] for i in idx]
+        t = 0.0
+        for k, s in enumerate(scenes):
+            s.update(words=words_of(s["cues"]), hook=hook if k == 0 else "", hookEnd=5.0, fadeIn=False, fadeOut=False, first=k == 0)
+            t += s["dur"]
+        scenes[-1]["end"] = ["Emperors at War", "Full battle on the channel"]
+        scenes[-1]["dur"] = round((scenes[-1]["dur"] + 1.6) * FPS) / FPS
+    return dict(w=size[0], h=size[1], fps=FPS, quality=quality, q=extra or {}, battle=battle_job(ep_name, episode.BATTLE), scenes=scenes,
+                tokens={n: casting.LOOKS[n] for n in atlas_layers.TOKENS.values()})
+
+
+# ------------------------------------------------------------------ browser
+def browser_path():
+    env = os.environ.get("CINE_BROWSER")
+    pf = [os.environ.get(k, "") for k in ("PROGRAMFILES", "PROGRAMFILES(X86)", "LOCALAPPDATA")]
+    spots = [env] + [str(Path(p) / sub) for p in pf if p for sub in (r"Google\Chrome\Application\chrome.exe", r"Microsoft\Edge\Application\msedge.exe")]
+    spots += [shutil.which(n) for n in ("google-chrome", "chromium", "chromium-browser")] + ["/opt/pw-browsers/chromium"]
+    found = next((s for s in spots if s and Path(s).is_file()), None)
+    if not found:
+        raise RuntimeError("No Chrome or Edge found. Set CINE_BROWSER to the browser's path.")
+    return found
+
+
+class Farm:
+    """Serves the engine to one browser and hands it frames to draw; frames come back in order through `frame`."""
+
+    def __init__(self, job, atlas_dir):
+        self.job, self.atlas_dir = json.dumps(job).encode(), Path(atlas_dir)
+        self.want, self.got, self.dead = queue.Queue(), queue.Queue(maxsize=8), None
+        farm = self
+
+        class Handler(BaseHTTPRequestHandler):
+            protocol_version = "HTTP/1.1"
+
+            def log_message(self, *a):
+                pass
+
+            def reply(self, body, ctype="text/plain", code=200):
+                self.send_response(code)
+                self.send_header("Content-Type", ctype)
+                self.send_header("Content-Length", str(len(body)))
+                self.send_header("Cache-Control", "no-store")
+                self.end_headers()
+                self.wfile.write(body)
+
+            def do_GET(self):
+                path = self.path.split("?")[0]
+                if path == "/job.json":
+                    return self.reply(farm.job, "application/json")
+                if path == "/next":
+                    try:
+                        return self.reply(json.dumps(farm.want.get(timeout=20)).encode(), "application/json")
+                    except queue.Empty:
+                        return self.reply(b"[]", "application/json")
+                root = farm.atlas_dir if path.startswith("/atlas/") else HERE / "web"
+                f = (root / (path[7:] if path.startswith("/atlas/") else path.lstrip("/") or "index.html")).resolve()
+                if root.resolve() not in f.parents or not f.is_file():
+                    return self.reply(b"not found", code=404)
+                self.reply(f.read_bytes(), TYPES.get(f.suffix, "application/octet-stream"))
+
+            def do_POST(self):
+                body = self.rfile.read(int(self.headers["Content-Length"]))
+                if self.path == "/error":
+                    farm.dead = body.decode(errors="replace")
+                    farm.got.put(None)
+                elif self.path == "/log":
+                    print("  page:", body.decode(errors="replace"), flush=True)
+                else:
+                    farm.got.put(body)
+                self.reply(b"ok")
+
+        self.server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+        self.server.daemon_threads = True
+        self.server.handle_error = lambda *a: None if isinstance(sys.exc_info()[1], ConnectionError) else ThreadingHTTPServer.handle_error(self.server, *a)   # the browser hanging up is normal
+        threading.Thread(target=self.server.serve_forever, daemon=True).start()
+        self.profile = tempfile.mkdtemp(prefix="cine-")
+        soft = ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--no-sandbox"] if os.environ.get("CINE_SOFTWARE") else []
+        self.proc = subprocess.Popen([browser_path(), "--headless=new", f"--user-data-dir={self.profile}", "--no-first-run", "--no-default-browser-check", "--disable-extensions",
+                                      "--ignore-gpu-blocklist", "--force_high_performance_gpu", "--disable-background-timer-throttling", "--disable-renderer-backgrounding",
+                                      "--disable-gpu-watchdog", "--mute-audio", *soft, f"http://127.0.0.1:{self.server.server_port}/index.html?farm=1"],
+                                     stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+    def frame(self, timeout=600):
+        end = time.time() + timeout
+        while True:
+            try:
+                f = self.got.get(timeout=2)
+            except queue.Empty:
+                if self.proc.poll() is not None:
+                    raise RuntimeError(f"the browser closed (exit code {self.proc.returncode})") from None
+                if time.time() > end:
+                    raise RuntimeError(f"no frame for {timeout} s") from None
+                continue
+            if f is None:
+                raise RuntimeError("the page stopped: " + str(self.dead))
+            return f
+
+    def close(self):
+        self.proc.terminate()
+        try:
+            self.proc.wait(10)
+        except subprocess.TimeoutExpired:
+            self.proc.kill()
+            self.proc.wait()
+        self.server.shutdown()
+        shutil.rmtree(self.profile, ignore_errors=True)
+
+
+# ------------------------------------------------------------------ encode
+def has_nvenc():
+    r = subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "color=black:s=256x256:d=0.1", "-c:v", "h264_nvenc", "-f", "null", "-"], capture_output=True)
+    return r.returncode == 0
+
+
+def encoder(out, nvenc):
+    codec = ["-c:v", "h264_nvenc", "-preset", "p6", "-tune", "hq", "-rc", "vbr", "-cq", "19", "-b:v", "0", "-maxrate", "24M", "-bufsize", "48M"] if nvenc else \
+            ["-c:v", "libx264", "-preset", "medium", "-crf", "17"]
+    return subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "mjpeg", "-framerate", str(FPS), "-i", "-",
+                             "-vf", "scale=in_range=full:out_range=tv:out_color_matrix=bt709,format=yuv420p", *codec, "-profile:v", "high", "-g", "15",
+                             "-color_range", "tv", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-f", "mp4", str(out)], stdin=subprocess.PIPE)
+
+
+def engine_print():
+    h = hashlib.sha1()
+    for f in sorted((HERE / "web").glob("*.js")):
+        h.update(f.read_bytes())
+    return h.hexdigest()
+
+
+def fingerprint(job, k, engine):
+    part = {key: v for key, v in job.items() if key != "scenes"}
+    return hashlib.sha1(json.dumps([engine, part, job["scenes"][k]], sort_keys=True).encode()).hexdigest()
+
+
+def render(job, out_dir, only=None):
+    """Draw the scenes that are missing or out of date. Returns the scene files in order."""
+    out_dir.mkdir(parents=True, exist_ok=True)
+    engine = engine_print()
+    files = [out_dir / f"scene_{s['index']:02d}.mp4" for s in job["scenes"]]
+    todo = [k for k, f in enumerate(files) if (only is None or k in only)
+            and not (f.exists() and f.with_suffix(".id").exists() and f.with_suffix(".id").read_text() == fingerprint(job, k, engine))]
+    if not todo:
+        return files
+    counts = {k: round(job["scenes"][k]["dur"] * FPS) for k in todo}
+    farm, nvenc, t0, done = Farm(job, BUILD / "atlas"), has_nvenc(), time.time(), 0
+    try:
+        for k in todo:
+            for i in range(counts[k]):
+                farm.want.put([k, i])
+        farm.want.put(None)
+        for k in todo:
+            tmp = files[k].with_suffix(".part")
+            enc = encoder(tmp, nvenc)
+            try:
+                for _ in range(counts[k]):
+                    enc.stdin.write(farm.frame())
+            finally:
+                enc.stdin.close()
+                code = enc.wait()
+            if code:
+                raise RuntimeError(f"ffmpeg failed on scene {k}")
+            os.replace(tmp, files[k])
+            files[k].with_suffix(".id").write_text(fingerprint(job, k, engine))
+            done += counts[k]
+            print(f"scene {k} done, {done}/{sum(counts.values())} frames, {done / (time.time() - t0):.1f} a second", flush=True)
+    finally:
+        farm.close()
+    return files
+
+
+def stills(job, picks, out_dir):
+    out_dir.mkdir(parents=True, exist_ok=True)
+    farm = Farm(job, BUILD / "atlas")
+    try:
+        for k, sec in picks:
+            farm.want.put([k, min(round(sec * FPS), round(job["scenes"][k]["dur"] * FPS) - 1)])
+        farm.want.put(None)
+        for k, sec in picks:
+            t0, f = time.time(), out_dir / f"still_{k:02d}_{sec:g}.jpg"
+            f.write_bytes(farm.frame())
+            print(f, round(time.time() - t0, 1), "s", flush=True)
+    finally:
+        farm.close()
+    return [out_dir / f"still_{k:02d}_{sec:g}.jpg" for k, sec in picks]
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("episode")
+    ap.add_argument("--scenes")
+    ap.add_argument("--short")
+    ap.add_argument("--still", action="append", default=[], help="scene:seconds")
+    ap.add_argument("--quality", default="film", choices=("film", "draft"))
+    ap.add_argument("--sub", type=int, help="exposures per frame (motion blur)")
+    ap.add_argument("--scale", type=float, default=1.0)
+    a = ap.parse_args()
+    size = (1080, 1920) if a.short else (1920, 1080)
+    size = tuple(int(v * a.scale / 2) * 2 for v in size)
+    job = make_job(a.episode, a.quality, size, a.short, {"sub": a.sub} if a.sub else None)
+    out = BUILD / a.episode / (a.short or "scenes")
+    if a.still:
+        picks = [(int(s.split(":")[0]), float(s.split(":")[1])) for s in a.still]
+        return stills(job, picks, BUILD / a.episode / "stills")
+    render(job, out, {int(x) for x in a.scenes.split(",")} if a.scenes else None)
+
+
+if __name__ == "__main__":
+    main()

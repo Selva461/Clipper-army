@@ -1,0 +1,424 @@
+// Soldiers, horses and elephants: geometry built in code, animated in the vertex shader, drawn by the thousand.
+// Units are metres. Every figure stands on y=0 and faces +z; its left side (the shield side) is +x.
+import * as THREE from 'three';
+
+// ---------------------------------------------------------------- bones (one id per vertex)
+const B = { BODY: 0, HEAD: 1, THIGH_L: 2, THIGH_R: 3, SHIN_L: 4, SHIN_R: 5, ARM_L: 6, ARM_R: 7, CLOTH: 8,
+  // mounts
+  M_BODY: 9, M_HEAD: 10, FL: 11, FR: 12, BL: 13, BR: 14, FL2: 15, FR2: 16, BL2: 17, BR2: 18, TAIL: 19, TRUNK: 20, EARS: 21, FLAG: 22 };
+
+const m4 = new THREE.Matrix4(), q4 = new THREE.Quaternion(), e3 = new THREE.Euler();
+
+class Builder {
+  constructor() { this.pos = []; this.nor = []; this.col = []; this.mat = []; this.bone = []; }
+  add(geo, color, bone, { at = [0, 0, 0], rot = [0, 0, 0], scale = [1, 1, 1], metal = 0, rough = 0.85, tint = 0 } = {}) {
+    let g = geo.index ? geo.toNonIndexed() : geo.clone();
+    m4.compose(new THREE.Vector3(...at), q4.setFromEuler(e3.set(...rot)), new THREE.Vector3(...scale));
+    g.applyMatrix4(m4);
+    const c = new THREE.Color(color), p = g.attributes.position, n = g.attributes.normal;
+    for (let i = 0; i < p.count; i++) {
+      this.pos.push(p.getX(i), p.getY(i), p.getZ(i));
+      this.nor.push(n.getX(i), n.getY(i), n.getZ(i));
+      this.col.push(c.r, c.g, c.b);
+      this.mat.push(metal, rough, tint);
+      this.bone.push(bone);
+    }
+    return this;
+  }
+  build() {
+    const g = new THREE.InstancedBufferGeometry();
+    g.setAttribute('position', new THREE.Float32BufferAttribute(this.pos, 3));
+    g.setAttribute('normal', new THREE.Float32BufferAttribute(this.nor, 3));
+    g.setAttribute('color', new THREE.Float32BufferAttribute(this.col, 3));
+    g.setAttribute('aMat', new THREE.Float32BufferAttribute(this.mat, 3));
+    g.setAttribute('aBone', new THREE.Float32BufferAttribute(this.bone, 1));
+    return g;
+  }
+}
+
+const SEG = [14, 7, 4];           // radial detail per level (0 = close-up)
+const cap = (r, h, l) => new THREE.CapsuleGeometry(r, h, l === 0 ? 5 : l === 1 ? 2 : 1, SEG[l]);
+const cyl = (a, b, h, l, open = false) => new THREE.CylinderGeometry(a, b, h, SEG[l], 1, open);
+const sph = (r, l) => new THREE.SphereGeometry(r, SEG[l] + 2, l === 0 ? 10 : l === 1 ? 5 : 3);
+const box = (x, y, z) => new THREE.BoxGeometry(x, y, z);
+
+// a smooth body part: rings [x, y, z, half-width, half-depth] joined into one skin, following the path they describe
+function loft(rings, l, ends = true) {
+  const n = [14, 8, 4][l], R = l === 2 && rings.length > 4 ? rings.filter((_, i) => i % 2 === 0 || i === rings.length - 1) : rings, pts = [], idx = [], f = [];
+  const c = R.map(r => new THREE.Vector3(r[0], r[1], r[2]));
+  const list = ends ? [[...R[0].slice(0, 3), .001, .001], ...R, [...R[R.length - 1].slice(0, 3), .001, .001]] : R, m = list.length;
+  list.forEach((r, i) => {
+    const k = Math.min(c.length - 1, Math.max(0, ends ? i - 1 : i)), t = new THREE.Vector3().subVectors(c[Math.min(c.length - 1, k + 1)], c[Math.max(0, k - 1)]).normalize();
+    const side = new THREE.Vector3(1, 0, 0), up = new THREE.Vector3().crossVectors(t, side).normalize(); if (up.lengthSq() < .1) up.set(0, 0, 1); side.crossVectors(up, t).normalize();
+    for (let j = 0; j < n; j++) { const a = j / n * Math.PI * 2, x = Math.cos(a) * r[3], y = Math.sin(a) * r[4]; pts.push(r[0] + side.x * x + up.x * y, r[1] + side.y * x + up.y * y, r[2] + side.z * x + up.z * y); }
+  });
+  for (let i = 0; i < m - 1; i++) for (let j = 0; j < n; j++) { const a = i * n + j, b = i * n + (j + 1) % n, d = a + n, e = b + n; idx.push(a, b, d, b, e, d); }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pts, 3)); g.setIndex(idx); g.computeVertexNormals();
+  // make sure the skin faces outwards whatever way the path ran
+  const p = g.attributes.position, nn = g.attributes.normal, q = Math.floor(m / 2) * n, mid = c[Math.min(c.length - 1, Math.max(0, Math.floor(m / 2) - (ends ? 1 : 0)))];
+  if ((p.getX(q) - mid.x) * nn.getX(q) + (p.getY(q) - mid.y) * nn.getY(q) + (p.getZ(q) - mid.z) * nn.getZ(q) < 0) { for (let i = 0; i < idx.length; i += 3) [idx[i], idx[i + 1]] = [idx[i + 1], idx[i]]; g.setIndex(idx); g.computeVertexNormals(); }
+  return g;
+}
+
+// a curved shield face: ellipse or rectangle bent around the y axis, with thickness
+function shieldGeo(w, h, bend, l, oval) {
+  const nx = [12, 6, 2][l], ny = [14, 6, 2][l], verts = [], idx = [];
+  for (const side of [1, -1]) {
+    const base = verts.length / 3;
+    for (let j = 0; j <= ny; j++) for (let i = 0; i <= nx; i++) {
+      let u = i / nx * 2 - 1, v = j / ny * 2 - 1;
+      if (oval) { const k = Math.sqrt(Math.max(0, 1 - 0.5 * v * v)), m = Math.sqrt(Math.max(0, 1 - 0.5 * u * u)); [u, v] = [u * k, v * m]; }
+      verts.push(u * w / 2, v * h / 2, -bend * u * u + side * 0.012);
+    }
+    for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
+      const a = base + j * (nx + 1) + i, b = a + 1, c = a + nx + 1, d = c + 1;
+      side > 0 ? idx.push(a, b, c, b, d, c) : idx.push(a, c, b, b, c, d);
+    }
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(verts, 3)); g.setIndex(idx); g.computeVertexNormals();
+  return g;
+}
+
+// ---------------------------------------------------------------- people
+// look: skin, tunic, armor (mail|linen|scale|none), armorColor, legs, legColor, helmet, helmetColor, plume,
+//       shield {shape, color, trim}, weapon, cape, beard
+function human(b, k, l, { dy = 0, mounted = false, z0 = 0 } = {}) {
+  const o = (x, y, z) => [x, y + dy, z + z0], cl = l === 0, mid = l < 2;
+  const body = B.BODY, skin = k.skin, leg = k.legs === 'trousers' ? k.legColor : skin;
+  // legs
+  for (const s of [1, -1]) {
+    const th = s > 0 ? B.THIGH_L : B.THIGH_R, sh = s > 0 ? B.SHIN_L : B.SHIN_R;
+    if (mounted) {
+      b.add(cap(0.085, 0.3, l), leg, body, { at: o(0.27 * s, 0.82, 0.12), rot: [-1.0, 0, 0.62 * s], tint: 0 });
+      b.add(cap(0.06, 0.32, l), k.legs === 'trousers' ? leg : skin, body, { at: o(0.36 * s, 0.5, 0.2), rot: [0.18, 0, 0.05 * s] });
+      if (mid) b.add(box(0.09, 0.07, 0.24), k.boots || '#4a3020', body, { at: o(0.36 * s, 0.29, 0.26) });
+      continue;
+    }
+    b.add(loft([[0, .96, 0, .1, .1], [0, .86, .004, .098, .105], [0, .72, .008, .082, .088], [0, .56, .008, .064, .068], [0, .49, .012, .062, .068]], l), leg, th, { at: o(0.1 * s, 0, 0) });
+    b.add(loft([[0, .53, .012, .058, .064], [0, .45, 0, .058, .062], [0, .35, -.014, .062, .07], [0, .22, -.006, .047, .05], [0, .1, 0, .036, .04], [0, .04, 0, .04, .046]], l), leg, sh, { at: o(0.1 * s, 0, 0) });
+    if (mid) {
+      if (k.greaves) b.add(cyl(0.078, 0.062, 0.34, l), k.greaves, sh, { at: o(0.1 * s, 0.31, 0.012), metal: 0.9, rough: 0.35 });
+      b.add(box(0.095, 0.07, 0.25), k.boots || '#4a3020', sh, { at: o(0.1 * s, 0.037, 0.04) });
+    }
+  }
+  // tunic skirt, torso
+  b.add(cyl(0.165, 0.255, 0.36, l, false), k.tunic, body, { at: o(0, 0.86, 0), scale: [1, 1, 0.82], tint: 1 });
+  const armor = k.armor && k.armor !== 'none';
+  const ac = armor ? k.armorColor : k.tunic, am = k.armor === 'mail' || k.armor === 'scale' ? 0.75 : 0;
+  b.add(loft([[0, .93, 0, .185, .14], [0, 1.03, .004, .172, .132], [0, 1.15, .012, .192, .148], [0, 1.28, .014, .216, .16], [0, 1.38, 0, .222, .14], [0, 1.45, -.006, .15, .1], [0, 1.5, -.004, .075, .075]], l), ac, body, { at: o(0, 0, 0), metal: am, rough: am ? 0.5 : 0.85, tint: armor ? 0 : 1 });
+  if (armor && mid) {
+    b.add(cyl(0.205, 0.235, 0.2, l, true), ac, body, { at: o(0, 0.95, 0), scale: [1, 1, 0.84], metal: am, rough: am ? 0.5 : 0.85 });
+    b.add(new THREE.TorusGeometry(0.2, 0.022, 5, SEG[l] + 4), '#3d2414', body, { at: o(0, 1.03, 0), rot: [Math.PI / 2, 0, 0], scale: [1.02, 0.84, 1] });
+    if (cl) {
+      b.add(sph(0.032, 1), '#b98a3a', body, { at: o(0, 1.03, 0.175), metal: 0.9, rough: 0.3 });
+      for (const s of [1, -1]) b.add(box(0.1, 0.03, 0.2), k.trim || ac, body, { at: o(0.15 * s, 1.43, 0), rot: [0, 0, -0.35 * s], metal: am, rough: 0.5 });
+    }
+  }
+  // neck, head
+  b.add(cyl(0.06, 0.07, 0.12, l), skin, body, { at: o(0, 1.5, 0) });
+  const H = B.HEAD, hy = 1.66;
+  b.add(sph(0.118, l), skin, H, { at: o(0, hy, 0.005), scale: [0.92, 1.12, 1] });
+  if (cl) {
+    b.add(box(0.026, 0.05, 0.035), skin, H, { at: o(0, hy - 0.012, 0.122), rot: [-0.25, 0, 0] });
+    for (const s of [1, -1]) {
+      b.add(sph(0.0135, 1), '#1a120c', H, { at: o(0.043 * s, hy + 0.02, 0.104) });
+      b.add(box(0.045, 0.011, 0.012), k.beard || '#3a2616', H, { at: o(0.043 * s, hy + 0.05, 0.108), rot: [0, 0.25 * s, 0.1 * s] });
+      b.add(sph(0.024, 1), skin, H, { at: o(0.11 * s, hy, 0), scale: [0.5, 1.1, 0.8] });
+    }
+    b.add(box(0.05, 0.01, 0.012), '#8a4a3a', H, { at: o(0, hy - 0.055, 0.108) });
+  }
+  if (k.beard && mid) b.add(sph(0.085, l), k.beard, H, { at: o(0, hy - 0.075, 0.045), scale: [0.95, 0.75, 0.8] });
+  const hc = k.helmetColor || '#c08a3e', hm = { metal: 0.95, rough: 0.28 };
+  if (k.helmet === 'monte' || k.helmet === 'thracian') {
+    b.add(new THREE.SphereGeometry(0.142, SEG[l] + 2, l ? 4 : 9, 0, Math.PI * 2, 0, Math.PI * 0.52), hc, H, { at: o(0, hy + 0.035, -0.004), scale: [0.95, 1.2, 1.06], ...hm });
+    if (mid) {
+      b.add(cyl(0.02, 0.03, 0.05, 1), hc, H, { at: o(0, hy + 0.215, 0), ...hm });
+      b.add(new THREE.TorusGeometry(0.14, 0.012, 4, SEG[l] + 4), hc, H, { at: o(0, hy + 0.035, 0), rot: [Math.PI / 2, 0, 0], scale: [0.95, 1.08, 1], ...hm });
+      b.add(box(0.2, 0.012, 0.09), hc, H, { at: o(0, hy + 0.0, -0.15), rot: [0.45, 0, 0], ...hm });
+      for (const s of [1, -1]) b.add(box(0.014, 0.13, 0.085), hc, H, { at: o(0.112 * s, hy - 0.045, 0.045), rot: [0, 0.28 * s, 0], ...hm });
+    }
+    if (k.plume && k.helmet === 'monte') for (const s of l === 2 ? [0] : [-1, 0, 1])
+      b.add(new THREE.ConeGeometry(l === 2 ? 0.05 : 0.026, 0.34, 4), k.plume, H, { at: o(0.055 * s, hy + 0.37, -0.02), rot: [-0.08, 0, -0.2 * s], tint: 0 });
+    if (k.plume && k.helmet === 'thracian') b.add(new THREE.TorusGeometry(0.155, 0.035, l === 2 ? 3 : 6, l === 2 ? 5 : 14, Math.PI * 1.05), k.plume, H, { at: o(0, hy + 0.08, -0.02), rot: [0, Math.PI / 2, 0], scale: [1.1, 1.15, 0.8] });
+  } else if (k.helmet === 'conic') {
+    b.add(new THREE.ConeGeometry(0.142, 0.3, SEG[l] + 2), hc, H, { at: o(0, hy + 0.17, 0), ...hm });
+    if (mid) b.add(cyl(0.146, 0.146, 0.035, l), hc, H, { at: o(0, hy + 0.035, 0), ...hm });
+  } else if (k.helmet === 'cap') {      // soft felt cap or hood with neck flaps (Persian tiara)
+    b.add(sph(0.142, l), k.helmetColor, H, { at: o(0, hy + 0.07, -0.02), scale: [0.98, 1.05, 1.05], tint: 1 });
+    if (mid) { b.add(sph(0.07, l), k.helmetColor, H, { at: o(0, hy + 0.2, 0.03), tint: 1 }); b.add(box(0.21, 0.24, 0.07), k.helmetColor, H, { at: o(0, hy - 0.06, -0.1), tint: 1 }); }
+  } else {
+    b.add(sph(0.127, l), k.hair || '#2a1a10', H, { at: o(0, hy + 0.035, -0.022), scale: [0.96, 1.06, 1] });
+    if (k.crown) b.add(new THREE.TorusGeometry(0.128, 0.014, 5, 16), '#e2b84a', H, { at: o(0, hy + 0.07, 0), rot: [Math.PI / 2 - 0.12, 0, 0], ...hm });
+  }
+  // arms: left holds the shield forward, right holds the weapon
+  const AL = B.ARM_L, AR = B.ARM_R;
+  for (const [s, bone] of [[1, AL], [-1, AR]]) {
+    b.add(loft([[.215 * s, 1.44, 0, .07, .075], [.25 * s, 1.36, .008, .074, .08], [.262 * s, 1.24, .03, .056, .062], [.266 * s, 1.14, .055, .05, .054]], l), k.sleeves || armor ? k.tunic : skin, bone, { at: o(0, 0, 0), tint: k.sleeves || armor ? 1 : 0 });
+    b.add(cap(0.044, 0.22, l), k.sleeves ? k.tunic : skin, bone, { at: o(0.265 * s, 1.13, 0.16), rot: [-1.25, 0, 0], tint: k.sleeves ? 1 : 0 });
+    if (mid) b.add(sph(0.05, l), skin, bone, { at: o(0.265 * s, 1.09, 0.3) });
+  }
+  const sd = k.shield;
+  if (sd) {
+    const sz = 0.37, sx = 0.2;
+    const dims = { oval: [0.68, 1.16, 0.12], round: [0.86, 0.86, 0.07], small: [0.58, 0.58, 0.04], wicker: [0.72, 1.2, 0.03] }[sd.shape];
+    const sy = sd.shape === 'oval' || sd.shape === 'wicker' ? 1.0 : 1.14, isRect = sd.shape === 'wicker';
+    b.add(shieldGeo(dims[0], dims[1], dims[2], l, !isRect), sd.trim, AL, { at: o(sx, sy, sz), rough: 0.6, tint: 0 });
+    b.add(shieldGeo(dims[0] * 0.9, dims[1] * 0.92, dims[2] * 0.82, l, !isRect), sd.color, AL, { at: o(sx, sy, sz + 0.014), rough: 0.55, tint: 1 });
+    if (mid) {
+      if (sd.shape === 'oval') {
+        b.add(cap(0.032, dims[1] * 0.62, 1), sd.trim, AL, { at: o(sx, sy, sz + 0.03), rough: 0.6 });
+        b.add(sph(0.1, l), '#b7b2a6', AL, { at: o(sx, sy, sz + 0.03), scale: [1.15, 0.85, 0.65], metal: 0.95, rough: 0.3 });
+      } else if (!isRect) {
+        b.add(sph(0.085, l), sd.boss || '#c9a04a', AL, { at: o(sx, sy, sz + 0.03), scale: [1, 1, 0.6], metal: 0.95, rough: 0.3 });
+        if (cl) for (let i = 0; i < 8; i++) { const a = i / 8 * Math.PI * 2; b.add(box(0.035, 0.2, 0.012), sd.trim, AL, { at: o(sx + Math.sin(a) * 0.2, sy + Math.cos(a) * 0.2, sz + 0.018), rot: [0, 0, -a] }); }
+      } else for (let i = -3; i <= 3; i++) b.add(box(dims[0] * 0.9, 0.018, 0.02), sd.trim, AL, { at: o(sx, sy + i * 0.15, sz + 0.025) });
+    }
+  }
+  const hx = -0.265, hyW = 1.09, hz = 0.3, wood = '#6a4a2a', steel = { metal: 0.95, rough: 0.25 };
+  const pole = (len, up) => { // spear held upright-ish; the shader levels it through the arm bone
+    b.add(cyl(0.017, 0.019, len, l === 0 ? 1 : 2), wood, AR, { at: o(hx, hyW + up, hz), rot: [0, 0, 0] });
+    b.add(new THREE.ConeGeometry(l === 2 ? 0.045 : 0.035, 0.24, 4), '#cfd3d6', AR, { at: o(hx, hyW + up + len / 2 + 0.1, hz), ...steel });
+  };
+  if (k.weapon === 'spear') pole(2.3, 0.35);
+  if (k.weapon === 'sarissa') pole(5.4, 1.75);
+  if (k.weapon === 'javelin') { pole(1.6, 0.3); if (mid) b.add(cyl(0.013, 0.013, 1.5, 2), wood, AL, { at: o(0.3, 1.2, 0.26), rot: [0.1, 0, 0.12] }); }
+  if (k.weapon === 'sword') {
+    b.add(box(0.045, 0.6, 0.012), '#d9dde0', AR, { at: o(hx, hyW + 0.36, hz + 0.02), rot: [0.15, 0, 0], ...steel });
+    if (mid) { b.add(box(0.12, 0.025, 0.04), '#b98a3a', AR, { at: o(hx, hyW + 0.06, hz), metal: 0.9, rough: 0.3 }); b.add(sph(0.026, 1), '#b98a3a', AR, { at: o(hx, hyW - 0.09, hz), metal: 0.9, rough: 0.3 }); }
+  }
+  if (k.weapon === 'standard') {        // standard bearer: tall pole with a cloth flag
+    b.add(cyl(0.024, 0.026, 3.7, 1), wood, AR, { at: o(hx, 1.95, hz) });
+    b.add(box(1.0, 0.05, 0.05), '#c9a04a', AR, { at: o(hx, 3.45, hz), ...steel });
+    const f = new THREE.PlaneGeometry(0.95, 1.15, 6, 8); f.translate(0, -0.6, 0);
+    b.add(f, k.flag, B.FLAG, { at: o(hx, 3.44, hz + 0.05), rough: 0.9 });
+    b.add(f, k.flag, B.FLAG, { at: o(hx, 3.44, hz + 0.045), rot: [0, Math.PI, 0], rough: 0.9 });
+    const e = new THREE.CircleGeometry(0.24, 18); e.translate(0, -0.55, 0);
+    b.add(e, k.flagMark || '#e2b84a', B.FLAG, { at: o(hx, 3.44, hz + 0.056), rough: 0.6 });
+    b.add(e, k.flagMark || '#e2b84a', B.FLAG, { at: o(hx, 3.44, hz + 0.038), rot: [0, Math.PI, 0], rough: 0.6 });
+    b.add(sph(0.09, 1), '#e2b84a', AR, { at: o(hx, 3.88, hz), scale: [1, 1.3, 1], ...steel });
+  }
+  if (k.cape && mid) {
+    const c = new THREE.PlaneGeometry(0.52, 1.05, 5, 8); c.translate(0, -0.52, 0);
+    b.add(c, k.cape, B.CLOTH, { at: o(0, 1.46, -0.185), rot: [0.12, Math.PI, 0] });
+    b.add(c, k.cape, B.CLOTH, { at: o(0, 1.46, -0.175), rot: [-0.12, 0, 0] });
+  }
+}
+
+// ---------------------------------------------------------------- mounts
+function horse(b, k, l) {
+  const c = k.coat, dark = k.mane || '#1e1510', M = B.M_BODY, HD = B.M_HEAD, mid = l < 2;
+  const r = { rough: 0.55, tint: 1 };
+  b.add(loft([[0, 1.2, -.98, .1, .14], [0, 1.2, -.9, .2, .25], [0, 1.17, -.7, .285, .34], [0, 1.13, -.42, .29, .33], [0, 1.09, -.1, .295, .315], [0, 1.1, .2, .29, .325], [0, 1.15, .46, .255, .35], [0, 1.22, .66, .19, .28], [0, 1.27, .78, .1, .17]], l), c, M, r);
+  b.add(loft([[0, 1.2, .5, .17, .3], [0, 1.38, .68, .15, .25], [0, 1.56, .82, .115, .19], [0, 1.74, .94, .092, .15], [0, 1.86, 1.02, .085, .12], [0, 1.92, 1.06, .06, .07]], l), c, HD, r);
+  b.add(loft([[0, 1.93, .98, .07, .07], [0, 1.9, 1.06, .098, .125], [0, 1.83, 1.17, .092, .122], [0, 1.74, 1.29, .068, .088], [0, 1.66, 1.39, .056, .066], [0, 1.61, 1.45, .05, .05]], l), c, HD, r);
+  if (mid) {
+    b.add(sph(0.06, l), dark, HD, { at: [0, 1.625, 1.435] });
+    for (const s of [1, -1]) {
+      b.add(new THREE.ConeGeometry(0.036, 0.13, 5), c, HD, { at: [0.052 * s, 2.03, 1.0], rot: [-0.15, 0, -0.18 * s], tint: 1 });
+      if (l === 0) b.add(sph(0.021, 1), '#0c0806', HD, { at: [0.09 * s, 1.88, 1.13] });
+    }
+    b.add(loft([[0, 1.45, .43, .02, .06], [0, 1.62, .6, .03, .1], [0, 1.8, .76, .03, .1], [0, 1.95, .9, .028, .08], [0, 2.0, 1.02, .02, .04]], l), dark, HD);
+    b.add(loft([[0, 1.36, -.93, .03, .04], [0, 1.26, -1.05, .05, .055], [0, 1.02, -1.12, .07, .075], [0, .74, -1.14, .055, .06], [0, .55, -1.14, .015, .02]], l), dark, B.TAIL);
+    const sc = new THREE.CylinderGeometry(.315, .315, .66, l ? 10 : 18, 1, true, -1.45, 2.9); sc.rotateX(-Math.PI / 2); sc.scale(1.0, 1.06, 1);
+    b.add(sc, k.cloth || '#7a2a22', M, { at: [0, 1.115, -.02] });
+    if (l === 0) b.add(new THREE.TorusGeometry(0.115, 0.012, 4, 14), '#4a2c16', HD, { at: [0, 1.79, 1.2], rot: [0.5, 0, 0] });
+  }
+  for (const [x, z, up, lo] of [[0.17, 0.45, B.FL, B.FL2], [-0.17, 0.45, B.FR, B.FR2], [0.18, -0.6, B.BL, B.BL2], [-0.18, -0.6, B.BR, B.BR2]]) {
+    const hind = z < 0;
+    b.add(loft(hind ? [[0, 1.22, .02, .13, .2], [0, 1.02, .02, .125, .19], [0, .82, 0, .088, .13], [0, .64, -.05, .058, .08], [0, .54, -.07, .05, .06]] : [[0, 1.2, 0, .11, .15], [0, 1.0, 0, .095, .13], [0, .78, .01, .068, .09], [0, .6, .015, .056, .062], [0, .53, .01, .05, .056]], l), c, up, { at: [x, 0, z], ...r });
+    b.add(loft(hind ? [[0, .6, -.07, .052, .065], [0, .5, -.07, .046, .056], [0, .3, -.05, .034, .038], [0, .14, -.03, .042, .045], [0, .06, .01, .046, .055]] : [[0, .58, .01, .052, .058], [0, .48, .005, .043, .046], [0, .28, 0, .034, .036], [0, .14, .005, .042, .044], [0, .06, .025, .046, .055]], l), c, lo, { at: [x, 0, z], ...r });
+    if (mid) b.add(cyl(0.055, 0.075, 0.1, l), '#1a1410', lo, { at: [x, 0.05, z + 0.01] });
+  }
+}
+
+function elephant(b, k, l) {
+  const c = k.coat || '#6f6a66', c2 = '#5d5854', M = B.M_BODY, HD = B.M_HEAD, mid = l < 2, r = { rough: 0.92, tint: 1 };
+  b.add(loft([[0, 1.9, -1.72, .2, .3], [0, 1.95, -1.58, .48, .62], [0, 1.92, -1.2, .7, .86], [0, 1.88, -.7, .8, .93], [0, 1.88, -.1, .83, .95], [0, 1.96, .45, .76, .9], [0, 2.1, .9, .6, .74], [0, 2.22, 1.2, .42, .52]], l), c, M, r);
+  b.add(loft([[0, 2.28, .85, .4, .46], [0, 2.42, 1.15, .46, .54], [0, 2.52, 1.45, .45, .52], [0, 2.46, 1.72, .34, .42], [0, 2.32, 1.9, .23, .27]], l), c, HD, r);
+  for (const s of [1, -1]) b.add(sph(0.24, l), c, HD, { at: [.15 * s, 2.86, 1.36], scale: [.95, .8, 1], ...r });
+  if (mid) for (const s of [1, -1]) {
+    b.add(sph(0.62, l), c2, B.EARS, { at: [0.72 * s, 2.34, 1.16], scale: [0.86, 1.0, 0.12], rot: [0, 0.55 * s, 0.1 * s], ...r });
+    b.add(new THREE.TorusGeometry(0.62, 0.055, 6, l ? 6 : 12, 1.15), '#efe6cf', HD, { at: [0.26 * s, 2.55, 1.62], rot: [0, -Math.PI / 2 - 0.12 * s, Math.PI * 1.12], scale: [1, 1, 1], rough: 0.35 });
+    if (l === 0) b.add(sph(0.045, 1), '#120c08', HD, { at: [0.4 * s, 2.55, 1.72] });
+  }
+  const T = [5, 3, 1][l] + 2;
+  for (let i = 0; i < T; i++) {       // trunk segments; the shader swings them, more toward the tip
+    const u = i / T, u2 = (i + 1) / T, r0 = 0.21 - 0.13 * u, r1 = 0.21 - 0.13 * u2, h = 1.75 / T;
+    b.add(cyl(r0, r1, h * 1.12, l), c, B.TRUNK, { at: [0, 2.28 - 1.75 * (u + u2) / 2, 1.86 + 0.12 * Math.sin(u * 3)], ...r });
+  }
+  for (const [x, z, up, lo] of [[0.46, 0.72, B.FL, B.FL2], [-0.46, 0.72, B.FR, B.FR2], [0.46, -0.98, B.BL, B.BL2], [-0.46, -0.98, B.BR, B.BR2]]) {
+    b.add(cyl(0.33, 0.24, 0.85, l), c, up, { at: [x, 1.1, z], ...r });
+    b.add(cyl(0.235, 0.27, 0.75, l), c, lo, { at: [x, 0.37, z], ...r });
+    if (l === 0) for (let i = -1; i <= 1; i++) b.add(sph(0.065, 1), '#b8ac98', lo, { at: [x + i * 0.12, 0.07, z + 0.23] });
+  }
+  if (mid) {
+    b.add(cap(0.05, 0.9, l), c2, B.TAIL, { at: [0, 1.55, -1.62], rot: [0.15, 0, 0] });
+    b.add(new THREE.SphereGeometry(1.03, SEG[l] + 4, 6, 0, Math.PI * 2, 0, Math.PI * 0.42), k.cloth || '#28407e', M, { at: [0, 1.97, -0.2], scale: [0.82, 0.87, 0.92], tint: 0 });
+    b.add(new THREE.TorusGeometry(0.98, 0.045, 5, 22), k.clothTrim || '#d6a94a', M, { at: [0, 2.2, -0.2], rot: [Math.PI / 2, 0, 0], scale: [0.79, 0.9, 1], metal: 0.6, rough: 0.4 });
+  }
+}
+
+function chariot(b, k, l) {
+  const w = '#6b4423';
+  b.add(box(1.1, 0.08, 1.0), w, B.M_BODY, { at: [0, 0.72, -2.1] });
+  b.add(box(1.1, 0.75, 0.07), k.cloth || '#6a2f7a', B.M_BODY, { at: [0, 1.1, -1.6] });
+  for (const s of [1, -1]) {
+    b.add(box(0.06, 0.62, 0.95), k.cloth || '#6a2f7a', B.M_BODY, { at: [0.55 * s, 1.04, -2.08] });
+    b.add(new THREE.TorusGeometry(0.62, 0.05, 5, [20, 12, 8][l]), '#3b2614', B.M_BODY, { at: [0.72 * s, 0.66, -2.1], rot: [0, Math.PI / 2, 0] });
+    if (l < 2) for (let i = 0; i < 4; i++) b.add(box(0.03, 1.2, 0.04), w, B.M_BODY, { at: [0.72 * s, 0.66, -2.1], rot: [i * Math.PI / 4, 0, 0] });
+    b.add(new THREE.ConeGeometry(0.06, 1.0, 4), '#d3d8da', B.M_BODY, { at: [1.28 * s, 0.66, -2.1], rot: [0, 0, -Math.PI / 2 * s], metal: 0.95, rough: 0.2 });
+  }
+  b.add(cyl(0.035, 0.035, 2.4, 1), w, B.M_BODY, { at: [0, 0.9, -0.5], rot: [Math.PI / 2, 0, 0] });
+}
+
+export function figure(look, level) {
+  const b = new Builder();
+  if (look.mount === 'horse') { horse(b, look, level); human(b, look, level, { dy: 0.62, mounted: true, z0: -0.04 }); }
+  else if (look.mount === 'elephant') { elephant(b, look, level); human(b, look, level, { dy: 2.0, mounted: true, z0: 0.72 }); }
+  else if (look.mount === 'chariot') {
+    chariot(b, look, level);
+    const side = new Builder(); horse(side, look, level);
+    for (const dx of [-0.42, 0.42]) for (let i = 0; i < side.bone.length; i++) {
+      b.pos.push(side.pos[i * 3] + dx, side.pos[i * 3 + 1], side.pos[i * 3 + 2] + 0.35);
+      b.nor.push(side.nor[i * 3], side.nor[i * 3 + 1], side.nor[i * 3 + 2]);
+      b.col.push(side.col[i * 3], side.col[i * 3 + 1], side.col[i * 3 + 2]);
+      b.mat.push(side.mat[i * 3], side.mat[i * 3 + 1], side.mat[i * 3 + 2]); b.bone.push(side.bone[i]);
+    }
+    human(b, look, level, { dy: 0.76, z0: -2.1 });
+  } else human(b, look, level);
+  return b.build();
+}
+
+// ---------------------------------------------------------------- vertex animation
+// iPos: x, y, z, heading · iAct: gait phase, gait amount 0..1.6 (1 = march, above = run), fight 0..1, fall 0..1
+// iVar: random, colour shift, scale, weapon lowered 0..1
+const PIVOTS = {
+  foot: { hip: 0.92, knee: 0.5, sh: 1.4, neck: 1.52, dy: 0, kind: 0 },
+  horse: { hip: 1.05, knee: 0.56, sh: 1.4 + 0.62, neck: 1.52 + 0.62, dy: 0.62, kind: 1 },
+  elephant: { hip: 1.5, knee: 0.72, sh: 1.4 + 2.0, neck: 1.52 + 2.0, dy: 2.0, kind: 2 },
+  chariot: { hip: 1.05, knee: 0.56, sh: 1.4 + 0.76, neck: 1.52 + 0.76, dy: 0.76, kind: 3 },
+};
+const ANIM = /* glsl */`
+attribute vec4 iPos; attribute vec4 iAct; attribute vec4 iVar; attribute float aBone; attribute vec3 aMat;
+uniform float uTime, uHip, uKnee, uSh, uNeck, uKind, uWind;
+varying vec3 vMat; varying float vRand; varying float vShift; varying vec3 vP0;
+void rx(inout vec3 p, inout vec3 n, float py, float pz, float a){ float c=cos(a), s=sin(a);
+  p.yz -= vec2(py,pz); p.yz = vec2(c*p.y - s*p.z, s*p.y + c*p.z); p.yz += vec2(py,pz); n.yz = vec2(c*n.y - s*n.z, s*n.y + c*n.z); }
+void ry(inout vec3 p, inout vec3 n, float px, float pz, float a){ float c=cos(a), s=sin(a);
+  p.xz -= vec2(px,pz); p.xz = vec2(c*p.x + s*p.z, -s*p.x + c*p.z); p.xz += vec2(px,pz); n.xz = vec2(c*n.x + s*n.z, -s*n.x + c*n.z); }
+void rz(inout vec3 p, inout vec3 n, float py, float a){ float c=cos(a), s=sin(a);
+  p.y -= py; p.xy = vec2(c*p.x - s*p.y, s*p.x + c*p.y); p.y += py; n.xy = vec2(c*n.x - s*n.y, s*n.x + c*n.y); }
+bool is(float b){ return abs(aBone-b)<.5; }
+void animate(inout vec3 p, inout vec3 n){
+  float ph=iAct.x, w=min(iAct.y,1.), run=clamp(iAct.y-1.,0.,.6)/.6, ft=iAct.z, r=iVar.x, tt=uTime*(3.2+r*1.6)+r*40.;
+  float strike = ft*pow(max(0., sin(tt)), 3.);
+  float breathe = sin(uTime*1.7+r*20.)*.006*(1.-w);
+  bool rider = uKind>.5 && aBone<8.5; bool mount = aBone>8.5 && !is(22.);
+  if(uKind<.5 || uKind>2.5){
+    if(uKind<.5 || rider){
+      float A=(.52+.3*run)*w, K=(.75+.7*run)*w;
+      if(uKind<.5){
+        float sL=sin(ph), sR=-sL;
+        float kL=K*max(0.,cos(ph+.35))+.08*w, kR=K*max(0.,-cos(ph+.35))+.08*w;
+        float brace=.34*ft*(1.-w);
+        if(is(4.)) rx(p,n,uKnee,0.,kL); if(is(5.)) rx(p,n,uKnee,0.,kR+brace);
+        if(is(2.)||is(4.)) rx(p,n,uHip,0.,-A*sL-brace); if(is(3.)||is(5.)) rx(p,n,uHip,0.,-A*sR+brace);
+      }
+    }
+  }
+  // arms and weapons
+  if(aBone<8.5 || is(22.)){
+    float low = iVar.w;                       // spear levelled
+    if(is(7.)){ rx(p,n,uSh-.3,.3, low*1.45 + strike*.25); rx(p,n,uSh,0., .22*w*sin(ph)*(1.-low) - strike*.75 + ft*.18*sin(tt*.5)); p.z += strike*.28; }
+    if(is(6.)) rx(p,n,uSh,0., -.12*w*sin(ph) - ft*.12*sin(tt*.7+1.) );
+    if(is(1.)) ry(p,n,0.,0., (.25*sin(uTime*.6+r*30.)*(1.-w) + .12*ft*sin(tt)) );
+    if(is(8.)){ float d=clamp((uSh+.06-p.y)/1.05,0.,1.); p.z -= d*(.12+.34*w+.25*run) + d*.07*sin(uTime*5.+d*5.+r*20.); p.x += d*.04*sin(uTime*3.3+r*9.); }
+    if(is(22.)){ float d=clamp((3.45-p.y)/1.15,0.,1.); p.z -= d*(.18+.3*w)+d*.13*sin(uTime*4.2+d*4.+p.x*3.+r*9.); n.z += .5*cos(uTime*4.2+d*4.+p.x*3.); }
+    if(uKind<.5){ ry(p,n,0.,0., .09*w*sin(ph) + ft*.2*sin(tt)); rx(p,n,.9,0., (.05*w+.16*run) + ft*.12); }
+  }
+  // mounts
+  if(uKind>.5){
+    float big = uKind>1.5&&uKind<2.5 ? 1. : 0.;
+    float A = mix(.5+.35*run, .36, big)*w, K = mix(.9+.5*run,.45,big)*w;
+    float gal = run*(1.-big);
+    float pf = ph, o1 = mix(3.14, .7, gal), o2 = mix(1.57, 2.7, gal), o3 = mix(4.71, 3.3, gal);
+    float a=-1., kk=0.; float zz=big>.5?.72:.45, zb=big>.5?-.98:-.6;
+    if(is(11.)||is(15.)){a=pf;} if(is(12.)||is(16.)){a=pf+o1;} if(is(13.)||is(17.)){a=pf+o2;zz=zb;} if(is(14.)||is(18.)){a=pf+o3;zz=zb;}
+    if(aBone>10.5&&aBone<18.5){ kk=K*max(0.,cos(a+.3)); if(aBone>14.5) rx(p,n,uKnee,zz, zz<0.? kk*.9 : kk); rx(p,n,uHip,zz,-A*sin(a)); }
+    if(is(19.)) { ry(p,n,0.,-1., .35*sin(uTime*2.3+r*9.)); rx(p,n,1.4,-.9, .55*gal+.1*w); }
+    if(is(20.)){ float d=clamp((2.35-p.y)/1.75,0.,1.); float up=ft; rx(p,n,2.3,1.86, -d*(.35+.25*sin(uTime*1.1+r*8.)) - up*d*1.5); p.x += d*d*.35*sin(uTime*1.4+r*7.); }
+    if(is(21.)) ry(p,n,0.,1.1, sign(p.x)*(.3*sin(uTime*2.+r*6.)+.25*run));
+    float rock = mix(.03*w+.075*gal, .03*w, big)*sin(ph+.6);
+    if(is(10.)||is(20.)||is(21.)) rx(p,n,1.5,.6, .09*w*sin(ph+1.)+.05*sin(uTime*.9+r*12.)*(1.-w) - ft*.12*big);
+    if(!(aBone>10.5&&aBone<18.5)) { rx(p,n,1.2,0.,rock); p.y += (.02*w+.085*gal)*abs(sin(ph*.5+.3)); }
+  } else p.y += .035*w*abs(cos(ph)) + breathe;
+  // casualties: topple about the feet, then settle
+  float f=iAct.w;
+  if(f>0.){ float e=f*f*(3.-2.*f); float side=r>.5?1.:-1.;
+    if(uKind<.5){ rx(p,n,0.,0., (r>.3?-1.:1.)*e*1.5); p.y=max(p.y,-.02)*mix(1.,.8,e)+.07*e; }
+    else { rz(p,n,0., side*e*1.5); p.y=max(p.y+e*.12,.0); } }
+  p *= iVar.z;
+  float c=cos(iPos.w), s=sin(iPos.w);
+  p.xz = vec2(c*p.x + s*p.z, -s*p.x + c*p.z); n.xz = vec2(c*n.x + s*n.z, -s*n.x + c*n.z);
+  p += iPos.xyz;
+  vMat=aMat; vP0=position; vRand=r; vShift=iVar.y;
+}`;
+
+export function crowdMaterial(kind, shared, tag, coats, envIntensity = 1) {
+  const pv = PIVOTS[kind || 'foot'];
+  const uniforms = { uTime: shared.uTime, uHip: { value: pv.hip }, uKnee: { value: pv.knee }, uSh: { value: pv.sh }, uNeck: { value: pv.neck }, uKind: { value: pv.kind }, uWind: { value: 1 }, uTac: shared.uTac, uTag: { value: new THREE.Color(tag) } };
+  const mat = new THREE.MeshStandardMaterial({ vertexColors: true, side: THREE.FrontSide, envMapIntensity: envIntensity });
+  mat.onBeforeCompile = s => {
+    Object.assign(s.uniforms, uniforms);
+    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\n' + ANIM)
+      .replace('#include <beginnormal_vertex>', 'vec3 objectNormal = normal; vec3 aP = position; animate(aP, objectNormal);')
+      .replace('#include <begin_vertex>', 'vec3 transformed = aP;');
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vMat; varying float vRand; varying float vShift; varying vec3 vP0; uniform float uTac; uniform vec3 uTag;')
+      .replace('#include <color_fragment>', `#include <color_fragment>
+        float k = fract(vRand*7.13); diffuseColor.rgb *= mix(1., mix(.72,1.18,k), .35+.65*vMat.z);
+        diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb*vec3(1.08,.97,.88), vMat.z*fract(vRand*3.7));
+        #ifdef COATS
+        { float c = fract(vRand*5.31), l; l = .8+.4*fract(vRand*17.1); vec3 coat = c<.30 ? diffuseColor.rgb : c<.54 ? l*vec3(.27,.115,.05) : c<.74 ? l*vec3(.13,.075,.045) : c<.86 ? l*vec3(.46,.43,.39) : l*vec3(.38,.26,.14); diffuseColor.rgb = mix(diffuseColor.rgb, coat, step(.5,vMat.z)*step(.5,vMat.y)*step(vMat.y,.62)); }
+        #endif
+        diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.42,.33,.22), .16*fract(vRand*11.3)); // campaign dust
+        // woven mail, cloth folds and leather grain, fading out before they could shimmer
+        float near = smoothstep(26.,7.,length(vViewPosition)), mail = step(.70,vMat.x)*step(vMat.x,.80); vec2 mq = vec2(atan(vP0.x,vP0.z)*22.,vP0.y*70.); mq.x += .5*floor(mq.y);
+        diffuseColor.rgb *= mix(1., mail>.5 ? .52+.75*smoothstep(.5,.16,abs(length(fract(mq)-.5)-.26)) : 1.-.16*(1.-vMat.x)*smoothstep(.2,.9,sin(vP0.x*46.+vP0.z*38.+sin(vP0.y*9.)*2.)), near); if(mail>.5) diffuseColor.rgb *= .72;
+        diffuseColor.rgb = mix(diffuseColor.rgb, uTag*(.75+.6*k), uTac*.72);`)
+      .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = vMat.x>.70 && vMat.x<.80 ? .62 : vMat.y;')
+      .replace('#include <metalnessmap_fragment>', 'float metalnessFactor = vMat.x>.70 && vMat.x<.80 ? .55 : vMat.x;');
+  };
+  mat.defines = { ...mat.defines, ...(coats ? { COATS: 1 } : {}) };
+  mat.customProgramCacheKey = () => 'crowd-' + !!coats;
+  const depth = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking });
+  depth.onBeforeCompile = s => {
+    Object.assign(s.uniforms, uniforms);
+    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\n' + ANIM)
+      .replace('#include <begin_vertex>', 'vec3 transformed = position; vec3 dn = vec3(0.,1.,0.); animate(transformed, dn);');
+  };
+  depth.customProgramCacheKey = () => 'crowd-depth';
+  return { mat, depth };
+}
+
+// One look drawn at three levels of detail. fill() takes the visible figures sorted into levels by the caller.
+export class Crowd {
+  constructor(scene, look, max, shared) {
+    const { mat, depth } = crowdMaterial(look.mount, shared, look.tag || look.tunic, look.mount === 'horse' && !look.oneCoat);
+    this.levels = [0, 1, 2].map(l => {
+      const g = figure(look, l), cap = l === 0 ? Math.min(max, 160) : max;
+      for (const [name] of [['iPos'], ['iAct'], ['iVar']]) g.setAttribute(name, new THREE.InstancedBufferAttribute(new Float32Array(cap * 4), 4).setUsage(THREE.DynamicDrawUsage));
+      g.instanceCount = 0;
+      const mesh = new THREE.Mesh(g, mat); mesh.customDepthMaterial = depth; mesh.frustumCulled = false; mesh.castShadow = mesh.receiveShadow = true;
+      scene.add(mesh);
+      return { g, mesh, cap, n: 0 };
+    });
+  }
+  begin() { for (const L of this.levels) L.n = 0; }
+  put(level, pos, act, vr) { // each a 4-number array
+    let L = this.levels[level]; if (L.n >= L.cap && level === 0) L = this.levels[1]; if (L.n >= L.cap) return;
+    const i = L.n++ * 4, a = L.g.attributes;
+    for (let k = 0; k < 4; k++) { a.iPos.array[i + k] = pos[k]; a.iAct.array[i + k] = act[k]; a.iVar.array[i + k] = vr[k]; }
+  }
+  end() { for (const L of this.levels) { L.g.instanceCount = L.n; L.mesh.visible = L.n > 0; for (const n of ['iPos', 'iAct', 'iVar']) L.g.attributes[n].needsUpdate = true; } }
+}

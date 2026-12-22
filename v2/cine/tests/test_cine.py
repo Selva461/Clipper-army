@@ -1,0 +1,136 @@
+"""Checks that need no graphics card: every battle maps cleanly onto the engine, and the text and sound pieces add up."""
+import importlib
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+import pytest
+
+HERE = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(HERE))
+import atlas_layers  # noqa: E402
+import casting  # noqa: E402
+import make  # noqa: E402
+import render  # noqa: E402
+import sound  # noqa: E402
+import voice  # noqa: E402
+
+EPISODES = ["zama", "cannae", "gaugamela"]
+
+
+def ep(name):
+    return importlib.import_module(f"episodes.{name}")
+
+
+@pytest.fixture(autouse=True)
+def no_models_or_downloads(monkeypatch, tmp_path):
+    """Sentence times by length instead of the voice model, and no map downloads."""
+    def spans(text):
+        out, t = [], 0.0
+        for s in text.split(". "):
+            out.append([t, t + len(s) / 15, s])
+            t += len(s) / 15 + 0.3
+        return out
+    monkeypatch.setattr(voice, "spans", spans)
+    monkeypatch.setattr(voice, "duration", lambda text: spans(text)[-1][1] + 0.3)
+    monkeypatch.setattr(atlas_layers, "prepare", lambda view, regions: dict(key="k", tints={r: r for r in regions}))
+
+
+@pytest.mark.parametrize("name", EPISODES)
+def test_every_block_has_a_look_and_a_side(name):
+    job = render.battle_job(name, ep(name).BATTLE)
+    used = {k for ph in job["phases"].values() for s in (ph["a"], ph["b"]) for k, v in s.items() if v[4] > 0.05}
+    assert used <= set(job["units"]), used - set(job["units"])
+    assert {job["sides"][k] for k in used} == {0, 1}
+    assert all(set(ph["a"]) == set(ph["b"]) for ph in job["phases"].values())
+    assert set(job["alias"].values()) <= set(job["units"])
+
+
+@pytest.mark.parametrize("name", EPISODES)
+def test_casting_names_real_phases_and_scenes(name):
+    phases, cast, n = ep(name).BATTLE["phases"], casting.CAST[name], len(ep(name).SEGMENTS)
+    assert set(cast["scenes"]) <= set(phases) and set(cast["order"]) <= set(phases) and cast["quote"] in phases
+    assert casting.THUMBS[name][0] < n and ep(name).SEGMENTS[casting.THUMBS[name][0]][0][0] == "battle"
+
+
+@pytest.mark.parametrize("name", EPISODES)
+def test_shorts_are_whole_unique_and_the_right_length(name):
+    e = ep(name)
+    shorts = render.shorts_of(name, e)
+    assert len({s["name"] for s in shorts}) == len(shorts) == len({s["title"] for s in shorts})
+    for s in shorts:
+        assert len(s["title"]) <= 92 and len(s["hook"].split()) <= 9
+        job = render.make_job(name, size=(1080, 1920), short=s["name"])
+        seconds = sum(x["dur"] for x in job["scenes"])
+        assert 15 <= seconds <= 180, (s["name"], seconds)
+        said = " ".join(w["s"] for x in job["scenes"] for g in x["words"] for w in g["w"])
+        assert len(said.split()) == sum(len(" ".join(c[2] for c in x["cues"]).split()) for x in job["scenes"])
+
+
+@pytest.mark.parametrize("name", EPISODES)
+def test_long_film_is_the_length_the_runbook_asks_for(name):
+    job = render.make_job(name)
+    assert all(abs(s["dur"] * 30 - round(s["dur"] * 30)) < 1e-6 for s in job["scenes"])
+    assert len(job["scenes"]) == len(ep(name).SEGMENTS)
+    text = make.long_text(ep(name), job["scenes"])
+    assert "0:00 " in text and "Natural Earth" in text and "Terrain Tiles" in text and "AI-generated" in text and len(text) < 5000
+
+
+def test_an_undressed_battle_still_renders(monkeypatch):
+    monkeypatch.setattr(casting, "CAST", {})
+    for name in EPISODES:
+        e = ep(name)
+        battle = {**e.BATTLE, "phases": {n: (render.crescent(p[0]), render.crescent(p[1]), *p[2:]) for n, p in e.BATTLE["phases"].items()}}
+        job = render.battle_job(name, battle)
+        assert set(job["units"].values()) <= set(casting.LOOKS) and len(job["units"]) > 5
+
+
+def test_words_follow_their_sentence():
+    groups = render.words_of([[1.0, 4.0, "The velites ran in front of them, threw javelins, and ducked aside."]])
+    words = [w for g in groups for w in g["w"]]
+    assert words[0]["t0"] == 1.0 and abs(words[-1]["t1"] - 4.0) < 0.01
+    assert all(a["t1"] <= b["t0"] + 0.002 for a, b in zip(words, words[1:])) and max(len(g["w"]) for g in groups) <= 3
+
+
+def test_what_is_heard_matches_what_is_seen():
+    job = render.battle_job("zama", ep("zama").BATTLE)
+    heard = {p: sound.action(job, p) for p in job["phases"]}
+    assert heard["z_elephants"]["elephants"] > 0.9 and heard["z_clash"]["fight"] > 0.5 and heard["z_cavalry"]["hooves"] > 0.9
+    assert heard["z_lanes"]["fight"] == 0 and heard["z_clash"]["elephants"] == 0
+
+
+def test_soundtrack_hits_the_loudness_target(monkeypatch, tmp_path):
+    import soundfile as sf
+    def say(text):
+        f = tmp_path / "v.wav"
+        t = np.arange(24000 * 6) / 24000
+        sf.write(f, 0.3 * np.sin(2 * np.pi * 180 * t) * (np.sin(2 * np.pi * 2 * t) > -0.3), 24000)
+        return f
+    monkeypatch.setattr(voice, "say", say)
+    scenes = [dict(index=0, kind="chapter", dur=2.0), dict(index=1, kind="battle", phase="z_clash", dur=6.5)]
+    spoken, total = sound.build(scenes, ["", "One. Two."], tmp_path / "o.wav", render.battle_job("zama", ep("zama").BATTLE))
+    audio, sr = sf.read(tmp_path / "o.wav")
+    assert sr == 48000 and abs(len(audio) / sr - total) < 0.05 and np.abs(audio).max() <= 10 ** (-1 / 20) + 0.01
+    sound.srt(spoken, tmp_path / "o.srt")
+    assert "00:00:02,150 --> " in (tmp_path / "o.srt").read_text()
+
+
+def test_finish_keeps_post_records_and_skips_work_already_done(monkeypatch, tmp_path):
+    calls = []
+    def build(scenes, texts, out, battle):
+        calls.append(1)
+        out.write_bytes(b"wav")
+        return [(0.0, 1.0, "Hi.")], 1.0
+    monkeypatch.setattr(sound, "build", build)
+    monkeypatch.setattr(render, "BUILD", tmp_path)
+    monkeypatch.setattr(make, "join", lambda files, wav, seconds, out: out.write_bytes(b"mp4"))
+    scene, folder = tmp_path / "scene_00.mp4", tmp_path / "film_x"
+    scene.with_suffix(".id").write_text("a")
+    folder.mkdir()
+    (folder / "meta.json").write_text(json.dumps({"youtube": {"id": "abc"}}))
+    job, e = dict(scenes=[], battle={}), ep("zama")
+    for _ in range(2):
+        make.finish([scene], job, e, folder, dict(title="T"))
+    meta = json.loads((folder / "meta.json").read_text())
+    assert len(calls) == 1 and meta["youtube"]["id"] == "abc" and meta["title"] == "T"

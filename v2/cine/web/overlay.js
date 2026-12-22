@@ -1,0 +1,61 @@
+// Titles, labels and captions drawn over the finished frame. One type system: Cinzel for names, EB Garamond for sentences.
+import { clamp, smooth } from './world.js';
+import * as THREE from 'three';
+
+const GOLD = '#e9c878', IVORY = '#f7f0dd';
+export class Overlay {
+  constructor(w, h) { this.c = Object.assign(document.createElement('canvas'), { width: w, height: h }); this.x = this.c.getContext('2d', { alpha: false }); this.w = w; this.h = h; this.tall = h > w; this.u = Math.min(w, h * 1.1) / 1080; this.v = new THREE.Vector3(); }
+  frame(gl) { this.x.globalAlpha = 1; this.x.drawImage(gl, 0, 0); this.boxes = []; }
+  font(kind, px) { return { name: `700 ${px}px Cinzel`, black: `900 ${px}px Cinzel`, text: `600 ${px}px Garamond`, italic: `italic 600 ${px}px Garamond` }[kind]; }
+  text(s, x, y, kind, px, { color = IVORY, a = 1, align = 'center', track = 0, shadow = .75 } = {}) {
+    if (a <= .003) return 0;
+    const c = this.x; c.save(); c.globalAlpha = a; c.font = this.font(kind, px); c.textAlign = align; c.textBaseline = 'middle'; c.letterSpacing = track + 'px';
+    c.shadowColor = `rgba(0,0,0,${shadow})`; c.shadowBlur = px * .32; c.shadowOffsetY = px * .05; c.fillStyle = color; c.fillText(s, x + (align === 'center' ? track / 2 : 0), y); c.shadowBlur = px * .08; c.fillText(s, x + (align === 'center' ? track / 2 : 0), y);
+    const w = c.measureText(s).width; c.restore(); return w;
+  }
+  measure(s, kind, px, track = 0) { const c = this.x; c.font = this.font(kind, px); c.letterSpacing = track + 'px'; const w = c.measureText(s).width; c.letterSpacing = '0px'; return w; }
+  wrap(s, kind, px, max) { const out = []; let cur = ''; for (const w of s.split(/\s+/)) { const t = cur ? cur + ' ' + w : w; if (this.measure(t, kind, px) > max && cur) { out.push(cur); cur = w; } else cur = t; } out.push(cur); return out; }
+  shade(y0, y1, a) { const g = this.x.createLinearGradient(0, y0, 0, y1); g.addColorStop(0, 'rgba(6,5,8,0)'); g.addColorStop(1, `rgba(6,5,8,${a})`); this.x.fillStyle = g; this.x.fillRect(0, Math.min(y0, y1), this.w, Math.abs(y1 - y0)); }
+  // a name plate tied to a point in the world by a thin line; plates never overlap: later ones step up or hide
+  plate(world, cam, name, color, a, { sub = '', size = 1, lift = 46 } = {}) {
+    if (a <= .01) return; const v = this.v.set(...world).project(cam); if (v.z > 1 || Math.abs(v.x) > 1.04 || Math.abs(v.y) > 1.04) return;
+    const px = (this.tall ? 30 : 27) * this.u * size, c = this.x, X = (v.x * .5 + .5) * this.w, Y = (-v.y * .5 + .5) * this.h;
+    const tw = this.measure(name.toUpperCase(), 'name', px, px * .06), w = tw + px * 1.5, h = px * (sub ? 2.5 : 1.62); let x = clamp(X - w / 2, 14, this.w - w - 14), y = Y - lift * this.u - h;
+    for (let k = 0; k < 6; k++) { const hit = this.boxes.find(b => x < b[0] + b[2] + 6 && x + w + 6 > b[0] && y < b[1] + b[3] + 5 && y + h + 5 > b[1]); if (!hit) break; y = hit[1] - h - 7; }
+    if (y < 12 || y + h > this.h * (this.tall ? .66 : .84)) return; this.boxes.push([x, y, w, h]);
+    c.save(); c.globalAlpha = a; c.strokeStyle = 'rgba(247,240,221,.85)'; c.lineWidth = 2 * this.u; c.beginPath(); c.moveTo(X, y + h); c.lineTo(X, Y); c.stroke(); c.fillStyle = IVORY; c.beginPath(); c.arc(X, Y, 4 * this.u, 0, 7); c.fill();
+    c.shadowColor = 'rgba(0,0,0,.55)'; c.shadowBlur = 16 * this.u; c.fillStyle = 'rgba(16,13,12,.86)'; c.fillRect(x, y, w, h); c.shadowBlur = 0; c.fillStyle = color; c.fillRect(x, y, 6 * this.u, h); c.restore();
+    this.text(name.toUpperCase(), x + w / 2 + 3 * this.u, y + (sub ? px * .85 : h / 2 + px * .04), 'name', px, { a, track: px * .06, shadow: .3 }); if (sub) this.text(sub, x + w / 2 + 3 * this.u, y + px * 1.85, 'italic', px * .86, { a, color: GOLD, shadow: .3 });
+  }
+  caption(s, a) { // lower-third explainer (landscape)
+    if (a <= .01) return; const px = (this.tall ? 40 : 42) * this.u, y = this.h * (this.tall ? .30 : .905), lines = this.wrap(s, 'text', px, this.w * .82), k = smooth(a);
+    if (!this.tall) this.shade(this.h * .74, this.h, .62 * k);
+    lines.forEach((ln, i) => this.text(ln, this.w / 2, y + (i - (lines.length - 1) / 2) * px * 1.15 + (1 - k) * 14, 'text', px, { a: k }));
+  }
+  date(s, a) { const px = 34 * this.u, w = this.measure(s, 'name', px, 2), x = this.w - 70 * this.u - w, y = this.h * (this.tall ? .335 : .085), c = this.x; if (a <= .01) return; this.text(s, x, y, 'name', px, { color: GOLD, a, align: 'left', track: 2 }); c.save(); c.globalAlpha = a; c.fillStyle = GOLD; c.fillRect(x, y + px * .72, w * smooth(a), 2 * this.u); c.restore(); }
+  title(big, small, a, y = .8) {
+    if (a <= .01) return; const c = this.x, k = smooth(a); let px = (this.tall ? 116 : 128) * this.u; while (this.measure(big, 'black', px, px * .14) > this.w * .88) px *= .94;
+    if (y > .6) this.shade(this.h * (y - .28), this.h, .72 * k); this.text(big, this.w / 2, this.h * y, 'black', px, { color: GOLD, a: k, track: px * (.14 + .05 * (1 - k)) });
+    const L = this.w * .2 * k; c.save(); c.globalAlpha = k; c.fillStyle = GOLD; c.fillRect(this.w / 2 - L, this.h * y + px * .66, L * 2, 2 * this.u); c.restore();
+    this.wrap(small, 'italic', 44 * this.u, this.w * .84).forEach((ln, i) => this.text(ln, this.w / 2, this.h * y + px * .66 + (44 + i * 50) * this.u, 'italic', 44 * this.u, { a: smooth(a * 1.6 - .6) }));
+  }
+  chapter(num, name, a) { const c = this.x, k = smooth(a), y = this.h * .5; if (a <= .01) return; c.fillStyle = `rgba(6,5,8,${.42 * k})`; c.fillRect(0, 0, this.w, this.h);
+    this.text(num.toUpperCase(), this.w / 2, y - 92 * this.u, 'name', 34 * this.u, { color: GOLD, a: k, track: 12 * this.u }); const L = 190 * this.u * k; c.save(); c.globalAlpha = k; c.fillStyle = GOLD; c.fillRect(this.w / 2 - L, y - 54 * this.u, L * 2, 2 * this.u); c.restore();
+    const px = 96 * this.u; this.wrap(name, 'name', px, this.w * .86).forEach((ln, i) => this.text(ln, this.w / 2, y + 22 * this.u + i * px * 1.1, 'name', px, { a: k, track: 2 + 8 * (1 - k) })); }
+  quote(s, src, a, t) { const c = this.x, px = (this.tall ? 58 : 62) * this.u; c.fillStyle = `rgba(6,5,8,${.46 * smooth(a)})`; c.fillRect(0, 0, this.w, this.h); const lines = this.wrap('\u201c' + s + '\u201d', 'italic', px, this.w * (this.tall ? .84 : .7)), y0 = this.h * .47 - lines.length * px * .6;
+    lines.forEach((ln, i) => { const k = smooth(clamp(t * 1.1 - i * .55)) * a; this.text(ln, this.w / 2, y0 + i * px * 1.28 + (1 - k) * 16, 'italic', px, { a: k }); }); this.text(src, this.w / 2, y0 + lines.length * px * 1.28 + 30 * this.u, 'name', 27 * this.u, { color: GOLD, a: a * smooth(clamp(t - lines.length * .45)), track: 1 }); }
+  stat(lines, a, side = 0) { // figures panel, lower left
+    if (a <= .01) return; const c = this.x, k = smooth(a), px = 40 * this.u, w = Math.max(...lines.map(l => this.measure(l, 'text', px))) + 64 * this.u, h = lines.length * px * 1.34 + 40 * this.u, x = this.tall ? (this.w - w) / 2 : 84 * this.u - 30 * (1 - k), y = this.tall ? this.h * .57 : this.h * .86 - h;
+    c.save(); c.globalAlpha = k; c.fillStyle = 'rgba(14,11,11,.80)'; c.fillRect(x, y, w, h); c.fillStyle = GOLD; c.fillRect(x, y, 5 * this.u, h * k); c.restore(); lines.forEach((l, i) => this.text(l, x + 34 * this.u, y + 20 * this.u + (i + .5) * px * 1.34, i ? 'text' : 'name', i ? px * .95 : px * .8, { a: clamp(a * 2 - i * .3), align: 'left', color: i ? IVORY : GOLD, shadow: .2 })); }
+  spoken(words, t, hook, hookA) { // vertical Shorts: hook at the top, spoken words big and in sync
+    const px = 82 * this.w / 1080, y = this.h * .715; if (hookA > .01) { let hp = 92 * this.w / 1080, L; do { L = this.wrap(hook.toUpperCase(), 'black', hp, this.w * .86); hp *= .94; } while (L.length > 3 || L.some(l => this.measure(l, 'black', hp / .94) > this.w * .88)); hp /= .94; this.x.fillStyle = `rgba(6,5,8,0)`; const g = this.x.createLinearGradient(0, 0, 0, this.h * .34); g.addColorStop(0, `rgba(6,5,8,${.75 * hookA})`); g.addColorStop(1, 'rgba(6,5,8,0)'); this.x.fillStyle = g; this.x.fillRect(0, 0, this.w, this.h * .34); L.forEach((ln, i) => this.text(ln, this.w / 2, this.h * .165 + (i - (L.length - 1) / 2) * hp * 1.08, 'black', hp, { color: GOLD, a: hookA })); }
+    const cur = words.find(g => t >= g.t0 && t < g.t1); if (!cur) return; const k = clamp((t - cur.t0) / .12), pop = 1 + .10 * (1 - k) * (1 - k), parts = cur.w; let f = px * pop; const line = parts.map(p => p.s).join(' '); while (this.measure(line, 'name', f) > this.w * .84) f *= .95;
+    let x = this.w / 2 - this.measure(line, 'name', f) / 2; const sp = this.measure('a b', 'name', f) - this.measure('ab', 'name', f); const c = this.x;
+    for (const p of parts) { const on = t >= p.t0 && t < p.t1 + .04; c.save(); c.font = this.font('name', f); c.textAlign = 'left'; c.textBaseline = 'middle'; c.lineJoin = 'round'; c.lineWidth = f * .17; c.strokeStyle = 'rgba(10,8,8,.95)'; c.shadowColor = 'rgba(0,0,0,.6)'; c.shadowBlur = 18; c.strokeText(p.s, x, y); c.shadowBlur = 0; c.fillStyle = on ? '#ffcf5a' : '#fffaf0'; c.fillText(p.s, x, y); c.restore(); x += this.measure(p.s, 'name', f) + sp; } }
+  thumb(lines) { // YouTube thumbnail: huge words on the darkened left, picture on the right
+    const c = this.x, g = c.createLinearGradient(0, 0, this.w * .72, 0), k = this.h / 720; g.addColorStop(0, 'rgba(6,5,8,.80)'); g.addColorStop(1, 'rgba(6,5,8,0)'); c.fillStyle = g; c.fillRect(0, 0, this.w, this.h);
+    const total = lines.reduce((s, l) => s + l[1] * k * 1.06, 0); let y = this.h * .46 - total / 2;
+    for (const [s, size, color] of lines) { let px = size * k * 1.12; while (this.measure(s, 'black', px) > this.w * .62) px *= .96; y += size * k * .53; c.save(); c.font = this.font('black', px); c.textAlign = 'left'; c.textBaseline = 'middle'; c.lineJoin = 'round'; c.lineWidth = px * .13; c.strokeStyle = 'rgba(8,6,6,.95)'; c.shadowColor = 'rgba(0,0,0,.8)'; c.shadowBlur = 24 * k; c.strokeText(s, 56 * k, y); c.shadowBlur = 0; c.fillStyle = color; c.fillText(s, 56 * k, y); c.restore(); y += size * k * .53; }
+    this.text('EMPERORS AT WAR', 58 * k, this.h - 54 * k, 'name', 30 * k, { color: GOLD, align: 'left', track: 4 * k }); }
+  mark(tall) { this.text('EMPERORS AT WAR', this.tall ? this.w / 2 : 70 * this.u, this.h * (this.tall ? .925 : .945), 'name', (this.tall ? 28 : 22) * this.u, { a: .55, align: this.tall ? 'center' : 'left', track: 4, shadow: .4 }); }
+}

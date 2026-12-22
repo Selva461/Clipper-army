@@ -1,0 +1,232 @@
+// A battle in 3D, driven by the episode's own block states (the same data the old 2D diagram used).
+// Every position is a pure function of the scene time, so frames can be rendered in any order or in parallel.
+import * as THREE from 'three';
+import { Crowd } from './figures.js';
+import { clamp, lerp, smooth, hash, ribbon } from './world.js';
+
+export const S = 0.22;                         // metres per diagram pixel (1920x1080 diagram = 422 x 238 m)
+const wx = x => (x - 960) * S, wz = y => (y - 540) * S;
+const SPACING = { foot: [1.12, 1.4], horse: [2.3, 3.5], elephant: [7.2, 7], chariot: [6.4, 7] };
+const PALETTES = {
+  dry:   { a: [.40, .285, .135], b: [.52, .40, .22], c: [.30, .235, .10], grass: [.46, .37, .15], hill: [.40, .31, .18], tree: [.115, .135, .05] },
+  green: { a: [.24, .225, .085], b: [.43, .345, .19], c: [.145, .185, .055], grass: [.27, .31, .085], hill: [.235, .25, .115], tree: [.075, .12, .035] },
+  dust:  { a: [.50, .37, .215], b: [.60, .47, .30], c: [.40, .30, .16], grass: [.52, .42, .21], hill: [.47, .36, .235], tree: [.14, .14, .06] },
+};
+// value noise on the CPU for the ground shape
+const vn = (x, y, s) => { const i = Math.floor(x), j = Math.floor(y), u = smooth(x - i), v = smooth(y - j); return lerp(lerp(hash(i, j, s), hash(i + 1, j, s), u), lerp(hash(i, j + 1, s), hash(i + 1, j + 1, s), u), v); };
+const fbm = (x, y, s, o = 4) => { let a = 0, w = .5, f = 1; for (let k = 0; k < o; k++) { a += vn(x * f, y * f, s + k) * w; w *= .5; f *= 2.03; } return a; };
+
+export class Battle {
+  constructor(world, job, quality) {
+    this.w = world; this.job = job; this.q = quality; this.pal = PALETTES[job.ground || 'dry']; this.seed = job.seed || 1;
+    this.scene = world.scene; this.group = new THREE.Group(); this.scene.add(this.group);
+    this.buildGround(); this.buildUnits(); this.buildPlants(); this.buildDust(); this.buildMissiles();
+  }
+  // ---------------------------------------------------------------- land
+  riverX(z) { return wx(170) + 60 * S * Math.sin((z / S + 540) / 170); }
+  height(x, z) {
+    const r = Math.hypot(x * .82, z), far = smooth((r - 190) / 700);
+    let h = (fbm(x * .021, z * .021, this.seed) - .47) * 3.0 * smooth((r - 20) / 260 + .28) + (vn(x * .16, z * .16, 9) - .5) * .16;
+    if (far > 0) { const n = fbm(x * .0021 + 7, z * .0021, this.seed + 30, 5); h += far * (n * n * 330 - 26) * (this.job.hills ?? 1); }
+    if (this.job.river) { const d = Math.abs(x - this.riverX(clamp(z, -400, 400))); h -= 2.6 * smooth(1 - (d - 5) / 9); }
+    return h;
+  }
+  buildGround() {
+    const mk = (size, n, hole) => {
+      const g = new THREE.PlaneGeometry(size, size, n, n); g.rotateX(-Math.PI / 2); const p = g.attributes.position;
+      for (let i = 0; i < p.count; i++) { let x = p.getX(i), z = p.getZ(i); if (hole) { const k = Math.pow(Math.max(Math.abs(x), Math.abs(z)) / (size / 2), 1.6); const f = k * size / 2 / Math.max(1, Math.max(Math.abs(x), Math.abs(z))); x *= f; z *= f; p.setX(i, x); p.setZ(i, z); } p.setY(i, this.height(x, z)); }
+      g.computeVertexNormals(); return g;
+    };
+    const P = this.pal, u = this.gU = { tNoise: this.w.shared.tNoise, uTime: this.w.shared.uTime, cA: { value: new THREE.Vector3(...P.a) }, cB: { value: new THREE.Vector3(...P.b) }, cC: { value: new THREE.Vector3(...P.c) }, cH: { value: new THREE.Vector3(...P.hill) } };
+    const m = new THREE.MeshStandardMaterial({ roughness: 1, metalness: 0, envMapIntensity: .8 });
+    m.onBeforeCompile = s => {
+      Object.assign(s.uniforms, u);
+      s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vW;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvW=position;');
+      s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vW; uniform sampler2D tNoise; uniform float uTime; uniform vec3 cA,cB,cC,cH;')
+        .replace('#include <color_fragment>', `
+          vec2 q=vW.xz; vec4 n0=texture2D(tNoise,q*.0021), n1=texture2D(tNoise,q*.0173+.3), n2=texture2D(tNoise,q*.093), n3=texture2D(tNoise,q*.41);
+          float r=length(q*vec2(.62,1.)); float worn=1.-smoothstep(48.,150.,r+n1.r*60.);
+          vec3 g=mix(cA,cC,smoothstep(.40,.68,n0.g*.55+n1.r*.45)); g=mix(g,cB,smoothstep(.46,.72,n1.g*.5+n2.r*.3+worn*.26));
+          g*=.70+.42*n2.g*n3.r+.26*n3.g; g=mix(g,g*vec3(.62,.60,.58),smoothstep(.62,.80,n3.b)*.5);
+          g=mix(g,cH*(.62+.75*n0.a*n1.g+.2*n1.b),smoothstep(230.,700.,length(q)));
+          float cs=texture2D(tNoise,q*.0011+vec2(uTime*.0009,0.)).r; g*=mix(.66,1.05,smoothstep(.36,.60,cs)); // drifting cloud shadow
+          diffuseColor.rgb=g;`)
+        .replace('#include <normal_fragment_maps>', `
+          { float e=.004; vec2 q2=vW.xz*.23, q3=vW.xz*.77; float fade=1./(1.+length(vViewPosition)*.02);
+            vec2 b=vec2(texture2D(tNoise,q2+vec2(e,0.)).b-texture2D(tNoise,q2-vec2(e,0.)).b,texture2D(tNoise,q2+vec2(0.,e)).b-texture2D(tNoise,q2-vec2(0.,e)).b)*1.3
+             +vec2(texture2D(tNoise,q3+vec2(e,0.)).g-texture2D(tNoise,q3-vec2(e,0.)).g,texture2D(tNoise,q3+vec2(0.,e)).g-texture2D(tNoise,q3-vec2(0.,e)).g)*2.4;
+            normal=normalize(normal-(viewMatrix*vec4(b.x,0.,b.y,0.)).xyz*fade); }`);
+    };
+    const near = new THREE.Mesh(mk(9000, 300, true), m); near.receiveShadow = true; near.frustumCulled = false; this.group.add(near);
+    if (this.job.river) {
+      const g = new THREE.PlaneGeometry(60, 1400, 1, 1); g.rotateX(-Math.PI / 2);
+      const wm = new THREE.MeshStandardMaterial({ color: new THREE.Color(.035, .075, .075), roughness: .08, metalness: 0, envMapIntensity: 1.5 });
+      wm.onBeforeCompile = s => { Object.assign(s.uniforms, u); s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vW;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvW=(modelMatrix*vec4(position,1.)).xyz;');
+        s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vW; uniform sampler2D tNoise; uniform float uTime;')
+          .replace('#include <normal_fragment_maps>', 'vec3 a=texture2D(tNoise,vW.xz*.045+vec2(0.,uTime*.012)).rgb, b=texture2D(tNoise,vW.xz*.11-vec2(uTime*.01,uTime*.018)).gbr; normal=normalize(normal+(viewMatrix*vec4((a.r+b.r-1.)*.22,0.,(a.g+b.g-1.)*.22,0.)).xyz);'); };
+      const w = new THREE.Mesh(g, wm); w.position.set(wx(170), -1.35, 0); w.receiveShadow = true; this.group.add(w);
+    }
+  }
+  buildPlants() {
+    // grass that follows the camera: blades wrap around it, heights come from a height texture
+    const N = 512, R = 480, d = new Float32Array(N * N); for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) d[j * N + i] = this.height((i / (N - 1) - .5) * R, (j / (N - 1) - .5) * R);
+    const tH = new THREE.DataTexture(d, N, N, THREE.RedFormat, THREE.FloatType); tH.minFilter = tH.magFilter = THREE.NearestFilter; tH.needsUpdate = true;
+    const blade = [], idx = []; for (let k = 0; k < 5; k++) { const a = k * 2.4, l = .16 + .1 * hash(k, 3), c = Math.cos(a), s = Math.sin(a), b = blade.length / 4; const ox = c * .07, oz = s * .07;
+      blade.push(ox - s * .016, 0, oz + c * .016, 0, ox + s * .016, 0, oz - c * .016, 0, ox + c * .05 - s * .009, l * .6, oz + s * .05 + c * .009, .6, ox + c * .05 + s * .009, l * .6, oz + s * .05 - c * .009, .6, ox + c * .13, l, oz + s * .13, 1); idx.push(b, b + 1, b + 2, b + 1, b + 3, b + 2, b + 2, b + 3, b + 4); }
+    const g = new THREE.InstancedBufferGeometry(); g.setAttribute('position', new THREE.InterleavedBufferAttribute(new THREE.InterleavedBuffer(new Float32Array(blade), 4), 3, 0)); g.setAttribute('aV', new THREE.InterleavedBufferAttribute(g.attributes.position.data, 1, 3)); g.setIndex(idx);
+    const n = this.q.grass, off = new Float32Array(n * 4); for (let i = 0; i < n; i++) { off[i * 4] = hash(i, 1); off[i * 4 + 1] = hash(i, 2); off[i * 4 + 2] = hash(i, 3); off[i * 4 + 3] = hash(i, 4); }
+    g.setAttribute('iO', new THREE.InstancedBufferAttribute(off, 4)); g.instanceCount = n;
+    const u = this.grassU = { ...this.w.skyU, tH: { value: tH }, uC: { value: new THREE.Vector2() }, uR: { value: 46 }, cG: { value: new THREE.Vector3(...this.pal.grass) }, uAmb: { value: 1 } };
+    const m = new THREE.Mesh(g, new THREE.ShaderMaterial({ side: THREE.DoubleSide, uniforms: u,
+      vertexShader: `attribute float aV; attribute vec4 iO; uniform sampler2D tH,tNoise; uniform vec2 uC; uniform float uR,uTime; varying float vV,vK,vP;
+        void main(){ vec2 c=(fract(iO.xy-uC/(2.*uR))-.5)*2.*uR+uC; float dist=length(c-uC)/uR; float pn=texture2D(tNoise,c*.0173+.3).g*.5+texture2D(tNoise,c*.093).r*.3; float worn=1.-smoothstep(48.,150.,length(c*vec2(.62,1.)));
+          float s=(.55+1.1*iO.z)*(1.-smoothstep(.7,1.,dist))*smoothstep(.62,.36,pn+worn*.20); if(abs(c.x)>238.||abs(c.y)>238.) s=0.; float a=iO.w*6.283; vec3 p=position*s; p.xz=mat2(cos(a),sin(a),-sin(a),cos(a))*p.xz; p.y*=1.+iO.w*.8;
+          float w=sin(uTime*2.1+c.x*.35+c.y*.21)*.05+sin(uTime*4.7+c.x*1.3)*.018; p.x+=w*aV*aV*s; float h=texture2D(tH,c/${R.toFixed(1)}+.5).x; if(h<-1.2) s=0.; vV=aV; vK=iO.z; vP=pn; gl_Position=s<.05?vec4(2.,2.,2.,1.):projectionMatrix*viewMatrix*vec4(c.x+p.x,h+p.y-.01,c.y+p.z,1.); }`,
+      fragmentShader: `varying float vV,vK,vP; uniform vec3 cG,uSunCol,uSkyCol,uHorCol; void main(){ vec3 c=cG*mix(vec3(.55,.52,.5),vec3(1.25,1.15,.95),vV)*(.75+.5*vK); gl_FragColor=vec4(c*(uSunCol*.215*(.5+.6*vV)+uHorCol*.30+uSkyCol*.25),1.); }` }));
+    m.frustumCulled = false; this.group.add(m);
+    // trees and shrubs beyond the fighting ground; stones on it
+    const T = new THREE.IcosahedronGeometry(1, 2), tp = T.attributes.position; for (let i = 0; i < tp.count; i++) { const x = tp.getX(i), y = tp.getY(i), z = tp.getZ(i), k = .74 + .5 * vn(x * 2.6 + 9, y * 2.6 + z * 1.9 + 5, 77); tp.setXYZ(i, x * k, y * k * .82, z * k); } T.computeVertexNormals();
+    const inst = (geo, col, count, place, rough = 1) => { const im = new THREE.InstancedMesh(geo, new THREE.MeshStandardMaterial({ color: new THREE.Color(...col), roughness: rough, envMapIntensity: .7 }), count), o = new THREE.Object3D(), c = new THREE.Color(); let k = 0; for (let i = 0; k < count && i < count * 6; i++) { const p = place(i); if (!p) continue; o.position.set(p[0], this.height(p[0], p[1]) + p[2], p[1]); o.scale.set(p[3], p[3] * p[4], p[3]); o.rotation.set(0, i * 1.7, 0); o.updateMatrix(); im.setMatrixAt(k, o.matrix); const v = .7 + .6 * hash(i, 8); im.setColorAt(k++, c.setRGB(v, v, v * .95)); } im.count = k; im.castShadow = im.receiveShadow = true; im.frustumCulled = false; this.group.add(im); };
+    const spot = (i, s, r0, r1) => { const a = hash(i, s) * 6.283, r = r0 + (r1 - r0) * Math.pow(hash(i, s + 1), .8), x = Math.cos(a) * r * 1.25, z = Math.sin(a) * r; return fbm(x * .008, z * .008, 55) > .47 && !(this.job.river && Math.abs(x - this.riverX(clamp(z, -400, 400))) < 14) ? [x, z] : null; };
+    const treeAt = i => { const p = spot(i, 11, 175, 900); return p && [...p, 0, 2.4 + 2.6 * hash(i, 5), 1]; };
+    inst(T, this.pal.tree, 700, i => { const p = treeAt(i); return p && [p[0], p[1], p[3] * 1.05, p[3], .95]; });
+    inst(new THREE.CylinderGeometry(.05, .11, 1.2, 5), [.12, .08, .045], 700, i => { const p = treeAt(i); return p && [p[0], p[1], p[3] * .3, p[3], 1]; });
+    inst(T, this.pal.tree.map(v => v * 1.35), 500, i => { const p = spot(i, 21, 128, 420); return p && [...p, .15, .4 + .8 * hash(i, 6), .8]; });
+    const St = new THREE.DodecahedronGeometry(1, 1), sp = St.attributes.position; for (let i = 0; i < sp.count; i++) { const k = .8 + .4 * vn(sp.getX(i) * 3 + 4, sp.getY(i) * 3 + sp.getZ(i) * 2 + 8, 3); sp.setXYZ(i, sp.getX(i) * k, sp.getY(i) * k * .6, sp.getZ(i) * k); } St.computeVertexNormals();
+    inst(St, [.34, .29, .22], 420, i => [(hash(i, 31) - .5) * 520, (hash(i, 32) - .5) * 420, .02, .06 + .5 * Math.pow(hash(i, 33), 5), 1]);
+  }
+  // ---------------------------------------------------------------- armies
+  buildUnits() {
+    const { job } = this, P = job.phases; this.units = []; this.lookN = {};
+    const keys = [...new Set(Object.values(P).flatMap(p => Object.keys(p.a)))];
+    for (const key of keys) {
+      const name = job.units[key]; if (!name) continue;
+      const look = job.looks[name], kind = look.mount || 'foot', leader = job.leaders?.[key], [sx, sy] = SPACING[kind];
+      const best = Object.values(P).flatMap(p => [p.a[key], p.b[key]]).filter(s => s && s[4] > .02).sort((a, b) => b[2] * b[3] - a[2] * a[3])[0]; if (!best) continue;
+      const cols = leader ? 1 : Math.max(1, Math.round(best[2] * S / sx)), rows = leader ? 1 : Math.max(1, Math.round(best[3] * S / sy)), n = cols * rows, sol = [];
+      for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) { const i = r * cols + c; if (this.q.density < 1 && hash(i, 71) > this.q.density && !leader) continue;
+        sol.push({ u: cols > 1 ? c / (cols - 1) : .5, v: rows > 1 ? r / (rows - 1) : .5, r: hash(i, key.length, key.charCodeAt(key.length - 1)), r2: hash(i, 7, key.charCodeAt(0)), r3: hash(i, 17, key.charCodeAt(0)), row: r, col: c }); }
+      const std = !leader && kind === 'foot' && look.flag && cols > 8;
+      this.units.push({ key, name, look, kind, side: job.sides[key], leader, cols, rows, sol, std, jx: sx * .26, jz: sy * .26, sx, sy });
+      this.lookN[name] = (this.lookN[name] || 0) + sol.length;
+      if (std) this.lookN[name + '+std'] = (this.lookN[name + '+std'] || 0) + 8;
+    }
+    this.crowds = {};
+    for (const [name, n] of Object.entries(this.lookN)) { const [base, s] = name.split('+'), look = job.looks[base]; this.crowds[name] = new Crowd(this.group, s ? { ...look, weapon: 'standard', shield: null } : look, n * 2 + 64, this.w.shared); }
+  }
+  setPhase(name) { this.ph = this.job.phases[name]; this.phName = name; this.bodies = this.collectBodies(name); this.buildArrows(); }
+  // where a unit's rectangle is at progress p
+  rect(unit, ph, p) {
+    const a = ph.a[unit.key], b = ph.b[unit.key]; if (!a) return null; const path = ph.paths?.[unit.key], k = smooth(p * 1.4);
+    let x = lerp(a[0], b[0], k), y = lerp(a[1], b[1], k);
+    if (path) { const pts = [[a[0], a[1]], ...path, [b[0], b[1]]], L = pts.slice(1).map((q, i) => Math.hypot(q[0] - pts[i][0], q[1] - pts[i][1])), T = L.reduce((s, v) => s + v, 0) || 1; let d = k * T, i = 0; while (i < L.length - 1 && d > L[i]) d -= L[i++]; const f = clamp(d / (L[i] || 1)); x = lerp(pts[i][0], pts[i + 1][0], f); y = lerp(pts[i][1], pts[i + 1][1], f); }
+    return { x: wx(x), z: wz(y), w: lerp(a[2], b[2], k) * S, h: lerp(a[3], b[3], k) * S, al: lerp(a[4], b[4], k), a: a[4], b: b[4] };
+  }
+  // one soldier at progress p: position, heading, speed, casualties. dur = seconds the phase lasts
+  soldier(unit, s, ph, p, dur, out) {
+    const lag = (s.r * .9 + (unit.kind === 'foot' ? s.row * .035 : s.r2 * .8)) / dur, a = ph.a[unit.key], b = ph.b[unit.key], fade = b[4] < a[4], gone = ph.exit?.[unit.key];
+    const mode = gone || (Math.hypot(b[0] - a[0], b[1] - a[1]) > 160 || unit.kind !== 'foot' ? 'rout' : 'die'), flow = ph.flows?.[unit.key];
+    let q = clamp(p * (1 + lag) - lag), fall = 0, extra = 0;
+    const present = Math.max(a[4], b[4]); out.on = unit.leader ? present > .05 : s.r3 < present + .001; if (!out.on) return out;
+    if (fade && s.r3 >= b[4] && mode === 'die') { const at = clamp((.12 + .80 * s.r2) * .72); if (p > at) { fall = clamp((p - at) * dur / .9); q = clamp(at * (1 + lag) - lag); } }
+    const pos = t => {
+      const R = this.rect(unit, ph, t); let x = R.x + (s.u - .5) * R.w, z = R.z + (s.v - .5) * R.h;
+      if (flow) { const f = flow[Math.floor(s.r3 * .999 * flow.length)], T = f.length - 1, k = smooth(t * 1.15) * T, i = Math.min(T - 1, Math.floor(k)), g = k - i; const x1 = lerp(f[i][0], f[i + 1][0], g), y1 = lerp(f[i][1], f[i + 1][1], g), m = clamp(k); x = lerp(x, wx(x1) + (s.r - .5) * 5, m * .97); z = lerp(z, wz(y1) + (s.v - .5) * R.h + (s.r2 - .5) * 34 * m, m); }
+      if (a[4] < .05 && b[4] > .05) z += (unit.side ? 1 : -1) * (1 - smooth(t * dur / 6)) * (13 + 4 * s.r);     // arrivals march on from behind
+      if (mode === 'rout' && fade && s.r3 >= b[4]) { const e = smooth((t - .25) / .75) * 95, dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || 1; const ax = L > 20 ? dx / L : (R.x < 0 ? -.6 : .6), az = L > 20 ? dy / L : (unit.side ? 1 : -1); x += (ax + (s.r - .5) * .7) * e; z += (az + (s.r2 - .5) * .5) * e; }
+      return [x + (s.r - .5) * unit.jx, z + (s.r2 - .5) * unit.jz];
+    };
+    const p0 = pos(q), dt = .35 / dur, p1 = pos(Math.min(1, q + dt)), pm = q + dt > 1 ? pos(1 - dt) : p0, dx = p1[0] - pm[0], dz = p1[1] - pm[1], sp = fall ? 0 : q >= 1 ? 0 : Math.hypot(dx, dz) / .35;
+    out.x = p0[0]; out.z = p0[1]; out.sp = sp; out.dir = Math.atan2(dx, dz); out.fall = fall; out.dist = this.travel(unit, ph, q) + (a[4] < .05 ? smooth(q * dur / 6) * 15 : flow || mode === 'rout' && fade ? smooth(q * 1.2) * 90 : 0); return out;
+  }
+  travel(unit, ph, q) { const a = ph.a[unit.key], b = ph.b[unit.key]; return (Math.hypot(b[0] - a[0], b[1] - a[1]) + Math.abs(b[2] - a[2]) * .4) * S * smooth(q * 1.4); }
+  collectBodies(name) { // everyone who fell in the scenes before this one stays on the field
+    const list = [], o = {}; for (const h of this.job.phases[name].history || []) { const ph = this.job.phases[h]; for (const u of this.units) { const a = ph.a[u.key], b = ph.b[u.key]; if (!a || u.leader || b[4] >= a[4] - .02) continue; for (const s of u.sol) { this.soldier(u, s, ph, 1, 12, o); if (o.on && o.fall >= 1) list.push({ unit: u, s, x: o.x, z: o.z, h: s.r * 6.28 }); } } } return list;
+  }
+  update(p, t, dur, cam) {
+    const ph = this.ph, o = {}, live = this.units.map(u => ({ u, R: this.rect(u, ph, p) })).filter(e => e.R && Math.max(e.R.a, e.R.b) > .05), eng = []; this.live = live; this.w.shared.uTime.value = t;
+    for (const c of Object.values(this.crowds)) c.begin();
+    for (const A of live) { A.foes = live.filter(B => B.u.side !== A.u.side && !B.u.leader && B.R.al > .12 && A.R.al > .12); A.gap = 1e9;
+      for (const B of A.foes) { const gx = Math.max(0, Math.abs(A.R.x - B.R.x) - (A.R.w + B.R.w) / 2), gz = Math.max(0, Math.abs(A.R.z - B.R.z) - (A.R.h + B.R.h) / 2), g = Math.hypot(gx, gz); if (g < A.gap) { A.gap = g; A.foe = B; } } if (A.gap < 9 && !A.u.leader) eng.push(A); }
+    this.engaged = eng; const cx = cam.position.x, cy = cam.position.y, cz = cam.position.z, fov = cam.fov / 35, act = [0, 0, 0, 0], ps = [0, 0, 0, 0], vr = [0, 0, 1, 0], dir = cam.getWorldDirection(new THREE.Vector3());
+    const levelFor = (x, z, big) => { const dx = x - cx, dz = z - cz, d = Math.hypot(dx, cy, dz) * fov / big; if ((dx * dir.x + dz * dir.z - cy * dir.y) < -12) return 2; return d < this.q.near ? 0 : d < this.q.mid ? 1 : 2; };
+    for (const A of live) {
+      const u = A.u, crowd = this.crowds[u.name], std = this.crowds[u.name + '+std'], big = { foot: 1, horse: 1.5, elephant: 2.6, chariot: 1.8 }[u.kind], home = u.side ? Math.PI : 0;
+      let base = home; if (A.foe && A.gap < 60) { const dx = A.foe.R.x - A.R.x, dz = A.foe.R.z - A.R.z; base = Math.abs(dz) > Math.abs(dx) * .5 || A.gap > 20 ? (dz > 0 ? 0 : Math.PI) : Math.atan2(dx, dz); }
+      for (const s of u.sol) {
+        this.soldier(u, s, ph, p, dur, o); if (!o.on) continue; let { x, z } = o, fight = 0, head = base;
+        if (!o.fall && !u.leader && A.gap < 10) for (const B of A.foes) { const nx = clamp(x, B.R.x - B.R.w / 2, B.R.x + B.R.w / 2), nz = clamp(z, B.R.z - B.R.h / 2, B.R.z + B.R.h / 2), d = Math.hypot(nx - x, nz - z), reach = A.gap + (u.kind === 'foot' ? 4.2 : 6);
+          if (d < reach) { const k = clamp(1 - (d - A.gap) / (reach - A.gap)), step = Math.max(0, A.gap / 2 - (u.kind === 'foot' ? .55 : 1.3)) * k, L = d || 1; x += (nx - x) / L * step + Math.sin(t * .9 + s.r * 40) * .18 * k; z += (nz - z) / L * step + Math.sin(t * 1.3 + s.r2 * 40) * .25 * k; fight = Math.max(fight, clamp(k * 1.5)); head = Math.atan2(nx - x, nz - z) + (s.r2 - .5) * .5; } }
+        const mv = clamp((o.sp - .25) / .7); let h = head; if (mv > 0) { let dh = o.dir - head; dh = Math.atan2(Math.sin(dh), Math.cos(dh)); if (Math.abs(dh) > 2.5 && o.sp < 2.2) dh = 0; h = head + dh * mv * (fight ? .3 : 1); } h += (s.r - .5) * .16;
+        const stride = u.kind === 'foot' ? .78 : u.kind === 'elephant' ? 1.5 : 1.35, run = u.kind === 'foot' ? clamp((o.sp - 2.6) / 3) : clamp((o.sp - 4) / 6), gait = mv * (1 + .6 * run);
+        ps[0] = x; ps[1] = this.height(x, z); ps[2] = z; ps[3] = h; act[0] = o.dist / stride * Math.PI * (1 - .35 * run) + s.r * (u.kind === 'foot' ? 1.4 : 6.3); act[1] = gait; act[2] = u.kind === 'elephant' ? (A.gap < 40 && s.r > .4 ? .7 : 0) : fight; act[3] = o.fall;
+        vr[0] = s.r; vr[1] = s.r2; vr[2] = .95 + .1 * s.r2; vr[3] = u.look.weapon === 'sarissa' ? (s.row < 5 && A.gap < 30 ? 1 : 0) : u.look.weapon === 'spear' ? Math.max(fight, s.row < 2 && A.gap < 22 ? .8 : 0) : u.look.weapon === 'javelin' ? fight * .6 : 0;
+        const front = base === 0 ? u.rows - 1 : 0, bearer = u.std && s.row === front && s.col % 14 === 7 && !o.fall; (bearer ? std : crowd).put(levelFor(x, z, big), ps, act, vr);
+      }
+    }
+    for (const b of this.bodies) { ps[0] = b.x; ps[1] = this.height(b.x, b.z); ps[2] = b.z; ps[3] = b.h; act[0] = b.s.r * 6; act[1] = 0; act[2] = 0; act[3] = 1; vr[0] = b.s.r; vr[1] = b.s.r2; vr[2] = 1; vr[3] = 0; this.crowds[b.unit.name].put(Math.max(1, levelFor(b.x, b.z, 1)), ps, act, vr); }
+    for (const c of Object.values(this.crowds)) c.end();
+    this.updateDust(p, t, dur, cam); this.updateMissiles(t); this.grassU.uC.value.set(cx + dir.x * 34, cz + dir.z * 34);
+    for (const a of this.arrows) { a.mesh.userData.u.uHead.value = smooth((p - a.p0) / Math.max(1e-6, a.p1 - a.p0)); a.mesh.userData.u.uTime.value = t; a.mesh.userData.u.uA.value = this.arrowA ?? 1; a.mesh.visible = (this.arrowA ?? 1) > .01 && p > a.p0; }
+  }
+  buildArrows() {
+    for (const a of this.arrows || []) { this.group.remove(a.mesh); a.mesh.geometry.dispose(); a.mesh.material.dispose(); }
+    this.arrows = (this.ph.arrows || []).map(([pts, p0, p1, c]) => { const col = c[0] > 200 && c[1] > 200 ? [1.15, 1.0, .72] : [Math.pow(c[0] / 255, 2.2) * 2.2 + .02, Math.pow(c[1] / 255, 2.2) * 2.2 + .02, Math.pow(c[2] / 255, 2.2) * 2.2 + .02]; const mesh = ribbon(pts.map(q => [wx(q[0]), wz(q[1])]), 5.4, 0xffffff, (x, z) => this.height(x, z), 2.3); mesh.userData.u.uCol.value.setRGB(...col); this.group.add(mesh); return { mesh, p0, p1 }; });
+  }
+  // ---------------------------------------------------------------- dust and missiles
+  buildDust() {
+    const n = this.dustN = this.q.dust, g = new THREE.InstancedBufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute([-1, -1, 0, 1, -1, 0, 1, 1, 0, -1, 1, 0], 3)); g.setIndex([0, 1, 2, 0, 2, 3]);
+    this.dP = new THREE.InstancedBufferAttribute(new Float32Array(n * 4), 4).setUsage(THREE.DynamicDrawUsage); this.dQ = new THREE.InstancedBufferAttribute(new Float32Array(n * 4), 4).setUsage(THREE.DynamicDrawUsage); g.setAttribute('iP', this.dP); g.setAttribute('iQ', this.dQ); this.dG = g;
+    const m = new THREE.Mesh(g, new THREE.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { ...this.w.skyU, cD: { value: new THREE.Vector3(...this.pal.b) } },
+      vertexShader: 'attribute vec4 iP,iQ; varying vec2 vU; varying vec4 vQ; varying vec3 vV; varying float vH; void main(){ vU=position.xy; vQ=iQ; vec4 c=viewMatrix*vec4(iP.xyz,1.); float a=iQ.y*6.28+iQ.z*.4; vec2 q=mat2(cos(a),sin(a),-sin(a),cos(a))*position.xy; c.xy+=q*iP.w*vec2(1.25,.8); vec3 wp=(inverse(viewMatrix)*c).xyz; vH=wp.y-iQ.w; vV=wp-cameraPosition; gl_Position=projectionMatrix*c; }',
+      fragmentShader: `varying vec2 vU; varying vec4 vQ; varying vec3 vV; varying float vH; uniform sampler2D tNoise; uniform vec3 cD,uSunCol,uHorCol,uSkyCol,uSunDir; void main(){ float r=length(vU); if(r>1.) discard; vec2 q=vU*.10+vQ.yz*vec2(3.1,.7); float n=texture2D(tNoise,q).g*.6+texture2D(tNoise,q*2.3).b*.4; float a=smoothstep(1.,.15,r+(.5-n)*.9)*vQ.x;
+        float back=pow(max(dot(normalize(vV),uSunDir),0.),5.); vec3 c=(cD*1.25+.10)*(uSunCol*(.17+.30*back)*(.65+.7*n)+uHorCol*.42+uSkyCol*.12); gl_FragColor=vec4(c,a*smoothstep(1.5,7.,length(vV))*smoothstep(-.05,1.3,vH)); }` }));
+    m.frustumCulled = false; m.renderOrder = 8; this.group.add(m); this.dust = m;
+  }
+  updateDust(p, t, dur, cam) {
+    const src = []; for (const A of this.live) { if (A.u.leader) continue; const v = Math.abs(this.travel(A.u, this.ph, Math.min(1, p + .5 / dur)) - this.travel(A.u, this.ph, Math.max(0, p - .5 / dur))) + (A.R.a < .05 && p < .6 ? 2 : 0) + (this.ph.flows?.[A.u.key] && p < .85 ? 7 : 0); const w = A.u.kind === 'foot' ? .5 : 2.6; if (v > .3) src.push({ A, k: Math.min(9, v) * w * Math.sqrt(A.R.w * Math.max(4, A.R.h)) * .06, mv: v }); if (A.gap < 9) src.push({ A, k: .035 * A.R.w, clash: true }); }
+    const tot = src.reduce((s, e) => s + e.k, 0), P = this.dP.array, Q = this.dQ.array, n = this.dustN, share = Math.min(1, tot / 26); const o = {}; let i = 0;
+    for (const e of src) { const m = Math.floor(n * share * e.k / (tot || 1)), sol = e.A.u.sol; for (let j = 0; j < m && i < n; j++) { const life = 3.2 + 2.4 * hash(j, 41), off = hash(j, 42) * life, c = Math.floor((t + off) / life), a = ((t + off) % life) / life, s = sol[Math.floor(hash(j, c, 43) * sol.length)], born = clamp(p - a * life / dur); this.soldier(e.A.u, s, this.ph, born, dur, o); if (!o.on) continue; let { x, z } = o; if (e.clash) { z = e.A.foe.R.z > e.A.R.z ? e.A.R.z + e.A.R.h / 2 + e.A.gap / 2 : e.A.R.z - e.A.R.h / 2 - e.A.gap / 2; if (e.A.foe.R.w < e.A.R.w) x = e.A.foe.R.x + (hash(j, c, 9) - .5) * e.A.foe.R.w; }
+        const g = this.height(x, z), sz = lerp(e.clash ? .8 : 1.1, e.clash ? 3 : 4.4, Math.sqrt(a)) * (.7 + .6 * hash(j, 44)); P[i * 4] = x + a * 2.6 + (hash(j, c, 45) - .5) * 3; P[i * 4 + 1] = g + .3 + a * (1.1 + sz * .28); P[i * 4 + 2] = z + (hash(j, c, 46) - .5) * 3; P[i * 4 + 3] = sz; Q[i * 4] = Math.min(1, a * 6) * Math.pow(1 - a, 1.5) * (e.clash ? .17 : clamp(.10 + e.mv * .022, 0, .30)); Q[i * 4 + 1] = hash(j, c, 47); Q[i * 4 + 2] = a; Q[i * 4 + 3] = g; i++; } }
+    this.dG.instanceCount = i; this.dP.needsUpdate = this.dQ.needsUpdate = true;
+  }
+  buildMissiles() { const g = new THREE.CylinderGeometry(.014, .014, 1.5, 4); g.rotateX(Math.PI / 2); this.mis = new THREE.InstancedMesh(g, new THREE.MeshStandardMaterial({ color: 0x4a3018, roughness: .8 }), 260); this.mis.frustumCulled = false; this.mis.castShadow = true; this.mis.count = 0; this.group.add(this.mis); this.mo = new THREE.Object3D(); }
+  updateMissiles(t) { let n = 0; const o = this.mo; for (const A of this.live) { if (A.u.look.weapon !== 'javelin' || A.gap > 60 || A.gap < 1 || !A.foe) continue; const B = A.foe.R, R = A.R; for (let j = 0; j < 34 && n < 260; j++) { const L = 1.35, per = 2.6 + 1.4 * hash(j, 61), T = t + hash(j, 62) * per, c = Math.floor(T / per), a = (T % per) / L; if (a > 1) continue; const x0 = R.x + (hash(j, c, 63) - .5) * R.w, z0 = R.z + (hash(j, c, 64) - .5) * R.h, x1 = clamp(x0, B.x - B.w / 2, B.x + B.w / 2) + (hash(j, c, 65) - .5) * 6, z1 = B.z + (hash(j, c, 66) - .5) * B.h, D = Math.hypot(x1 - x0, z1 - z0); if (D > 75) continue; const at = k => [lerp(x0, x1, k), 1.9 * (1 - k) + D * .30 * 4 * k * (1 - k) * .5 + .3, lerp(z0, z1, k)], p = at(a), q = at(Math.min(1.02, a + .02)); o.position.set(p[0], p[1] + this.height(p[0], p[2]), p[2]); o.lookAt(q[0], q[1] + this.height(p[0], p[2]), q[2]); o.updateMatrix(); this.mis.setMatrixAt(n++, o.matrix); } } this.mis.count = n; this.mis.instanceMatrix.needsUpdate = true; }
+
+  // ---------------------------------------------------------------- the director: which shot, when, on whom
+  plan(seg) {
+    const { cues, dur } = seg, ph = this.ph, A = this.job.alias || {}, tall = this.w.h > this.w.w, R = (k, p) => this.rect(this.units.find(u => u.key === k), ph, p);
+    const strong = this.units.filter(u => ph.a[u.key] && Math.max(ph.a[u.key][4], ph.b[u.key][4]) > .1 && !u.leader), movers = strong.map(u => { const a = ph.a[u.key], b = ph.b[u.key]; return [u, Math.hypot(b[0] - a[0], b[1] - a[1]) + (ph.flows?.[u.key] ? 500 : 0) + Math.abs(b[4] - a[4]) * 90]; }).sort((a, b) => b[1] - a[1]);
+    // cut points: sentence starts, and commas inside long sentences; no shot under 2.6 s, none over 6.8 s
+    const cuts = [0]; for (const c of cues) { const n = Math.max(1, Math.round((c[1] - c[0]) / 5.0)); for (let k = 0; k < n; k++) { const t = c[0] + (c[1] - c[0]) * k / n; if (t - cuts[cuts.length - 1] > 2.6 && dur - t > 2.2) cuts.push(t); } }
+    const said = (t0, t1) => { const text = cues.filter(c => c[1] > t0 + .3 && c[0] < t1 - .3).map(c => c[2]).join(' ').toLowerCase(); let hit = null, at = 1e9; for (const [word, key] of Object.entries(A)) { const i = text.search(new RegExp('\\b' + word)); if (i >= 0 && i < at && strong.some(u => u.key === key)) { at = i; hit = key; } } return hit; };
+    const shots = []; let lastWide = -9; const id = hash(seg.index, 5, this.seed);
+    cuts.forEach((t0, i) => {
+      const t1 = cuts[i + 1] ?? dur, pm = (t0 + t1) / 2 / dur, key = said(t0, t1) || movers[i % Math.max(1, Math.min(3, movers.length))]?.[0].key, u = this.units.find(v => v.key === key) || strong[0], r = R(u.key, pm), el = this.live0(pm).filter(e => e.gap < 9);
+      let type; const fighting = el.length > 0, moving = movers[0] && movers[0][1] > 60 && pm < .72, wideDue = i === 0 ? (seg.first ? false : true) : i - lastWide >= 3;
+      if (seg.first && i === 0) type = fighting ? 'clash' : 'front'; else if (wideDue) type = 'tactic';
+      else if (fighting && (i + (id > .5 ? 1 : 0)) % 2) type = 'clash'; else if (moving && r.al > .1 && (u.kind !== 'foot' || i % 2)) type = 'chase'; else type = ['front', 'over', 'hero', 'sweep'][(i + Math.floor(id * 4)) % 4];
+      if (type === 'tactic') lastWide = i; shots.push({ t0, t1, type, key: u.key, i, dirn: hash(i, seg.index, 3) > .5 ? 1 : -1, fight: el.length ? el[Math.floor(hash(i, 4) * el.length)] : null });
+    }); return this.shots = shots;
+  }
+  live0(p) { const live = this.units.map(u => ({ u, R: this.rect(u, this.ph, p) })).filter(e => e.R && e.R.al > .12 && !e.u.leader); for (const A of live) { A.gap = 1e9; for (const B of live) if (B.u.side !== A.u.side) { const g = Math.hypot(Math.max(0, Math.abs(A.R.x - B.R.x) - (A.R.w + B.R.w) / 2), Math.max(0, Math.abs(A.R.z - B.R.z) - (A.R.h + B.R.h) / 2)); if (g < A.gap) { A.gap = g; A.foe = B; } } } return live; }
+  shoot(t, dur) { // place the camera; returns { shot, k, wide } so labels and arrows know when to show
+    const s = this.shots.find(q => t < q.t1) || this.shots[this.shots.length - 1], k = clamp((t - s.t0) / (s.t1 - s.t0)), e = smooth(k), p = t / dur, cam = this.w.camera, unit = this.units.find(u => u.key === s.key), R = this.rect(unit, this.ph, p), tall = this.w.h > this.w.w, big = unit.kind === 'elephant' ? 1.9 : unit.kind === 'foot' ? 1 : 1.35;
+    const fz = unit.side ? -1 : 1, frontZ = R.z + fz * R.h / 2, H = (x, z) => Math.max(this.height(x, z), -1.2); let P, T, fov = 30, foc = null, ap = .035, D = s.dirn, sh = .0; const set = (px, ph, pz, tx, th, tz) => { P = [px, H(px, pz) + ph, pz]; T = [tx, H(tx, tz) + th, tz]; };
+    if (s.type === 'tactic') { const L = [...this.live0(s.t0 / dur), ...this.live0(s.t1 / dur)]; let x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9; for (const q of L) { const r = q.R; x0 = Math.min(x0, r.x - r.w / 2); x1 = Math.max(x1, r.x + r.w / 2); z0 = Math.min(z0, r.z - r.h / 2); z1 = Math.max(z1, r.z + r.h / 2); }
+      x0 = Math.max(x0, -185); x1 = Math.min(x1, 185); z0 = Math.max(z0, -120); z1 = Math.min(z1, 125); const cx = (x0 + x1) / 2, cz = (z0 + z1) / 2, asp = this.w.w / this.w.h, need = tall ? Math.max((x1 - x0) * .86, (z1 - z0) / asp * 1.06, 70) : Math.max((x1 - x0) / asp * 1.02, (z1 - z0) * 1.12, 62), d = need / (2 * Math.tan(15 * Math.PI / 180)) * (1.06 - .10 * e), az = D * (.20 - .30 * e) * (tall ? .5 : 1) + (tall ? Math.PI / 2 : 0), tilt = (tall ? .98 : .80) + .05 * e; fov = 30;
+      P = [cx + Math.sin(az) * d * Math.cos(tilt), Math.sin(tilt) * d, cz + Math.cos(az) * d * Math.cos(tilt)]; T = [cx, 0, cz + (tall ? 0 : 4)]; ap = .22 * d / 100 * .1; foc = d; }
+    else if (s.type === 'clash' && s.fight) { const f = s.fight, F = f.foe, zc = f.R.z < F.R.z ? (f.R.z + f.R.h / 2 + F.R.z - F.R.h / 2) / 2 : (f.R.z - f.R.h / 2 + F.R.z + F.R.h / 2) / 2, w = Math.min(f.R.w, F.R.w), xc = (Math.max(f.R.x - f.R.w / 2, F.R.x - F.R.w / 2) + Math.min(f.R.x + f.R.w / 2, F.R.x + F.R.w / 2)) / 2 + (hash(s.i, 8) - .5) * w * .5, a = (.25 + .55 * e) * D + (D > 0 ? .9 : -.9), d = 11.5 - 3.2 * e; set(xc + Math.sin(a) * d, 2.5 + 1.2 * (1 - e), zc + Math.cos(a) * d * .55, xc - Math.sin(a) * 3, 1.15, zc); fov = 34; foc = d; ap = .11; sh = 1; }
+    else if (s.type === 'front') { const x = R.x + D * (.30 - .32 * e) * R.w, off = 4.2 * big; set(x + D * off * 1.2, 1.35 * big, frontZ + fz * off * .95, x - D * 2.6, 1.3 * big, frontZ - fz * 1.2); fov = 32; ap = .10; foc = off * 1.45; sh = .4; }
+    else if (s.type === 'hero') { const x = R.x + D * .16 * R.w, d = (7.6 - 2.8 * e) * big; set(x + D * d * .45, .62 * big, frontZ + fz * d, x, 1.75 * big, frontZ - fz * 1.5); fov = 30; ap = .10; foc = d; sh = .35; }
+    else if (s.type === 'chase') { const x = R.x - D * R.w * .1, ox = D * (R.w * .5 + 9 * big); if (R.w > 60) { set(x + D * (4 - 9 * e), 2.3 * big, frontZ + fz * (13 - 3 * e) * big, x - D * 3, 1.3 * big, frontZ - fz * 3); foc = 12 * big; } else { set(R.x + ox, 2.1 * big, R.z + fz * (R.h * .5 + 7 - 9 * e), R.x, 1.4 * big, R.z + fz * 1.5); foc = Math.abs(ox) - R.w * .4; } fov = 36; ap = .07; sh = 1.3; }
+    else if (s.type === 'over') { const x = R.x + D * R.w * .12, b = R.z - fz * (R.h / 2 + 11 - 4 * e); set(x + D * 5, (5.6 + 3.4 * e) * Math.sqrt(big), b, x - D * 9, .4, frontZ + fz * 42); fov = 36; ap = .025; foc = 34; }
+    else { const x = R.x + D * (.55 - 1.0 * e) * Math.min(R.w, 90); set(x, (7.5 + 2.5 * e) * Math.sqrt(big), frontZ + fz * (20 - 3 * e) * Math.sqrt(big), x - D * 9, .8, R.z); fov = 34; ap = .05; foc = 21 * Math.sqrt(big); }
+    if (tall && s.type !== 'tactic') fov *= 1.28;
+    const n = (a, b) => (Math.sin(t * a + b) + .5 * Math.sin(t * a * 2.3 + b * 2)) * sh; P[0] += n(1.7, 1) * .035; P[1] += n(2.3, 2) * .03 * big; T[0] += n(1.9, 4) * .035; T[1] += n(2.9, 5) * .03;
+    P[1] = Math.max(P[1], this.height(P[0], P[2]) + .45); cam.position.set(...P); cam.fov = fov; cam.up.set(0, 1, 0); cam.lookAt(...T); cam.near = s.type === 'tactic' ? 4 : .3; cam.far = 9000; cam.updateProjectionMatrix(); cam.updateMatrixWorld();
+    { const f = this.w.fill, m = this.w.mood; f.color.setRGB(...m.hor); f.intensity = 1.5; f.position.set(P[0], P[1] + 4, P[2]); f.target.position.set(T[0], T[1], T[2]); f.target.updateMatrixWorld(); }
+    const d = foc ?? 10; this.w.focus = d; this.w.aperture = ap * .5 * (this.q.dofK ?? 1); const rad = s.type === 'tactic' ? d * .62 : clamp(d * 3.2, 26, 90); const g = cam.getWorldDirection(new THREE.Vector3()), kf = s.type === 'tactic' ? d : rad * .72; this.w.shadowAround(P[0] + g.x * kf, 0, P[2] + g.z * kf, rad);
+    return { shot: s, k, wide: s.type === 'tactic' ? smooth(Math.min(k, 1 - k) * (s.t1 - s.t0) * 2.2) : 0 };
+  }
+}
