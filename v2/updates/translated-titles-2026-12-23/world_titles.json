@@ -809,6 +809,21 @@
     "ru": "Они проиграли в центре, но выиграли битву. Марафон, 490 до н.э.",
     "bn": "মাঝখানে হেরেও তারা যুদ্ধ জিতল। ম্যারাথন, ৪৯০ খ্রিস্টপূর্ব"
    }
+  },
+  "emperors/film_gaugamela_one_step": {
+   "title": "How Do You Stop 200 Chariots With Blades? One Step.",
+   "titles": {
+    "es": "¿Cómo se detienen 200 carros con cuchillas? Con un solo paso.",
+    "pt": "Como parar 200 carros com lâminas? Com um só passo.",
+    "hi": "ब्लेड वाले 200 रथों को कैसे रोकें? बस एक क़दम से।",
+    "id": "Bagaimana menghentikan 200 kereta perang berbilah? Satu langkah saja.",
+    "ar": "كيف توقف 200 عربة ذات شفرات؟ بخطوة واحدة.",
+    "fr": "Comment arrêter 200 chars armés de lames ? En un seul pas.",
+    "de": "Wie stoppt man 200 Streitwagen mit Klingen? Mit einem Schritt.",
+    "ja": "刃のついた戦車200台をどう止める？たった一歩で。",
+    "ru": "Как остановить 200 колесниц с лезвиями? Одним шагом.",
+    "bn": "ধারালো ফলা লাগানো ২০০ রথ থামাবেন কীভাবে? মাত্র এক পা সরে।"
+   }
   }
  },
  "already_uploaded": {
