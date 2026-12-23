@@ -200,3 +200,47 @@ def test_men_who_are_not_there_yet_leave_no_bodies_behind():
     text = (library.BATTLES / "marathon.txt").read_text(encoding="utf-8").replace("phase stand dawn: mid back 60", "phase stand dawn: best gone; mid back 60", 1)
     a, b, *_ = library.build("x", text)[0].BATTLE["phases"]["stand"]
     assert a["best"][4] == b["best"][4] == 0 and a["mid"][4] == b["mid"][4] == 1
+
+
+@pytest.mark.parametrize("bad_browsers, works", [(1, True), (2, True), (3, False)])
+def test_a_stuck_browser_is_replaced_and_finished_scenes_are_kept(monkeypatch, tmp_path, bad_browsers, works):
+    """Scene 1 freezes in the first browsers. A new one carries on from it, and gives up after the third time."""
+    import io
+    import queue
+    asked = []
+
+    class Browser:
+        def __init__(self, job, atlas):
+            self.want, self.n = queue.Queue(), len(asked)
+            asked.append([])
+
+        def frame(self, timeout):
+            k, i = self.want.get_nowait()
+            asked[self.n].append(k)
+            if self.n < bad_browsers and (k, i) == (1, 2):
+                raise render.Stuck("no frame")
+            return b"%d.%d " % (k, i)
+
+        def close(self):
+            asked[self.n].append("closed")
+
+    class Encoder:
+        def __init__(self, out, nvenc):
+            self.out, self.stdin = out, io.BytesIO()
+            self.stdin.close = lambda: self.out.write_bytes(self.stdin.getvalue())
+
+        def wait(self):
+            return 0
+
+    monkeypatch.setattr(render, "Farm", Browser)
+    monkeypatch.setattr(render, "encoder", Encoder)
+    monkeypatch.setattr(render, "has_nvenc", lambda: False)
+    job = {"scenes": [{"index": k, "dur": 4 / render.FPS} for k in range(3)]}
+    if works:
+        files = render.render(job, tmp_path)
+        assert [f.read_bytes() for f in files] == [b"".join(b"%d.%d " % (k, i) for i in range(4)) for k in range(3)]
+    else:
+        with pytest.raises(render.Stuck):
+            render.render(job, tmp_path)
+    assert len(asked) == min(bad_browsers + 1, 3) and all(a[-1] == "closed" for a in asked)
+    assert all(0 not in a for a in asked[1:])                   # the finished scene is not drawn twice

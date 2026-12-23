@@ -200,6 +200,10 @@ def browser_path():
     return found
 
 
+class Stuck(RuntimeError):
+    """The browser stopped sending frames. A new browser can carry on from the first unfinished scene."""
+
+
 class Farm:
     """Serves the engine to one browser and hands it frames to draw; frames come back in order through `frame`."""
 
@@ -266,12 +270,12 @@ class Farm:
                 f = self.got.get(timeout=2)
             except queue.Empty:
                 if self.proc.poll() is not None:
-                    raise RuntimeError(f"the browser closed (exit code {self.proc.returncode})") from None
+                    raise Stuck(f"the browser closed (exit code {self.proc.returncode})") from None
                 if time.time() > end:
-                    raise RuntimeError(f"no frame for {timeout} s") from None
+                    raise Stuck(f"no frame for {timeout} s") from None
                 continue
             if f is None:
-                raise RuntimeError("the page stopped: " + str(self.dead))
+                raise Stuck("the page stopped: " + str(self.dead))
             return f
 
     def close(self):
@@ -328,29 +332,41 @@ def render(job, out_dir, only=None):
     if not todo:
         return files
     counts = {k: round(job["scenes"][k]["dur"] * FPS) for k in todo}
-    farm, nvenc, t0, done = Farm(job, BUILD / "atlas"), has_nvenc(), time.time(), 0
-    try:
-        for k in todo:
-            for i in range(counts[k]):
-                farm.want.put([k, i])
-        farm.want.put(None)
-        for k in todo:
-            tmp = files[k].with_suffix(".part")
-            enc = encoder(tmp, nvenc)
-            try:
-                for _ in range(counts[k]):
-                    enc.stdin.write(farm.frame())
-            finally:
-                enc.stdin.close()
-                code = enc.wait()
-            if code:
-                raise RuntimeError(f"ffmpeg failed on scene {k}")
-            os.replace(tmp, files[k])
-            files[k].with_suffix(".id").write_text(fingerprint(job, k, engine))
-            done += counts[k]
-            print(f"scene {k} done, {done}/{sum(counts.values())} frames, {done / (time.time() - t0):.1f} a second", flush=True)
-    finally:
-        farm.close()
+    nvenc, t0, total, stuck = has_nvenc(), time.time(), sum(counts.values()), {}
+    while todo:
+        farm = Farm(job, BUILD / "atlas")
+        try:
+            for k in todo:
+                for i in range(counts[k]):
+                    farm.want.put([k, i])
+            farm.want.put(None)
+            wait = 600                                          # loading the page and the first picture can be slow, the rest cannot
+            while todo:
+                k = todo[0]
+                tmp = files[k].with_suffix(".part")
+                enc = encoder(tmp, nvenc)
+                try:
+                    for _ in range(counts[k]):
+                        enc.stdin.write(farm.frame(wait))
+                        wait = 180
+                finally:
+                    enc.stdin.close()
+                    code = enc.wait()
+                if code:
+                    raise RuntimeError(f"ffmpeg failed on scene {k}")
+                os.replace(tmp, files[k])
+                files[k].with_suffix(".id").write_text(fingerprint(job, k, engine))
+                todo.pop(0)
+                done = total - sum(counts[j] for j in todo)
+                print(f"scene {k} done, {done}/{total} frames, {done / (time.time() - t0):.1f} a second", flush=True)
+        except Stuck as e:
+            k = todo[0]
+            stuck[k] = stuck.get(k, 0) + 1
+            if stuck[k] > 2:
+                raise
+            print(f"scene {k} got stuck ({e}), starting a new browser", flush=True)
+        finally:
+            farm.close()
     return files
 
 
