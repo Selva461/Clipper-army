@@ -122,7 +122,7 @@ SEGMENTS = [
 BATTLE_CHAPTERS = ("Chapter 6: The horses", "Chapter 7: The middle bends", "Chapter 8: The trap closes")
 
 # Shorts cut from this episode: (name, scenes, on-screen hook)
-SHORTS = [("cannae_trap", [0, 1, 2], "Can you spot the trap?"), ("cannae_paullus", [32, 33], "He gave away his only way out")]
+SHORTS = [("cannae_paullus", [32, 33], "He gave away his only way out")]
 
 COLD_OPEN = "The trap at Cannae"
 BLURB = ("On 2 August 216 BC, beside the river Aufidus in southern Italy, the largest army Rome had ever sent into a single battle, "

@@ -169,8 +169,29 @@ SHORTS = {
 }
 # Shorts written for the phone from the first word, not cut out of the long film: name, scenes, on-screen hook, title.
 # Shape: the odd fact as a question (0-5 s), why it matters, the trick, the clash, the collapse, and a last line that leads back into the question.
-# Facts below: Arrian, Anabasis 3.8 (ground levelled, 200 chariots), 3.13 (sideways, ranks opened), 3.14 (the gap, Darius the first to run).
+# A Short never ends on a promise. The openings of the long films used to be Shorts too, and asked a question nobody answered.
+# Gaugamela: Arrian, Anabasis 3.8 (ground levelled, 200 chariots), 3.13 (sideways, ranks opened), 3.14 (the gap, Darius the first to run).
+# Zama: Polybius 15.14 (bugle, wounded to the rear, one line, equal in numbers and bravery, riders back at the right moment), 15.15 (Hannibal gets away), 15.16 (he tired the Romans first).
+# Cannae: Polybius 3.113-114 (crescent, 80,000 against about 40,000 on foot), 3.115 (centre gives way, Africans turn in), 3.116 (riders from behind).
 TOLD = {
+    "zama": [
+        ("full_stop", [
+            (("battle", "z_clash"), "Who stops in the middle of a battle? Red is Rome. Blue is Hannibal. And the Roman general, Scipio, is about to do it."),
+            (("battle", "z_break"), "{HANNIBAL'S PLAN} Hannibal sends his weaker men first, to make the Romans tired. His best men wait at the back, and rest."),
+            (("battle", "z_reform"), "{STOP!} So Scipio blows a horn, and calls his men back. {^ONE LONG LINE} The hurt men go to the back. The tired men stay in the middle. The fresh men go to the sides."),
+            (("battle", "z_meet"), "{THE BEST AGAINST THE BEST} Now the two lines crash together. Same numbers, same courage. Nobody takes a step back."),
+            (("battle", "z_rear"), "{LOOK BEHIND HANNIBAL} And then, horses. The riders of Rome are back, and they hit him from behind."),
+            (("battle", "z_end"), "{HANNIBAL LOSES} Hannibal gets away, but his army does not. So who stops in the middle of a battle? Scipio. And he wins it."),
+        ], "Who stops in the middle of a battle?", "He Stopped in the Middle of a Battle, and Beat Hannibal")],
+    "cannae": [
+        ("lose_the_middle", [
+            (("battle", "coldopen"), "Why does Hannibal want the middle of his army to lose? Red is Rome, with eighty thousand men on foot. Blue has about half."),
+            (("battle", "deploy_africans"), "{^LOOK AT THE SHAPE} Look at his line. It bends towards the Romans, like a bow. And his best men stand at the two ends, and wait."),
+            (("battle", "center_push"), "{THE MIDDLE GIVES WAY} The Romans push the middle back, and back. They think they are winning. So they all run in."),
+            (("battle", "africans_turn"), "{^NOW} And now Hannibal's best men are on both sides of them. They turn, and they attack."),
+            (("battle", "rear_charge"), "{AND THE DOOR SHUTS} Then his riders hit the Romans from behind. Front, back, left, right. There is no way out."),
+            (("battle", "encircled"), "{THE BIGGER ARMY LOSES} Most of the biggest army Rome had ever sent is gone in one day. That is why Hannibal wanted the middle to lose."),
+        ], "Why does he want to lose the middle?", "Hannibal Let Rome Push Him Back. It Was a Trap.")],
     "gaugamela": [
         ("one_step", [
             (("battle", "g_chariots"), "Two hundred chariots are racing at you, with blades on the wheels. What do you do? {THE KING'S SECRET WEAPON} The king of Persia even made the whole field flat, just for them."),

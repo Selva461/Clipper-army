@@ -21,6 +21,19 @@ Its numbers come with no retention curves. Compare views and % watched of new an
 ## Bug found
 Darius's head floated off his body in his chariot (seen in film_gaugamela_sideways, about 20-24 s). Fixed; files made before this change need drawing again.
 
+## All four ratings
+| Reel | Look | Overall | Story | Acting | Camera | Who is who | Sound | Ending |
+|---|---|---|---|---|---|---|---|---|
+| Alexander oversleeps | old | 4 | 6 | 2.5 | 5 | 4.5 | 4 | 3 |
+| Cyrus and the camels | old | 4 | 7 | 2 | 4 | 3 | 4 | 4 |
+| Actium | old | 3 | 7 | 2 | 3 | 2 | 4 | 5 |
+| Zama, "He stopped in the middle of a battle" | new, before PR 14 | 4 | 4 | 3 | 5 | 7 | 5 | 3 |
+
+The new look helps (who is who, first 2 seconds, sound), but this Short was only the long film's opening: it asks a question, spends 35 of 80 seconds
+introducing two people, and stops without an answer. Gemini would rather keep watching Cyrus, "because it actually finishes its story".
+
+**Rule taken from this: a Short never ends on a promise.** The three film openings are no longer Shorts. `casting.TOLD` has a complete story for each instead:
+`zama_full_stop` (56 s), `cannae_lose_the_middle` (53 s), `gaugamela_one_step` (57 s). The text-file battles have the same weakness in `_part0`, and often in `_part1`.
+
 ## Not done yet
-1. Watch one Short as moving video (only stills were checked).
-2. Gemini ratings for Cyrus (oua5OPnSF00), Actium (1tUW7HjdNLA) and new-look Zama (BMFWxwsYzI0, public from 09:00 UTC 23 Dec).
+Watch the written Shorts as moving video at full quality, and compare their views and % watched with the older ones.

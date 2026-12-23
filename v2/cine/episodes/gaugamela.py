@@ -194,7 +194,7 @@ SEGMENTS = [
 ]
 
 BATTLE_CHAPTERS = ("Chapter 4: Walking sideways", "Chapter 5: Into the gap", "Chapter 6: The hardest choice")
-SHORTS = [("gaugamela_coldopen", [0, 1, 2, 3], "He found the one gap in a giant army"), ("gaugamela_chariots", [22, 23], "200 chariots with blades vs Alexander")]
+SHORTS = [("gaugamela_chariots", [22, 23], "200 chariots with blades vs Alexander")]
 
 COLD_OPEN = "The gap in a giant army"
 BLURB = ("Gaugamela, northern Mesopotamia, 1 October 331 BC. Darius III chose the battlefield himself. He had the ground levelled so his 200 "

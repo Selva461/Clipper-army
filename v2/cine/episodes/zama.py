@@ -194,7 +194,7 @@ SEGMENTS = [
 ]
 
 BATTLE_CHAPTERS = ("Chapter 5: The charge", "Chapter 6: Hannibal's army breaks", "Chapter 7: The strangest move of the day", "Chapter 8: The dust cloud")
-SHORTS = [("zama_coldopen", [0, 1, 2, 3], "He stopped in the middle of a battle"), ("zama_elephants", [16, 17, 18, 20], "How do you stop 80 elephants?")]
+SHORTS = [("zama_elephants", [16, 17, 18, 20], "How do you stop 80 elephants?")]
 
 COLD_OPEN = "The general who stopped the battle"
 BLURB = ("Zama, North Africa, 202 BC. Hannibal, undefeated in Italy for fifteen years, faced Publius Cornelius Scipio with 80 war elephants "
