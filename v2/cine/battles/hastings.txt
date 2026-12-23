@@ -47,6 +47,20 @@ phase end dusk: hc flees; f1+f2 gone; ft forward 60
 [battle trick]
 {THEN THEY RUN AWAY} All day long, nobody can break it. And then the men in red turn around, and run away. That is how they win England.
 
+## The whole battle in one minute
+[battle climb]
+{A WALL MADE OF PEOPLE} Blue are the English. They stand on a hill, shield next to shield, like a wall. Red are the Normans, and they cannot get in.
+[battle panic]
+{HE IS DEAD!} Then somebody shouts, our leader is dead! And the Normans run.
+[battle helmet]
+{LOOK AT ME} But William is alive. He lifts his helmet, and shows his face. And he sees something. Some of the English have left their wall, to run after them.
+[battle trick]
+{WHAT IF WE DO IT AGAIN?} So they run away again. This time, on purpose.
+[battle turn]
+{NOW TURN AROUND} The English come down the hill, and the horses turn around. And every time, the wall gets thinner.
+[battle last]
+{THE LAST ATTACK} In the evening, King Harold falls. Nobody could break that wall. So they ran away, and it came down by itself.
+
 # Three men, one crown | Everybody wants the same crown | Three Men Wanted One Crown | Who becomes king, if three men want the same crown? It is ten sixty six. The old king of England has died.
 [hero harold wall]
 {KING FOR NINE MONTHS} This is Harold. He has been king of England for nine months. And they are not good ones, because two other men say, that crown is mine.

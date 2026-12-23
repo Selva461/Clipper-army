@@ -50,6 +50,20 @@ phase silent dusk: guides home; wl+wm+wr back 120; back gone; van+mid+rear+horse
 [battle ambush]
 {HE IS THE TRAP} He is also the man who planned this. In a few days, almost nobody in that army will be alive. And the most powerful man on earth will be shouting at a door.
 
+## The whole battle in one minute
+[battle march]
+{THREE ROMAN LEGIONS} Red is Rome, one of the best armies in the world. They walk through a forest in Germany. And they feel safe, because a friend shows them the way.
+[hero arminius march]
+{THE FRIEND} This is Arminius. He eats dinner with their general, Varus. Somebody even warns Varus. He does not believe it.
+[battle leave]
+{I WILL BRING HELP} I will ride ahead, says Arminius, and bring you help. And he rides away.
+[battle storm]
+{^A LONG, THIN LINE} Then comes the storm. The path is so small that the army is one long, thin line.
+[battle ambush]
+{OUT OF THE TREES} And out of the trees come the Germans. Arminius is back. But not to help.
+[battle last]
+{THEY TRUSTED HIM} It goes on for days, and almost nobody gets out. That is how fifteen thousand soldiers walk into a trap. A friend holds the door open.
+
 # The two men | A Roman knight with a secret | The Roman Knight Who Was Secretly Rome's Worst Enemy | How did a Roman knight become Rome's worst enemy?
 [hero arminius march]
 This is Arminius. He is the son of a German chief. {ROME TRAINED HIM} But he fought for Rome, and Rome made him a citizen, and even a knight. He is about twenty five years old.

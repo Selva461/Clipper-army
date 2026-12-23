@@ -53,6 +53,20 @@ phase after dusk: k2 gone; k3 flees; al home; ar home
 [battle mud]
 {THE REAL WINNER} People will say it was the king. People will say it was the arrows. But the first thing that beat the knights of France was a field, full of mud.
 
+## The whole battle in one minute
+[battle wait]
+{THEY SHOULD LOSE} Red is England. They have walked for weeks, in the rain, and they are hungry. Blue is France, with many more knights.
+[battle arrows]
+{MAKE THEM ANGRY} The French can just wait. So the English shoot arrows, to make them angry. And it works.
+[battle horses]
+{THE HORSES COME FIRST} The horses charge, into the arrows, and into sharp poles. They turn around, and run back over their own men.
+[battle mud]
+{EVERY STEP IS WORK} Then the knights walk. The field is deep mud. And each of them wears twenty five kilos of steel.
+[battle crush]
+{^NO ROOM TO MOVE} There are woods on both sides, so they get squeezed together. They cannot even lift their arms.
+[battle axes]
+{NO SHOES, NO PROBLEM} And the archers drop their bows, and run in, light and fast. So who beat the best knights in Europe? Hungry men, and a muddy field.
+
 # A king with a plan | A young king starts a war | The Young King Who Wanted the Crown of France | Why did a young king of England want to be king of France too?
 [hero henry closer]
 This is Henry the Fifth, king of England. He is twenty nine years old. {HE WANTS FRANCE} He says that he should be king of France too, because of his family. France says no.

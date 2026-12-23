@@ -265,14 +265,17 @@ def build(name, text):
     if set(teams) != {"north", "south"} or not phases:
         raise Mistake("needs a north and a south army, and at least one phase")
 
-    vis, words = None, []
+    vis, words, tale = None, [], None
 
     def close():
         if vis:
             if vis[0] == "map" and any(i[0] == "title" for i in vis[2]) and any("{" in w for w in words):
                 raise Mistake(f"a map has either a title or {{BIG WORDS}}, they would cover each other: {words[0]!r}")
-            segments.append((vis, " ".join(words)))
-            chapters[-1]["scenes"].append(len(segments) - 1)
+            if tale is not None:
+                tale.append((vis, " ".join(words)))
+            else:
+                segments.append((vis, " ".join(words)))
+                chapters[-1]["scenes"].append(len(segments) - 1)
     for line in lines[story:] + ["# "]:
         s = line.strip()
         if s.startswith("#"):
@@ -280,6 +283,12 @@ def build(name, text):
             vis, words = None, []
             if s == "#":
                 break
+            if s.startswith("##"):                              # what the opening's Short tells instead: the whole battle, with its end
+                if len(chapters) != 1 or not chapters[0]["ask"] or "tale" in chapters[0]:
+                    raise Mistake(f"the one minute story stands once, after the opening, and the opening has a question: {line!r}")
+                tale = chapters[0]["tale"] = []
+                continue
+            tale = None
             title, hook, short, ask = (_parts(s[1:], 1, line) + ["", "", ""])[:4]
             if ask and "?" not in ask:
                 raise Mistake(f"the last part of a chapter line is the question its Short opens with: {ask!r}")
@@ -321,7 +330,11 @@ def build(name, text):
     cast.update({k: head[k] for k in ("ridge", "lake") if k in head})
     if props or any(looks[n].get("weapon") == "bow" for n in units.values()):
         cast["props"] = props
-    shorts = [(f"part{i}", c["scenes"], c["hook"], c["title"]) for i, c in enumerate(chapters) if c["title"]]
+    whole = chapters[0].get("tale")
+    if whole == []:
+        raise Mistake("the one minute story after the opening has no scenes")
+    cut = {f"part{i}": c for i, c in enumerate(chapters) if c["title"] and "tale" not in c}
+    shorts = [(n, c["scenes"], c["hook"], c["title"]) for n, c in cut.items()]
     moment, sec = head["thumb scene"].split()
     brief = None
     if "brief" in head:                                         # `brief: Title | 0 3 7 8`: the scenes of the 3 to 5 minute version
@@ -330,7 +343,8 @@ def build(name, text):
         if any(n >= len(segments) or segments[n][0][0] == "chapter" for n in brief[1]):
             raise Mistake(f"brief: names a scene that is not there or is a title card: {picks}")
     ep = types.SimpleNamespace(TITLE=head["title"], COLD_OPEN=head["opening"], BLURB=head["about"].replace("\n", "\n\n"), SOURCES=head["source"], TAGS=head["tags"], PLACES=places, REGIONS={},
-                               MAP_LABELS=[], SEGMENTS=segments, SHORTS=[], LONG=head.get("long", "yes") != "no", BRIEF=brief, ASKS={f"{name}_part{i}": c["ask"] for i, c in enumerate(chapters) if c["title"] and c["ask"]}, THUMB=dict(lines=[(t.strip(), n, c) for t, n, c in zip(head["thumb"].split("/"), (120, 120, 84), ((245, 236, 210), (245, 236, 210), (220, 50, 40)))]),
+                               MAP_LABELS=[], SEGMENTS=segments, SHORTS=[], LONG=head.get("long", "yes") != "no", BRIEF=brief, ASKS={f"{name}_{n}": c["ask"] for n, c in cut.items() if c["ask"]},
+                               TOLD=[("part0", [(whole[0][0], f"{chapters[0]['ask']} {whole[0][1]}"), *whole[1:]], chapters[0]["hook"], chapters[0]["title"])] if whole else [], THUMB=dict(lines=[(t.strip(), n, c) for t, n, c in zip(head["thumb"].split("/"), (120, 120, 84), ((245, 236, 210), (245, 236, 210), (220, 50, 40)))]),
                                BATTLE=dict(phases=phases, labels=labels, colors={}, big=(), crescent=False, river=None))
     thumb = next((i for i, (v, _) in enumerate(segments) if v == ("battle", moment)), None)
     if thumb is None:
@@ -351,6 +365,8 @@ def load(name):
     casting.LOOKS.update(looks)
     casting.HEROES = tuple(n for n, l in casting.LOOKS.items() if l.get("star"))
     casting.CAST[name], casting.SHORTS[name], casting.THUMBS[name] = cast, shorts, thumb
+    if ep.TOLD:
+        casting.TOLD[name] = ep.TOLD
     if ep.BRIEF:
         casting.BRIEFS[name] = ep.BRIEF
     return ep

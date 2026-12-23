@@ -52,6 +52,20 @@ phase won dusk: kn falls 20; foot falls 15; rear gone; guard forward 40
 [hero saladin sting]
 {ONE BATTLE, ONE CITY} His name is Saladin. And in two days, he will win a battle that changes the world.
 
+## The whole battle in one minute
+[battle march]
+{IN JULY, IN STEEL} This is the army of Jerusalem. Twenty thousand men, in metal, in July. And Saladin knows one thing about them. They have to drink.
+[battle sting]
+{ALL DAY LONG} So he does not stop them. He sends fast riders with bows, all day long, to make them slow. And his men close the way to the water.
+[battle night]
+{THEY CAN SEE THE LAKE} At night, they can almost see a lake. Nobody has one drop left.
+[battle fire]
+{THEN, FIRE} In the morning, he burns the dry grass. Now they have smoke in their eyes, too.
+[battle hill]
+{THEY RUN FOR THE WATER} The foot soldiers give up, and climb a hill. The knights fight on, and they are alone.
+[battle won]
+{HE KNEW WHERE THE WATER WAS} By the evening, the king of Jerusalem is a prisoner. That is how you beat an army without fighting it. You let the sun do most of the work.
+
 # The promise | He broke a promise to Saladin | One Robbery That Cost a Whole Kingdom | How can one robbery cost a whole kingdom?
 [map 35.4 32.4 520: mark Jerusalem | Jerusalem | blue | l; mark Damascus | Damascus | green; pulse Hattin]
 {ONE LAND, TWO SIDES} It is the year eleven eighty seven. Here is Jerusalem. It is holy for Jews, for Christians, and for Muslims. For eighty eight years, knights from Europe have ruled it. And all around them is the land of Saladin.

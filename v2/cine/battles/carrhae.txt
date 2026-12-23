@@ -43,6 +43,20 @@ phase night dusk: ha home; hb home; ct home; ro back 40; pr gone
 [battle camels]
 {JUST WAIT} But the Romans are not worried. They have a plan, and it is easy. We wait, until they have no arrows left. How long can it take?
 
+## The whole battle in one minute
+[battle meet]
+{TEN THOUSAND BOWS} Red is Rome. Forty thousand men, and rich old Crassus. Green are ten thousand riders, with bows.
+[battle steel]
+{THE COATS COME OFF} Then some of the riders drop their coats. Under them, everything is steel. Even the horses.
+[battle circle]
+{THEY NEVER COME CLOSE} The others ride around the Romans, and shoot. They never come close. Just wait, says Crassus. Soon they have no arrows left.
+[battle camels]
+{LOOK BEHIND THEM} But look behind them. Camels. And every camel carries more arrows.
+[battle trap]
+{HIS OWN SON} So he sends his son to chase them. It is a trap. His son does not come back.
+[battle evening]
+{ONLY ONE IN FOUR} About one in four Romans came home. Why did he walk into a desert? He was rich. He wanted to be famous. And now he is.
+
 # The richest man in Rome | He was rich, and it was not enough | He Had All the Money in Rome. He Wanted One More Thing | What do you want, if you already have everything?
 [hero crassus meet]
 {RICH, BUT NOT FAMOUS} This is Crassus. He is the richest man in Rome. When a house burned down, he came and bought it cheap. But his two partners are Caesar and Pompey, and people love them, because they win wars. He is about sixty, and he wants that too.

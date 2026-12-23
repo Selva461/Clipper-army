@@ -46,6 +46,22 @@ phase end dusk: ta gone; tb gone; tc gone; li home; li forward 330; pf home; pf 
 [hero jagiello wait]
 {A PRESENT} So the knights send two men with two swords. Here, a present, they say. One for you, and one for your cousin. Maybe this will help you to be brave.
 
+## The whole battle in one minute
+[battle wait]
+{COME OUT AND FIGHT} Blue are the Teutonic Knights. They stand in the sun, in steel, in July. Red is the king of Poland. He waits in the shade.
+[hero jagiello start]
+{A PRESENT} So they send him two swords. Maybe this will help you to be brave. The king takes them. Thank you, he says.
+[battle clash]
+{THEN THEY FIGHT} And then he attacks.
+[battle run]
+{THEY RUN} After an hour, his light riders run away. The knights cheer, and ride after them, out of their line.
+[battle return]
+{THEY COME BACK} But the riders come back. Was it a trick? People still argue about it.
+[battle ring]
+{^ALL AROUND THEM} Now the knights have enemies on every side.
+[battle end]
+{WHAT WAS IN THE WAGONS} In their wagons, the Poles find chains, for prisoners. The knights had been so sure. Why would you give your enemy two swords? Because you think that you cannot lose.
+
 # The king in the shade | He makes them wait | He Let Them Cook in Their Armour | What is the best way to beat a man in a steel suit? It is fourteen ten. The Teutonic Knights are waiting for a battle, on a hot day in July.
 [hero ulrich wait]
 {MONKS WITH SWORDS} This is Ulrich. He leads the Teutonic Knights. They are monks, and they are soldiers. They have their own country, by the sea, with big castles, and all their neighbours are afraid of them.

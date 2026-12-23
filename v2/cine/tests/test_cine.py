@@ -214,7 +214,7 @@ def test_a_wagon_ring_spares_every_battle_without_one(monkeypatch, tmp_path):
 def test_every_short_opens_with_its_own_question(name):
     """Only the Short changes: the long film and the short version keep their words, pictures and timing."""
     e = ep(name)
-    shorts = render.shorts_of(name, e)
+    shorts = [s for s in render.shorts_of(name, e) if "told" not in s]     # those bring their own question, see test_a_written_short
     assert len(e.ASKS) == len(shorts) == len(set(e.ASKS.values()))
     before = json.dumps(render.make_job(name))
     for s in shorts:

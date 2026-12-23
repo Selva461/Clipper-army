@@ -47,6 +47,20 @@ phase after day: ca home; ga home; nu home; ra gone; rb gone; rc home; rc falls 
 [battle wait]
 {THEY ARE NOT ALONE} And right above them, on the hills, there is a whole army. Tens of thousands of men. They are standing very still, and they are waiting.
 
+## The whole battle in one minute
+[battle walk]
+{NOBODY HERE, THEY THINK} Red are the Romans. They walk along a lake, in thick fog. They are looking for Hannibal.
+[battle wait]
+{HE IS RIGHT ABOVE THEM} And he is right above them. His whole army is standing on the hills. Not a sound.
+[battle charge]
+{NOW} He waits, until almost all of them are inside. {^FROM EVERY HILL AT ONCE} And then they all run down, at the same time.
+[battle fight]
+{THE GROUND SHOOK} They fight for three hours. One writer says that there was even an earthquake. And nobody noticed.
+[battle water]
+{NOWHERE TO GO} Behind the Romans is only the lake.
+[battle clear]
+{THEN THE FOG LIFTS} A few thousand men get out, and up a hill. And then the fog lifts, and they look back. There is no army any more. So how do you hide a whole army? You need a hill, some fog, and an enemy who does not look.
+
 # The man with one eye | He lost an eye to surprise them | He Lost an Eye to Win This Battle | Would you give up one eye, to surprise somebody? It is two hundred and seventeen, before Christ. Hannibal is in Italy, and Rome is looking for him.
 [hero hannibal wait]
 {THE MAN WITH ONE EYE} This is Hannibal. He wants to beat Rome, and Rome is guarding all the good roads. So he takes the worst one.

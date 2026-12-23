@@ -54,6 +54,22 @@ phase road dusk: ft+lw gone; qg becomes 200x50; bb right-of qg 200x50
 [hero qutuz helmet]
 {HE WAS ONCE A SLAVE} He is a sultan. But when he was a boy, somebody sold him, like a horse. And so were most of his men.
 
+## The whole battle in one minute
+[battle meet]
+{NOBODY HAS STOPPED THEM} Blue are the Mongols. They have taken city after city, and nobody can stop them. Red is Egypt. And it is next.
+[battle charge]
+{HERE THEY COME} The Mongols charge. And it works, as always.
+[battle bend]
+{THE LEFT SIDE BREAKS} The left side of Egypt breaks. The men look around. Is it time to run?
+[hero qutuz helmet]
+{THE SULTAN SEES IT} This is Qutuz, the sultan. When he was a boy, somebody sold him as a slave. And now he takes off his helmet, and throws it on the ground.
+[battle helmet]
+{NOW THEY CAN SEE HIS FACE} Now every man can see his face. He is not running. So they do not run.
+[battle turn]
+{^FROM THE SIDES} They turn around, and close in from the sides.
+[battle won]
+{THAT IS WHY} The army that always won has lost. That is why he threw his helmet away. They had to see that he was still there.
+
 # The storm | They took city after city | Nobody Could Stop the Mongols. Then They Looked at Egypt | Who could stop the Mongols, if nobody else could?
 [map 36.6 32.2 1700: mark Baghdad | Baghdad | blue; route Baghdad > 42.0,36.0 > Aleppo > Damascus blue; mark Cairo | Cairo | orange | l]
 {TWELVE FIFTY EIGHT} It is twelve fifty eight. This is Baghdad. It is one of the greatest cities in the world, full of books, and doctors, and schools. The Mongols take it in a few weeks. {THEN THE NEXT, AND THE NEXT} Two years later they take Aleppo. Then Damascus opens its gates. Now look what is left. Egypt.

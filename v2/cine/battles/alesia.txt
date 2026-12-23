@@ -50,6 +50,20 @@ phase end dusk: town falls 60
 {CAESAR IS IN THE MIDDLE} Look at this. In the middle, in red, is Julius Caesar. In front of him is an army. Behind him is another army. He is trapped between the two.
 {HE BUILT THIS HIMSELF} And here is the crazy part. He built this. He put himself there on purpose. This is the story of the strangest battle Rome ever fought, and how one red cloak ended it.
 
+## The whole battle in one minute
+[battle locked]
+{THE TOWN ON THE HILL} Blue are the Gauls. They sit in a town, on a steep hill. Red is Julius Caesar. He does not attack. He builds.
+[battle build]
+{^A WALL AROUND THE TOWN} He builds a wall around the whole hill. Nobody gets out, and no food gets in. But then he hears that a giant army is coming, to save the town.
+[battle arrive]
+{SO HE BUILDS ANOTHER ONE} So he builds a second wall, behind his own back. Now he is locked in, too.
+[battle cracking]
+{BOTH SIDES AT ONCE} And then they come, from the inside and from the outside, at the same time. The wall is breaking.
+[battle cloak]
+{THE RED CLOAK} So Caesar goes himself, in his bright cloak, so that everybody can see him.
+[battle behind]
+{^BEHIND THEM} And his riders come around, and hit the Gauls from behind. They run. He was surrounded, while he surrounded them. And he won, with a shovel.
+
 # The rebel | He united a whole country | The Rebel Who Almost Beat Julius Caesar | Who was the man that almost beat Julius Caesar?
 [map 4.2 46.0 1300: mark Rome | Rome | red; mark Gaul | Gaul | blue; swords Alesia | Alesia]
 {THIS IS GAUL} It is the year fifty two, before Christ. We are in the land that is now France. Back then it was called Gaul. Caesar has been fighting here for six years, tribe by tribe. The tribes never help each other. So he wins every time.

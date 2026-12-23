@@ -47,6 +47,20 @@ phase end dusk: pa gone; pb gone; pc gone; pl gone; cb forward 40; cz forward 60
 [battle stop]
 {HIS MEN DO NOT MOVE} His own men stand behind him, and watch. They have never lost with him. And today, they are too scared to take one more step.
 
+## The whole battle in one minute
+[battle alone]
+{THE LAST BATTLE} This is Julius Caesar, and this is his last battle. The enemy stands on a hill.
+[battle stop]
+{HIS MEN STOP} Halfway up, his men have stopped. They are too scared. He takes off his helmet, and shouts at them. Nobody moves.
+[battle alone]
+{THIS IS THE END OF MY LIFE} So he takes a shield, and he runs in alone. One writer says that they threw two hundred spears at him.
+[battle rush]
+{THEY CANNOT WATCH THIS} And then his men come running, all of them.
+[battle leaves]
+{HE ONLY WANTS TO HELP} In the evening, one man on the other side turns around, to save his camp. His friends think he is running away. So they run, too.
+[battle end]
+{FOR HIS LIFE} That is why he ran in alone. Nobody else would go first. I have often fought to win, said Caesar. Today, I fought for my life.
+
 # The last battle | One more, and it is over | He Had Beaten Everybody. Then Came the Sons | What happens, when you win, and the sons come back? It is forty five, before Christ. Julius Caesar has won the civil war. Almost.
 [hero caesar stand]
 {HE HAS WON EVERYTHING} Caesar rules Rome. He has beaten Pompey, the other great general. In Rome, they had parties for days, with free food for everybody, and even elephants with torches.

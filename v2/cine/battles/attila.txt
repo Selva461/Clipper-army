@@ -50,6 +50,20 @@ phase letgo day from morning: vg back 230; ro back 40
 [hero attila wagons]
 {READY FOR THE FIRE} They say that he made a big pile of saddles, and got ready to burn himself. Nobody was going to catch him alive. And then, his worst enemy let him go. Why would anybody do that?
 
+## The whole battle in one minute
+[battle hill]
+{EVERYBODY IS AFRAID OF HIM} Purple is Attila the Hun. All of Europe is afraid of him. Red is Rome, and Rome cannot stop him alone.
+[battle clash]
+{TWO OLD ENEMIES} So Rome asks an old enemy for help. The Goths, in green. And together, they hold him.
+[battle king]
+{ATTILA RUNS} The old king of the Goths falls. But his men ride on, straight at Attila. And Attila runs.
+[battle wagons]
+{^LOCKED INSIDE} He hides behind a ring of wagons. They say he made a big fire ready, to jump in. Nobody was going to catch him alive.
+[hero aetius morning]
+{GO HOME, HE SAYS} But the Roman general, Aetius, sends the Goths home. If Attila is gone, who will keep the Goths small?
+[battle letgo]
+{IT IS SO QUIET} So the fire was never lit. Attila waited, and it was quiet, and he went home. One year later, he was back.
+
 # The hostage | The enemy who knew him best | The Roman Boy Who Grew Up With the Huns | How did Attila's worst enemy grow up with the Huns?
 [hero aetius dawn]
 {A ROMAN BOY, WITH THE HUNS} This is Aetius. He is the best general that Rome has left. And he knows the Huns better than anyone. When he was young, Rome gave him to them, as a promise of peace. He lived with them. He learned how they ride, and how they think. {THEY WERE HIS FRIENDS} Later, Huns even fought for him.
