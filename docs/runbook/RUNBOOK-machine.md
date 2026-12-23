@@ -1,6 +1,6 @@
 # Clipper Army master runbook: machine version
 
-Version 1.12, 23 Dec 2026. Owner: Avles. Readers: Claude sessions, project threads, any coding agent.
+Version 1.13, 23 Dec 2026. Owner: Avles. Readers: Claude sessions, project threads, any coding agent.
 Plain-English twin: `docs/runbook/RUNBOOK-plain.md` (same steps, same numbers, written for Avles to check).
 
 ---
@@ -115,7 +115,7 @@ R0.6 **Before you change more than 2 files**: re-read `AGENTS.md` / `CLAUDE.md` 
 |---|---|---|---|---|
 | `story` | Plot Twist Daily (PTD) | plottwistdaily16 | Stories STOPPED 23 Dec; channel RESTS (already-scheduled videos still go out; 24 Dec test still read). Gets a format only after the machines pilot is judged | YT, IG, FB |
 | `story_b` | Peak Stream | peakstream27 | Stories STOPPED 23 Dec. Next: 3D cutaways of how machines work. ONE wide 3-5 min pilot that passes the production-quality rule, then 5 videos. Stop: after 5, none >500 views or <30% watched → next idea | YT, IG, FB |
-| `chatclipit` | ChatClipIt | main account | Group-chat drama ONLY, 1/day, no streamer clips. Goal: clear the IG "Unoriginal" flag with 30 days of originals. Judge 23 Jan 2027: flag still there and no post above channel median → stop | YT, IG, FB |
+| `chatclipit` | ChatClipIt | main account | RESTS on every platform since 23 Dec (125 views on 46 YT videos, nothing left to post). No new posts until a new format is chosen | YT, IG, FB |
 | `emperors` | Emperors at War (@EmperorsAtWarHQ, UC1VfaeGRTQf-yOWHpTO3V2g) | Worldhistory0007 | THE MONEY CHANNEL. History battles, facts only. One wide whole-battle video/day when ready (3-5 min version first, the 8-13 min film 3+ days later), 2 Shorts + 6 Reels/day. Stop rule: 5 wide videos <100 views each at 72 h → change title, thumbnail, opening before changing subject | YT, IG, FB |
 
 ### R2.4 Pipeline states (ledger)
@@ -338,7 +338,7 @@ then switched on for a channel. Exception: /sharpen and /in-your-own-words tasks
 
 R10.1 Factory keeps 3 days of uploads scheduled ahead per channel (`publishAt`), slots in channels.json (UTC):
 see R12A.6 for the worldwide slot plan (current US-evening slots: PTD 23:00, 02:00 | Peak 23:30, 02:30 | ChatClipIt
-00:00, 03:00 | Emperors 14:00). Volume per channel is set by R2.3 (since 23 Dec: Emperors 2 Shorts + 1 wide/day when ready; ChatClipIt 1/day; PTD rests; Peak Stream pilot only). Long-form max 1/day/channel.
+00:00, 03:00 | Emperors 14:00). Volume per channel is set by R2.3 (since 23 Dec: Emperors 2 Shorts + 1 wide/day when ready; ChatClipIt rests; PTD rests; Peak Stream pilot only). Long-form max 1/day/channel.
 R10.2 Limits: API videos.insert = own bucket, 100 uploads/day per project (VERIFIED). Channel cap ~10 uploads/day
 (observed). `max_uploads_24h` in channels.json.
 R10.3 Upload fields: title (R5.8 / R6.1), description (Shorts: empty or one line; long: R6.1 blurb), not made for kids,
@@ -421,7 +421,7 @@ Africa evening 18:30-19:30, Americas evening 00:30-01:30. Each channel's 2 daily
 the four channels together cover all three:
 | Channel | Slots UTC | When |
 |---|---|---|
-| ChatClipIt | 13:30, 18:30 | now |
+| ChatClipIt | (rests since 23 Dec, R2.3) | - |
 | Emperors at War | 14:00 (keep) | now |
 | Plot Twist Daily | (rests since 23 Dec, R2.3) | - |
 | Peak Stream | 14:00, 01:00 for the machines videos when they start | when ready |
@@ -481,8 +481,7 @@ R14.4 Genes: every video tagged (hook pattern, twist type, setting, length, wpm,
 pattern, thumbnail). After ≥20 measured videos per channel, fit genes vs % watched (`storycraft/calibrate.py`); next
 batch = 70% children of the top 20% + 30% wild. Kill the learner if no +10 pt % watched lift after 60 videos.
 R14.5 **Active tests (23 Dec):** 24 Dec reading of PTD vs Peak Stream (decides if anything from the stories is worth keeping;
-stories stay stopped). Emperors wide videos (72 h: views, avg time watched, subs gained). Peak Stream machines pilot. ChatClipIt
-group-chat originals vs the IG flag (judge 23 Jan 2027).
+stories stay stopped). Emperors wide videos (72 h: views, avg time watched, subs gained). Peak Stream machines pilot..
 R14.6 Running 3-5 bets at once is the default. Candidate next bets (critique-merge): B1 Studio eyes, B2 manual vs API
 upload control, B3 45-60 s cartoon/chat burner at ~200 wpm, B4 local LLM on laptop GPU, B5 Avles's own voice ×10 (needs
 his yes); 3D "how machines work" channel; "same building" anthology; wholesome-twist IG.
@@ -624,6 +623,7 @@ long ChatClipIt items going to IG; Related-video links; Test & compare titles/th
 
 | Date | Version | Change | Who |
 |---|---|---|---|
+| 23 Dec 2026 | 1.13 | ChatClipIt rests on every platform (was group-chat 1/day in 1.12) | Claude (channel plan thread), asked by Avles |
 | 23 Dec 2026 | 1.12 | Channel plan (Avles gave Claude the content decision, goal monetization): Emperors = money channel; PTD rests; Peak Stream → machines pilot; ChatClipIt group-chat only 1/day; story long-form stopped; R21 bars + stop rules | Claude (channel plan thread), asked by Avles |
 | 23 Dec 2026 | 1.11 | R16: Google app in production (never back to testing), one combined sign-in per channel, sign in once never again; permanence still being checked | Claude, asked by Avles |
 | 23 Dec 2026 | 1.10 | Standing posting OK (no per-video OK, Emperors included; R9.5 show-don't-wait); R18A Gemini Pro on Prince Ranjan account first, free account backup, Pro may do a first fact check | Claude, asked by Avles |

@@ -1,6 +1,6 @@
 # Clipper Army: how we do everything (plain version)
 
-Version 1.12, 23 Dec 2026. This is the version for Avles to read and check. Claude follows a more detailed twin
+Version 1.13, 23 Dec 2026. This is the version for Avles to read and check. Claude follows a more detailed twin
 (`RUNBOOK-machine.md`) with the exact commands and file names. Both say the same thing. If you change a step here,
 Claude changes it in both.
 
@@ -24,7 +24,7 @@ Claude changes it in both.
 | Emperors at War | **The money channel.** History battles, facts only. One wide whole-battle video a day when ready (3-5 min first, the 8-13 min film 3+ days later), 2 Shorts and 6 Reels a day | Posts without asking once checks pass |
 | Peak Stream | Stories stopped. Next: 3D "how machines work" videos, starting with one pilot | Pilot first, then 5 videos |
 | Plot Twist Daily | Stories stopped. The channel rests | Gets a new format after the machines pilot is judged |
-| ChatClipIt | Group-chat drama only, 1 a day, no streamer clips | Clearing the Instagram "unoriginal" flag; judged 23 Jan |
+| ChatClipIt | Rests on every platform (125 views on 46 YouTube videos, nothing left to post) | No new posts until a new format is chosen |
 
 You gave Claude the choice of content per channel on 23 Dec, with one goal: money. Story videos already scheduled still go out, and the 24 Dec test is still read.
 
@@ -157,7 +157,7 @@ You changed the target from the US to the whole world. This is how every channel
 - Default stop line: under 30% watched, or nothing above our usual views after about 10 posts or 3 days. Killed the same
   day, lesson written down, next idea started.
 - After about 20 measured videos per channel, the system learns which ingredients hold people and makes more of them.
-- Running now: the 24 Dec reading of Plot Twist Daily vs Peak Stream, Emperors long videos (checked after 3 days), the Peak Stream machines pilot, and ChatClipIt clearing its Instagram flag (judged 23 Jan).
+- Running now: the 24 Dec reading of Plot Twist Daily vs Peak Stream, Emperors long videos (checked after 3 days), and the Peak Stream machines pilot.
 
 ## 10b. Winner re-run (new, 21 Dec)
 
@@ -213,6 +213,7 @@ Done: the Google app is published (23 Dec) and Emperors at War is verified (21 D
 
 | Date | Version | Change |
 |---|---|---|
+| 23 Dec 2026 | 1.13 | ChatClipIt rests too |
 | 23 Dec 2026 | 1.12 | New channel plan: Emperors is the money channel, stories stopped, Peak Stream tries machines, ChatClipIt group-chat only; money bars added |
 | 23 Dec 2026 | 1.11 | Logins: Google app in production, one sign-in page per channel, sign in once |
 | 23 Dec 2026 | 1.10 | Videos that pass the checks post without asking; Gemini Pro used first |
