@@ -704,6 +704,51 @@
     "ru": "Почему Риму был нужен живой Аттила",
     "bn": "রোমের কেন জীবিত আত্তিলাকে দরকার ছিল"
    }
+  },
+  "emperors/film_gaugamela_chase": {
+   "title": "What Did Alexander Find When He Chased the Persian King in the Dark? Gaugamela, 331 BC",
+   "titles": {
+    "es": "¿Qué encontró Alejandro al perseguir al rey persa en la oscuridad? Gaugamela, 331 a. C.",
+    "pt": "O que Alexandre achou ao perseguir o rei persa no escuro? Gaugamela, 331 a.C.",
+    "hi": "अँधेरे में फ़ारसी राजा का पीछा करते हुए सिकंदर को क्या मिला? गॉगमेला, 331 ईसा पूर्व",
+    "id": "Apa yang ditemukan Aleksander saat mengejar raja Persia di kegelapan? Gaugamela, 331 SM",
+    "ar": "ماذا وجد الإسكندر حين طارد ملك الفرس في الظلام؟ غوغميلا، 331 ق.م",
+    "fr": "Qu'a trouvé Alexandre en poursuivant le roi perse dans le noir ? Gaugamèles, 331 av. J.-C.",
+    "de": "Was fand Alexander, als er den Perserkönig im Dunkeln jagte? Gaugamela, 331 v. Chr.",
+    "ja": "闇の中でペルシャ王を追ったアレクサンドロスは何を見つけたのか？ガウガメラ、紀元前331年",
+    "ru": "Что нашёл Александр, когда гнался за царём персов в темноте? Гавгамелы, 331 до н.э.",
+    "bn": "অন্ধকারে পারস্য রাজার পিছু নিয়ে আলেকজান্ডার কী পেলেন? গাউগামেলা, ৩৩১ খ্রিস্টপূর্ব"
+   }
+  },
+  "emperors/film_gaugamela_rescue": {
+   "title": "Why Did Alexander Stop Chasing the King He Had Wanted for Years? Gaugamela, 331 BC",
+   "titles": {
+    "es": "¿Por qué Alejandro dejó de perseguir al rey que buscaba desde hacía años? 331 a. C.",
+    "pt": "Por que Alexandre parou de perseguir o rei que queria havia anos? Gaugamela, 331 a.C.",
+    "hi": "सिकंदर ने उस राजा का पीछा क्यों छोड़ा जिसे वह सालों से पकड़ना चाहता था? 331 ईसा पूर्व",
+    "id": "Kenapa Aleksander berhenti mengejar raja yang ia incar bertahun-tahun? Gaugamela, 331 SM",
+    "ar": "لماذا توقف الإسكندر عن مطاردة الملك الذي أراده لسنوات؟ غوغميلا، 331 ق.م",
+    "fr": "Pourquoi Alexandre a-t-il cessé de poursuivre le roi qu'il voulait depuis des années ?",
+    "de": "Warum jagte Alexander den König nicht weiter, den er seit Jahren wollte? 331 v. Chr.",
+    "ja": "なぜアレクサンドロスは何年も狙った王を追うのをやめたのか？ガウガメラ、紀元前331年",
+    "ru": "Почему Александр бросил погоню за царём, которого хотел поймать годами? 331 до н.э.",
+    "bn": "বহু বছর ধরে চাওয়া রাজাকে ধাওয়া করা আলেকজান্ডার থামালেন কেন? ৩৩১ খ্রিস্টপূর্ব"
+   }
+  },
+  "emperors_long/film_gaugamela": {
+   "title": "Darius Built the Perfect Battlefield. Why Did Alexander Start Walking Off It?",
+   "titles": {
+    "es": "Darío preparó el campo de batalla perfecto. ¿Por qué Alejandro empezó a salirse de él?",
+    "pt": "Dario preparou o campo de batalha perfeito. Por que Alexandre começou a sair dele?",
+    "hi": "डेरियस ने जंग का मैदान एकदम सही बनाया। सिकंदर उससे बाहर क्यों जाने लगा?",
+    "id": "Darius membuat medan perang sempurna. Kenapa Aleksander malah berjalan keluar darinya?",
+    "ar": "داريوس جهّز ساحة المعركة المثالية. لماذا بدأ الإسكندر يخرج منها؟",
+    "fr": "Darius a préparé le champ de bataille parfait. Pourquoi Alexandre a-t-il commencé à en sortir ?",
+    "de": "Darius baute das perfekte Schlachtfeld. Warum marschierte Alexander davon weg?",
+    "ja": "ダレイオスは完璧な戦場を用意した。なぜアレクサンドロスはそこから離れ始めたのか？",
+    "ru": "Дарий подготовил идеальное поле боя. Почему Александр начал уходить с него?",
+    "bn": "দারিয়ুস নিখুঁত যুদ্ধক্ষেত্র বানালেন। আলেকজান্ডার কেন সেখান থেকে সরে যেতে লাগলেন?"
+   }
   }
  },
  "already_uploaded": {
