@@ -44,7 +44,7 @@ phase end dusk: ta gone; tb gone; tc gone; li home; li forward 330; pf home; pf 
 [battle wait]
 {COME OUT AND FIGHT} It is a hot day in July. The most feared knights in Europe are standing in the sun, in full armour. And the enemy is in the forest, in the shade, and does not come out.
 [hero jagiello wait]
-{A PRESENT} So the knights send two men with two swords. Here, a present for you, they say. Maybe this will help you to be brave.
+{A PRESENT} So the knights send two men with two swords. Here, a present, they say. One for you, and one for your cousin. Maybe this will help you to be brave.
 
 # The king in the shade | He makes them wait | He Let Them Cook in Their Armour | What is the best way to beat a man in a steel suit? It is fourteen ten. The Teutonic Knights are waiting for a battle, on a hot day in July.
 [hero ulrich wait]

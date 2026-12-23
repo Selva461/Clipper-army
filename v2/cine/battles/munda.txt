@@ -53,7 +53,7 @@ phase end dusk: pa gone; pb gone; pc gone; pl gone; cb forward 40; cz forward 60
 [map 3.5 40.2 1900: mark Rome | Rome | red | r; route Rome > Munda red; pulse Munda; mark Munda | The sons of Pompey | blue | r]
 {THE SONS ARE NOT DONE} But Pompey had two sons. They are in Spain, and they have made a new army. So Caesar goes there, for one last battle. How hard can it be, against two boys?
 
-# The old friend | He knows all the tricks | His Best Friend in the War Was Now on the Other Side | What if your best teammate plays for the other side? It is forty five, before Christ. Caesar is in Spain, for the last battle of the civil war.
+# The old friend | He knows all the tricks | Caesar's Best Officer Was Now on the Other Side | What if your best teammate plays for the other side? It is forty five, before Christ. Caesar is in Spain, for the last battle of the civil war.
 [hero labienus stand]
 {HE KNOWS EVERY TRICK} And one man over there knows him very well. Labienus. For years, he was Caesar's best officer. They won a whole country together. Then the war came, and he went to the other side.
 [battle climb]
