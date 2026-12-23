@@ -116,7 +116,8 @@ def make_brief(ep_name, episode, quality):
     text = "\n\n".join([episode.BLURB.split("\n\n")[0], *(["The full story is on the channel."] if getattr(episode, "LONG", True) else []), "Sources\n" + episode.SOURCES, VOICE_NOTE, episode.TAGS]) + "\n"
     minutes = round(sum(s["dur"] for s in job["scenes"]) / 60)
     cream, face = (245, 236, 210), next(i for i, (vis, _) in enumerate(episode.SEGMENTS) if vis[0] == "hero")          # a face gets more clicks than a field
-    lines = [(re.split(r" \d", title)[0].upper(), 94, cream), ("THE WHOLE BATTLE", 58, cream), (f"IN {minutes} MINUTES", 80, (220, 50, 40))]
+    name = re.split(r" \d", title)[0].upper()
+    lines = [(name, min(94, 94 * 9 // len(name)), cream), ("THE WHOLE BATTLE", 58, cream), (f"IN {minutes} MINUTES", 80, (220, 50, 40))]
     meta = dict(title=title, description=text, kind="battle", format="film3d", episode=ep_name)
     finish([files[i] for i in picks[:-1]] + [last], job, episode, WORK / "emperors_long" / f"film_{ep_name}_brief", meta, lambda out: thumbnail(ep_name, episode, out, lines, (face, 4.0)))
 
