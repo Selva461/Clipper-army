@@ -167,6 +167,20 @@ SHORTS = {
         ("rescue", [28, 29], "He gave up the chase to save his army", "The Message That Turned Alexander Around"),
         ("chase", [31, 32], "He rode all night after a king", "Alexander Rode Through the Night After Darius")],
 }
+# Shorts written for the phone from the first word, not cut out of the long film: name, scenes, on-screen hook, title.
+# Shape: the odd fact as a question (0-5 s), why it matters, the trick, the clash, the collapse, and a last line that leads back into the question.
+# Facts below: Arrian, Anabasis 3.8 (ground levelled, 200 chariots), 3.13 (sideways, ranks opened), 3.14 (the gap, Darius the first to run).
+TOLD = {
+    "gaugamela": [
+        ("one_step", [
+            (("battle", "g_chariots"), "Two hundred chariots are racing at you, with blades on the wheels. What do you do? {THE KING'S SECRET WEAPON} The king of Persia even made the whole field flat, just for them."),
+            (("battle", "g_oblique"), "{^WALK AWAY} So Alexander walks sideways, off the flat ground. Now the king has to follow him."),
+            (("battle", "g_chariots"), "And here come the chariots. {STEP ASIDE} Alexander's men just step aside. Most of the chariots race straight through the holes, and hit nobody."),
+            (("battle", "g_gap"), "{^LOOK AT THE GREEN LINE} Now watch the green line. It stretches to follow him, and it breaks."),
+            (("battle", "g_wedge"), "{STRAIGHT AT THE KING} Alexander turns, and rides into the hole. Not at the soldiers. At the king."),
+            (("battle", "g_flee"), "{THE KING RUNS} And Darius runs. One old writer says he was the first to run. His giant army falls apart. So, what do you do? You take one step to the side."),
+        ], "200 chariots are coming. What do you do?", "How Do You Stop 200 Chariots With Blades? One Step.")],
+}
 # which moment makes the thumbnail: scene, seconds
 THUMBS = {"zama": (20, 13.0), "cannae": (27, 14.0), "gaugamela": (25, 6.0)}
 

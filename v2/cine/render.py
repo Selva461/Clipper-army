@@ -167,15 +167,24 @@ def scenes_for(episode, cast, lead=0.15):
 
 
 def shorts_of(ep_name, episode):
-    """Every vertical Short this battle can give: the episode's own ones first, then the extra cuts in casting.SHORTS."""
+    """Every vertical Short this battle can give: the ones written as Shorts, the episode's own ones, then the extra cuts in casting.SHORTS.
+    A written one brings its own story (`told`), so its scene numbers follow after the long film's."""
+    n = len(episode.SEGMENTS)
+    told = [dict(name=f"{ep_name}_{name}", scenes=list(range(n, n + len(story))), hook=hook, title=title, told=story) for name, story, hook, title in casting.TOLD.get(ep_name, [])]
     own = [dict(name=n, scenes=idx, hook=hook, title=hook) for n, idx, hook in episode.SHORTS]
-    return own + [dict(name=f"{ep_name}_{n}", scenes=idx, hook=hook, title=title) for n, idx, hook, title in casting.SHORTS.get(ep_name, [])]
+    return told + own + [dict(name=f"{ep_name}_{n}", scenes=idx, hook=hook, title=title) for n, idx, hook, title in casting.SHORTS.get(ep_name, [])]
 
 
 def asked(ep_name, episode, short):
     """(episode, scene numbers) as this Short tells it. A Short is seen on its own, so it can open with a question of its own.
     It is spoken over the Short's first scene. If that is a map, it gets a battle to look at first, because an empty map holds nobody."""
-    scenes = next(s["scenes"] for s in shorts_of(ep_name, episode) if s["name"] == short)
+    chosen = next(s for s in shorts_of(ep_name, episode) if s["name"] == short)
+    scenes = chosen["scenes"]
+    if "told" in chosen:
+        own = types.SimpleNamespace(**vars(episode))
+        parts = [(vis, *voice.split_beats(text)) for vis, text in chosen["told"]]
+        own.SEGMENTS, own.BEATS = [*episode.SEGMENTS, *((vis, spoken) for vis, spoken, _ in parts)], [*episode.BEATS, *(beats for *_, beats in parts)]
+        return own, scenes
     ask = getattr(episode, "ASKS", {}).get(short)
     if not ask:
         return episode, scenes

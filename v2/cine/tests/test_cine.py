@@ -333,3 +333,19 @@ def test_a_persons_own_words_are_spoken_to_their_face(tmp_path):
     films = shot_lists(tmp_path, [render.make_job(e) for e in EPISODES])
     spoken = [s for film in films for shots in film for s in shots or [] if s.get("own")]
     assert spoken and all(s["type"] == "close" for s in spoken)
+
+
+@pytest.mark.parametrize("name", list(casting.TOLD))
+def test_a_short_can_tell_its_own_story(name):
+    """Written for the phone: a question in the first seconds, under a minute, and the long film does not change."""
+    e = ep(name)
+    before = json.dumps(render.make_job(name))
+    for s in [s for s in render.shorts_of(name, e) if "told" in s]:
+        own, scenes = render.asked(name, e, s["name"])
+        job = render.make_job(name, size=(1080, 1920), short=s["name"])
+        text = [own.SEGMENTS[i][1] for i in scenes]
+        assert len(text) == len(s["told"]) and not any("{" in t for t in text)
+        assert "?" in " ".join(voice.sentences(text[0])[:2])
+        assert 25 <= sum(x["dur"] for x in job["scenes"]) <= 60 and job["scenes"][0]["hook"] == s["hook"]
+        assert make.short_text(own, {**s, "scenes": scenes}).startswith(voice.sentences(text[0])[0])
+    assert json.dumps(render.make_job(name)) == before
