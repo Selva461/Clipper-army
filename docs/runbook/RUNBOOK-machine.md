@@ -481,7 +481,7 @@ R14.4 Genes: every video tagged (hook pattern, twist type, setting, length, wpm,
 pattern, thumbnail). After ≥20 measured videos per channel, fit genes vs % watched (`storycraft/calibrate.py`); next
 batch = 70% children of the top 20% + 30% wild. Kill the learner if no +10 pt % watched lift after 60 videos.
 R14.5 **Active tests (23 Dec):** 24 Dec reading of PTD vs Peak Stream (decides if anything from the stories is worth keeping;
-stories stay stopped). Emperors wide videos (72 h: views, avg time watched, subs gained). Peak Stream machines pilot..
+stories stay stopped). Emperors wide videos (72 h: views, avg time watched, subs gained). Peak Stream machines pilot.
 R14.6 Running 3-5 bets at once is the default. Candidate next bets (critique-merge): B1 Studio eyes, B2 manual vs API
 upload control, B3 45-60 s cartoon/chat burner at ~200 wpm, B4 local LLM on laptop GPU, B5 Avles's own voice ×10 (needs
 his yes); 3D "how machines work" channel; "same building" anthology; wholesome-twist IG.
