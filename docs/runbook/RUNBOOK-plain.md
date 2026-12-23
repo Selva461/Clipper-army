@@ -1,6 +1,6 @@
 # Clipper Army: how we do everything (plain version)
 
-Version 1.10, 23 Dec 2026. This is the version for Avles to read and check. Claude follows a more detailed twin
+Version 1.11, 23 Dec 2026. This is the version for Avles to read and check. Claude follows a more detailed twin
 (`RUNBOOK-machine.md`) with the exact commands and file names. Both say the same thing. If you change a step here,
 Claude changes it in both.
 
@@ -173,8 +173,10 @@ When one of our videos gets popular, we post it again on the same channel with r
 
 - **New channel:** pick a different, high-ceiling idea, give it its own name, voice, look and avatar (you make
   illustrated avatars in Gemini), you create the account, Claude connects it and shows samples first, then 1 a day.
-- **Logins:** YouTube logins expire every 7 days until you press "Publish" on the Google app (fill in the Branding page
-  first). Custom thumbnails need the channel phone-verified (youtube.com/verify). Instagram/Facebook share one token in
+- **Logins:** the Google app is now "In production" (23 Dec) and stays that way. Nobody presses "Back to testing", because
+  that brings back the 7-day limit. Each channel has one Google sign-in page for YouTube, Analytics and Drive. Your rule:
+  sign in once, never again. You're only asked if Google has really ended a sign-in, and then it's one Login button in the
+  dashboard. Whether today's sign-ins are now permanent is still being checked. Custom thumbnails need the channel phone-verified (youtube.com/verify). Instagram/Facebook share one token in
   .env; if it expires, you redo the token steps.
 - **When something breaks,** Claude looks it up in the machine runbook's fix table (for example: a login expired, a
   daily upload limit hit, Meta "processing failed", stories coming out too short) and fixes the cause.
@@ -188,18 +190,18 @@ When one of our videos gets popular, we post it again on the same channel with r
 - When it gets close: AdSense in your PAN name, the W-8BEN tax form (15% on US earnings), bank wire.
 - No one can promise views or money. The plan is to test fast and keep what the numbers prove.
 
-## Waiting on you (20 Dec)
+## Waiting on you (updated 23 Dec)
 
-1. Press **Publish** on the Google app (after filling in Branding), so logins stop expiring.
-2. Sign YouTube in again with Analytics allowed, so we can read retention.
-3. Phone-verify Emperors at War at youtube.com/verify (custom thumbnails).
-4. Your verdict on the Cannae long-video sample.
-5. Turn on auto-dubbing in YouTube Studio.
+1. Only if the dashboard shows a Login button: click it and sign in once.
+2. Turn on auto-dubbing in YouTube Studio.
+
+Done: the Google app is published (23 Dec) and Emperors at War is verified (21 Dec).
 
 ## What changed
 
 | Date | Version | Change |
 |---|---|---|
+| 23 Dec 2026 | 1.11 | Logins: Google app in production, one sign-in page per channel, sign in once |
 | 23 Dec 2026 | 1.10 | Videos that pass the checks post without asking; Gemini Pro used first |
 | 23 Dec 2026 | 1.9 | Section 6b: one-click rule, fix every error, Emperors focus, Gemini as the worker |
 | 22 Dec 2026 | 1.8 | You OK'd the new Emperors look; the next battle is always the one with the most proven YouTube views |

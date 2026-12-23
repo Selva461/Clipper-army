@@ -1,6 +1,6 @@
 # Clipper Army master runbook: machine version
 
-Version 1.10, 23 Dec 2026. Owner: Avles. Readers: Claude sessions, project threads, any coding agent.
+Version 1.11, 23 Dec 2026. Owner: Avles. Readers: Claude sessions, project threads, any coding agent.
 Plain-English twin: `docs/runbook/RUNBOOK-plain.md` (same steps, same numbers, written for Avles to check).
 
 ---
@@ -527,8 +527,9 @@ so re-runs can be re-made properly.
 ## R16. Accounts, tokens, logins
 | Item | Rule / fix |
 |---|---|
-| Google OAuth app "ChatClipIt Poster" | In Testing = 7-day token expiry. Fix once: fill Branding page → Publish to "In production" (no review under 100 users). Avles does it |
-| YT login broken/expired | `python -m factory login <channel>`; pick "Use another account" if it lands on ChatClipIt. Must include Analytics scope (needed for retention) |
+| Google OAuth app "ChatClipIt Poster" | **In production since 23 Dec 2026 and must stay so.** NEVER press "Back to testing" (brings back the 7-day sign-in limit). Don't add a logo (triggers brand review). Owner teamchatclipit, project thechatclipit. Google's "unverified app" warning at sign-in is normal (under 100 users, no review) |
+| Sign in once, never again (STANDING, Avles 23 Dec) | Each channel uses ONE combined Google sign-in page for YouTube + Analytics + Drive (`v2/factory/signin.py`). Never ask Avles for a sign-in unless Google has really ended one (health row `yt:<channel>:signin` shows it, and the dashboard shows a Login button: one click, R1.2). Whether the 23 Dec sign-ins (made just before publishing) are now permanent is STILL BEING CHECKED; see `/channel_private/google-sign-ins.md`. Proof of permanent: token replies no longer carry `refresh_token_expires_in` |
+| YT login really ended | Dashboard Login button for that channel (combined page); pick "Use another account" if it lands on ChatClipIt. Fallback for Claude only: `python -m factory login <channel>` |
 | YT custom thumbnails refused | Channel not phone-verified: Avles verifies at youtube.com/verify signed in as that channel |
 | IG/FB token | `IG_ACCESS_TOKEN_STORY` in .env (Graph Explorer → needed permissions incl. pages_manage_posts → generate → extend → .env). Any session-expired error → tell Avles to repeat |
 | Keys | Only in .env; never ask Avles to paste a key in chat |
@@ -608,6 +609,7 @@ long ChatClipIt items going to IG; Related-video links; Test & compare titles/th
 
 | Date | Version | Change | Who |
 |---|---|---|---|
+| 23 Dec 2026 | 1.11 | R16: Google app in production (never back to testing), one combined sign-in per channel, sign in once never again; permanence still being checked | Claude, asked by Avles |
 | 23 Dec 2026 | 1.10 | Standing posting OK (no per-video OK, Emperors included; R9.5 show-don't-wait); R18A Gemini Pro on Prince Ranjan account first, free account backup, Pro may do a first fact check | Claude, asked by Avles |
 | 23 Dec 2026 | 1.9 | New R18A Gemini as the worker; standing rules: dashboard = one button click, fix every error, focus on Emperors (Instagram) | Claude, asked by Avles |
 | 22 Dec 2026 | 1.8 | R8.3A: look approved by Avles; how to pick the next battle | Claude, asked by Avles |
