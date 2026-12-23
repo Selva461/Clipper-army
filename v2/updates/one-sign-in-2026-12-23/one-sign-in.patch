@@ -62,25 +62,6 @@ index a7833f3..cf0c979 100644
                  elif do == "redraw":
                      threading.Thread(target=redraw, args=(folder,), daemon=True).start()
                      msg = "Redrawing the title card now."
-diff --git a/v2/data/factory.console.log b/v2/data/factory.console.log
-index 68dbe40..ced9f80 100644
---- a/v2/data/factory.console.log
-+++ b/v2/data/factory.console.log
-@@ -20,3 +20,14 @@ budget             AI calls and tokens used per provider, and when each has room
- ig-setup <SUFFIX> [handle]  after IG_ACCESS_TOKEN_<SUFFIX> is pasted in .env: long-lived token + account ID (STORY, STORY_B, EMPERORS)
- install-task       register the Windows task (log-on + every 30 min, catches up missed starts)
- 
-+python -m factory <command>   (run from C:\clipper-army\v2 with the app's .venv)
-+
-+tick [stage ...]   run every stage once (what the scheduled task does); or only the named stages
-+status [--json]    buffer days per channel, held videos, problems, failed posts
-+ok <video id>      Avles's OK for a held video (e.g. Emperors at War)
-+hold <video id> <reason>
-+login <channel>    sign this channel in to YouTube and Drive on one Google page; LOGIN_HINT_<CHANNEL> in .env pre-picks the account
-+budget             AI calls and tokens used per provider, and when each has room again
-+ig-setup <SUFFIX> [handle]  after IG_ACCESS_TOKEN_<SUFFIX> is pasted in .env: long-lived token + account ID (STORY, STORY_B, EMPERORS)
-+install-task       register the Windows task (log-on + every 30 min, catches up missed starts)
-+
 diff --git a/v2/factory/__main__.py b/v2/factory/__main__.py
 index 7aa4722..a17c214 100644
 --- a/v2/factory/__main__.py
@@ -123,21 +104,6 @@ index 7aa4722..a17c214 100644
          elif cmd == "budget":
              from .ai import budget_report
              d = deps(l, cfg)
-diff --git a/v2/factory/__pycache__/__main__.cpython-313.pyc b/v2/factory/__pycache__/__main__.cpython-313.pyc
-index 2397eef..7c84532 100644
-Binary files a/v2/factory/__pycache__/__main__.cpython-313.pyc and b/v2/factory/__pycache__/__main__.cpython-313.pyc differ
-diff --git a/v2/factory/__pycache__/drive.cpython-313.pyc b/v2/factory/__pycache__/drive.cpython-313.pyc
-index 68f2cf3..731815e 100644
-Binary files a/v2/factory/__pycache__/drive.cpython-313.pyc and b/v2/factory/__pycache__/drive.cpython-313.pyc differ
-diff --git a/v2/factory/__pycache__/signin.cpython-313.pyc b/v2/factory/__pycache__/signin.cpython-313.pyc
-index c0df794..96fb83d 100644
-Binary files a/v2/factory/__pycache__/signin.cpython-313.pyc and b/v2/factory/__pycache__/signin.cpython-313.pyc differ
-diff --git a/v2/factory/__pycache__/stages.cpython-313.pyc b/v2/factory/__pycache__/stages.cpython-313.pyc
-index 81dd012..c17f036 100644
-Binary files a/v2/factory/__pycache__/stages.cpython-313.pyc and b/v2/factory/__pycache__/stages.cpython-313.pyc differ
-diff --git a/v2/factory/__pycache__/youtube.cpython-313.pyc b/v2/factory/__pycache__/youtube.cpython-313.pyc
-index adbcccd..bf4e567 100644
-Binary files a/v2/factory/__pycache__/youtube.cpython-313.pyc and b/v2/factory/__pycache__/youtube.cpython-313.pyc differ
 diff --git a/v2/factory/drive.py b/v2/factory/drive.py
 index 9ae0fec..d827cf7 100644
 --- a/v2/factory/drive.py
@@ -391,9 +357,6 @@ index 7dbb0b1..384e608 100644
          return self._token
  
      def _h(self) -> dict:
-diff --git a/v2/tests/__pycache__/test_factory.cpython-313-pytest-9.1.1.pyc b/v2/tests/__pycache__/test_factory.cpython-313-pytest-9.1.1.pyc
-index d81c2a1..97eb725 100644
-Binary files a/v2/tests/__pycache__/test_factory.cpython-313-pytest-9.1.1.pyc and b/v2/tests/__pycache__/test_factory.cpython-313-pytest-9.1.1.pyc differ
 diff --git a/v2/tests/test_factory.py b/v2/tests/test_factory.py
 index 7112863..b186698 100644
 --- a/v2/tests/test_factory.py
