@@ -18,6 +18,8 @@ from .ledger import Ledger, iso, now, parse
 YT_TAGS = ["storytime", "shorts"]
 RECONCILE_AFTER = timedelta(minutes=20)  # an upload older than this with no answer was cut off by a crash
 IG_RETRIES = 2                           # fresh containers after Meta's own ERROR status (nothing was posted)
+IG_STUCK = timedelta(minutes=40)         # after ProcessingFailedError: still IN_PROGRESS this long = Meta dropped it
+IG_STUCK_RETRIES = 8                     # fresh uploads for that Meta-side timeout (it passes on a later try)
 YT_REFUSALS = 3                          # refused uploads before the video is held for a person to look at
 CHECK_TRIES = 3                          # unreadable file / failed encode: tries before the video is held
 TRIAL_REST = timedelta(days=7)           # after Instagram refuses a trial Reel, normal Reels until this passes
@@ -63,10 +65,26 @@ def import_videos(l: Ledger, cfg: dict, d: Deps) -> int:
         for lane, pattern in enumerate(ch["folders"]):
             for meta_f in sorted(d.work.glob(f"{pattern}/meta.json")):
                 vid = meta_f.parent.relative_to(d.work).as_posix()
-                if l.video(vid):
+                if old := l.video(vid):
+                    _retitle(l, old, meta_f)
                     continue
                 added += _import_one(l, key, vid, lane, meta_f)
     return added
+
+
+def _retitle(l: Ledger, v, meta_f: Path) -> None:
+    """A title changed in meta.json before anything was posted (e.g. translated titles added later) is used."""
+    if v["state"] == "retired":
+        return
+    m = json.loads(meta_f.read_text(encoding="utf-8"))
+    title, desc = (m.get("title") or "").strip(), m.get("description", "")
+    if not title or (title, desc) == (v["title"], v["description"]):
+        return
+    try:
+        if l.retitle(v["id"], title, desc):
+            l.event("video:retitled", f"{v['title']} -> {title}", v["id"])
+    except sqlite3.IntegrityError:
+        l.event("video:retitle_refused", f"another video on this channel already has the title {title!r}", v["id"])
 
 
 def _import_one(l: Ledger, channel: str, vid: str, lane: int, meta_f: Path) -> int:
@@ -499,6 +517,14 @@ def _advance(platform: str, l: Ledger, d: Deps, p, conf: dict) -> int:
                 l.move_post(vid, platform, "publishing", "published", last_error="published; media id not saved")
                 return 1
             if code != "FINISHED":
+                # Meta's upload gives up when its processing passes ~35 s (load on its side, not our file) and that
+                # container then never leaves IN_PROGRESS: a new upload later passes, so don't wait for the 24 h EXPIRE
+                stuck = "ProcessingFailedError" in (p["last_error"] or "") and \
+                    now() - parse(p["updated_at"]) > IG_STUCK
+                if stuck:
+                    give_up = p["attempts"] + 1 >= IG_STUCK_RETRIES
+                    l.move_post(vid, platform, "processing", "failed" if give_up else "retry",
+                                attempts=p["attempts"] + 1, last_error="Meta dropped the upload; sending it again")
                 return 0  # IN_PROGRESS: Meta is still working; the next tick looks again
             l.move_post(vid, platform, "processing", "publishing")
             st = "publishing"

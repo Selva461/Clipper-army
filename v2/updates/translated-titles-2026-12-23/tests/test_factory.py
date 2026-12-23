@@ -726,3 +726,38 @@ def test_facebook_gets_youtube_scheduled_videos_ahead_with_the_same_time(env, cl
         stages.facebook(l, c, d)
     fb = l.post("t_v3/001", "facebook")
     assert fb["state"] == "published" and fb["publish_at"] == yt_at and d.facebook.at.isoformat().startswith(yt_at[:16])
+
+
+def test_a_reel_stuck_after_processing_failed_gets_a_new_container_not_a_24h_wait(env, clip):
+    # 23 Dec: after Meta's ProcessingFailedError the container stays IN_PROGRESS until it EXPIREs a day later; a
+    # fresh upload of the same file at another moment finishes (probe: emperors/003 FINISHED on the next try)
+    l, d, _, work = env
+    d.instagram = FakeIG(["IN_PROGRESS"] * 3, send="processing_failed")
+    c = cfg(instagram=IG)
+    make_folder(work, "t_v3/000", clip, title="Reel")
+    stages.import_videos(l, c, d)
+    stages.check(l, c, d)
+    stages.instagram(l, c, d)
+    stages.instagram(l, c, d)
+    assert l.post("t_v3/000", "instagram")["state"] == "processing"  # still inside the wait
+    l.db.execute("UPDATE posts SET updated_at='2020-01-01T00:00:00Z' WHERE platform='instagram'")
+    stages.instagram(l, c, d)
+    assert l.post("t_v3/000", "instagram")["state"] == "retry"
+    d.instagram.send_answer = "sent"
+    stages.instagram(l, c, d)
+    p = l.post("t_v3/000", "instagram")
+    assert p["state"] == "published" and d.instagram.published == ["c2"]
+
+
+def test_a_new_title_in_meta_is_used_until_something_is_posted(env, clip):
+    l, d, yt, work = env
+    f = make_folder(work, "t_v3/000", clip, title="Old")
+    stages.import_videos(l, cfg(), d)
+    (f / "meta.json").write_text(json.dumps({"title": "New?", "description": "d2"}), encoding="utf-8")
+    stages.import_videos(l, cfg(), d)
+    assert l.video("t_v3/000")["title"] == "New?"
+    stages.check(l, cfg(), d)
+    stages.youtube(l, cfg(), d)
+    (f / "meta.json").write_text(json.dumps({"title": "Later", "description": "d2"}), encoding="utf-8")
+    stages.import_videos(l, cfg(), d)
+    assert l.video("t_v3/000")["title"] == "New?" and yt.sent[0][0] == "New?"  # posted: never changed here

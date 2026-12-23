@@ -374,6 +374,36 @@
     "ru": "Почему юный Сципион обнажил меч на римлян? После Канн, 216 до н.э.",
     "bn": "তরুণ সিপিও রোমানদের দিকেই তলোয়ার তুললেন কেন? কানাইয়ের পর, ২১৬ খ্রিস্টপূর্ব"
    }
+  },
+  "emperors/film_gaugamela_night": {
+   "title": "Why Did Darius Make His Whole Army Stand Awake All Night? Gaugamela, 331 BC",
+   "titles": {
+    "es": "¿Por qué Darío tuvo a su ejército en pie y despierto toda la noche? Gaugamela, 331 a. C.",
+    "pt": "Por que Dario deixou o exército em pé e acordado a noite toda? Gaugamela, 331 a.C.",
+    "hi": "डेरियस ने पूरी सेना को रात भर जगाकर खड़ा क्यों रखा? गॉगमेला, 331 ईसा पूर्व",
+    "id": "Kenapa Darius menyuruh pasukannya berdiri terjaga semalaman? Gaugamela, 331 SM",
+    "ar": "لماذا أبقى داريوس جيشه كله واقفًا مستيقظًا طوال الليل؟ غوغميلا، 331 ق.م",
+    "fr": "Pourquoi Darius a-t-il gardé son armée debout toute la nuit ? Gaugamèles, 331 av. J.-C.",
+    "de": "Warum ließ Darius sein ganzes Heer die Nacht wach stehen? Gaugamela, 331 v. Chr.",
+    "ja": "なぜダレイオスは全軍を一晩中立たせたのか？ガウガメラ、紀元前331年",
+    "ru": "Почему Дарий заставил всё войско стоять без сна всю ночь? Гавгамелы, 331 до н.э.",
+    "bn": "দারিয়ুস কেন পুরো সেনাকে সারারাত জাগিয়ে দাঁড় করিয়ে রাখেন? গাউগামেলা, ৩৩১ খ্রিস্টপূর্ব"
+   }
+  },
+  "emperors/film_gaugamela_sideways": {
+   "title": "Why Did Alexander March His Army Sideways Instead of Forward? Gaugamela, 331 BC",
+   "titles": {
+    "es": "¿Por qué Alejandro movió a su ejército de lado y no de frente? Gaugamela, 331 a. C.",
+    "pt": "Por que Alexandre moveu o exército para o lado, e não para a frente? Gaugamela, 331 a.C.",
+    "hi": "सिकंदर ने सेना को आगे नहीं, बगल की ओर क्यों चलाया? गॉगमेला, 331 ईसा पूर्व",
+    "id": "Kenapa Aleksander menggerakkan pasukannya ke samping, bukan maju? Gaugamela, 331 SM",
+    "ar": "لماذا سار الإسكندر بجيشه جانبًا لا إلى الأمام؟ غوغميلا، 331 ق.م",
+    "fr": "Pourquoi Alexandre a-t-il fait marcher son armée de côté ? Gaugamèles, 331 av. J.-C.",
+    "de": "Warum ließ Alexander sein Heer seitwärts statt vorwärts marschieren? Gaugamela, 331 v. Chr.",
+    "ja": "なぜアレクサンドロスは軍を前ではなく横へ進めたのか？ガウガメラ、紀元前331年",
+    "ru": "Почему Александр повёл войско вбок, а не вперёд? Гавгамелы, 331 до н.э.",
+    "bn": "আলেকজান্ডার সেনাকে সামনে নয়, পাশে চালালেন কেন? গাউগামেলা, ৩৩১ খ্রিস্টপূর্ব"
+   }
   }
  },
  "already_uploaded": {
