@@ -749,6 +749,66 @@
     "ru": "Дарий подготовил идеальное поле боя. Почему Александр начал уходить с него?",
     "bn": "দারিয়ুস নিখুঁত যুদ্ধক্ষেত্র বানালেন। আলেকজান্ডার কেন সেখান থেকে সরে যেতে লাগলেন?"
    }
+  },
+  "emperors/film_marathon_part0": {
+   "title": "They Ran Straight at a Giant Army",
+   "titles": {
+    "es": "Corrieron de frente contra un ejército gigante. Maratón, 490 a. C.",
+    "pt": "Eles correram direto contra um exército gigante. Maratona, 490 a.C.",
+    "hi": "वे सीधे एक विशाल सेना की ओर दौड़ पड़े। मैराथन, 490 ईसा पूर्व",
+    "id": "Mereka berlari lurus menyerbu pasukan raksasa. Marathon, 490 SM",
+    "ar": "ركضوا مباشرة نحو جيش عملاق. ماراثون، 490 ق.م",
+    "fr": "Ils ont foncé droit sur une armée géante. Marathon, 490 av. J.-C.",
+    "de": "Sie rannten direkt auf ein Riesenheer zu. Marathon, 490 v. Chr.",
+    "ja": "彼らは巨大な敵軍へまっすぐ走った。マラトン、紀元前490年",
+    "ru": "Они побежали прямо на огромное войско. Марафон, 490 до н.э.",
+    "bn": "তারা সোজা ছুটে গেল এক বিশাল সেনার দিকে। ম্যারাথন, ৪৯০ খ্রিস্টপূর্ব"
+   }
+  },
+  "emperors/film_marathon_part1": {
+   "title": "The Real Marathon Runner Did Not Run to Athens",
+   "titles": {
+    "es": "El verdadero corredor de Maratón no corrió a Atenas",
+    "pt": "O verdadeiro corredor de Maratona não correu até Atenas",
+    "hi": "मैराथन का असली धावक एथेंस की ओर नहीं दौड़ा था",
+    "id": "Pelari Marathon yang asli tidak berlari ke Athena",
+    "ar": "عدّاء ماراثون الحقيقي لم يركض إلى أثينا",
+    "fr": "Le vrai coureur de Marathon n'a pas couru jusqu'à Athènes",
+    "de": "Der echte Marathonläufer lief nicht nach Athen",
+    "ja": "本当のマラトンの走者はアテネへ走っていなかった",
+    "ru": "Настоящий марафонский бегун бежал не в Афины",
+    "bn": "ম্যারাথনের আসল দৌড়বিদ এথেন্সে দৌড়ে যাননি"
+   }
+  },
+  "emperors/film_marathon_part2": {
+   "title": "Why the Greeks Made Their Own Army Weak",
+   "titles": {
+    "es": "Por qué los griegos debilitaron su propio ejército. Maratón, 490 a. C.",
+    "pt": "Por que os gregos enfraqueceram o próprio exército. Maratona, 490 a.C.",
+    "hi": "यूनानियों ने अपनी ही सेना को कमज़ोर क्यों किया। मैराथन, 490 ईसा पूर्व",
+    "id": "Kenapa orang Yunani melemahkan pasukannya sendiri. Marathon, 490 SM",
+    "ar": "لماذا أضعف اليونانيون جيشهم بأنفسهم. ماراثون، 490 ق.م",
+    "fr": "Pourquoi les Grecs ont affaibli leur propre armée. Marathon, 490 av. J.-C.",
+    "de": "Warum die Griechen ihr eigenes Heer schwächten. Marathon, 490 v. Chr.",
+    "ja": "なぜギリシャ軍は自軍をわざと弱くしたのか。マラトン、紀元前490年",
+    "ru": "Почему греки ослабили собственное войско. Марафон, 490 до н.э.",
+    "bn": "গ্রিকরা কেন নিজেদের সেনাকেই দুর্বল করল। ম্যারাথন, ৪৯০ খ্রিস্টপূর্ব"
+   }
+  },
+  "emperors/film_marathon_part3": {
+   "title": "They Lost the Middle and Won the Battle",
+   "titles": {
+    "es": "Perdieron el centro y ganaron la batalla. Maratón, 490 a. C.",
+    "pt": "Perderam o centro e venceram a batalha. Maratona, 490 a.C.",
+    "hi": "बीच का हिस्सा हारे, फिर भी जंग जीत गए। मैराथन, 490 ईसा पूर्व",
+    "id": "Mereka kalah di tengah, tapi memenangkan pertempuran. Marathon, 490 SM",
+    "ar": "خسروا الوسط وربحوا المعركة. ماراثون، 490 ق.م",
+    "fr": "Ils ont perdu le centre et gagné la bataille. Marathon, 490 av. J.-C.",
+    "de": "Sie verloren die Mitte und gewannen die Schlacht. Marathon, 490 v. Chr.",
+    "ja": "中央で負けて、戦いに勝った。マラトン、紀元前490年",
+    "ru": "Они проиграли в центре, но выиграли битву. Марафон, 490 до н.э.",
+    "bn": "মাঝখানে হেরেও তারা যুদ্ধ জিতল। ম্যারাথন, ৪৯০ খ্রিস্টপূর্ব"
+   }
   }
  },
  "already_uploaded": {
