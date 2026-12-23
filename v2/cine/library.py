@@ -52,7 +52,7 @@ SOLDIERS = {
     "steppe_rider": dict(armor="scale", armorColor="#6b4a30", helmet="conic", helmetColor="#8d9094", fur="#6a4526", weapon="bow", legs="trousers", legColor="#4a3a2c", beard="#17100a", sleeves=True, mount="horse", coat="#8a5f3a"),
 }
 # What can stand on the field, and how its place is written: across, then down (0 is the far edge, 1080 the near one).
-PROPS = {"forest": r"(\d+-\d+ \d+-\d+)", "wall": r"(\d+-\d+ \d+)", "stakes": r"(\d+-\d+ \d+) (?P<face>north|south)", "tent": r"(\d+ \d+)(?: (?P<color>#\w{6}))?", "fire": r"(\d+-\d+ \d+)"}
+PROPS = {"forest": r"(\d+-\d+ \d+-\d+)", "wall": r"(\d+-\d+ \d+)", "stakes": r"(\d+-\d+ \d+) (?P<face>north|south)", "wagons": r"(\d+-\d+ \d+-\d+)", "tent": r"(\d+ \d+)(?: (?P<color>#\w{6}))?", "fire": r"(\d+-\d+ \d+)"}
 MOODS = ("dawn", "day", "haze", "dusk", "storm")
 
 

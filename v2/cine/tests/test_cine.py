@@ -196,6 +196,19 @@ def test_things_on_the_field_reach_the_engine_only_when_a_battle_asks_for_them()
             library.build("x", more.replace(bad, says, 1))
 
 
+def test_a_wagon_ring_spares_every_battle_without_one(monkeypatch, tmp_path):
+    """Learning to draw wagons must not make the scenes of older battles count as out of date."""
+    new, before, _ = render.SAME_PICTURE[0]
+    oldest = render.SAME_PICTURE[1][1]
+    assert render.engine_print() == new
+    for props, engine in [(None, oldest), ({}, before), ({"tent": []}, before), ({"wagons": []}, new)]:
+        job = dict(battle={} if props is None else {"props": props}, scenes=[dict(index=0, dur=1)])
+        (tmp_path / "scene_00.mp4").write_bytes(b"x")
+        (tmp_path / "scene_00.id").write_text(render.fingerprint(job, 0, engine))
+        monkeypatch.setattr(render, "Farm", lambda *a: pytest.fail("drew a finished scene again"))
+        assert render.render(job, tmp_path) == [tmp_path / "scene_00.mp4"]
+
+
 def test_men_who_are_not_there_yet_leave_no_bodies_behind():
     text = (library.BATTLES / "marathon.txt").read_text(encoding="utf-8").replace("phase stand dawn: mid back 60", "phase stand dawn: best gone; mid back 60", 1)
     a, b, *_ = library.build("x", text)[0].BATTLE["phases"]["stand"]

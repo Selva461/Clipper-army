@@ -309,9 +309,10 @@ def encoder(out, nvenc):
                              "-color_range", "tv", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-f", "mp4", str(out)], stdin=subprocess.PIPE)
 
 
-# The engine of commit 9b47982 and the one that learned woods, walls, stakes, fire, rain and bows draw every battle that uses none of
-# those exactly the same (compared pixel by pixel), so films already drawn by the first are not drawn again. new print: old print
-SAME_PICTURE = {"2c3e533709f9f2ec2928ad56b53aaf1b50ad3f97": "1401e787e9fb22f8630a70597a6e11472b094a9e"}
+# An engine that only learned to draw new things on the field draws every battle without those things exactly as before, so scenes
+# already drawn by the older one stay good. (new print, old print, the new things)
+SAME_PICTURE = [("ed7ce8cace710f25e1ad007c965058859838182d", "2c3e533709f9f2ec2928ad56b53aaf1b50ad3f97", {"wagons"}),
+                ("2c3e533709f9f2ec2928ad56b53aaf1b50ad3f97", "1401e787e9fb22f8630a70597a6e11472b094a9e", None)]   # None: any thing at all, or bows
 
 
 def engine_print():
@@ -330,8 +331,10 @@ def render(job, out_dir, only=None):
     """Draw the scenes that are missing or out of date. Returns the scene files in order."""
     out_dir.mkdir(parents=True, exist_ok=True)
     engine = engine_print()
-    if "props" not in (job.get("battle") or {}):
-        engine = SAME_PICTURE.get(engine, engine)
+    props = (job.get("battle") or {}).get("props")
+    for new, before, things in SAME_PICTURE:
+        if engine == new and (props is None or things and not things & set(props)):
+            engine = before
     files = [out_dir / f"scene_{s['index']:02d}.mp4" for s in job["scenes"]]
     todo = [k for k, f in enumerate(files) if (only is None or k in only)
             and not (f.exists() and f.with_suffix(".id").exists() and f.with_suffix(".id").read_text() == fingerprint(job, k, engine))]

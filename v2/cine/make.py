@@ -113,7 +113,7 @@ def make_brief(ep_name, episode, quality):
     job, root = render.brief_of(full, picks), render.BUILD / ep_name
     files = render.render(full, root / "scenes", set(picks[:-1]))
     last = render.render(job, root / "brief", {len(picks) - 1})[-1]
-    text = "\n\n".join([episode.BLURB.split("\n\n")[0], "The full story is on the channel.", "Sources\n" + episode.SOURCES, VOICE_NOTE, episode.TAGS]) + "\n"
+    text = "\n\n".join([episode.BLURB.split("\n\n")[0], *(["The full story is on the channel."] if getattr(episode, "LONG", True) else []), "Sources\n" + episode.SOURCES, VOICE_NOTE, episode.TAGS]) + "\n"
     minutes = round(sum(s["dur"] for s in job["scenes"]) / 60)
     cream, face = (245, 236, 210), next(i for i, (vis, _) in enumerate(episode.SEGMENTS) if vis[0] == "hero")          # a face gets more clicks than a field
     lines = [(re.split(r" \d", title)[0].upper(), 104, cream), ("THE WHOLE BATTLE", 66, cream), (f"IN {minutes} MINUTES", 92, (220, 50, 40))]

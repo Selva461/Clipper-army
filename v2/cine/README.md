@@ -46,7 +46,7 @@ that names the wrong line if there is a mistake.
   `helmet=monte|thracian|conic crest=side|wings|lion crown=laurel|band|feathers|tiara armor=plate|scale cape=#.. coat=#.. beard=#.. curls=yes eyepatch=yes fur=#..`.
   A test fails if two people look alike.
 - **Things on the field** (positions run 0-1920 across and 0-1080 down; row 1 stands at 360 and 700): `forest: 10-400 60-1040`,
-  `wall: 160-1760 665`, `stakes: 440-760 575 north`, `tent: 960 880`, `fire: 420-1500 470`. Add ` in phase, phase` to show one only then.
+  `wall: 160-1760 665`, `stakes: 440-760 575 north`, `tent: 960 880`, `fire: 420-1500 470`, `wagons: 700-1220 60-330` (a closed ring). Add ` in phase, phase` to show one only then.
 - **What happens:** `phase name mood: order; order`. Moods: dawn, day, haze, dusk, storm (grey, with rain). Orders: `a meets b`, `a behind b`, `a left-of b`, `a right-of b`,
   `a forward 90`, `a back 90`, `a left 90`, `a right 90`, `a enters`, `a flees`, `a falls 40` (40 of 100 stay), `a gone` (not there in this phase), `a home`, `a becomes 300x60`.
   `a+b` moves both. Each phase starts where the last one ended, or `phase x day from y`.

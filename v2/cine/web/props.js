@@ -1,4 +1,4 @@
-// Things that stand on the field besides soldiers: woods, a palisade with towers, sharpened stakes, rain, and flights of arrows.
+// Things that stand on the field besides soldiers: woods, a palisade with towers, sharpened stakes, a ring of wagons, rain, and flights of arrows.
 // Only battles that ask for them (job.props) load any of this. Like the rest, every frame depends on the scene time alone.
 import * as THREE from 'three';
 import { clamp, lerp, hash } from './world.js';
@@ -12,6 +12,7 @@ export class Props {
     for (const { at: r, phases } of props.forest || []) when(phases, () => this.forest(wx(r[0]), wx(r[1]), wz(r[2]), wz(r[3])));
     for (const { at: [x0, x1, y], phases } of props.wall || []) when(phases, () => this.wall(wx(x0), wx(x1), wz(y)));
     for (const { at: [x0, x1, y], face, phases } of props.stakes || []) when(phases, () => this.stakes(wx(x0), wx(x1), wz(y), face === 'north' ? -1 : 1));
+    for (const { at: r, phases } of props.wagons || []) when(phases, () => this.wagons(wx(r[0]), wx(r[1]), wz(r[2]), wz(r[3])));
     for (const { at: [x, y], color, phases } of props.tent || []) when(phases, () => this.tent(wx(x), wz(y), color));
     this.fires = []; for (const { at: [x0, x1, y], phases } of props.fire || []) when(phases, () => this.fire(wx(x0), wx(x1), wz(y)));
     this.rain = new Set(props.rain || []); if (this.rain.size) this.buildRain();
@@ -68,6 +69,21 @@ export class Props {
     this.set(places, [{ geo: pole, col: '#6b4826', vary: .35 }, { geo: tip, col: '#e0bd82', vary: .2 }], { width: 1.2 });
   }
 
+  wagons(x0, x1, z0, z1) { // covered wagons end to end in a ring, the way the steppe peoples closed their camp
+    const cx = (x0 + x1) / 2, cz = (z0 + z1) / 2, a = (x1 - x0) / 2, b = (z1 - z0) / 2, gap = 7.4, places = []; let walked = gap;
+    for (let i = 0, n = 2400; i < n; i++) {
+      const q = i / n * Math.PI * 2, dx = -a * Math.sin(q), dz = b * Math.cos(q); walked += Math.hypot(dx, dz) * Math.PI * 2 / n; if (walked < gap) continue; walked = 0;
+      places.push({ x: cx + a * Math.cos(q), z: cz + b * Math.sin(q), ry: Math.atan2(-dz, dx) + .16 * (hash(i, 111) - .5), s: 1.25 + .12 * hash(i, 112) });
+    }
+    const box = (w, h, d, x, y, z) => { const g = new THREE.BoxGeometry(w, h, d); g.translate(x, y, z); return g; }, wood = [box(4, .22, 1.7, 0, 1, 0), box(4, .55, .12, 0, 1.35, .85), box(4, .55, .12, 0, 1.35, -.85), box(1.5, .12, .14, 2.6, .85, 0)], iron = [];
+    for (const x of [-1.3, 1.3]) for (const s of [-1, 1]) {
+      const rim = new THREE.TorusGeometry(.66, .085, 6, 18); rim.translate(x, .72, s * 1.05); iron.push(rim);
+      for (let k = 0; k < 3; k++) { const g = new THREE.BoxGeometry(1.26, .09, .07); g.rotateZ(k * Math.PI / 3); g.translate(x, .72, s * 1.05); wood.push(g); }
+    }
+    const cover = new THREE.CylinderGeometry(1.02, 1.02, 3.7, 16); cover.rotateZ(Math.PI / 2); cover.scale(1, 1.15, 1); cover.translate(0, 1.75, 0);
+    const hoops = [-1.7, 0, 1.7].map(x => { const g = new THREE.TorusGeometry(1.04, .06, 6, 20); g.rotateY(Math.PI / 2); g.scale(1, 1.15, 1); g.translate(x, 1.75, 0); return g; });
+    this.set(places, [...wood.map(geo => ({ geo, col: '#7a5230', vary: .25 })), ...iron.map(geo => ({ geo, col: '#4a3220' })), { geo: cover, col: '#e6d6b4', vary: .12 }, ...hoops.map(geo => ({ geo, col: '#8a5a34' }))], { width: 5 });
+  }
   tent(x, z, color) {
     const side = new THREE.CylinderGeometry(4.2, 4.7, 2.6, 12, 1, true), top = new THREE.ConeGeometry(4.9, 3.4, 12), rim = new THREE.CylinderGeometry(4.55, 4.55, .35, 12, 1, true), pole = new THREE.CylinderGeometry(.09, .09, 8, 6), ball = new THREE.SphereGeometry(.3, 10, 8), flag = new THREE.PlaneGeometry(2.2, 1.1);
     side.translate(0, 1.3, 0); top.translate(0, 4.2, 0); rim.translate(0, 2.55, 0); pole.translate(0, 4, 0); ball.translate(0, 8.1, 0); flag.translate(1.1, 7.4, 0); const back = flag.clone().rotateY(Math.PI).translate(2.2, 0, 0);
