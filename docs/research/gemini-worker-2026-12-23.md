@@ -27,8 +27,8 @@ Decision: Gemini's first work went to Emperors at War. More story scripts would 
 | Job | Result |
 |---|---|
 | Titles for 24 Shorts | Weak. Wrong years (Alps "216 BC", really 218), tags glued on without punctuation. Claude wrote the final titles. |
-| 38 titles in 10 languages | Good. 380 lines in about 90 seconds. About 27 needed a fix: 18 Gemini corrected after a review prompt that named the known problems, the rest by Claude. |
-| 40 new ideas with sources | Mostly weak. 17 of 40 had no real source, and several of those were still marked SOLID. 6 kept after checking. |
+| 38 titles in 10 languages | Good. 380 lines in about 90 seconds. 25 lines needed a fix: Gemini redid 18 after a review prompt that named the known problems, and Claude rewrote 10 (3 of them again). |
+| 40 new ideas with sources | Mostly weak. 19 of 40 gave UNSURE as the source, and 12 of those were still marked SOLID. 6 kept after checking. |
 
 Use Gemini for translation and bulk variants. Never use its "SOLID" label as a fact check.
 
