@@ -1019,6 +1019,321 @@
     "ru": "Рим никогда не забыл эту пустыню. Карры, 53 до н.э.",
     "bn": "রোম এই মরুভূমিকে কখনও ভোলেনি। কারহে, ৫৩ খ্রিস্টপূর্ব"
    }
+  },
+  "emperors_long/film_trasimene_brief": {
+   "title": "Trasimene 217 BC: Hannibal Hid an Army in the Fog",
+   "titles": {
+    "es": "Trasimeno, 217 a. C.: Aníbal escondió un ejército en la niebla",
+    "pt": "Trasimeno, 217 a.C.: Aníbal escondeu um exército na névoa",
+    "hi": "ट्रासिमीन, 217 ईसा पूर्व: हैनिबल ने कोहरे में पूरी सेना छिपा दी",
+    "id": "Trasimene, 217 SM: Hannibal menyembunyikan pasukan di balik kabut",
+    "ar": "تراسيمينو، 217 ق.م: حنبعل أخفى جيشًا في الضباب",
+    "fr": "Trasimène, 217 av. J.-C. : Hannibal a caché une armée dans le brouillard",
+    "de": "Trasimenischer See, 217 v. Chr.: Hannibal versteckte ein Heer im Nebel",
+    "ja": "トラシメーノ湖、紀元前217年：ハンニバルは霧に軍を隠した",
+    "ru": "Тразимен, 217 до н.э.: Ганнибал спрятал армию в тумане",
+    "bn": "ট্রাসিমিন, ২১৭ খ্রিস্টপূর্ব: হ্যানিবাল কুয়াশায় এক সেনাবাহিনী লুকিয়ে রাখেন"
+   }
+  },
+  "emperors/film_trasimene_part0": {
+   "title": "He Hid a Whole Army in the Fog",
+   "titles": {
+    "es": "Escondió un ejército entero en la niebla. Trasimeno, 217 a. C.",
+    "pt": "Ele escondeu um exército inteiro na névoa. Trasimeno, 217 a.C.",
+    "hi": "उसने पूरी की पूरी सेना कोहरे में छिपा दी। ट्रासिमीन, 217 ईसा पूर्व",
+    "id": "Dia menyembunyikan seluruh pasukannya di balik kabut. Trasimene, 217 SM",
+    "ar": "أخفى جيشًا كاملًا في الضباب. تراسيمينو، 217 ق.م",
+    "fr": "Il a caché toute une armée dans le brouillard. Trasimène, 217 av. J.-C.",
+    "de": "Er versteckte ein ganzes Heer im Nebel. Trasimenischer See, 217 v. Chr.",
+    "ja": "彼は全軍を霧の中に隠した。トラシメーノ湖、紀元前217年",
+    "ru": "Он спрятал целую армию в тумане. Тразимен, 217 до н.э.",
+    "bn": "তিনি গোটা এক সেনাবাহিনী কুয়াশায় লুকিয়ে ফেলেন। ট্রাসিমিন, ২১৭ খ্রিস্টপূর্ব"
+   }
+  },
+  "emperors/film_trasimene_part1": {
+   "title": "He Lost an Eye to Win This Battle",
+   "titles": {
+    "es": "Perdió un ojo para ganar esta batalla. Trasimeno, 217 a. C.",
+    "pt": "Ele perdeu um olho para vencer esta batalha. Trasimeno, 217 a.C.",
+    "hi": "यह जंग जीतने के लिए उसने एक आँख गँवा दी। ट्रासिमीन, 217 ईसा पूर्व",
+    "id": "Dia kehilangan satu mata demi memenangkan pertempuran ini. Trasimene, 217 SM",
+    "ar": "فقد إحدى عينيه ليربح هذه المعركة. تراسيمينو، 217 ق.م",
+    "fr": "Il a perdu un œil pour gagner cette bataille. Trasimène, 217 av. J.-C.",
+    "de": "Er verlor ein Auge, um diese Schlacht zu gewinnen. Trasimenischer See, 217 v. Chr.",
+    "ja": "この戦いに勝つため、彼は片目を失った。トラシメーノ湖、紀元前217年",
+    "ru": "Он лишился глаза ради этой победы. Тразимен, 217 до н.э.",
+    "bn": "এই যুদ্ধ জিততে তিনি একটি চোখ হারান। ট্রাসিমিন, ২১৭ খ্রিস্টপূর্ব"
+   }
+  },
+  "emperors/film_trasimene_part2": {
+   "title": "He Burned Farms Just to Make One Man Angry",
+   "titles": {
+    "es": "Quemó granjas solo para enfurecer a un hombre. Trasimeno, 217 a. C.",
+    "pt": "Ele queimou fazendas só para enfurecer um homem. Trasimeno, 217 a.C.",
+    "hi": "सिर्फ़ एक आदमी को ग़ुस्सा दिलाने के लिए उसने खेत जला दिए। ट्रासिमीन, 217 ईसा पूर्व",
+    "id": "Dia membakar ladang hanya untuk membuat satu orang marah. Trasimene, 217 SM",
+    "ar": "أحرق المزارع فقط ليُغضب رجلًا واحدًا. تراسيمينو، 217 ق.م",
+    "fr": "Il a brûlé des fermes juste pour énerver un seul homme. Trasimène, 217 av. J.-C.",
+    "de": "Er brannte Höfe nieder, nur um einen Mann wütend zu machen. Trasimenischer See, 217 v. Chr.",
+    "ja": "たった一人を怒らせるために農地を焼いた。トラシメーノ湖、紀元前217年",
+    "ru": "Он сжёг фермы, только чтобы разозлить одного человека. Тразимен, 217 до н.э.",
+    "bn": "শুধু একজনকে রাগাতে তিনি খামার পুড়িয়ে দেন। ট্রাসিমিন, ২১৭ খ্রিস্টপূর্ব"
+   }
+  },
+  "emperors/film_trasimene_part3": {
+   "title": "They Walked Into a Trap They Could Not See",
+   "titles": {
+    "es": "Entraron en una trampa que no podían ver. Trasimeno, 217 a. C.",
+    "pt": "Eles entraram numa armadilha que não podiam ver. Trasimeno, 217 a.C.",
+    "hi": "वे ऐसे जाल में चले गए जो दिखता ही नहीं था। ट्रासिमीन, 217 ईसा पूर्व",
+    "id": "Mereka masuk ke jebakan yang tak terlihat. Trasimene, 217 SM",
+    "ar": "دخلوا فخًا لم يستطيعوا رؤيته. تراسيمينو، 217 ق.م",
+    "fr": "Ils sont entrés dans un piège invisible. Trasimène, 217 av. J.-C.",
+    "de": "Sie liefen in eine Falle, die sie nicht sehen konnten. Trasimenischer See, 217 v. Chr.",
+    "ja": "見えない罠の中へ、彼らは歩いて入った。トラシメーノ湖、紀元前217年",
+    "ru": "Они вошли в ловушку, которую не могли увидеть. Тразимен, 217 до н.э.",
+    "bn": "তারা এমন এক ফাঁদে ঢুকল যা চোখে দেখা যায় না। ট্রাসিমিন, ২১৭ খ্রিস্টপূর্ব"
+   }
+  },
+  "emperors/film_trasimene_part4": {
+   "title": "The Ground Shook, and Nobody Noticed",
+   "titles": {
+    "es": "La tierra tembló y nadie se dio cuenta. Trasimeno, 217 a. C.",
+    "pt": "A terra tremeu, e ninguém percebeu. Trasimeno, 217 a.C.",
+    "hi": "धरती काँपी, और किसी को पता ही नहीं चला। ट्रासिमीन, 217 ईसा पूर्व",
+    "id": "Bumi berguncang, dan tak ada yang sadar. Trasimene, 217 SM",
+    "ar": "اهتزت الأرض ولم يلاحظ أحد. تراسيمينو، 217 ق.م",
+    "fr": "La terre a tremblé, et personne ne l'a remarqué. Trasimène, 217 av. J.-C.",
+    "de": "Die Erde bebte, und niemand merkte es. Trasimenischer See, 217 v. Chr.",
+    "ja": "大地が揺れたのに、誰も気づかなかった。トラシメーノ湖、紀元前217年",
+    "ru": "Земля дрожала, но никто этого не заметил. Тразимен, 217 до н.э.",
+    "bn": "মাটি কেঁপে উঠল, অথচ কেউ টেরই পেল না। ট্রাসিমিন, ২১৭ খ্রিস্টপূর্ব"
+   }
+  },
+  "emperors/film_trasimene_part5": {
+   "title": "They Got Out, and Then the Fog Lifted",
+   "titles": {
+    "es": "Lograron salir, y entonces se levantó la niebla. Trasimeno, 217 a. C.",
+    "pt": "Eles escaparam, e então a névoa se foi. Trasimeno, 217 a.C.",
+    "hi": "वे बच निकले, और फिर कोहरा छँट गया। ट्रासिमीन, 217 ईसा पूर्व",
+    "id": "Mereka lolos, lalu kabut pun terangkat. Trasimene, 217 SM",
+    "ar": "نجوا من الفخ، ثم انقشع الضباب. تراسيمينو، 217 ق.م",
+    "fr": "Ils s'en sont sortis, puis le brouillard s'est levé. Trasimène, 217 av. J.-C.",
+    "de": "Sie entkamen, und dann lichtete sich der Nebel. Trasimenischer See, 217 v. Chr.",
+    "ja": "脱出した彼らの前で、霧が晴れた。トラシメーノ湖、紀元前217年",
+    "ru": "Они вырвались, и тут туман рассеялся. Тразимен, 217 до н.э.",
+    "bn": "তারা বেরিয়ে এল, আর তখনই কুয়াশা কেটে গেল। ট্রাসিমিন, ২১৭ খ্রিস্টপূর্ব"
+   }
+  },
+  "emperors_long/film_munda_brief": {
+   "title": "Munda 45 BC: The Day Caesar Fought for His Life",
+   "titles": {
+    "es": "Munda, 45 a. C.: el día en que César luchó por su vida",
+    "pt": "Munda, 45 a.C.: o dia em que César lutou pela própria vida",
+    "hi": "मुंडा, 45 ईसा पूर्व: जिस दिन सीज़र अपनी जान के लिए लड़ा",
+    "id": "Munda, 45 SM: hari Caesar bertarung demi nyawanya",
+    "ar": "موندا، 45 ق.م: يوم قاتل قيصر من أجل حياته",
+    "fr": "Munda, 45 av. J.-C. : le jour où César s'est battu pour sa vie",
+    "de": "Munda, 45 v. Chr.: Der Tag, an dem Caesar um sein Leben kämpfte",
+    "ja": "ムンダ、紀元前45年：カエサルが命がけで戦った日",
+    "ru": "Мунда, 45 до н.э.: день, когда Цезарь сражался за свою жизнь",
+    "bn": "মুন্ডা, ৪৫ খ্রিস্টপূর্ব: যেদিন সিজার নিজের প্রাণের জন্য লড়েন"
+   }
+  },
+  "emperors/film_munda_part0": {
+   "title": "Caesar Took a Shield and Ran In Alone",
+   "titles": {
+    "es": "César tomó un escudo y se lanzó solo al combate. Munda, 45 a. C.",
+    "pt": "César pegou um escudo e avançou sozinho. Munda, 45 a.C.",
+    "hi": "सीज़र ने ढाल उठाई और अकेला ही टूट पड़ा। मुंडा, 45 ईसा पूर्व",
+    "id": "Caesar mengambil perisai dan menyerbu sendirian. Munda, 45 SM",
+    "ar": "أخذ قيصر درعًا واندفع وحده. موندا، 45 ق.م",
+    "fr": "César a pris un bouclier et a foncé seul. Munda, 45 av. J.-C.",
+    "de": "Caesar nahm einen Schild und stürmte allein los. Munda, 45 v. Chr.",
+    "ja": "カエサルは盾を取り、一人で突っ込んだ。ムンダ、紀元前45年",
+    "ru": "Цезарь схватил щит и бросился в бой один. Мунда, 45 до н.э.",
+    "bn": "সিজার ঢাল তুলে একাই ঝাঁপিয়ে পড়েন। মুন্ডা, ৪৫ খ্রিস্টপূর্ব"
+   }
+  },
+  "emperors/film_munda_part1": {
+   "title": "He Had Beaten Everybody. Then Came the Sons",
+   "titles": {
+    "es": "César había vencido a todos. Luego llegaron los hijos de Pompeyo. Munda, 45 a. C.",
+    "pt": "César tinha vencido todos. Então vieram os filhos de Pompeu. Munda, 45 a.C.",
+    "hi": "सीज़र सबको हरा चुका था। फिर पॉम्पी के बेटे आए। मुंडा, 45 ईसा पूर्व",
+    "id": "Caesar sudah mengalahkan semua. Lalu datang putra-putra Pompey. Munda, 45 SM",
+    "ar": "هزم قيصر الجميع. ثم جاء أبناء بومبيوس. موندا، 45 ق.م",
+    "fr": "César avait battu tout le monde. Puis vinrent les fils de Pompée. Munda, 45 av. J.-C.",
+    "de": "Caesar hatte alle besiegt. Dann kamen die Söhne des Pompeius. Munda, 45 v. Chr.",
+    "ja": "カエサルは全員に勝った。そこへポンペイウスの息子たちが来た。ムンダ、紀元前45年",
+    "ru": "Цезарь победил всех. Потом пришли сыновья Помпея. Мунда, 45 до н.э.",
+    "bn": "সিজার সবাইকে হারিয়েছিলেন। তারপর এল পম্পেইয়ের ছেলেরা। মুন্ডা, ৪৫ খ্রিস্টপূর্ব"
+   }
+  },
+  "emperors/film_munda_part2": {
+   "title": "His Best Friend in the War Was Now on the Other Side",
+   "titles": {
+    "es": "Su mejor compañero de guerra ahora estaba en el otro bando. Munda, 45 a. C.",
+    "pt": "Seu melhor companheiro de guerra agora estava do outro lado. Munda, 45 a.C.",
+    "hi": "जंग का उसका सबसे अच्छा साथी अब दुश्मन की तरफ़ था। मुंडा, 45 ईसा पूर्व",
+    "id": "Sahabat perangnya kini ada di pihak lawan. Munda, 45 SM",
+    "ar": "أفضل رفاقه في الحرب صار في صف العدو. موندا، 45 ق.م",
+    "fr": "Son meilleur compagnon de guerre était désormais en face. Munda, 45 av. J.-C.",
+    "de": "Sein bester Kampfgefährte stand nun auf der anderen Seite. Munda, 45 v. Chr.",
+    "ja": "最高の戦友が、今は敵側にいた。ムンダ、紀元前45年",
+    "ru": "Его лучший боевой товарищ теперь был на другой стороне. Мунда, 45 до н.э.",
+    "bn": "যুদ্ধের সেরা সঙ্গী এবার শত্রুর পক্ষে। মুন্ডা, ৪৫ খ্রিস্টপূর্ব"
+   }
+  },
+  "emperors/film_munda_part3": {
+   "title": "They Threw 200 Spears at Caesar",
+   "titles": {
+    "es": "Le lanzaron 200 lanzas a César. Munda, 45 a. C.",
+    "pt": "Atiraram 200 lanças em César. Munda, 45 a.C.",
+    "hi": "उन्होंने सीज़र पर 200 भाले फेंके। मुंडा, 45 ईसा पूर्व",
+    "id": "Mereka melempar 200 tombak ke arah Caesar. Munda, 45 SM",
+    "ar": "رموا قيصر بـ200 رمح. موندا، 45 ق.م",
+    "fr": "Ils ont lancé 200 javelots sur César. Munda, 45 av. J.-C.",
+    "de": "Sie warfen 200 Speere auf Caesar. Munda, 45 v. Chr.",
+    "ja": "カエサルに200本の槍が投げられた。ムンダ、紀元前45年",
+    "ru": "В Цезаря бросили 200 копий. Мунда, 45 до н.э.",
+    "bn": "সিজারের দিকে ছোড়া হয় ২০০ বর্শা। মুন্ডা, ৪৫ খ্রিস্টপূর্ব"
+   }
+  },
+  "emperors/film_munda_part4": {
+   "title": "One Man Turned Around, and a Whole Army Ran",
+   "titles": {
+    "es": "Un hombre dio la vuelta y todo un ejército huyó. Munda, 45 a. C.",
+    "pt": "Um homem deu meia-volta, e um exército inteiro fugiu. Munda, 45 a.C.",
+    "hi": "एक आदमी मुड़ा, और पूरी सेना भाग खड़ी हुई। मुंडा, 45 ईसा पूर्व",
+    "id": "Satu orang berbalik, dan seluruh pasukan kabur. Munda, 45 SM",
+    "ar": "استدار رجل واحد، فهرب جيش كامل. موندا، 45 ق.م",
+    "fr": "Un homme a fait demi-tour, et toute une armée a fui. Munda, 45 av. J.-C.",
+    "de": "Ein Mann drehte um, und ein ganzes Heer floh. Munda, 45 v. Chr.",
+    "ja": "一人が向きを変え、全軍が逃げ出した。ムンダ、紀元前45年",
+    "ru": "Один человек повернул назад, и побежала вся армия. Мунда, 45 до н.э.",
+    "bn": "একজন ঘুরে দাঁড়াল, আর গোটা সেনা পালাল। মুন্ডা, ৪৫ খ্রিস্টপূর্ব"
+   }
+  },
+  "emperors/film_munda_part5": {
+   "title": "He Won the War, and Had One Year Left",
+   "titles": {
+    "es": "César ganó la guerra, y le quedaba un año de vida. Munda, 45 a. C.",
+    "pt": "César venceu a guerra, e só lhe restava um ano de vida. Munda, 45 a.C.",
+    "hi": "सीज़र जंग जीत गया, पर उसके पास बस एक साल बचा था। मुंडा, 45 ईसा पूर्व",
+    "id": "Caesar menang perang, dan hidupnya tinggal satu tahun. Munda, 45 SM",
+    "ar": "ربح قيصر الحرب، وبقي له عام واحد. موندا، 45 ق.م",
+    "fr": "César a gagné la guerre, et il lui restait un an à vivre. Munda, 45 av. J.-C.",
+    "de": "Caesar gewann den Krieg und hatte noch ein Jahr zu leben. Munda, 45 v. Chr.",
+    "ja": "カエサルは戦争に勝ち、余命は一年だった。ムンダ、紀元前45年",
+    "ru": "Цезарь выиграл войну, и жить ему оставался год. Мунда, 45 до н.э.",
+    "bn": "সিজার যুদ্ধ জিতলেন, হাতে ছিল আর এক বছর। মুন্ডা, ৪৫ খ্রিস্টপূর্ব"
+   }
+  },
+  "emperors_long/film_grunwald_brief": {
+   "title": "Grunwald 1410: They Sent the King Two Swords",
+   "titles": {
+    "es": "Grunwald, 1410: le enviaron dos espadas al rey",
+    "pt": "Grunwald, 1410: mandaram duas espadas ao rei",
+    "hi": "ग्रुनवाल्ड, 1410: उन्होंने राजा को दो तलवारें भेजीं",
+    "id": "Grunwald, 1410: mereka mengirim dua pedang kepada sang raja",
+    "ar": "غرونفالد، 1410: أرسلوا إلى الملك سيفين",
+    "fr": "Grunwald, 1410 : ils ont envoyé deux épées au roi",
+    "de": "Grunwald, 1410: Sie schickten dem König zwei Schwerter",
+    "ja": "グルンヴァルト、1410年：王に送られた二本の剣",
+    "ru": "Грюнвальд, 1410: королю прислали два меча",
+    "bn": "গ্রুনওয়াল্ড, ১৪১০: রাজাকে পাঠানো হয় দুটি তলোয়ার"
+   }
+  },
+  "emperors/film_grunwald_part0": {
+   "title": "They Sent the King Two Swords. Bad Idea",
+   "titles": {
+    "es": "Le enviaron dos espadas al rey. Mala idea. Grunwald, 1410",
+    "pt": "Mandaram duas espadas ao rei. Má ideia. Grunwald, 1410",
+    "hi": "उन्होंने राजा को दो तलवारें भेजीं। बड़ी ग़लती। ग्रुनवाल्ड, 1410",
+    "id": "Mereka mengirim dua pedang kepada raja. Ide buruk. Grunwald, 1410",
+    "ar": "أرسلوا إلى الملك سيفين. فكرة سيئة. غرونفالد، 1410",
+    "fr": "Ils ont envoyé deux épées au roi. Mauvaise idée. Grunwald, 1410",
+    "de": "Sie schickten dem König zwei Schwerter. Schlechte Idee. Grunwald, 1410",
+    "ja": "王に剣を二本送った。それが間違いだった。グルンヴァルト、1410年",
+    "ru": "Они прислали королю два меча. Плохая идея. Грюнвальд, 1410",
+    "bn": "তারা রাজাকে দুটি তলোয়ার পাঠায়। বড় ভুল। গ্রুনওয়াল্ড, ১৪১০"
+   }
+  },
+  "emperors/film_grunwald_part1": {
+   "title": "He Let Them Cook in Their Armour",
+   "titles": {
+    "es": "El rey los dejó cocerse al sol en sus armaduras. Grunwald, 1410",
+    "pt": "O rei os deixou cozinhar ao sol nas armaduras. Grunwald, 1410",
+    "hi": "राजा ने उन्हें धूप में कवच के अंदर तपने दिया। ग्रुनवाल्ड, 1410",
+    "id": "Sang raja membiarkan mereka kepanasan di dalam zirah. Grunwald, 1410",
+    "ar": "تركهم الملك يحترقون تحت الشمس داخل دروعهم. غرونفالد، 1410",
+    "fr": "Le roi les a laissés cuire au soleil dans leurs armures. Grunwald, 1410",
+    "de": "Der König ließ sie in ihren Rüstungen in der Sonne schmoren. Grunwald, 1410",
+    "ja": "王は騎士たちを鎧のまま炎天下で待たせた。グルンヴァルト、1410年",
+    "ru": "Король заставил их жариться на солнце в доспехах. Грюнвальд, 1410",
+    "bn": "রাজা তাদের বর্মের ভেতর রোদে সেদ্ধ হতে দেন। গ্রুনওয়াল্ড, ১৪১০"
+   }
+  },
+  "emperors/film_grunwald_part2": {
+   "title": "What the King Did With the Two Swords",
+   "titles": {
+    "es": "Lo que hizo el rey con las dos espadas. Grunwald, 1410",
+    "pt": "O que o rei fez com as duas espadas. Grunwald, 1410",
+    "hi": "राजा ने उन दो तलवारों का क्या किया। ग्रुनवाल्ड, 1410",
+    "id": "Apa yang dilakukan raja dengan dua pedang itu. Grunwald, 1410",
+    "ar": "ماذا فعل الملك بالسيفين. غرونفالد، 1410",
+    "fr": "Ce que le roi a fait des deux épées. Grunwald, 1410",
+    "de": "Was der König mit den zwei Schwertern machte. Grunwald, 1410",
+    "ja": "王は二本の剣をどうしたのか。グルンヴァルト、1410年",
+    "ru": "Что король сделал с двумя мечами. Грюнвальд, 1410",
+    "bn": "সেই দুই তলোয়ার নিয়ে রাজা কী করলেন। গ্রুনওয়াল্ড, ১৪১০"
+   }
+  },
+  "emperors/film_grunwald_part3": {
+   "title": "Did They Run Away, or Was It a Trick?",
+   "titles": {
+    "es": "¿Huyeron, o fue un truco? Grunwald, 1410",
+    "pt": "Eles fugiram, ou foi um truque? Grunwald, 1410",
+    "hi": "क्या वे भागे थे, या यह एक चाल थी? ग्रुनवाल्ड, 1410",
+    "id": "Mereka kabur, atau itu tipuan? Grunwald, 1410",
+    "ar": "هل هربوا، أم كانت خدعة؟ غرونفالد، 1410",
+    "fr": "Ont-ils fui, ou était-ce une ruse ? Grunwald, 1410",
+    "de": "Flohen sie, oder war es ein Trick? Grunwald, 1410",
+    "ja": "逃げたのか、それとも罠だったのか？グルンヴァルト、1410年",
+    "ru": "Они сбежали, или это была хитрость? Грюнвальд, 1410",
+    "bn": "তারা কি পালিয়েছিল, নাকি ওটা ছিল কৌশল? গ্রুনওয়াল্ড, ১৪১০"
+   }
+  },
+  "emperors/film_grunwald_part4": {
+   "title": "One Knight Rode Straight at the King",
+   "titles": {
+    "es": "Un caballero cabalgó directo hacia el rey. Grunwald, 1410",
+    "pt": "Um cavaleiro avançou direto contra o rei. Grunwald, 1410",
+    "hi": "एक शूरवीर सीधे राजा की ओर दौड़ पड़ा। ग्रुनवाल्ड, 1410",
+    "id": "Seorang ksatria berkuda lurus ke arah raja. Grunwald, 1410",
+    "ar": "فارس واحد انطلق مباشرة نحو الملك. غرونفالد، 1410",
+    "fr": "Un chevalier a foncé droit sur le roi. Grunwald, 1410",
+    "de": "Ein Ritter ritt direkt auf den König zu. Grunwald, 1410",
+    "ja": "一人の騎士が王へまっすぐ突進した。グルンヴァルト、1410年",
+    "ru": "Один рыцарь поскакал прямо на короля. Грюнвальд, 1410",
+    "bn": "এক নাইট সোজা রাজার দিকে ঘোড়া ছোটাল। গ্রুনওয়াল্ড, ১৪১০"
+   }
+  },
+  "emperors/film_grunwald_part5": {
+   "title": "They Brought Chains for the Losers",
+   "titles": {
+    "es": "Llevaron cadenas para los perdedores. Grunwald, 1410",
+    "pt": "Eles levaram correntes para os perdedores. Grunwald, 1410",
+    "hi": "वे हारने वालों के लिए ज़ंजीरें लाए थे। ग्रुनवाल्ड, 1410",
+    "id": "Mereka membawa rantai untuk pihak yang kalah. Grunwald, 1410",
+    "ar": "أحضروا سلاسل للخاسرين. غرونفالد، 1410",
+    "fr": "Ils avaient apporté des chaînes pour les perdants. Grunwald, 1410",
+    "de": "Sie brachten Ketten für die Verlierer mit. Grunwald, 1410",
+    "ja": "彼らは敗者のために鎖を持ってきた。グルンヴァルト、1410年",
+    "ru": "Они привезли цепи для проигравших. Грюнвальд, 1410",
+    "bn": "তারা পরাজিতদের জন্য শিকল এনেছিল। গ্রুনওয়াল্ড, ১৪১০"
+   }
   }
  },
  "already_uploaded": {
