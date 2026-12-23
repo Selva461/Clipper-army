@@ -109,7 +109,7 @@ def battle_job(ep_name, battle):
     tags = {k: teams[side[k]]["color"] if teams else css(colors.get(k, (214, 178, 98))) for k in units}
     for who in characters.values():                              # in this battle he fights on foot, with a shield, whatever he rides elsewhere
         if who.get("afoot"):
-            looks[who["look"]] = {k: v for k, v in looks[who["look"]].items() if k not in ("mount", "coat", "mane", "cloth", "oneCoat")} | {"shield": casting.sh("oval", who["afoot"], library.GOLD)}
+            looks[who["look"]] = {k: v for k, v in looks[who["look"]].items() if k not in ("mount", "coat", "mane", "cloth", "oneCoat")} | {"shield": casting.sh("oval", who["afoot"], library.GOLD), "afoot": True}
     if teams:
         for n, look in looks.items():
             look["tag"] = next(teams[side[k]]["color"] for k, u in units.items() if u == n)
@@ -347,7 +347,8 @@ def encoder(out, nvenc):
 # An engine that only learned to draw new things on the field draws every battle without those things exactly as before, so scenes
 # already drawn by the older one stay good. (new print, old print, the new things)
 # A change that alters how every man looks or where the camera stands, like the 23 Dec acting and phone cutting, gets no line here: its films are drawn again.
-SAME_PICTURE = [("df7f2aa0b24239f9e80fe628c4dfb91f38337ca2", "33e800a3d3152f3efc7c0737dc6db54e6a1b6fa3", {"lake"}),
+SAME_PICTURE = [("dded7e84c86844aab589c94c9592edbea2cacac9", "df7f2aa0b24239f9e80fe628c4dfb91f38337ca2", {"afoot"}),
+                ("df7f2aa0b24239f9e80fe628c4dfb91f38337ca2", "33e800a3d3152f3efc7c0737dc6db54e6a1b6fa3", {"lake"}),
                 ("33e800a3d3152f3efc7c0737dc6db54e6a1b6fa3", "5b769e720fc1737c744a31282250ea896a051002", {"ridge", "camel", "barding"}),
                 ("ed7ce8cace710f25e1ad007c965058859838182d", "2c3e533709f9f2ec2928ad56b53aaf1b50ad3f97", {"wagons"}),
                 ("2c3e533709f9f2ec2928ad56b53aaf1b50ad3f97", "1401e787e9fb22f8630a70597a6e11472b094a9e", None)]   # None: any thing at all, or bows
@@ -370,7 +371,7 @@ def render(job, out_dir, only=None):
     out_dir.mkdir(parents=True, exist_ok=True)
     engine = engine_print()
     battle = job.get("battle") or {}
-    used = {*(battle.get("props") or {}), *({"ridge", "lake"} & set(battle)), *(k for look in battle.get("looks", {}).values() for k in ("camel", "barding") if look.get(k))}
+    used = {*(battle.get("props") or {}), *({"ridge", "lake"} & set(battle)), *(k for look in battle.get("looks", {}).values() for k in ("camel", "barding", "afoot") if look.get(k))}
     for new, before, things in SAME_PICTURE:
         if engine == new and (not used & things if things else "props" not in battle and not used):
             engine = before

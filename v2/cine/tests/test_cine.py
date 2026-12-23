@@ -236,9 +236,9 @@ def test_every_short_opens_with_its_own_question(name):
 def test_a_hill_camels_and_steel_horses_spare_every_battle_without_them(monkeypatch, tmp_path):
     new, before = render.engine_print(), "5b769e720fc1737c744a31282250ea896a051002"
     assert render.SAME_PICTURE[0][0] == new
-    hill = render.SAME_PICTURE[0][1]                              # the engine that first had hills and camels, before the lake
+    lake, hill = (before for _, before, _ in render.SAME_PICTURE[:2])                              # the engine that first had hills and camels, before the lake
     monkeypatch.setattr(render, "Farm", lambda *a: pytest.fail("drew a finished scene again"))
-    for battle, engine in [({"props": {}}, before), ({"looks": {"a": {"mount": "horse"}}}, before), ({"ridge": [400, 660, 8]}, hill), ({"lake": 880}, new), ({"looks": {"a": {"camel": True}}}, hill)]:
+    for battle, engine in [({"props": {}}, before), ({"looks": {"a": {"mount": "horse"}}}, before), ({"ridge": [400, 660, 8]}, hill), ({"lake": 880}, lake), ({"looks": {"a": {"afoot": True}}}, new), ({"looks": {"a": {"camel": True}}}, hill)]:
         job = dict(battle=battle, scenes=[dict(index=0, dur=1)])
         (tmp_path / "scene_00.mp4").write_bytes(b"x")
         (tmp_path / "scene_00.id").write_text(render.fingerprint(job, 0, engine))
