@@ -167,15 +167,24 @@ def scenes_for(episode, cast, lead=0.15):
 
 
 def shorts_of(ep_name, episode):
-    """Every vertical Short this battle can give: the episode's own ones first, then the extra cuts in casting.SHORTS."""
+    """Every vertical Short this battle can give: the ones written as Shorts, the episode's own ones, then the extra cuts in casting.SHORTS.
+    A written one brings its own story (`told`), so its scene numbers follow after the long film's."""
+    n = len(episode.SEGMENTS)
+    told = [dict(name=f"{ep_name}_{name}", scenes=list(range(n, n + len(story))), hook=hook, title=title, told=story) for name, story, hook, title in casting.TOLD.get(ep_name, [])]
     own = [dict(name=n, scenes=idx, hook=hook, title=hook) for n, idx, hook in episode.SHORTS]
-    return own + [dict(name=f"{ep_name}_{n}", scenes=idx, hook=hook, title=title) for n, idx, hook, title in casting.SHORTS.get(ep_name, [])]
+    return told + own + [dict(name=f"{ep_name}_{n}", scenes=idx, hook=hook, title=title) for n, idx, hook, title in casting.SHORTS.get(ep_name, [])]
 
 
 def asked(ep_name, episode, short):
     """(episode, scene numbers) as this Short tells it. A Short is seen on its own, so it can open with a question of its own.
     It is spoken over the Short's first scene. If that is a map, it gets a battle to look at first, because an empty map holds nobody."""
-    scenes = next(s["scenes"] for s in shorts_of(ep_name, episode) if s["name"] == short)
+    chosen = next(s for s in shorts_of(ep_name, episode) if s["name"] == short)
+    scenes = chosen["scenes"]
+    if "told" in chosen:
+        own = types.SimpleNamespace(**vars(episode))
+        parts = [(vis, *voice.split_beats(text)) for vis, text in chosen["told"]]
+        own.SEGMENTS, own.BEATS = [*episode.SEGMENTS, *((vis, spoken) for vis, spoken, _ in parts)], [*episode.BEATS, *(beats for *_, beats in parts)]
+        return own, scenes
     ask = getattr(episode, "ASKS", {}).get(short)
     if not ask:
         return episode, scenes
@@ -334,6 +343,7 @@ def encoder(out, nvenc):
 
 # An engine that only learned to draw new things on the field draws every battle without those things exactly as before, so scenes
 # already drawn by the older one stay good. (new print, old print, the new things)
+# A change that alters how every man looks or where the camera stands, like the 23 Dec acting and phone cutting, gets no line here: its films are drawn again.
 SAME_PICTURE = [("ed7ce8cace710f25e1ad007c965058859838182d", "2c3e533709f9f2ec2928ad56b53aaf1b50ad3f97", {"wagons"}),
                 ("2c3e533709f9f2ec2928ad56b53aaf1b50ad3f97", "1401e787e9fb22f8630a70597a6e11472b094a9e", None)]   # None: any thing at all, or bows
 
