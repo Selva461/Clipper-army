@@ -172,10 +172,10 @@ function human(b, k, l, { dy = 0, mounted = false, z0 = 0 } = {}) {
     if (k.plume) b.add(new THREE.ConeGeometry(0.045, 0.36, 5), k.plume, H, { at: o(0, hy + 0.4, -0.07), rot: [-.3, 0, 0], opt: pick(5) });
   } else if (k.helmet === 'kettle') {   // an archer's or foot soldier's iron hat with a wide brim
     b.add(new THREE.SphereGeometry(0.142, SEG[l] + 2, l ? 4 : 8, 0, Math.PI * 2, 0, Math.PI * 0.5), hc, H, { at: o(0, hy + 0.05, 0), scale: [0.96, 1.1, 1.04], ...hm }); b.add(cyl(0.15, 0.225, 0.045, l), hc, H, { at: o(0, hy + 0.045, 0), ...hm });
-  } else if (k.helmet === 'turban') {   // cloth wound round a pointed steel cap
-    b.add(new THREE.ConeGeometry(0.11, 0.2, SEG[l] + 2), '#c9ccd0', H, { at: o(0, hy + 0.24, 0), ...hm });
-    for (const [y, r] of l === 2 ? [[.07, .125]] : [[.045, .122], [.1, .13], [.15, .108]]) b.add(new THREE.TorusGeometry(r, 0.045, l === 2 ? 4 : 7, SEG[l] + 6), hc, H, { at: o(0, hy + y, -0.005), rot: [Math.PI / 2 + (l === 2 ? 0 : (y * 40 % 2 - 1) * .1), 0, 0], tint: star ? 0 : .5 });
-    if (k.gem) b.add(sph(0.03, 1), k.gem, H, { at: o(0, hy + 0.1, 0.17), rough: .2 });
+  } else if (k.helmet === 'turban') {   // cloth wound round a pointed steel cap, high enough to leave the eyes and the brows free
+    b.add(new THREE.ConeGeometry(0.11, 0.2, SEG[l] + 2), '#c9ccd0', H, { at: o(0, hy + 0.3, 0), ...hm });
+    for (const [y, r] of l === 2 ? [[.07, .125]] : [[.045, .122], [.1, .13], [.15, .108]]) b.add(new THREE.TorusGeometry(r, 0.045, l === 2 ? 4 : 7, SEG[l] + 6), hc, H, { at: o(0, hy + 0.06 + y, -0.005), rot: [Math.PI / 2 + (l === 2 ? 0 : (y * 40 % 2 - 1) * .1), 0, 0], tint: star ? 0 : .5 });
+    if (k.gem) b.add(sph(0.03, 1), k.gem, H, { at: o(0, hy + 0.16, 0.17), rough: .2 });
   } else if (k.helmet === 'cap') {      // soft felt cap or hood with neck flaps (Persian tiara)
     b.add(sph(0.142, l), k.helmetColor, H, { at: o(0, hy + 0.07, -0.02), scale: [0.98, 1.05, 1.05], tint: 1 });
     if (mid) { b.add(sph(0.07, l), k.helmetColor, H, { at: o(0, hy + 0.2, 0.03), tint: 1 }); b.add(box(0.21, 0.24, 0.07), k.helmetColor, H, { at: o(0, hy - 0.06, -0.1), tint: 1 }); }

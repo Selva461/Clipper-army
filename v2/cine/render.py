@@ -347,7 +347,8 @@ def encoder(out, nvenc):
 # An engine that only learned to draw new things on the field draws every battle without those things exactly as before, so scenes
 # already drawn by the older one stay good. (new print, old print, the new things)
 # A change that alters how every man looks or where the camera stands, like the 23 Dec acting and phone cutting, gets no line here: its films are drawn again.
-SAME_PICTURE = [("dded7e84c86844aab589c94c9592edbea2cacac9", "df7f2aa0b24239f9e80fe628c4dfb91f38337ca2", {"afoot"}),
+SAME_PICTURE = [("bb21e408fd21352ed778377723496185c3130772", "dded7e84c86844aab589c94c9592edbea2cacac9", {"turban"}),
+                ("dded7e84c86844aab589c94c9592edbea2cacac9", "df7f2aa0b24239f9e80fe628c4dfb91f38337ca2", {"afoot"}),
                 ("df7f2aa0b24239f9e80fe628c4dfb91f38337ca2", "33e800a3d3152f3efc7c0737dc6db54e6a1b6fa3", {"lake"}),
                 ("33e800a3d3152f3efc7c0737dc6db54e6a1b6fa3", "5b769e720fc1737c744a31282250ea896a051002", {"ridge", "camel", "barding"}),
                 ("ed7ce8cace710f25e1ad007c965058859838182d", "2c3e533709f9f2ec2928ad56b53aaf1b50ad3f97", {"wagons"}),
@@ -371,7 +372,8 @@ def render(job, out_dir, only=None):
     out_dir.mkdir(parents=True, exist_ok=True)
     engine = engine_print()
     battle = job.get("battle") or {}
-    used = {*(battle.get("props") or {}), *({"ridge", "lake"} & set(battle)), *(k for look in battle.get("looks", {}).values() for k in ("camel", "barding", "afoot") if look.get(k))}
+    used = {*(battle.get("props") or {}), *({"ridge", "lake"} & set(battle)), *(k for look in battle.get("looks", {}).values() for k in ("camel", "barding", "afoot") if look.get(k)),
+            *("turban" for look in battle.get("looks", {}).values() if look.get("helmet") == "turban")}
     for new, before, things in SAME_PICTURE:
         if engine == new and (not used & things if things else "props" not in battle and not used):
             engine = before
