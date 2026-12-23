@@ -554,6 +554,51 @@
     "ru": "Айн-Джалут, 1260: рабы, которые остановили монголов",
     "bn": "আইন জালুত, ১২৬০: যে দাসেরা মঙ্গোলদের থামিয়েছিল"
    }
+  },
+  "emperors_long/film_pharsalus_brief": {
+   "title": "Pharsalus 48 BC: Caesar Won With Half the Men",
+   "titles": {
+    "es": "Farsalia, 48 a. C.: César ganó con la mitad de hombres",
+    "pt": "Farsalos, 48 a.C.: César venceu com metade dos homens",
+    "hi": "फ़ारसालस, 48 ईसा पूर्व: सीज़र आधे सैनिकों के साथ जीत गया",
+    "id": "Pharsalus, 48 SM: Caesar menang dengan separuh jumlah pasukan",
+    "ar": "فرسالوس، 48 ق.م: قيصر انتصر بنصف عدد الجنود",
+    "fr": "Pharsale, 48 av. J.-C. : César a gagné avec deux fois moins d'hommes",
+    "de": "Pharsalos, 48 v. Chr.: Caesar siegte mit halb so vielen Männern",
+    "ja": "ファルサルス、紀元前48年：カエサルは半分の兵力で勝った",
+    "ru": "Фарсал, 48 до н.э.: Цезарь победил вдвое меньшими силами",
+    "bn": "ফার্সালাস, ৪৮ খ্রিস্টপূর্ব: অর্ধেক সেনা নিয়ে জিতলেন সিজার"
+   }
+  },
+  "emperors_long/film_thermopylae_brief": {
+   "title": "Thermopylae 480 BC: The Last Stand of Leonidas and His 300",
+   "titles": {
+    "es": "Termópilas, 480 a. C.: la última resistencia de Leónidas y sus 300",
+    "pt": "Termópilas, 480 a.C.: a última resistência de Leônidas e seus 300",
+    "hi": "थर्मोपिली, 480 ईसा पूर्व: लियोनिडास और उसके 300 की आख़िरी लड़ाई",
+    "id": "Thermopylae, 480 SM: pertahanan terakhir Leonidas dan 300 prajuritnya",
+    "ar": "ثيرموبيلاي، 480 ق.م: الوقفة الأخيرة لليونيداس ورجاله الـ300",
+    "fr": "Thermopyles, 480 av. J.-C. : le dernier combat de Léonidas et ses 300",
+    "de": "Thermopylen, 480 v. Chr.: Der letzte Kampf des Leonidas und seiner 300",
+    "ja": "テルモピュライ、紀元前480年：レオニダスと300人の最後の戦い",
+    "ru": "Фермопилы, 480 до н.э.: последний бой Леонида и его 300 воинов",
+    "bn": "থার্মোপাইলি, ৪৮০ খ্রিস্টপূর্ব: লিওনিডাস ও তাঁর ৩০০ সেনার শেষ লড়াই"
+   }
+  },
+  "emperors_long/film_boudica_brief": {
+   "title": "Boudica 60 AD: The Queen Who Burned Three Roman Towns",
+   "titles": {
+    "es": "Boudica, 60 d. C.: la reina que quemó tres ciudades romanas",
+    "pt": "Boudica, 60 d.C.: a rainha que queimou três cidades romanas",
+    "hi": "बूडिका, 60 ईस्वी: वह रानी जिसने तीन रोमन शहर जला दिए",
+    "id": "Boudica, 60 M: ratu yang membakar tiga kota Romawi",
+    "ar": "بوديكا، 60 م: الملكة التي أحرقت ثلاث مدن رومانية",
+    "fr": "Boudicca, 60 apr. J.-C. : la reine qui a brûlé trois villes romaines",
+    "de": "Boudicca, 60 n. Chr.: Die Königin, die drei römische Städte niederbrannte",
+    "ja": "ブーディカ、西暦60年：ローマの町を3つ焼いた女王",
+    "ru": "Боудикка, 60 н.э.: царица, которая сожгла три римских города",
+    "bn": "বৌদিকা, ৬০ খ্রিস্টাব্দ: যে রানি তিনটি রোমান শহর পুড়িয়ে দেন"
+   }
   }
  },
  "already_uploaded": {
