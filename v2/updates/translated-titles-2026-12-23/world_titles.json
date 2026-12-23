@@ -404,6 +404,156 @@
     "ru": "Почему Александр повёл войско вбок, а не вперёд? Гавгамелы, 331 до н.э.",
     "bn": "আলেকজান্ডার সেনাকে সামনে নয়, পাশে চালালেন কেন? গাউগামেলা, ৩৩১ খ্রিস্টপূর্ব"
    }
+  },
+  "emperors_long/film_cannae": {
+   "title": "Rome Sent 86,000 Men to Crush Hannibal. Why Did Winning the Middle Destroy Them?",
+   "titles": {
+    "es": "Roma envió 86,000 hombres para aplastar a Aníbal. ¿Por qué ganar el centro los destruyó?",
+    "pt": "Roma enviou 86.000 homens para esmagar Aníbal. Por que vencer no centro os destruiu?",
+    "hi": "रोम ने हैनिबल को कुचलने के लिए 86,000 सैनिक भेजे। बीच में जीतना ही उन्हें क्यों ले डूबा?",
+    "id": "Roma kirim 86.000 pasukan untuk hancurkan Hannibal. Kenapa menang di tengah jadi bencana?",
+    "ar": "أرسلت روما 86,000 جندي لسحق حنبعل. لماذا دمّرهم الفوز في الوسط؟",
+    "fr": "Rome a envoyé 86 000 hommes pour écraser Hannibal. Pourquoi gagner au centre les a perdus ?",
+    "de": "Rom schickte 86.000 Mann gegen Hannibal. Warum wurde der Sieg in der Mitte ihr Ende?",
+    "ja": "ローマは8万6000人を送った。なぜ中央で勝って滅びたのか？",
+    "ru": "Рим послал 86 000 человек раздавить Ганнибала. Почему победа в центре их погубила?",
+    "bn": "হ্যানিবালকে গুঁড়িয়ে দিতে ৮৬,০০০ সেনা পাঠায় রোম। মাঝখানে জেতাই কেন সর্বনাশ হলো?"
+   }
+  },
+  "emperors_long/film_zama_brief": {
+   "title": "Zama 202 BC: How Rome Beat 80 War Elephants in One Day",
+   "titles": {
+    "es": "Zama, 202 a. C.: cómo Roma venció a 80 elefantes de guerra en un día",
+    "pt": "Zama, 202 a.C.: como Roma venceu 80 elefantes de guerra em um dia",
+    "hi": "ज़ामा, 202 ईसा पूर्व: रोम ने एक दिन में 80 जंगी हाथियों को कैसे हराया",
+    "id": "Zama, 202 SM: cara Roma kalahkan 80 gajah perang dalam sehari",
+    "ar": "زاما، 202 ق.م: كيف هزمت روما 80 فيلًا حربيًا في يوم واحد",
+    "fr": "Zama, 202 av. J.-C. : comment Rome a battu 80 éléphants de guerre en un jour",
+    "de": "Zama, 202 v. Chr.: Wie Rom 80 Kriegselefanten an einem Tag besiegte",
+    "ja": "ザマ、紀元前202年：ローマは1日で戦象80頭をどう倒したのか",
+    "ru": "Зама, 202 до н.э.: как Рим победил 80 боевых слонов за один день",
+    "bn": "জামা, ২০২ খ্রিস্টপূর্ব: রোম কীভাবে একদিনে ৮০টি যুদ্ধহাতিকে হারায়"
+   }
+  },
+  "emperors_long/film_cannae_brief": {
+   "title": "Cannae 216 BC: Hannibal's Perfect Trap in 4 Minutes",
+   "titles": {
+    "es": "Cannas, 216 a. C.: la trampa perfecta de Aníbal en 4 minutos",
+    "pt": "Canas, 216 a.C.: a armadilha perfeita de Aníbal em 4 minutos",
+    "hi": "कैने, 216 ईसा पूर्व: हैनिबल का अचूक जाल, 4 मिनट में",
+    "id": "Kanna, 216 SM: jebakan sempurna Hannibal dalam 4 menit",
+    "ar": "كاناي، 216 ق.م: فخ حنبعل المثالي في 4 دقائق",
+    "fr": "Cannes, 216 av. J.-C. : le piège parfait d'Hannibal en 4 minutes",
+    "de": "Cannae, 216 v. Chr.: Hannibals perfekte Falle in 4 Minuten",
+    "ja": "カンナエ、紀元前216年：4分でわかるハンニバルの完璧な罠",
+    "ru": "Канны, 216 до н.э.: идеальная ловушка Ганнибала за 4 минуты",
+    "bn": "কানাই, ২১৬ খ্রিস্টপূর্ব: ৪ মিনিটে হ্যানিবালের নিখুঁত ফাঁদ"
+   }
+  },
+  "emperors_long/film_gaugamela_brief": {
+   "title": "Gaugamela 331 BC: The Gap That Beat an Empire",
+   "titles": {
+    "es": "Gaugamela, 331 a. C.: el hueco que venció a un imperio",
+    "pt": "Gaugamela, 331 a.C.: a brecha que derrubou um império",
+    "hi": "गॉगमेला, 331 ईसा पूर्व: वह दरार जिसने एक साम्राज्य को हरा दिया",
+    "id": "Gaugamela, 331 SM: celah yang mengalahkan sebuah kekaisaran",
+    "ar": "غوغميلا، 331 ق.م: الثغرة التي أسقطت إمبراطورية",
+    "fr": "Gaugamèles, 331 av. J.-C. : la brèche qui a fait tomber un empire",
+    "de": "Gaugamela, 331 v. Chr.: Die Lücke, die ein Weltreich stürzte",
+    "ja": "ガウガメラ、紀元前331年：帝国を倒した「すき間」",
+    "ru": "Гавгамелы, 331 до н.э.: брешь, которая погубила империю",
+    "bn": "গাউগামেলা, ৩৩১ খ্রিস্টপূর্ব: যে ফাঁক এক সাম্রাজ্যকে হারিয়ে দেয়"
+   }
+  },
+  "emperors_long/film_marathon_brief": {
+   "title": "Marathon 490 BC: Why the Greeks Ran at a Giant Army",
+   "titles": {
+    "es": "Maratón, 490 a. C.: por qué los griegos corrieron contra un ejército gigante",
+    "pt": "Maratona, 490 a.C.: por que os gregos correram contra um exército gigante",
+    "hi": "मैराथन, 490 ईसा पूर्व: यूनानी विशाल सेना की ओर दौड़ क्यों पड़े",
+    "id": "Marathon, 490 SM: kenapa orang Yunani berlari menyerbu pasukan raksasa",
+    "ar": "ماراثون، 490 ق.م: لماذا ركض اليونانيون نحو جيش عملاق",
+    "fr": "Marathon, 490 av. J.-C. : pourquoi les Grecs ont couru vers une armée géante",
+    "de": "Marathon, 490 v. Chr.: Warum die Griechen auf ein Riesenheer losrannten",
+    "ja": "マラトン、紀元前490年：なぜギリシャ軍は巨大な敵軍へ走ったのか",
+    "ru": "Марафон, 490 до н.э.: почему греки побежали на огромное войско",
+    "bn": "ম্যারাথন, ৪৯০ খ্রিস্টপূর্ব: বিশাল সেনার দিকে গ্রিকরা ছুটে গেল কেন"
+   }
+  },
+  "emperors_long/film_hattin_brief": {
+   "title": "Hattin 1187: Saladin Beat an Army With Thirst",
+   "titles": {
+    "es": "Hattin, 1187: Saladino venció a un ejército con la sed",
+    "pt": "Hattin, 1187: Saladino venceu um exército com a sede",
+    "hi": "हत्तीन, 1187: सलादीन ने प्यास से एक सेना को हरा दिया",
+    "id": "Hattin, 1187: Saladin mengalahkan pasukan dengan rasa haus",
+    "ar": "حطين، 1187: صلاح الدين هزم جيشًا بالعطش",
+    "fr": "Hattin, 1187 : Saladin a vaincu une armée par la soif",
+    "de": "Hattin, 1187: Saladin besiegte ein Heer mit Durst",
+    "ja": "ヒッティーン、1187年：サラディンは「渇き」で軍を破った",
+    "ru": "Хаттин, 1187: Саладин победил армию жаждой",
+    "bn": "হাত্তিন, ১১৮৭: তৃষ্ণা দিয়ে এক সেনাবাহিনীকে হারান সালাদিন"
+   }
+  },
+  "emperors_long/film_agincourt_brief": {
+   "title": "Agincourt 1415: How Mud Beat the Best Knights in Europe",
+   "titles": {
+    "es": "Azincourt, 1415: cómo el barro venció a los mejores caballeros de Europa",
+    "pt": "Azincourt, 1415: como a lama venceu os melhores cavaleiros da Europa",
+    "hi": "एजिनकोर्ट, 1415: कीचड़ ने यूरोप के सबसे अच्छे शूरवीरों को कैसे हराया",
+    "id": "Agincourt, 1415: cara lumpur mengalahkan ksatria terbaik Eropa",
+    "ar": "أجينكور، 1415: كيف هزم الطين أفضل فرسان أوروبا",
+    "fr": "Azincourt, 1415 : comment la boue a battu les meilleurs chevaliers d'Europe",
+    "de": "Azincourt, 1415: Wie Schlamm Europas beste Ritter besiegte",
+    "ja": "アジャンクール、1415年：泥はどうやって欧州最強の騎士を倒したのか",
+    "ru": "Азенкур, 1415: как грязь победила лучших рыцарей Европы",
+    "bn": "আজিনকোর্ট, ১৪১৫: কাদা কীভাবে ইউরোপের সেরা নাইটদের হারায়"
+   }
+  },
+  "emperors_long/film_alesia_brief": {
+   "title": "Alesia 52 BC: Caesar Was Surrounded on Both Sides",
+   "titles": {
+    "es": "Alesia, 52 a. C.: César quedó rodeado por ambos lados",
+    "pt": "Alésia, 52 a.C.: César ficou cercado dos dois lados",
+    "hi": "अलेसिया, 52 ईसा पूर्व: सीज़र दोनों तरफ़ से घिर गया",
+    "id": "Alesia, 52 SM: Caesar terkepung dari dua sisi",
+    "ar": "أليسيا، 52 ق.م: قيصر محاصر من الجهتين",
+    "fr": "Alésia, 52 av. J.-C. : César encerclé des deux côtés",
+    "de": "Alesia, 52 v. Chr.: Caesar war von beiden Seiten eingeschlossen",
+    "ja": "アレシア、紀元前52年：内と外から囲まれたカエサル",
+    "ru": "Алезия, 52 до н.э.: Цезарь в окружении с двух сторон",
+    "bn": "আলেসিয়া, ৫২ খ্রিস্টপূর্ব: দুই দিক থেকেই ঘেরাও হন সিজার"
+   }
+  },
+  "emperors_long/film_teutoburg_brief": {
+   "title": "Teutoburg 9 AD: One Friend Destroyed Three Roman Legions",
+   "titles": {
+    "es": "Teutoburgo, 9 d. C.: un amigo destruyó tres legiones romanas",
+    "pt": "Teutoburgo, 9 d.C.: um amigo destruiu três legiões romanas",
+    "hi": "ट्यूटोबर्ग, 9 ईस्वी: एक दोस्त ने तीन रोमन सेनाएँ मिटा दीं",
+    "id": "Teutoburg, 9 M: satu teman menghancurkan tiga legiun Romawi",
+    "ar": "توتوبورغ، 9 م: صديق واحد دمّر ثلاثة فيالق رومانية",
+    "fr": "Teutobourg, 9 apr. J.-C. : un ami a détruit trois légions romaines",
+    "de": "Teutoburger Wald, 9 n. Chr.: Ein Freund vernichtete drei römische Legionen",
+    "ja": "トイトブルク、西暦9年：一人の友がローマ3軍団を滅ぼした",
+    "ru": "Тевтобургский лес, 9 н.э.: один друг погубил три римских легиона",
+    "bn": "টিউটোবার্গ, ৯ খ্রিস্টাব্দ: এক বন্ধু ধ্বংস করে তিন রোমান লিজিয়ন"
+   }
+  },
+  "emperors_long/film_ainjalut_brief": {
+   "title": "Ain Jalut 1260: The Slaves Who Stopped the Mongols",
+   "titles": {
+    "es": "Ain Yalut, 1260: los esclavos que frenaron a los mongoles",
+    "pt": "Ain Jalut, 1260: os escravos que pararam os mongóis",
+    "hi": "ऐन जालूत, 1260: वे ग़ुलाम जिन्होंने मंगोलों को रोक दिया",
+    "id": "Ain Jalut, 1260: para budak yang menghentikan bangsa Mongol",
+    "ar": "عين جالوت، 1260: المماليك الذين أوقفوا المغول",
+    "fr": "Aïn Djalout, 1260 : les esclaves qui ont arrêté les Mongols",
+    "de": "Ain Dschalut, 1260: Die Sklaven, die die Mongolen stoppten",
+    "ja": "アイン・ジャールート、1260年：モンゴル軍を止めた奴隷たち",
+    "ru": "Айн-Джалут, 1260: рабы, которые остановили монголов",
+    "bn": "আইন জালুত, ১২৬০: যে দাসেরা মঙ্গোলদের থামিয়েছিল"
+   }
   }
  },
  "already_uploaded": {
