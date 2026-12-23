@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex">
+<title>Facebook sign-in – ChatClipIt Poster</title>
+<style>body{font:17px/1.6 system-ui,sans-serif;max-width:42rem;margin:3rem auto;padding:0 1.2rem;color:#1c1c1e;background:#fff}
+h1{line-height:1.2}a{color:#0a58ca}@media(prefers-color-scheme:dark){body{color:#eee;background:#161618}a{color:#8ab4f8}}</style></head>
+<body>
+<h1>Finishing the Facebook sign-in</h1>
+<p id="msg">This page passes Facebook's answer to ChatClipIt Poster on this computer. It stores nothing.</p>
+<script>
+// Facebook only sends sign-in answers to https addresses once an app is Live, so this page hands them to the
+// tool's fixed local address (v2/factory/fblogin.py, PORT). It never forwards anywhere else.
+const q = new URLSearchParams(location.search);
+if (q.has("state") && (q.has("code") || q.has("error"))) location.replace("http://localhost:8766/" + location.search);
+else document.getElementById("msg").textContent = "Nothing to finish here. Start the sign-in from My Channels.";
+</script>
+</body></html>

@@ -1,0 +1,50 @@
+--- a/v2/factory/fblogin.py	2026-12-23 08:27:04.142993483 +0000
++++ b/v2/factory/fblogin.py	2026-12-23 08:27:04.230275152 +0000
+@@ -17,13 +17,15 @@
+ 
+ SCOPES = ("instagram_basic,instagram_content_publish,instagram_manage_insights,pages_show_list,pages_read_engagement,"
+           "pages_manage_posts,business_management,read_insights")
+-PORT = 8766  # fixed: Meta only sends the answer back to an address it knows
++PORT = 8766  # fixed: the hand-off page below sends the answer to this port
++# A Live Meta app only answers to https addresses, so this page (repo docs/facebook-signin.html) passes it on to PORT.
++REDIRECT = "https://selva461.github.io/Clipper-army/facebook-signin.html"
+ WAIT_S = 300
+ 
+ 
+-def _ask(app_id: str) -> tuple[str, str]:
+-    """(code, redirect address) from Facebook's own sign-in page. The password is typed into Facebook, never here."""
+-    state, got, redirect = secrets.token_urlsafe(16), {}, f"http://localhost:{PORT}/"
++def _ask(app_id: str) -> str:
++    """The one-time code from Facebook's own sign-in page. The password is typed into Facebook, never here."""
++    state, got = secrets.token_urlsafe(16), {}
+ 
+     class H(http.server.BaseHTTPRequestHandler):
+         def do_GET(self):
+@@ -40,13 +42,13 @@
+     with http.server.HTTPServer(("127.0.0.1", PORT), H) as srv:
+         srv.timeout = 1
+         webbrowser.open(f"https://www.facebook.com/{ig.graph().rsplit('/', 1)[-1]}/dialog/oauth?" + urllib.parse.urlencode({
+-            "client_id": app_id, "redirect_uri": redirect, "state": state, "scope": SCOPES, "auth_type": "rerequest"}))
++            "client_id": app_id, "redirect_uri": REDIRECT, "state": state, "scope": SCOPES, "auth_type": "rerequest"}))
+         end = time.monotonic() + WAIT_S
+         while not ("code" in got or "error" in got) and time.monotonic() < end:
+             srv.handle_request()
+     if "code" not in got:
+         raise ClipperError(f"Facebook sign-in didn't finish ({got.get('error_description') or got.get('error', 'timed out')})")
+-    return got["code"], redirect
++    return got["code"]
+ 
+ 
+ def _prove(page: dict, app_id: str, secret: str) -> None:
+@@ -62,9 +64,9 @@
+ def sign_in(env_file: Path, suffixes: list[str]) -> str:
+     """New Page tokens (with read_insights) for every Instagram account named in channels.json."""
+     app_id, secret = require_env("IG_APP_ID", "Meta app ID"), require_env("IG_APP_SECRET", "Meta app secret")
+-    code, redirect = _ask(app_id)
++    code = _ask(app_id)
+     short = ig._call("GET", f"{ig.graph()}/oauth/access_token", params={
+-        "client_id": app_id, "client_secret": secret, "redirect_uri": redirect, "code": code})["access_token"]
++        "client_id": app_id, "client_secret": secret, "redirect_uri": REDIRECT, "code": code})["access_token"]
+     user = ig._call("GET", f"{ig.graph()}/oauth/access_token", params={  # long-lived: its Page tokens don't expire
+         "grant_type": "fb_exchange_token", "client_id": app_id, "client_secret": secret, "fb_exchange_token": short})["access_token"]
+     granted = {p["permission"] for p in ig._call("GET", f"{ig.graph()}/me/permissions", params={"access_token": user})["data"]
