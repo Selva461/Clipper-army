@@ -1,0 +1,502 @@
+diff --git a/v2/dashboard/read.py b/v2/dashboard/read.py
+index 354902a..2c74ac3 100644
+--- a/v2/dashboard/read.py
++++ b/v2/dashboard/read.py
+@@ -319,6 +319,8 @@ def tab(ch: str, platform: str, loc: dict, live: dict | None, autopost: bool, no
+         color, head = "amber", f"Working, but {len(failed)} {'thing' if len(failed) == 1 else 'things'} went wrong."
+     else:
+         color, head = "green", "All good."
++    if live.get("signin_error") and platform == "youtube":
++        failed.append({"what": "The last sign-in", "why": live["signin_error"], "fixing": "No. Press the sign-in button again."})
+     if live.get("paused"):
+         failed.append({"what": "All uploads", "why": live["paused"], "fixing": "Yes, it restarts by itself."})
+     if live.get("error") and not signin and platform == "youtube" and live["error"] != "not checked yet":
+diff --git a/v2/dashboard/server.py b/v2/dashboard/server.py
+index a7833f3..cf0c979 100644
+--- a/v2/dashboard/server.py
++++ b/v2/dashboard/server.py
+@@ -80,8 +80,8 @@ def main() -> None:
+         act.redraw(folder)
+         refresh()  # the card's badge and video update without a reload
+ 
+-    def login(ch: str, drive_only: bool = False) -> str:
+-        """One button: the factory's own YouTube then Drive sign-in pages, then a fresh check so the banner clears."""
++    def login(ch: str) -> str:
++        """One button: the factory's one Google page (YouTube and Drive together), then a fresh check so the banner clears."""
+         if ch not in read.post.DIRS:
+             raise ValueError("Unknown channel.")
+         if signing.get(ch):
+@@ -90,20 +90,19 @@ def main() -> None:
+ 
+         def run() -> None:
+             try:
+-                for cmd in ("drive-login",) if drive_only else ("login", "drive-login"):
+-                    subprocess.run([str(Path(sys.executable).with_name("python.exe")), "-m", "factory", cmd, ch], cwd=HERE.parent, timeout=600,
+-                                   creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
++                p = subprocess.run([str(Path(sys.executable).with_name("python.exe")), "-m", "factory", "login", ch], cwd=HERE.parent, timeout=600,
++                                   creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0), capture_output=True, text=True,
++                                   encoding="utf-8", errors="replace")
+                 live[ch] = read.live_youtube(ch)
++                if p.returncode:  # wrong account, a box left unticked, page closed: say it instead of doing nothing
++                    live[ch]["signin_error"] = (p.stderr.strip().splitlines() or ["no reason given"])[-1].split("ClipperError: ")[-1][:300]
+             except Exception as e:  # noqa: BLE001 - shown on the screen, the button can be pressed again
+                 live[ch] = {"videos": {}, "error": str(e)[:200], "paused": None}
+             finally:
+                 signing[ch] = False
+                 refresh()
+         threading.Thread(target=run, daemon=True).start()
+-        if drive_only:
+-            return "A Google page is opening in your browser. Pick this channel's account and press Allow."
+-        return ("A Google page is opening in your browser. Pick this channel's account and press Allow. "
+-                "A second page then asks for Google Drive (the backup); allow that too.")
++        return "A Google page is opening in your browser. Pick this channel's account, tick every box and press Allow."
+ 
+     signing: dict[str, bool] = {}
+     threading.Thread(target=loop, daemon=True).start()
+@@ -175,7 +174,7 @@ def main() -> None:
+                 elif do == "ok":
+                     msg = act.ok_sample(folder)
+                 elif do == "login":
+-                    msg = login(str(a.get("channel") or ""), drive_only=a.get("what") == "drive")
++                    msg = login(str(a.get("channel") or ""))
+                 elif do == "redraw":
+                     threading.Thread(target=redraw, args=(folder,), daemon=True).start()
+                     msg = "Redrawing the title card now."
+diff --git a/v2/data/factory.console.log b/v2/data/factory.console.log
+index 68dbe40..ced9f80 100644
+--- a/v2/data/factory.console.log
++++ b/v2/data/factory.console.log
+@@ -20,3 +20,14 @@ budget             AI calls and tokens used per provider, and when each has room
+ ig-setup <SUFFIX> [handle]  after IG_ACCESS_TOKEN_<SUFFIX> is pasted in .env: long-lived token + account ID (STORY, STORY_B, EMPERORS)
+ install-task       register the Windows task (log-on + every 30 min, catches up missed starts)
+ 
++python -m factory <command>   (run from C:\clipper-army\v2 with the app's .venv)
++
++tick [stage ...]   run every stage once (what the scheduled task does); or only the named stages
++status [--json]    buffer days per channel, held videos, problems, failed posts
++ok <video id>      Avles's OK for a held video (e.g. Emperors at War)
++hold <video id> <reason>
++login <channel>    sign this channel in to YouTube and Drive on one Google page; LOGIN_HINT_<CHANNEL> in .env pre-picks the account
++budget             AI calls and tokens used per provider, and when each has room again
++ig-setup <SUFFIX> [handle]  after IG_ACCESS_TOKEN_<SUFFIX> is pasted in .env: long-lived token + account ID (STORY, STORY_B, EMPERORS)
++install-task       register the Windows task (log-on + every 30 min, catches up missed starts)
++
+diff --git a/v2/factory/__main__.py b/v2/factory/__main__.py
+index 7aa4722..a17c214 100644
+--- a/v2/factory/__main__.py
++++ b/v2/factory/__main__.py
+@@ -4,8 +4,7 @@
+   status [--json]    buffer days per channel, held videos, problems, failed posts
+   ok <video id>      Avles's OK for a held video (e.g. Emperors at War)
+   hold <video id> <reason>
+-  login <channel>    sign this channel's YouTube in (browser); LOGIN_HINT_<CHANNEL> in .env pre-picks the account
+-  drive-login <channel>  sign this channel's Google Drive in (backup before a posted video is deleted)
++  login <channel>    sign this channel in to YouTube and Drive on one Google page; LOGIN_HINT_<CHANNEL> in .env pre-picks the account
+   budget             AI calls and tokens used per provider, and when each has room again
+   ig-setup <SUFFIX> [handle]  after IG_ACCESS_TOKEN_<SUFFIX> is pasted in .env: long-lived token + account ID (STORY, STORY_B, EMPERORS)
+   install-task       register the Windows task (log-on + every 30 min, catches up missed starts)
+@@ -39,7 +38,7 @@ _no_console_output()
+ sys.path.insert(0, str(V2))
+ import core  # noqa: E402  (loads .env, puts the old app on the path)
+ 
+-from . import config, drive, facebook, instagram, runner, stages, status, task  # noqa: E402
++from . import config, drive, facebook, instagram, runner, signin, stages, status, task  # noqa: E402
+ from .ledger import Ledger  # noqa: E402
+ 
+ LOG = core.DATA / "factory.log"
+@@ -111,16 +110,10 @@ def main(argv: list[str]) -> int:
+             else:
+                 l.move_video(v["id"], v["state"], "held", " ".join(args[1:]) or "held by hand")
+             print(f"{v['id']}: {cmd}")
+-        elif cmd == "drive-login":
+-            from clipper.common import env
+-            ch = cfg["channels"][args[0]]
+-            drive.login(core.DATA / f"drive_{ch['yt_token']}", env(f"LOGIN_HINT_{args[0].upper()}"))
+-            print(f"  Drive connected for {ch['name']}")
+         elif cmd == "login":
+-            from clipper import publish_youtube
+             from clipper.common import env
+-            ch = cfg["channels"][args[0]]
+-            publish_youtube.login(core.DATA / ch["yt_token"], env(f"LOGIN_HINT_{args[0].upper()}"))
++            log("  " + signin.sign_in(cfg["channels"][args[0]], core.DATA, env(f"LOGIN_HINT_{args[0].upper()}")))
++            stages.health(l, cfg, deps(l, cfg))
+         elif cmd == "budget":
+             from .ai import budget_report
+             d = deps(l, cfg)
+diff --git a/v2/factory/__pycache__/__main__.cpython-313.pyc b/v2/factory/__pycache__/__main__.cpython-313.pyc
+index 2397eef..7c84532 100644
+Binary files a/v2/factory/__pycache__/__main__.cpython-313.pyc and b/v2/factory/__pycache__/__main__.cpython-313.pyc differ
+diff --git a/v2/factory/__pycache__/drive.cpython-313.pyc b/v2/factory/__pycache__/drive.cpython-313.pyc
+index 68f2cf3..731815e 100644
+Binary files a/v2/factory/__pycache__/drive.cpython-313.pyc and b/v2/factory/__pycache__/drive.cpython-313.pyc differ
+diff --git a/v2/factory/__pycache__/signin.cpython-313.pyc b/v2/factory/__pycache__/signin.cpython-313.pyc
+index c0df794..96fb83d 100644
+Binary files a/v2/factory/__pycache__/signin.cpython-313.pyc and b/v2/factory/__pycache__/signin.cpython-313.pyc differ
+diff --git a/v2/factory/__pycache__/stages.cpython-313.pyc b/v2/factory/__pycache__/stages.cpython-313.pyc
+index 81dd012..c17f036 100644
+Binary files a/v2/factory/__pycache__/stages.cpython-313.pyc and b/v2/factory/__pycache__/stages.cpython-313.pyc differ
+diff --git a/v2/factory/__pycache__/youtube.cpython-313.pyc b/v2/factory/__pycache__/youtube.cpython-313.pyc
+index adbcccd..bf4e567 100644
+Binary files a/v2/factory/__pycache__/youtube.cpython-313.pyc and b/v2/factory/__pycache__/youtube.cpython-313.pyc differ
+diff --git a/v2/factory/drive.py b/v2/factory/drive.py
+index 9ae0fec..d827cf7 100644
+--- a/v2/factory/drive.py
++++ b/v2/factory/drive.py
+@@ -2,18 +2,12 @@
+ Google Drive (folder "<channel name> archive"), the copy is checked by size, and only then deleted from the laptop.
+ Small files (scripts, voice timing, captions, thumbnails, meta) stay, so any video can be re-made.
+ 
+-Scope drive.file: the app sees only the files it made, nothing else in the Drive. The sign-in is separate from the
+-YouTube one (drive_<channel>.json), so YouTube keeps working whatever happens here."""
++Scope drive.file: the app sees only the files it made, nothing else in the Drive. The sign-in is made together with the
++YouTube one (signin.py) and kept in its own file (drive_<channel>.json)."""
+ from __future__ import annotations
+ 
+-import base64
+-import hashlib
+-import http.server
+ import json
+ import secrets
+-import threading
+-import urllib.parse
+-import webbrowser
+ from pathlib import Path
+ 
+ from clipper.common import ClipperError
+@@ -25,47 +19,6 @@ UPLOAD = "https://www.googleapis.com/upload/drive/v3/files"
+ BIG = ("*.mp4", "*.mov", "*.mkv")  # deleted after the copy is checked; voice (.wav) and scripts stay for re-runs (R14A.9)
+ 
+ 
+-def login(token_file: Path, login_hint: str = "") -> None:
+-    """Browser sign-in (PKCE, loopback), the same way as YouTube's. Google shows the password page, never this tool."""
+-    cid, secret = old._client()
+-    verifier = secrets.token_urlsafe(64)
+-    challenge = base64.urlsafe_b64encode(hashlib.sha256(verifier.encode()).digest()).rstrip(b"=").decode()
+-    state, got = secrets.token_urlsafe(16), {}
+-
+-    class H(http.server.BaseHTTPRequestHandler):
+-        def do_GET(self):
+-            q = dict(urllib.parse.parse_qsl(urllib.parse.urlparse(self.path).query))
+-            if q.get("state") == state:
+-                got.update(q)
+-            self.send_response(200)
+-            self.end_headers()
+-            self.wfile.write(b"Clipper Army: Google Drive connected. You can close this tab.")
+-
+-        def log_message(self, *a):
+-            pass
+-
+-    srv = http.server.HTTPServer(("127.0.0.1", 0), H)
+-    redirect = f"http://127.0.0.1:{srv.server_port}"
+-    url = old.AUTH + "?" + urllib.parse.urlencode({
+-        "client_id": cid, "redirect_uri": redirect, "response_type": "code", "scope": SCOPE, "state": state,
+-        "code_challenge": challenge, "code_challenge_method": "S256", "access_type": "offline",
+-        "prompt": "select_account consent", **({"login_hint": login_hint} if login_hint else {})})
+-    print(f"  opening the Google sign-in page (if it doesn't open, paste this into your browser):\n  {url}\n")
+-    webbrowser.open(url)
+-    t = threading.Thread(target=lambda: [srv.handle_request() for _ in range(5) if "code" not in got and "error" not in got])
+-    t.start()
+-    t.join(timeout=300)
+-    srv.server_close()
+-    if "code" not in got:
+-        raise ClipperError(f"Drive sign-in didn't finish ({got.get('error', 'timed out')})")
+-    tok = old._form({"code": got["code"], "client_id": cid, "client_secret": secret, "redirect_uri": redirect,
+-                     "grant_type": "authorization_code", "code_verifier": verifier})
+-    if not tok.get("refresh_token"):
+-        raise ClipperError("Google gave no refresh token; run drive-login again")
+-    token_file.parent.mkdir(parents=True, exist_ok=True)
+-    token_file.write_text(json.dumps({"refresh_token": tok["refresh_token"]}), encoding="utf-8")
+-
+-
+ class Drive:
+     def __init__(self, token_file: Path):
+         self.token_file = token_file
+diff --git a/v2/factory/signin.py b/v2/factory/signin.py
+new file mode 100644
+index 0000000..2625a15
+--- /dev/null
++++ b/v2/factory/signin.py
+@@ -0,0 +1,103 @@
++"""One Google sign-in per channel: YouTube, YouTube Analytics and the Drive backup on the same consent page.
++
++It used to be two pages per channel (YouTube, then Drive), and Google ended both after 7 days. The end date is
++Google's rule for apps whose publishing status is "Testing", not something code can lift: once the app is published
++("In production") a sign-in has no end date. Google says which one we got (`refresh_token_expires_in` is only sent
++for a sign-in that will end), so `ends_in_days` is Google's answer, not our guess.
++Rules read 23 Dec 2026: https://developers.google.com/identity/protocols/oauth2#expiration
++"""
++from __future__ import annotations
++
++import base64
++import hashlib
++import http.server
++import json
++import secrets
++import time
++import urllib.parse
++import webbrowser
++from pathlib import Path
++
++from clipper.common import ClipperError, http_json
++from clipper import publish_youtube as old  # only its stateless pieces: client id/secret, token form, YouTube scopes
++
++from .drive import SCOPE as DRIVE
++
++WAIT_S = 300
++SOON_DAYS = 2  # ask for a new sign-in this long before Google ends the old one, so posting never stops
++
++
++def ends_in_days(token_reply: dict) -> float | None:
++    """Days until Google ends this sign-in, or None when it has no end date."""
++    left = token_reply.get("refresh_token_expires_in")
++    return None if left is None else int(left) / 86400
++
++
++def _ask(client_id: str, challenge: str, hint: str) -> tuple[str, str]:
++    """(code, redirect address) from Google's own sign-in page. The password is typed into Google, never here."""
++    state, got = secrets.token_urlsafe(16), {}
++
++    class H(http.server.BaseHTTPRequestHandler):
++        def do_GET(self):
++            q = dict(urllib.parse.parse_qsl(urllib.parse.urlparse(self.path).query))
++            if q.get("state") == state:
++                got.update(q)
++            self.send_response(200)
++            self.end_headers()
++            self.wfile.write(b"Clipper Army got Google's answer. You can close this tab; My Channels shows the result.")
++
++        def log_message(self, *a):
++            pass
++
++    with http.server.HTTPServer(("127.0.0.1", 0), H) as srv:
++        srv.timeout = 1
++        redirect = f"http://127.0.0.1:{srv.server_port}"
++        webbrowser.open(old.AUTH + "?" + urllib.parse.urlencode({
++            "client_id": client_id, "redirect_uri": redirect, "response_type": "code", "state": state,
++            "scope": f"{old.SCOPES} {DRIVE}", "code_challenge": challenge, "code_challenge_method": "S256",
++            "access_type": "offline", "prompt": "select_account consent", **({"login_hint": hint} if hint else {})}))
++        end = time.monotonic() + WAIT_S
++        while not ("code" in got or "error" in got) and time.monotonic() < end:
++            srv.handle_request()
++    if "code" not in got:
++        raise ClipperError(f"Google sign-in didn't finish ({got.get('error', 'timed out')})")
++    return got["code"], redirect
++
++
++def _same_channel(item: dict, link: str) -> bool:
++    """Is the signed-in channel the one this link points to (/channel/<id> or /@handle)?"""
++    want = link.rstrip("/").rsplit("/", 1)[-1]
++    return want == item["id"] or want.lower() == item["snippet"].get("customUrl", "").lower()
++
++
++def sign_in(ch: dict, data: Path, hint: str = "") -> str:
++    """Sign one channel in for everything and save both files the factory reads (yt_*.json, drive_yt_*.json).
++    Nothing is saved when a box was left unticked or another channel was picked: the old sign-in stays."""
++    cid, secret = old._client()
++    verifier = secrets.token_urlsafe(64)
++    challenge = base64.urlsafe_b64encode(hashlib.sha256(verifier.encode()).digest()).rstrip(b"=").decode()
++    code, redirect = _ask(cid, challenge, hint)
++    tok = old._form({"code": code, "client_id": cid, "client_secret": secret, "redirect_uri": redirect,
++                     "grant_type": "authorization_code", "code_verifier": verifier})
++    if not tok.get("refresh_token"):
++        raise ClipperError("Google gave no lasting sign-in; press the button again")
++    missing = {*old.SCOPES.split(), DRIVE} - set(tok.get("scope", "").split())
++    if missing:
++        raise ClipperError("Not every box was ticked on Google's page (missing: "
++                           + ", ".join(sorted(s.rsplit("/", 1)[-1] for s in missing)) + "). Press the button again and tick all")
++    items = http_json("GET", "https://www.googleapis.com/youtube/v3/channels", params={"part": "snippet", "mine": "true"},
++                      headers={"Authorization": f"Bearer {tok['access_token']}"}).get("items") or []
++    if not items:
++        raise ClipperError(f"That Google account has no YouTube channel. Pick {ch['name']}'s account")
++    link = ch.get("links", {}).get("youtube", "")
++    if link and not _same_channel(items[0], link):
++        raise ClipperError(f"That was {items[0]['snippet']['title']}, not {ch['name']}. Press the button again and "
++                           f"pick {ch['name']}'s account")
++    data.mkdir(parents=True, exist_ok=True)
++    for name in (ch["yt_token"], f"drive_{ch['yt_token']}"):
++        part = data / f"{name}.part"
++        part.write_text(json.dumps({"refresh_token": tok["refresh_token"]}), encoding="utf-8")
++        part.replace(data / name)
++    left = ends_in_days(tok)
++    return f"{items[0]['snippet']['title']}: YouTube and Drive connected, " + (
++        "no end date" if left is None else f"but Google ends it in {left:.0f} days (the Google app is still in Testing)")
+diff --git a/v2/factory/stages.py b/v2/factory/stages.py
+index c61a027..3be81d5 100644
+--- a/v2/factory/stages.py
++++ b/v2/factory/stages.py
+@@ -371,7 +371,7 @@ def archive(l: Ledger, cfg: dict, d: Deps) -> int:
+     for key, ch in cfg["channels"].items():
+         token = d.data / f"drive_{ch['yt_token']}"
+         if not token.exists():
+-            l.set_health(f"drive:{key}", False, f"not signed in: python -m factory drive-login {key}")
++            l.set_health(f"drive:{key}", False, f"not signed in: python -m factory login {key}")
+             continue
+         wanted = ["youtube"] + [p for p in ("instagram", "facebook") if ch.get(p)]
+         rows = l.q("SELECT * FROM videos v WHERE channel=? AND NOT EXISTS (SELECT 1 FROM posts p WHERE "
+@@ -619,6 +619,7 @@ def health(l: Ledger, cfg: dict, d: Deps) -> int:
+     """Sign-ins: YouTube by a real token refresh, Instagram from its saved check. Shows sign-in age, because a
+     Google app left in 'Testing' kills sign-ins after 7 days (fix: publish the app once in Google Cloud)."""
+     from clipper import publish_instagram as old_ig
++    from .signin import SOON_DAYS
+     from .youtube import AuthBroken
+     for key, ch in cfg["channels"].items():
+         tf = d.data / ch["yt_token"]
+@@ -627,8 +628,11 @@ def health(l: Ledger, cfg: dict, d: Deps) -> int:
+             continue
+         age = (datetime.now().timestamp() - tf.stat().st_mtime) / 86400
+         try:
+-            d.yt(key, ch).access()
+-            l.set_health(f"yt:{key}:signin", True, f"works, signed in {age:.0f} days ago")
++            yt = d.yt(key, ch)
++            yt.access()
++            end = "no end date" if yt.ends_in is None else f"Google ends it in {yt.ends_in:.1f} days"
++            l.set_health(f"yt:{key}:signin", yt.ends_in is None or yt.ends_in > SOON_DAYS,
++                         f"works, signed in {age:.0f} days ago, {end}")
+         except AuthBroken as e:
+             l.set_health(f"yt:{key}:signin", False, f"{e} (signed in {age:.0f} days ago). Fix: python -m factory "
+                                                     f"login {key}; to stop 7-day expiry, publish the Google app")
+diff --git a/v2/factory/youtube.py b/v2/factory/youtube.py
+index 7dbb0b1..384e608 100644
+--- a/v2/factory/youtube.py
++++ b/v2/factory/youtube.py
+@@ -14,6 +14,7 @@ from pathlib import Path
+ from clipper.common import ClipperError, http_json
+ 
+ from .blame import blame
++from .signin import ends_in_days
+ from clipper import publish_youtube as old  # only its stateless pieces: client id, token form, sign-in scopes
+ 
+ API = "https://www.googleapis.com/youtube/v3"
+@@ -44,6 +45,7 @@ class Channel:
+     def __init__(self, token_file: Path):
+         self.token_file = token_file
+         self._token: str | None = None
++        self.ends_in: float | None = None  # days until Google ends the sign-in; None = no end date (signin.py)
+ 
+     def access(self) -> str:
+         if self._token:
+@@ -53,12 +55,13 @@ class Channel:
+         cid, secret = old._client()
+         rt = json.loads(self.token_file.read_text(encoding="utf-8"))["refresh_token"]
+         try:
+-            self._token = old._form({"client_id": cid, "client_secret": secret, "refresh_token": rt,
+-                                     "grant_type": "refresh_token"})["access_token"]
++            tok = old._form({"client_id": cid, "client_secret": secret, "refresh_token": rt,
++                             "grant_type": "refresh_token"})
+         except ClipperError as e:
+             if "invalid_grant" in str(e) or "expired" in str(e).lower() or "revoked" in str(e).lower():
+                 raise AuthBroken(f"sign-in expired or revoked: {str(e)[:200]}") from e
+             raise
++        self._token, self.ends_in = tok["access_token"], ends_in_days(tok)
+         return self._token
+ 
+     def _h(self) -> dict:
+diff --git a/v2/tests/__pycache__/test_factory.cpython-313-pytest-9.1.1.pyc b/v2/tests/__pycache__/test_factory.cpython-313-pytest-9.1.1.pyc
+index d81c2a1..97eb725 100644
+Binary files a/v2/tests/__pycache__/test_factory.cpython-313-pytest-9.1.1.pyc and b/v2/tests/__pycache__/test_factory.cpython-313-pytest-9.1.1.pyc differ
+diff --git a/v2/tests/test_factory.py b/v2/tests/test_factory.py
+index 7112863..b186698 100644
+--- a/v2/tests/test_factory.py
++++ b/v2/tests/test_factory.py
+@@ -12,9 +12,9 @@ V2 = Path(__file__).resolve().parents[1]
+ sys.path[:0] = [str(V2), str(V2.parent)]
+ from clipper.common import ClipperError  # noqa: E402
+ from clipper.publish_instagram import ReconnectNeeded, TrialRefused  # noqa: E402
+-from factory import ai as ai_mod, media, plan, runner, stages  # noqa: E402
++from factory import ai as ai_mod, media, plan, runner, signin, stages  # noqa: E402
+ from factory.ledger import Ledger, StaleMove, iso, now  # noqa: E402
+-from factory.youtube import AuthBroken, UploadLimit  # noqa: E402
++from factory.youtube import AuthBroken, Channel, UploadLimit  # noqa: E402
+ 
+ 
+ def _video(path: Path, secs: float = 4, faststart: bool = True) -> Path:
+@@ -49,6 +49,8 @@ def make_folder(work: Path, rel: str, clip: Path, **meta) -> Path:
+ 
+ 
+ class FakeYT:
++    ends_in = None
++
+     def __init__(self, limit_after=99, uploads=()):
+         self.sent, self.limit_after, self.uploads = [], limit_after, list(uploads)
+ 
+@@ -787,4 +789,79 @@ def test_numbers_come_from_each_platforms_own_call_and_a_drive_copy_is_never_ask
+     got = {r["platform"]: json.loads(r["data"]) for r in l.q("SELECT platform, data FROM metrics")}
+     assert asked == [("fb1/video_insights", "page")] and set(got) == {"instagram", "facebook"}
+     assert got["instagram"]["asked"] == "ig1"
+-    assert [got["facebook"][k] for k in ("views", "likes", "comments", "shares")] == [12, 3, 4, 5]
++    assert [got["facebook"][k] for k in ("views", "likes", "comments", "shares")] == [12, 3, 4, 5]
++
++
++# ---------------------------------------------------------------------------------------------- one sign-in
++ALL = "https://www.googleapis.com/auth/"
++SCOPES = " ".join(ALL + s for s in ("youtube.upload", "youtube.readonly", "yt-analytics.readonly", "drive.file"))
++
++
++@pytest.fixture
++def google(monkeypatch):
++    """Google as signin.py sees it; change `reply` / `who` to change what it answers."""
++    g = {"reply": {"access_token": "a", "refresh_token": "new", "scope": SCOPES},
++         "who": {"id": "UC1", "snippet": {"title": "Test", "customUrl": "@test"}}, "opened": []}
++    monkeypatch.setenv("YT_CLIENT_ID", "id")
++    monkeypatch.setenv("YT_CLIENT_SECRET", "s")
++
++    def browser(url):  # the person presses Allow: Google sends the browser back to our address with a code
++        import threading
++        import urllib.parse
++        import urllib.request
++        q = dict(urllib.parse.parse_qsl(urllib.parse.urlparse(url).query))
++        g["opened"].append(q)
++        opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
++        threading.Thread(target=lambda: opener.open(f"{q['redirect_uri']}/?code=c&state={q['state']}")).start()
++    monkeypatch.setattr(signin.webbrowser, "open", browser)
++    monkeypatch.setattr(signin.old, "_form", lambda data: g["reply"])
++    monkeypatch.setattr(signin, "http_json", lambda *a, **k: {"items": [g["who"]]})
++    return g
++
++
++CH = {"name": "Test", "yt_token": "yt_t.json", "links": {"youtube": "https://www.youtube.com/channel/UC1"}}
++
++
++def test_one_google_page_signs_in_youtube_and_drive(google, tmp_path):
++    msg = signin.sign_in(CH, tmp_path)
++    assert len(google["opened"]) == 1 and set(google["opened"][0]["scope"].split()) == set(SCOPES.split())
++    for f in ("yt_t.json", "drive_yt_t.json"):
++        assert json.loads((tmp_path / f).read_text())["refresh_token"] == "new"
++    assert "no end date" in msg
++
++
++def test_sign_in_says_when_google_will_end_it(google, tmp_path):
++    google["reply"]["refresh_token_expires_in"] = 604799
++    assert "ends it in 7 days" in signin.sign_in(CH, tmp_path)
++
++
++@pytest.mark.parametrize("break_it, says", [
++    (lambda g: g["reply"].update(scope=SCOPES.replace(ALL + "drive.file", "").strip()), "drive.file"),
++    (lambda g: g["who"].update(id="UC2", snippet={"title": "Other", "customUrl": "@other"}), "That was Other")])
++def test_bad_sign_in_keeps_the_old_one(google, tmp_path, break_it, says):
++    (tmp_path / "yt_t.json").write_text('{"refresh_token": "old"}')
++    break_it(google)
++    with pytest.raises(ClipperError, match=says):
++        signin.sign_in(CH, tmp_path)
++    assert "old" in (tmp_path / "yt_t.json").read_text() and not (tmp_path / "drive_yt_t.json").exists()
++
++
++def test_channel_link_by_handle_or_id():
++    who = {"id": "UC1", "snippet": {"customUrl": "@thechatclipit"}}
++    assert signin._same_channel(who, "https://www.youtube.com/@theChatClipIt")
++    assert not signin._same_channel(who, "https://www.youtube.com/@other")
++
++
++@pytest.mark.parametrize("left, ok, says", [(None, True, "no end date"), (6 * 86400, True, "6.0 days"),
++                                            (86400, False, "1.0 days")])
++def test_health_warns_before_google_ends_a_sign_in(env, monkeypatch, left, ok, says):
++    l, d, _ = env[:3]
++    monkeypatch.setenv("YT_CLIENT_ID", "id")
++    monkeypatch.setenv("YT_CLIENT_SECRET", "s")
++    monkeypatch.setattr(signin.old, "_form", lambda data: {"access_token": "a", **(
++        {} if left is None else {"refresh_token_expires_in": left})})
++    d.clients.clear()
++    d.youtube = Channel
++    stages.health(l, cfg(), d)
++    h = l.health("yt:t:signin")
++    assert bool(h["ok"]) is ok and says in h["detail"]
