@@ -265,9 +265,15 @@ function horse(b, k, l) {
   const c = k.coat, dark = k.mane || '#1e1510', M = B.M_BODY, HD = B.M_HEAD, mid = l < 2;
   const r = { rough: 0.55, tint: 1 };
   b.add(loft([[0, 1.2, -.98, .1, .14], [0, 1.2, -.9, .2, .25], [0, 1.17, -.7, .285, .34], [0, 1.13, -.42, .29, .33], [0, 1.09, -.1, .295, .315], [0, 1.1, .2, .29, .325], [0, 1.15, .46, .255, .35], [0, 1.22, .66, .19, .28], [0, 1.27, .78, .1, .17]], l), c, M, r);
+  if (!k.bare) {
   b.add(loft([[0, 1.2, .5, .17, .3], [0, 1.38, .68, .15, .25], [0, 1.56, .82, .115, .19], [0, 1.74, .94, .092, .15], [0, 1.86, 1.02, .085, .12], [0, 1.92, 1.06, .06, .07]], l), c, HD, r);
   b.add(loft([[0, 1.93, .98, .07, .07], [0, 1.9, 1.06, .098, .125], [0, 1.83, 1.17, .092, .122], [0, 1.74, 1.29, .068, .088], [0, 1.66, 1.39, .056, .066], [0, 1.61, 1.45, .05, .05]], l), c, HD, r);
-  if (mid) {
+  }
+  if (k.barding) { // a horse in steel plates: body, neck and face
+    const st = { metal: .9, rough: .32 }, coat = new THREE.CylinderGeometry(.35, .37, 1.62, l ? 10 : 20, 1, true, -1.8, 3.6); coat.rotateX(-Math.PI / 2); coat.scale(1, 1.12, 1); b.add(coat, k.barding, M, { at: [0, 1.09, -.12], ...st });
+    b.add(loft([[0, 1.2, .5, .2, .33], [0, 1.38, .68, .18, .28], [0, 1.56, .82, .145, .22], [0, 1.74, .94, .122, .18], [0, 1.84, 1.0, .11, .14]], l), k.barding, HD, st); b.add(loft([[0, 1.95, 1.0, .07, .05], [0, 1.92, 1.1, .1, .1], [0, 1.85, 1.2, .098, .1], [0, 1.77, 1.31, .075, .07]], l), k.barding, HD, st);
+  }
+  if (mid && !k.bare) {
     b.add(sph(0.06, l), dark, HD, { at: [0, 1.625, 1.435] });
     for (const s of [1, -1]) {
       b.add(new THREE.ConeGeometry(0.036, 0.13, 5), c, HD, { at: [0.052 * s, 2.03, 1.0], rot: [-0.15, 0, -0.18 * s], tint: 1 });
@@ -284,6 +290,20 @@ function horse(b, k, l) {
     b.add(loft(hind ? [[0, 1.22, .02, .13, .2], [0, 1.02, .02, .125, .19], [0, .82, 0, .088, .13], [0, .64, -.05, .058, .08], [0, .54, -.07, .05, .06]] : [[0, 1.2, 0, .11, .15], [0, 1.0, 0, .095, .13], [0, .78, .01, .068, .09], [0, .6, .015, .056, .062], [0, .53, .01, .05, .056]], l), c, up, { at: [x, 0, z], ...r });
     b.add(loft(hind ? [[0, .6, -.07, .052, .065], [0, .5, -.07, .046, .056], [0, .3, -.05, .034, .038], [0, .14, -.03, .042, .045], [0, .06, .01, .046, .055]] : [[0, .58, .01, .052, .058], [0, .48, .005, .043, .046], [0, .28, 0, .034, .036], [0, .14, .005, .042, .044], [0, .06, .025, .046, .055]], l), c, lo, { at: [x, 0, z], ...r });
     if (mid) b.add(cyl(0.055, 0.075, 0.1, l), '#1a1410', lo, { at: [x, 0.05, z + 0.01] });
+  }
+}
+
+// a pack camel: the horse's legs, a hump, a long bent neck, and two baskets full of arrows instead of a rider
+function camel(b, k, l) {
+  const c = k.coat, M = B.M_BODY, HD = B.M_HEAD, r = { rough: 0.85, tint: 1 }, legs = new Builder(); horse(legs, { ...k, cloth: k.cloth, bare: true }, l);
+  for (let i = 0; i < legs.bone.length; i++) { b.pos.push(...legs.pos.slice(i * 3, i * 3 + 3)); b.nor.push(...legs.nor.slice(i * 3, i * 3 + 3)); b.col.push(...legs.col.slice(i * 3, i * 3 + 3)); b.mat.push(...legs.mat.slice(i * 3, i * 3 + 3)); b.bone.push(legs.bone[i]); }
+  b.add(sph(0.36, l), c, M, { at: [0, 1.5, -.12], scale: [.62, 1.05, 1.05], ...r });
+  b.add(loft([[0, 1.2, .5, .17, .28], [0, 1.1, .8, .125, .19], [0, 1.18, 1.06, .1, .15], [0, 1.45, 1.24, .09, .13], [0, 1.78, 1.28, .08, .11], [0, 1.96, 1.26, .06, .07]], l), c, HD, r);
+  b.add(loft([[0, 1.98, 1.16, .07, .07], [0, 1.96, 1.26, .1, .11], [0, 1.92, 1.4, .09, .095], [0, 1.86, 1.55, .07, .075], [0, 1.82, 1.64, .05, .05]], l), c, HD, r);
+  for (const s of [1, -1]) {
+    if (l === 0) { b.add(sph(0.024, 1), '#0c0806', HD, { at: [.092 * s, 1.97, 1.34] }); b.add(new THREE.ConeGeometry(.03, .09, 5), c, HD, { at: [.07 * s, 2.08, 1.2], rot: [0, 0, -.4 * s], tint: 1 }); }
+    b.add(box(.3, .52, .74), '#8a5c30', M, { at: [.44 * s, 1.16, -.12], rot: [0, 0, .06 * s] }); b.add(box(.32, .06, .76), '#5c3a1c', M, { at: [.43 * s, 1.3, -.12] });
+    if (l < 2) for (let i = 0; i < 10; i++) { const x = (.36 + .16 * (i % 2)) * s, z = -.42 + .066 * i; b.add(cyl(.012, .012, .5, 2), '#d9b98a', M, { at: [x, 1.6, z] }); b.add(box(.05, .14, .012), i % 3 ? '#f4ecd8' : '#d0342a', M, { at: [x, 1.8, z] }); }
   }
 }
 
@@ -342,7 +362,8 @@ function plate(b, k, l, o, body) {
 
 export function figure(look, level) {
   const b = new Builder();
-  if (look.mount === 'horse') { horse(b, look, level); human(b, look, level, { dy: 0.62, mounted: true, z0: -0.04 }); }
+  if (look.camel) camel(b, look, level);
+  else if (look.mount === 'horse') { horse(b, look, level); human(b, look, level, { dy: 0.62, mounted: true, z0: -0.04 }); }
   else if (look.mount === 'elephant') { elephant(b, look, level); human(b, look, level, { dy: 2.0, mounted: true, z0: 0.72 }); }
   else if (look.mount === 'chariot') {
     chariot(b, look, level);

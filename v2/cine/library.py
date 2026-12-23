@@ -49,6 +49,8 @@ SOLDIERS = {
     "horse_knight": dict(armor="mail", armorColor="#a4a9ae", helmet="visor", helmetColor="#c4c9cf", plume="team", shield=_shield("heater"), weapon="spear", legs="trousers", legColor="#9aa0a6", sleeves=True, mount="horse", coat="#5a4634"),
     "turban": dict(armor="scale", armorColor="#a8874e", helmet="turban", helmetColor="#f2e8d0", shield=_shield("round"), weapon="spear", legs="trousers", legColor="#8a7350", beard="#17100a", sleeves=True),
     "horse_archer": dict(helmet="turban", helmetColor="#f2e8d0", weapon="bow", legs="trousers", legColor="#8a7350", beard="#17100a", sleeves=True, mount="horse", coat="#a88458"),
+    "cataphract": dict(armor="scale", armorColor="#c9ced4", helmet="visor", helmetColor="#d4d9de", weapon="spear", legs="trousers", legColor="#9aa0a6", sleeves=True, mount="horse", coat="#6a5a4c", barding="#c9ced4"),
+    "camel": dict(mount="horse", coat="#c79a5e", camel=True, oneCoat=True),
     "steppe_rider": dict(armor="scale", armorColor="#6b4a30", helmet="conic", helmetColor="#8d9094", fur="#6a4526", weapon="bow", legs="trousers", legColor="#4a3a2c", beard="#17100a", sleeves=True, mount="horse", coat="#8a5f3a"),
 }
 # What can stand on the field, and how its place is written: across, then down (0 is the far edge, 1080 the near one).
@@ -207,6 +209,11 @@ def build(name, text):
         elif key == "place":
             n, lon, lat = _parts(rest.replace(",", "|"), 3, line)
             places[n] = (float(lon), float(lat))
+        elif key == "ridge":                                    # `ridge: 400 660 8`: the far army stands on a hill; it begins and ends there, and is 8 m high
+            top, foot, rise = (float(v) for v in rest.split())
+            if not 0 <= top < foot <= 1080 or not 0 < rise <= 15:
+                raise Mistake(f"a ridge is top edge, foot and height in metres (up to 15): {line!r}")
+            head["ridge"] = [top, foot, rise]
         elif key in PROPS:                                      # `forest: 60-560 90-300`, `wall: 200-1700 470 in siege, attack`
             where, _, moments = rest.partition(" in ")
             m = re.fullmatch(PROPS[key], where.strip())
@@ -298,6 +305,8 @@ def build(name, text):
     wet = [p for p in order if scenes[p]["mood"] == "storm"]
     if wet:
         props["rain"] = wet
+    if "ridge" in head:
+        cast["ridge"] = head["ridge"]
     if props or any(looks[n].get("weapon") == "bow" for n in units.values()):
         cast["props"] = props
     shorts = [(f"part{i}", c["scenes"], c["hook"], c["title"]) for i, c in enumerate(chapters) if c["title"]]

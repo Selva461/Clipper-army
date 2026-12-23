@@ -40,13 +40,14 @@ that names the wrong line if there is a mistake.
 - **Armies:** `north: Greeks | blue` and `south: ...`. Colours: red, blue, green, purple, orange, teal.
 - **Blocks of men:** `unit: key | north/south | kind | label | place | words the voice uses for them`. Kinds: hoplite, legionary, spearman,
   guard, swordsman, pikeman, light, rider, light_rider, chariot, elephant, tribesman, noble, noble_rider, archer, footman, knight, horse_knight,
-  turban, horse_archer, steppe_rider. Places: far-left, left, mid-left, middle, mid-right, right,
+  turban, horse_archer, steppe_rider, cataphract (rider and horse in steel), camel (carries arrows, nobody rides it). Places: far-left, left, mid-left, middle, mid-right, right,
   far-right, then `row 1` (nearest the enemy) and a size such as `420x60`. Left and right are as seen on screen.
 - **Main characters:** `hero: Name | unit he leads | card line | look`. Give every one a different helmet or crown, crest, armour, cape and horse:
   `helmet=monte|thracian|conic crest=side|wings|lion crown=laurel|band|feathers|tiara armor=plate|scale cape=#.. coat=#.. beard=#.. curls=yes eyepatch=yes fur=#..`.
   A test fails if two people look alike.
 - **Things on the field** (positions run 0-1920 across and 0-1080 down; row 1 stands at 360 and 700): `forest: 10-400 60-1040`,
-  `wall: 160-1760 665`, `stakes: 440-760 575 north`, `tent: 960 880`, `fire: 420-1500 470`, `wagons: 700-1220 60-330` (a closed ring). Add ` in phase, phase` to show one only then.
+  `wall: 160-1760 665`, `stakes: 440-760 575 north`, `tent: 960 880`, `fire: 420-1500 470`, `wagons: 700-1220 60-330` (a closed ring).
+  `ridge: 400 660 8` puts the north army on a hill: top edge, foot, height in metres. Add ` in phase, phase` to show one only then.
 - **What happens:** `phase name mood: order; order`. Moods: dawn, day, haze, dusk, storm (grey, with rain). Orders: `a meets b`, `a behind b`, `a left-of b`, `a right-of b`,
   `a forward 90`, `a back 90`, `a left 90`, `a right 90`, `a enters`, `a flees`, `a falls 40` (40 of 100 stay), `a gone` (not there in this phase), `a home`, `a becomes 300x60`.
   `a+b` moves both. Each phase starts where the last one ended, or `phase x day from y`.

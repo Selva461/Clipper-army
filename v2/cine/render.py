@@ -113,7 +113,7 @@ def battle_job(ep_name, battle):
     looks.update({f"{h} portrait": {k: v for k, v in casting.LOOKS[h].items() if k != "mount"} | {"portrait": True} for h in casting.HEROES})
     return dict(fps=FPS, phases=phases, units=units, looks=looks, labels=labels, tags=tags, teams=teams, alias=cast["alias"], leaders={k: who["name"] for k, who in characters.items()},
                 sides=side, ground=cast.get("ground", "dry"), hills=cast.get("hills", 1), seed=cast.get("seed", 1),
-                river=battle.get("river"), **({"props": cast["props"]} if "props" in cast else {}))
+                river=battle.get("river"), **{k: cast[k] for k in ("props", "ridge") if k in cast})
 
 
 def words_of(cues, per=3):
@@ -344,7 +344,8 @@ def encoder(out, nvenc):
 # An engine that only learned to draw new things on the field draws every battle without those things exactly as before, so scenes
 # already drawn by the older one stay good. (new print, old print, the new things)
 # A change that alters how every man looks or where the camera stands, like the 23 Dec acting and phone cutting, gets no line here: its films are drawn again.
-SAME_PICTURE = [("ed7ce8cace710f25e1ad007c965058859838182d", "2c3e533709f9f2ec2928ad56b53aaf1b50ad3f97", {"wagons"}),
+SAME_PICTURE = [("33e800a3d3152f3efc7c0737dc6db54e6a1b6fa3", "5b769e720fc1737c744a31282250ea896a051002", {"ridge", "camel", "barding"}),
+                ("ed7ce8cace710f25e1ad007c965058859838182d", "2c3e533709f9f2ec2928ad56b53aaf1b50ad3f97", {"wagons"}),
                 ("2c3e533709f9f2ec2928ad56b53aaf1b50ad3f97", "1401e787e9fb22f8630a70597a6e11472b094a9e", None)]   # None: any thing at all, or bows
 
 
@@ -364,9 +365,10 @@ def render(job, out_dir, only=None):
     """Draw the scenes that are missing or out of date. Returns the scene files in order."""
     out_dir.mkdir(parents=True, exist_ok=True)
     engine = engine_print()
-    props = (job.get("battle") or {}).get("props")
+    battle = job.get("battle") or {}
+    used = {*(battle.get("props") or {}), *({"ridge"} & set(battle)), *(k for look in battle.get("looks", {}).values() for k in ("camel", "barding") if look.get(k))}
     for new, before, things in SAME_PICTURE:
-        if engine == new and (props is None or things and not things & set(props)):
+        if engine == new and (not used & things if things else "props" not in battle and not used):
             engine = before
     files = [out_dir / f"scene_{s['index']:02d}.mp4" for s in job["scenes"]]
     todo = [k for k, f in enumerate(files) if (only is None or k in only)

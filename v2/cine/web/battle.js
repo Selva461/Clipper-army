@@ -31,6 +31,7 @@ export class Battle {
     const r = Math.hypot(x * .82, z), far = smooth((r - 190) / 700);
     let h = (fbm(x * .021, z * .021, this.seed) - .47) * 3.0 * smooth((r - 20) / 260 + .28) + (vn(x * .16, z * .16, 9) - .5) * .16;
     if (far > 0) { const n = fbm(x * .0021 + 7, z * .0021, this.seed + 30, 5); h += far * (n * n * 330 - 26) * (this.job.hills ?? 1); }
+    if (this.job.ridge) { const [top, foot, rise] = this.job.ridge; h += rise * smooth((wz(foot) - z) / (wz(foot) - wz(top))) * (1 - smooth((r - 170) / 160)); }     // the north side stands on a hill
     if (this.job.river) { const d = Math.abs(x - this.riverX(clamp(z, -400, 400))); h -= 2.6 * smooth(1 - (d - 5) / 9); }
     return h;
   }
