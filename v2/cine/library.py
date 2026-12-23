@@ -300,8 +300,14 @@ def build(name, text):
         cast["props"] = props
     shorts = [(f"part{i}", c["scenes"], c["hook"], c["title"]) for i, c in enumerate(chapters) if c["title"]]
     moment, sec = head["thumb scene"].split()
+    brief = None
+    if "brief" in head:                                         # `brief: Title | 0 3 7 8`: the scenes of the 3 to 5 minute version
+        title, picks = _parts(head["brief"], 2, "brief: " + head["brief"])
+        brief = (title, [int(n) for n in picks.split()])
+        if any(n >= len(segments) or segments[n][0][0] == "chapter" for n in brief[1]):
+            raise Mistake(f"brief: names a scene that is not there or is a title card: {picks}")
     ep = types.SimpleNamespace(TITLE=head["title"], COLD_OPEN=head["opening"], BLURB=head["about"].replace("\n", "\n\n"), SOURCES=head["source"], TAGS=head["tags"], PLACES=places, REGIONS={},
-                               MAP_LABELS=[], SEGMENTS=segments, SHORTS=[], LONG=head.get("long", "yes") != "no", THUMB=dict(lines=[(t.strip(), n, c) for t, n, c in zip(head["thumb"].split("/"), (120, 120, 84), ((245, 236, 210), (245, 236, 210), (220, 50, 40)))]),
+                               MAP_LABELS=[], SEGMENTS=segments, SHORTS=[], LONG=head.get("long", "yes") != "no", BRIEF=brief, THUMB=dict(lines=[(t.strip(), n, c) for t, n, c in zip(head["thumb"].split("/"), (120, 120, 84), ((245, 236, 210), (245, 236, 210), (220, 50, 40)))]),
                                BATTLE=dict(phases=phases, labels=labels, colors={}, big=(), crescent=False, river=None))
     thumb = next((i for i, (v, _) in enumerate(segments) if v == ("battle", moment)), None)
     if thumb is None:
@@ -322,4 +328,6 @@ def load(name):
     casting.LOOKS.update(looks)
     casting.HEROES = tuple(n for n, l in casting.LOOKS.items() if l.get("star"))
     casting.CAST[name], casting.SHORTS[name], casting.THUMBS[name] = cast, shorts, thumb
+    if ep.BRIEF:
+        casting.BRIEFS[name] = ep.BRIEF
     return ep

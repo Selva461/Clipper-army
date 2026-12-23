@@ -244,3 +244,16 @@ def test_a_stuck_browser_is_replaced_and_finished_scenes_are_kept(monkeypatch, t
             render.render(job, tmp_path)
     assert len(asked) == min(bad_browsers + 1, 3) and all(a[-1] == "closed" for a in asked)
     assert all(0 not in a for a in asked[1:])                   # the finished scene is not drawn twice
+
+
+@pytest.mark.parametrize("name", [n for n in EPISODES if ep(n) and n in casting.BRIEFS])
+def test_brief_is_a_whole_battle_made_of_the_long_films_own_scenes(name):
+    title, picks = casting.BRIEFS[name]
+    job = render.make_job(name)
+    brief = render.brief_of(job, picks)
+    assert len(title) <= 70 and picks == sorted(set(picks))
+    assert 180 <= sum(s["dur"] for s in brief["scenes"]) <= 300
+    assert brief["scenes"][0]["index"] == 0 and brief["scenes"][-1]["fadeOut"]
+    assert not any(s["kind"] == "chapter" for s in brief["scenes"])
+    for i, s in zip(picks[:-1], range(len(picks))):                     # same print, so the finished files are used
+        assert render.fingerprint(brief, s, "e") == render.fingerprint(job, i, "e")

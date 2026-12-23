@@ -171,6 +171,12 @@ def shorts_of(ep_name, episode):
     return own + [dict(name=f"{ep_name}_{n}", scenes=idx, hook=hook, title=title) for n, idx, hook, title in casting.SHORTS.get(ep_name, [])]
 
 
+def brief_of(job, picks):
+    """The whole battle in a few minutes: scenes of the long film, unchanged but for a fade at the very end."""
+    scenes = [job["scenes"][i] for i in picks]
+    return {**job, "scenes": scenes[:-1] + [{**scenes[-1], "fadeOut": True}]}
+
+
 def make_job(ep_name, quality="film", size=(1920, 1080), short=None, extra=None):
     episode = load(ep_name)
     cast = casting.CAST.get(ep_name) or casting.default_cast(episode.BATTLE)

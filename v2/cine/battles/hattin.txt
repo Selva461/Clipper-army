@@ -6,6 +6,7 @@ about: Galilee, 3 and 4 July 1187. Saladin does not run at the knights. He puts 
 about: This episode follows writers from both sides: the broken promise, the good advice nobody took, the night without water, the fire, the red tent, and the cup of cold water.
 source: Ibn al-Athir; Imad al-Din; the Old French Continuation of William of Tyre; De Expugnatione Terrae Sanctae; B. Z. Kedar, The Battle of Hattin Revisited
 tags: #history #saladin #hattin #crusades #battle
+brief: Hattin 1187: Saladin Beat an Army With Thirst | 0 1 11 12 15 16 18 22 23 24 25 26 32
 thumb: NO WATER / NO WAY BACK / ONE SULTAN
 thumb scene: fire 5
 ground: dust

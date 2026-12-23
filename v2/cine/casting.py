@@ -133,6 +133,13 @@ CAST = {
 
 # More vertical Shorts from the same narration: name, scenes, on-screen hook, title. Each one starts and ends on whole
 # sentences and makes sense alone. Hooks only say what the narration (and its source) says.
+# The whole battle in 3 to 5 minutes, as a wide video: its title, and which scenes of the long film it is made of
+BRIEFS = {
+    "zama": ("Zama 202 BC: How Rome Beat 80 War Elephants in One Day", [0, 2, 16, 17, 20, 21, 26, 29, 30]),
+    "cannae": ("Cannae 216 BC: Hannibal's Perfect Trap in 4 Minutes", [0, 16, 18, 19, 22, 23, 24, 26, 27, 30, 31, 32, 38]),
+    "gaugamela": ("Gaugamela 331 BC: The Gap That Beat an Empire", [0, 2, 3, 15, 19, 21, 22, 23, 25, 26, 28, 29, 33]),
+}
+
 SHORTS = {
     "zama": [
         ("betrayed", [23, 24], "Hannibal's army turned on itself", "Hannibal's Own Men Attacked Each Other at Zama"),

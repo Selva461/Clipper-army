@@ -6,6 +6,7 @@ about: Germany, AD 9. Three Roman legions follow a man they trust into a forest.
 about: This episode follows Cassius Dio, with details from Velleius, Tacitus and Suetonius: the dinners, the warning, the fake revolt, the storm, the days of fighting, and what Rome found six years later.
 source: Cassius Dio, Roman History 56.18-24; Velleius Paterculus 2.117-120; Tacitus, Annals 1.55-62 and 2.88; Suetonius, Life of Augustus 23
 tags: #history #rome #teutoburg #arminius #battle
+brief: Teutoburg 9 AD: One Friend Destroyed Three Roman Legions | 0 3 4 7 12 14 15 20 21 26 30
 thumb: HE WAS / THEIR FRIEND / IT WAS A TRAP
 thumb scene: ambush 5
 ground: green

@@ -6,6 +6,7 @@ about: Agincourt, France, 1415. A small, sick English army is caught by the knig
 about: This episode follows the people who were there: the long march, the silent night, the stakes, the arrows, the mud, and the order that still divides historians.
 source: Gesta Henrici Quinti; Jean Le Fevre; Enguerrand de Monstrelet; The National Archives (UK), Agincourt 600; A. Curry, Agincourt: A New History (2005); C. J. Rogers (2008)
 tags: #history #agincourt #henryv #medieval #battle
+brief: Agincourt 1415: How Mud Beat the Best Knights in Europe | 0 3 14 15 16 17 18 20 21 22 24 31
 thumb: SICK. HUNGRY. / OUTNUMBERED. / THEY WON.
 thumb scene: arrows 6
 ground: mud
