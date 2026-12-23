@@ -17,7 +17,10 @@ Decision: Gemini's first work went to Emperors at War. More story scripts would 
 ## How to run Gemini
 - Laptop's built-in browser (Claude app open) -> gemini.google.com -> notebook "Battle Shorts worker"
   (/notebook/560f2a59-5eec-4de2-97d5-96cf38b4e997). The house rules are saved in it, so a job prompt is only the job.
-- The account is the free Avles one. Only the "Auto" model is open; the stronger ones are locked.
+- That notebook is on the free Avles one. Only the "Auto" model is open; the stronger ones are locked.
+- Since 23 Dec 03:57 UTC the Pro account is signed in too: use gemini.google.com/u/1 and its own notebook "Battle Shorts
+  worker" (/u/1/notebook/636ab8ad-9241-4e3d-9a03-38033e3c2031), model "Neon". About 70 seconds a job. Click Send; Return
+  did not send there.
 - Ask for `id|lang|text` lines in one code block. The JSON answer came back as a collapsible tree that is long to read.
 - Read a big answer at almost no token cost: run JavaScript that returns the last `<code>` text plus 150,000 `#`
   characters. The result is too big to show, so it is saved to a file that scripts can read.
@@ -29,6 +32,7 @@ Decision: Gemini's first work went to Emperors at War. More story scripts would 
 | Titles for 24 Shorts | Weak. Wrong years (Alps "216 BC", really 218), tags glued on without punctuation. Claude wrote the final titles. |
 | 38 titles in 10 languages | Good. 380 lines in about 90 seconds. 25 lines needed a fix: Gemini redid 18 after a review prompt that named the known problems, and Claude rewrote 10 (3 of them again). |
 | 40 new ideas with sources | Mostly weak. 19 of 40 gave UNSURE as the source, and 12 of those were still marked SOLID. 6 kept after checking. |
+| Pro account: 10 claims to check, 6 of them wrong | All 10 judged correctly, each with book and chapter. One chapter was slightly off (Zama's elephants: Polybius 15.11, not 15.9). |
 
 Use Gemini for translation and bulk variants. Never use its "SOLID" label as a fact check.
 
