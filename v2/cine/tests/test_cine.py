@@ -1,5 +1,7 @@
 """Checks that need no graphics card: every battle maps cleanly onto the engine, and the text and sound pieces add up."""
 import json
+import shutil
+import subprocess
 import sys
 from pathlib import Path
 
@@ -200,7 +202,7 @@ def test_a_wagon_ring_spares_every_battle_without_one(monkeypatch, tmp_path):
     """Learning to draw wagons must not make the scenes of older battles count as out of date."""
     new, before, _ = render.SAME_PICTURE[0]
     oldest = render.SAME_PICTURE[1][1]
-    assert render.engine_print() == new
+    monkeypatch.setattr(render, "engine_print", lambda: new)
     for props, engine in [(None, oldest), ({}, before), ({"tent": []}, before), ({"wagons": []}, new)]:
         job = dict(battle={} if props is None else {"props": props}, scenes=[dict(index=0, dur=1)])
         (tmp_path / "scene_00.mp4").write_bytes(b"x")
@@ -293,3 +295,41 @@ def test_brief_is_a_whole_battle_made_of_the_long_films_own_scenes(name):
     assert not any(s["kind"] == "chapter" for s in brief["scenes"])
     for i, s in zip(picks[:-1], range(len(picks))):                     # same print, so the finished files are used
         assert render.fingerprint(brief, s, "e") == render.fingerprint(job, i, "e")
+
+
+def shot_lists(tmp_path, jobs):
+    """What the director in web/battle.js would film, scene by scene, for each job."""
+    web = tmp_path / "web"
+    shutil.copytree(HERE / "web", web)
+    (web / "package.json").write_text('{"type": "module"}')
+    (web / "figures.js").write_text("export class Crowd {}")                             # the figures play no part in choosing a shot
+    three = web / "node_modules" / "three"
+    three.mkdir(parents=True)
+    for f in ("three.module.js", "three.core.js"):
+        shutil.copy(web / "vendor" / f, three)
+    (three / "package.json").write_text('{"type": "module", "main": "three.module.js"}')
+    run = subprocess.run(["node", str(HERE / "tests" / "director.mjs"), str(web)], input=json.dumps(jobs).encode(), capture_output=True, timeout=120)
+    assert run.returncode == 0, run.stderr.decode(errors="replace")
+    return json.loads(run.stdout)
+
+
+@pytest.mark.skipif(not shutil.which("node"), reason="needs node to run the director")
+def test_shorts_are_cut_for_a_phone(tmp_path):
+    """Quick pictures that change, a map that is only a glance, and an opening on people, in every Short of every battle."""
+    names = [(e, s["name"]) for e in EPISODES for s in render.shorts_of(e, ep(e))]
+    films = shot_lists(tmp_path, [render.make_job(e, size=(1080, 1920), short=s) for e, s in names])
+    for name, film in zip(names, films):
+        assert not film[0] or film[0][0]["type"] != "tactic", name                                     # opens on people, not on a plan
+        for scene, shots in enumerate(film):
+            for s in shots or []:
+                assert s["t1"] - s["t0"] <= 6.5, (name, scene, s)
+            for a, b in zip(shots or [], (shots or [])[1:]):
+                assert abs(a["t1"] - b["t0"]) < 1e-6, (name, scene, a, b)               # no hole between two pictures
+                assert (a["type"], a.get("key")) != (b["type"], b.get("key")) or a["type"] == "star" or b.get("own") and a["dirn"] != b["dirn"], (name, scene, a, b)
+
+
+@pytest.mark.skipif(not shutil.which("node"), reason="needs node to run the director")
+def test_a_persons_own_words_are_spoken_to_their_face(tmp_path):
+    films = shot_lists(tmp_path, [render.make_job(e) for e in EPISODES])
+    spoken = [s for film in films for shots in film for s in shots or [] if s.get("own")]
+    assert spoken and all(s["type"] == "close" for s in spoken)

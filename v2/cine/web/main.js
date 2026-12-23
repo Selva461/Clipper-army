@@ -31,7 +31,7 @@ function overlay(seg, t, v) {
   if (seg.words && seg.hook && t < seg.hookEnd) ui.boxes.push([0, 0, W, H * .30]);     // keep names out from under the hook
   if (seg.kind === 'map') atlas.labels(ui, seg, t);
   if (seg.kind === 'chapter') { ui.chapter(seg.num, seg.name, inOut(.15, seg.dur - .1, .6)); return; }
-  if (seg.kind === 'quote') { ui.quote(seg.text, seg.source, inOut(0, seg.dur, .5), t, !!seg.hero); return; }
+  if (seg.kind === 'quote') { ui.quote(seg.text, seg.source, inOut(0, seg.dur, .5), t, !!seg.hero); if (seg.words) ui.spoken(seg.words, t, '', 0); return; }
   const beats = seg.beats || [], b = beats.findLastIndex(x => t >= x.t0 - .1), beat = b < 0 ? null : beats[b], beatA = beat ? smooth((t - beat.t0 + .1) / .22) * smooth((Math.min(beats[b + 1]?.t0 ?? 1e9, seg.dur, beat.t0 + 6.5) - t) / .2) : 0, hooked = seg.words && seg.hook && t < seg.hookEnd;
   if (seg.kind === 'hero') ui.card(seg.name, seg.line, B.teams[battle.hero.f > 0 ? 0 : 1]?.color || '#e9c878', smooth((t - .25) / .5), beatA);
   if (seg.kind === 'battle') { // say little: the two armies, and whoever is being talked about right now (an army already named by its biggest unit is not named twice)

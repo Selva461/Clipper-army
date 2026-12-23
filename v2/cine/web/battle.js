@@ -185,7 +185,8 @@ export class Battle {
         const front = base === 0 ? u.rows - 1 : 0, bearer = u.std && s.row === front && s.col % 14 === 7 && !o.fall; (bearer ? std : crowd).put(levelFor(x, z, big), ps, act, vr);
       }
     }
-    if (this.hero) { const h = this.hero, c = this.crowds[h.hero + ' portrait']; c.put(0, [h.x, this.height(h.x, h.z), h.z, h.dir + .12 * Math.sin(t * .5)], [0, 0, 0, 0], [.52, .5, 1.12, 0]); }
+    const up = this.hero ? null : this.spirit(this.seg, t - this.seg.clock); for (const { u } of live) if (!u.leader) this.crowds[u.name].cheer.value = up && (up.side === undefined || up.side === u.side) ? up.k : 0;
+    if (this.hero) { const h = this.hero, c = this.crowds[h.hero + ' portrait']; c.pose.set(...this.act(t - h.clock)); c.put(0, [h.x, this.height(h.x, h.z), h.z, h.dir + .12 * Math.sin(t * .5)], [0, 0, 0, 0], [.52, .5, 1.12, 0]); }
     for (const { u, m } of this.rings) { const q = !this.hero && stars.find(v => v.u === u); m.visible = !!q; if (!q) continue; const k = (this.wideNow ? 5.2 : u.kind === 'foot' ? 1.15 : u.kind === 'chariot' ? 3.6 : 2.0) * (1 + .04 * Math.sin(t * 3)); m.position.set(q.x, this.height(q.x, q.z) + (this.wideNow ? .5 : .09), q.z); m.scale.setScalar(k); }
     for (const b of this.bodies) { ps[0] = b.x; ps[1] = this.height(b.x, b.z); ps[2] = b.z; ps[3] = b.h; act[0] = b.s.r * 6; act[1] = 0; act[2] = 0; act[3] = 1; vr[0] = b.s.r; vr[1] = b.s.r2; vr[2] = 1; vr[3] = 0; this.crowds[b.unit.name].put(Math.max(1, levelFor(b.x, b.z, 1)), ps, act, vr); }
     for (const c of Object.values(this.crowds)) c.end();
@@ -218,10 +219,12 @@ export class Battle {
 
   // ---------------------------------------------------------------- the director: which shot, when, on whom
   plan(seg) {
+    this.seg = seg;
     const { cues, dur } = seg, ph = this.ph, A = this.job.alias || {}, tall = this.w.h > this.w.w, R = (k, p) => this.rect(this.units.find(u => u.key === k), ph, p);
     const strong = this.units.filter(u => ph.a[u.key] && Math.max(ph.a[u.key][4], ph.b[u.key][4]) > .1 && !u.leader), movers = strong.map(u => { const a = ph.a[u.key], b = ph.b[u.key]; return [u, Math.hypot(b[0] - a[0], b[1] - a[1]) + (ph.flows?.[u.key] ? 500 : 0) + Math.abs(b[4] - a[4]) * 90]; }).sort((a, b) => b[1] - a[1]);
-    // cut points: sentence starts, and commas inside long sentences; no shot under 2.6 s, none over 6.8 s
-    const cuts = [0]; for (const c of cues) { const n = Math.max(1, Math.round((c[1] - c[0]) / 5.0)); for (let k = 0; k < n; k++) { const t = c[0] + (c[1] - c[0]) * k / n; if (t - cuts[cuts.length - 1] > 2.6 && dur - t > 2.2) cuts.push(t); } }
+    // cut points: sentence starts, and parts of long sentences. On a phone the cutting is quicker, and the plan from above is a glance before the camera comes down to the men
+    const { part, least, look } = tall ? { part: 3, least: 1.7, look: 2.6 } : { part: 5, least: 2.6, look: 4.2 };
+    const cuts = [0]; for (const c of cues) { const n = Math.max(1, Math.round((c[1] - c[0]) / part)); for (let k = 0; k < n; k++) { const t = c[0] + (c[1] - c[0]) * k / n; if (t - cuts[cuts.length - 1] > least && dur - t > least - .4) cuts.push(t); } }
     // every headline starts on its own cut, so the words and the picture change together
     const beats = seg.beats || [], tops = beats.filter(b => b.top);
     for (const b of beats) {
@@ -229,30 +232,40 @@ export class Battle {
       const near = cuts.findIndex((c, i) => i > 0 && Math.abs(c - b.t0) < 1.6); if (near > 0) cuts[near] = b.t0; else cuts.push(b.t0);
       cuts.sort((a, b) => a - b);
     }
-    for (const b of tops) for (let i = cuts.length - 1; i > 0; i--) if (cuts[i] > b.t0 + .01 && cuts[i] < b.t0 + 4.2 && !beats.some(q => Math.abs(q.t0 - cuts[i]) < .01)) cuts.splice(i, 1);     // time to take the plan in
+    for (const b of tops) for (let i = cuts.length - 1; i > 0; i--) if (cuts[i] > b.t0 + .01 && cuts[i] < b.t0 + look && !beats.some(q => Math.abs(q.t0 - cuts[i]) < .01)) cuts.splice(i, 1);     // time to take the plan in
+    if (tall) this.noLinger(cuts, dur, look);
     // who the voice is talking about between two moments; a name that only comes up near the end of a shot belongs to the next one
     const present = this.units.filter(u => u.leader && ph.a[u.key] && Math.max(ph.a[u.key][4], ph.b[u.key][4]) > .1), known = strong.concat(present), names = []; for (const [t0, t1, text] of cues) { const low = text.toLowerCase(), taken = []; for (const word of Object.keys(A).sort((a, b) => b.length - a.length)) for (const m of low.matchAll(new RegExp('\\b' + word, 'g'))) { const [key, group] = A[word].split('#'); if (taken.some(([a, b]) => m.index < b && m.index + word.length > a) || !known.some(u => u.key === key) || (group && !ph.flows?.[key])) continue; taken.push([m.index, m.index + word.length]); names.push([t0 + (t1 - t0) * m.index / low.length, A[word]]); } } names.sort((a, b) => a[0] - b[0]);
     // the moment the voice says a main character's name, the picture cuts to them, unless a plan is being shown from above
     for (const [n, word] of names) {
-      const t = n - .15, i = cuts.findLastIndex(c => c <= t), next = cuts[i + 1] ?? dur; if (!present.some(u => u.key === word) || tops.some(b => t > b.t0 - .5 && t < b.t0 + 4.2) || t - cuts[i] < 1.4) continue;
+      const t = n - .15, i = cuts.findLastIndex(c => c <= t), next = cuts[i + 1] ?? dur; if (!present.some(u => u.key === word) || tops.some(b => t > b.t0 - .5 && t < b.t0 + look) || t - cuts[i] < 1.4) continue;
       if (next - t > 1.6) cuts.splice(i + 1, 0, t); else if (cuts[i + 1] && !beats.some(b => Math.abs(b.t0 - next) < .01)) cuts[i + 1] = t;
     }
     this.names = names; const said = (t0, t1) => names.find(([t]) => t >= t0 - .4 && t < t0 + (t1 - t0) * .6)?.[1] ?? null;
     for (let i = 1; i < cuts.length; i++) cuts[i] = (Math.round(cuts[i] * this.job.fps) - .5) / this.job.fps;     // a cut falls between two frames, never inside the blur of one
-    let subject = null;
+    let subject = null; const opening = seg.first || (tall && !!seg.hook);     // a film opens on people, never on a plan
     const shots = []; let lastWide = -9; const id = hash(seg.index, 5, this.seed);
     cuts.forEach((t0, i) => {
-      const t1 = cuts[i + 1] ?? dur, pm = (t0 + t1) / 2 / dur, [heard, grp] = (subject = said(t0, t1) || subject || names.find(([t]) => t >= t0 && t < t1)?.[1] || '').split('#'), key = heard || movers[i % Math.max(1, Math.min(3, movers.length))]?.[0].key, u = this.units.find(v => v.key === key) || strong[0], r = R(u.key, pm), el = this.live0(pm).filter(e => e.gap < 9);
+      const t1 = cuts[i + 1] ?? dur, pm = (t0 + t1) / 2 / dur, [heard, grp] = (subject = said(t0, t1) || subject || names.find(([t]) => t >= t0 && t < t1)?.[1] || '').split('#'), key = heard || movers[i % Math.max(1, Math.min(3, movers.length))]?.[0].key, u = this.units.find(v => v.key === key) || strong[0], r = R(u.key, pm), el = this.live0(pm).filter(e => e.gap < (tall ? 6 : 9));     // a narrow picture of two lines still far apart is a picture of grass
       // a close-up of the fight only when the ones being talked about are in it; elephants and chariots always get their own picture
       const mine = u.leader ? [] : el.filter(e => e.u.key === u.key || e.foe.u.key === u.key), brawl = !(heard && (u.kind === 'elephant' || u.kind === 'chariot')) && (!heard || mine.length > 0), pick = heard && mine.length ? mine : el;
       let type; const fighting = el.length > 0, moving = movers[0] && movers[0][1] > 60 && pm < .72, above = tops.find(b => t0 >= b.t0 - .5 && t0 < b.t0 + 1), wideDue = tops.length ? !!above : i === 0 ? !seg.first && !heard : i === 1 ? lastWide < 0 : i - lastWide >= 4;
-      if (above) type = 'tactic'; else if (u.leader) type = 'star'; else if (seg.first && i === 0) type = fighting ? 'clash' : 'front'; else if (wideDue) type = 'tactic';
+      if (above && !(opening && tall && i === 0)) type = 'tactic'; else if (u.leader) type = 'star'; else if (opening && i === 0) type = fighting ? 'clash' : 'front'; else if (wideDue) type = 'tactic';
       else if (fighting && brawl && (i + (id > .5 ? 1 : 0)) % 2) type = 'clash'; else if (moving && r.al > .1 && (u.kind !== 'foot' || i % 2)) type = 'chase'; else type = (u.kind === 'elephant' || u.kind === 'chariot' ? ['front', 'hero', 'chase', 'hero'] : ['front', 'hero', 'front', 'over'])[(i + Math.floor(id * 4)) % 4];
       if (type === 'front' && u.kind === 'foot' && el.some(e => e.u.key === u.key || e.foe.u.key === u.key)) type = 'over';     // no slow walk along men who are fighting
       // two pictures in a row of the same person: one longer shot, or the other side of them, but never a jump
-      const last = shots[shots.length - 1], again = type === 'star' && last?.type === 'star' && last.key === u.key; if (again && t1 - last.t0 < 8) { last.t1 = t1; last.heard ??= heard; return; }
+      const last = shots[shots.length - 1], again = type === 'star' && last?.type === 'star' && last.key === u.key; if (again && t1 - last.t0 < (tall ? 5 : 8)) { last.t1 = t1; last.heard ??= heard; return; }
+      if (tall && type !== 'tactic' && type !== 'star' && r.al < .6 && pick.length) type = 'clash';     // men who are nearly gone: show the fight that finished them
+      if (tall && type !== 'tactic' && last?.type === type && last.key === u.key) type = { front: 'hero', hero: 'over', over: 'front', chase: 'hero', clash: 'over' }[type] || type;     // never the same picture twice
       if (type === 'tactic') lastWide = i; shots.push({ t0, t1, type, key: u.key, heard: heard && r.al > .1 ? heard : null, i, dirn: again ? -last.dirn : hash(i, seg.index, 3) > .5 ? 1 : -1, grp: ph.flows?.[u.key] ? +(grp ?? i % ph.flows[u.key].length) : null, fight: pick.length ? pick[Math.floor(hash(i, 4) * pick.length)] : null });
     }); return this.shots = shots;
+  }
+  // on a phone nothing stays on screen for longer than five seconds
+  noLinger(cuts, dur, look) { for (let i = 0; i < cuts.length; i++) { const gap = (cuts[i + 1] ?? dur) - cuts[i]; if (gap > 5) cuts.splice(i + 1, 0, cuts[i] + Math.min(look, gap / 2)); } }
+  // shouting, cheering, banging on shields: when the voice says it, the men it is said of do it
+  spirit(seg, t) {
+    const cue = seg.cues?.find(c => t >= c[0] - .2 && t < c[1] + .4 && /\b(shout|cheer|bang|roar|scream|yell|angry|sing|laugh)/i.test(c[2])); if (!cue) return null;
+    const who = (this.names || []).findLast(([n]) => n < cue[1])?.[1].split('#')[0]; return { side: this.units.find(u => u.key === who)?.side, k: smooth((t - cue[0] + .2) / .4) * smooth((cue[1] + .4 - t) / .4) };
   }
   // a character's introduction: standing in front of their own army, with the camera drifting in
   introduce(seg) {
@@ -261,10 +274,28 @@ export class Battle {
     const own = foot => this.units.filter(u => u.side === south && (!foot || u.kind === 'foot') && !u.leader).map(u => this.rect(u, this.ph, 1)).filter(r => r && r.al > .1), mine = own(true).length ? own(true) : own(false).length ? own(false) : [{ z: f * -20, h: 0 }], z = f > 0 ? Math.max(...mine.map(r => r.z + r.h / 2)) : Math.min(...mine.map(r => r.z - r.h / 2));
     this.hero = { ...seg, x: 3, z: z + f * 26, dir: f > 0 ? 0 : Math.PI, f };
   }
+  // the pictures of an introduction or a quote: a new one with every sentence or two, each unlike the one before
+  portraitPlan(cues, dur) {
+    const cuts = [0]; for (const c of cues) { const n = Math.max(1, Math.round((c[1] - c[0]) / (this.w.h > this.w.w ? 3 : 4.2))); for (let k = 0; k < n; k++) { const t = c[0] + (c[1] - c[0]) * k / n; if (t - cuts[cuts.length - 1] > 2.4 && dur - t > 1.8) cuts.push((Math.round(t * this.job.fps) - .5) / this.job.fps); } }
+    if (this.w.h > this.w.w) this.noLinger(cuts, dur, 3);
+    const turn = ['medium', 'close', 'low', 'wide']; let i = -1;
+    return cuts.map((t0, k) => { const cue = cues.findLast(c => c[0] <= t0 + .1), speaks = !!cue && this.quoted(cue[2]); i++; if (speaks && turn[i % 4] !== 'close') i = 1; return { t0, t1: cuts[k + 1] ?? dur, type: turn[i % 4], dirn: k % 2 ? -1 : 1 }; });     // his own words: his face
+  }
+  // is this sentence the one shown on screen as the person's own words?
+  quoted(sentence) { const words = s => new Set(s.toLowerCase().match(/[a-z]{4,}/g) || []), own = words(this.hero.text || ''); return [...words(sentence)].filter(w => own.has(w)).length > 1; }
+  // what the body does with the words: a nod as a sentence starts, one arm moving with it, lips only while the person's own words are spoken
+  act(t) {
+    const cues = this.hero.cues || [], k = cues.findLastIndex(c => t >= c[0] - .1), out = [0, 0, 0, 0]; if (k < 0) return out;
+    const [a, b, text] = cues[k], L = b - a, g = smooth((t - a + .1) / .4) * smooth((Math.min(b, a + 2.6) - t) / .5);
+    out[0] = this.quoted(text) ? smooth((t - a) / .15) * smooth((b - t) / .15) : 0;
+    out[1 + k % 2] = g * (.75 + .25 * Math.sin(t * 3)); out[3] = Math.sin(Math.PI * clamp((t - a) / Math.min(.7, L))) + .25 * Math.sin(t * 2.6) * g; return out;
+  }
   portrait(t, dur) {
-    const h = this.hero, e = smooth(t / dur), cam = this.w.camera, tall = this.w.h > this.w.w, g = this.height(h.x, h.z), a = .42 - .22 * e, d = (tall ? 4.6 : 4.1) - .9 * e, X = h.x + Math.sin(a) * d, Z = h.z + h.f * Math.cos(a) * d, aim = tall ? 0 : -h.f * .95;
-    cam.position.set(X, Math.max(g, this.height(X, Z)) + 1.62, Z); cam.fov = tall ? 40 : 34; cam.near = .3; cam.far = 9000; cam.lookAt(h.x + aim * 1, g + (tall ? 1.66 : 1.6), h.z); cam.updateProjectionMatrix(); cam.updateMatrixWorld();
-    this.w.focus = d; this.w.aperture = .05; const F = this.w.fill; F.color.setRGB(1, .93, .84); F.intensity = 2.0; F.position.set(X, g + 5, Z); F.target.position.set(h.x, g + 1.5, h.z); F.target.updateMatrixWorld(); this.w.shadowAround(h.x, 0, h.z - h.f * 14, 40);
+    const h = this.hero, cam = this.w.camera, tall = this.w.h > this.w.w, g = this.height(h.x, h.z), shots = h.shots ??= this.portraitPlan(h.cues || [], dur), s = shots.find(q => t < q.t1) || shots[shots.length - 1], e = smooth((t - s.t0) / (s.t1 - s.t0));
+    // how far away, how high the camera stands, what height it looks at, how far round to the side
+    const [d0, d1, up, at, side] = { medium: [4.6, 3.9, 1.62, 1.66, .34], close: [2.75, 2.4, 1.88, 1.86, .3], low: [4.1, 3.5, .62, 1.72, .62], wide: [8.2, 6.6, 2.5, 1.5, .5] }[s.type], d = lerp(d0, d1, e) * (tall ? 1 : .9), a = s.dirn * (side - .2 * e), X = h.x + Math.sin(a) * d, Z = h.z + h.f * Math.cos(a) * d, aim = tall ? 0 : -h.f * .23 * d;
+    cam.position.set(X, Math.max(g, this.height(X, Z)) + up, Z); cam.fov = tall ? 40 : 34; cam.near = .3; cam.far = 9000; cam.lookAt(h.x + aim * Math.cos(a), g + at, h.z - aim * h.f * Math.sin(a)); cam.updateProjectionMatrix(); cam.updateMatrixWorld();
+    this.w.focus = d; this.w.aperture = s.type === 'wide' ? .03 : .05; const F = this.w.fill; F.color.setRGB(1, .93, .84); F.intensity = 2.0; F.position.set(X, g + 5, Z); F.target.position.set(h.x, g + 1.5, h.z); F.target.updateMatrixWorld(); this.w.shadowAround(h.x, 0, h.z - h.f * 14, 40);
     return { shot: { type: 'hero-card', t0: 0, t1: dur, key: null }, k: e, wide: 0 };
   }
   // the spot a name should point at: the part of the unit nearest the middle of the picture
