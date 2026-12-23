@@ -1,0 +1,181 @@
+{
+ "_note": "Copy to config/accounts.json. 10 Instagram accounts, one per lane; YouTube on 3 lanes only, because ALL your channels share one Google project's upload quota (~6 uploads/day in total) until Google grants more. Add a YouTube channel to a lane later by adding an account with that lane. Log each YouTube channel in with: python -m clipper accounts --login yt_kai. Put each Instagram ID + token in .env under the names below.",
+ "limits": {
+  "yt_daily_units": 10000,
+  "yt_units_per_upload": 1600,
+  "yt_units_per_thumbnail": 50
+ },
+ "lanes": {
+  "_note": "One lane = one channel brand. A streamer may appear in ONE lane only (the app refuses overlaps). Every clip goes to the lane of its streamer, so no two channels ever post the same clip. Lanes with source other than 'stream' are planned, not built: keep them enabled: false.",
+  "speed": {
+   "streamers": [
+    "ishowspeed"
+   ]
+  },
+  "kai": {
+   "streamers": [
+    "kaicenat"
+   ]
+  },
+  "xqc": {
+   "streamers": [
+    "xqc"
+   ]
+  },
+  "adin": {
+   "streamers": [
+    "adinross"
+   ]
+  },
+  "n3on": {
+   "streamers": [
+    "n3on"
+   ]
+  },
+  "lacy": {
+   "streamers": [
+    "lacy"
+   ],
+   "_why": "swapped from CaseOh 28 Nov: Lacy GTA 6 pool $12.5K open, no CaseOh campaign found"
+  },
+  "duke_fanum": {
+   "streamers": [
+    "dukedennis",
+    "fanum"
+   ]
+  },
+  "sypherpk": {
+   "streamers": [
+    "sypherpk"
+   ],
+   "_why": "swapped from Jynxzi 28 Nov: SypherPK pays $2/1K up to $500 a clip, no Jynxzi campaign found"
+  },
+  "sketch": {
+   "streamers": [
+    "sketch"
+   ]
+  },
+  "gta_rp": {
+   "streamers": [
+    "summit1g",
+    "buddha",
+    "arthurtv"
+   ]
+  },
+  "reddit_stories": {
+   "source": "reddit_story",
+   "enabled": false
+  },
+  "horror_stories": {
+   "source": "horror_story",
+   "enabled": false
+  },
+  "confessions": {
+   "source": "confession",
+   "enabled": false
+  }
+ },
+ "accounts": [
+  {
+   "id": "ig_speed",
+   "platform": "instagram",
+   "lane": "speed",
+   "ig_user_id_env": "IG_USER_ID",
+   "token_env": "IG_ACCESS_TOKEN",
+   "max_per_day": 3
+  },
+  {
+   "id": "ig_kai",
+   "platform": "instagram",
+   "lane": "kai",
+   "ig_user_id_env": "IG_KAI_USER_ID",
+   "token_env": "IG_KAI_ACCESS_TOKEN",
+   "max_per_day": 3
+  },
+  {
+   "id": "ig_xqc",
+   "platform": "instagram",
+   "lane": "xqc",
+   "ig_user_id_env": "IG_XQC_USER_ID",
+   "token_env": "IG_XQC_ACCESS_TOKEN",
+   "max_per_day": 3
+  },
+  {
+   "id": "ig_adin",
+   "platform": "instagram",
+   "lane": "adin",
+   "ig_user_id_env": "IG_ADIN_USER_ID",
+   "token_env": "IG_ADIN_ACCESS_TOKEN",
+   "max_per_day": 3
+  },
+  {
+   "id": "ig_n3on",
+   "platform": "instagram",
+   "lane": "n3on",
+   "ig_user_id_env": "IG_N3ON_USER_ID",
+   "token_env": "IG_N3ON_ACCESS_TOKEN",
+   "max_per_day": 3
+  },
+  {
+   "id": "ig_lacy",
+   "platform": "instagram",
+   "lane": "lacy",
+   "ig_user_id_env": "IG_LACY_USER_ID",
+   "token_env": "IG_LACY_ACCESS_TOKEN",
+   "max_per_day": 3
+  },
+  {
+   "id": "ig_duke_fanum",
+   "platform": "instagram",
+   "lane": "duke_fanum",
+   "ig_user_id_env": "IG_DUKE_FANUM_USER_ID",
+   "token_env": "IG_DUKE_FANUM_ACCESS_TOKEN",
+   "max_per_day": 3
+  },
+  {
+   "id": "ig_sypherpk",
+   "platform": "instagram",
+   "lane": "sypherpk",
+   "ig_user_id_env": "IG_SYPHERPK_USER_ID",
+   "token_env": "IG_SYPHERPK_ACCESS_TOKEN",
+   "max_per_day": 3
+  },
+  {
+   "id": "ig_sketch",
+   "platform": "instagram",
+   "lane": "sketch",
+   "ig_user_id_env": "IG_SKETCH_USER_ID",
+   "token_env": "IG_SKETCH_ACCESS_TOKEN",
+   "max_per_day": 3
+  },
+  {
+   "id": "ig_gta_rp",
+   "platform": "instagram",
+   "lane": "gta_rp",
+   "ig_user_id_env": "IG_GTA_RP_USER_ID",
+   "token_env": "IG_GTA_RP_ACCESS_TOKEN",
+   "max_per_day": 3
+  },
+  {
+   "id": "yt_speed",
+   "platform": "youtube",
+   "lane": "speed",
+   "token": "data/youtube_token.json",
+   "max_per_day": 2
+  },
+  {
+   "id": "yt_kai",
+   "platform": "youtube",
+   "lane": "kai",
+   "token": "data/youtube_token_kai.json",
+   "max_per_day": 2
+  },
+  {
+   "id": "yt_xqc",
+   "platform": "youtube",
+   "lane": "xqc",
+   "token": "data/youtube_token_xqc.json",
+   "max_per_day": 2
+  }
+ ]
+}

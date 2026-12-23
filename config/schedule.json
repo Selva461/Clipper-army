@@ -1,0 +1,17 @@
+{
+  "_why": "Avles 2 Dec 06:47 IST 'Post them all now': Instagram posts any time of day, up to 20/day, panel clock ~10 min apart. Was 23:00-02:00. Delete this file to go back to the defaults (5 a night, 23:00-01:00, 30 min apart).",
+  "volume": {
+    "gap_h": {
+      "youtube": 5,
+      "instagram": 0.02
+    },
+    "per_day": {
+      "youtube": 10,
+      "instagram": 20
+    }
+  },
+  "instagram_window": [
+    "00:00",
+    "23:59"
+  ]
+}

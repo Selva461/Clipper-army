@@ -1,0 +1,39 @@
+{
+  "schema": "edl/1",
+  "platform": "tiktok",
+  "segments": [
+    {
+      "src_in": "03:28:08.0",
+      "src_out": null
+    }
+  ],
+  "beats": [
+    {
+      "t": "03:28:11.5",
+      "role": "stakes",
+      "label": "98% save highlighted"
+    },
+    {
+      "t": "03:28:13.5",
+      "role": "tension",
+      "label": "overwrite warning framed for phone",
+      "edit": [
+        "crop",
+        "zoom"
+      ]
+    },
+    {
+      "t": "03:28:17.0",
+      "role": "payoff",
+      "label": "two 57% slots, 98% gone"
+    },
+    {
+      "t": "03:28:21.5",
+      "role": "reaction",
+      "label": "Speed turns to neighbor / reaction"
+    }
+  ],
+  "source": {
+    "streamer": "IShowSpeed"
+  }
+}

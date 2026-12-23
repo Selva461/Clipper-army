@@ -1,0 +1,6 @@
+{
+  "_note": "Output presets per platform on a 1080x1920 canvas. Safe zones = areas the app UI covers (top bar, right-side buttons, bottom caption). They are APPROXIMATE and change with app versions/devices: render once with --debug-safezone and compare with a real screenshot before trusting them. max_s limits: YouTube Shorts allow up to 3 min; keep highlights far shorter anyway.",
+  "youtube": {"label": "YouTube Shorts", "top": 190, "bottom": 400, "left": 60, "right": 150, "caption_y": 1150, "hook_y": 330, "max_s": 180},
+  "instagram": {"label": "Instagram Reels", "top": 220, "bottom": 430, "left": 60, "right": 150, "caption_y": 1120, "hook_y": 360, "max_s": 180},
+  "tiktok": {"label": "TikTok", "top": 160, "bottom": 480, "left": 60, "right": 170, "caption_y": 1160, "hook_y": 300, "max_s": 600}
+}

@@ -1,0 +1,342 @@
+"""ONE CLICK a day: `python -m clipper today` does everything that is due, and catches up when the laptop
+was off.
+
+  python -m clipper today              make today's clips per lane (if not made), post every slot that is
+                                       due, run the weekly reviews that are due, print campaign links to submit
+  python -m clipper today --dry-run    show what it WOULD do, change nothing
+  python -m clipper today --show       print the timetable (IST) and save reports/timetable.md
+  python -m clipper today --install    Windows: one task that runs `today` every 30 min + at logon, and
+                                       runs a missed run as soon as the laptop is on (StartWhenAvailable)
+
+config/schedule.json (copy config/schedule.example.json; without it the defaults below are used). Times are
+the laptop's local time (IST). The US evening (7-11 PM Eastern) is 5:30-9:30 AM IST, so posts go out then.
+
+Catch-up rules (laptop is mostly off):
+  * clips: made on the first run of the day, whatever the hour.
+  * posts: every slot whose time has passed counts as due. Each run posts at most `max_posts_per_run` per
+    account, so a late start spreads the backlog over the next runs instead of dumping 3 posts at once.
+    late_posts "hold" = after the window closes, missed slots wait for tomorrow's window instead.
+  * lessons (weekly) and the campaign report (twice weekly) run on their day, or on the first day after it
+    if the laptop was off that day.
+Approve mode still applies: with it on (control panel), only clips you approved get posted.
+"""
+from __future__ import annotations
+
+import csv
+import os
+import subprocess
+import sys
+from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
+
+from .common import CONFIG_DIR, DATA_DIR, ROOT, ClipperError, read_json, write_json, write_text
+
+STATE = DATA_DIR / "schedule_state.json"
+DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
+DEFAULT = {
+    "clips_per_lane": 2,
+    "window": ["04:30", "09:30"],
+    "slots": {"instagram": ["05:30", "08:00"], "youtube": ["06:00", "08:30"]},
+    "stagger_min": 6,
+    "late_posts": "post",
+    "max_posts_per_run": 1,
+    "privacy": "public",
+    "lessons_day": "Sun",
+    "report_days": ["Mon", "Thu"],
+    "pitch": {"streamer": "", "start": "", "free_days": 21},
+}
+
+# 2-3 weeks of free clips, then the pitch (playbook: retainers come from mid-size streamers, not the giants)
+PITCH = [
+    (1, "Pick ONE mid-size streamer (5k-50k live viewers, no clipper team, clips not flooding Shorts). Add them as a lane."),
+    (2, "Post 2 clips a day of them on that lane. Credit them in caption line 1. No pitch yet."),
+    (7, "Week 1 numbers: views per clip, best clip, follows. Screenshot your best clip's analytics."),
+    (10, "Engage: reply to their posts / Discord as a fan. Tag them on your best clip."),
+    (14, "Week 2 numbers. If 3+ clips beat 10k views, you have proof. If not, swap streamer and restart day 1."),
+    (17, "Write the pitch: Proof (your 3 best clips + total views), Promise (X clips a week on your pages), Plan (price)."),
+    (19, "Send the pitch (DM + email from their channel's About). Offer: 1 week free on their own channel, then a monthly fee."),
+    (21, "Follow up once. Yes = client #1. No = ask what would change their mind, keep clipping, next streamer."),
+]
+
+
+def cfg() -> dict:
+    f = CONFIG_DIR / "schedule.json"
+    out = {**DEFAULT}
+    if f.exists():
+        out.update({k: v for k, v in read_json(f).items() if not k.startswith("_")})
+    return out
+
+
+def _state() -> dict:
+    try:
+        return read_json(STATE)
+    except (OSError, ValueError):
+        return {}
+
+
+def _hm(s: str) -> tuple[int, int]:
+    h, m = s.split(":")
+    return int(h), int(m)
+
+
+def _at(day: date, hm: str, plus_min: int = 0) -> datetime:
+    h, m = _hm(hm)
+    return datetime(day.year, day.month, day.day, h, m) + timedelta(minutes=plus_min)
+
+
+def _lanes_with_accounts():
+    from .accounts import lane_of, lanes, load
+    accs = load()
+    lns = {k: v for k, v in lanes().items() if v.get("enabled", True) and v.get("streamers")
+           and any(lane_of(a) == k for a in accs)}
+    return accs, lns
+
+
+def slots_for(acc: dict, lane_idx: int, c: dict, day: date) -> list[datetime]:
+    """This account's post times today. Lanes are staggered a few minutes apart so 10 accounts don't hit the
+    API in the same minute; an account can set its own "slots": ["05:45", ...]."""
+    times = acc.get("slots") or c["slots"].get(acc["platform"]) or []
+    off = 0 if acc.get("slots") else lane_idx * int(c.get("stagger_min", 0))
+    return [_at(day, t, off) for t in times]
+
+
+def due_posts(acc: dict, lane_idx: int, c: dict, now: datetime, posted_today: int) -> int:
+    win_end = _at(now.date(), c["window"][1])
+    sl = slots_for(acc, lane_idx, c, now.date())
+    if c.get("late_posts") == "hold" and now > win_end:
+        sl = [s for s in sl if s > win_end]  # missed window slots wait for tomorrow
+    due = sum(1 for s in sl if s <= now) - posted_today
+    return max(0, min(due, int(c.get("max_posts_per_run", 1))))
+
+
+def weekly_due(last: str | None, today: date, days: list[str], every: int) -> bool:
+    """Due on one of `days`, or on the first day the laptop is on after a missed one."""
+    if not last:
+        return today.strftime("%a") in days
+    gap = (today - date.fromisoformat(last)).days
+    if gap <= 0:
+        return False
+    return (today.strftime("%a") in days and gap >= min(every, 3)) or gap > every
+
+
+def pitch_today(c: dict, today: date) -> str | None:
+    p = c.get("pitch") or {}
+    if not p.get("streamer") or not p.get("start"):
+        return None
+    n = (today - date.fromisoformat(p["start"])).days + 1
+    if n < 1 or n > int(p.get("free_days", 21)):
+        return None
+    step = [t for d, t in PITCH if d <= n][-1]
+    return f"pitch plan for {p['streamer']}, day {n}/{p.get('free_days', 21)}: {step}"
+
+
+def pending_submits(hours: float = 24) -> list[str]:
+    from .campaigns import for_streamer
+    now, out = datetime.now(timezone.utc), []
+    for qf in sorted((ROOT / "posts").glob("*/queue.csv"), reverse=True)[:6]:
+        for r in csv.DictReader(qf.open(encoding="utf-8")):
+            if r.get("status") != "published" or r.get("submitted"):
+                continue
+            try:
+                post = read_json(Path(r["folder"]) / "post.json")
+                age = (now - datetime.fromisoformat(r["posted_at"])).total_seconds() / 3600
+            except (OSError, ValueError, KeyError):
+                continue
+            camp = for_streamer(post.get("streamer"), manual=True)
+            if camp and age <= hours:
+                late = "  LATE (>30 min)" if age > 0.5 else ""
+                out.append(f"[{camp['name']}] {r.get('posted_url')}  -> {camp.get('where', 'campaign page')}{late}")
+    return out
+
+
+# --------------------------------------------------------------------------------------------- run
+def today(dry: bool = False, now: datetime | None = None) -> dict:
+    from .accounts import _quota, for_platform, lane_of
+    c, st = cfg(), _state()
+    now = now or datetime.now()
+    d = now.date().isoformat()
+    did = {"made": [], "posted": [], "weekly": [], "submit": [], "pitch": None}
+    accs, lns = _lanes_with_accounts()
+    order = list(lns)
+
+    # 1) make today's clips, lane by lane (each lane only from its own streamers)
+    if (st.get("made") or {}).get(d):
+        print(f"  clips for {d}: already made")
+    else:
+        from .daily import run_daily
+        for name, ln in (lns.items() if lns else [("all", {})]):
+            n = int(ln.get("clips_per_day") or c["clips_per_lane"])
+            print(f"\n=== make {d} lane {name}: {n} clip(s)")
+            if dry:
+                did["made"].append(name)
+                continue
+            try:
+                run_daily(day=f"{d}-{name}" if lns else d, clips=n,
+                          streamers_only=list(ln["streamers"]) if lns else None)
+                did["made"].append(name)
+            except ClipperError as e:  # one lane failing never stops the other nine
+                print(f"  lane {name}: FAILED ({e}) - the other lanes carry on")
+        if not dry:
+            st.setdefault("made", {})[d] = True
+            st["made"] = dict(sorted(st["made"].items())[-14:])
+            write_json(STATE, st)
+
+    # 2) post every slot that is due (catch-up, max N per account per run)
+    from .autopost import _run_account
+    q = _quota()
+    for acc in accs:
+        li = order.index(lane_of(acc)) if lane_of(acc) in order else 0
+        n = due_posts(acc, li, c, now, q["posts"].get(acc["id"], 0))
+        first = for_platform(acc["platform"])[0]["id"] == acc["id"]
+        for _ in range(n):
+            _run_account(acc, not dry, c["privacy"], None, first)
+            did["posted"].append(acc["id"])
+
+    # 3) weekly reviews (Hormozi: weekly top-12 vs bottom-12; Propaganda: twice-weekly report)
+    import argparse
+    if weekly_due(st.get("lessons"), now.date(), [c["lessons_day"]], 7):
+        did["weekly"].append("lessons")
+        if not dry:
+            from . import lessons
+            try:
+                lessons.run(argparse.Namespace())
+            except (ClipperError, OSError) as e:
+                print(f"  lessons: skipped ({e})")
+            st["lessons"] = d
+    if weekly_due(st.get("report"), now.date(), c["report_days"], 4):
+        did["weekly"].append("report")
+        if not dry:
+            from .campaigns import run_report
+            try:
+                run_report(argparse.Namespace(days=7))
+            except (ClipperError, OSError) as e:
+                print(f"  report: skipped ({e})")
+            st["report"] = d
+    if not dry:
+        write_json(STATE, st)
+
+    # 4) money: links to submit (campaigns pay only for submitted links, ~30 min window)
+    did["submit"] = pending_submits()
+    did["pitch"] = pitch_today(c, now.date())
+    print("\n  SUBMIT NOW:" if did["submit"] else "\n  nothing to submit to campaigns")
+    for s in did["submit"]:
+        print("   - " + s)
+    if did["pitch"]:
+        print("\n  TODAY " + did["pitch"])
+    nxt = next_slot(c, accs, order, now)
+    if nxt:
+        print(f"\n  next post slot: {nxt:%H:%M} ({'today' if nxt.date() == now.date() else 'tomorrow'})")
+    return did
+
+
+def next_slot(c: dict, accs: list[dict], order: list[str], now: datetime) -> datetime | None:
+    from .accounts import lane_of
+    cands = []
+    for day in (now.date(), now.date() + timedelta(days=1)):
+        for a in accs:
+            li = order.index(lane_of(a)) if lane_of(a) in order else 0
+            cands += [s for s in slots_for(a, li, c, day) if s > now]
+    return min(cands) if cands else None
+
+
+# ------------------------------------------------------------------------------------- timetable
+def table(c: dict | None = None) -> str:
+    c = c or cfg()
+    accs, lns = _lanes_with_accounts()
+    from .accounts import lane_of
+    order = list(lns)
+    try:
+        from .campaigns import load as camps
+        cl = camps() or read_json(CONFIG_DIR / "campaigns.example.json")["campaigns"]
+    except Exception:
+        cl = []
+    d = date.today()
+    L = ["# Clipper Army timetable (IST, laptop time)", "",
+         f"Posting window {c['window'][0]}-{c['window'][1]} IST = US evening (7-11 PM Eastern). "
+         f"{c['clips_per_lane']} clips per lane per day.", "",
+         "## Daily", "",
+         "| IST | what | command |", "|---|---|---|",
+         "| first time the laptop is on | make today's clips, every lane (about 5-10 min per clip) | `today` (automatic) |",
+         f"| {c['window'][0]}-{c['window'][1]} | posts go out per lane (table below) | `today` every 30 min (automatic) |",
+         "| within 30 min of each post | submit campaign links (printed as SUBMIT NOW) | you, on the campaign page |",
+         "| any time, 10 min | approve / skip the day's clips in the control panel (approve mode, week 1) | START_HERE.bat |", "",
+         "## Weekly", "",
+         f"| day | what |", "|---|---|",
+         f"| {c['lessons_day']} | lessons: top 12 vs bottom 12, EXPAND / NARROW / HOLD, winners to re-run (`lessons`) |",
+         f"| {', '.join(c['report_days'])} | campaign report: views, money, weakest format to replace (`report`) |",
+         "| Sun | check campaign pages: closed ones out of config/campaigns.json, new paying ones in; swap a dead lane |", "",
+         "## Post slots per account", "", "| lane | account | slots (IST) | campaign |", "|---|---|---|---|"]
+    for a in accs:
+        ln = lane_of(a)
+        li = order.index(ln) if ln in order else 0
+        sts = (lns.get(ln) or {}).get("streamers") or a.get("streamers") or []
+        camp = next((x["name"] for x in cl if set(x.get("streamers") or []) & set(sts)), "-")
+        L.append(f"| {ln} | {a['id']} | {', '.join(f'{s:%H:%M}' for s in slots_for(a, li, c, d))} | {camp} |")
+    L += ["", "## Pitch plan (one mid-size streamer, free clips first)", "", "| day | do |", "|---|---|",
+          *[f"| {n} | {t} |" for n, t in PITCH]]
+    return "\n".join(L) + "\n"
+
+
+# --------------------------------------------------------------------------------------- install
+TASK = "ClipperArmyToday"
+
+
+def task_xml(bat: Path, start: datetime) -> str:
+    """Every 30 min all day + 2 min after logon. StartWhenAvailable = a run missed while the laptop was off
+    starts as soon as it is on. Never wakes the laptop; runs on battery too."""
+    s = start.strftime("%Y-%m-%dT00:05:00")
+    return f"""<?xml version="1.0" encoding="UTF-16"?>
+<Task version="1.2" xmlns="http://schemas.microsoft.com/windows/2004/02/mit/task">
+  <RegistrationInfo><Description>Clipper Army: make clips, post due slots, weekly reviews (python -m clipper today)</Description></RegistrationInfo>
+  <Triggers>
+    <CalendarTrigger><StartBoundary>{s}</StartBoundary><Enabled>true</Enabled>
+      <Repetition><Interval>PT30M</Interval><Duration>P1D</Duration><StopAtDurationEnd>false</StopAtDurationEnd></Repetition>
+      <ScheduleByDay><DaysInterval>1</DaysInterval></ScheduleByDay></CalendarTrigger>
+    <LogonTrigger><Enabled>true</Enabled><Delay>PT2M</Delay></LogonTrigger>
+  </Triggers>
+  <Settings>
+    <MultipleInstancesPolicy>IgnoreNew</MultipleInstancesPolicy>
+    <DisallowStartIfOnBatteries>false</DisallowStartIfOnBatteries>
+    <StopIfGoingOnBatteries>false</StopIfGoingOnBatteries>
+    <StartWhenAvailable>true</StartWhenAvailable>
+    <RunOnlyIfNetworkAvailable>true</RunOnlyIfNetworkAvailable>
+    <WakeToRun>false</WakeToRun>
+    <ExecutionTimeLimit>PT6H</ExecutionTimeLimit>
+    <Enabled>true</Enabled>
+  </Settings>
+  <Actions Context="Author"><Exec><Command>"{bat}"</Command></Exec></Actions>
+</Task>
+"""
+
+
+def install() -> None:
+    if os.name != "nt":
+        raise ClipperError("--install uses Windows Task Scheduler; on Mac/Linux add: */30 * * * * python -m clipper today")
+    logs = DATA_DIR / "logs"
+    logs.mkdir(parents=True, exist_ok=True)
+    bat = ROOT / "run_today.bat"
+    bat.write_text(f'@echo off\ncd /d "{ROOT}"\n"{sys.executable}" -m clipper today >> "{logs / "today.log"}" 2>&1\n',
+                   encoding="utf-8")
+    xml = DATA_DIR / "task_today.xml"
+    xml.write_text(task_xml(bat, datetime.now()), encoding="utf-16")
+    subprocess.run(["schtasks", "/Create", "/XML", str(xml), "/TN", TASK, "/F"], check=True)
+    print(f"  installed {TASK}: every 30 min + at logon, catches up after the laptop was off.")
+    print("  Old per-platform autopost tasks can go: schtasks /Delete /TN ClipperArmy_youtube_1 /F (etc.)")
+    print(f"  log: {logs / 'today.log'}   remove: schtasks /Delete /TN {TASK} /F")
+
+
+def add_args(p) -> None:
+    p.add_argument("--dry-run", action="store_true", help="show what is due, change nothing")
+    p.add_argument("--show", action="store_true", help="print the timetable (IST), save reports/timetable.md")
+    p.add_argument("--install", action="store_true", help="Windows: run `today` every 30 min + at logon, with catch-up")
+
+
+def run(args):
+    if args.install:
+        return install()
+    if args.show:
+        t = table()
+        out = write_text(ROOT / "reports" / "timetable.md", t)
+        print(t + f"\n  saved {out}")
+        return t
+    return today(dry=args.dry_run)

@@ -1,0 +1,13 @@
+{
+  "_note": "Whisper spelling fixes, applied to every transcript (also cached ones). Lower-case key -> what to show. Add names it keeps getting wrong.",
+  "chad": "chat",
+  "ishow speed": "IShowSpeed",
+  "i show speed": "IShowSpeed",
+  "kai sennat": "Kai Cenat",
+  "kai cenet": "Kai Cenat",
+  "kai senat": "Kai Cenat",
+  "x q c": "xQc",
+  "exqc": "xQc",
+  "gta six": "GTA 6",
+  "gta vi": "GTA 6"
+}
