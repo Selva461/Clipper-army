@@ -260,8 +260,10 @@ def build(name, text):
             vis, words = None, []
             if s == "#":
                 break
-            title, hook, short = (_parts(s[1:], 1, line) + ["", ""])[:3]
-            chapters.append(dict(scenes=[], hook=hook, title=short))
+            title, hook, short, ask = (_parts(s[1:], 1, line) + ["", "", ""])[:4]
+            if ask and "?" not in ask:
+                raise Mistake(f"the last part of a chapter line is the question its Short opens with: {ask!r}")
+            chapters.append(dict(scenes=[], hook=hook, title=short, ask=ask))
             if len(chapters) > 1:                               # the first one is the opening and has no title card
                 segments.append((("chapter", f"Chapter {len(chapters) - 1}: {title}"), ""))
         elif s.startswith("["):
@@ -307,7 +309,7 @@ def build(name, text):
         if any(n >= len(segments) or segments[n][0][0] == "chapter" for n in brief[1]):
             raise Mistake(f"brief: names a scene that is not there or is a title card: {picks}")
     ep = types.SimpleNamespace(TITLE=head["title"], COLD_OPEN=head["opening"], BLURB=head["about"].replace("\n", "\n\n"), SOURCES=head["source"], TAGS=head["tags"], PLACES=places, REGIONS={},
-                               MAP_LABELS=[], SEGMENTS=segments, SHORTS=[], LONG=head.get("long", "yes") != "no", BRIEF=brief, THUMB=dict(lines=[(t.strip(), n, c) for t, n, c in zip(head["thumb"].split("/"), (120, 120, 84), ((245, 236, 210), (245, 236, 210), (220, 50, 40)))]),
+                               MAP_LABELS=[], SEGMENTS=segments, SHORTS=[], LONG=head.get("long", "yes") != "no", BRIEF=brief, ASKS={f"{name}_part{i}": c["ask"] for i, c in enumerate(chapters) if c["title"] and c["ask"]}, THUMB=dict(lines=[(t.strip(), n, c) for t, n, c in zip(head["thumb"].split("/"), (120, 120, 84), ((245, 236, 210), (245, 236, 210), (220, 50, 40)))]),
                                BATTLE=dict(phases=phases, labels=labels, colors={}, big=(), crescent=False, river=None))
     thumb = next((i for i, (v, _) in enumerate(segments) if v == ("battle", moment)), None)
     if thumb is None:

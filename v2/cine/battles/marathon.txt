@@ -32,7 +32,7 @@ phase win haze: pl flees; pr flees
 phase close haze: left right-of best 95x200; right left-of best 95x200
 phase ships dusk: best falls 25; best back 130; mid meets best; left meets best 250x70; right meets best 250x70; left right 340; right left 340
 
-# Opening | An army that ran at a giant | They Ran Straight at a Giant Army
+# Opening | An army that ran at a giant | They Ran Straight at a Giant Army | Why would a small army run straight at a giant one?
 [battle stand]
 {TWO ARMIES, ONE BEACH} Two armies are standing near a beach. Orange is Persia, the biggest empire in the world. Blue is Greece, and there are far fewer of them.
 {NOBODY EXPECTED THIS} Then the small army does something so strange that the big army thinks they have gone crazy.
@@ -43,14 +43,14 @@ This is Miltiades. He is one of the Greek generals. {HE KNOWS THE ENEMY} The oth
 [hero datis stand]
 And this is Datis. He leads the Persians. {HE ALREADY BURNED ONE CITY} He has already burned one Greek city this year. Athens is next.
 
-# The run nobody talks about | The real Marathon run | The Real Marathon Runner Did Not Run to Athens
+# The run nobody talks about | The real Marathon run | The Real Marathon Runner Did Not Run to Athens | Did the first marathon runner really run to Athens? The oldest story says something else. It is four ninety, before Christ. Persia has landed at Marathon.
 [map 23.2 37.7 330: route Athens > 23.0,37.95 > 22.75,37.6 > Sparta blue; mark Athens | Athens | blue; mark Sparta | Sparta | red | l; swords Marathon | Marathon]
 {ATHENS NEEDS HELP} Before the battle, Athens needs help, and fast. So they send a runner to Sparta, the best fighters in Greece. {HE GETS THERE THE NEXT DAY} A writer called Herodotus says he got there the very next day. That is more than two hundred kilometres, on foot.
 And what does Sparta say? {SPARTA SAYS: NOT YET} We will come, but not yet. We have to wait for the full moon. It is our law. So Athens is on its own, with only its friends from Plataea.
 [map 23.85 38.05 120: mark Athens | Athens | blue; pulse Marathon; swords Marathon | Marathon]
 {THE FAMOUS RUN IS A LEGEND} You may have heard about another runner, who ran from Marathon to Athens, said we won, and died. That is a great story. But Herodotus never mentions it. It was written down hundreds of years later. The race we run today is named after the legend.
 
-# The trick in the middle | He made his own middle weak | Why the Greeks Made Their Own Army Weak
+# The trick in the middle | He made his own middle weak | Why the Greeks Made Their Own Army Weak | Why would a general make his own army weak on purpose? This is Marathon. Greece, in blue, against Persia, the biggest empire in the world.
 [battle stand]
 {^THE BLUE LINE IS TOO SHORT} Now look from above. The Persian line is long. If the Greek line is shorter, the enemy can walk around the end of it. So what do they do?
 {THIN IN THE MIDDLE} They stretch. They make the middle very thin, only a few men deep. {^STRONG ON THE SIDES} And they keep the two sides thick and strong. Remember that, because it wins the battle.
@@ -58,7 +58,7 @@ And what does Sparta say? {SPARTA SAYS: NOT YET} We will come, but not yet. We h
 {NOW THEY RUN} Then the signal comes, and the Greeks run. Herodotus says the enemy was almost a mile away. The Persians look at them and think they are mad. No horses. No archers. Just men, running.
 And then they crash into the Persian line, all together.
 
-# The trap closes | Losing in the middle, winning the war | They Lost the Middle and Won the Battle
+# The trap closes | Losing in the middle, winning the war | They Lost the Middle and Won the Battle | How can you lose the middle, and still win the battle? This is Marathon. Greece, in blue, has fewer men, and a very thin middle.
 [battle bend]
 {THE MIDDLE BREAKS} It does not start well. Persia's best soldiers stand in the middle, and they break right through the thin Greek middle, and chase it back. If you were Miltiades, would you be scared now?
 [battle win]

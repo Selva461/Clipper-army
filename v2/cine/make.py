@@ -124,6 +124,8 @@ def make_brief(ep_name, episode, quality):
 def make_short(ep_name, episode, short, quality):
     job = render.make_job(ep_name, quality, frame_size(1080, 1920, quality), short["name"])
     files = render.render(job, render.BUILD / ep_name / short["name"])
+    episode, scenes = render.asked(ep_name, episode, short["name"])
+    short = {**short, "scenes": scenes}
     meta = dict(title=short["title"], description=short_text(episode, short), hook=short["hook"], kind="battle", format="film3d", episode=ep_name)
     finish(files, job, episode, WORK / "emperors" / f"film_{short['name']}", meta)
 

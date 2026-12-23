@@ -209,6 +209,29 @@ def test_a_wagon_ring_spares_every_battle_without_one(monkeypatch, tmp_path):
         assert render.render(job, tmp_path) == [tmp_path / "scene_00.mp4"]
 
 
+@pytest.mark.parametrize("name", library.names())
+def test_every_short_opens_with_its_own_question(name):
+    """Only the Short changes: the long film and the short version keep their words, pictures and timing."""
+    e = ep(name)
+    shorts = render.shorts_of(name, e)
+    assert len(e.ASKS) == len(shorts) == len(set(e.ASKS.values()))
+    before = json.dumps(render.make_job(name))
+    for s in shorts:
+        ask, first = e.ASKS[s["name"]], s["scenes"][0]
+        job, (own, scenes) = render.make_job(name, size=(1080, 1920), short=s["name"]), render.asked(name, e, s["name"])
+        said = [own.SEGMENTS[i][1] for i in scenes]
+        assert voice.sentences(ask)[0].endswith("?") and len(voice.sentences(ask)[0].split()) <= 20
+        assert " ".join(said) == " ".join([ask] + [e.SEGMENTS[i][1] for i in s["scenes"]])
+        assert [x["index"] for x in job["scenes"]] == scenes and job["scenes"][0]["kind"] in ("battle", "hero", "quote") and job["scenes"][0]["hook"]
+        assert [c[2] for x in job["scenes"] for c in x["cues"]] == [c[2] for t in said for c in voice.spans(t)]
+        assert make.short_text(own, {**s, "scenes": scenes}).startswith(ask)
+        if e.SEGMENTS[first][0][0] != "map":                       # the big words wait until the question has been asked
+            assert [n for n, _ in own.BEATS[first]] == [n + len(voice.sentences(ask)) for n, _ in e.BEATS[first]] and own.BEATS[first + 1:] == e.BEATS[first + 1:]
+        else:
+            assert not job["scenes"][0]["beats"] and own.SEGMENTS[:-1] == e.SEGMENTS
+    assert json.dumps(render.make_job(name)) == before
+
+
 def test_men_who_are_not_there_yet_leave_no_bodies_behind():
     text = (library.BATTLES / "marathon.txt").read_text(encoding="utf-8").replace("phase stand dawn: mid back 60", "phase stand dawn: best gone; mid back 60", 1)
     a, b, *_ = library.build("x", text)[0].BATTLE["phases"]["stand"]

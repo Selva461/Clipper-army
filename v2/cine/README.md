@@ -50,7 +50,9 @@ that names the wrong line if there is a mistake.
 - **What happens:** `phase name mood: order; order`. Moods: dawn, day, haze, dusk, storm (grey, with rain). Orders: `a meets b`, `a behind b`, `a left-of b`, `a right-of b`,
   `a forward 90`, `a back 90`, `a left 90`, `a right 90`, `a enters`, `a flees`, `a falls 40` (40 of 100 stay), `a gone` (not there in this phase), `a home`, `a becomes 300x60`.
   `a+b` moves both. Each phase starts where the last one ended, or `phase x day from y`.
-- **Story:** `# Chapter | hook | Short title` starts a chapter; the first is the opening. Every chapter with a hook becomes a Short (15 to 180 s).
+- **Story:** `# Chapter | hook | Short title | Question?` starts a chapter; the first is the opening. Every chapter with a hook becomes a Short (15 to 180 s).
+  The voice opens the Short (not the long film) with the question: something odd that somebody famous did, in words a child knows. After it, one sentence can say
+  when and where we are, because nobody has seen the chapter before.
   Scenes: `[battle phase]`, `[hero name phase]`, `[quote name | words | source]`, `[map lon lat km: mark Place | Label | blue; route A > B red; swords Place; pulse Place]`.
   `{BIG WORDS}` appear on screen with the sentence after them, `{^BIG WORDS}` also show that moment from above.
 - `long: no` makes Shorts only.

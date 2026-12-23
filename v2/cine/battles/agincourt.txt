@@ -46,21 +46,21 @@ phase axes haze: al left-of k1 170x90; ar right-of k1 170x90; k1 falls 25; k2 fa
 phase line3 dusk: k1 gone; k2 back 120; k2 falls 25; k3 forward 40
 phase after dusk: k2 gone; k3 flees; al home; ar home
 
-# Opening | They should have lost | They Were Sick and Starving, and They Still Won
+# Opening | They should have lost | They Were Sick and Starving, and They Still Won | How does a sick and hungry army beat the best knights in Europe?
 [battle arrows]
 {THEY SHOULD LOSE} The army in red is sick. It is hungry. It has walked four hundred kilometres in the rain. In front of it, in blue, stand the knights of France, the best fighters in Europe.
 {TWO HOURS LATER} A few hours from now, one of these armies will be destroyed. And it is not the red one.
 [battle mud]
 {THE REAL WINNER} People will say it was the king. People will say it was the arrows. But the first thing that beat the knights of France was a field, full of mud.
 
-# A king with a plan | A young king starts a war | The Young King Who Wanted the Crown of France
+# A king with a plan | A young king starts a war | The Young King Who Wanted the Crown of France | Why did a young king of England want to be king of France too?
 [hero henry closer]
 This is Henry the Fifth, king of England. He is twenty nine years old. {HE WANTS FRANCE} He says that he should be king of France too, because of his family. France says no.
 {WHY NOW?} And he has picked a good time. The king of France is ill, in his mind. Some days he does not know his own name. And the great lords of France are too busy fighting each other.
 [map 1.6 50.4 460: route London > Harfleur red; mark London | London | red; mark Paris | Paris | blue; swords Harfleur | Harfleur]
 {FIVE WEEKS FOR ONE TOWN} In August fourteen fifteen, he sails over with about twelve thousand men, and he takes one town. Harfleur. But it takes five weeks. And something worse than the French is waiting in the camp. A sickness of the stomach. Many men die. Many more are sent home.
 
-# The long way home | He walked straight into a trap | A Simple Walk Home That Turned Into a Trap
+# The long way home | He walked straight into a trap | A Simple Walk Home That Turned Into a Trap | How can a simple walk home turn into a trap? King Henry of England has just taken a French town. But half of his plan is gone, because his men are sick.
 [map 1.7 50.3 300: mark Harfleur | Harfleur | red | l; mark Calais | Calais | red; route Harfleur > 1.55,50.12 > 2.3,49.92 > River crossing > Agincourt red; mark River crossing | They cross here | red; swords Agincourt | Agincourt]
 {GO HOME?} So what now? Everyone tells him, take the ships, go home. But Henry wants to show that he is not afraid. He will walk to Calais, an English town by the sea. It should take eight days.
 {THE RIVER IS GUARDED} But there is a river in the way, and every place where you can cross has French soldiers on the other side. So he walks along the river, the wrong way, deeper and deeper into France, looking for a gap.
@@ -68,20 +68,20 @@ This is Henry the Fifth, king of England. He is twenty nine years old. {HE WANTS
 [hero albret wait]
 {THE MAN IN THE WAY} This is Charles d'Albret. He leads the army of France. {HE WANTS TO WAIT} He knows the English are hungry. And he is not sure that a big fight is a good idea. But around him there are dukes and lords, and every one of them wants to be in the front row.
 
-# The night before | The quietest night of the war | The King Said: One Word and You Lose an Ear
+# The night before | The quietest night of the war | The King Said: One Word and You Lose an Ear | Why could you lose an ear for one single word? This is Agincourt, fourteen fifteen. A small English army, and a big French one.
 [battle wait]
 {NOT ONE SOUND} It is the night before the battle. It is raining. Henry gives an order. Nobody makes a sound. If a rich man talks, he loses his horse. If a poor man talks, he loses an ear.
 {IS ANYBODY THERE?} It gets so quiet that the French wonder if the English have run away. Over there, they are shouting for their servants, and walking their horses up and down. And that turns the soft field into soup.
 [hero henry wait]
 {WE NEED MORE MEN} That night, one of Henry's knights says, I wish we had ten thousand more archers. Henry tells him, you are a fool. {THESE ARE ENOUGH} I would not take one more man. These are the people God gave me. We know this from a priest, who was there with them.
 
-# How many? | How many were they really? | Were They Really Outnumbered Ten to One?
+# How many? | How many were they really? | Were They Really Outnumbered Ten to One? | Were the English at Agincourt really outnumbered ten to one?
 [battle wait]
 {HOW MANY WERE THERE?} So how many were there? This is where people still argue. The priest says the English had six thousand men, and the French had sixty thousand. That is almost surely too many.
 {TODAY'S BEST GUESS} Modern historians have looked at the lists of who got paid. Some say about nine thousand English against twelve thousand French. Others say six thousand against more than twenty thousand. But they all agree on one thing. The French had more men. And many, many more knights.
 {MOSTLY ARCHERS} And look at the red side. Most of them are not knights at all. Five out of six are archers. Simple men, with a big wooden bow. They have been shooting since they were little boys.
 
-# Stakes and arrows | He made the knights angry | He Moved Forward, and the Knights Fell for It
+# Stakes and arrows | He made the knights angry | He Moved Forward, and the Knights Fell for It | How do you make an army attack, if it does not want to? This is Agincourt, fourteen fifteen. Henry's small English army, and the knights of France.
 [battle wait]
 {NOBODY MOVES} The sun comes up. The two armies stand there, and look at each other. One hour. Two hours. Three. The French have time. They have food. Henry has nothing.
 [battle closer]
@@ -94,7 +94,7 @@ This is Henry the Fifth, king of England. He is twenty nine years old. {HE WANTS
 [battle back]
 {THE HORSES TURN AROUND} Horses are not stupid. They turn around. They are hurt, and full of fear, and they run straight back, into their own men.
 
-# The mud | The mud did what no army could | How a Muddy Field Beat the Knights of France
+# The mud | The mud did what no army could | How a Muddy Field Beat the Knights of France | How can mud beat the best knights in Europe? This is Agincourt, fourteen fifteen. The French horses have already run away from the English arrows.
 [battle mud]
 {NOW THEY WALK} Now the knights come on foot. Each of them wears about twenty five kilos of steel. The field was just ploughed. It has rained for days. And hundreds of horses have run over it.
 {EVERY STEP IS WORK} Every step, the foot goes in. Every step, you have to pull it out again. Your helmet is shut because of the arrows, so you cannot see much, and you can hardly breathe. And you have three hundred metres to go. Could you still fight after that?
@@ -104,12 +104,12 @@ This is Henry the Fifth, king of England. He is twenty nine years old. {HE WANTS
 [battle axes]
 {THE ARCHERS DROP THEIR BOWS} And then the archers do something nobody expected. They have no more arrows. So they drop their bows, take axes and knives, and big hammers, and run in from the sides. They have no heavy armour. They have no shoes, some of them. And in the mud, that makes them fast.
 
-# The blow to the crown | A sword hit the king's head | A Sword Hit the King's Crown and He Kept Fighting
+# The blow to the crown | A sword hit the king's head | A Sword Hit the King's Crown and He Kept Fighting | Why did a king wear a golden crown in the middle of a battle? This is Agincourt, fourteen fifteen.
 [hero henry axes]
 {THE KING IS IN IT TOO} And Henry? He is not on a hill, watching. He stands in the front row, with a golden crown on his helmet. Everyone can see him. His brother falls down, wounded, and Henry stands over him until he is safe.
 {A PIECE BREAKS OFF} There is a story that eighteen French knights made a promise that day. We will hit that crown, or die. One of them gets close enough. He hits so hard that a piece of the crown breaks off. All eighteen of them die.
 
-# The dark order | The order nobody wanted to follow | The Order Henry's Own Knights Refused to Follow
+# The dark order | The order nobody wanted to follow | The Order Henry's Own Knights Refused to Follow | Which order did Henry's own knights refuse? This is Agincourt, fourteen fifteen. England against France.
 [battle line3]
 {THEY HAVE WON} After a few hours, it is almost over. The English have more prisoners than they can count. Rich men, who will pay a lot of money to go home.
 {THEN SOMEBODY SHOUTS} But then there is shouting. The last French line may be coming. And behind them, someone is attacking the English wagons. If the prisoners pick up a weapon now, Henry is in the middle.
@@ -117,7 +117,7 @@ This is Henry the Fifth, king of England. He is twenty nine years old. {HE WANTS
 {KILL THE PRISONERS} So he gives a terrible order. Kill the prisoners. All but the most important ones. His knights do not want to do it. So he sends archers instead.
 {WAS IT A CRIME?} The last French line never came. Was it fear? Was it cruel? People have argued about this for six hundred years. What would you call it?
 
-# What was it for? | He won it all, then lost it | He Won Everything and Died Before He Got It
+# What was it for? | He won it all, then lost it | He Won Everything and Died Before He Got It | What do you get, if you win a battle that nobody thought you could win? At Agincourt, Henry of England has just beaten the knights of France.
 [battle after]
 {THE COUNT} Thousands of French lay on that field. Three dukes. Charles d'Albret, who wanted to wait. In some families, the father, the brothers and the sons all died on the same day. The English lost a few hundred at most.
 {THE TWO FINGERS} You may have heard that the English archers showed two fingers to the French that day. It is a fun story. But nobody who was there wrote anything about it.

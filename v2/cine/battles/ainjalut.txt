@@ -47,21 +47,21 @@ phase last dusk: ml gone; mg falls 22 260x60; qg left-of mg 220x60; ft falls 65
 phase won dusk: mg gone; ft falls 60; qg back 60 320x60; bb back 40; lw home; lw falls 45
 phase road dusk: ft+lw gone; qg becomes 200x50; bb right-of qg 200x50
 
-# Opening | The sultan throws away his helmet | He Threw Away His Helmet, and Everything Changed
+# Opening | The sultan throws away his helmet | He Threw Away His Helmet, and Everything Changed | Why would a leader throw away his helmet, in the middle of a battle?
 [battle helmet]
 {THE LINE IS BREAKING} The most feared army in the world is winning again. One side of the other army is falling apart. And then its leader does something crazy. He takes off his helmet, and throws it on the ground.
 {EVERYBODY CAN SEE HIM} Now every one of his men can see his face. And he rides straight at them.
 [hero qutuz helmet]
 {HE WAS ONCE A SLAVE} He is a sultan. But when he was a boy, somebody sold him, like a horse. And so were most of his men.
 
-# The storm | They took city after city | Nobody Could Stop the Mongols. Then They Looked at Egypt
+# The storm | They took city after city | Nobody Could Stop the Mongols. Then They Looked at Egypt | Who could stop the Mongols, if nobody else could?
 [map 36.6 32.2 1700: mark Baghdad | Baghdad | blue; route Baghdad > 42.0,36.0 > Aleppo > Damascus blue; mark Cairo | Cairo | orange | l]
 {TWELVE FIFTY EIGHT} It is twelve fifty eight. This is Baghdad. It is one of the greatest cities in the world, full of books, and doctors, and schools. The Mongols take it in a few weeks. {THEN THE NEXT, AND THE NEXT} Two years later they take Aleppo. Then Damascus opens its gates. Now look what is left. Egypt.
 [battle storm]
 {WHO ARE THESE PEOPLE?} The Mongols come from the grass lands, far away in Asia. Every man is a rider. Every man can shoot a bow from a running horse. {FORTY YEARS OF WINNING} For forty years they have beaten kings and emperors. Now and then they lost a fight. But then they came back, with more men, and won.
 So what would you do, if you were next?
 
-# The slaves | An army of boys who were sold | He Was Sold as a Boy. He Became a Sultan.
+# The slaves | An army of boys who were sold | He Was Sold as a Boy. He Became a Sultan. | How does a boy who was sold become a sultan?
 [battle camp]
 {AN ARMY OF SLAVES} The army of Egypt is very strange. The best soldiers in it are called Mamluks. And that word means, a man who is owned. They were bought as boys, in far away markets.
 {RIDE, SHOOT, REPEAT} Then they went to a school for war. They learned to ride, and to shoot, and to fight, every day, for years. When they were ready, they were set free. And some of them became very powerful.
@@ -71,7 +71,7 @@ So what would you do, if you were next?
 {THE NEW SULTAN} And this is Qutuz. He took the throne less than a year ago. {A LOST PRINCE?} People said that he was really a prince, and that the Mongols destroyed his family when he was small. Is it true? We cannot be sure. But he had a good reason to tell it.
 {THEY WERE NOT FRIENDS} And these two did not like each other at all. Years before, the leader of Baybars was murdered. And Qutuz was one of the men who did it. Remember that.
 
-# The letter | The letter that said give up | The Mongol Letter That Got the Wrong Answer
+# The letter | The letter that said give up | The Mongol Letter That Got the Wrong Answer | What do you answer, if the Mongols write, give up, or die?
 [battle camp]
 {A LETTER ARRIVES} One day, riders come to Cairo with a letter from the Mongols. It says something like this. Our horses are fast. Our arrows are sharp. Our hearts are like mountains, and our soldiers are as many as the sand.
 {YOU ARE ONLY SLAVES} And then it gets personal. It says, your sultan is only one of those slaves who ran away from our swords. So give up now, before the fire starts.
@@ -80,7 +80,7 @@ So what would you do, if you were next?
 [battle march]
 {THEN I GO ALONE} Even then, on the road, his officers stopped, and they did not want to go on. One writer tells us what Qutuz said. I am going to fight the Mongols. Whoever wants to come, can come. Whoever does not, can go home. And they came.
 
-# The gift | The big army goes home | The Lucky Break That Saved Egypt
+# The gift | The big army goes home | The Lucky Break That Saved Egypt | How can a death on the other side of Asia save Egypt? The Mongols have taken city after city, and Egypt is next.
 [map 38.8 33.8 1500: mark Cairo | Cairo | orange | l; mark Damascus | Damascus | blue; route Aleppo > 41.5,37.2 > 46.2,37.4 blue; pulse Ain Jalut]
 {THEN SOMETHING HAPPENS} And then Egypt gets lucky. Far away in Asia, the Great Khan has died. He was the king of all the Mongols. His brothers start to fight about who comes next. {THE BIG ARMY LEAVES} So the big Mongol army turns around, and rides back to the east. There was also not enough grass here for so many horses.
 [hero kitbuqa storm]
@@ -89,7 +89,7 @@ So what would you do, if you were next?
 [battle march]
 {DO NOT WAIT} And Qutuz sees his chance. He does not hide behind his walls and wait. He goes out to find them. {PLEASE LET US PASS} On the way he has to pass the city of Acre, and there live his old enemies, the Christian knights. They do not join him. But they let him pass, and they sell him food.
 
-# The spring | The place where a giant died | The Battle at Goliath's Spring
+# The spring | The place where a giant died | The Battle at Goliath's Spring | Why did they fight the Mongols at the place where a giant died? It is twelve sixty. The army of Egypt goes out to meet them.
 [map 35.2 32.4 330: route Gaza > 34.75,32.0 > Acre > Ain Jalut orange; route Damascus > 35.65,32.9 > Ain Jalut blue; swords Ain Jalut | Ain Jalut]
 {THE SPRING OF GOLIATH} The two armies meet at a small spring, in Galilee. It is called Ain Jalut. And that means, the spring of Goliath. People said that this is where little David killed the giant. {A GOOD PLACE FOR A SMALL ONE} Can you think of a better place to fight somebody who never loses?
 [battle scouts]
@@ -98,7 +98,7 @@ So what would you do, if you were next?
 [battle meet]
 {THE SAME KIND OF MEN} So picture it. It is early in the morning, the third of September, twelve sixty. On both sides there are riders, with bows. Both sides grew up on a horse. It is like looking in a mirror.
 
-# The helmet | One side breaks | The Moment the Mongols Almost Won
+# The helmet | One side breaks | The Moment the Mongols Almost Won | How close were the Mongols to winning again? It is twelve sixty. The army of Egypt stands in front of them.
 [battle charge]
 {THE MONGOLS CHARGE} The Mongols do not wait. Kitbuqa sends them forward, all at once. And they hit so hard that the ground shakes.
 [battle bend]
@@ -110,7 +110,7 @@ So what would you do, if you were next?
 [hero qutuz helmet]
 {HIS HORSE IS KILLED} Then an arrow kills his horse. Now the sultan is standing on the ground, in the middle of all this. An officer jumps down, and says, take mine! And he says no. I will not take a good fighter away from this army. He fought on foot, until they brought him another one.
 
-# The last stand | He did not run | The Mongol General Who Refused to Run
+# The last stand | He did not run | The Mongol General Who Refused to Run | Why did the Mongol general not run? It is twelve sixty. He is fighting the army of Egypt, and his plan is falling apart.
 [battle turn]
 {SOMEBODY LEAVES} And now the Mongols have a problem. There are Syrian helpers in their army, and one of their princes has changed his mind. In the middle of the fight, he takes his men, and leaves. {^A BIG HOLE} And you can see what that does. There is a big hole in the line, and the army of Egypt rides right in.
 [hero kitbuqa last]
@@ -120,7 +120,7 @@ So what would you do, if you were next?
 [battle won]
 {IT IS OVER} By the evening, the army that nobody could stop was running. A few weeks later, the Mongols had lost Damascus, and Aleppo, and all of Syria. One victory, and the whole map changed.
 
-# The hunt | The hero never got home | He Saved Egypt. Seven Weeks Later He Was Dead.
+# The hunt | The hero never got home | He Saved Egypt. Seven Weeks Later He Was Dead. | Why was the man who saved Egypt dead seven weeks later? It is twelve sixty. He has just beaten the Mongols, and nobody thought that was possible.
 [battle road]
 {THE WAY HOME} So Qutuz is a hero. In Cairo they are getting ready for a huge party. But he never gets there.
 [hero baybars road]
@@ -129,7 +129,7 @@ So what would you do, if you were next?
 {THE KISS} On the way home, the sultan went out to hunt a hare. A few officers went with him. One of the stories goes like this. Somebody asked him for a favour, and he said yes. The man took his hand, to kiss it. And he did not let go. {THEN THEY KILLED HIM} That was the sign for the others.
 {WHO DID IT?} They rode back to the camp, and an old officer asked, which one of you killed him? I did, said Baybars. Then sit down on the throne, said the old man. And so the boy that nobody wanted to buy became the sultan of Egypt. The party in Cairo was for him.
 
-# The mirror | Who made this army? | The Mongols Built the Army That Beat Them
+# The mirror | Who made this army? | The Mongols Built the Army That Beat Them | Who made the army that beat the Mongols? The answer is a little crazy. It is twelve sixty, and Egypt has just won.
 [map 36 38 2900: mark Cairo | Cairo | orange | l; route 47.0,46.5 > 38.0,47.0 > 33.8,45.0 > 29.0,41.0 > 28.5,36.0 > Cairo orange; pulse Ain Jalut]
 {THEY CAME BACK} The Mongols came back, again and again, for sixty years. Once they even took Damascus again. But they could never keep it. {WHERE DID THEY COME FROM?} But now comes the best part. Where did all these slave boys come from? Many of them came from up here, from the grass lands north of the Black Sea.
 [battle storm]

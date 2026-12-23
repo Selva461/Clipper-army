@@ -45,12 +45,12 @@ phase behind day: horse enters; horse behind chosen 260x46; chosen falls 45
 phase won day: chosen flees; relief flees; rl flees; rr flees; town forward 60
 phase end dusk: town falls 60
 
-# Opening | Trapped between two armies | He Was Surrounded While Surrounding Them
+# Opening | Trapped between two armies | He Was Surrounded While Surrounding Them | How can you be surrounded, while you surround somebody else?
 [battle both]
 {CAESAR IS IN THE MIDDLE} Look at this. In the middle, in red, is Julius Caesar. In front of him is an army. Behind him is another army. He is trapped between the two.
 {HE BUILT THIS HIMSELF} And here is the crazy part. He built this. He put himself there on purpose. This is the story of the strangest battle Rome ever fought, and how one red cloak ended it.
 
-# The rebel | He united a whole country | The Rebel Who Almost Beat Julius Caesar
+# The rebel | He united a whole country | The Rebel Who Almost Beat Julius Caesar | Who was the man that almost beat Julius Caesar?
 [map 4.2 46.0 1300: mark Rome | Rome | red; mark Gaul | Gaul | blue; swords Alesia | Alesia]
 {THIS IS GAUL} It is the year fifty two, before Christ. We are in the land that is now France. Back then it was called Gaul. Caesar has been fighting here for six years, tribe by tribe. The tribes never help each other. So he wins every time.
 [hero vercingetorix locked]
@@ -59,7 +59,7 @@ phase end dusk: town falls 60
 [hero caesar locked]
 {CAESAR NEEDS A WIN} So this is Caesar now. He has just lost. His friends in Gaul are changing sides. If he loses again, everything he won in six years is gone.
 
-# A wall around a town | He did not attack. He built. | Caesar Did Not Attack. He Built a Wall.
+# A wall around a town | He did not attack. He built. | Caesar Did Not Attack. He Built a Wall. | Why did Caesar build a wall, and not attack? He is hunting Vercingetorix, the leader of the Gauls.
 [battle locked]
 {A TOWN ON A HILL} After a fight between their riders, Vercingetorix pulls back into Alesia. It is a town on top of a steep hill. He has eighty thousand men with him. That number comes from Caesar, so be a little careful with it.
 {HOW DO YOU TAKE A HILL?} Now, what would you do? Run up the hill? Caesar just tried that at the last town, and it went very wrong.
@@ -69,7 +69,7 @@ phase end dusk: town falls 60
 [hero vercingetorix build]
 {ONE LAST CHANCE} But before the wall is closed, Vercingetorix sends his riders out at night, through the last gap. He tells them, go home. Bring everyone who can hold a weapon. I have food for thirty days. Hurry.
 
-# A second wall | Then he built another wall | Why Caesar Locked Himself In
+# A second wall | Then he built another wall | Why Caesar Locked Himself In | Why would Julius Caesar lock himself in? He has built a wall around a town full of his enemies, the Gauls.
 [hero caesar build]
 {CAESAR FINDS OUT} Some Gauls run away from the town, and they tell Caesar the plan. A giant army is coming, and it will hit him from behind. Most generals would leave now. Caesar does not leave.
 [battle build]
@@ -77,7 +77,7 @@ phase end dusk: town falls 60
 {THE TRAPS} And in front of the walls, he hides traps. Sharp branches, tied down so you cannot pull them out. Round holes with a pointed stake inside, covered with leaves. And iron hooks, hidden in the grass.
 {THE SOLDIERS GAVE THEM NAMES} The soldiers even gave them funny names. They called the holes lilies, because they looked like the flower. Then they collected food for thirty days, and waited.
 
-# Thirty days | The town runs out of food | The Saddest Part of Caesar's Famous Battle
+# Thirty days | The town runs out of food | The Saddest Part of Caesar's Famous Battle | What do you do, if there is no food left, and nobody comes to help? Caesar has locked the Gauls inside a town. They have food for thirty days, and they are waiting for their friends.
 [battle hungry]
 {DAY THIRTY} The thirty days pass. The food is gone. And nobody has come. Inside the town, nobody knows what is going on outside. Did they forget us?
 {A TERRIBLE CHOICE} So the fighters make a hard choice. They send out everyone who cannot fight. The old people, the women, the children. They walk down to the Roman wall, and they beg. Please, take us in. Just give us food.
@@ -86,14 +86,14 @@ phase end dusk: town falls 60
 {THEN, ON THE HILLS} And then, one morning, the people in the town look up. The hills are full of men. They came. There is shouting, and people hug each other.
 {^A GIANT ARMY} Caesar says it was almost a quarter of a million men. Most historians think that is too many. But it was huge, and much bigger than his own army. Now he is the one who is trapped.
 
-# Two attacks | Traps in the dark | They Attacked at Midnight and Stepped Into Traps
+# Two attacks | Traps in the dark | They Attacked at Midnight and Stepped Into Traps | Why did they attack at midnight, and step right into the traps? Caesar has built two walls around the town of Alesia. Now the Gauls attack him from both sides.
 [battle both]
 {ATTACK ONE} The first day, the riders fight, from noon until almost sunset. Everybody can see it, so nobody wants to look weak. In the end, Caesar's horsemen win. The Gauls go back to their camp.
 [battle night]
 {ATTACK TWO: MIDNIGHT} So the next time, they come at midnight. Very quietly, with ladders and long hooks. Then they shout, all together, so that the town can hear them. And from the town, a trumpet answers.
 {WHAT IS UNDER MY FEET?} As long as they are far away, it works. They throw stones, they shoot arrows. But then they come closer, in the dark. And they find the traps. By sunrise, they have to go back again.
 
-# The weak spot | They found the hole in the wall | They Found the One Weak Spot in Caesar's Wall
+# The weak spot | They found the hole in the wall | They Found the One Weak Spot in Caesar's Wall | Where do you attack a wall that has no hole? Caesar has built two of them, around the town of Alesia. The Gauls have already tried twice.
 [battle hidden]
 {ONE BAD PLACE} Now the Gauls do something smart. They ask the people who live here. Is there a weak place? And there is. On the north side is a hill that was too big to put inside the wall. So the Roman camp there sits on a slope, below the hill.
 {SIXTY THOUSAND MEN} They pick sixty thousand of their best men. The leader is a cousin of Vercingetorix. They walk all night, they hide behind the hill, and they rest. And at noon, they come down.
@@ -102,7 +102,7 @@ phase end dusk: town falls 60
 {THE NOISE BEHIND YOU} Imagine you are a Roman soldier. You are fighting the man in front of you. And behind your back, you hear screaming. You cannot turn around. Your life depends on the men behind you, and theirs depends on you.
 {THE WALL IS BREAKING} At the weak spot, the Gauls throw earth on the traps, and walk right over them. The Romans have no spears left, and no strength. Caesar sends more men. Then more. It is not enough.
 
-# The red cloak | They knew him by his cloak | The Red Cloak That Won the War
+# The red cloak | They knew him by his cloak | The Red Cloak That Won the War | Why did Caesar wear his brightest cloak in the worst moment of the battle? The Gauls are breaking through his wall.
 [hero caesar cloak]
 {NOW HE GOES HIMSELF} So Caesar goes himself. He takes the last men he can find. And he wears his bright cloak, the one he always wears in battle. Everybody can see who it is.
 [battle cloak]
@@ -113,7 +113,7 @@ phase end dusk: town falls 60
 {THEY RUN} The picked men turn around, and there are horses. They run. And when the giant army sees that, it runs too. All of it. By night, the hills are empty.
 {SO CLOSE} Think about how close that was. One hour more, and maybe Caesar is a man you never heard of.
 
-# The last ride | One man gives himself up | He Gave Himself Up to Save Everyone Else
+# The last ride | One man gives himself up | He Gave Himself Up to Save Everyone Else | Why did the leader of the Gauls give himself up? Caesar has beaten the army that came to save him.
 [hero vercingetorix end]
 {HE STANDS UP} The next morning, Vercingetorix calls everyone together. He says, I did not start this war for myself. I did it for our freedom. But we have lost. So give me to the Romans, dead or alive. Maybe that will save you.
 [battle end]

@@ -22,6 +22,7 @@ import sys
 import tempfile
 import threading
 import time
+import types
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
@@ -171,6 +172,26 @@ def shorts_of(ep_name, episode):
     return own + [dict(name=f"{ep_name}_{n}", scenes=idx, hook=hook, title=title) for n, idx, hook, title in casting.SHORTS.get(ep_name, [])]
 
 
+def asked(ep_name, episode, short):
+    """(episode, scene numbers) as this Short tells it. A Short is seen on its own, so it can open with a question of its own.
+    It is spoken over the Short's first scene. If that is a map, it gets a battle to look at first, because an empty map holds nobody."""
+    scenes = next(s["scenes"] for s in shorts_of(ep_name, episode) if s["name"] == short)
+    ask = getattr(episode, "ASKS", {}).get(short)
+    if not ask:
+        return episode, scenes
+    first, later = scenes[0], len(voice.sentences(ask))
+    own = types.SimpleNamespace(**vars(episode))
+    own.SEGMENTS, own.BEATS = list(episode.SEGMENTS), list(episode.BEATS)
+    if episode.SEGMENTS[first][0][0] == "map":
+        look = next((vis for vis in (episode.SEGMENTS[i][0] for i in scenes) if vis[0] == "battle"), episode.SEGMENTS[casting.THUMBS[ep_name][0]][0])
+        own.SEGMENTS.append((look, ask))
+        own.BEATS.append([])
+        return own, [len(own.SEGMENTS) - 1, *scenes]
+    own.SEGMENTS[first] = (episode.SEGMENTS[first][0], f"{ask} {episode.SEGMENTS[first][1]}")
+    own.BEATS[first] = [(n + later, words) for n, words in episode.BEATS[first]]
+    return own, scenes
+
+
 def brief_of(job, picks):
     """The whole battle in a few minutes: scenes of the long film, unchanged but for a fade at the very end."""
     scenes = [job["scenes"][i] for i in picks]
@@ -180,9 +201,11 @@ def brief_of(job, picks):
 def make_job(ep_name, quality="film", size=(1920, 1080), short=None, extra=None):
     episode = load(ep_name)
     cast = casting.CAST.get(ep_name) or casting.default_cast(episode.BATTLE)
+    if short:
+        episode, idx = asked(ep_name, episode, short)
     scenes = scenes_for(episode, cast)
     if short:
-        idx, hook = next((s["scenes"], s["hook"]) for s in shorts_of(ep_name, episode) if s["name"] == short)
+        hook = next(s["hook"] for s in shorts_of(ep_name, episode) if s["name"] == short)
         scenes = [scenes[i] for i in idx]
         t = 0.0
         for k, s in enumerate(scenes):
