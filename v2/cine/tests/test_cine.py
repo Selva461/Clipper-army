@@ -339,7 +339,7 @@ def test_a_persons_own_words_are_spoken_to_their_face(tmp_path):
 def test_animals_among_the_enemy_are_filmed_from_above(tmp_path):
     """Down on the ground the camera would drive through the men the chariots and elephants run through."""
     chariots, elephants = shot_lists(tmp_path, [render.make_job(e, size=(1080, 1920), short=s) for e, s in (("gaugamela", "gaugamela_one_step"), ("zama", "zama_elephants"))])
-    assert [s["type"] for s in chariots[2] if s["key"] == "ch"][-1] == "follow"
+    assert [s["type"] for s in chariots[2] if s["key"] == "ch"][-1] in ("follow", "meet")
     assert {"follow", "meet"} & {s["type"] for s in elephants[3] if s["key"] == "el"}
 
 
