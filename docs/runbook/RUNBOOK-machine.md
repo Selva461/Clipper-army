@@ -1,6 +1,6 @@
 # Clipper Army master runbook: machine version
 
-Version 1.8, 22 Dec 2026. Owner: Avles. Readers: Claude sessions, project threads, any coding agent.
+Version 1.9, 23 Dec 2026. Owner: Avles. Readers: Claude sessions, project threads, any coding agent.
 Plain-English twin: `docs/runbook/RUNBOOK-plain.md` (same steps, same numbers, written for Avles to check).
 
 ---
@@ -70,6 +70,9 @@ R0.6 **Before you change more than 2 files**: re-read `AGENTS.md` / `CLAUDE.md` 
 | Panel/dashboard never needs a manual refresh | 30 Nov |
 | Storage (Avles 21 Dec, replaces the 30 Nov rule): no scheduled cleanup job. Per video, once it is live on every platform it goes to (YT published + IG/FB published or failed), the factory `archive` stage uploads final.mp4 to that channel's own Google Drive ("<channel> archive" + index.csv), checks the Drive size equals the laptop size, then deletes only the big files (*.mp4, *.wav). Scripts, captions, thumbnails, meta stay (remake sources; R14A.9). Never delete code, .env, sign-ins, models, backups, docs. Emperors finals likewise: Drive first, never deleted before the copy is proven | 21 Dec |
 | Emperors at War: facts only; Avles OKs before posting (channels.json `needs_ok: true`) | 16 Dec |
+| Anything Avles has to do in the dashboard is ONE button click, never a command to copy or run. Missing button = build it | 23 Dec |
+| Every error, however small, is checked and fixed (root cause) each time it appears; never ignored as noise | 23 Dec |
+| Current focus: Emperors at War, Instagram especially (IG Emperors/002: 1,387 views, 46.6 s avg watch in 24 h vs story channels ~0 views) | 23 Dec |
 | Every reel script Avles asks for by hand uses his 2-stage method (R4.6) | 15 Dec |
 | **Audience = the whole world, not US-first** (replaces "US/high-paying preferred"). Every channel follows R12A | 21 Dec |
 
@@ -536,6 +539,25 @@ so re-runs can be re-made properly.
 4. No stubs, TODOs, mocked logic, empty catches; never weaken tests.
 5. Cloud-side code goes into the repo via PR (assign Selva461). Laptop task pushes backups to `laptop-backup`.
 
+## R18A. Gemini as the worker (CURRENT, 23 Dec 2026)
+
+Added via R0.3 by the thread "Use Gemini as the worker". Full notes: `/mnt/project-files/gemini-worker/gemini-worker-2026-12-23.md`, PR #12.
+Gemini does bulk work; Claude picks the job, writes final titles, checks every fact and fixes.
+
+R18A.1 **Where:** laptop built-in browser → gemini.google.com → notebook "Battle Shorts worker"
+(`/notebook/560f2a59-5eec-4de2-97d5-96cf38b4e997`). House rules are saved in the notebook, so a prompt is only the job.
+Free Avles account, "Auto" model only. One tab, jobs one after another (30-50 s each).
+R18A.2 **Use it for:** translations (38 titles × 10 languages in ~90 s; ~7% needed fixes) and bulk variants (hook/caption
+options). **Don't use it for:** final titles (wrong years, glued tags), facts or sources (19 of 40 ideas had UNSURE sources,
+12 of those still labelled SOLID). Never trust its "SOLID"/"verified" label.
+R18A.3 **Format:** ask for `id|lang|text` lines in ONE code block (JSON comes back as a slow collapsible tree). Read big
+answers cheaply: JavaScript returns the last `<code>` text padded so the tool saves it to a file; parse the file with a script.
+R18A.4 **Check every output:** Claude reviews; a review prompt naming the known problems lets Gemini redo its own lines;
+Claude rewrites what's still wrong. Every fact (dates, numbers, names) is checked against the sources in R6.3 before use.
+R18A.5 Translated titles go to `titles.json` in the video folder; the uploader sends them as `localizations` with
+`snippet.defaultLanguage` (R12A.4). Already-uploaded videos need the wider YouTube scope (`youtube`, not only
+`youtube.upload`) before their stored title sets can be applied.
+
 ## R18. Research and saving it
 1. Check existing research first (R0.3). Research outliers, official pages for rules.
 2. Save: summary → memory file (one per subject, <4 KB) + index pointer; full doc → repo `docs/research/<topic>-<date>.md`
@@ -581,6 +603,7 @@ long ChatClipIt items going to IG; Related-video links; Test & compare titles/th
 
 | Date | Version | Change | Who |
 |---|---|---|---|
+| 23 Dec 2026 | 1.9 | New R18A Gemini as the worker; standing rules: dashboard = one button click, fix every error, focus on Emperors (Instagram) | Claude, asked by Avles |
 | 22 Dec 2026 | 1.8 | R8.3A: look approved by Avles; how to pick the next battle | Claude, asked by Avles |
 | 22 Dec 2026 | 1.7 | R8.3A: a new battle is one text file; rendering and checks run offline (fewest tokens) | Claude, asked by Avles |
 | 22 Dec 2026 | 1.6 | R6.5 Main characters stand out (Avles's standing rule) | Claude, asked by Avles |

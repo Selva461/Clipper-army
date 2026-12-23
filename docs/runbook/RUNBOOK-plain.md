@@ -1,6 +1,6 @@
 # Clipper Army: how we do everything (plain version)
 
-Version 1.8, 22 Dec 2026. This is the version for Avles to read and check. Claude follows a more detailed twin
+Version 1.9, 23 Dec 2026. This is the version for Avles to read and check. Claude follows a more detailed twin
 (`RUNBOOK-machine.md`) with the exact commands and file names. Both say the same thing. If you change a step here,
 Claude changes it in both.
 
@@ -84,6 +84,13 @@ record book of every video. The dashboard "My Channels" (Desktop shortcut) shows
   and horse that nobody else wears, a name tag, and a close shot when they are named. Ordinary people differ from each other too.
 - **New Emperors look (you OK'd it on 22 Dec):** 3D cartoon armies made on your laptop, with no AI cost for each video. One command
   makes the long film and 9-10 Shorts, and it carries on by itself if the laptop was shut down.
+
+## 6b. Your rules from 23 Dec, and Gemini as the worker
+
+- **One click for you.** Anything you have to do in the dashboard is a single button. You never copy or run a command.
+- **Every error gets fixed.** However small, every error is checked and fixed each time it shows up.
+- **Focus now: Emperors at War, especially Instagram.** Its first Reel got 1,387 views and people watched about 47 seconds on average, while the story channels are getting almost no views.
+- **Gemini does the bulk work, Claude is the brain.** Gemini (in its notebook "Battle Shorts worker") translates titles and writes many variations fast. Claude picks the jobs, writes the final titles and checks every fact. Gemini got years and sources wrong and still called them "solid", so its own label is never trusted.
 
 ## 7. Voice, pictures and the finished video
 
@@ -192,6 +199,7 @@ When one of our videos gets popular, we post it again on the same channel with r
 
 | Date | Version | Change |
 |---|---|---|
+| 23 Dec 2026 | 1.9 | Section 6b: one-click rule, fix every error, Emperors focus, Gemini as the worker |
 | 22 Dec 2026 | 1.8 | You OK'd the new Emperors look; the next battle is always the one with the most proven YouTube views |
 | 22 Dec 2026 | 1.7 | A new battle is one short text file; your laptop makes and checks the videos without Claude |
 | 22 Dec 2026 | 1.6 | Section 6: "Main characters stand out" rule |
