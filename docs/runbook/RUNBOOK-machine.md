@@ -1,6 +1,6 @@
 # Clipper Army master runbook: machine version
 
-Version 1.9, 23 Dec 2026. Owner: Avles. Readers: Claude sessions, project threads, any coding agent.
+Version 1.10, 23 Dec 2026. Owner: Avles. Readers: Claude sessions, project threads, any coding agent.
 Plain-English twin: `docs/runbook/RUNBOOK-plain.md` (same steps, same numbers, written for Avles to check).
 
 ---
@@ -69,7 +69,8 @@ R0.6 **Before you change more than 2 files**: re-read `AGENTS.md` / `CLAUDE.md` 
 | 3D/animated story house style = cartoon look, comic as backup; code-drawn flat icons/cartoons rejected | 3, 17, 20 Dec |
 | Panel/dashboard never needs a manual refresh | 30 Nov |
 | Storage (Avles 21 Dec, replaces the 30 Nov rule): no scheduled cleanup job. Per video, once it is live on every platform it goes to (YT published + IG/FB published or failed), the factory `archive` stage uploads final.mp4 to that channel's own Google Drive ("<channel> archive" + index.csv), checks the Drive size equals the laptop size, then deletes only the big files (*.mp4, *.wav). Scripts, captions, thumbnails, meta stay (remake sources; R14A.9). Never delete code, .env, sign-ins, models, backups, docs. Emperors finals likewise: Drive first, never deleted before the copy is proven | 21 Dec |
-| Emperors at War: facts only; Avles OKs before posting (channels.json `needs_ok: true`) | 16 Dec |
+| Emperors at War: facts only (per-video OK replaced 23 Dec by the standing posting OK below) | 16 Dec |
+| **Standing posting OK** (Avles 23 Dec: "Posting, you don't need to ask me. Just if it goes for views, you push it"): every video that passes our checks (R9.3/R9.4) posts on every channel without asking first. Checks and hard limits stay. channels.json `needs_ok` = false for all channels | 23 Dec |
 | Anything Avles has to do in the dashboard is ONE button click, never a command to copy or run. Missing button = build it | 23 Dec |
 | Every error, however small, is checked and fixed (root cause) each time it appears; never ignored as noise | 23 Dec |
 | Current focus: Emperors at War, Instagram especially (IG Emperors/002: 1,387 views, 46.6 s avg watch in 24 h vs story channels ~0 views) | 23 Dec |
@@ -114,7 +115,7 @@ R0.6 **Before you change more than 2 files**: re-read `AGENTS.md` / `CLAUDE.md` 
 | `story` | Plot Twist Daily (PTD) | plottwistdaily16 | Everyday drama, first person; TEST arm (playbook stories) | YT, IG, FB |
 | `story_b` | Peak Stream | peakstream27 | Revenge / "was I wrong"; CONTROL arm until 24 Dec | YT, IG, FB |
 | `chatclipit` | ChatClipIt | main account | Group-chat drama Shorts, stories; IG profile has "Unoriginal" flag | YT, IG, FB |
-| `emperors` | Emperors at War (@EmperorsAtWarHQ, UC1VfaeGRTQf-yOWHpTO3V2g) | Worldhistory0007 | History battles, facts only, needs_ok | YT, IG, FB |
+| `emperors` | Emperors at War (@EmperorsAtWarHQ, UC1VfaeGRTQf-yOWHpTO3V2g) | Worldhistory0007 | History battles, facts only | YT, IG, FB |
 
 ### R2.4 Pipeline states (ledger)
 `idea → scripted → gated → voiced → rendered → checked → queued → scheduled/posted → live → measured(24h/72h/7d) → scored`.
@@ -247,8 +248,8 @@ R6.3 **Emperors fact rules (CURRENT):**
 2. Where ancient sources disagree (troop numbers), say so in one line ("Ancient writers claim…; modern historians
    estimate…"). Never present a legend as fact.
 3. No modern politics, no glorifying atrocity, no gore detail.
-4. Video lands in the ledger as `held` (`needs_ok`); post only after `python -m factory ok <id>` on Avles's OK.
-   (He pre-OK'd the 11 episodes + 16-min video on 20 Dec.)
+4. No per-video OK since 23 Dec (standing posting OK, R1.2): a video that passes the fact rules and R9.3/R9.4 checks posts.
+   `python -m factory hold <id> <reason>` still stops one.
 5. Captions/descriptions top quality, facts only (DECIDED 16 Dec).
 
 R6.4 **Easy for anyone (STANDING, Avles 22 Dec 2026).** His words: "it is very easy to understand", "the storytelling should be
@@ -297,7 +298,7 @@ graphics. **Banned**: others' Minecraft parkour, GTA footage (non-commercial), G
 make or license. Steep OK muted (our recording).
 R8.3 House styles: story 3D/animated = cartoon look, comic backup (DECIDED 17 Dec). Emperors = animated maps with date
 badge + PD paintings with slow pan. Code-drawn flat icons/cartoons are rejected (do not make).
-R8.3A **Emperors film engine (BUILT 22 Dec; look OK'd by Avles 22 Dec 13:43 UTC, posting per R9.5 and `needs_ok`).** Repo
+R8.3A **Emperors film engine (BUILT 22 Dec; look OK'd by Avles 22 Dec 13:43 UTC, posts under the standing OK once checks pass).** Repo
 `v2/cine/` (PR #11), laptop `C:\clipper-army\v2\cine` with its own `.venv`. 3D armies, maps, headlines, music and sound, rendered
 on the laptop's graphics card with no AI calls. `python make.py <episode>` gives the long film, thumbnail, text and 9-10 vertical
 Shorts; `--only <name>` gives one; rerun the same command after a shutdown and it continues. It never posts. Steps for a new battle,
@@ -327,7 +328,7 @@ R9.3 Pre-post gate (automatic, in tick): storycraft `precheck` (script_check + p
 format, black frames, sound starts at 0, LUFS) → report verdict. Policy from channels.json (`min_s`, `max_s`,
 `needs_ok`). Anything failing → `held` with reason; fix the cause, never lower the gate.
 R9.4 Safety gate: nudity → skip; slur rules (R1.1); copyright words in speech → hold.
-R9.5 Sample before scale: any NEW format/look is rendered as 1-3 samples, shown to Avles (file attached), and only
+R9.5 Sample before scale (since 23 Dec: show, don't wait; the standing posting OK covers it): any NEW format/look is rendered as 1-3 samples, shown to Avles (file attached), and only
 then switched on for a channel. Exception: /sharpen and /in-your-own-words tasks (act now, show after).
 
 ---
@@ -544,12 +545,16 @@ so re-runs can be re-made properly.
 Added via R0.3 by the thread "Use Gemini as the worker". Full notes: `/mnt/project-files/gemini-worker/gemini-worker-2026-12-23.md`, PR #12.
 Gemini does bulk work; Claude picks the job, writes final titles, checks every fact and fixes.
 
-R18A.1 **Where:** laptop built-in browser → gemini.google.com → notebook "Battle Shorts worker"
-(`/notebook/560f2a59-5eec-4de2-97d5-96cf38b4e997`). House rules are saved in the notebook, so a prompt is only the job.
-Free Avles account, "Auto" model only. One tab, jobs one after another (30-50 s each).
+R18A.1 **Where:** laptop built-in browser (Claude app). FIRST: Gemini Pro on the Prince Ranjan account, the second account
+there (gemini.google.com/u/1), notebook "Battle Shorts worker":
+https://gemini.google.com/u/1/notebook/636ab8ad-9241-4e3d-9a03-38033e3c2031 . BACKUP: free Avles account (u/0, "Auto"
+model only), notebook `/notebook/560f2a59-5eec-4de2-97d5-96cf38b4e997`. House rules are saved in each notebook, so a prompt
+is only the job. One tab, jobs one after another (30-50 s each).
 R18A.2 **Use it for:** translations (38 titles × 10 languages in ~90 s; ~7% needed fixes) and bulk variants (hook/caption
 options). **Don't use it for:** final titles (wrong years, glued tags), facts or sources (19 of 40 ideas had UNSURE sources,
 12 of those still labelled SOLID). Never trust its "SOLID"/"verified" label.
+Gemini Pro (23 Dec test): judged 10 of 10 history claims correctly, one chapter number slightly off → may do a FIRST fact
+check; sources are still checked by Claude (R6.3) before any video.
 R18A.3 **Format:** ask for `id|lang|text` lines in ONE code block (JSON comes back as a slow collapsible tree). Read big
 answers cheaply: JavaScript returns the last `<code>` text padded so the tool saves it to a file; parse the file with a script.
 R18A.4 **Check every output:** Claude reviews; a review prompt naming the known problems lets Gemini redo its own lines;
@@ -603,6 +608,7 @@ long ChatClipIt items going to IG; Related-video links; Test & compare titles/th
 
 | Date | Version | Change | Who |
 |---|---|---|---|
+| 23 Dec 2026 | 1.10 | Standing posting OK (no per-video OK, Emperors included; R9.5 show-don't-wait); R18A Gemini Pro on Prince Ranjan account first, free account backup, Pro may do a first fact check | Claude, asked by Avles |
 | 23 Dec 2026 | 1.9 | New R18A Gemini as the worker; standing rules: dashboard = one button click, fix every error, focus on Emperors (Instagram) | Claude, asked by Avles |
 | 22 Dec 2026 | 1.8 | R8.3A: look approved by Avles; how to pick the next battle | Claude, asked by Avles |
 | 22 Dec 2026 | 1.7 | R8.3A: a new battle is one text file; rendering and checks run offline (fewest tokens) | Claude, asked by Avles |

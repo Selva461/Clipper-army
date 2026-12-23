@@ -1,6 +1,6 @@
 # Clipper Army: how we do everything (plain version)
 
-Version 1.9, 23 Dec 2026. This is the version for Avles to read and check. Claude follows a more detailed twin
+Version 1.10, 23 Dec 2026. This is the version for Avles to read and check. Claude follows a more detailed twin
 (`RUNBOOK-machine.md`) with the exact commands and file names. Both say the same thing. If you change a step here,
 Claude changes it in both.
 
@@ -76,7 +76,7 @@ record book of every video. The dashboard "My Channels" (Desktop shortcut) shows
 - Every long video must be a different kind of story (YouTube stopped paying for "same situation, same outcome").
 - At most 1 long video per channel per day, a full story-style description, and auto-dubbing turned on.
 - **Emperors facts:** every number, name and date must come from a source listed in the description. Where old sources
-  disagree, the video says so. No legends presented as fact, no gore, no modern politics. You OK each video.
+  disagree, the video says so. No legends presented as fact, no gore, no modern politics. Since 23 Dec it posts without asking you once it passes the checks.
 - **Easy for anyone (your rule, 22 Dec):** a person who knows no history must get it the first time. Everyday words, short
   sentences, one idea at a time with a few big words on screen, two team colours, and only the names that matter. The picture
   always shows what the voice is talking about. Simple and fun, but still true.
@@ -87,10 +87,11 @@ record book of every video. The dashboard "My Channels" (Desktop shortcut) shows
 
 ## 6b. Your rules from 23 Dec, and Gemini as the worker
 
+- **Posting without asking (your OK, 23 Dec).** Every video that passes our checks posts on every channel without asking you first, Emperors included. New styles are still shown to you, but posting doesn't wait. The checks and hard limits stay.
 - **One click for you.** Anything you have to do in the dashboard is a single button. You never copy or run a command.
 - **Every error gets fixed.** However small, every error is checked and fixed each time it shows up.
 - **Focus now: Emperors at War, especially Instagram.** Its first Reel got 1,387 views and people watched about 47 seconds on average, while the story channels are getting almost no views.
-- **Gemini does the bulk work, Claude is the brain.** Gemini (in its notebook "Battle Shorts worker") translates titles and writes many variations fast. Claude picks the jobs, writes the final titles and checks every fact. Gemini got years and sources wrong and still called them "solid", so its own label is never trusted.
+- **Gemini does the bulk work, Claude is the brain.** Gemini (in its notebook "Battle Shorts worker") translates titles and writes many variations fast. Claude picks the jobs, writes the final titles and checks every fact. The free Gemini got years and sources wrong and still called them "solid", so its own label is never trusted. Gemini Pro (on the Prince Ranjan account) is used first now: it got 10 of 10 history checks right, so it does a first fact check, but Claude still checks the sources before a video.
 
 ## 7. Voice, pictures and the finished video
 
@@ -199,6 +200,7 @@ When one of our videos gets popular, we post it again on the same channel with r
 
 | Date | Version | Change |
 |---|---|---|
+| 23 Dec 2026 | 1.10 | Videos that pass the checks post without asking; Gemini Pro used first |
 | 23 Dec 2026 | 1.9 | Section 6b: one-click rule, fix every error, Emperors focus, Gemini as the worker |
 | 22 Dec 2026 | 1.8 | You OK'd the new Emperors look; the next battle is always the one with the most proven YouTube views |
 | 22 Dec 2026 | 1.7 | A new battle is one short text file; your laptop makes and checks the videos without Claude |
