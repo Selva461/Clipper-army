@@ -28,7 +28,7 @@ unit: cz | south | legionary | | middle row 1 10x8 |
 unit: bo | south | light_rider | Riders from Africa | right row 1 280x70 | riders from africa
 hero: Caesar | cz | He has won everything | crown=laurel armorColor=#f4d27a cape=#ff2e3a coat=#f2efe8 mane=#ffffff | on foot
 hero: Gnaeus | pb | The son of Pompey | helmet=thracian helmetColor=#6fa8ff crest=side plume=#1c4fc0 armor=plate armorColor=#9fb6d8 cape=#123a9c beard=no hair=#5a3a20 coat=#6a4a30 mane=#2a1a10
-hero: Labienus | pc | He used to be Caesar's best man | helmet=monte helmetColor=#c0c4c8 plume=#12b5c9 armor=mail armorColor=#6a7078 cape=#2aa6b8 beard=#b8b8b8 hair=#b8b8b8 legs=trousers legColor=#5a5a60 coat=#2a2422 mane=#120e0c
+hero: Labienus | pc | He used to be Caesar's best man | helmet=monte helmetColor=#2c3036 crest=side plume=#ffd05a armor=scale armorColor=#4a525c cape=#ff8c42 beard=#3a2114 coat=#9a5a2a
 hero: Bogud | bo | A king from Africa | helmet=none crown=feathers curls=yes armor=scale armorColor=#e08a2e cape=#e8a020 skin=#7a5238 hair=#120d0a beard=#120d0a coat=#d8c4a0 mane=#ffffff
 
 phase stand dawn: pa back 60; pb back 60; pc back 60; pl gone; ca back 40; cb back 40; bo back 40; cz back 0
