@@ -200,7 +200,7 @@ def test_things_on_the_field_reach_the_engine_only_when_a_battle_asks_for_them()
 
 def test_a_wagon_ring_spares_every_battle_without_one(monkeypatch, tmp_path):
     """Learning to draw wagons must not make the scenes of older battles count as out of date."""
-    (new, before, _), (_, oldest, _) = render.SAME_PICTURE[1:3]
+    (new, before, _), (_, oldest, _) = render.SAME_PICTURE[-2:]
     monkeypatch.setattr(render, "engine_print", lambda: new)
     for props, engine in [(None, oldest), ({}, before), ({"tent": []}, before), ({"wagons": []}, new)]:
         job = dict(battle={} if props is None else {"props": props}, scenes=[dict(index=0, dur=1)])
@@ -234,18 +234,38 @@ def test_every_short_opens_with_its_own_question(name):
 
 
 def test_a_hill_camels_and_steel_horses_spare_every_battle_without_them(monkeypatch, tmp_path):
-    new, before, _ = render.SAME_PICTURE[0]
-    assert render.engine_print() == new
+    new, before = render.engine_print(), "5b769e720fc1737c744a31282250ea896a051002"
+    assert render.SAME_PICTURE[0][0] == new
+    hill = render.SAME_PICTURE[0][1]                              # the engine that first had hills and camels, before the lake
     monkeypatch.setattr(render, "Farm", lambda *a: pytest.fail("drew a finished scene again"))
-    for battle, engine in [({"props": {}}, before), ({"looks": {"a": {"mount": "horse"}}}, before), ({"ridge": [400, 660, 8]}, new), ({"looks": {"a": {"camel": True}}}, new)]:
+    for battle, engine in [({"props": {}}, before), ({"looks": {"a": {"mount": "horse"}}}, before), ({"ridge": [400, 660, 8]}, hill), ({"lake": 880}, new), ({"looks": {"a": {"camel": True}}}, hill)]:
         job = dict(battle=battle, scenes=[dict(index=0, dur=1)])
         (tmp_path / "scene_00.mp4").write_bytes(b"x")
         (tmp_path / "scene_00.id").write_text(render.fingerprint(job, 0, engine))
         assert render.render(job, tmp_path) == [tmp_path / "scene_00.mp4"]
     text = (library.BATTLES / "marathon.txt").read_text(encoding="utf-8")
     assert library.build("x", text.replace("phase stand dawn:", "ridge: 400 660 8\nphase stand dawn:", 1))[1]["ridge"] == [400, 660, 8]
+    assert library.build("x", text.replace("phase stand dawn:", "lake: 880\nphase stand dawn:", 1))[1]["lake"] == 880
+    with pytest.raises(library.Mistake, match="a lake is the line"):
+        library.build("x", text.replace("phase stand dawn:", "lake: 300\nphase stand dawn:", 1))
     with pytest.raises(library.Mistake, match="ridge is top edge"):
         library.build("x", text.replace("phase stand dawn:", "ridge: 660 400 8\nphase stand dawn:", 1))
+
+
+def test_a_battle_file_can_bring_back_somebody_from_an_older_film():
+    text = (library.BATTLES / "trasimene.txt").read_text(encoding="utf-8")
+    assert library.build("x", text)[2]["hannibal"] == casting.LOOKS["hannibal"]
+    with pytest.raises(library.Mistake, match="nobody called Flamin"):
+        library.build("x", text.replace("| He leads this Roman army | helmet=monte", "| He leads this Roman army | same //", 1).replace("same //", "same\n//", 1).replace("hero: Flaminius", "hero: Flaminia", 1))
+
+
+def test_a_main_character_can_fight_on_foot():
+    job = render.battle_job("munda", ep("munda").BATTLE)
+    assert "mount" not in job["looks"]["caesar"] and job["looks"]["caesar"]["shield"]["shape"] == "oval"
+    assert casting.LOOKS["caesar"]["mount"] == "horse"            # and he rides again at Alesia
+    text = (library.BATTLES / "munda.txt").read_text(encoding="utf-8")
+    with pytest.raises(library.Mistake, match="only 'on foot'"):
+        library.build("x", text.replace("| on foot", "| on skis", 1))
 
 
 def test_men_who_are_not_there_yet_leave_no_bodies_behind():

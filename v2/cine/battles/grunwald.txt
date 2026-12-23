@@ -1,0 +1,77 @@
+// Facts: Jan Dlugosz, Annals (swords, the mild rain, the lone rider and Zbigniew's broken lance, the hidden flag, chains and wine in the wagons), Cronica conflictus 1410 (the riders come back after the chase), Sven Ekdahl,
+// The Turning Point in the Battle of Tannenberg, Lituanus 2010 (real or pretended retreat). Numbers are disputed, so the story gives none. Checked 23 Dec 2026.
+title: They Sent Him Two Swords Before the Battle. Bad Idea.
+opening: Two swords as a present
+about: 15 July 1410. The most feared knights of Europe send a king two swords, so that he will finally come out and fight. By the evening, they wish they had not.
+source: Jan Dlugosz, Annals of Poland; Cronica conflictus, 1410; Sven Ekdahl, The Turning Point in the Battle of Tannenberg
+tags: #history #grunwald #poland #knights #battle
+brief: Grunwald 1410: They Sent the King Two Swords | 0 1 3 4 6 7 9 10 12 13 15 16
+thumb: TWO / SWORDS / BAD IDEA
+thumb scene: clash 6
+long: no
+ground: green
+forest: 60-700 40-230
+wagons: 760-1160 880-1040
+forest: 1220-1860 40-230
+
+north: Poland and Lithuania | red
+south: The Teutonic Knights | blue
+place: Krakow, 19.94, 50.06
+place: Vilnius, 25.28, 54.69
+place: Malbork, 19.03, 54.04
+place: Grunwald, 20.09, 53.49
+
+unit: li | north | light_rider | Riders from Lithuania | left row 1 380x100 | lithuania, light riders
+unit: po | north | horse_knight | The knights of Poland | middle row 1 440x90 | polish knights, poland
+unit: pf | north | footman | | right row 1 360x80 |
+unit: ta | south | horse_knight | | left row 1 380x80 |
+unit: tb | south | horse_knight | The Teutonic Knights | middle row 1 440x90 | teutonic knights, the knights
+unit: tc | south | knight | | right row 1 360x80 |
+hero: Jagiello | po | King of Poland | helmet=conic helmetColor=#f0c050 crest=crown armor=plate armorColor=#d8b04a cape=#c8203c fur=#f0ece4 beard=no hair=#3a2a1c legs=trousers legColor=#6a4a30 sleeves=yes coat=#f4f0e8 mane=#e8dcc0
+hero: Vytautas | li | Duke of Lithuania | helmet=conic helmetColor=#f0b429 gem=#ff7a1a armor=scale armorColor=#8a4a2a cape=#c46a1a beard=#8a5a2e hair=#8a5a2e legs=trousers legColor=#3a2a20 sleeves=yes coat=#3a2a20 mane=#120e0c
+hero: Ulrich | tb | The Grand Master | helmet=kettle helmetColor=#ffffff armor=plate armorColor=#f4f4f0 cape=#f6f7fa capeTrim=#15151a beard=#e0d0b0 hair=#e0d0b0 legs=trousers legColor=#dfe2e6 sleeves=yes coat=#15151a mane=#050505
+
+phase wait day: li back 90; po back 90; pf back 90; ta back 20; tb back 20; tc back 20
+phase start day: li forward 90; po forward 90; pf forward 90
+phase clash haze: li meets ta; po meets tb; pf meets tc; li falls 80; po falls 85; tb falls 85; ta falls 90
+phase run haze: li back 260; li falls 65; ta forward 230; ta falls 85
+phase alone haze: tb forward 50; po back 40; po falls 72; tb falls 75
+phase return haze: li forward 40; po right 60; ta falls 45; pf forward 30
+phase ring dusk: ta gone; tc gone; tb becomes 340x90; po home; po meets tb; li left-of tb 110x280; pf right-of tb 110x280; tb falls 45
+phase end dusk: ta gone; tb gone; tc gone; li home; li forward 330; pf home; pf forward 330; po home; po forward 400
+
+# Opening | Two swords as a present | They Sent the King Two Swords. Bad Idea | Why would you give your enemy two swords?
+[battle wait]
+{COME OUT AND FIGHT} It is a hot day in July. The most feared knights in Europe are standing in the sun, in full armour. And the enemy is in the forest, in the shade, and does not come out.
+[hero jagiello wait]
+{A PRESENT} So the knights send two men with two swords. Here, a present for you, they say. Maybe this will help you to be brave.
+
+# The king in the shade | He makes them wait | He Let Them Cook in Their Armour | What is the best way to beat a man in a steel suit? It is fourteen ten. The Teutonic Knights are waiting for a battle, on a hot day in July.
+[hero ulrich wait]
+{MONKS WITH SWORDS} This is Ulrich. He leads the Teutonic Knights. They are monks, and they are soldiers. They have their own country, by the sea, with big castles, and all their neighbours are afraid of them.
+[map 21.2 52.6 1100: mark Krakow | Poland | red | r; mark Vilnius | Lithuania | red | l; route Krakow > Grunwald red; route Vilnius > Grunwald red; mark Malbork | The Teutonic Knights | blue | l; swords Grunwald]
+{TWO COUSINS, ONE ARMY} But now two of those neighbours have come together. Jagiello, the king of Poland, and his cousin Vytautas, the duke of Lithuania. {FIRST, HE PRAYS} And in the morning, when everybody is ready, the king goes to church. In a tent. And then once more. Is he scared, or is he smart? The knights in the sun are getting hotter and hotter.
+
+# The answer | What the king said | What the King Did With the Two Swords | What do you say, when somebody laughs at you? It is fourteen ten. The Teutonic Knights have sent the king of Poland two swords, to make fun of him.
+[hero jagiello start]
+{THANK YOU} The king takes the two swords. We have enough swords, he says. But I will take these too. He is not even angry, the old book says. He has tears in his eyes. And then he gives the sign.
+[battle clash]
+{MILES AWAY, THEY HEAR IT} The two armies crash into each other. An old book says that people heard it miles away, like a big rock falling down.
+
+# They run | A trick, or not? | Did They Run Away, or Was It a Trick? | How do you know, if somebody is really running away? It is fourteen ten. Poland and Lithuania are fighting the Teutonic Knights.
+[battle run]
+{THEY RUN} After about an hour, the light riders from Lithuania turn around, and run. We have won, the knights think. And many of them ride after them, further and further, out of their line. {^NOW THERE IS A HOLE} Some historians say that this was a trick. Others say that they were really running. People still argue about it.
+[battle return]
+{THEY COME BACK} But a book from that same year says what happened next. The riders came back. And the knights who had chased them could not find their way home. The Poles were standing in between.
+
+# The king is alone | One knight sees him | One Knight Rode Straight at the King | What would you do, if a knight rode at you, and you had half a stick? It is fourteen ten, in the middle of the biggest battle these men have ever seen.
+[battle alone]
+{HIDE THE FLAG} And now the king is almost alone. His men take down his flag, so that nobody can see where he is. But one knight does see him. He lowers his lance, and he comes.
+[hero jagiello alone]
+{HALF A LANCE} Next to the king, there is a young man. He is not a knight. He writes the king's letters. He picks up a broken lance, and he hits that knight off his horse. {HE SAID NO} Do you want to be a knight, the king asks? No thank you, he says. I want to work for the church. And later, he became one of the most powerful men in Poland.
+
+# The chains | They had brought chains | They Brought Chains for the Losers | What do you bring to a battle, if you are sure that you will win? It is fourteen ten, and the Teutonic Knights are in trouble.
+[battle ring]
+{^ALL AROUND THEM} Now there are riders on every side. Ulrich does not run. He falls, with almost all of the men who lead his army.
+[battle end]
+{WHAT WAS IN THE WAGONS} In the camp, the Poles open the wagons, and they find chains. The knights had brought them for their prisoners. They were that sure that they would win. So the king's men put the knights in their own chains. Imagine how that felt. And the two swords? The king took them home. For hundreds of years, they were a treasure of Poland.

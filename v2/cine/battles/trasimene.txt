@@ -1,0 +1,78 @@
+// Facts: Polybius 3.77-85 (mist, the hidden army, about 15,000 fallen, more than 15,000 prisoners, 1,500 lost by Hannibal, the allies sent home free), Livy 22.1-7 (the marsh, the eye, the horse and the standard,
+// three hours, the earthquake that nobody felt, Ducarius, the women at the gates). Only Livy names Ducarius and tells of the earthquake, so the story says "one writer". Checked 23 Dec 2026.
+title: He Hid a Whole Army in the Fog, and Rome Walked Right In
+opening: Something is in the fog
+about: Italy, 217 BC. A Roman army walks along a lake on a foggy morning. Hannibal's whole army is standing on the hills right above them, and nobody has noticed.
+source: Polybius, Histories, book 3; Livy, History of Rome, book 22
+tags: #history #hannibal #trasimene #rome #battle
+brief: Trasimene 217 BC: Hannibal Hid an Army in the Fog | 0 1 3 4 6 7 9 10 12 13 15
+thumb: HE HID / A WHOLE / ARMY
+thumb scene: wait 5
+long: no
+ground: green
+hills: 1.3
+lake: 860
+ridge: 300 560 11
+forest: 120-560 40-180
+forest: 1380-1840 40-180
+
+north: Hannibal's army | blue
+south: The Romans | red
+place: Rome, 12.48, 41.89
+place: Arezzo, 11.88, 43.46
+place: Lake Trasimene, 12.10, 43.13
+place: The marsh, 11.05, 43.80
+
+unit: ca | north | spearman | Hannibal's best men | middle row 1 460x80 | best men
+unit: ga | north | tribesman | The Gauls | left row 1 340x80 | gauls
+unit: nu | north | light_rider | Hannibal's riders | right row 1 320x70 | his riders, hannibal's riders
+unit: ra | south | legionary | | left row 1 420x50 |
+unit: rb | south | legionary | The Romans | middle row 1 420x50 | romans, roman army, roman soldiers
+unit: rc | south | legionary | The men in front | right row 1 380x50 | men in front, at the front
+hero: Hannibal | ca | He has beaten Rome once already | same
+hero: Flaminius | rb | He leads this Roman army | helmet=monte helmetColor=#ffd75a crest=side plume=#ffffff armor=plate armorColor=#f0c050 cape=#b01030 beard=no hair=#8a8a8a legColor=#7a5a3a coat=#c9a27a mane=#5a3418
+hero: Ducarius | ga | A rider from the north | helmet=thracian helmetColor=#c98a4a crest=wings armor=mail armorColor=#8fa3b8 cape=#1fae8a beard=#d9a04a hair=#d9a04a legs=trousers legColor=#4d5a7a sleeves=yes coat=#e6e0d4 mane=#c9a23a
+
+phase wait mist: ca back 80; ga back 80; nu back 80; ra gone; rb gone; rc gone
+phase walk mist: ra enters; rb enters; rc enters; ra left 300; rb left 300; rc left 300; ra right 300; rb right 300; rc right 300
+phase charge mist: ca forward 200; ga forward 200; nu forward 200
+phase fight mist: ga meets ra; ca meets rb; nu meets rc; ra falls 70; rb falls 70; rc falls 85
+phase water mist: ra back 130; rb back 110; ra falls 35; rb falls 45; ga forward 130; ca forward 110; rc falls 60
+phase clear day: ra gone; rb falls 12; rc right 60; rc forward 260; rc falls 60; nu gone; ca back 40; ga back 40
+phase after day: ca home; ga home; nu home; ra gone; rb gone; rc home; rc falls 60
+
+# Opening | Something is in the fog | He Hid a Whole Army in the Fog | How do you hide a whole army?
+[battle walk]
+{YOU CANNOT SEE A THING} These are Romans, walking along a lake. It is early, and the fog is so thick that they can hardly see each other. There is nobody here, they think.
+[battle wait]
+{THEY ARE NOT ALONE} And right above them, on the hills, there is a whole army. Tens of thousands of men. They are standing very still, and they are waiting.
+
+# The man with one eye | He lost an eye to surprise them | He Lost an Eye to Win This Battle | Would you give up one eye, to surprise somebody? It is two hundred and seventeen, before Christ. Hannibal is in Italy, and Rome is looking for him.
+[hero hannibal wait]
+{THE MAN WITH ONE EYE} This is Hannibal. He wants to beat Rome, and Rome is guarding all the good roads. So he takes the worst one.
+[map 11.9 43.0 420: mark Rome | Rome | red | r; route The marsh > Arezzo > Lake Trasimene blue; mark Arezzo | The Romans wait here | red | r; pulse Lake Trasimene]
+{FOUR DAYS IN THE WATER} He walks his army through a marsh. Four days and three nights in the water, with nowhere dry to sleep. He gets sick there, and he loses an eye. {AND THEN HE WALKS PAST} But he comes out behind the Romans. And then he does something strange. He walks right past them, close enough to be seen, and he burns every farm on the way, so that they can see the smoke.
+
+# The angry general | He wants them to be angry | He Burned Farms Just to Make One Man Angry | Why would you make your enemy angry on purpose? It is two hundred and seventeen, before Christ. Hannibal is burning farms in Italy.
+[hero flaminius walk]
+{EXACTLY WHAT HE WANTS} This is Flaminius. He leads the Romans, and he is furious. Wait for the other army, his officers say. He does not want to wait. One writer says that his horse threw him off that day, and that a flag was stuck so deep in the ground that they had to dig it out. {HE GOES ANYWAY} Everybody thought that was a bad sign. He went anyway.
+[battle wait]
+{THE PERFECT PLACE} Hannibal has found the perfect place. Hills on one side, a lake on the other, and only a small road in between. In the night, he puts his whole army on the hills. No fires, and no noise. Can you imagine keeping thousands of people quiet for a whole night? And in the morning, there is fog too.
+
+# The trap | The door closes behind them | They Walked Into a Trap They Could Not See | What would you do, if you heard an army, but you could not see it? It is two hundred and seventeen, before Christ. The Romans are walking along a lake, in thick fog.
+[battle walk]
+{NOBODY WENT TO LOOK} The Romans walk in, in one long line. Nobody has gone ahead to look. And Hannibal waits, until almost all of them are inside.
+[battle charge]
+{NOW} And then he gives the sign. {^FROM EVERY HILL AT ONCE} The whole army runs down the hills, everywhere at the same time. The Romans hear them before they see them. They are still in a walking line. Most of them have no time to get ready.
+
+# The earthquake | Nobody noticed | The Ground Shook, and Nobody Noticed | Could you miss an earthquake? It is two hundred and seventeen, before Christ. In thick fog, next to a lake in Italy, Hannibal has caught a Roman army.
+[battle fight]
+{THREE HOURS} They fight for three hours, and nobody can see more than a few steps. One writer says that there was an earthquake during this battle. It broke houses in many towns. And the men who were fighting did not even notice.
+[battle water]
+{^NOWHERE TO GO} Behind the Romans, there is only the lake. Some of them walk into the water, until only their heads are above it. But the riders come in after them. {HE KNOWS THAT FACE} And one rider, Ducarius, sees Flaminius. Years ago, Flaminius had burned the land of his people. He knows that face. And that is the end of Flaminius.
+
+# The fog lifts | What they saw from the hill | They Got Out, and Then the Fog Lifted | What do you see, when the fog goes away? It is two hundred and seventeen, before Christ. Hannibal has caught a whole Roman army next to a lake.
+[battle clear]
+{SIX THOUSAND GET OUT} About six thousand men at the front fight their way through, and up a hill. They hear the noise behind them, but they cannot see who is winning. And then the sun comes out, and the fog is gone. {^NOW THEY CAN SEE} There is no army any more. Fifteen thousand Romans have fallen. The next day, those six thousand give up too.
+[battle after]
+{WHAT ROME WAS TOLD} In Rome, people stand at the gates for days, and wait for someone to come home. A man comes out and tells them, we have lost a great battle. That is all he says. How do you hide a whole army? You find a hill, some fog, and somebody who is too angry to look.

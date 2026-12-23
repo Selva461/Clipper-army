@@ -55,7 +55,7 @@ SOLDIERS = {
 }
 # What can stand on the field, and how its place is written: across, then down (0 is the far edge, 1080 the near one).
 PROPS = {"forest": r"(\d+-\d+ \d+-\d+)", "wall": r"(\d+-\d+ \d+)", "stakes": r"(\d+-\d+ \d+) (?P<face>north|south)", "wagons": r"(\d+-\d+ \d+-\d+)", "tent": r"(\d+ \d+)(?: (?P<color>#\w{6}))?", "fire": r"(\d+-\d+ \d+)"}
-MOODS = ("dawn", "day", "haze", "dusk", "storm")
+MOODS = ("dawn", "day", "haze", "dusk", "storm", "mist")
 
 
 def dress(kind, color):
@@ -199,12 +199,21 @@ def build(name, text):
             units[k], looks[f"{name}_{k}"], labels[k] = f"{name}_{k}", dress(kind, color(k)), label or None
             alias.update({w.strip().lower(): k for w in (say[0].split(",") if say else []) + [label] if w.strip()})
         elif key == "hero":
-            who, leads, line_, words = _parts(rest, 4, line)
+            who, leads, line_, words, *extra = _parts(rest, 4, line)
             if leads not in units:
                 raise Mistake(f"{who} leads nobody: {line!r}")
             k = who.lower().replace(" ", "_")
             heroes[f"_{k}"] = dict(name=who, look=k, leads=leads, line=line_)
-            looks[k] = hero_look(color(leads), words)
+            if extra and extra != ["on foot"]:
+                raise Mistake(f"after the look, only 'on foot' may follow: {line!r}")
+            if extra:
+                heroes[f"_{k}"]["afoot"] = color(leads)
+            if words.strip() == "same":                         # somebody the older films already show
+                if not casting.LOOKS.get(k, {}).get("star"):
+                    raise Mistake(f"nobody called {who} has a look yet: {line!r}")
+                looks[k] = casting.LOOKS[k]
+            else:
+                looks[k] = hero_look(color(leads), words)
             alias[re.escape(who.lower()) + "(?!')"] = f"_{k}"
         elif key == "place":
             n, lon, lat = _parts(rest.replace(",", "|"), 3, line)
@@ -214,6 +223,10 @@ def build(name, text):
             if not 0 <= top < foot <= 1080 or not 0 < rise <= 15:
                 raise Mistake(f"a ridge is top edge, foot and height in metres (up to 15): {line!r}")
             head["ridge"] = [top, foot, rise]
+        elif key == "lake":                                     # `lake: 880`: everything south of that line is water
+            if not rest.isdigit() or not 780 <= int(rest) <= 1080:
+                raise Mistake(f"a lake is the line where the water begins, 780 to 1080: {line!r}")
+            head["lake"] = int(rest)
         elif key in PROPS:                                      # `forest: 60-560 90-300`, `wall: 200-1700 470 in siege, attack`
             where, _, moments = rest.partition(" in ")
             m = re.fullmatch(PROPS[key], where.strip())
@@ -305,8 +318,7 @@ def build(name, text):
     wet = [p for p in order if scenes[p]["mood"] == "storm"]
     if wet:
         props["rain"] = wet
-    if "ridge" in head:
-        cast["ridge"] = head["ridge"]
+    cast.update({k: head[k] for k in ("ridge", "lake") if k in head})
     if props or any(looks[n].get("weapon") == "bow" for n in units.values()):
         cast["props"] = props
     shorts = [(f"part{i}", c["scenes"], c["hook"], c["title"]) for i, c in enumerate(chapters) if c["title"]]

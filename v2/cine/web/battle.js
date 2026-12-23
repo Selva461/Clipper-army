@@ -32,6 +32,7 @@ export class Battle {
     let h = (fbm(x * .021, z * .021, this.seed) - .47) * 3.0 * smooth((r - 20) / 260 + .28) + (vn(x * .16, z * .16, 9) - .5) * .16;
     if (far > 0) { const n = fbm(x * .0021 + 7, z * .0021, this.seed + 30, 5); h += far * (n * n * 330 - 26) * (this.job.hills ?? 1); }
     if (this.job.ridge) { const [top, foot, rise] = this.job.ridge; h += rise * smooth((wz(foot) - z) / (wz(foot) - wz(top))) * (1 - smooth((r - 170) / 160)); }     // the north side stands on a hill
+    if (this.job.lake) { const d = z - wz(this.job.lake); h = lerp(h, -4.5, smooth((d + 4) / 30) * (1 - smooth((d - 420) / 260)) * (1 - smooth((Math.abs(x) - 620) / 260))); }     // the south shore, with hills on the far side
     if (this.job.river) { const d = Math.abs(x - this.riverX(clamp(z, -400, 400))); h -= 2.6 * smooth(1 - (d - 5) / 9); }
     return h;
   }
@@ -62,13 +63,13 @@ export class Battle {
             normal=normalize(normal-(viewMatrix*vec4(b.x,0.,b.y,0.)).xyz*fade); }`);
     };
     const near = new THREE.Mesh(mk(9000, 300, true), m); near.receiveShadow = true; near.frustumCulled = false; this.group.add(near);
-    if (this.job.river) {
-      const g = new THREE.PlaneGeometry(60, 1400, 1, 1); g.rotateX(-Math.PI / 2);
+    if (this.job.river || this.job.lake) {
+      const g = this.job.lake ? new THREE.PlaneGeometry(1800, 720, 1, 1) : new THREE.PlaneGeometry(60, 1400, 1, 1); g.rotateX(-Math.PI / 2);
       const wm = new THREE.MeshStandardMaterial({ color: new THREE.Color(.035, .075, .075), roughness: .08, metalness: 0, envMapIntensity: 1.5 });
       wm.onBeforeCompile = s => { Object.assign(s.uniforms, u); s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vW;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvW=(modelMatrix*vec4(position,1.)).xyz;');
         s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vW; uniform sampler2D tNoise; uniform float uTime;')
           .replace('#include <normal_fragment_maps>', 'vec3 a=texture2D(tNoise,vW.xz*.045+vec2(0.,uTime*.012)).rgb, b=texture2D(tNoise,vW.xz*.11-vec2(uTime*.01,uTime*.018)).gbr; normal=normalize(normal+(viewMatrix*vec4((a.r+b.r-1.)*.22,0.,(a.g+b.g-1.)*.22,0.)).xyz);'); };
-      const w = new THREE.Mesh(g, wm); w.position.set(wx(170), -1.35, 0); w.receiveShadow = true; this.group.add(w);
+      const w = new THREE.Mesh(g, wm); w.position.set(this.job.lake ? 0 : wx(170), -1.35, this.job.lake ? wz(this.job.lake) + 355 : 0); w.receiveShadow = true; this.group.add(w);
     }
   }
   buildPlants() {
@@ -91,13 +92,13 @@ export class Battle {
     // trees and shrubs beyond the fighting ground; stones on it
     const T = new THREE.IcosahedronGeometry(1, 2), tp = T.attributes.position; for (let i = 0; i < tp.count; i++) { const x = tp.getX(i), y = tp.getY(i), z = tp.getZ(i), k = .74 + .5 * vn(x * 2.6 + 9, y * 2.6 + z * 1.9 + 5, 77); tp.setXYZ(i, x * k, y * k * .82, z * k); } T.computeVertexNormals();
     const inst = (geo, col, count, place, rough = 1) => { const im = new THREE.InstancedMesh(geo, new THREE.MeshStandardMaterial({ color: new THREE.Color(...col), roughness: rough, envMapIntensity: .7 }), count), o = new THREE.Object3D(), c = new THREE.Color(); let k = 0; for (let i = 0; k < count && i < count * 6; i++) { const p = place(i); if (!p) continue; o.position.set(p[0], this.height(p[0], p[1]) + p[2], p[1]); o.scale.set(p[3], p[3] * p[4], p[3]); o.rotation.set(0, i * 1.7, 0); o.updateMatrix(); im.setMatrixAt(k, o.matrix); const v = .7 + .6 * hash(i, 8); im.setColorAt(k++, c.setRGB(v, v, v * .95)); } im.count = k; im.castShadow = im.receiveShadow = true; im.frustumCulled = false; this.group.add(im); };
-    const spot = (i, s, r0, r1) => { const a = hash(i, s) * 6.283, r = r0 + (r1 - r0) * Math.pow(hash(i, s + 1), .8), x = Math.cos(a) * r * 1.25, z = Math.sin(a) * r; return fbm(x * .008, z * .008, 55) > .47 && !(this.job.river && Math.abs(x - this.riverX(clamp(z, -400, 400))) < 14) ? [x, z] : null; };
+    const spot = (i, s, r0, r1) => { const a = hash(i, s) * 6.283, r = r0 + (r1 - r0) * Math.pow(hash(i, s + 1), .8), x = Math.cos(a) * r * 1.25, z = Math.sin(a) * r; return fbm(x * .008, z * .008, 55) > .47 && !(this.job.river && Math.abs(x - this.riverX(clamp(z, -400, 400))) < 14) && !(this.job.lake && this.height(x, z) < -1) ? [x, z] : null; };
     const treeAt = i => { const p = spot(i, 11, 175, 900); return p && [...p, 0, 2.4 + 2.6 * hash(i, 5), 1]; };
     inst(T, this.pal.tree, 700, i => { const p = treeAt(i); return p && [p[0], p[1], p[3] * 1.05, p[3], .95]; });
     inst(new THREE.CylinderGeometry(.05, .11, 1.2, 5), [.12, .08, .045], 700, i => { const p = treeAt(i); return p && [p[0], p[1], p[3] * .3, p[3], 1]; });
     inst(T, this.pal.tree.map(v => v * 1.35), 500, i => { const p = spot(i, 21, 128, 420); return p && [...p, .15, .4 + .8 * hash(i, 6), .8]; });
     const St = new THREE.DodecahedronGeometry(1, 1), sp = St.attributes.position; for (let i = 0; i < sp.count; i++) { const k = .8 + .4 * vn(sp.getX(i) * 3 + 4, sp.getY(i) * 3 + sp.getZ(i) * 2 + 8, 3); sp.setXYZ(i, sp.getX(i) * k, sp.getY(i) * k * .6, sp.getZ(i) * k); } St.computeVertexNormals();
-    inst(St, [.34, .29, .22], 420, i => [(hash(i, 31) - .5) * 520, (hash(i, 32) - .5) * 420, .02, .06 + .5 * Math.pow(hash(i, 33), 5), 1]);
+    inst(St, [.34, .29, .22], 420, i => this.job.lake && (hash(i, 32) - .5) * 420 > wz(this.job.lake) ? null : [(hash(i, 31) - .5) * 520, (hash(i, 32) - .5) * 420, .02, .06 + .5 * Math.pow(hash(i, 33), 5), 1]);
   }
   // ---------------------------------------------------------------- armies
   buildUnits() {
