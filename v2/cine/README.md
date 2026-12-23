@@ -86,3 +86,7 @@ Settings: `CINE_BROWSER` (browser path), `CINE_BUILD` (cache folder), `CINE_WORK
 `CINE_SOFTWARE=1` (no graphics card, very slow, for tests).
 
 three.js is MIT licensed (`web/vendor/LICENSE`). Cinzel and EB Garamond are under the SIL Open Font License.
+
+## Rating a finished video
+
+`python rate.py build/all/emperors/film_x/final.mp4` sends the file to Gemini (free plan, key from `.env`) and asks for nine scores, twice, each time in a new conversation. `python rate.py --table` lists every rating so far. The goal for a video is 9 overall. Never change `QUESTION` to get a better number: a changed question starts a new series, and its scores do not compare with the old ones. Gemini's score is one AI's opinion, so check it against views and % watched.
