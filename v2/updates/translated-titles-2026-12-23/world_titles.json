@@ -1334,6 +1334,36 @@
     "ru": "Они привезли цепи для проигравших. Грюнвальд, 1410",
     "bn": "তারা পরাজিতদের জন্য শিকল এনেছিল। গ্রুনওয়াল্ড, ১৪১০"
    }
+  },
+  "emperors/film_zama_full_stop": {
+   "title": "He Stopped in the Middle of a Battle, and Beat Hannibal",
+   "titles": {
+    "es": "Se detuvo en plena batalla y venció a Aníbal. Zama, 202 a. C.",
+    "pt": "Ele parou no meio da batalha e venceu Aníbal. Zama, 202 a.C.",
+    "hi": "वह जंग के बीच में रुक गया, और हैनिबल को हरा दिया। ज़ामा, 202 ईसा पूर्व",
+    "id": "Dia berhenti di tengah pertempuran, lalu mengalahkan Hannibal. Zama, 202 SM",
+    "ar": "توقف في منتصف المعركة، وهزم حنبعل. زاما، 202 ق.م",
+    "fr": "Il s'est arrêté en pleine bataille, et il a battu Hannibal. Zama, 202 av. J.-C.",
+    "de": "Er hielt mitten in der Schlacht an und besiegte Hannibal. Zama, 202 v. Chr.",
+    "ja": "戦いの途中で止まり、ハンニバルに勝った男。ザマ、紀元前202年",
+    "ru": "Он остановился посреди битвы и победил Ганнибала. Зама, 202 до н.э.",
+    "bn": "যুদ্ধের মাঝখানে থেমে গিয়েও তিনি হ্যানিবালকে হারান। জামা, ২০২ খ্রিস্টপূর্ব"
+   }
+  },
+  "emperors/film_cannae_lose_the_middle": {
+   "title": "Hannibal Let Rome Push Him Back. It Was a Trap.",
+   "titles": {
+    "es": "Aníbal dejó que Roma lo hiciera retroceder. Era una trampa. Cannas, 216 a. C.",
+    "pt": "Aníbal deixou Roma empurrá-lo para trás. Era uma armadilha. Canas, 216 a.C.",
+    "hi": "हैनिबल ने रोम को उसे पीछे धकेलने दिया। यह एक जाल था। कैने, 216 ईसा पूर्व",
+    "id": "Hannibal membiarkan Romawi memukulnya mundur. Itu jebakan. Kanna, 216 SM",
+    "ar": "ترك حنبعل روما تدفعه إلى الخلف. كان ذلك فخًا. كاناي، 216 ق.م",
+    "fr": "Hannibal a laissé Rome le faire reculer. C'était un piège. Cannes, 216 av. J.-C.",
+    "de": "Hannibal ließ sich von Rom zurückdrängen. Es war eine Falle. Cannae, 216 v. Chr.",
+    "ja": "ハンニバルはわざとローマに押された。それは罠だった。カンナエ、紀元前216年",
+    "ru": "Ганнибал дал Риму оттеснить себя. Это была ловушка. Канны, 216 до н.э.",
+    "bn": "হ্যানিবাল রোমকে তাঁকে পিছু হটাতে দেন। সেটা ছিল ফাঁদ। কানাই, ২১৬ খ্রিস্টপূর্ব"
+   }
   }
  },
  "already_uploaded": {
