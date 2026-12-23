@@ -25,7 +25,7 @@ Views below were read from the platforms on 23 Dec. Lines marked MODELLED are ou
 |---|---|---|
 | Emperors at War | 5 videos, 645 views, 1 subscriber | 6 Reels, 2,118 views, best 1,388 |
 | Plot Twist Daily and Peak Stream | 18 public videos each, 3 views in total | 74 views on 1 Reel, 230 on 4 |
-| ChatClipIt | 45 public videos, view total not read yet | 2,312 views on 32 Reels, mostly old streamer clips; flagged "Unoriginal content" on 2 Dec |
+| ChatClipIt | 46 public videos, 125 views in total, about 31 of them old streamer clips | 2,312 views on 32 Reels, mostly old streamer clips; flagged "Unoriginal content" on 2 Dec |
 
 ## Decisions
 
@@ -34,7 +34,7 @@ Views below were read from the platforms on 23 Dec. Lines marked MODELLED are ou
 | **Emperors at War** | One wide whole-battle video a day when one is ready (3-5 min first, the 8-13 min film 3+ days later), 2 Shorts and 6 Reels a day | 1,000 subscribers + 4,000 hours by 31 Jan 2027; if missed, 8,000 hours in 2027 | 5 wide videos with under 100 views each after 72 hours: change title, thumbnail and opening before changing the subject |
 | **Peak Stream** | Stories stop. Next: 3D cutaways of how machines work | One wide 3-5 min pilot that passes the production-quality rule, then 5 videos | After 5 videos, no video above 500 views or under 30% watched: next idea |
 | **Plot Twist Daily** | Stories stop. Channel rests | Gets a format only after the machines pilot is judged | n/a |
-| **ChatClipIt** | Group-chat drama only, 1 a day, no streamer clips | Clear the Instagram flag with 30 days of originals | Judge 23 Jan 2027: flag still there and no post above the channel's median = stop |
+| **ChatClipIt** | Channel rests (changed the same day: 125 views on 46 videos, and nothing left to post) | Gets a format only after the machines pilot is judged | n/a |
 
 ### Why
 - **Emperors at War** is the only channel whose new videos strangers watch. Battle Probe, a 6,170-subscriber channel, got
