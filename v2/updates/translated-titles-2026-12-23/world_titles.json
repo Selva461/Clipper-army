@@ -824,6 +824,201 @@
     "ru": "Как остановить 200 колесниц с лезвиями? Одним шагом.",
     "bn": "ধারালো ফলা লাগানো ২০০ রথ থামাবেন কীভাবে? মাত্র এক পা সরে।"
    }
+  },
+  "emperors_long/film_hastings_brief": {
+   "title": "Hastings 1066: They Ran Away to Win England",
+   "titles": {
+    "es": "Hastings, 1066: huyeron para conquistar Inglaterra",
+    "pt": "Hastings, 1066: eles fugiram para conquistar a Inglaterra",
+    "hi": "हेस्टिंग्स, 1066: वे भागे, और इंग्लैंड जीत लिया",
+    "id": "Hastings, 1066: mereka kabur demi merebut Inggris",
+    "ar": "هاستينغز، 1066: هربوا ليفوزوا بإنجلترا",
+    "fr": "Hastings, 1066 : ils ont fui pour conquérir l'Angleterre",
+    "de": "Hastings, 1066: Sie liefen davon, um England zu erobern",
+    "ja": "ヘイスティングズ、1066年：逃げてイングランドを手に入れた軍",
+    "ru": "Гастингс, 1066: они побежали, чтобы завоевать Англию",
+    "bn": "হেস্টিংস, ১০৬৬: পালিয়েই তারা ইংল্যান্ড জয় করে"
+   }
+  },
+  "emperors/film_hastings_part0": {
+   "title": "The Wall That Beat an Army All Day",
+   "titles": {
+    "es": "El muro de escudos que frenó a un ejército todo el día. Hastings, 1066",
+    "pt": "O muro de escudos que segurou um exército o dia todo. Hastings, 1066",
+    "hi": "ढालों की वह दीवार जिसने दिन भर एक सेना को रोके रखा। हेस्टिंग्स, 1066",
+    "id": "Dinding perisai yang menahan satu pasukan seharian. Hastings, 1066",
+    "ar": "جدار الدروع الذي صدّ جيشًا طوال اليوم. هاستينغز، 1066",
+    "fr": "Le mur de boucliers qui a tenu tête à une armée tout un jour. Hastings, 1066",
+    "de": "Der Schildwall, der ein Heer den ganzen Tag aufhielt. Hastings, 1066",
+    "ja": "一日中、軍を食い止めた盾の壁。ヘイスティングズ、1066年",
+    "ru": "Стена щитов, которая весь день сдерживала армию. Гастингс, 1066",
+    "bn": "যে ঢালের দেয়াল সারাদিন এক সেনাকে ঠেকিয়ে রাখে। হেস্টিংস, ১০৬৬"
+   }
+  },
+  "emperors/film_hastings_part1": {
+   "title": "Three Men Wanted One Crown",
+   "titles": {
+    "es": "Tres hombres querían una sola corona. Inglaterra, 1066",
+    "pt": "Três homens queriam uma só coroa. Inglaterra, 1066",
+    "hi": "तीन लोग, एक ही ताज। इंग्लैंड, 1066",
+    "id": "Tiga pria menginginkan satu mahkota. Inggris, 1066",
+    "ar": "ثلاثة رجال أرادوا تاجًا واحدًا. إنجلترا، 1066",
+    "fr": "Trois hommes voulaient la même couronne. Angleterre, 1066",
+    "de": "Drei Männer wollten eine Krone. England, 1066",
+    "ja": "一つの王冠を三人が狙った。イングランド、1066年",
+    "ru": "Трое хотели одну корону. Англия, 1066",
+    "bn": "তিনজন চেয়েছিলেন একটিই মুকুট। ইংল্যান্ড, ১০৬৬"
+   }
+  },
+  "emperors/film_hastings_part2": {
+   "title": "They Thought He Was Dead, So He Showed His Face",
+   "titles": {
+    "es": "Creían que había muerto, así que mostró la cara. Hastings, 1066",
+    "pt": "Achavam que ele estava morto, então ele mostrou o rosto. Hastings, 1066",
+    "hi": "सबको लगा वह मर गया, तो उसने अपना चेहरा दिखाया। हेस्टिंग्स, 1066",
+    "id": "Mereka mengira ia tewas, maka ia menunjukkan wajahnya. Hastings, 1066",
+    "ar": "ظنوا أنه مات، فكشف لهم عن وجهه. هاستينغز، 1066",
+    "fr": "On le croyait mort, alors il a montré son visage. Hastings, 1066",
+    "de": "Sie hielten ihn für tot, also zeigte er sein Gesicht. Hastings, 1066",
+    "ja": "死んだと思われた彼は、兜を上げて顔を見せた。ヘイスティングズ、1066年",
+    "ru": "Его считали мёртвым, и он показал лицо. Гастингс, 1066",
+    "bn": "সবাই ভেবেছিল তিনি মৃত, তাই তিনি মুখ দেখালেন। হেস্টিংস, ১০৬৬"
+   }
+  },
+  "emperors/film_hastings_part3": {
+   "title": "They Ran Away on Purpose, and It Worked",
+   "titles": {
+    "es": "Huyeron a propósito, y funcionó. Hastings, 1066",
+    "pt": "Eles fugiram de propósito, e deu certo. Hastings, 1066",
+    "hi": "वे जानबूझकर भागे, और चाल काम कर गई। हेस्टिंग्स, 1066",
+    "id": "Mereka sengaja kabur, dan berhasil. Hastings, 1066",
+    "ar": "هربوا عمدًا، ونجحت الخدعة. هاستينغز، 1066",
+    "fr": "Ils ont fui exprès, et ça a marché. Hastings, 1066",
+    "de": "Sie flohen mit Absicht, und es klappte. Hastings, 1066",
+    "ja": "わざと逃げる作戦が成功した。ヘイスティングズ、1066年",
+    "ru": "Они побежали нарочно, и это сработало. Гастингс, 1066",
+    "bn": "তারা ইচ্ছে করেই পালায়, আর কৌশলটা কাজে লাগে। হেস্টিংস, ১০৬৬"
+   }
+  },
+  "emperors/film_hastings_part4": {
+   "title": "Did an Arrow Really Kill King Harold?",
+   "titles": {
+    "es": "¿De verdad una flecha mató al rey Haroldo? Hastings, 1066",
+    "pt": "Foi mesmo uma flecha que matou o rei Haroldo? Hastings, 1066",
+    "hi": "क्या राजा हेरोल्ड सच में तीर से मरे थे? हेस्टिंग्स, 1066",
+    "id": "Benarkah anak panah yang menewaskan Raja Harold? Hastings, 1066",
+    "ar": "هل قتل سهمٌ الملك هارولد حقًا؟ هاستينغز، 1066",
+    "fr": "Une flèche a-t-elle vraiment tué le roi Harold ? Hastings, 1066",
+    "de": "Tötete wirklich ein Pfeil König Harold? Hastings, 1066",
+    "ja": "ハロルド王は本当に矢で死んだのか？ヘイスティングズ、1066年",
+    "ru": "Правда ли, что короля Гарольда убила стрела? Гастингс, 1066",
+    "bn": "রাজা হ্যারল্ড কি সত্যিই তিরের আঘাতে মারা যান? হেস্টিংস, ১০৬৬"
+   }
+  },
+  "emperors_long/film_carrhae_brief": {
+   "title": "Carrhae 53 BC: How 10,000 Riders Beat 40,000 Romans",
+   "titles": {
+    "es": "Carras, 53 a. C.: cómo 10,000 jinetes vencieron a 40,000 romanos",
+    "pt": "Carras, 53 a.C.: como 10.000 cavaleiros venceram 40.000 romanos",
+    "hi": "कैरी, 53 ईसा पूर्व: 10,000 घुड़सवारों ने 40,000 रोमनों को कैसे हराया",
+    "id": "Carrhae, 53 SM: cara 10.000 penunggang kuda kalahkan 40.000 tentara Romawi",
+    "ar": "كارهاي، 53 ق.م: كيف هزم 10,000 فارس 40,000 روماني",
+    "fr": "Carrhes, 53 av. J.-C. : comment 10 000 cavaliers ont battu 40 000 Romains",
+    "de": "Carrhae, 53 v. Chr.: Wie 10.000 Reiter 40.000 Römer besiegten",
+    "ja": "カルラエ、紀元前53年：騎兵1万がローマ兵4万を破った方法",
+    "ru": "Карры, 53 до н.э.: как 10 000 всадников победили 40 000 римлян",
+    "bn": "কারহে, ৫৩ খ্রিস্টপূর্ব: ১০,০০০ ঘোড়সওয়ার কীভাবে ৪০,০০০ রোমানকে হারায়"
+   }
+  },
+  "emperors/film_carrhae_part0": {
+   "title": "Forty Thousand Romans Against Ten Thousand Bows",
+   "titles": {
+    "es": "Cuarenta mil romanos contra diez mil arcos. Carras, 53 a. C.",
+    "pt": "Quarenta mil romanos contra dez mil arcos. Carras, 53 a.C.",
+    "hi": "चालीस हज़ार रोमन बनाम दस हज़ार धनुष। कैरी, 53 ईसा पूर्व",
+    "id": "Empat puluh ribu tentara Romawi melawan sepuluh ribu busur. Carrhae, 53 SM",
+    "ar": "أربعون ألف روماني في مواجهة عشرة آلاف قوس. كارهاي، 53 ق.م",
+    "fr": "Quarante mille Romains contre dix mille arcs. Carrhes, 53 av. J.-C.",
+    "de": "Vierzigtausend Römer gegen zehntausend Bögen. Carrhae, 53 v. Chr.",
+    "ja": "ローマ兵4万 対 弓1万。カルラエ、紀元前53年",
+    "ru": "Сорок тысяч римлян против десяти тысяч луков. Карры, 53 до н.э.",
+    "bn": "চল্লিশ হাজার রোমান বনাম দশ হাজার ধনুক। কারহে, ৫৩ খ্রিস্টপূর্ব"
+   }
+  },
+  "emperors/film_carrhae_part1": {
+   "title": "He Had All the Money in Rome. He Wanted One More Thing",
+   "titles": {
+    "es": "Era el hombre más rico de Roma. Pero quería una cosa más",
+    "pt": "Ele era o homem mais rico de Roma. Mas queria mais uma coisa",
+    "hi": "वह रोम का सबसे अमीर आदमी था। फिर भी उसे एक चीज़ और चाहिए थी",
+    "id": "Dia orang terkaya di Roma. Tapi dia ingin satu hal lagi",
+    "ar": "كان أغنى رجل في روما. لكنه أراد شيئًا واحدًا آخر",
+    "fr": "C'était l'homme le plus riche de Rome. Il voulait encore une chose",
+    "de": "Er war der reichste Mann Roms. Doch er wollte noch etwas",
+    "ja": "ローマ一の大富豪が、もう一つだけ欲しがったもの",
+    "ru": "Он был богаче всех в Риме. Но хотел ещё кое-что",
+    "bn": "তিনি ছিলেন রোমের সবচেয়ে ধনী মানুষ। তবু আরও একটা জিনিস চাইতেন"
+   }
+  },
+  "emperors/film_carrhae_part2": {
+   "title": "The Army That Hid Its Armour Under Coats",
+   "titles": {
+    "es": "El ejército que escondió su armadura bajo mantos. Carras, 53 a. C.",
+    "pt": "O exército que escondeu a armadura sob mantos. Carras, 53 a.C.",
+    "hi": "वह सेना जिसने अपने कवच चोगों के नीचे छिपाए। कैरी, 53 ईसा पूर्व",
+    "id": "Pasukan yang menyembunyikan baju zirahnya di balik jubah. Carrhae, 53 SM",
+    "ar": "الجيش الذي أخفى دروعه تحت المعاطف. كارهاي، 53 ق.م",
+    "fr": "L'armée qui cachait ses armures sous des manteaux. Carrhes, 53 av. J.-C.",
+    "de": "Das Heer, das seine Rüstung unter Mänteln versteckte. Carrhae, 53 v. Chr.",
+    "ja": "外套の下に鎧を隠していた軍。カルラエ、紀元前53年",
+    "ru": "Армия, которая спрятала доспехи под плащами. Карры, 53 до н.э.",
+    "bn": "যে সেনা আলখাল্লার নিচে বর্ম লুকিয়ে রেখেছিল। কারহে, ৫৩ খ্রিস্টপূর্ব"
+   }
+  },
+  "emperors/film_carrhae_part3": {
+   "title": "He Waited for Them to Run Out of Arrows",
+   "titles": {
+    "es": "Esperó a que se les acabaran las flechas. Carras, 53 a. C.",
+    "pt": "Ele esperou que as flechas deles acabassem. Carras, 53 a.C.",
+    "hi": "वह उनके तीर ख़त्म होने का इंतज़ार करता रहा। कैरी, 53 ईसा पूर्व",
+    "id": "Dia menunggu sampai anak panah mereka habis. Carrhae, 53 SM",
+    "ar": "انتظر حتى تنفد سهامهم. كارهاي، 53 ق.م",
+    "fr": "Il attendait qu'ils n'aient plus de flèches. Carrhes, 53 av. J.-C.",
+    "de": "Er wartete, bis ihnen die Pfeile ausgehen. Carrhae, 53 v. Chr.",
+    "ja": "彼は敵の矢が尽きるのを待った。カルラエ、紀元前53年",
+    "ru": "Он ждал, когда у них кончатся стрелы. Карры, 53 до н.э.",
+    "bn": "তিনি অপেক্ষা করছিলেন কখন ওদের তির ফুরোবে। কারহে, ৫৩ খ্রিস্টপূর্ব"
+   }
+  },
+  "emperors/film_carrhae_part4": {
+   "title": "The Trap That Caught His Own Son",
+   "titles": {
+    "es": "La trampa en la que cayó su propio hijo. Carras, 53 a. C.",
+    "pt": "A armadilha que pegou o próprio filho dele. Carras, 53 a.C.",
+    "hi": "वह जाल जिसमें उसका अपना बेटा फँस गया। कैरी, 53 ईसा पूर्व",
+    "id": "Jebakan yang menjerat putranya sendiri. Carrhae, 53 SM",
+    "ar": "الفخ الذي وقع فيه ابنه. كارهاي، 53 ق.م",
+    "fr": "Le piège où est tombé son propre fils. Carrhes, 53 av. J.-C.",
+    "de": "Die Falle, in die sein eigener Sohn ging. Carrhae, 53 v. Chr.",
+    "ja": "実の息子がかかった罠。カルラエ、紀元前53年",
+    "ru": "Ловушка, в которую попал его собственный сын. Карры, 53 до н.э.",
+    "bn": "যে ফাঁদে পড়ে তাঁর নিজেরই ছেলে। কারহে, ৫৩ খ্রিস্টপূর্ব"
+   }
+  },
+  "emperors/film_carrhae_part5": {
+   "title": "Rome Never Forgot This Desert",
+   "titles": {
+    "es": "Roma nunca olvidó este desierto. Carras, 53 a. C.",
+    "pt": "Roma nunca esqueceu este deserto. Carras, 53 a.C.",
+    "hi": "रोम इस रेगिस्तान को कभी नहीं भूला। कैरी, 53 ईसा पूर्व",
+    "id": "Roma tak pernah melupakan gurun ini. Carrhae, 53 SM",
+    "ar": "لم تنسَ روما هذه الصحراء أبدًا. كارهاي، 53 ق.م",
+    "fr": "Rome n'a jamais oublié ce désert. Carrhes, 53 av. J.-C.",
+    "de": "Rom vergaß diese Wüste nie. Carrhae, 53 v. Chr.",
+    "ja": "ローマが決して忘れなかった砂漠。カルラエ、紀元前53年",
+    "ru": "Рим никогда не забыл эту пустыню. Карры, 53 до н.э.",
+    "bn": "রোম এই মরুভূমিকে কখনও ভোলেনি। কারহে, ৫৩ খ্রিস্টপূর্ব"
+   }
   }
  },
  "already_uploaded": {
