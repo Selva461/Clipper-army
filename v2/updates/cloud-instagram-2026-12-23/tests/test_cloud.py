@@ -1,0 +1,297 @@
+"""The hand-over to the cloud script, with the real script/Code.gs run by Node against a folder on disk and a pretend
+Instagram: nothing here reaches the internet. CLOUD_SCRIPT points at Code.gs when it isn't next to the tests."""
+import json
+import os
+import shutil
+import subprocess
+import sys
+from datetime import timedelta
+from pathlib import Path
+
+import pytest
+
+HERE = Path(__file__).resolve().parent
+sys.path[:0] = [str(HERE.parent), str(HERE.parents[1]), str(HERE)]
+from factory import cloud, stages  # noqa: E402
+from factory.ledger import iso, now, parse  # noqa: E402
+from test_factory import cfg, clip, env, make_folder  # noqa: E402,F401
+
+SCRIPT = Path(os.environ.get("CLOUD_SCRIPT", HERE.parent / "factory" / "cloud_script" / "Code.gs"))
+pytestmark = pytest.mark.skipif(not shutil.which("node"), reason="Node.js runs the script")
+IG = {"per_day": 6, "min_gap_h": 3, "trial": False, "ai_label": True, "cloud": True, "ahead": 60}
+
+
+class Box:
+    """cloud.Folder on a local directory."""
+    def __init__(self, root: Path):
+        self.dir = root / "Test cloud posting"
+        self.dir.mkdir(parents=True, exist_ok=True)
+
+    def files(self):
+        return {f.name: {"id": f.name, "size": f.stat().st_size} for f in self.dir.iterdir()}
+
+    def read(self, i):
+        return (self.dir / i).read_text(encoding="utf-8")
+
+    def write(self, name, body, file_id="", mime=""):
+        assert not (self.dir / name).exists() or file_id == name  # a second file of the same name would stop the script
+        (self.dir / name).write_bytes(body)
+
+    def delete(self, i):
+        (self.dir / i).unlink()
+
+
+class Account:
+    user, key = "42", "SECRETKEY"
+
+    def client(self, conf):
+        return self
+
+    def account(self):
+        return self.user
+
+    def token(self):
+        return self.key
+
+    def room(self):
+        return 0, 50
+
+    def create(self, *a, **k):
+        raise AssertionError("the laptop must not start a Reel that is the cloud's")
+
+
+@pytest.fixture
+def world(env, clip, tmp_path, monkeypatch):  # noqa: F811
+    l, d, _, work = env
+    drive, wf, clock = tmp_path / "drive", tmp_path / "world.json", [now()]
+    drive.mkdir()
+    wf.write_text(json.dumps({"containers": {}, "posts": [], "calls": [], "props": {}, "key": "SECRETKEY"}))
+    d.cloud, d.instagram = (lambda token, name: Box(drive)), Account()
+    for m in ("factory.cloud", "factory.stages", "factory.ledger"):
+        monkeypatch.setattr(f"{m}.now", lambda: clock[0])
+
+    class W:
+        ledger, deps, conf, box = l, d, cfg(instagram=dict(IG)), Box(drive)
+
+        def add(self, *ids):
+            for i in ids:
+                make_folder(work, i, clip)
+            stages.import_videos(l, self.conf, d)
+            stages.check(l, self.conf, d)
+
+        def laptop(self):
+            stages.cloud(l, self.conf, d)
+            stages.instagram(l, self.conf, d)
+
+        def script(self, minutes=10, ok=(0,), **change):
+            clock[0] += timedelta(minutes=minutes)
+            if change:
+                wf.write_text(json.dumps({**self.meta, **change}))
+            p = subprocess.run(["node", str(HERE / "run_script.js"), str(SCRIPT), str(drive), str(wf), iso(clock[0])],
+                               capture_output=True, text=True)
+            assert p.returncode in ok, p.stderr
+            return p.stderr
+
+        @property
+        def meta(self):
+            return json.loads(wf.read_text())
+
+        @property
+        def state(self):
+            return json.loads(self.box.read("state.json"))
+
+        def on(self):
+            """First contact: folder made, script runs once, key handed over, queue filled."""
+            stages.cloud(l, self.conf, d)
+            self.script()
+            self.laptop()
+    return W()
+
+
+def test_a_reel_is_handed_over_posted_once_and_comes_back_with_its_link_and_numbers(world):
+    world.add("t_v3/001")
+    world.on()
+    assert world.ledger.post("t_v3/001", "instagram")["state"] == "cloud"
+    for _ in range(4):
+        world.script()
+    assert len(world.meta["posts"]) == 1
+    assert world.meta["containers"]["c1"]["is_ai_generated"] == "true"
+    assert not (world.box.dir / "t_v3_001.mp4").exists()  # posted: Drive space is free again
+    world.script(25 * 60)
+    world.script(50 * 60)
+    world.laptop()
+    p = world.ledger.post("t_v3/001", "instagram")
+    assert (p["state"], p["remote_id"], p["url"]) == ("published", "m1", "https://instagram.com/reel/m1")
+    got = {r["age"]: json.loads(r["data"]) for r in world.ledger.q("SELECT * FROM metrics")}
+    # the 24 h numbers would have been lost with the laptop off; 72 h is still open, so the laptop takes it itself
+    assert list(got) == ["24h"] and got["24h"]["views"] == 900 and got["24h"]["avg_watch_ms"] == 21000
+    assert 24 <= got["24h"]["hours"] < 26
+
+
+def test_the_laptop_keeps_posting_until_the_script_has_run(world):
+    world.add("t_v3/001")
+    world.deps.instagram.create = lambda *a, **k: (_ for _ in ()).throw(cloud.ClipperError("laptop tried to post"))
+    world.laptop()
+    assert "laptop tried" in world.ledger.health("ig:t")["detail"] and world.ledger.post("t_v3/001", "instagram") is None
+    assert not (world.box.dir / "key.json").exists()  # the key isn't sent before there is a script to take it
+    assert not world.ledger.health("cloud:t")["ok"]
+
+
+def test_the_key_leaves_drive_once_the_script_has_it_and_a_new_key_replaces_it(world):
+    world.add("t_v3/001")
+    world.on()
+    assert (world.box.dir / "key.json").exists()
+    world.script()
+    world.laptop()
+    assert not (world.box.dir / "key.json").exists()
+    assert "SECRETKEY" not in "".join(f.read_text(errors="ignore") for f in world.box.dir.glob("*.json"))
+    world.deps.instagram.key = "NEWKEY"
+    world.laptop()
+    world.script(key="NEWKEY")
+    world.laptop()
+    assert not (world.box.dir / "key.json").exists() and world.state["problem"] == ""
+
+
+def test_pace_counts_the_gap_the_day_and_posts_made_elsewhere(world):
+    world.conf["channels"]["t"]["instagram"].update(per_day=2)
+    world.add(*(f"t_v3/00{i}" for i in range(4)))
+    world.on()
+    begun = []
+    for _ in range(40):  # 10 hours
+        world.script(15)
+        begun = [i["started_at"] for i in world.state["items"].values()]
+    assert len(begun) == 2 and parse(begun[1]) - parse(begun[0]) >= timedelta(hours=3)
+    world.script(24 * 60, used=2)  # a new day, but Meta has counted two posts made by hand
+    assert len(world.state["items"]) == 2
+    world.script(used=0)
+    assert len(world.state["items"]) == 3
+
+
+@pytest.mark.parametrize("runs_before, saved", [(0, '"state":"start"'), (1, '"state":"publishing"')])
+def test_a_run_that_dies_halfway_never_posts_twice(world, runs_before, saved):
+    world.add("t_v3/001")
+    world.on()
+    for _ in range(runs_before):
+        world.script()
+    world.script(ok=(3,), die_after=saved)
+    world.script(die_after="")
+    for _ in range(3):
+        world.script()
+    assert len(world.meta["posts"]) == 1 and world.state["items"]["t_v3/001"]["state"] == "published"
+
+
+def test_published_but_the_answer_was_lost_is_found_again_not_reposted(world):
+    world.add("t_v3/001")
+    world.on()
+    world.script()
+    m = world.meta  # Instagram published it, then the connection broke before the answer
+    m["containers"]["c1"]["status"] = "PUBLISHED"
+    s = world.state
+    m["posts"].append({"id": "m1", "caption": m["containers"]["c1"]["caption"], "timestamp": s["items"]["t_v3/001"]["started_at"]})
+    world.script(**m)
+    assert len(world.meta["posts"]) == 1 and world.state["items"]["t_v3/001"]["media_id"] == "m1"
+
+
+def test_an_outage_costs_nothing_a_refusal_gives_up_after_four(world):
+    world.add("t_v3/001")
+    world.on()
+    down = {"url": "/media", "code": 503, "body": {}}
+    for _ in range(6):
+        world.script(script=[down])
+    assert world.state["items"]["t_v3/001"]["refusals"] == 0
+    bad = {"url": "/media", "code": 400, "body": {"error": {"code": 100, "message": "bad caption"}}}
+    for _ in range(4):
+        world.script(script=[bad])
+    assert world.state["items"]["t_v3/001"]["state"] == "failed"
+    world.laptop()
+    p = world.ledger.post("t_v3/001", "instagram")
+    assert p["state"] == "failed" and "bad caption" in p["last_error"]
+
+
+def test_metas_dropped_upload_is_sent_again_after_40_minutes(world):
+    world.add("t_v3/001")
+    world.on()
+    drop = {"url": "rupload", "code": 400, "body": {"debug_info": {"type": "ProcessingFailedError"}}}
+    world.script(next_status="IN_PROGRESS", script=[drop])
+    world.script(30)
+    assert len(world.meta["containers"]) == 1
+    world.script(20, next_status="FINISHED")
+    for _ in range(3):
+        world.script()
+    assert len(world.meta["containers"]) == 2 and len(world.meta["posts"]) == 1
+
+
+def test_a_dead_key_is_reported_and_stops_only_the_posting(world):
+    world.add("t_v3/001")
+    world.on()
+    assert "sign-in ended" in world.script(ok=(2,), key="OTHER")
+    world.laptop()
+    h = world.ledger.health("cloud:t")
+    assert not h["ok"] and "sign-in ended" in h["detail"]
+
+
+def test_a_pulled_reel_is_taken_back_but_one_already_started_is_not(world):
+    world.add("t_v3/001", "t_v3/002")
+    world.on()
+    world.script()  # starts 001
+    for v in ("t_v3/001", "t_v3/002"):
+        world.ledger.move_video(v, "ready", "held", "Avles pulled it")
+    world.laptop()
+    assert [q["id"] for q in json.loads(world.box.read("plan.json"))["queue"]] == ["t_v3/001"]
+    assert world.ledger.post("t_v3/002", "instagram")["state"] == "cloud"  # not yet: a run may still hold the old queue
+    world.script()
+    world.script()
+    world.laptop()
+    assert world.ledger.post("t_v3/002", "instagram") is None and not (world.box.dir / "t_v3_002.mp4").exists()
+    assert world.ledger.post("t_v3/001", "instagram")["state"] == "published"
+
+
+def test_a_lost_state_file_stops_the_hand_over(world):
+    world.add("t_v3/001")
+    world.on()
+    world.box.delete("state.json")
+    world.laptop()
+    assert "state.json is gone" in world.ledger.health("cloud:t")["detail"]
+    world.script()  # and the script posts nothing without it
+    assert world.meta["posts"] == []
+
+
+def test_youtube_is_counted_in_the_cloud_for_windows_the_laptop_missed(world):
+    world.add("t_v3/001")
+    world.ledger.claim("t_v3/001", "youtube", "published", remote_id="yt1", publish_at=iso(cloud.now() - timedelta(hours=1)))
+    world.on()
+    world.script(25 * 60)
+    world.script(50 * 60)
+    world.laptop()
+    got = {(r["platform"], r["age"]): json.loads(r["data"]) for r in world.ledger.q("SELECT * FROM metrics")}
+    assert got[("youtube", "24h")]["views"] == 460 and ("youtube", "72h") not in got
+
+
+def test_one_reel_that_cannot_be_counted_does_not_stop_the_rest(world):
+    world.add("t_v3/001")
+    world.ledger.claim("t_v3/001", "youtube", "published", remote_id="yt1", publish_at=iso(cloud.now()))
+    world.on()
+    for _ in range(3):
+        world.script()
+    world.script(25 * 60, script=[{"url": "/insights", "code": 400, "body": {"error": {"code": 100, "message": "gone"}}}])
+    assert "gone" in world.state["items"]["t_v3/001"]["count_error"] and "24h" in world.state["youtube"]["yt1"]
+    world.script()
+    assert world.state["items"]["t_v3/001"]["metrics"]["24h"]["views"] == 900
+
+
+def test_drive_upload_is_one_multipart_request_and_the_name_is_only_set_once(monkeypatch, tmp_path):
+    import requests
+    sent = []
+
+    class R:
+        status_code, text = 200, ""
+    monkeypatch.setattr(requests, "request", lambda method, url, **k: sent.append((method, url, k)) or R())
+    f = cloud.Folder.__new__(cloud.Folder)
+    f.id, f._h = "F1", lambda: {"Authorization": "Bearer x"}
+    f.write("a.mp4", b"\x00\r\n--\xff", mime="video/mp4")
+    f.write("plan.json", b"{}", "id9")
+    edge = sent[0][2]["headers"]["Content-Type"].split("boundary=")[1].encode()
+    head, body = sent[0][2]["data"].split(b"--" + edge)[1:3]
+    assert json.loads(head.split(b"\r\n\r\n")[1]) == {"name": "a.mp4", "parents": ["F1"]}
+    assert body.split(b"\r\n\r\n", 1)[1] == b"\x00\r\n--\xff\r\n" and sent[0][0] == "POST"
+    assert sent[1][0] == "PATCH" and sent[1][1].endswith("/id9") and b"plan.json" not in sent[1][2]["data"]

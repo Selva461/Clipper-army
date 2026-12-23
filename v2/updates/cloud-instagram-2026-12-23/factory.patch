@@ -1,0 +1,114 @@
+diff --git a/v2/factory/__main__.py b/v2/factory/__main__.py
+index 532dda8..06284ed 100644
+--- a/v2/factory/__main__.py
++++ b/v2/factory/__main__.py
+@@ -68,6 +68,7 @@ def precheck(folder: Path):
+ def deps(l: Ledger, cfg: dict) -> stages.Deps:
+     from clipper import llm
+     from .ai import AI
++    from .cloud import Folder
+     from .youtube import Channel
+ 
+     def render(ch: str, stories: list[dict]):
+@@ -75,7 +76,8 @@ def deps(l: Ledger, cfg: dict) -> stages.Deps:
+         return v3.render_stories(ch, stories)
+     order = [p for p in cfg["ai"]["order"] if p in llm.providers()]
+     return stages.Deps(work=core.WORK, data=core.DATA, youtube=Channel, instagram=instagram, render=render,
+-                       ai=AI(l, cfg["ai"]["limits"], order) if order else None, precheck=precheck, log=log)
++                       ai=AI(l, cfg["ai"]["limits"], order) if order else None, precheck=precheck, log=log,
++                       cloud=Folder)
+ 
+ 
+ def main(argv: list[str]) -> int:
+diff --git a/v2/factory/ledger.py b/v2/factory/ledger.py
+index be3a8a8..90009cf 100644
+--- a/v2/factory/ledger.py
++++ b/v2/factory/ledger.py
+@@ -67,6 +67,7 @@ MOVES = {
+     "container": {"processing", "retry", "failed"},                 # Instagram: container made, file not sent
+     "processing": {"publishing", "retry", "failed"},                # file sent, Meta is processing it
+     "publishing": {"published", "failed"},
++    "cloud": {"published", "failed"},                               # Instagram: handed to the cloud script (cloud.py)
+     "retry": {"container", "failed"},                               # Meta said ERROR: nothing posted, new container
+     "published": set(),
+     "failed": set(),
+@@ -209,11 +210,11 @@ class Ledger:
+                    + (f" {fields['last_error']}" if fields.get("last_error") else ""), vid, platform)
+ 
+     def release(self, vid: str, platform: str, reason: str) -> None:
+-        """Drop an 'uploading' post that the platform is known not to have (refused, or absent from its upload
+-        list after a crash), so the video can be posted later."""
+-        cur = self.db.execute("DELETE FROM posts WHERE video_id=? AND platform=? AND state='uploading'", (vid, platform))
++        """Drop a post that the platform is known not to have, so the video can be posted later: an 'uploading' one
++        (refused, or absent from its upload list after a crash) or a 'cloud' one the script never started."""
++        cur = self.db.execute("DELETE FROM posts WHERE video_id=? AND platform=? AND state IN ('uploading','cloud')", (vid, platform))
+         if cur.rowcount != 1:
+-            raise StaleMove(f"{platform} post of {vid} was not uploading")
++            raise StaleMove(f"{platform} post of {vid} was not uploading or in the cloud")
+         self.event(f"{platform}:released", reason, vid, platform)
+ 
+     def fail_step(self, vid: str, platform: str, error: str, *, retry_in_s: float, max_attempts: int,
+diff --git a/v2/factory/runner.py b/v2/factory/runner.py
+index 2fe282e..ec7f9aa 100644
+--- a/v2/factory/runner.py
++++ b/v2/factory/runner.py
+@@ -9,7 +9,7 @@ from . import stages
+ from .ledger import Ledger
+ 
+ ORDER = [("import", stages.import_videos), ("check", stages.check), ("youtube", stages.youtube),
+-         ("instagram", stages.instagram), ("write", stages.write), ("render", stages.render),
++         ("cloud", stages.cloud), ("instagram", stages.instagram), ("write", stages.write), ("render", stages.render),
+          ("import2", stages.import_videos), ("check2", stages.check), ("collect", stages.collect),
+          ("health", stages.health)]
+ LEASE_S = 3 * 3600  # a tick that dies leaves the lease; after this the next tick may run
+diff --git a/v2/factory/stages.py b/v2/factory/stages.py
+index f53f041..edb2daf 100644
+--- a/v2/factory/stages.py
++++ b/v2/factory/stages.py
+@@ -40,6 +40,7 @@ class Deps:
+     log: Callable[[str], None] = print
+     clients: dict = field(default_factory=dict)
+     drive: Callable[[Path], Any] | None = None   # token file -> drive.Drive
++    cloud: Callable[[Path, str], Any] | None = None   # token file, folder name -> cloud.Folder
+ 
+     def yt(self, key: str, ch: dict):
+         if key not in self.clients:
+@@ -417,6 +418,22 @@ def archive(l: Ledger, cfg: dict, d: Deps) -> int:
+     return done
+ 
+ 
++def cloud(l: Ledger, cfg: dict, d: Deps) -> int:
++    from .cloud import sync
++    return sync(l, cfg, d)
++
++
++def cloud_posts(l: Ledger, key: str, conf: dict) -> bool:
++    """Does the cloud script post this channel's Reels? Only once it has run for real: until then the laptop does."""
++    return bool(conf.get("cloud")) and l.health(f"cloud:{key}:ran") is not None
++
++
++def next_reels(l: Ledger, key: str, platform: str) -> list:
++    """This channel's Reels nothing has claimed yet, in posting order."""
++    return l.q("SELECT * FROM videos v WHERE channel=? AND state='ready' AND NOT EXISTS (SELECT 1 FROM posts p WHERE "
++               "p.video_id=v.id AND p.platform=?) ORDER BY lane, id", key, platform)
++
++
+ def reels(platform: str, l: Ledger, cfg: dict, d: Deps) -> int:
+     """Instagram and Facebook Page Reels share one state machine (Avles 20 Dec: the same video on every platform).
+     Move every in-flight Reel one step, then start at most one new Reel if the pace allows."""
+@@ -440,12 +457,12 @@ def reels(platform: str, l: Ledger, cfg: dict, d: Deps) -> int:
+                 done += _fb_ahead(l, d, key, conf, ig)
+             used, limit = ig.room()
+             l.set_health(f"{pre}:{key}", True, f"{used}/{limit} Meta posts in 24 h")
++            if platform == "instagram" and cloud_posts(l, key, conf):
++                continue  # new Reels are the cloud's; only ones already started here are finished here
+             if not plan.instagram_due(now(), posted, per_day=conf["per_day"], min_gap_h=conf["min_gap_h"],
+                                       meta_used=used, meta_limit=limit):
+                 continue
+-            v = next(iter(l.q("SELECT * FROM videos v WHERE channel=? AND state='ready' AND NOT EXISTS (SELECT 1 "
+-                              "FROM posts p WHERE p.video_id=v.id AND p.platform=?) ORDER BY lane, id", key, platform)),
+-                     None)
++            v = next(iter(next_reels(l, key, platform)), None)
+             if v is None:
+                 continue
+             trial = conf["trial"] and not l.cooling(f"{pre}:trial:{key}")
