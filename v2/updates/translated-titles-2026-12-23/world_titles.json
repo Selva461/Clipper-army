@@ -599,6 +599,111 @@
     "ru": "Боудикка, 60 н.э.: царица, которая сожгла три римских города",
     "bn": "বৌদিকা, ৬০ খ্রিস্টাব্দ: যে রানি তিনটি রোমান শহর পুড়িয়ে দেন"
    }
+  },
+  "emperors_long/film_attila_brief": {
+   "title": "Attila 451 AD: Rome Had Him Trapped, Then Let Him Go",
+   "titles": {
+    "es": "Atila, 451 d. C.: Roma lo tenía atrapado y lo dejó escapar",
+    "pt": "Átila, 451 d.C.: Roma o tinha encurralado e o deixou escapar",
+    "hi": "अत्तिला, 451 ईस्वी: रोम ने उसे घेर लिया था, फिर जाने दिया",
+    "id": "Attila, 451 M: Roma sudah mengepungnya, lalu membiarkannya pergi",
+    "ar": "أتيلا، 451 م: روما حاصرته ثم تركته يرحل",
+    "fr": "Attila, 451 apr. J.-C. : Rome le tenait au piège, puis l'a laissé partir",
+    "de": "Attila, 451 n. Chr.: Rom hatte ihn in der Falle und ließ ihn gehen",
+    "ja": "アッティラ、西暦451年：ローマは追い詰めた彼をなぜか逃がした",
+    "ru": "Аттила, 451 н.э.: Рим загнал его в ловушку и отпустил",
+    "bn": "আত্তিলা, ৪৫১ খ্রিস্টাব্দ: রোম তাঁকে ফাঁদে ফেলেও ছেড়ে দেয়"
+   }
+  },
+  "emperors/film_attila_part0": {
+   "title": "Attila Was Ready to Die That Night",
+   "titles": {
+    "es": "Aquella noche, Atila estaba listo para morir",
+    "pt": "Naquela noite, Átila estava pronto para morrer",
+    "hi": "उस रात अत्तिला मरने को तैयार था",
+    "id": "Malam itu, Attila sudah siap mati",
+    "ar": "في تلك الليلة كان أتيلا مستعدًا للموت",
+    "fr": "Cette nuit-là, Attila était prêt à mourir",
+    "de": "In jener Nacht war Attila bereit zu sterben",
+    "ja": "その夜、アッティラは死を覚悟した",
+    "ru": "В ту ночь Аттила был готов умереть",
+    "bn": "সেই রাতে আত্তিলা মরতে প্রস্তুত ছিলেন"
+   }
+  },
+  "emperors/film_attila_part1": {
+   "title": "The Roman Boy Who Grew Up With the Huns",
+   "titles": {
+    "es": "El niño romano que creció entre los hunos",
+    "pt": "O menino romano que cresceu entre os hunos",
+    "hi": "वह रोमन लड़का जो हूणों के बीच बड़ा हुआ",
+    "id": "Anak Romawi yang tumbuh besar bersama bangsa Hun",
+    "ar": "الصبي الروماني الذي كبر بين الهون",
+    "fr": "Le garçon romain qui a grandi chez les Huns",
+    "de": "Der römische Junge, der bei den Hunnen aufwuchs",
+    "ja": "フン族の中で育ったローマの少年",
+    "ru": "Римский мальчик, который вырос среди гуннов",
+    "bn": "যে রোমান ছেলে হুনদের মধ্যে বড় হয়েছিল"
+   }
+  },
+  "emperors/film_attila_part2": {
+   "title": "They Hated Each Other. Attila Made Them Friends",
+   "titles": {
+    "es": "Romanos y godos se odiaban. Atila los hizo amigos",
+    "pt": "Romanos e godos se odiavam. Átila os tornou amigos",
+    "hi": "रोमन और गोथ एक-दूसरे से नफ़रत करते थे। अत्तिला ने उन्हें दोस्त बना दिया",
+    "id": "Romawi dan Goth saling benci. Attila membuat mereka berteman",
+    "ar": "الرومان والقوط كرهوا بعضهم. أتيلا جعلهم أصدقاء",
+    "fr": "Romains et Goths se détestaient. Attila en a fait des amis",
+    "de": "Römer und Goten hassten sich. Attila machte sie zu Freunden",
+    "ja": "憎み合うローマとゴートを、アッティラが味方同士にした",
+    "ru": "Римляне и готы ненавидели друг друга. Аттила их подружил",
+    "bn": "রোমান ও গথরা একে অপরকে ঘৃণা করত। আত্তিলাই তাদের বন্ধু বানান"
+   }
+  },
+  "emperors/film_attila_part3": {
+   "title": "The King Died, and His Army Got Stronger",
+   "titles": {
+    "es": "El rey murió y su ejército se hizo más fuerte",
+    "pt": "O rei morreu, e seu exército ficou mais forte",
+    "hi": "राजा मारा गया, और उसकी सेना और ताक़तवर हो गई",
+    "id": "Sang raja tewas, dan pasukannya justru makin kuat",
+    "ar": "مات الملك، فازداد جيشه قوة",
+    "fr": "Le roi est mort, et son armée est devenue plus forte",
+    "de": "Der König starb, und sein Heer wurde stärker",
+    "ja": "王が死に、軍はさらに強くなった",
+    "ru": "Король погиб, а его войско стало сильнее",
+    "bn": "রাজা মারা গেলেন, আর তাঁর সেনা আরও শক্তিশালী হলো"
+   }
+  },
+  "emperors/film_attila_part4": {
+   "title": "He Could Have Finished Attila. He Said Go Home.",
+   "titles": {
+    "es": "Pudo acabar con Atila. Pero dijo: «Vuelve a casa»",
+    "pt": "Ele podia ter acabado com Átila. Mas disse: \"Vá para casa\"",
+    "hi": "वह अत्तिला को ख़त्म कर सकता था। उसने कहा, घर जाओ",
+    "id": "Dia bisa menghabisi Attila. Tapi dia berkata: pulanglah",
+    "ar": "كان يستطيع القضاء على أتيلا. لكنه قال: عُد إلى بلادك",
+    "fr": "Il pouvait en finir avec Attila. Il a dit : « Rentre chez toi »",
+    "de": "Er hätte Attila erledigen können. Doch er sagte: Geh nach Hause",
+    "ja": "アッティラを倒せたのに、彼は味方に「帰れ」と言った",
+    "ru": "Он мог добить Аттилу. Но сказал союзнику: иди домой",
+    "bn": "তিনি আত্তিলাকে শেষ করতে পারতেন। কিন্তু মিত্রকে বললেন, বাড়ি যাও"
+   }
+  },
+  "emperors/film_attila_part5": {
+   "title": "Why Rome Needed Attila Alive",
+   "titles": {
+    "es": "Por qué Roma necesitaba vivo a Atila",
+    "pt": "Por que Roma precisava de Átila vivo",
+    "hi": "रोम को अत्तिला ज़िंदा क्यों चाहिए था",
+    "id": "Kenapa Roma butuh Attila tetap hidup",
+    "ar": "لماذا احتاجت روما إلى أتيلا حيًا",
+    "fr": "Pourquoi Rome avait besoin d'Attila vivant",
+    "de": "Warum Rom Attila lebend brauchte",
+    "ja": "なぜローマには生きたアッティラが必要だったのか",
+    "ru": "Почему Риму был нужен живой Аттила",
+    "bn": "রোমের কেন জীবিত আত্তিলাকে দরকার ছিল"
+   }
   }
  },
  "already_uploaded": {
