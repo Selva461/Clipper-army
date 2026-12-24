@@ -307,3 +307,59 @@ def test_drive_upload_is_one_multipart_request_and_the_name_is_only_set_once(mon
     assert json.loads(head.split(b"\r\n\r\n")[1]) == {"name": "a.mp4", "parents": ["F1"]}
     assert body.split(b"\r\n\r\n", 1)[1] == b"\x00\r\n--\xff\r\n" and sent[0][0] == "POST"
     assert sent[1][0] == "PATCH" and sent[1][1].endswith("/id9") and b"plan.json" not in sent[1][2]["data"]
+
+
+def test_folder_is_made_with_the_real_http_json_signature(monkeypatch):
+    # 24 Dec: Folder passed json= to http_json, whose argument is json_body, so the first real run failed
+    from factory import cloud
+    sent = []
+
+    def http_json(method, url, *, params=None, headers=None, json_body=None, timeout=60, retries=4):
+        sent.append((method, json_body))
+        return {"files": []} if method == "GET" else {"id": "F1"}
+    monkeypatch.setattr(cloud, "http_json", http_json)
+    monkeypatch.setattr(cloud, "Channel", lambda f: type("G", (), {"access": lambda self: "t"})())
+    assert cloud.Folder(Path("x.json"), "Emperors at War cloud posting").id == "F1"
+    assert sent[-1] == ("POST", {"name": "Emperors at War cloud posting", "mimeType": "application/vnd.google-apps.folder"})
+
+
+def test_a_new_folder_is_made_listed_and_emptied_through_the_real_http_code(monkeypatch):
+    # Only the network is pretend, so a wrong argument anywhere between Folder and requests fails here.
+    import inspect
+
+    import requests
+    real, calls = inspect.signature(requests.Session.request), []
+    pages = {"": {"files": [{"id": "1", "name": "a.mp4", "size": "7"}], "nextPageToken": "p2"},
+             "p2": {"files": [{"id": "2", "name": "state.json"}]}}
+
+    class R:
+        status_code, headers, text, url = 200, {}, "", ""
+
+        def __init__(self, body):
+            self.body, self.content = body, json.dumps(body).encode()
+
+        def json(self):
+            return self.body
+
+    def request(method, url, **k):
+        real.bind(None, method, url, **k)
+        calls.append((method, url, k))
+        assert k["headers"] == {"Authorization": "Bearer t"}
+        if method == "POST":
+            return R({"id": "F1"})
+        if method == "DELETE":
+            return R({})
+        if url.endswith("/2"):
+            return R({"items": {}})
+        q = k["params"]["q"]
+        return R(pages[k["params"].get("pageToken", "")] if q.startswith("'F1' in parents") else {"files": []})
+    monkeypatch.setattr(requests, "request", request)
+    monkeypatch.setattr(requests, "get", lambda url, **k: request("GET", url, **k))
+    monkeypatch.setattr(requests, "delete", lambda url, **k: request("DELETE", url, **k))
+    monkeypatch.setattr(cloud.Channel, "access", lambda self: "t")
+    f = cloud.Folder(Path("x.json"), "Test cloud posting")
+    assert f.id == "F1" and calls[-1][2]["json"]["name"] == "Test cloud posting"
+    assert f.files() == {"a.mp4": {"id": "1", "size": 7}, "state.json": {"id": "2", "size": 0}}
+    assert json.loads(f.read("2")) == {"items": {}}
+    f.delete("1")
+    assert calls[-1][:2] == ("DELETE", cloud.FILES + "/1")

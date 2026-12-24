@@ -38,7 +38,7 @@ class Folder:
         q = f"name='{name}' and mimeType='application/vnd.google-apps.folder' and trashed=false"
         found = self._get(FILES, q=q, fields="files(id)")["files"]
         self.id = found[0]["id"] if found else http_json(
-            "POST", FILES, headers=self._h(), json={"name": name, "mimeType": "application/vnd.google-apps.folder"})["id"]
+            "POST", FILES, headers=self._h(), json_body={"name": name, "mimeType": "application/vnd.google-apps.folder"})["id"]
 
     def _h(self) -> dict:
         return {"Authorization": f"Bearer {self.google.access()}"}
