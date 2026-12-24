@@ -48,6 +48,16 @@ export class Overlay {
     this.boxes.push([x, y, w, h + 40 * k]); c.save(); c.globalAlpha = a; c.shadowColor = 'rgba(0,0,0,.55)'; c.shadowBlur = 18 * k; c.fillStyle = color; c.beginPath(); c.roundRect(x, y, w, h, 12 * k); c.fill(); c.shadowBlur = 0; c.beginPath(); c.moveTo(X - 24 * k, y + h - 1); c.lineTo(X + 24 * k, y + h - 1); c.lineTo(X, y + h + 28 * k); c.fill(); c.lineWidth = (star ? 6 : 3) * k; c.strokeStyle = star ? '#ffcf5a' : 'rgba(255,250,240,.9)'; c.beginPath(); c.roundRect(x + 4 * k, y + 4 * k, w - 8 * k, h - 8 * k, 9 * k); c.stroke(); c.restore();
     this.text(s, x + w / 2, y + h / 2 + px * .05, 'name', px, { a, track: px * .04, shadow: .45, ...(star ? { color: '#ffe9a8' } : {}) });
   }
+  // seen from above, two crossed swords mark where men are fighting; they shake, and sparks fly
+  clash(at, cam, a, t) {
+    const v = this.v.set(...at).project(cam); if (a <= .01 || v.z > 1 || Math.abs(v.x) > .95 || Math.abs(v.y) > .8) return;
+    const c = this.x, k = (this.tall ? this.w / 1080 : this.u) * (1 + .07 * Math.sin(t * 9 + at[0])), X = (v.x * .5 + .5) * this.w, Y = (-v.y * .5 + .5) * this.h, beat = (t * 1.6 + Math.abs(at[0]) * .13) % 1, L = 40 * k;
+    if (this.boxes.some(q => X + L > q[0] && X - L < q[0] + q[2] && Y + L > q[1] && Y - L < q[1] + q[3])) return; this.boxes.push([X - L, Y - L, 2 * L, 2 * L]);
+    c.save(); c.translate(X, Y); c.globalAlpha = a; c.lineCap = 'round'; c.shadowColor = 'rgba(0,0,0,.6)'; c.shadowBlur = 10 * k;
+    c.strokeStyle = `rgba(255,214,110,${1 - beat})`; c.lineWidth = 5 * k; for (let i = 0; i < 8; i++) { const w = i * .785 + .39, r = (16 + 34 * beat) * k; c.beginPath(); c.moveTo(Math.cos(w) * r, Math.sin(w) * r); c.lineTo(Math.cos(w) * (r + 13 * k), Math.sin(w) * (r + 13 * k)); c.stroke(); }
+    for (const s of [1, -1]) { c.save(); c.rotate(s * (.72 + .12 * Math.pow(1 - beat, 3))); for (const [col, w] of [['#1a1412', 13], ['#f4f1e8', 7]]) { c.strokeStyle = col; c.lineWidth = w * k; c.beginPath(); c.moveTo(0, 24 * k); c.lineTo(0, -38 * k); c.stroke(); } for (const [col, w] of [['#1a1412', 13], ['#ffcf5a', 7]]) { c.strokeStyle = col; c.lineWidth = w * k; c.beginPath(); c.moveTo(-13 * k, 20 * k); c.lineTo(13 * k, 20 * k); c.moveTo(0, 22 * k); c.lineTo(0, 36 * k); c.stroke(); } c.restore(); }
+    c.restore();
+  }
   team(at, cam, name, color, a) { // whose army this is, written on the ground behind it
     const v = this.v.set(...at).project(cam); if (v.z > 1) return; const px = (this.tall ? 40 * this.w / 1080 : 44 * this.u), s = name.toUpperCase(), w = this.measure(s, 'black', px, px * .08), X = clamp((v.x * .5 + .5) * this.w, w / 2 + 20, this.w - w / 2 - 20), Y = clamp((-v.y * .5 + .5) * this.h, this.h * (this.tall ? .37 : .07), this.h * (this.tall ? .56 : .8));
     if (this.boxes.some(b => X + w / 2 > b[0] && X - w / 2 < b[0] + b[2] && Y + px * .6 > b[1] && Y - px * .6 < b[1] + b[3])) return; const c = this.x, W = w + px * .9, H = px * 1.5; c.save(); c.globalAlpha = a * .94; c.shadowColor = 'rgba(0,0,0,.5)'; c.shadowBlur = px * .4; c.fillStyle = color; c.beginPath(); c.roundRect(X - W / 2, Y - H / 2, W, H, px * .22); c.fill(); c.restore(); this.text(s, X, Y + px * .04, 'black', px, { a, track: px * .08, shadow: .35 }); this.boxes.push([X - w / 2, Y - px * .6, w, px * 1.2]);

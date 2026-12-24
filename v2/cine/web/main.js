@@ -41,6 +41,7 @@ function overlay(seg, t, v) {
     if (v.shot.type === 'star') for (const q of battle.stars) if (q.u.key !== key && !secret.includes(q.u.key) && Math.hypot(q.x - world.camera.position.x, q.z - world.camera.position.z) < 48) ui.pointer([q.at[0], battle.height(...q.at), q.at[1]], world.camera, q.u.leader, B.tags[q.u.key], smooth((t - v.shot.t0 - .15) * 3) * smooth((v.shot.t1 - t) * 4), t, crown(q.u), true, .8);     // two main characters in one close shot both carry their names
     if (v.wide > 0) for (const s of [0, 1]) { const team = B.teams[s], L = battle.live.filter(x => x.u.side === s && !x.u.leader && x.R.al > .1); if (!team || !L.length) continue; const all = L.reduce((m, x) => m + x.R.w * x.R.h, 0); if (A?.u.side === s && a > .02 && name && A.R.w * A.R.h > all * .55) continue; const z = s ? Math.max(...L.map(x => x.R.z + x.R.h / 2)) + 9 : Math.min(...L.map(x => x.R.z - x.R.h / 2)) - 9, w = L.reduce((m, x) => m + x.R.w * x.R.h, 0), x = L.reduce((m, q) => m + q.R.x * q.R.w * q.R.h, 0) / w - .27 * Math.max(...L.map(q => q.R.w));     // beside the commander, never on top of them
       ui.team([x, battle.height(x, z), z], world.camera, team.name, team.color, v.wide); }
+    if (v.wide > 0) for (const f of battle.fights()) ui.clash([f[0], battle.height(...f) + 1, f[1]], world.camera, v.wide, t);
     if (!beats.length && !B.teams.length && !seg.words) for (const [text, p0] of seg.caps || []) if (v.wide) ui.caption(text, v.wide * smooth((p - Math.min(p0, .02)) * 9));
   }
   if (beat && !hooked) ui.headline(beat.text, beatA);

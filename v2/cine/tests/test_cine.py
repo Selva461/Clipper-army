@@ -262,6 +262,13 @@ def test_a_battle_file_can_bring_back_somebody_from_an_older_film():
         library.build("x", text.replace("| He leads this Roman army | helmet=monte", "| He leads this Roman army | same //", 1).replace("same //", "same\n//", 1).replace("hero: Flaminius", "hero: Flaminia", 1))
 
 
+def test_the_bread_is_seen_when_the_voice_speaks_of_it(tmp_path):
+    job = render.make_job("dyrrachium", size=(1080, 1920), short="dyrrachium_bread")
+    assert len(job["battle"]["props"]["loaves"]) == 2
+    shots = shot_lists(tmp_path, [job])[0]
+    assert shots[0][0]["type"] == "near" and any(s["type"] == "near" for s in shots[3])
+
+
 def test_a_queen_wears_a_gown_and_carries_nothing():
     look = render.battle_job("alexandria", ep("alexandria").BATTLE)["looks"]["cleopatra"]
     assert look["queen"] and look["afoot"] and not {"shield", "weapon", "mount", "beard"} & set(look)
@@ -350,6 +357,7 @@ def test_brief_is_a_whole_battle_made_of_the_long_films_own_scenes(name):
     assert len(title) <= 70 and picks == sorted(set(picks))
     assert 180 <= sum(s["dur"] for s in brief["scenes"]) <= 300
     assert brief["scenes"][0]["index"] == 0 and brief["scenes"][-1]["fadeOut"]
+    assert brief["scenes"][-1]["end"][0] == "Emperors at War" and brief["scenes"][-1]["dur"] > job["scenes"][picks[-1]]["dur"] + 1.5        # it does not stop in the middle of a word
     assert not any(s["kind"] == "chapter" for s in brief["scenes"])
     for i, s in zip(picks[:-1], range(len(picks))):                     # same print, so the finished files are used
         assert render.fingerprint(brief, s, "e") == render.fingerprint(job, i, "e")

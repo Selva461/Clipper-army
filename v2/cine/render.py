@@ -210,9 +210,9 @@ def asked(ep_name, episode, short):
 
 
 def brief_of(job, picks):
-    """The whole battle in a few minutes: scenes of the long film, unchanged but for a fade at the very end."""
+    """The whole battle in a few minutes: scenes of the long film, and at the very end the channel's name and a fade."""
     scenes = [job["scenes"][i] for i in picks]
-    return {**job, "scenes": scenes[:-1] + [{**scenes[-1], "fadeOut": True}]}
+    return {**job, "scenes": scenes[:-1] + [{**scenes[-1], "fadeOut": True, "end": ["Emperors at War", "More battles on the channel"], "dur": round((scenes[-1]["dur"] + 2) * FPS) / FPS}]}
 
 
 def make_job(ep_name, quality="film", size=(1920, 1080), short=None, extra=None):
@@ -355,7 +355,7 @@ def encoder(out, nvenc):
 # already drawn by the older one stay good. (new print, old print, the new things)
 # A change that alters how every man looks or where the camera stands, like the 23 Dec acting and phone cutting, gets no line here: its films are drawn again.
 BETTER = {"redraw"}       # no battle has this, so nothing finished is drawn again: 24 Dec, turning on a curve, a heavier gallop, men out of step
-SAME_PICTURE = [("073931766b93acbe28635fcf48ec22af90fc603d", "2dcab6f6fe20453d6ce38e3d8abd27384047aabe", {"queen"}),
+SAME_PICTURE = [("6210a58e077ab256632bf2f79522d7639bed7bae", "2dcab6f6fe20453d6ce38e3d8abd27384047aabe", BETTER | {"queen", "loaves"}),       # 24 Dec: fighters stagger, swords mark a fight seen from above
                 ("2dcab6f6fe20453d6ce38e3d8abd27384047aabe", "296507394af6765890a3d5ab4ef42991a31c97b5", BETTER),       # 24 Dec: main characters move while they stand, faces, heavier falls
                 ("296507394af6765890a3d5ab4ef42991a31c97b5", "df64d4fe57268ade2f7bdf1bd6ac58daee0942a4", {"stream"}),
                 ("df64d4fe57268ade2f7bdf1bd6ac58daee0942a4", "9f48d0a1b3ec7d13072f2b7f6be33d0234e7547e", {"cover"}),       # only covers changed, and no scene has one

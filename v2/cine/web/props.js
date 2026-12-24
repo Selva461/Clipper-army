@@ -1,7 +1,7 @@
 // Things that stand on the field besides soldiers: woods, a palisade with towers, sharpened stakes, a ring of wagons, rain, and flights of arrows.
 // Only battles that ask for them (job.props) load any of this. Like the rest, every frame depends on the scene time alone.
 import * as THREE from 'three';
-import { clamp, lerp, hash } from './world.js';
+import { clamp, lerp, hash, smooth } from './world.js';
 
 const V = (...a) => new THREE.Vector3(...a);
 
@@ -16,11 +16,12 @@ export class Props {
     for (const { at: [x, y], color, phases } of props.tent || []) when(phases, () => this.tent(wx(x), wz(y), color));
     this.fires = []; for (const { at: [x0, x1, y], phases } of props.fire || []) when(phases, () => this.fire(wx(x0), wx(x1), wz(y)));
     for (const { at: [y0, y1], phases } of props.stream || []) when(phases, () => this.stream(wz(y0), wz(y1)));
+    this.breads = (props.loaves || []).map(({ at: [x0, x1, y0, y1], phases }) => ({ phases, m: this.loaves(), x0: wx(x0), x1: wx(x1), z0: wz(y0), z1: wz(y1) }));
     this.rain = new Set(props.rain || []); if (this.rain.size) this.buildRain();
     this.buildArrows();
     const shoot = battle.shoot.bind(battle), update = battle.update.bind(battle);
     battle.shoot = (t, dur) => { this.clear(shoot, t, dur); return shoot(t, dur); };
-    battle.update = (p, t, dur, cam) => { update(p, t, dur, cam); this.fly(t); for (const [things, phases] of this.shown) for (const m of things) m.visible = !phases || phases.includes(battle.phName); for (const f of this.fires) f.value = t; if (this.rainMesh) { this.rainMesh.visible = !battle.wideNow && this.rain.has(battle.phName); this.rainMesh.material.uniforms.uT.value = t; this.rainMesh.material.uniforms.uC.value.copy(cam.position); } };
+    battle.update = (p, t, dur, cam) => { update(p, t, dur, cam); this.fly(t); this.toss(t); for (const [things, phases] of this.shown) for (const m of things) m.visible = !phases || phases.includes(battle.phName); for (const f of this.fires) f.value = t; if (this.rainMesh) { this.rainMesh.visible = !battle.wideNow && this.rain.has(battle.phName); this.rainMesh.material.uniforms.uT.value = t; this.rainMesh.material.uniforms.uC.value.copy(cam.position); } };
   }
 
   // many copies of one shape; `parts` share the places, so a tree's trunk and its branches come and go together
@@ -140,6 +141,20 @@ export class Props {
       vertexShader: 'attribute float aE; uniform float uT; uniform vec3 uC; varying float vA; void main(){ vec3 box=vec3(44.,20.,44.); vec3 q=position*box; q+=vec3(uT*3.,-uT*17.,uT*1.2); q=mod(q-uC,box)-box*.5; vA=smoothstep(22.,12.,length(q.xz))*smoothstep(1.2,3.,length(q)); q+=uC-vec3(3.,-17.,1.2)*.034*aE; gl_Position=projectionMatrix*viewMatrix*vec4(q,1.); }',
       fragmentShader: 'varying float vA; void main(){ gl_FragColor=vec4(vec3(.72,.80,.90),.34*vA); }' }));
     this.rainMesh.frustumCulled = false; this.rainMesh.renderOrder = 9; this.rainMesh.visible = false; this.b.group.add(this.rainMesh);
+  }
+
+  // bread, thrown by hand: it turns in the air, and lies on the ground for a while
+  loaves() { const g = new THREE.SphereGeometry(.2, 12, 8); g.scale(1.35, .72, 1); const m = new THREE.InstancedMesh(g, new THREE.MeshStandardMaterial({ color: '#c98a3c', roughness: .75 }), 150); m.castShadow = true; m.frustumCulled = false; this.b.group.add(m); return m; }
+  toss(t) {
+    const b = this.b, o = this.po ??= new THREE.Object3D();
+    for (const { m, phases, x0, x1, z0, z1 } of this.breads) {
+      m.visible = !b.hero && (!phases || phases.includes(b.phName)); if (!m.visible) continue;
+      for (let j = 0; j < m.count; j++) {
+        const per = 5 + 2 * hash(j, 71), T = t + hash(j, 72) * per, c = Math.floor(T / per), s = T % per, a = Math.min(1, s / 1.7), u = hash(j, c, 73), x = lerp(x0, x1, u) + (hash(j, c, 74) - .5) * 5 * a, z = lerp(z0, z1, a * (.8 + .4 * hash(j, c, 75))), y = 1.9 * (1 - a) + (5 + 2.5 * hash(j, c, 76)) * 4 * a * (1 - a) + .1, k = (b.wideNow ? 5 : 2.1) * smooth(s * 6) * (1 - smooth((s - per + .4) / .4));
+        o.position.set(x, y + b.height(x, z), z); o.rotation.set(a * 9 + j, j, a * 5); o.scale.setScalar(Math.max(.001, k)); o.updateMatrix(); m.setMatrixAt(j, o.matrix);
+      }
+      m.instanceMatrix.needsUpdate = true;
+    }
   }
 
   buildArrows() {

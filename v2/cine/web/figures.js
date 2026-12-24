@@ -413,6 +413,7 @@ void rz(inout vec3 p, inout vec3 n, float py, float a){ float c=cos(a), s=sin(a)
   p.y -= py; p.xy = vec2(c*p.x - s*p.y, s*p.x + c*p.y); p.y += py; n.xy = vec2(c*n.x - s*n.y, s*n.x + c*n.y); }
 bool is(float b){ return abs(aBone-b)<.5; }
 bool has(float o, float r){ float a=fract(r*13.37), b=fract(r*29.1), c=fract(r*51.7); return o<1.5 ? a<.30 : o<2.5 ? a>.30&&a<.46 : o<3.5 ? b<.6 : o<4.5 ? b>=.6 : o<5.5 ? c<.74 : a>.46&&a<.60; }
+bool f0(float f){ return f<=0.; }
 void animate(inout vec3 p, inout vec3 n){
   float ph=iAct.x, w=min(iAct.y,1.), run=clamp(iAct.y-1.,0.,.6)/.6, ft=iAct.z, r=iVar.x, tt=uTime*(3.2+r*1.6)+r*40.;
   float strike = ft*pow(max(0., sin(tt)), 3.), cheer = iAct.w>0. ? 0. : uCheer*(1.-ft)*pow(max(0., sin(uTime*(5.+r*1.5)+r*40.)), 2.);
@@ -448,7 +449,8 @@ void animate(inout vec3 p, inout vec3 n){
   }
   // a main character who stands: weight on one leg, then on the other, with the feet where they are
   if(uKind<.5 && uFeel.z>0.){ float k=uFeel.z*(1.-w), s=sin(uTime*.8), h=clamp(p.y/.9,0.,1.); if(is(3.)||is(5.)) { rx(p,n,uHip,0.,-.2*k); if(is(5.)) rx(p,n,uKnee,0.,.26*k); } p.x += k*.05*s*h; p.y -= k*.012*s*s*h; }
-  if(uKind<.5) p.z += strike*.2;     // whoever strikes steps into it
+  if(uKind<.5) p.z += strike*.2;     // whoever strikes steps into it, and is pushed back when the other one strikes
+  if(uKind<.5 && ft>0. && f0(iAct.w)){ float hit=ft*pow(max(0.,sin(tt+2.4)),7.), up=clamp(p.y/1.5,0.,1.); rx(p,n,0.,0.,-.2*hit*up); p.z -= hit*.16*up; p.x += hit*.07*up*sin(r*50.); }
   // mounts
   if(uKind>.5){
     float big = uKind>1.5&&uKind<2.5 ? 1. : 0.;

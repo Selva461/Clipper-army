@@ -12,6 +12,8 @@ long: no
 ground: dry
 hills: 1.2
 wall: 160-1760 600 in ring, hungry, throw
+loaves: 820-1100 690-500 in throw
+loaves: 560-1360 690-440 in throw
 tent: 620 960 in hungry, throw
 tent: 960 985 in hungry, throw
 tent: 1300 960 in hungry, throw
@@ -32,7 +34,7 @@ hero: Pompey | pr | He leads the blue army | helmet=thracian helmetColor=#3a62c8
 
 phase ring day: pr+pl+pq back 40
 phase hungry dusk: cr becomes 420x60
-phase throw day: cr+cl+cq forward 30; pr+pl+pq forward 60
+phase throw day: cr+cl+cq back 20; pr+pl+pq forward 60
 phase breakout storm: pr+pl+pq forward 230; cl flees; cq flees; cr back 90
 phase after dawn from ring: cr+cl+cq forward 170; pr flees; pl flees; pq flees
 
@@ -42,13 +44,13 @@ Caesar's men are throwing something over the wall. It is not a spear. It is brea
 
 ## Short: bread | An army is scared of bread | Why Did Julius Caesar's Enemy Hide a Loaf of Bread?
 [battle throw]
-Who is scared of a loaf of bread? A whole army.
+{*SCARED OF BREAD?} Who is scared of a loaf of bread? A whole army.
 [hero caesar ring]
 {HE TRAPS A BIGGER ARMY} Julius Caesar has fewer men. But he builds a long wall, and traps the bigger army against the sea.
 [battle hungry]
 {NOTHING LEFT TO EAT} But his own men run out of food first. So they dig up roots, mix them with milk, and make a kind of bread.
 [battle throw]
-{THEN THE BREAD FLIES} The enemy laughs at them. So Caesar's men throw the bread over the wall. As long as roots grow here, they say, we stay.
+The enemy laughs at them. {*THEN THE BREAD FLIES} So Caesar's men throw the bread over the wall. As long as roots grow here, they say, we stay.
 [hero pompey throw]
 {HIDE IT, QUICKLY!} Pompey, the other general, looks at it. I am fighting wild animals, he says. Hide it, before my soldiers see it!
 [battle breakout]

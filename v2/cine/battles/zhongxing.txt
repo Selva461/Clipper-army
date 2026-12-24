@@ -35,7 +35,7 @@ hero: Li Anquan | ca | He is the king inside the city | helmet=none crown=tiara 
 phase siege day: ma+mb+mc back 30
 phase river haze: ma+mb+mc back 20
 phase rising storm: ma home
-phase flood storm: ma+mb+mc back 130; ma+mb+mc falls 75
+phase flood storm: ma+mb+mc back 130 on runs; ma+mb+mc falls 75
 phase leave dusk: ma flees; mb flees; mc flees
 phase peace dawn from siege: ma forward 60
 

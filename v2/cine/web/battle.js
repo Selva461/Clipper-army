@@ -212,7 +212,7 @@ export class Battle {
         if (this.toys && !u.leader && (u.kind === 'foot' || u.kind === 'horse') && (s.row % 3 || s.col % 3)) continue;     // on a cover: few men, each big enough to see
         this.soldier(u, s, ph, p, dur, o); if (!o.on) continue; let { x, z } = o, fight = 0, head = base;
         if (!o.fall && !u.leader && A.gap < 10) for (const B of A.foes) { const nx = clamp(x, B.R.x - B.R.w / 2, B.R.x + B.R.w / 2), nz = clamp(z, B.R.z - B.R.h / 2, B.R.z + B.R.h / 2), d = Math.hypot(nx - x, nz - z), reach = A.gap + (u.kind === 'foot' ? 4.2 : 6);
-          if (d < reach) { const k = clamp(1 - (d - A.gap) / (reach - A.gap)), step = Math.max(0, A.gap / 2 - (u.kind === 'foot' ? .55 : 1.3)) * k, L = d || 1; x += (nx - x) / L * step + Math.sin(t * .9 + s.r * 40) * .18 * k; z += (nz - z) / L * step + Math.sin(t * 1.3 + s.r2 * 40) * .25 * k; fight = Math.max(fight, clamp(k * 1.5)); head = Math.atan2(nx - x, nz - z) + (s.r2 - .5) * .5; } }
+          if (d < reach) { const k = clamp(1 - (d - A.gap) / (reach - A.gap)), step = Math.max(0, A.gap / 2 - (u.kind === 'foot' ? .72 : 1.45)) * k, L = d || 1; x += (nx - x) / L * step + Math.sin(t * .9 + s.r * 40) * .18 * k; z += (nz - z) / L * step + Math.sin(t * 1.3 + s.r2 * 40) * .25 * k; fight = Math.max(fight, clamp(k * 1.5)); head = Math.atan2(nx - x, nz - z) + (s.r2 - .5) * .5; } }
         if (!u.leader && !o.fall) for (const s1 of stars) { const dx = x - s1.x, dz = z - s1.z, d = Math.hypot(dx, dz); if (d < s1.r) { const f = s1.r / (d || .01); x = s1.x + (dx || .01) * f; z = s1.z + dz * f; } }     // room around a main character
         if (!u.leader && !o.fall && this.closeUp) { // nobody walks between the camera and the main character it looks at: they step aside, evenly
           const [sx, sz] = this.closeUp, cx = cam.position.x - sx, cz = cam.position.z - sz, L = Math.hypot(cx, cz) || 1, nx = cx / L, nz = cz / L, along = (x - sx) * nx + (z - sz) * nz, off = (x - sx) * nz - (z - sz) * nx, w = 2.1 * smooth(clamp((along + 1) / 2)) * smooth(clamp((L + 5 - along) / 3)), far = Math.abs(off);
@@ -251,6 +251,12 @@ export class Battle {
       fragmentShader: `varying vec2 vU; varying vec4 vQ; varying vec3 vV; varying float vH; uniform sampler2D tNoise; uniform vec3 cD,uSunCol,uHorCol,uSkyCol,uSunDir; void main(){ float r=length(vU); if(r>1.) discard; vec2 q=vU*.10+vQ.yz*vec2(3.1,.7); float n=texture2D(tNoise,q).g*.6+texture2D(tNoise,q*2.3).b*.4; float a=smoothstep(1.,.15,r+(.5-n)*.9)*vQ.x;
         float back=pow(max(dot(normalize(vV),uSunDir),0.),5.); vec3 c=(cD*1.25+.10)*(uSunCol*(.17+.30*back)*(.65+.7*n)+uHorCol*.42+uSkyCol*.12); gl_FragColor=vec4(c,a*smoothstep(3.,13.,length(vV))*smoothstep(-.05,1.3,vH)); }` }));
     m.frustumCulled = false; m.renderOrder = 8; this.group.add(m); this.dust = m;
+  }
+  // the places where the two sides are fighting right now, each once
+  fights() {
+    const out = []; for (const A of this.engaged || []) { if (A.u.side) continue; for (const B of A.foes) { const dx = Math.abs(A.R.x - B.R.x) - (A.R.w + B.R.w) / 2, dz = Math.abs(A.R.z - B.R.z) - (A.R.h + B.R.h) / 2; if (Math.hypot(Math.max(0, dx), Math.max(0, dz)) > 9) continue;
+      const mid = (a, wa, b, wb) => (Math.max(a - wa / 2, b - wb / 2) + Math.min(a + wa / 2, b + wb / 2)) / 2, q = [mid(A.R.x, A.R.w, B.R.x, B.R.w), mid(A.R.z, A.R.h, B.R.z, B.R.h)]; if (!out.some(o => Math.hypot(o[0] - q[0], o[1] - q[1]) < 26)) out.push(q); } }
+    return out.slice(0, 5);
   }
   updateDust(p, t, dur, cam) {
     const src = []; for (const A of this.live) { if (A.u.leader) continue; const v = Math.abs(this.travel(A.u, this.ph, Math.min(1, p + .5 / dur)) - this.travel(A.u, this.ph, Math.max(0, p - .5 / dur))) + (A.R.a < .05 && p < .6 ? 2 : 0) + (this.ph.flows?.[A.u.key] && p < .85 ? 7 : 0); const w = A.u.kind === 'foot' ? .5 : 2.6; if (v > .3) src.push({ A, k: Math.min(9, v) * w * Math.sqrt(A.R.w * Math.max(4, A.R.h)) * .06, mv: v }); if (A.gap < 9) src.push({ A, k: .035 * A.R.w, clash: true }); }
