@@ -14,7 +14,7 @@
 
 - Read word for word: 52 transcripts (32 Segment Zero, 12 We Make Build, 3 BuildBruhh, 5 from You Made It and Liam3d).
 - View counts: public YouTube pages on 24 December, and Avles's screenshots for Instagram.
-- Seen as pictures: the first 20 seconds of BuildBruhh's 6.8M video (18 stills), and the covers in the screenshots. The laptop then went offline, so the other videos were read, not watched.
+- Seen as pictures: 15 recent Segment Zero Shorts, some older ones and two of ours, measured frame by frame. Gemini described five videos. Of BuildBruhh's 6.8M video we checked only the first 20 seconds ourselves. We Make Build was read, not watched.
 - Not known: how long people watched. Only the owners can see that. Reasons for success below are our reading of the patterns, not proof.
 
 ## Segment Zero
@@ -127,6 +127,40 @@ War and survival do very well here. Troy is the warning: it has the same chain, 
 
 **The plain version of this style is getting crowded.** Liam3d's nine oldest listed Shorts have a middle value of 8.5M views; the newest fourteen, 46K. Newer videos have had less time, but the gap is very large. So we should use the story shape on battles, where we already have the engine, and not open another "hole becomes a bunker" page.
 
+## Picture and sound
+
+Gemini Pro described five videos on 24 December, and the pictures of 15 recent Segment Zero Shorts were measured every quarter of a second. The scene changes and movement below are measured, not Gemini's guesses, because Gemini counted too many cuts.
+
+### Segment Zero's hits stay in one place
+
+| Recent rival-style Shorts | Number | Scene changes a minute |
+| --- | --- | --- |
+| Over 1M views | 7 | 5 to 12 |
+| Under 400K views | 8 | 13 to 28 |
+
+One main place holds most of the story, and the camera glides through it. This is a pattern, not a proven cause: the gap is thin (12 against 13), most weak ones are newer, and the topics differ. It fails for Segment Zero's older style, where a Short with 3.6M views has 34 a minute, and for BuildBruhh, whose hit has about 20 by Gemini's count.
+
+### Our picture hardly moves
+
+| Videos | Scene changes a minute | Movement score |
+| --- | --- | --- |
+| Segment Zero, all 15 | 5 to 28 | 19 to 45 |
+| Emperors at War: Zama | 7 | 6 |
+| Emperors at War: 300 Spartans | 9 | 8 |
+
+The movement score says how much the picture changes between two samples. We already cut as rarely as their hits, but our picture moves about a third as much as their stillest video. Only two of our Shorts were measured. Their weak videos move a lot too, so movement alone does not make a hit.
+
+### Other details in the hits
+
+- The problem is already happening in the first frame: sand being poured, or a tank nose-down in a ditch.
+- Two of the hits show the answer in a glowing see-through view.
+- The everyday comparison comes as a question, "Ever run across a kitchen floor in socks?", about two thirds of the way in. Three of the four biggest hits do this, and one of the four weak videos we compared.
+- Captions, music and sound effects are much the same in hits and weak videos. The sound notes are Gemini's and nobody has checked them by ear.
+
+### Proposed test
+
+Make one Emperors Short with at most 12 scene changes a minute, one battlefield, and a camera or crowd that is always moving (score 20 or more). Judge it after 72 hours against the middle value of the other new Shorts. This is not approved yet.
+
 ## What to do on Emperors at War
 
 ### Copy
@@ -181,3 +215,4 @@ This is a draft. Each line must be checked against Polybius before it is drawn. 
 - You Made It: https://www.youtube.com/@youmadeit3d/shorts
 - Liam3d: https://www.youtube.com/@Liams3d/shorts
 - We Make Build: https://www.instagram.com/wemakebuild/reels/ , https://www.youtube.com/@wemakebuild/shorts
+- Picture measurements, full tables and method: animation-pages-picture-2026-12-24.md
