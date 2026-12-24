@@ -16,6 +16,7 @@ ground: green
 hills: .7
 wall: 160-1760 665 in build, hungry, arrive, both, night, hidden, cracking, cloak, behind, won, end
 wall: 160-1760 415 in hungry, arrive, both, night, hidden, cracking, cloak, behind, won, end
+stakes: 260-1660 585 north in build
 north: Gauls | blue
 south: Romans | red
 place: Rome, 12.48, 41.90
@@ -144,7 +145,7 @@ There is an army in front of you, and an army behind you. How did you get here? 
 [battle locked]
 {RUN UP THAT HILL?} But the town sits on a steep hill. You cannot just run up.
 [battle build]
-{^SO YOU BUILD A WALL} So you build a wall around it. Now no food gets in. {*TOO LONG TO GUARD} But the wall is sixteen kilometres long. You have too few Romans for that. So you hide sharp sticks in the grass, like toy bricks on a dark floor.
+{^SO YOU BUILD A WALL} So you build a wall around it. Now no food gets in. {TOO LONG TO GUARD} But the wall is sixteen kilometres long. You have too few Romans for that. {*DO NOT STEP HERE} So you hide sharp sticks in the grass, like toy bricks on a dark floor.
 [battle arrive]
 But then a giant army comes to save the town. {^A SECOND WALL} So you build another wall, behind your back.
 [battle cracking]

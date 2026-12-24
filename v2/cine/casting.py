@@ -96,7 +96,7 @@ CAST = {
             "z_cavalry": dict(mood="day"), "z_clash": dict(mood="haze"), "z_break": dict(mood="haze", exit={"c2": "rout"}),
             "z_reform": dict(mood="haze"), "z_meet": dict(mood="haze"), "z_rear": dict(mood="dusk"), "z_end": dict(mood="dusk"),
             "z_coldopen": dict(mood="haze", after="z_clash", exit={"c1": "rout", "c2": "rout"}), "z_coldopen_trap": dict(mood="dusk", after="z_meet", secret=["mas", "lae", "masi", "lael"])},
-        order=["z_elephants", "z_cavalry", "z_clash", "z_break", "z_reform", "z_meet", "z_rear", "z_end"], quote="z_deploy_r"),
+        order=["z_elephants", "z_cavalry", "z_clash", "z_break", "z_reform", "z_meet", "z_rear", "z_end"], quote="z_deploy_r", only={"z_rush": "zama_chain"}),
     "cannae": dict(
         ground="dry", hills=.7, seed=3, teams=[("Romans", "#e02b24"), ("Hannibal's army", "#2f6fe8")],
         units={"rinf": "hastati", "rcav": "roman_horse", "acav": "allied_horse", "hcav": "carth_horse", "ncav": "numidian", "afl": "veteran", "afr": "veteran",
@@ -186,7 +186,7 @@ TOLD = {
             (("battle", "z_end"), "{HANNIBAL LOSES} Hannibal gets away, but his army does not. So who stops in the middle of a battle? Scipio. And he wins it."),
         ], "Who stops in the middle of a battle?", "He Stopped in the Middle of a Battle, and Beat Hannibal"),
         ("chain", [
-            (("battle", "z_elephants"), "Eighty war elephants are running at your army. What do you do? You stand close together, and hold up your shields."),
+            (("battle", "z_rush"), "Eighty war elephants are running at your army. What do you do? You stand close together, and hold up your shields."),
             (("battle", "z_deploy_r"), "{TOO HEAVY} But an elephant is as heavy as a truck. It walks right through a shield. {^LEAVE A ROAD} So you leave empty roads, all the way through your own army."),
             (("battle", "z_lanes"), "{SOMEBODY HAS TO GO FIRST} But an elephant does not know about your road. So you put your fastest men in it. They fight, and then they run back, down the road."),
             (("battle", "z_elephants"), "{MAKE SOME NOISE} But now the elephants are coming. So everybody blows a horn, all at once. {WRONG WAY} Some of them panic, and run into their own riders. The others hit your fast men hard. {^THE OPEN DOOR} But then they see the empty roads. And out they go."),

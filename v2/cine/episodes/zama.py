@@ -64,6 +64,7 @@ PHASES = {
     "z_deploy_r": (CARTH, FULL, [], [("Scipio's maniples in columns, with lanes between", 0.2)]),
     "z_lanes": (FULL, FULL, [([(860, 150), (860, 450)], 0.1, 0.6, (240, 236, 210)), ([(1060, 150), (1060, 450)], 0.1, 0.6, (240, 236, 210))],
                 [("Open lanes, filled with light troops", 0.15)]),
+    "z_rush": (st(FULL, el=(960, 560, 420, 40, 1)), st(FULL, el=(960, 430, 420, 40, 1)), [], [("The elephants attack", 0.2)]),
     "z_elephants": (FULL, ELE, [([(860, 540), (860, 120)], 0.1, 0.7, CARTH_C), ([(1060, 540), (1060, 120)], 0.1, 0.7, CARTH_C),
                                 ([(700, 560), (420, 680)], 0.3, 0.8, CARTH_C)], [("The elephants run down the lanes, or turn back", 0.2)]),
     "z_cavalry": (ELE, CAVGONE, [([(400, 300), (250, 1000)], 0.0, 0.6, ROME_C), ([(1520, 300), (1680, 1000)], 0.0, 0.6, ROME_C)],

@@ -42,7 +42,7 @@ Alexander is caught. In front of him there is an army on the hills, and behind h
 
 ## Short: silence | His whole army goes quiet | Alexander Told His Army to Be Quiet. Then the Enemy Ran.
 [battle trapped]
-Can you scare an army away, without a word? {AN ARMY ON THE HILLS} Alexander is trapped. Enemies on the hills, and in the town behind him.
+Can Alexander scare an army away, without a word? {AN ARMY ON THE HILLS} Alexander is trapped. Enemies on the hills, and in the town behind him.
 [hero alexander trapped]
 {THE WAY OUT IS TINY} And the way out is so narrow, that not even four men can walk side by side.
 [battle drill]
