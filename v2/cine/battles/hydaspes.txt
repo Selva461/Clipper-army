@@ -4,7 +4,7 @@
 // Curtius 8.13: Attalus dressed as the king in front of the royal tent. Numbers: Arrian 5.14-15 and Diodorus 17.87 do not agree on the elephants (200, 130), so the story says "up to two hundred". Checked 24 Dec 2026.
 title: He Made Noise Every Night, Until the Enemy Stopped Listening
 opening: The noise
-about: The river Hydaspes, now the Jhelum in Pakistan, 326 BC. Alexander stands on one side, King Porus and his elephants on the other. Nobody can cross. So Alexander starts to make noise, every single night.
+about: The river Hydaspes, now the Jhelum in Pakistan, 326 BC. Alexander stands on one side, King Porus and his elephants on the other. Nobody can cross. So Alexander starts to make noise, every single night. How many elephants? Arrian says 200, Diodorus says 130.
 source: Arrian, The Anabasis of Alexander, book 5 (5.8 to 5.19); Plutarch, Life of Alexander 60 to 61; Curtius Rufus, History of Alexander 8.13
 tags: #history #alexanderthegreat #elephants #india #battle
 brief: Alexander vs 200 Elephants: The Trick That Won at Hydaspes | 0 1 3 4 5 7 8 9 11 12 13 15 16 18 19
