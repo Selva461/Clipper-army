@@ -1,6 +1,6 @@
 # Clipper Army master runbook: machine version
 
-Version 1.19, 24 Dec 2026. Owner: Avles. Readers: Claude sessions, project threads, any coding agent.
+Version 1.20, 24 Dec 2026. Owner: Avles. Readers: Claude sessions, project threads, any coding agent.
 Plain-English twin: `docs/runbook/RUNBOOK-plain.md` (same steps, same numbers, written for Avles to check).
 
 ---
@@ -138,7 +138,10 @@ R3.2 Each Claude session that touches posting starts with:
 3. Fix anything red using R19 (recovery). Root cause, not patch.
 4. Only then do the task you were asked.
 
-R3.3 Laptop off = YouTube keeps posting from the 3-day scheduled buffer; Instagram/Facebook pause until it's back.
+R3.3 Laptop off = YouTube and Facebook publish from videos uploaded up to 10 days ahead; Emperors Instagram Reels are posted
+by the Google Apps Script 'Clipper Army cloud posting' from its Drive queue (up to 42 Reels). Other channels' Instagram pauses
+until the laptop is back. (VERIFIED 24 Dec: the script's own record shows it published emperors/012 with the laptop off. Code
+in PR #19, not merged as of 24 Dec.)
 R3.3a Drive backup needs each channel's Drive sign-in once: `python -m factory drive-login <channel>` (scope drive.file,
       sees only files the app made; token `data/drive_<yt_token>`). Until signed in, posted files stay on the laptop.
 
@@ -709,6 +712,7 @@ long ChatClipIt items going to IG; Related-video links; Test & compare titles/th
 
 | Date | Version | Change | Who |
 |---|---|---|---|
+| 24 Dec 2026 | 1.20 | R3.3 laptop-off posting: YT + FB scheduled up to 10 days ahead, Emperors IG Reels from the Apps Script Drive queue (up to 42), other IG pauses (PR #19) | Claude, from thread "Run posting without the laptop" |
 | 24 Dec 2026 | 1.19 | From the MrBeast-leaderboard dossier: re-runs always change opening, cover and title (R14A.4); Shorts judged on engaged views, % watched, subs gained (R13.2a); prefer moments that work muted and without English (R8.1a); 25/day identical uploads rejected | Claude, asked by Avles via coordinator |
 | 24 Dec 2026 | 1.18 | PTD vs Peak Stream test closed (no winner, both stopped); Peak Stream machines = English v2/invent films after Avles approves the first Tamil films, no separate pilot | Claude, from channel plan thread |
 | 24 Dec 2026 | 1.17 | New R10.7 small habits of winning battle channels (topic crowding check, opening, speed, ending, pinned comment, end screen, channel page; 4-video test); R10.6 Emperors covers drawn by the engine | Claude, asked by Avles |

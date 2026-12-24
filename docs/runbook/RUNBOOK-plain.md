@@ -1,6 +1,6 @@
 # Clipper Army: how we do everything (plain version)
 
-Version 1.19, 24 Dec 2026. This is the version for Avles to read and check. Claude follows a more detailed twin
+Version 1.20, 24 Dec 2026. This is the version for Avles to read and check. Claude follows a more detailed twin
 (`RUNBOOK-machine.md`) with the exact commands and file names. Both say the same thing. If you change a step here,
 Claude changes it in both.
 
@@ -35,7 +35,9 @@ record book of every video. The dashboard "My Channels" (Desktop shortcut) shows
 
 1. Every 30 minutes while the laptop is on (and right after you log in), the factory runs once.
 2. It writes new stories, turns them into videos, checks them, and schedules YouTube uploads **3 days ahead**, so
-   YouTube keeps posting even when the laptop is off. Instagram and Facebook wait until the laptop is back on.
+   When the laptop is off, YouTube and Facebook still post from videos uploaded up to 10 days ahead, and Emperors
+   Instagram Reels post from a small Google script that holds up to 42 Reels. Other channels' Instagram waits until the
+   laptop is back on.
 3. It collects the numbers for each video at 1 day, 3 days and 7 days.
 3b. Once a video is live on every platform, it is saved to that channel's own Google Drive (folder "<channel> archive"
    with an index of titles, dates and links). Only when the Drive copy is checked is the video deleted from the laptop.
@@ -243,6 +245,7 @@ Done: the Google app is published (23 Dec) and Emperors at War is verified (21 D
 
 | Date | Version | Change |
 |---|---|---|
+| 24 Dec 2026 | 1.20 | With the laptop off, YouTube and Facebook post up to 10 days ahead and Emperors Instagram posts from a Google script |
 | 24 Dec 2026 | 1.19 | Reposts always get a new opening, cover and title; Shorts judged on engaged views; pick moments that work muted and without English |
 | 24 Dec 2026 | 1.18 | Plot Twist Daily vs Peak Stream test closed with no winner; Peak Stream's machines films come after the Tamil ones |
 | 24 Dec 2026 | 1.17 | Small habits copied from winning battle channels, and new covers for Emperors |
