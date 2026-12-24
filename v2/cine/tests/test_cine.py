@@ -239,7 +239,7 @@ def test_every_short_opens_with_its_own_question(name):
 def test_a_hill_camels_and_steel_horses_spare_every_battle_without_them(monkeypatch, tmp_path):
     new, before = render.engine_print(), "5b769e720fc1737c744a31282250ea896a051002"
     assert render.SAME_PICTURE[0][0] == new
-    turban, afoot, lake, hill = (before for _, before, _ in render.SAME_PICTURE[7:11])                              # the engine that first had hills and camels, before the lake
+    turban, afoot, lake, hill = (before for _, before, _ in render.SAME_PICTURE[8:12])                              # the engine that first had hills and camels, before the lake
     monkeypatch.setattr(render, "Farm", lambda *a: pytest.fail("drew a finished scene again"))
     for battle, engine in [({"props": {}}, before), ({"looks": {"a": {"mount": "horse"}}}, before), ({"ridge": [400, 660, 8]}, hill), ({"lake": 880}, lake), ({"looks": {"a": {"afoot": True}}}, afoot), ({"looks": {"a": {"helmet": "turban"}}}, turban), ({"looks": {"a": {"camel": True}}}, hill), ({"looks": {"a": {"queen": True}}}, new)]:
         job = dict(battle=battle, scenes=[dict(index=0, dur=1)])
@@ -504,3 +504,30 @@ def test_motion_tells_a_still_picture_from_a_moving_one(tmp_path):
         subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", source, str(out)], check=True)
     (a, _), (b, _) = (motion.measure(motion.pictures_of(v, False)) for v in (still, moving))
     assert a < 1 < 10 < b
+
+
+def test_enemies_do_not_run_through_each_other(tmp_path):
+    """Two fighters who overlap are moved apart, the lighter one most of it, and whoever stands clear stays where he is."""
+    web = tmp_path / "web"
+    shot_lists(tmp_path, [])
+    script = tmp_path / "apart.mjs"
+    script.write_text("""
+import { apart } from './web/battle.js';
+const man = (x, z, h, side, kind) => ({ x, z, h, side, kind, dx: 0, dz: 0 });
+const men = [man(0, 0, 0, 0, 'foot'), man(.2, .1, Math.PI, 1, 'foot'), man(20, 0, 0, 0, 'horse'), man(20.3, .8, 0, 1, 'foot'), man(50, 0, 0, 0, 'foot'), man(50.2, 0, 0, 0, 'foot')];
+apart(men); console.log(JSON.stringify(men.map(m => [m.x, m.z])));
+""")
+    r = subprocess.run(["node", str(script)], capture_output=True, text=True, timeout=60)
+    assert r.returncode == 0, r.stderr
+    a, b, horse, man, c, d = (np.array(p) for p in json.loads(r.stdout))
+    assert np.hypot(*(b - a)) > .55
+    assert np.hypot(*(horse - (20, 0))) < .15 < .4 < np.hypot(*(man - (20.3, .8)))
+    assert list(c) == [50, 0] and list(d) == [50.2, 0]      # comrades may stand close
+
+
+def test_whoever_waits_far_away_is_not_filmed_while_others_fight(tmp_path):
+    job = render.make_job("agincourt")
+    shots = shot_lists(tmp_path, [job])[0]
+    for s, seg in zip(shots, job["scenes"]):
+        if seg.get("phase") == "crush" and seg["kind"] == "battle":
+            assert "k3" not in [x["key"] for x in s]

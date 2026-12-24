@@ -41,7 +41,7 @@ hero: Albret | k1 | He leads the army of France | helmet=kettle helmetColor=#ffc
 phase wait dawn: men+al+ar back 130; al right 60; ar left 60
 phase closer day: men+al+ar forward 130; al home; ar home; al forward 55; ar forward 55; men forward 20
 phase arrows day: k1 forward 20; k2 forward 20
-phase horses day: hl meets al 200x46; hr meets ar 200x46; hl+hr falls 55
+phase horses day: hl meets al 200x46; hr meets ar 200x46; hl+hr back 28; hl+hr falls 55
 phase back haze: hl back 260; hr back 260; hl+hr falls 25; k1 forward 40
 phase mud haze: hl+hr gone; k1 forward 95 720x90
 phase crush haze: k1 meets men 420x110; k1 falls 55; k2 forward 130 700x64
