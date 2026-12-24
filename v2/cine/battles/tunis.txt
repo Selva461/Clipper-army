@@ -1,0 +1,46 @@
+// Facts: Polybius, Histories 1.32-34 (checked 24 Dec 2026). No ships or siege machines.
+title: Why a Spartan Told Carthage to Leave the Hills
+opening: The Spartan who saved Carthage
+about: Tunis, North Africa, 255 BC. Carthage is losing to Rome because its generals hide in the hills. A Spartan general tells them to march onto the flat plain.
+source: Polybius, Histories, book 1 (1.32-34)
+tags: #history #carthage #rome #sparta #battle
+thumb: LEAVE / THE / HILLS
+thumb scene: hills 3
+long: no
+ground: dry
+hills: 1.2
+
+north: Romans | red
+south: Carthage | purple
+place: Tunis, 10.18, 36.80
+
+unit: ro_m | north | legionary | Roman center | middle row 1 460x70 | romans, roman foot soldiers, rome
+unit: ro_l | north | rider | | left row 1 160x45
+unit: ro_r | north | rider | Roman horse | right row 1 160x45 | horse units
+unit: el | south | elephant | War elephants | middle row 1 440x60 | elephants, war elephants
+unit: ca_m | south | spearman | Carthaginian line | middle row 2 440x65 | main line, carthage
+unit: ca_l | south | rider | Carthaginian horse | left row 1 260x55 | carthaginian riders
+unit: ca_r | south | rider | | right row 1 260x55
+hero: Xanthippus | ca_m | Spartan general leading Carthage | helmet=thracian helmetColor=#c98a4a crest=side plume=#1fae5a armor=scale armorColor=#b8860b cape=#0f7f6e beard=#2a1e16 coat=#e6dfd3 mane=#ffffff
+hero: Regulus | ro_m | Roman consul, the red army | helmet=monte helmetColor=#e0e5ec crest=wings armor=plate armorColor=#d94a3a cape=#8f3b10 beard=#4a3525 coat=#efe9de mane=#2a1a10
+
+phase hills day: ro_m+ro_l+ro_r back 40; el+ca_m+ca_l+ca_r back 90
+phase plain day: el+ca_m+ca_l+ca_r forward 70
+phase charge haze: el meets ro_m; ca_l meets ro_l; ca_r meets ro_r; ro_l flees; ro_r flees
+phase trap dusk: ca_l behind ro_m; ca_r right-of ro_m; ro_m falls 40; ro_m flees
+
+# Opening
+[battle hills]
+Carthage is losing. Their army hides in the hills. A Spartan stranger tells them to march onto the flat plain.
+
+## Short: tunis_plain | Leave the hills | Why a Spartan Told Carthage to Leave the Hills
+[battle hills]
+Why would an army leave the safe hills to fight on flat ground? Carthage is losing to Rome. Their generals keep hiding on high ground.
+[hero xanthippus hills]
+{THE REAL MISTAKE} Then a Spartan soldier named Xanthippus arrives. He sees the real mistake. Hills block Carthage's best weapons. War elephants and horses need flat ground.
+[battle plain]
+{DOWN TO THE PLAIN} So Xanthippus leads them down to the plain. He puts one hundred elephants in front. Behind them stands his main line. His riders guard both sides.
+[battle charge]
+{THE ELEPHANTS HIT} The Roman foot soldiers charge forward. The elephants smash straight into them. At the same time, Carthaginian riders crush Rome's smaller horse units.
+[battle trap]
+{NO WAY OUT} Now Rome is hit from the front and both sides. Their army breaks. So why leave the hills? High ground only helps if it fits your weapons.
