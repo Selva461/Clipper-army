@@ -10,9 +10,8 @@ from scipy.signal import butter, lfilter, resample_poly, sosfilt
 
 SR, BPM = 48000, 104
 SCALE = [0, 2, 4, 7, 9]
+BANG_AT = 0.42                               # web/cooker.js bursts the pot at the same moment
 MUSIC_DB, SFX_DB = -20, -17                 # under the voice (runbook R9.1: music 18 to 24 dB under)
-SOUNDS = {"hook": "fan", "faraday": "swirl", "mercury": "swirl", "commutator": "motor", "boat": "water", "brush": "sparks", "field": "hum", "cage": "hum", "bldc": "hum",
-          "spin": "motor", "why": "hum", "scrape": "scratch", "end": "fan"}
 
 
 def band(x, lo=None, hi=None):
@@ -76,6 +75,13 @@ def machine(kind, dur, rng):
         return band(noise, 250, 1400) * (0.5 + 0.5 * np.sin(2 * np.pi * 0.8 * t) ** 2)
     if kind == "sparks":
         return band(noise * (rng.random(n) > 0.9985).astype(float) * 14, lo=1800) + band(noise, lo=3500) * (rng.random(n // 480 + 1).repeat(480)[:n] > 0.8) * 0.5
+    if kind == "steam":
+        return band(noise, 2200, 9000) * (0.35 + 0.65 * np.clip(np.sin(2 * np.pi * 0.55 * t), 0, 1))
+    if kind == "grind":
+        return sum(np.sin(2 * np.pi * 172 * h * t + 0.6 * np.sin(2 * np.pi * 3 * t)) / h for h in (1, 2, 3, 5)) * 0.35 + band(noise, 700, 5000) * 0.6
+    if kind == "burst":                      # a rising rattle, then the bang BANG_AT of the way through
+        bang = BANG_AT * dur
+        return band(noise, 300, 1500) * np.clip(t / bang, 0, 1) ** 2 * (t < bang) * 0.4 + (t >= bang) * np.exp(-np.maximum(0, t - bang) * 5) * (np.sin(2 * np.pi * 55 * t) * 2 + band(noise, hi=3000) * 3)
     if kind == "scratch":
         return band(noise, 1500, 6000) * np.abs(np.sin(2 * np.pi * 2.55 * t))
     return sum(np.sin(2 * np.pi * 100 * h * t) / h for h in (1, 2, 3)) * 0.5
@@ -105,8 +111,8 @@ def mix(folder, timeline):
     ref = 0.1 if timeline["draft"] else rms(voice)
     fx = np.zeros(n)
     for i, s in enumerate(timeline["scenes"]):
-        if s["key"] in SOUNDS:
-            x = machine(SOUNDS[s["key"]], s["t1"] - s["t0"], rng)
+        if s.get("sound"):
+            x = machine(s["sound"], s["t1"] - s["t0"], rng)
             fade = np.minimum(1, np.minimum(np.arange(len(x)), np.arange(len(x))[::-1]) / (0.12 * SR))
             put(fx, level(x, SFX_DB - 6, ref) * fade, s["t0"])
         if i:

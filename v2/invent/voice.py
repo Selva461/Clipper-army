@@ -76,7 +76,7 @@ def build(name, draft=False):
             lines.append(dict(t0=round(t, 3), t1=round(t + len(wav) / SR, 3), text=shown))
             parts += [wav, np.zeros(int(gap * SR), np.float32)]
             t += (len(wav) + int(gap * SR)) / SR
-        scenes.append(dict(key=scene["key"], t0=round(start, 3), t1=round(t, 3), lines=lines))
+        scenes.append(dict(key=scene["key"], sound=scene.get("sound"), t0=round(start, 3), t1=round(t, 3), lines=lines))
     scenes[0]["t0"], scenes[-1]["t1"] = 0.0, round(t + TAIL, 3)
     parts.append(np.zeros(int(TAIL * SR), np.float32))
     out = HERE / "build" / name
