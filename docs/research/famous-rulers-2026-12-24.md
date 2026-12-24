@@ -13,7 +13,7 @@ Avles's idea: the Alexander video took off because he is the most famous king, s
 | Maxentius in the river | Maxentius | not read | 116 | 17 |
 | Antony packs sails (Actium) | Mark Antony; Cleopatra not in the title | 830K | 80 | 179 |
 
-- Fits on Instagram: Alexander got 4 times the next best. Does not fit on YouTube: he is fifth of the six above and below "He stopped in the middle of a battle" (293), whose title names nobody.
+- Fits on Instagram: Alexander got 4 times the next best. Does not fit on YouTube: he is fifth of our six public Shorts, also below "He stopped in the middle of a battle" (293), whose title names nobody.
 - It is one video, and it was the first one posted, so timing or luck explain it as well as fame does. Not proven.
 
 ## Who is as famous as Alexander (Pantheon, English Wikipedia views in 12 months)
