@@ -1,6 +1,6 @@
 # Clipper Army master runbook: machine version
 
-Version 1.13, 23 Dec 2026. Owner: Avles. Readers: Claude sessions, project threads, any coding agent.
+Version 1.14, 24 Dec 2026. Owner: Avles. Readers: Claude sessions, project threads, any coding agent.
 Plain-English twin: `docs/runbook/RUNBOOK-plain.md` (same steps, same numbers, written for Avles to check).
 
 ---
@@ -276,6 +276,37 @@ people ... Every character should not be the same. Remember that from now on").*
 In the Emperors engine: `star` looks and `characters` in `casting.py`; a test fails if two main characters look alike.
 
 ---
+
+R6.6 **Emperors Shorts: the "problem chain" shape (CURRENT, Avles 24 Dec 04:20 UTC: "Copy that strategies for our channel").**
+Every NEW Emperors at War Short is written this way. Research: `docs/research/animation-pages-2026-12-24.md` (PR #20), memory
+`animation-pages-research`. Copy the METHOD only: never their scripts, characters, titles, artwork or invented quotes.
+1. **One problem that keeps getting worse until it is solved.** Told to "you": "If you [do the obvious thing]... But [it fails
+   / a new danger]... So [the trick]... But... So...", 5-7 links, each worse than the last. EVIDENCE: You Made It / Liam3d
+   chain Shorts 10M-37M (Cu Chi 37M, Tunnel Base 20.5M, Suit of Armor 10M); BuildBruhh's one hit 6.8M on IG.
+2. **Start inside the danger:** something is already going wrong in frame 0. No title card, no intro. Line 1 is the "If you..."
+   setup. EVIDENCE: BuildBruhh hit (danger at second 0). GUESS that it is the cause (its other videos with the same chain stayed
+   at 10K-40K).
+3. **Show the failure before the fix.** The obvious answer is tried and fails on screen first.
+4. **Optional doubter, only if real:** Segment Zero's hits use "a rival mocks a stupid-looking idea and is proved wrong" (14
+   Shorts since 17 Nov, 10 ≥1M, median 2.3M vs 2 of 11 ≥1M, median 86K for other stories; hand-sorted, topic and age
+   confounded = strong pattern, not proof). We use it ONLY when a source names a real person who doubted the plan (R6.3:
+   no invented rivals or quotes).
+5. **One everyday comparison** at the moment that explains the trick ("as heavy as a small truck"; fits R6.4).
+6. **Callback ending:** bring back the first image or line with a new meaning, then stop. Emotional turn allowed if sourced.
+7. **Pick tricks people don't know** over famous endings (Troy, same chain: 86K; GUESS: known outcome kills the suspense).
+8. **Length and pacing:** about 50-71 s (Segment Zero hits 52-71 s; Zama draft ~50 s); view/beat change every 2-3 s
+   (BuildBruhh stills, OBSERVED); one link of the chain per 7-10 s.
+9. **Titles:** a "How/Why" question naming the trick and the stakes, e.g. "Why Can't a Tank Crush This Czech Trap?" style
+   (theirs: 4.6-5.2M), never their exact titles. Cover: 2-3 big words (white/yellow), one part circled (OBSERVED on
+   Segment Zero covers; effect not measured).
+10. **Facts:** every link is checked against the named source before it is drawn (R6.3). Don't make a costly trick look easy
+    if the source says it cost lives.
+WARNING (EVIDENCE): the plain "hole becomes a bunker" version is crowded: Liam3d's 9 oldest listed Shorts median 8.5M, newest
+14 median 46K. Use the shape on battles; don't open a copycat page.
+**Test that confirms or drops it:** three chain Shorts (Alesia: Caesar Gallic War 7.69-74; Zama elephants: Polybius 15.9-12;
+Agincourt stakes: 1415 chronicles). At 72 h compare with the median of our already-posted "question" Shorts on views and %
+watched: 2 of 3 above → the chain is the normal shape (keep R6.6); none above → drop R6.6 and log the lesson; 1 of 3 → run
+3 more before deciding.
 
 ## R7. Voice
 
@@ -623,6 +654,7 @@ long ChatClipIt items going to IG; Related-video links; Test & compare titles/th
 
 | Date | Version | Change | Who |
 |---|---|---|---|
+| 24 Dec 2026 | 1.14 | New R6.6 Emperors Shorts problem-chain shape (Segment Zero / BuildBruhh methods, evidence vs guess marked, 72 h three-Short test) | Claude, asked by Avles |
 | 23 Dec 2026 | 1.13 | ChatClipIt rests on every platform (was group-chat 1/day in 1.12) | Claude (channel plan thread), asked by Avles |
 | 23 Dec 2026 | 1.12 | Channel plan (Avles gave Claude the content decision, goal monetization): Emperors = money channel; PTD rests; Peak Stream → machines pilot; ChatClipIt group-chat only 1/day; story long-form stopped; R21 bars + stop rules | Claude (channel plan thread), asked by Avles |
 | 23 Dec 2026 | 1.11 | R16: Google app in production (never back to testing), one combined sign-in per channel, sign in once never again; permanence still being checked | Claude, asked by Avles |

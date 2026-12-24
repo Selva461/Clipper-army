@@ -1,6 +1,6 @@
 # Clipper Army: how we do everything (plain version)
 
-Version 1.13, 23 Dec 2026. This is the version for Avles to read and check. Claude follows a more detailed twin
+Version 1.14, 24 Dec 2026. This is the version for Avles to read and check. Claude follows a more detailed twin
 (`RUNBOOK-machine.md`) with the exact commands and file names. Both say the same thing. If you change a step here,
 Claude changes it in both.
 
@@ -85,6 +85,14 @@ record book of every video. The dashboard "My Channels" (Desktop shortcut) shows
   always shows what the voice is talking about. Simple and fun, but still true.
 - **Main characters stand out (your rule, 22 Dec):** the hero and every other important person has their own armor, headwear, cape
   and horse that nobody else wears, a name tag, and a close shot when they are named. Ordinary people differ from each other too.
+- **How Emperors Shorts are written (your rule, 24 Dec: "copy that strategies"):** one problem that keeps getting worse until
+  it's solved, told as "If you... But... So...", 5-7 steps. Something is already going wrong in the first second. The obvious
+  answer fails before the trick works. One everyday comparison, and the ending brings back the opening with a new meaning.
+  About 50-70 seconds, with the picture changing every 2-3 seconds. Titles ask "How" or "Why" about the trick. We copy the
+  method only, never their scripts, characters or pictures, and we never invent people or quotes.
+  Proof so far: Shorts built this way on other channels got 10-37M views, but plain copies of that style are now getting far
+  fewer views, so we use it on battles. Three test Shorts (Alesia, Zama elephants, Agincourt) are compared after 3 days with our
+  question-style Shorts: if 2 of 3 do better, this stays the normal way; if none does, we drop it.
 - **New Emperors look (you OK'd it on 22 Dec):** 3D cartoon armies made on your laptop, with no AI cost for each video. One command
   makes the long film and 9-10 Shorts, and it carries on by itself if the laptop was shut down.
 
@@ -213,6 +221,7 @@ Done: the Google app is published (23 Dec) and Emperors at War is verified (21 D
 
 | Date | Version | Change |
 |---|---|---|
+| 24 Dec 2026 | 1.14 | How Emperors Shorts are written: the "If you... But... So..." problem chain, with a 3-day test |
 | 23 Dec 2026 | 1.13 | ChatClipIt rests too |
 | 23 Dec 2026 | 1.12 | New channel plan: Emperors is the money channel, stories stopped, Peak Stream tries machines, ChatClipIt group-chat only; money bars added |
 | 23 Dec 2026 | 1.11 | Logins: Google app in production, one sign-in page per channel, sign in once |
