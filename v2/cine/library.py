@@ -364,7 +364,18 @@ def build(name, text):
     thumb = next((i for i, (v, _) in enumerate(segments) if v == ("battle", moment)), None)
     if thumb is None:
         raise Mistake(f"thumb scene {moment!r} is not a battle scene of the story")
+    ep.POSTERS = [_poster(line, heroes, segments) for line in head.get("poster", "").splitlines()]
     return ep, cast, looks, shorts, (thumb, float(sec))
+
+
+def _poster(line, heroes, segments):
+    """`poster: saladin | sting | NO WATER | .6`: a face, the phase behind it, up to three words, how far into the phase (.6 if not said)."""
+    k, phase, words, *at = _parts(line, 3, f"poster: {line}")
+    if f"_{k}" not in heroes or not any(v[:2] == ("battle", phase) for v, _ in segments):
+        raise Mistake(f"a poster needs a hero and a battle scene of this story: {line!r}")
+    if len(words.split()) > 3 or words != words.upper():
+        raise Mistake(f"a poster has up to three words, in capitals: {line!r}")
+    return k, phase, words, float(at[0]) if at else .6
 
 
 def names():
@@ -380,6 +391,8 @@ def load(name):
     casting.LOOKS.update(looks)
     casting.HEROES = tuple(n for n, l in casting.LOOKS.items() if l.get("star"))
     casting.CAST[name], casting.SHORTS[name], casting.THUMBS[name] = cast, shorts, thumb
+    if ep.POSTERS:
+        casting.POSTERS[name] = ep.POSTERS
     if ep.TOLD:
         casting.TOLD[name] = ep.TOLD
     if ep.BRIEF:

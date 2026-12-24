@@ -9,6 +9,8 @@ tags: #history #marathon #ancientgreece #persia #battle
 brief: Marathon 490 BC: Why the Greeks Ran at a Giant Army | 0 1 2 3 5 6 8 9 11 12 13 14
 thumb: THEY RAN / AT A GIANT ARMY / AND WON
 thumb scene: charge 4
+poster: miltiades | bend | TOO THIN
+poster: datis | close | NO WAY OUT
 long: no
 north: Greeks | blue
 south: Persians | orange

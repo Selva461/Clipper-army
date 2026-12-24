@@ -138,6 +138,7 @@ export class World {
         float l=dot(s,vec3(.299,.587,.114)); s=mix(vec3(l),s,1.3); s+=mix(vec3(-.012,.004,.020),vec3(.018,.006,-.016),smoothstep(.12,.75,l)); s=mix(s,s*s*(3.-2.*s),.28);
         float g=fract(sin(dot(gl_FragCoord.xy+uSeed*17.3,vec2(12.9898,78.233)))*43758.5453)-.5; s+=g*.022*(1.-l*.6);
         gl_FragColor=vec4(clamp(s,0.,1.)*uFade*uW,uW); }`, { blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor, blendEquation: THREE.AddEquation, transparent: true });
+    this.pCut = pass({ ...cam }, 'uniform sampler2D tD; void main(){ gl_FragColor=vec4(vec3(texture2D(tD,vUv).x<1.?1.:0.),1.); }');
     this.pCopy = pass({ t: { value: this.rtAcc.texture } }, 'uniform sampler2D t; void main(){ gl_FragColor=vec4(texture2D(t,vUv).rgb,1.); }');
   }
   blit(mat, target, clear = false) { this.quad.material = mat; const r = this.renderer; r.setRenderTarget(target); if (clear) r.clear(); r.render(this.qs, this.qc); }
@@ -157,6 +158,7 @@ export class World {
     const f = this.pFinal.uniforms; f.uExpo.value = this.mood.expo; f.uFade.value = this.fade; f.uW.value = weight; f.uVig.value = this.vig; f.uSeed.value = Math.round(this.shared.uTime.value * 30) % 97;
     this.blit(this.pFinal, this.rtAcc, first);
   }
+  stencil() { this.blit(this.pCut, null); }     // white where anything was drawn, black where there is nothing
   present() { this.blit(this.pCopy, null); }
 }
 

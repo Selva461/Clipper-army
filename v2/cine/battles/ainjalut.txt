@@ -9,6 +9,8 @@ tags: #history #mongols #ainjalut #mamluks #battle
 brief: Ain Jalut 1260: The Slaves Who Stopped the Mongols | 0 1 6 10 20 22 23 24 25 28 30 31 37 38 39
 thumb: SOLD AS BOYS / NOBODY BEATS THEM / THEY DID
 thumb scene: helmet 5
+poster: baybars | bend | IT'S A TRAP
+poster: qutuz | helmet | NO HELMET
 ground: dust
 hills: 1
 tent: 700 1000 in camp
