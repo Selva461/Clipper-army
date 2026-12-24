@@ -1,6 +1,6 @@
 # Clipper Army master runbook: machine version
 
-Version 1.17, 24 Dec 2026. Owner: Avles. Readers: Claude sessions, project threads, any coding agent.
+Version 1.18, 24 Dec 2026. Owner: Avles. Readers: Claude sessions, project threads, any coding agent.
 Plain-English twin: `docs/runbook/RUNBOOK-plain.md` (same steps, same numbers, written for Avles to check).
 
 ---
@@ -113,8 +113,8 @@ R0.6 **Before you change more than 2 files**: re-read `AGENTS.md` / `CLAUDE.md` 
 ### R2.3 Channels (CURRENT, 20 Dec)
 | Key | Name | Account email | Content | Platforms |
 |---|---|---|---|---|
-| `story` | Plot Twist Daily (PTD) | plottwistdaily16 | Stories STOPPED 23 Dec; channel RESTS (already-scheduled videos still go out; 24 Dec test still read). Gets a format only after the machines pilot is judged | YT, IG, FB |
-| `story_b` | Peak Stream | peakstream27 | Stories STOPPED 23 Dec. Next: 3D cutaways of how machines work. ONE wide 3-5 min pilot that passes the production-quality rule, then 5 videos. Stop: after 5, none >500 views or <30% watched → next idea | YT, IG, FB |
+| `story` | Plot Twist Daily (PTD) | plottwistdaily16 | Stories STOPPED 23 Dec; channel RESTS (already-scheduled videos still go out). PTD vs Peak Stream test CLOSED 24 Dec: no winner (PTD 21 public videos, 5 views; Peak 19, 3 views). Gets a format only after the Peak Stream machines films are judged | YT, IG, FB |
+| `story_b` | Peak Stream | peakstream27 | Stories STOPPED 23 Dec. Next: English "how machines work" films on the v2/invent engine (R8.3B), started only after Avles approves the first Tamil films. No separate pilot. Stop: after 5, none >500 views or <30% watched → next idea | YT, IG, FB |
 | `chatclipit` | ChatClipIt | main account | RESTS on every platform since 23 Dec (125 views on 46 YT videos, nothing left to post). No new posts until a new format is chosen | YT, IG, FB |
 | `emperors` | Emperors at War (@EmperorsAtWarHQ, UC1VfaeGRTQf-yOWHpTO3V2g) | Worldhistory0007 | THE MONEY CHANNEL. History battles, facts only. One wide whole-battle video/day when ready (3-5 min version first, the 8-13 min film 3+ days later), 2 Shorts + 6 Reels/day. Stop rule: 5 wide videos <100 views each at 72 h → change title, thumbnail, opening before changing subject | YT, IG, FB |
 
@@ -185,7 +185,7 @@ its 25 s / 12-word limits do not apply.
 R5.1 **Tooling.** `python v2/fastcraft.py bank a|b N` writes N stories into `v2/data/bank_<ch>/` (factory's write stage
 does this automatically to `bank_target` in channels.json). 1 story per write call (~4.5K tokens), judge 3 per call,
 rewrite 2 per call, 2 rewrite rounds. Groq first, Gemini second (`channels.json ai.order`).
-Peak Stream (control arm) keeps the old `story.py` writer until the 24 Dec verdict.
+Story writing is stopped on all channels (PTD vs Peak Stream test closed 24 Dec, no winner); this tooling is kept for reference only.
 
 R5.2 **Order of writing** (storycraft/playbook): ending + final twist FIRST → beat plan (therefore/but joins, plants
 listed) → script → text checks → AI judge → rewrite weak items → bank.
@@ -553,8 +553,8 @@ fall back to a safer version.
 R14.4 Genes: every video tagged (hook pattern, twist type, setting, length, wpm, voice, background family, title
 pattern, thumbnail). After ≥20 measured videos per channel, fit genes vs % watched (`storycraft/calibrate.py`); next
 batch = 70% children of the top 20% + 30% wild. Kill the learner if no +10 pt % watched lift after 60 videos.
-R14.5 **Active tests (23 Dec):** 24 Dec reading of PTD vs Peak Stream (decides if anything from the stories is worth keeping;
-stories stay stopped). Emperors wide videos (72 h: views, avg time watched, subs gained). Peak Stream machines pilot.
+R14.5 **Active tests (24 Dec):** Emperors wide videos (72 h: views, avg time watched, subs gained). CLOSED 24 Dec: PTD vs Peak
+Stream, no winner, both stopped. Peak Stream machines = English v2/invent films after the first Tamil films are approved (no pilot).
 R14.6 Running 3-5 bets at once is the default. Candidate next bets (critique-merge): B1 Studio eyes, B2 manual vs API
 upload control, B3 45-60 s cartoon/chat burner at ~200 wpm, B4 local LLM on laptop GPU, B5 Avles's own voice ×10 (needs
 his yes); 3D "how machines work" channel; "same building" anthology; wholesome-twist IG.
@@ -696,6 +696,7 @@ long ChatClipIt items going to IG; Related-video links; Test & compare titles/th
 
 | Date | Version | Change | Who |
 |---|---|---|---|
+| 24 Dec 2026 | 1.18 | PTD vs Peak Stream test closed (no winner, both stopped); Peak Stream machines = English v2/invent films after Avles approves the first Tamil films, no separate pilot | Claude, from channel plan thread |
 | 24 Dec 2026 | 1.17 | New R10.7 small habits of winning battle channels (topic crowding check, opening, speed, ending, pinned comment, end screen, channel page; 4-video test); R10.6 Emperors covers drawn by the engine | Claude, asked by Avles |
 | 24 Dec 2026 | 1.16 | New R8.3B Invention Shorts in Tamil (Hindi later), engine v2/invent PR #22; channel not created yet, not in channels.json | Claude, asked by Avles via coordinator |
 | 24 Dec 2026 | 1.15 | R6.6 now about half of new Emperors Shorts (shape wears out: We Make Build 24.6M first, newest 120-275K), varied openings/titles, optional invented unlucky soldier as a clear story device | Claude, asked via coordinator |

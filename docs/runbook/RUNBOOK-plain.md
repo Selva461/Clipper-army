@@ -1,6 +1,6 @@
 # Clipper Army: how we do everything (plain version)
 
-Version 1.17, 24 Dec 2026. This is the version for Avles to read and check. Claude follows a more detailed twin
+Version 1.18, 24 Dec 2026. This is the version for Avles to read and check. Claude follows a more detailed twin
 (`RUNBOOK-machine.md`) with the exact commands and file names. Both say the same thing. If you change a step here,
 Claude changes it in both.
 
@@ -22,11 +22,11 @@ Claude changes it in both.
 | Channel | What it posts | Status |
 |---|---|---|
 | Emperors at War | **The money channel.** History battles, facts only. One wide whole-battle video a day when ready (3-5 min first, the 8-13 min film 3+ days later), 2 Shorts and 6 Reels a day | Posts without asking once checks pass |
-| Peak Stream | Stories stopped. Next: 3D "how machines work" videos, starting with one pilot | Pilot first, then 5 videos |
-| Plot Twist Daily | Stories stopped. The channel rests | Gets a new format after the machines pilot is judged |
+| Peak Stream | Stories stopped. Next: English "how machines work" films made the same way as the Tamil invention films | Starts after you approve the first Tamil films; no separate pilot |
+| Plot Twist Daily | Stories stopped. The channel rests | Gets a new format after the Peak Stream machines films are judged |
 | ChatClipIt | Rests on every platform (125 views on 46 YouTube videos, nothing left to post) | No new posts until a new format is chosen |
 
-You gave Claude the choice of content per channel on 23 Dec, with one goal: money. Story videos already scheduled still go out, and the 24 Dec test is still read.
+You gave Claude the choice of content per channel on 23 Dec, with one goal: money. Story videos already scheduled still go out. The Plot Twist Daily vs Peak Stream test ended on 24 Dec with no winner (21 videos with 5 views in total, and 19 with 3), so both stopped.
 
 Everything runs on the laptop in `C:\clipper-army\v2`. One program (the "factory") does all the steps and keeps one
 record book of every video. The dashboard "My Channels" (Desktop shortcut) shows it all and never needs a refresh.
@@ -180,7 +180,7 @@ You changed the target from the US to the whole world. This is how every channel
 - Default stop line: under 30% watched, or nothing above our usual views after about 10 posts or 3 days. Killed the same
   day, lesson written down, next idea started.
 - After about 20 measured videos per channel, the system learns which ingredients hold people and makes more of them.
-- Running now: the 24 Dec reading of Plot Twist Daily vs Peak Stream, Emperors long videos (checked after 3 days), and the Peak Stream machines pilot.
+- Running now: Emperors long videos (checked after 3 days). The Plot Twist Daily vs Peak Stream test is over: no winner, both stopped.
 
 ## 10b. Winner re-run (new, 21 Dec)
 
@@ -236,6 +236,7 @@ Done: the Google app is published (23 Dec) and Emperors at War is verified (21 D
 
 | Date | Version | Change |
 |---|---|---|
+| 24 Dec 2026 | 1.18 | Plot Twist Daily vs Peak Stream test closed with no winner; Peak Stream's machines films come after the Tamil ones |
 | 24 Dec 2026 | 1.17 | Small habits copied from winning battle channels, and new covers for Emperors |
 | 24 Dec 2026 | 1.16 | New: Invention Shorts in Tamil (Hindi later); waits until you create the channel |
 | 24 Dec 2026 | 1.15 | The problem chain is now used for about half of Emperors Shorts, with varied openings and titles, plus an optional made-up "unlucky soldier" |
