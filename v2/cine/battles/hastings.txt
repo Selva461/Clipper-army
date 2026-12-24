@@ -49,17 +49,17 @@ phase end dusk: hc flees; f1+f2 gone; ft forward 60
 
 ## The whole battle in one minute
 [battle climb]
-{A WALL MADE OF PEOPLE} Blue are the English. They stand on a hill, shield next to shield, like a wall. Red are the Normans, and they cannot get in.
+{A WALL MADE OF PEOPLE} You run up a hill, at a wall made of people. Shield next to shield. And you cannot get in.
 [battle panic]
-{HE IS DEAD!} Then somebody shouts, our leader is dead! And the Normans run.
+{HE IS DEAD!} But then somebody shouts, William is dead! So your whole army runs.
 [battle helmet]
-{LOOK AT ME} But William is alive. He lifts his helmet, and shows his face. And he sees something. Some of the English have left their wall, to run after them.
+{LOOK AT ME} But William is alive. He lifts his helmet, so that you can see his face. And he sees something. Some of the English have left their wall, to run after you.
 [battle trick]
-{WHAT IF WE DO IT AGAIN?} So they run away again. This time, on purpose.
+{DO IT AGAIN} So you run away again. But this time, on purpose. It is like pulling a string in front of a cat.
 [battle turn]
-{NOW TURN AROUND} The English come down the hill, and the horses turn around. And every time, the wall gets thinner.
+{NOW TURN AROUND} They come down the hill. So the horsemen turn around. And the wall gets thinner, and thinner.
 [battle last]
-{THE LAST ATTACK} In the evening, King Harold falls. Nobody could break that wall. So they ran away, and it came down by itself.
+{THE LAST ATTACK} But King Harold still stands. So you go up one last time, and in the evening, he falls. Nobody could break the wall. So William made it run.
 
 # Three men, one crown | Everybody wants the same crown | Three Men Wanted One Crown | Who becomes king, if three men want the same crown? It is ten sixty six. The old king of England has died.
 [hero harold wall]

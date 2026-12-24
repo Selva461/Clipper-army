@@ -49,17 +49,19 @@ phase end dusk: pa gone; pb gone; pc gone; pl gone; cb forward 40; cz forward 60
 
 ## The whole battle in one minute
 [battle alone]
-{THE LAST BATTLE} This is Julius Caesar, and this is his last battle. The enemy stands on a hill.
+{ALL ALONE} You are Julius Caesar. Two hundred spears are flying at you, and you are all alone.
+[battle climb]
+{UP THE HILL} The enemy stands on a hill. So your men run up.
 [battle stop]
-{HIS MEN STOP} Halfway up, his men have stopped. They are too scared. He takes off his helmet, and shouts at them. Nobody moves.
+{THEY STOP} But halfway, they stop. They are too scared. So you take off your helmet, and shout at them. But nobody moves.
 [battle alone]
-{THIS IS THE END OF MY LIFE} So he takes a shield, and he runs in alone. One writer says that they threw two hundred spears at him.
+{SOMEBODY HAS TO GO FIRST} So you, Caesar, take a shield, and run in alone. It is like jumping into cold water. Somebody has to go first.
 [battle rush]
-{THEY CANNOT WATCH THIS} And then his men come running, all of them.
+{THEY CANNOT WATCH THIS} And now they come, all of them.
 [battle leaves]
-{HE ONLY WANTS TO HELP} In the evening, one man on the other side turns around, to save his camp. His friends think he is running away. So they run, too.
+{HE ONLY WANTS TO HELP} But nobody wins. Then one man on the other side turns around, to save his camp. His friends think that he is running away. So they run, too.
 [battle end]
-{FOR HIS LIFE} That is why he ran in alone. Nobody else would go first. I have often fought to win, said Caesar. Today, I fought for my life.
+{FOR HIS LIFE} I have often fought to win, said Caesar. Today, I fought for my life.
 
 # The last battle | One more, and it is over | He Had Beaten Everybody. Then Came the Sons | What happens, when you win, and the sons come back? It is forty five, before Christ. Julius Caesar has won the civil war. Almost.
 [hero caesar stand]

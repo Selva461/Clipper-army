@@ -1,4 +1,5 @@
 // Facts: Jan Dlugosz, Annals (swords, the mild rain, the lone rider and Zbigniew's broken lance, the hidden flag, chains and wine in the wagons), Cronica conflictus 1410 (the riders come back after the chase), Sven Ekdahl,
+// the king keeps the two swords (Dlugosz saw them in the royal treasury in Krakow);
 // The Turning Point in the Battle of Tannenberg, Lituanus 2010 (real or pretended retreat). Numbers are disputed, so the story gives none. Checked 23 Dec 2026.
 title: They Sent Him Two Swords Before the Battle. Bad Idea.
 opening: Two swords as a present
@@ -48,19 +49,19 @@ phase end dusk: ta gone; tb gone; tc gone; li home; li forward 330; pf home; pf 
 
 ## The whole battle in one minute
 [battle wait]
-{COME OUT AND FIGHT} Blue are the Teutonic Knights. They stand in the sun, in steel, in July. Red is the king of Poland. He waits in the shade.
+{COME OUT AND FIGHT} The Teutonic Knights are waiting for you, all in steel. But it is July. So you stay in the shade, and let them cook, like eggs in a pan.
 [hero jagiello start]
-{A PRESENT} So they send him two swords. Maybe this will help you to be brave. The king takes them. Thank you, he says.
+{A PRESENT} But they are tired of waiting. So they send you two swords. Maybe this will help you to be brave. Thank you, you say.
 [battle clash]
-{THEN THEY FIGHT} And then he attacks.
+{SO YOU ATTACK} So now you attack.
 [battle run]
-{THEY RUN} After an hour, his light riders run away. The knights cheer, and ride after them, out of their line.
+{THEY RUN} But after an hour, your light riders run away. And the knights ride after them, out of their line.
 [battle return]
-{THEY COME BACK} But the riders come back. Was it a trick? People still argue about it.
+{THEY COME BACK} But then, your riders come back. Was it a trick? People still argue about it.
 [battle ring]
-{^ALL AROUND THEM} Now the knights have enemies on every side.
+{^ALL AROUND THEM} So now the knights have enemies on every side.
 [battle end]
-{WHAT WAS IN THE WAGONS} In their wagons, the Poles find chains, for prisoners. The knights had been so sure. Why would you give your enemy two swords? Because you think that you cannot lose.
+{WHAT WAS IN THE WAGONS} And in their wagons, you find chains, for prisoners. They were so sure that they could not lose. And the two swords? King Jagiello keeps them.
 
 # The king in the shade | He makes them wait | He Let Them Cook in Their Armour | What is the best way to beat a man in a steel suit? It is fourteen ten. The Teutonic Knights are waiting for a battle, on a hot day in July.
 [hero ulrich wait]

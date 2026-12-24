@@ -54,17 +54,17 @@ phase won dusk: kn falls 20; foot falls 15; rear gone; guard forward 40
 
 ## The whole battle in one minute
 [battle march]
-{IN JULY, IN STEEL} This is the army of Jerusalem. Twenty thousand men, in metal, in July. And Saladin knows one thing about them. They have to drink.
+{TWENTY THOUSAND MEN} Twenty thousand men in steel are coming for Saladin. But it is July. And men in steel have to drink.
 [battle sting]
-{ALL DAY LONG} So he does not stop them. He sends fast riders with bows, all day long, to make them slow. And his men close the way to the water.
+{SO HE MAKES THEM SLOW} So he sends fast riders with bows, all day long, like flies around a horse. And his men close the way to the water.
 [battle night]
-{THEY CAN SEE THE LAKE} At night, they can almost see a lake. Nobody has one drop left.
+{THEY CAN SEE THE LAKE} But at night, they can almost see a lake. Tomorrow, they will run for it.
 [battle fire]
-{THEN, FIRE} In the morning, he burns the dry grass. Now they have smoke in their eyes, too.
-[battle hill]
-{THEY RUN FOR THE WATER} The foot soldiers give up, and climb a hill. The knights fight on, and they are alone.
+{THEN, FIRE} So in the morning, he burns the dry grass. Now they have smoke in their eyes, too.
+[battle charge]
+{THE KNIGHTS DO NOT GIVE UP} But the knights do not give up. They charge, right at Saladin. And then again.
 [battle won]
-{HE KNEW WHERE THE WATER WAS} By the evening, the king of Jerusalem is a prisoner. That is how you beat an army without fighting it. You let the sun do most of the work.
+{NO WATER, NO ARMY} But nobody can fight all day without water. By the evening, their king is a prisoner. And what does Saladin give him? A cup of cold water.
 
 # The promise | He broke a promise to Saladin | One Robbery That Cost a Whole Kingdom | How can one robbery cost a whole kingdom?
 [map 35.4 32.4 520: mark Jerusalem | Jerusalem | blue | l; mark Damascus | Damascus | green; pulse Hattin]

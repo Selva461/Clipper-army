@@ -55,7 +55,9 @@ that names the wrong line if there is a mistake.
   The voice opens the Short (not the long film) with the question: something odd that somebody famous did, in words a child knows. After it, one sentence can say
   when and where we are, because nobody has seen the chapter before.
   After the opening, `## The whole battle in one minute` starts scenes of their own for the opening's Short: the question, what happens, the end and the answer,
-  in under 60 seconds (about 130 words). Without it, that Short is only the opening of the film, which stops before anything is answered.
+  in under 60 seconds (about 130 words). Shapes that work, and never the same one twice in a row, because one formula wears out:
+  a chain of problems ("But... So...", often told to "you"), a plan that looks stupid and is proved right, somebody who is trusted and should not be.
+  Danger in the first picture, one everyday comparison, and a last line that brings the beginning back. Say the hero's name when the camera should find him. Without it, that Short is only the opening of the film, which stops before anything is answered.
   `## Short: name | hook | title`, at the end of the file, starts one more Short with scenes and words of its own (`film_<battle>_<name>`), under the same rules.
   Scenes: `[battle phase]`, `[hero name phase]`, `[quote name | words | source]`, `[map lon lat km: mark Place | Label | blue; route A > B red; swords Place; pulse Place]`.
   `{BIG WORDS}` appear on screen with the sentence after them, `{^BIG WORDS}` also show that moment from above, `{*BIG WORDS}` the wall or the stakes that stand there, from near.

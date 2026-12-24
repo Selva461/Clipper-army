@@ -58,7 +58,7 @@ phase letgo day from morning: vg back 230; ro back 40
 [battle king]
 {ATTILA RUNS} The old king of the Goths falls. But his men ride on, straight at Attila. And Attila runs.
 [battle wagons]
-{^LOCKED INSIDE} He hides behind a ring of wagons. They say he made a big fire ready, to jump in. Nobody was going to catch him alive.
+{^LOCKED INSIDE} He hides behind a ring of wagons, like a hedgehog. They say he made a big fire, to jump in. Nobody was going to catch him alive.
 [hero aetius morning]
 {GO HOME, HE SAYS} But the Roman general, Aetius, sends the Goths home. If Attila is gone, who will keep the Goths small?
 [battle letgo]

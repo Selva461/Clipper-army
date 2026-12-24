@@ -68,7 +68,7 @@ phase road dusk: ft+lw gone; qg becomes 200x50; bb right-of qg 200x50
 [battle turn]
 {^FROM THE SIDES} They turn around, and close in from the sides.
 [battle won]
-{THAT IS WHY} The army that always won has lost. That is why he threw his helmet away. They had to see that he was still there.
+{THAT IS WHY} The army that always won has lost. He did not need his helmet. He needed them to see his face.
 
 # The storm | They took city after city | Nobody Could Stop the Mongols. Then They Looked at Egypt | Who could stop the Mongols, if nobody else could?
 [map 36.6 32.2 1700: mark Baghdad | Baghdad | blue; route Baghdad > 42.0,36.0 > Aleppo > Damascus blue; mark Cairo | Cairo | orange | l]

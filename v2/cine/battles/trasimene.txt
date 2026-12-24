@@ -49,17 +49,17 @@ phase after day: ca home; ga home; nu home; ra gone; rb gone; rc home; rc falls 
 
 ## The whole battle in one minute
 [battle walk]
-{NOBODY HERE, THEY THINK} Red are the Romans. They walk along a lake, in thick fog. They are looking for Hannibal.
+{YOU SEE NOTHING} You are a Roman soldier. You walk along a lake, in thick fog. You are looking for Hannibal. But you see nothing.
 [battle wait]
-{HE IS RIGHT ABOVE THEM} And he is right above them. His whole army is standing on the hills. Not a sound.
+{HE IS RIGHT ABOVE YOU} But he is right above you. His whole army stands on the hills, and nobody makes a sound. They are waiting, like a cat in front of a mouse hole.
 [battle charge]
-{NOW} He waits, until almost all of them are inside. {^FROM EVERY HILL AT ONCE} And then they all run down, at the same time.
+{^FROM EVERY HILL AT ONCE} And then they all run down, at the same time.
 [battle fight]
-{THE GROUND SHOOK} They fight for three hours. One writer says that there was even an earthquake. And nobody noticed.
+{NO TIME} So you fight, for three hours. One writer says that there was even an earthquake. But nobody noticed.
 [battle water]
-{NOWHERE TO GO} Behind the Romans is only the lake.
+{NOWHERE TO GO} So you step back, and back. But behind you is only the lake.
 [battle clear]
-{THEN THE FOG LIFTS} A few thousand men get out, and up a hill. And then the fog lifts, and they look back. There is no army any more. So how do you hide a whole army? You need a hill, some fog, and an enemy who does not look.
+{THEN THE FOG LIFTS} A few thousand men get out, and up a hill. Then the fog lifts, and they look back. But there is no army any more. Hannibal did not hide it. You did not look up.
 
 # The man with one eye | He lost an eye to surprise them | He Lost an Eye to Win This Battle | Would you give up one eye, to surprise somebody? It is two hundred and seventeen, before Christ. Hannibal is in Italy, and Rome is looking for him.
 [hero hannibal wait]
