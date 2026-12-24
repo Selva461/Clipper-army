@@ -44,7 +44,7 @@ phase both haze from arrive: relief+rl+rr forward 125; town back 140
 phase night dusk from arrive: rl forward 125; relief forward 125; town back 120; rl+relief falls 70; line falls 90
 phase hidden dawn from arrive: rl+relief falls 70; chosen enters; chosen meets lr 300x80; lr falls 60
 phase cracking haze: relief+rl+rr forward 125; town back 145; lr falls 35; line+ll falls 75; chosen meets lr
-phase cloak day: line right 40; horse gone
+phase cloak day: line right 40; horse gone; horse right 1590; horse forward 400
 phase behind day: horse enters; horse behind chosen 260x46; chosen falls 45
 phase won day: chosen flees; relief flees; rl flees; rr flees; town forward 60
 phase end dusk: town falls 60
@@ -149,6 +149,6 @@ There is an army in front of you, and an army behind you. How did you get here? 
 [battle arrive]
 But then a giant army comes to save the town. {^A SECOND WALL} So you build another wall, behind your back.
 [battle cracking]
-{BOTH SIDES AT ONCE} But now you are locked in, too. And they attack from both sides. The wall is breaking.
+{BOTH SIDES AT ONCE} But now you are locked in, too. And they attack from both sides. Your Romans are falling.
 [battle behind]
 {^THE LONG WAY AROUND} So you send your riders out, the long way around. Now the enemy has an army in front, and an army behind. They run. Caesar wins Alesia.

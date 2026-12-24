@@ -15,7 +15,7 @@ import voice
 
 SR, LEAD = 48000, 0.15
 METRES = 0.22                       # one diagram pixel, as in web/battle.js
-MUSIC_DB, SFX_DB, HIT_DB = -20, -19, 5         # under the voice (runbook: music 18 to 24 dB under); HIT_DB: the top of a blow, 7 dB under the tops of the voice
+MUSIC_DB, SFX_DB, HIT_DB = -20, -19, 4         # under the voice (runbook: music 18 to 24 dB under); HIT_DB: the top of a blow, 8 dB under the tops of the voice
 MOUNTED = ("horse", "elephant", "chariot")
 CHORDS = [(38, 45, 50, 53), (34, 41, 50, 53), (31, 43, 50, 58), (33, 45, 52, 57),          # Dm  Bb  Gm  Am
           (38, 45, 50, 57), (36, 43, 52, 55), (34, 46, 50, 53), (33, 45, 49, 52)]          # Dm  C   Bb  A
@@ -372,7 +372,7 @@ def build(scenes, texts, out, battle):
     fx, hits, music = room(fx, 1.1, 0.22), room(hits, 1.1, 0.22), score(scenes, starts, total, acts)
     level, gain = rms(speech), duck(spoken, n)
     mix = np.stack([speech, speech])
-    mix += (music / rms(music) * level * db(MUSIC_DB) + fx / rms(fx) * level * db(SFX_DB) + hits * level * db(HIT_DB)) * gain
+    mix += (music / rms(music) * level * db(MUSIC_DB) + fx / rms(fx) * level * db(SFX_DB)) * gain + hits * level * db(HIT_DB) * np.sqrt(gain)     # single blows are loud already, so a pause lifts them half as much
     out = Path(out)
     raw = out.with_suffix(".raw.wav")
     sf.write(raw, (mix[:, : int(total * SR)] / max(1.0, float(np.abs(mix).max()))).T, SR, subtype="PCM_24")
