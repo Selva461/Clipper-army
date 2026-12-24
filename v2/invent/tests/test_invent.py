@@ -70,3 +70,13 @@ def test_the_upload_text_credits_the_voice(name):
     text = make.upload_text(voice.film(name))
     assert voice.CREDIT in text["description"] and text["ai_voice"] and "Sources:" in text["description"]
     json.dumps(text)
+
+
+def test_an_unclear_line_gets_the_reading_that_was_heard_best(tmp_path, monkeypatch):
+    import takes
+    monkeypatch.setattr(voice, "HERE", tmp_path)
+    monkeypatch.setattr(voice, "film", lambda name: dict(lang="ta", voice="female", scenes=[dict(lines=[["a", "காயில் சுத்துது"], ["b", "விஷம்"]])]))
+    monkeypatch.setattr(voice, "speak", lambda text, lang, v, seed: (text, seed))
+    monkeypatch.setattr(takes, "hear", lambda wav, lang: "விஷம்" if wav[0] == "விஷம்" else {9: "காயில் சுத்து"}.get(wav[1], "கா"))
+    takes.choose("x")
+    assert voice.takes("x") == {"காயில் சுத்துது": 9}

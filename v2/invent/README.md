@@ -13,6 +13,7 @@ Needs ffmpeg and Chrome or Edge. The result is in `build/<film>/`: the video, `u
 |---|---|
 | `films/<name>.json` | The story. Each line is `[shown on screen, spoken]`, plus the opening words, the title and a source for every fact |
 | `voice.py` | Voices each line, caches it, writes `voice.wav` and `timeline.json` |
+| `takes.py` | Optional, needs `faster-whisper`: listens to every line and re-speaks unclear ones; the chosen seeds go in `takes/<film>.json`, which `voice.py` follows |
 | `render.py` | Draws the frames in browser windows and joins them with the sound. `--stills 1,5` gives single pictures |
 | `sound.py` | Music, machine sounds and loudness (-14 LUFS), all generated here |
 | `web/` | The 3D scenes: `parts.js` holds reusable objects, `motor.js` and `build.js` one function per scene |

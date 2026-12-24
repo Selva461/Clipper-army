@@ -47,11 +47,17 @@ def trim(wav, floor=0.012, keep=0.03):
     return wav[max(0, loud[0] - pad): loud[-1] + pad]
 
 
-def speak(text, lang, voice):
-    f = HERE / "build" / "voice" / (hashlib.sha1(f"{MODELS[lang]}|{voice}|{SPEED}|{SEED}|{text}".encode()).hexdigest()[:16] + ".wav")
+def takes(name):
+    """The seeds that takes.py picked for lines the usual one says unclearly: {spoken text: seed}."""
+    f = HERE / "takes" / f"{name}.json"
+    return json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
+
+
+def speak(text, lang, voice, seed=SEED):
+    f = HERE / "build" / "voice" / (hashlib.sha1(f"{MODELS[lang]}|{voice}|{SPEED}|{seed}|{text}".encode()).hexdigest()[:16] + ".wav")
     if not f.exists():
         f.parent.mkdir(parents=True, exist_ok=True)
-        wav = np.asarray(_tts(lang).synthesize(text, voice=voice, speed=SPEED, seed=SEED), np.float32).reshape(-1)
+        wav = np.asarray(_tts(lang).synthesize(text, voice=voice, speed=SPEED, seed=seed), np.float32).reshape(-1)
         sf.write(f, trim(wav), SR)
     return sf.read(f, dtype="float32")[0]
 
@@ -61,11 +67,11 @@ def guess(text):
 
 
 def build(name, draft=False):
-    story, t, parts, scenes = film(name), LEAD, [np.zeros(int(LEAD * SR), np.float32)], []
+    story, chosen, t, parts, scenes = film(name), takes(name), LEAD, [np.zeros(int(LEAD * SR), np.float32)], []
     for scene in story["scenes"]:
         start, lines = t, []
         for i, (shown, said) in enumerate(scene["lines"]):
-            wav = guess(said) if draft else speak(said, story["lang"], story["voice"])
+            wav = guess(said) if draft else speak(said, story["lang"], story["voice"], chosen.get(said, SEED))
             gap = SCENE_GAP if i == len(scene["lines"]) - 1 else LINE_GAP
             lines.append(dict(t0=round(t, 3), t1=round(t + len(wav) / SR, 3), text=shown))
             parts += [wav, np.zeros(int(gap * SR), np.float32)]
