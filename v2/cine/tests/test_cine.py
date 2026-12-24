@@ -239,7 +239,7 @@ def test_every_short_opens_with_its_own_question(name):
 def test_a_hill_camels_and_steel_horses_spare_every_battle_without_them(monkeypatch, tmp_path):
     new, before = render.engine_print(), "5b769e720fc1737c744a31282250ea896a051002"
     assert render.SAME_PICTURE[0][0] == new
-    turban, afoot, lake, hill = (before for _, before, _ in render.SAME_PICTURE[8:12])                              # the engine that first had hills and camels, before the lake
+    turban, afoot, lake, hill = (before for _, before, _ in render.SAME_PICTURE[9:13])                              # the engine that first had hills and camels, before the lake
     monkeypatch.setattr(render, "Farm", lambda *a: pytest.fail("drew a finished scene again"))
     for battle, engine in [({"props": {}}, before), ({"looks": {"a": {"mount": "horse"}}}, before), ({"ridge": [400, 660, 8]}, hill), ({"lake": 880}, lake), ({"looks": {"a": {"afoot": True}}}, afoot), ({"looks": {"a": {"helmet": "turban"}}}, turban), ({"looks": {"a": {"camel": True}}}, hill), ({"looks": {"a": {"queen": True}}}, new)]:
         job = dict(battle=battle, scenes=[dict(index=0, dur=1)])
@@ -531,3 +531,10 @@ def test_whoever_waits_far_away_is_not_filmed_while_others_fight(tmp_path):
     for s, seg in zip(shots, job["scenes"]):
         if seg.get("phase") == "crush" and seg["kind"] == "battle":
             assert "k3" not in [x["key"] for x in s]
+
+
+def test_a_film_opens_on_somebody_who_moves(tmp_path):
+    names = ["munda", "teutoburg", "grunwald"]
+    caesar, *others = [s[0][0] for s in shot_lists(tmp_path, [render.make_job(n) for n in names])]
+    assert (caesar["type"], caesar["key"]) == ("star", "_caesar")      # "This man is running at a whole army"
+    assert [s["type"] for s in others] == ["chase", "chase"]

@@ -358,7 +358,8 @@ def encoder(out, nvenc):
 # already drawn by the older one stay good. (new print, old print, the new things)
 # A change that alters how every man looks or where the camera stands, like the 23 Dec acting and phone cutting, gets no line here: its films are drawn again.
 BETTER = {"redraw"}       # no battle has this, so nothing finished is drawn again: 24 Dec, turning on a curve, a heavier gallop, men out of step
-SAME_PICTURE = [("568ac154dabeb04608f0124e6d59f8a4cd788908", "8b98b38fa3ee6f31ea274f242ed90c972029a761", BETTER | {"queen"}),       # 24 Dec: enemies no longer run through each other, no far waiting line in a fight; finished films stay
+SAME_PICTURE = [("d2314b3cb9d39d4118dc0105b703758aa244faef", "568ac154dabeb04608f0124e6d59f8a4cd788908", BETTER | {"queen"}),       # 24 Dec: a film opens low, on men who come at the camera; finished films stay
+                ("568ac154dabeb04608f0124e6d59f8a4cd788908", "8b98b38fa3ee6f31ea274f242ed90c972029a761", BETTER | {"queen"}),       # 24 Dec: enemies no longer run through each other, no far waiting line in a fight; finished films stay
                 ("8b98b38fa3ee6f31ea274f242ed90c972029a761", "f9c06a34ffe70d8323211dbe40b69230a4a19742", BETTER | {"queen"}),       # 24 Dec: the gliding camera of the test Short goes low along the first rank; nothing was drawn with it before
                 ("f9c06a34ffe70d8323211dbe40b69230a4a19742", "6210a58e077ab256632bf2f79522d7639bed7bae", BETTER | {"queen"}),       # 24 Dec: soldiers can take axes, a blow in a portrait, a gliding camera; only battles that ask for them look different
                 ("6210a58e077ab256632bf2f79522d7639bed7bae", "2dcab6f6fe20453d6ce38e3d8abd27384047aabe", BETTER | {"queen", "loaves"}),       # 24 Dec: fighters stagger, swords mark a fight seen from above
@@ -430,7 +431,7 @@ def render(job, out_dir, only=None):
                 files[k].with_suffix(".id").write_text(fingerprint(job, k, engine))
                 todo.pop(0)
                 done = total - sum(counts[j] for j in todo)
-                print(f"scene {k} done, {done}/{total} frames, {done / (time.time() - t0):.1f} a second", flush=True)
+                print(f"scene {k} done, {done}/{total} frames, {done / max(time.time() - t0, .001):.1f} a second", flush=True)
         except Stuck as e:
             k = todo[0]
             stuck[k] = stuck.get(k, 0) + 1
