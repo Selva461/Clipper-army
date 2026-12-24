@@ -1,0 +1,52 @@
+// Facts: Ammianus Marcellinus, Res Gestae 31.12-13 (checked 24 Dec 2026). No ships or siege machines.
+// The unlucky soldier is explicitly marked as made up (story device).
+title: How Hungry Soldiers Walked Into a Gothic Trap
+opening: Smoke and wagons
+about: Adrianople, Thrace, 378 AD. Emperor Valens marches his hungry, thirsty Roman soldiers into battle against Goths circled behind wagons.
+source: Ammianus Marcellinus, Res Gestae, book 31 (31.12-13)
+tags: #history #rome #adrianople #goths #battle
+thumb: SMOKE / AND / WAGONS
+thumb scene: heat 3
+long: no
+ground: dry
+hills: 0.6
+wagons: 700-1220 115-385
+fire: 420-1500 470 in fire, ambush, win
+
+north: Goths | green
+south: Romans | red
+place: Adrianople, 26.55, 41.67
+
+unit: go_m | north | tribesman | Goths at the wagons | middle row 1 460x70 | goths, wagons
+unit: go_l | north | tribesman | | left row 1 220x55
+unit: go_r | north | tribesman | | right row 1 220x55
+unit: go_c | north | noble_rider | Returning Gothic riders | left row 2 280x60 | gothic riders, riders
+unit: ro_m | south | footman | Roman soldiers | middle row 1 460x65 | romans, unlucky soldier, our soldier
+unit: ro_l | south | rider | | left row 1 180x50 | roman horses
+unit: ro_r | south | rider | | right row 1 180x50
+hero: Valens | ro_m | Roman emperor, the red army | helmet=conic helmetColor=#f0b429 crest=lion armor=plate armorColor=#e3b84e cape=#5e1a6e beard=#3a2416 coat=#efe9de mane=#ffffff
+hero: Fritigern | go_m | Leader of the Goths, the green army | helmet=thracian helmetColor=#7f95a8 crest=wings armor=mail armorColor=#5c5f66 cape=#4e6b2c beard=#8a5a2b hair=#8a5a2b coat=#2a2422 mane=#0f0c0b
+
+phase heat day: go_m+go_l+go_r back 60; ro_m+ro_l+ro_r back 60; go_c gone
+phase march day: ro_m+ro_l+ro_r forward 60; go_c gone
+phase fire haze: ro_m+ro_l+ro_r forward 40; ro_m falls 85; go_c gone
+phase ambush haze: go_c enters; go_c meets ro_l; ro_l flees; go_m meets ro_m; ro_m becomes 320x90
+phase win dusk: valens falls; ro_m falls 35; ro_m flees; ro_r flees
+
+# Opening
+[battle heat]
+The Roman soldiers are hungry and thirsty. And a ring of wagons stands in their way.
+
+## Short: adrianople_wagons | The unlucky soldier | How Hungry Soldiers Walked Into a Gothic Trap
+[battle heat]
+Can a tired army survive a fight in burning heat? This unlucky soldier is made up. He shows Adrianople in three seventy eight.
+[battle march]
+{EIGHT MILES, NO FOOD} Emperor Valens marches him eight miles in the August sun. No food. No water. Ahead sits a ring of Gothic wagons. Their riders are away.
+[hero fritigern march]
+{STALLING FOR TIME} Gothic leader Fritigern sends peace talks to stall for time. Meanwhile, Goths light grass fires. Smoke chokes our thirsty soldier.
+[battle fire]
+{BEFORE TALKS END} Romans attack before talks end. They push up to the wagons.
+[battle ambush]
+{LIKE LIGHTNING} Suddenly, Gothic riders return like lightning. They smash the Roman horses. Our soldier is packed so tight he cannot lift his sword.
+[battle win]
+{THE LINE BREAKS} The Roman line breaks. And Emperor Valens falls. So, can a tired army survive? Not this one.
