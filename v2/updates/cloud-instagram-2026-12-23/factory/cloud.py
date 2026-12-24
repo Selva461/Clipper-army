@@ -1,9 +1,10 @@
-"""Instagram without the laptop: finished Reels are handed to a small script that runs in the channel's own Google
-account (script/Code.gs), which posts them at our pace and takes the 24 h / 72 h / 7 d numbers.
+"""Instagram without the laptop: finished Reels are handed to a small script that runs in a Google account of ours
+(script/Code.gs), which posts them at our pace and takes the 24 h / 72 h / 7 d numbers.
 
 One owner per Reel: handing it over is a ledger row (instagram, state 'cloud'), and the laptop never posts a video that
 has a row. YouTube and Facebook need no cloud: both hold uploads until their publish time (youtube.buffer_days).
-Switched on per channel in channels.json: "instagram": {..., "cloud": true, "ahead": 60}. The laptop keeps posting until
+Switched on per channel in channels.json: "instagram": {..., "cloud": true, "ahead": 60}, plus "cloud_drive":
+"<channel>" to use that channel's Google Drive instead of its own: one script then posts for every channel. The laptop keeps posting until
 the script has run once, so nothing stops while the one-time setup is still open.
 """
 from __future__ import annotations
@@ -91,7 +92,8 @@ def sync(l: Ledger, cfg: dict, d) -> int:
         if not conf.get("cloud") and not _rows(l, key):
             continue
         try:
-            sent += _channel(l, d, key, ch, conf, sent)
+            host = cfg["channels"][conf.get("cloud_drive", key)]
+            sent += _channel(l, d, key, ch, conf, sent, d.data / f"drive_{host['yt_token']}")
         except ClipperError as e:  # shown on the dashboard; the script goes on with the queue it already has
             l.set_health(f"cloud:{key}", False, str(e)[:500])
     return sent
@@ -106,11 +108,11 @@ def _name(video_id: str) -> str:
     return video_id.replace("/", "_") + ".mp4"
 
 
-def _channel(l: Ledger, d, key: str, ch: dict, conf: dict, sent: int) -> int:
+def _channel(l: Ledger, d, key: str, ch: dict, conf: dict, sent: int, drive_token: Path) -> int:
     from clipper.styles import tidy_punct
 
     from .stages import cloud_posts, mirror, next_reels
-    box = d.cloud(d.data / f"drive_{ch['yt_token']}", f"{ch['name']} cloud posting")
+    box = d.cloud(drive_token, f"{ch['name']} cloud posting")
     files = box.files()  # before the state: a Reel posted in between is then missing here but present there
     if "state.json" not in files:
         if _rows(l, key):

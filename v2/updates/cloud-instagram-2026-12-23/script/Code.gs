@@ -1,8 +1,8 @@
 /**
- * Posts Reels to Instagram and reads view counts while the laptop is off. Runs inside the channel's own Google
- * account (Google Apps Script, free, no card), every 10 minutes.
+ * Posts Reels to Instagram and reads view counts while the laptop is off. Runs inside one of our own Google
+ * accounts (Google Apps Script, free, no card), every 10 minutes, for every channel that has a folder there.
  *
- * It works from one Drive folder, "<channel> cloud posting":
+ * Each channel has one Drive folder, "<channel> cloud posting":
  *   plan.json   written by the laptop only: pace, the queue in posting order, YouTube videos to count
  *   *.mp4       the finished Reels, uploaded by the laptop
  *   key.json    the Instagram key; moved into this script's private storage on first sight, then the laptop deletes it

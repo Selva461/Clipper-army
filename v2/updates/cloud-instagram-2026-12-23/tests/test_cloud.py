@@ -100,9 +100,12 @@ def world(env, clip, tmp_path, monkeypatch):  # noqa: F811
         def state(self):
             return json.loads(self.box.read("state.json"))
 
+        def laptop_cloud_only(self):
+            stages.cloud(l, self.conf, d)
+
         def on(self):
             """First contact: folder made, script runs once, key handed over, queue filled."""
-            stages.cloud(l, self.conf, d)
+            self.laptop_cloud_only()
             self.script()
             self.laptop()
     return W()
@@ -277,6 +280,15 @@ def test_one_reel_that_cannot_be_counted_does_not_stop_the_rest(world):
     assert "gone" in world.state["items"]["t_v3/001"]["count_error"] and "24h" in world.state["youtube"]["yt1"]
     world.script()
     assert world.state["items"]["t_v3/001"]["metrics"]["24h"]["views"] == 900
+
+
+def test_a_channel_can_use_another_channels_drive(world):
+    world.conf["channels"]["host"] = {**cfg()["channels"]["t"], "yt_token": "yt_host.json", "folders": []}
+    world.conf["channels"]["t"]["instagram"]["cloud_drive"] = "host"
+    seen, box = [], world.deps.cloud
+    world.deps.cloud = lambda token, name: seen.append((token.name, name)) or box(token, name)
+    world.laptop_cloud_only()
+    assert seen == [("drive_yt_host.json", "Test cloud posting")]
 
 
 def test_drive_upload_is_one_multipart_request_and_the_name_is_only_set_once(monkeypatch, tmp_path):
