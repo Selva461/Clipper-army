@@ -8,10 +8,11 @@
 2. BuildBruhh is one hit, not a proven page. One Reel has 6.8M views; the other five in the screenshot have 10K to 40K.
 3. Segment Zero is proven: 21 of the 49 Shorts we listed have over 1M views. It is made the way we make Emperors at War: code (three.js) written by Claude, no AI video generator.
 4. The best fit for us is battle Shorts told as "If you do this... But... So...". A Short on how a shirt became a suit of armor, told this way, has 10M views.
+5. Added later the same day: a third page, We Make Build, confirms the story shape but shows that one formula wears out fast. Its first big Reel had 24.6M views; its newest six have 120K to 275K.
 
 ## How this was checked
 
-- Read word for word: 40 transcripts (32 Segment Zero, 3 BuildBruhh, 5 from You Made It and Liam3d).
+- Read word for word: 52 transcripts (32 Segment Zero, 12 We Make Build, 3 BuildBruhh, 5 from You Made It and Liam3d).
 - View counts: public YouTube pages on 24 December, and Avles's screenshots for Instagram.
 - Seen as pictures: the first 20 seconds of BuildBruhh's 6.8M video (18 stills), and the covers in the screenshots. The laptop then went offline, so the other videos were read, not watched.
 - Not known: how long people watched. Only the owners can see that. Reasons for success below are our reading of the patterns, not proof.
@@ -74,6 +75,40 @@ The hit is "How to survive in a tree during a zombie apocalypse": 6.8M views, ab
 ### Why the others may have stayed small
 
 The dinosaur and turtle videos use the same chain of problems and are written just as well. What the hit adds is danger from the first frame, a fantasy most people have already thought about, and an emotional ending. With one hit we cannot separate these from luck.
+
+## We Make Build
+
+[@wemakebuild](https://www.instagram.com/wemakebuild/) has 125K Instagram followers from 27 posts. All 27 titles have the same form, "How a Wooden Plank Becomes a Bridge". We read 12 of its scripts on 24 December, six hits and six weaker videos, and watched none.
+
+### It is a proven format that wore out
+
+Its first big Reel, posted on 15 October, had 24.6M views ten days later. The six newest in the screenshot have 120K to 275K.
+
+| Where | Older videos, middle value | Newest videos, middle value |
+| --- | --- | --- |
+| Instagram | 1.45M (12 Reels, counted on 25 October) | 177K (6 Reels, counted on 24 December) |
+| YouTube | 592K (oldest 14 Shorts) | 36K (newest 13 Shorts) |
+
+The weaker scripts use the same shape and are about as funny, so the script does not explain the drop. Likely reasons are repetition and many copies of the style. The page also put out six Reels on 2 November alone. The newest post we found is from 19 November.
+
+### What the page does well
+
+1. **One unlucky friend, Kevin, tests every version.** He falls in the river, so you see the problem as a joke, not a lesson. Many comments are about him, weeks later too.
+2. **A joke in the first six seconds:** "Congratulations. You've built a bridge. A bridge with the structural integrity of a wet biscuit."
+3. **One real word per fix**, explained in one line: abutments, trusses, scour.
+4. **A new problem about every 10 to 15 seconds.** The bridge video has seven fixes in 98 seconds.
+5. **The last joke brings back something from earlier.** The goldfish that escaped returns with 200 friends.
+
+### The best of the newest six
+
+The house at the bottom of a lake leads the newest six on both Instagram (275K) and YouTube (60K). It is also the shortest script we read (62 seconds), with a real danger and a surprising true fact: trapped air keeps the lake out of an open hole. The sandcastle dam got 140K and 9K.
+
+### What this changes in our advice
+
+- **Confirmed:** the "If... But... So..." chain, showing the failure before the fix, everyday comparisons, and an ending that brings something back.
+- **Corrected:** the word "If" is not the secret. All 12 scripts open with it, hits and weak ones alike.
+- **New: add an unlucky soldier.** One invented, unnamed soldier with a fixed look tries each idea first and gets it wrong. Never present this soldier as a real person, and never joke about real deaths.
+- **New: do not make every Short in one shape.** Use the chain for at most half of the new Shorts, and never the same opening line or title form twice in a row. The half is our judgement, not a measured number.
 
 ## The bigger lesson from this style
 
@@ -145,3 +180,4 @@ This is a draft. Each line must be checked against Polybius before it is drawn. 
 - BuildBruhh: https://www.instagram.com/buildbruhh/reel/DhQo3O-hwlM/ , https://www.youtube.com/shorts/FYD4adBEFpo
 - You Made It: https://www.youtube.com/@youmadeit3d/shorts
 - Liam3d: https://www.youtube.com/@Liams3d/shorts
+- We Make Build: https://www.instagram.com/wemakebuild/reels/ , https://www.youtube.com/@wemakebuild/shorts
