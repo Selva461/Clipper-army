@@ -158,6 +158,11 @@ def scenes_for(episode, cast, lead=0.15):
         if kind == "battle":
             s.update(phase=vis[1], mood=moods.get(vis[1], {}).get("mood", "day"), caps=episode.BATTLE["phases"][vis[1]][3], first=first_battle)
             first_battle = False
+        elif kind == "board":
+            late = [what for what, _, last, _ in vis[3] if last >= len(cues)]
+            if late:
+                raise ValueError(f"scene {vis[2]} has {len(cues)} sentences, so {late[0]} cannot be heard after them")
+            s.update(stage=vis[1], board=vis[2], sounds=vis[3], print=stage_print(vis[1]))
         elif kind == "map":
             s.update(atlas_layers.scene(vis, cues, s["dur"], episode))
         elif kind == "chapter":
@@ -389,6 +394,11 @@ def engine_print():
     for f in sorted((HERE / "web").glob("*.js")):
         h.update(f.read_bytes())
     return h.hexdigest()
+
+
+def stage_print(name):
+    """A planned scene is drawn again when its own set changes; no other battle notices."""
+    return hashlib.sha1(b"".join((HERE / "web" / "stage" / f).read_bytes() for f in ("stage.js", f"{name}.js"))).hexdigest()
 
 
 def fingerprint(job, k, engine):

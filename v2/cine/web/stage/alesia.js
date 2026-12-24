@@ -1,0 +1,255 @@
+// Alesia, 52 BC: a town on a steep hill, a wall round it, a second wall behind the builders' backs, and a giant army outside that.
+// Angles: 0 is south, where the giant army comes from. Rings in metres from the middle of the town. (Caesar 7.69, 7.72-74, 7.87-88)
+import * as THREE from 'three';
+import { TAU, polar, back, turnTo, keys, clamp, lerp, smooth, hash, ribbon } from './stage.js';
+
+const TOP = 21, FOOT = 45, RISE = 22, IN = 62, OUT = 88;            // the hill, the wall round the town, the wall against the giant army
+const GATE = 1.75, HOLE = .035;                                      // where the riders leave; where the outer wall breaks
+const rideR = k => lerp(OUT + 6, 190, smooth(k * 2.4)) - 26 * smooth((k - .84) / .16), LENGTH = 300;      // the long way round, outside everybody
+const near = (a, b) => Math.abs(Math.atan2(Math.sin(a - b), Math.cos(a - b)));
+const G = 9.8, box = (w, h, d, x = 0, y = 0, z = 0) => new THREE.BoxGeometry(w, h, d).translate(x, y, z), cyl = (a, b, h, n, y = 0) => new THREE.CylinderGeometry(a, b, h, n).translate(0, y, 0);
+
+const NIGHT = { az: 28, el: 40, sun: [.95, 1.25, 1.9], sky: [.02, .04, .10], hor: [.07, .11, .19], amb: .95, fog: .0018, cloud: .4, expo: 1.9 };
+const GOLD = { az: 236, el: 21, sun: [5.3, 4.0, 2.6], sky: [.14, .29, .62], hor: [1.0, .74, .50], amb: 1.25, fog: .0009, cloud: .5, expo: 1.18 };
+const NOON = { az: 40, el: 40, sun: [5.0, 4.25, 3.2], sky: [.09, .30, .78], hor: [.66, .77, .86], amb: 1.2, fog: .0009, cloud: .45, expo: .98 };
+const HIGHSUN = { ...GOLD, el: 38 };
+const HEAT = { az: 62, el: 26, sun: [5.0, 3.9, 2.7], sky: [.15, .33, .68], hor: [.94, .80, .58], amb: 1.15, fog: .0016, cloud: .5, expo: 1.0 };
+
+// ------------------------------------------------------------------ what stands there
+function build(S) {
+  const wood = '#8a5f33', L = S.job.looks, red = '#e02b24';
+  S.posts = S.kit([[cyl(.21, .23, 3.5, 7, 1.75), wood, { vary: .4 }], [new THREE.ConeGeometry(.21, .6, 7).translate(0, 3.8, 0), '#d2a566', { vary: .3 }]], 2300);
+  S.rails = S.kit([[box(2.1, .16, .12, 0, 2.6, -.26), '#6b4726', { vary: .3 }], [box(2.1, .16, .12, 0, 1.1, -.26), '#6b4726', { vary: .3 }]], 520);
+  S.banks = S.kit([[new THREE.CylinderGeometry(.75, 1.9, 1.2, 4, 1).rotateY(Math.PI / 4).scale(3.1, 1, 1).translate(0, .3, 0), '#8c6d3f', { vary: .15 }]], 300);
+  const legs = [[1, 1], [1, -1], [-1, 1], [-1, -1]].map(([x, z]) => [box(.32, 7, .32, 1.5 * x, 3.5, 1.5 * z), '#6d4a28', { vary: .2 }]);
+  S.towers = S.kit([...legs, [box(3.8, .28, 3.8, 0, 5.2, 0), wood], [box(3.8, .95, .16, 0, 5.8, 1.85), '#a0733f'], [box(3.8, .95, .16, 0, 5.8, -1.85), '#a0733f'], [box(.16, .95, 3.8, 1.85, 5.8, 0), '#a0733f'], [box(.16, .95, 3.8, -1.85, 5.8, 0), '#a0733f'], [new THREE.ConeGeometry(3.1, 1.9, 4).rotateY(Math.PI / 4).translate(0, 8.6, 0), '#b8281f', { vary: .1 }]], 40);
+  S.tents = S.kit([[new THREE.ConeGeometry(2.3, 2.2, 4).rotateY(Math.PI / 4).translate(0, 1.1, 0), '#ecdcb6', { vary: .2 }], [box(.9, 1.3, .1, 0, .6, 1.25).rotateX(-.42), '#6b4a2a'], [new THREE.SphereGeometry(.14, 6, 5).translate(0, 2.25, 0), red]], 160);
+  S.banners = S.kit([[cyl(.10, .14, 9, 6, 4.5), '#6b4726'], [box(2.6, 3.4, .08, 1.4, 6.9, 0), red], [box(2.0, .3, .12, 1.4, 6.9, 0), '#ffcf5a'], [new THREE.SphereGeometry(.3, 8, 6).translate(0, 9.1, 0), '#ffcf5a']], 420);
+  S.stakes = S.kit([[new THREE.ConeGeometry(.085, 1.15, 6).translate(0, .45, 0), '#e0b876', { vary: .3 }]], 900);
+  S.tufts = S.kit([[(() => { const g = [], add = (a, l) => { const c = new THREE.ConeGeometry(.018, l, 3).translate(0, l / 2, 0).rotateZ(.28 * Math.cos(a)).rotateX(.28 * Math.sin(a)).translate(.09 * Math.cos(a), 0, .09 * Math.sin(a)); g.push(c.toNonIndexed()); }; for (let k = 0; k < 9; k++) add(k * 2.4, .42 + .3 * hash(k, 4)); const n = g.reduce((m, q) => m + q.attributes.position.count, 0), p = new Float32Array(n * 3), q = new Float32Array(n * 3); let o = 0; for (const c of g) { p.set(c.attributes.position.array, o * 3); q.set(c.attributes.normal.array, o * 3); o += c.attributes.position.count; } const out = new THREE.BufferGeometry(); out.setAttribute('position', new THREE.BufferAttribute(p, 3)); out.setAttribute('normal', new THREE.BufferAttribute(q, 3)); return out; })(), '#7f9434', { vary: .5, shadow: false }]], 2600);
+  // the town: round huts under straw, a wall of pale stone, one tall blue flag
+  const huts = S.kit([[cyl(1.75, 1.8, 1.7, 12, .85), '#d9c39a', { vary: .15 }], [new THREE.ConeGeometry(2.6, 2.7, 12).translate(0, 2.95, 0), '#c9973f', { vary: .25 }], [box(.8, 1.25, .2, 0, .62, 1.75), '#3b2616']], 40);
+  huts.begin(); huts.place(0, S.height(0, 0), 0, 0, 1.7); for (const [n, r] of [[6, 7.4], [11, 13.6]]) for (let i = 0; i < n; i++) { const a = (i + .5 * hash(i, r)) / n * TAU, [x, z] = polar(a, r); huts.place(x, S.height(x, z), z, a, .88 + .22 * hash(i, 7)); } huts.end();
+  const stone = S.kit([[box(1.75, 2.7, 1.1, 0, .85, 0), '#cbbd9c', { vary: .3 }], [box(.8, .7, 1.1, -.4, 2.5, 0), '#d6c9aa', { vary: .3 }]], 100);
+  stone.begin(); const n = Math.round(TAU * TOP / 1.68); for (let i = 0; i < n; i++) { const a = i / n * TAU, [x, z] = polar(a, TOP - .4); if (near(a, 0) < .07) continue; stone.place(x, S.height(x, z) - .1, z, a); } stone.end();
+  S.pole = S.many(cyl(.09, .13, 9, 6, 4.5), '#5b3a1d', 1); S.pole.setMatrixAt(0, new THREE.Matrix4().makeTranslation(0, S.height(0, 0) + 6.5, 0)); S.pole.count = 1;
+  const cloth = new THREE.PlaneGeometry(5.2, 3, 16, 6).translate(2.7, 0, 0); S.flagU = { value: 0 };
+  const fm = new THREE.MeshStandardMaterial({ color: '#2f6fe8', side: THREE.DoubleSide, roughness: .9 }); fm.onBeforeCompile = s => { s.uniforms.uT = S.flagU; s.vertexShader = 'uniform float uT;\n' + s.vertexShader.replace('#include <begin_vertex>', 'vec3 transformed=position; transformed.z+=sin(position.x*1.5-uT*5.)*.13*position.x; transformed.y-=position.x*.07;'); };
+  S.flag = new THREE.Mesh(cloth, fm); S.flag.position.set(0, S.height(0, 0) + 13.8, 0); S.flag.castShadow = true; S.group.add(S.flag);
+  // a cart full of bread
+  const wheel = (x, z) => [new THREE.CylinderGeometry(.62, .62, .14, 14).rotateZ(Math.PI / 2).translate(x, .62, z), '#4a2f18'];
+  S.cart = S.kit([[box(1.7, .16, 2.9, 0, .95, 0), wood], [box(.12, .62, 2.9, .85, 1.3, 0), '#a3763f'], [box(.12, .62, 2.9, -.85, 1.3, 0), '#a3763f'], [box(1.7, .62, .12, 0, 1.3, -1.42), '#a3763f'], [box(.1, .1, 2.2, .5, .95, 2.3), '#6b4726'], [box(.1, .1, 2.2, -.5, .95, 2.3), '#6b4726'], wheel(.98, .55), wheel(-.98, .55), wheel(.98, -.8), wheel(-.98, -.8)], 6);
+  S.bread = S.kit([[new THREE.SphereGeometry(.3, 10, 8).scale(1.25, .72, .9), '#dc9a3f', { vary: .35 }]], 160);
+  S.bits = S.kit([[box(.09, .09, 1.0), '#c4965a', { vary: .4 }]], 260);
+  // people
+  S.crowd('roman', L.alesia_line, 1500); S.crowd('worker', { ...L.alesia_line, shield: null, weapon: 'axe' }, 90); S.crowd('rider', { ...L.alesia_horse, armorColor: red, cloth: red }, 260); S.crowd('farmer', { ...L.alesia_rl, shield: null, weapon: null }, 6); S.crowd('caesar', L.caesar, 2);
+  S.crowd('gaulA', L.alesia_relief, 4200); S.crowd('gaulB', L.alesia_rl, 4200);
+  // the giant army, once and for all: who stands where
+  S.host = []; for (let r = OUT + 5, row = 0; r < 226; r += 2.2, row++) { const n = Math.floor(2.7 * r / 1.95); for (let i = 0; i < n; i++) { const a = -1.35 + 2.7 * (i + .5) / n, arc = a * r, col = Math.floor((arc + 400) / 19), rank = Math.floor((r - OUT) / 27); if (((arc + 400) % 19) > 16.2 || ((r - OUT) % 27) > 23.6) continue; const j = S.host.length, e = hash(col, rank, 5); if (e < .10 && rank > 1) continue; S.host.push({ a: a + (hash(j, 1) - .5) * .9 / r, r: r + (hash(j, 2) - .5) * 1.1, look: hash(col, rank, 3) < .5 ? 'gaulA' : 'gaulB', q: hash(j, 4), late: hash(col, rank, 9) }); } }
+  const pts = (a0, a1, r) => Array.from({ length: 34 }, (_, i) => polar(lerp(a0, a1, i / 33), typeof r === 'function' ? r(i / 33) : r));
+  S.ride = ribbon(pts(GATE, .16, k => rideR(k)), 12, '#ffb400', S.height, .9);
+  S.group.add(S.ride);
+}
+// nothing grows where the armies stand
+const bare = (x, z) => Math.hypot(x, z) < 245 && !(z < -100 && Math.hypot(x, z) > 130);
+const height = S => { const wave = (x, z) => (hash(Math.round(x * 3), Math.round(z * 3), 5) - .5) * .02;
+  return (x, z) => { const r = Math.hypot(x, z), base = S.land(x, z) * lerp(.22, 1, smooth((r - 110) / 160)), k = 1 - smooth((r - TOP) / (FOOT - TOP)), a = Math.atan2(x, z), crag = k > 0 && k < 1 ? (.5 - Math.abs(k - .5)) * 1.6 * Math.sin(a * 13 + r * .5) : 0; return lerp(base, RISE, k) + 15 * smooth((r - OUT - 4) / 120) + crag + wave(x, z) * (k > .99 ? 0 : 1); }; };
+
+function reset(S) { for (const k of ['posts', 'rails', 'banks', 'towers', 'tents', 'stakes', 'tufts', 'cart', 'bread', 'bits', 'banners']) S[k].begin(); S.ride.visible = false; S.flag.material.color.set('#2f6fe8'); }
+function finish(S, t) { for (const k of ['posts', 'rails', 'banks', 'towers', 'tents', 'stakes', 'tufts', 'cart', 'bread', 'bits', 'banners']) S[k].end(); S.flagU.value = t; S.ride.material.uniforms.uTime.value = t; for (let i = 0; i < 3; i++) { const [x, z] = polar(i * 2.1 + .4, 8); S.cloud(9, 6, t, () => [x, z, S.height(x, z) + 4.4], 3.2, .16, 60 + i); } }
+
+// ------------------------------------------------------------------ pieces of picture
+// a ring of posts. rise(a): how far out of the ground (0-1). crash(d): how far the part `d` metres from the hole has fallen (0-1). gate: open there
+function wall(S, R, rise, { crash, gate, shake = 0, t = 0 } = {}) {
+  const n = Math.round(TAU * R / .5), inward = R === OUT, m = Math.round(TAU * R / 2.05), b = Math.round(TAU * R / 4), w = Math.round(TAU * R / (inward ? 26 : 24.5));
+  const open = a => gate !== undefined && near(a, gate) * R < 4.5, down = a => crash ? crash(Math.sin(a - HOLE) * R * (Math.cos(a - HOLE) > 0 ? 1 : 99)) : 0;
+  for (let i = 0; i < n; i++) { const a = i / n * TAU, k = rise(a); if (k <= 0 || open(a)) continue; const [x, z] = polar(a, R), f = down(a), e = f * f * (1.15 - .15 * f), s = shake * (1 - f) * smooth(1 - near(a, HOLE) * R / 9) * Math.sin(t * 31 + i) * .06; S.posts.place(x, S.height(x, z) + .75 - 4.6 * (1 - back(k)) - .55 * e, z, a + (hash(i, 6) - .5) * (.2 + 1.3 * e), .94 + .1 * hash(i, 8), -e * (1.35 + .22 * hash(i, 9)) + s, (hash(i, 3) - .5) * (.06 + .7 * e), .93 + .16 * hash(i, 2)); }
+  for (let i = 0; i < m; i++) { const a = (i + .5) / m * TAU, k = rise(a); if (k < .98 || open(a) || down(a) > .02) continue; const [x, z] = polar(a, R); S.rails.place(x, S.height(x, z) + .75, z, a + (inward ? 0 : Math.PI), 1); }
+  for (let i = 0; i < b; i++) { const a = (i + .5) / b * TAU, k = rise(a); if (k <= 0 || open(a)) continue; const [x, z] = polar(a, R); S.banks.place(x, S.height(x, z) - 1.4 * (1 - smooth(k)), z, a, 1); }
+  for (let i = 0; i < w; i++) { const a = (i + .5) / w * TAU, k = rise(a); if (k <= 0 || near(a, HOLE) * R < 12 && inward) continue; const [x, z] = polar(a, R);     // it stands astride the wall
+    S.towers.place(x, S.height(x, z) - 10 * (1 - back(k)), z, a, 1); }
+}
+function tents(S, k = 1, keep = () => true) { for (let i = 0; i < 74; i++) { const a = (i + .5) / 74 * TAU, r = 75 + 2.6 * (i % 2 ? 1 : -1); if (near(a, 0) < .3 || near(a, GATE) < .16 || !keep(a)) continue; const [x, z] = polar(a, r); if (k > 0) S.tents.place(x, S.height(x, z) - 3 * (1 - k), z, a + .3 * (hash(i, 5) - .5), 1.15); } }
+function stakesRing(S, R, n, k = 1) { for (let i = 0; i < n; i++) { const a = (i + hash(i, 21)) / n * TAU, [x, z] = polar(a, R + (hash(i, 22) - .5) * 6.5); S.stakes.place(x, S.height(x, z) - .8 * (1 - k), z, a, 1, (R > 80 ? .5 : -.5)); } }
+// Romans along a ring. face: 1 looks out, -1 looks in
+function guards(S, R, n, face, { fight = 0, a0 = 0, a1 = TAU, seed = 0, keep, ...more } = {}) { for (let i = 0; i < n; i++) { const a = a0 + (i + .25 + .5 * hash(i, seed, 31)) / n * (a1 - a0), r = R + (hash(i, seed, 32) - .5) * 1.4; if (keep && !keep(a, i)) continue; const [x, z] = polar(a, r), f = typeof fight === 'function' ? fight(a, i) : fight; S.man('roman', { x, z, h: a + (face < 0 ? Math.PI : 0) + (hash(i, seed, 33) - .5) * .5, r: hash(i, seed, 34), fight: f, ...more }); } }
+// the giant army. off: metres it still has to come. fight(m): 0-1. Everyone looks at the town
+function host(S, { off = 0, speed = 0, dist = 0, thin = 1, fight, move, max = 999 } = {}) {
+  for (let i = 0; i < S.host.length; i++) { const m = S.host[i]; if (thin < 1 && hash(i, 77) > thin || m.r > max) continue; const r = m.r + off * (1 + .25 * m.late); let [x, z] = polar(m.a, r), o = { x, z, h: m.a + Math.PI, r: m.q, dist, speed, fight: fight ? fight(m) : 0 }; if (move) { o = move(m, o, i); if (!o) continue; } S.man(m.look, o); }
+}
+// the town's warriors on the hill and below it. k: how far down they have come
+function townsmen(S, k, { a0 = -1.5, a1 = 1.5, n = 420, speed = 0, dist = 0, fight = 0 } = {}) {
+  for (let i = 0; i < n; i++) { const row = Math.floor(i / 60), a = a0 + (i % 60 + .5 + .6 * (hash(i, 41) - .5)) / 60 * (a1 - a0), r0 = 24 + row * 1.6, r1 = IN - 3.2 - row * 2.1, r = lerp(r0, r1, clamp(k * 1.25 - .25 * hash(i, 42))), [x, z] = polar(a, r), there = k * 1.25 - .25 * hash(i, 42) >= 1; S.man(i % 3 ? 'gaulB' : 'gaulA', { x, z, h: a + (hash(i, 43) - .5) * .4, r: hash(i, 44), speed: there ? 0 : speed, dist, fight: there && row < 2 ? fight : 0 }); }
+}
+function rampart(S, { a0 = 0, a1 = TAU, n = 70, throwAt = 0, t = 0 } = {}) { for (let i = 0; i < n; i++) { const a = a0 + (i + .5) / n * (a1 - a0), [x, z] = polar(a, TOP - 1.5); S.man(i % 2 ? 'gaulA' : 'gaulB', { x, z, up: 1.75, h: a, r: hash(i, 51), fight: throwAt * (hash(i, 52) < .6 ? 1 : 0) }); } }
+function caesar(S, x, z, h, { speed = 0, dist = 0, pose = [0, 0, 0, 0], feel = [.25, .5, 1], size = 1.08 } = {}) { const c = S.crowds.caesar; c.pose.set(...pose); c.feel.set(...feel); S.man('caesar', { x, z, h, speed, dist, size, r: .5, same: true, keep: true }); }
+const chips = (S, k, n, x0, z0, spread, seed = 0) => { if (k <= 0) return; for (let i = 0; i < n; i++) { const a = -Math.PI + (hash(i, seed, 1) - .5) * 2.6, v = 3 + 6 * hash(i, seed, 2), up = 3 + 5 * hash(i, seed, 3), T = k * 1.6, x = x0 + (hash(i, seed, 4) - .5) * spread + Math.sin(a) * v * T, z = z0 + Math.cos(a) * v * T, y = Math.max(.08, 2 + up * T - G * T * T / 2), still = y <= .08; S.bits.place(x, S.height(x, z) + y, z, a + (still ? 0 : T * 5), .55 + .6 * hash(i, seed, 5), still ? 0 : T * 9 * hash(i, seed, 6)); } };
+const circle = (c, r, a, y) => [c[0] + Math.sin(a) * r, y, c[1] + Math.cos(a) * r];
+const UP = () => 1, SPOT = [0, 75], LONELY = 4.712;                                  // where Caesar stands between his walls
+
+// ------------------------------------------------------------------ the pictures, sentence by sentence
+const scenes = {
+  // You are Julius Caesar. | There is an army in front of you, and an army behind you. | How did you get here? | You only wanted one little town.
+  hook: [
+    { say: 0, mood: HEAT, // once round Caesar: the town's army over his shoulder, then the giant one behind his back
+      camera(k, t, S, seg) { const c1 = S.cue(seg, 1), at = f => c1[0] + f * (c1[1] - c1[0]), [turn, r, y, ty, f] = keys([[0, .32, 4.6, 2.7, 2.3, 46], [S.cue(seg, 0, .8), -.25, 5.0, 2.6, 2.4, 46], [S.cue(seg, 1, .28), -2.95, 7.4, 3.5, 4.4, 52], [S.cue(seg, 1, .52), -3.35, 7.8, 3.6, 4.6, 52], [S.cue(seg, 1, .92), -6.0, 8.6, 6.6, 2.6, 52], [99, -6.4, 8.8, 7.2, 2.6, 52]], t); return { from: circle(SPOT, r, Math.PI + turn, y), to: circle(SPOT, 1.5, turn, ty), fov: f, focus: r, blur: .02, light: 60, shake: .5 }; },
+      show(k, t, S, c) { trapped(S, c.t, { lean: 1 }); caesar(S, ...SPOT, turnTo(Math.PI, .25, smooth((c.t - S.cue(c.seg, 1, .62)) / .7) * 1), { feel: [.4, .9, 1.4], pose: [0, 0, .4 * smooth((k - .5) * 4), 0] }); } },
+    { say: 2, mood: HEAT, // straight up into the sky: now you see it. Then everything runs backwards, down to one little town
+      camera(k, t, S) { const u = k, [y, back0, ty, tz, f] = keys([[0, 7.2, -8.6, 2.6, 75, 52], [.10, 26, 10, 0, 72, 52], [.36, 330, 95, 0, 22, 52], [.58, 340, 100, 2, 16, 52], [1, 46, 74, RISE + 1, 0, 40]], u), a = lerp(0, .55, smooth(u)), z = lerp(75, 0, smooth(u * 3)); return { from: [Math.sin(a) * back0, y, z + Math.cos(a) * back0], to: [0, ty, lerp(tz, tz, u)], fov: f, blur: .004 }; },
+      show(k, t, S, c) { const b = smooth((k - .50) / .28), inner = a => 1 - clamp(b * 1.5 - .25), outer = a => 1 - clamp(b * 2.2); if (b < .02) { trapped(S, c.t, { lean: 1 }); caesar(S, ...SPOT, .25); return; }
+        wall(S, IN, inner); wall(S, OUT, outer); tents(S, 1 - clamp(b * 1.6)); rampart(S); if (b < .95) { host(S, { off: 190 * b * b, speed: 4, dist: c.t * -4, thin: 1 - b * .6 }); guards(S, IN + 3, Math.round(190 * (1 - b)), -1); guards(S, OUT - 3, Math.round(260 * (1 - b)), 1); } } },
+  ],
+  // But the town sits on a steep hill. | You cannot just run up.
+  hill: [
+    { say: 0, mood: NOON, // from the foot of the hill, looking up
+      camera(k, t, S) { const a = lerp(-.75, -.35, k), [r, y] = [lerp(82, 72, k), lerp(10, 2.8, smooth(k))]; const [x, z] = polar(a, r); return { from: [x, y, z], to: [0, lerp(17, 20, k), 0], fov: 46, blur: .006 }; },
+      show(k, t, S, c) { rampart(S); storm(S, c.t - S.cue(c.seg, 1) + 3.3, c); } },
+    { say: 1, mood: NOON, // they run, and come down again much faster
+      camera(k, t, S) { const x = lerp(5.5, 3.2, k), z = lerp(45, 41.5, k); return { from: [x, S.height(x, z) + lerp(2.0, 1.5, k), z], to: [-1.2, S.height(-1, 33) + lerp(1.2, 1.0, k), 33], fov: 52, focus: 8, blur: .03, shake: 1.4, light: 40 }; },
+      show(k, t, S, c) { rampart(S, { a0: -.9, a1: .9, n: 40, throwAt: 1 }); storm(S, c.t - S.cue(c.seg, 1) + 3.3, c); } },
+  ],
+  // So you build a wall around it. | All the way around. | Now no food gets in. | But the wall is sixteen kilometres long. | You have too few Romans for that. | So you hide sharp sticks in the grass, like toy bricks on a dark floor.
+  wall: [
+    { say: 0, mood: 'day', // post after post jumps out of the ground, faster than you can run
+      camera(k, t, S) { const a = lerp(-.30, .16, k), [x, z] = polar(a, IN + lerp(9.5, 8, k)), [X, Z] = polar(a + .15, IN); return { from: [x, S.height(x, z) + lerp(4.2, 2.9, k), z], to: [X, 2.1, Z], fov: 52, focus: 12, blur: .02, shake: .6, light: 45 }; },
+      show(k, t, S, c) { const edge = lerp(-.17, .47, k), rise = a => clamp((edge - Math.atan2(Math.sin(a), Math.cos(a))) * 7); wall(S, IN, a => near(a, 0) > 1.3 ? 0 : rise(a)); rampart(S); builders(S, c.t, edge); } },
+    { say: 1, mood: 'day', // and the same from high above: the ring closes
+      camera(k, t, S) { const a = lerp(.05, 1.0, smooth(k)), r = 100, [x, z] = polar(a, r); return { from: [x, lerp(185, 235, k), z], to: [0, 2, 0], fov: 50, blur: 0 }; },
+      show(k, t, S, c) { const edge = lerp(.35, TAU + .4, clamp(t / Math.max(1, c.len - .35)) ** 1.15); wall(S, IN, a => clamp((edge - (a < 0 ? a + TAU : a)) * 5)); rampart(S); guards(S, IN + 4, 260, -1, { keep: a => a < edge }); tents(S, 1, a => a < edge - .3); } },
+    { say: 2, mood: 'day', // the bread stops here
+      camera(k, t, S) { return { from: [lerp(12, 9.6, smooth(k)), lerp(3.8, 2.9, k), IN + lerp(10.4, 9.2, k)], to: [0, 1.7, IN + 4.4], fov: 52, focus: 11, blur: .035, shake: .5, light: 34 }; },
+      show(k, t, S, c) { wall(S, IN, UP); rampart(S); cart(S, t, c); guards(S, IN + 3, 150, -1, { keep: a => near(a, 0) > .07 }); for (const [X, Z, h, r] of [[-2.3, IN + 2.4, .5, .2], [2.1, IN + 2.1, -.45, .7], [-2.9, IN + 4.3, 1.1, .45]]) S.man('roman', { x: X, z: Z, h, r, fight: smooth((t - 1.1) * 3) }); } },
+    { say: 3, mood: NOON, // the wall goes on, and on, and on
+      camera(k, t, S) { const a = lerp(.35, 4.3, Math.pow(k, 1.12)), y = lerp(5.4, 6.4, Math.sin(k * 5) * .5 + .5), [x, z] = polar(a, IN + 7.2), [X, Z] = polar(a + .34, IN + 1.5); return { from: [x, S.height(x, z) + y, z], to: [X, 2.4, Z], fov: 62, roll: -.12, blur: 0, light: 70 }; },
+      show(k, t, S, c) { wall(S, IN, UP); rampart(S); tents(S); guards(S, IN + 3, 26, -1); } },
+    { say: 4, mood: NOON, // and then one man, for all of that
+      camera(k, t, S) { const a = LONELY, d = lerp(4.2, 24, smooth(k)), [x, z] = polar(a - d * .008, IN + 2.6 + d * .8), [X, Z] = polar(a, IN + 3.1); return { from: [x, S.height(x, z) + 1.7 + d * .16, z], to: [X, 1.55 + d * .03, Z], fov: 46, focus: d * .85, blur: .03, light: 45 }; },
+      show(k, t, S, c) { wall(S, IN, UP); rampart(S); const [x, z] = polar(LONELY, IN + 3.1), look = Math.sin(t * 2.6); S.man('roman', { x, z, h: LONELY + look * 1.15, r: .2, r2: .3 }); } },
+    { say: 5, mood: HEAT, // sharp sticks go into the grass
+      camera(k, t, S) { const [x, z] = [lerp(3.4, -1.0, k), lerp(57.4, 55.6, k)]; return { from: [x, S.height(x, z) + lerp(2.6, 1.15, smooth(k)), z], to: [x * .3 - .3, S.height(0, 51) + .55, 50.6], fov: 48, focus: 5.4, blur: .03, light: 26 }; },
+      show(k, t, S, c) { wall(S, IN, UP); rampart(S); garden(S, a => back(clamp(t * 2.4 - a * 1.3))); planters(S, t); } },
+    { say: 5, at: .47, mood: NIGHT, // ... and somebody finds one in the dark
+      camera(k, t, S) { const x = lerp(2.4, 1.2, k); return { from: [x, S.height(0, 54) + lerp(.95, 1.25, smooth(k)), lerp(55.0, 56.0, k)], to: [-.3, S.height(0, 50) + lerp(.5, .8, smooth(k)), 50.4], fov: 50, focus: 5.4, blur: .03, shake: .3, light: 26 }; },
+      show(k, t, S, c) { garden(S, UP); rampart(S); ouch(S, t, c.len); } },
+  ],
+  // But then a giant army comes to save the town. | So you build another wall, behind your back.
+  army: [
+    { say: 0, mood: HEAT, // over the shoulders of the men on the wall: the whole horizon turns blue
+      camera(k, t, S) { const x = lerp(-4.5, 3.5, k); return { from: [x, keys([[0, 4.0], [.4, 5.2], [1, 15]], k)[0], keys([[0, 64.4], [.4, 65], [1, 66]], k)[0]], to: [x * .3, keys([[0, 2.4], [.4, 4], [1, 5]], k)[0], keys([[0, 78], [.4, 110], [1, 128]], k)[0]], fov: 50, blur: .004 }; },
+      show(k, t, S, c) { const o = 62 * (1 - smooth(k * 1.02)); wall(S, IN, UP); host(S, { off: o + 4, speed: 3.4, dist: t * 5 }); wake(S, c.t, o); const turn = smooth((t - .5) * 2); guards(S, 80, 60, 1, { a0: -.6, a1: .6, seed: 4 }); guards(S, 83, 60, 1, { a0: -.6, a1: .6, seed: 5 }); caesar(S, .6, 72, turnTo(Math.PI * .8, 0, turn), { feel: [.3, 1, 1.5] }); } },
+    { say: 1, mood: HEAT, // the second ring, between them and him
+      camera(k, t, S) { const a = lerp(-.35, .25, k), r = keys([[0, 128], [1, 178]], k)[0], [x, z] = polar(a, r * .75); return { from: [x, lerp(62, 300, smooth(k)), z + 14], to: [0, 2, lerp(74, 20, smooth(k))], fov: 52, blur: 0 }; },
+      show(k, t, S, c) { const e = clamp(t / Math.max(1, c.len - .5)); wall(S, IN, UP); wall(S, OUT, a => clamp((e * (Math.PI + .5) - near(a, 0)) * 4)); tents(S); rampart(S); host(S, { off: 8 - 6 * k, speed: 1, dist: t * 1.4 }); guards(S, IN + 3, 200, -1); guards(S, OUT - 3.2, 250, 1); } },
+  ],
+  // But now you are locked in, too. | And they attack from both sides. | The wall is breaking.
+  trapped: [
+    { say: 0, mood: HEAT, // the corridor: a wall on the left, a wall on the right
+      camera(k, t, S) { const a = lerp(-.40, -.10, k), [x, z] = polar(a, 74.5), [X, Z] = polar(a + .22, 75.5); return { from: [x, S.height(x, z) + lerp(12, 4.4, smooth(k)), z], to: [X, lerp(1.5, 2.6, k), Z], fov: 62, focus: 14, blur: .01, shake: .4 }; },
+      show(k, t, S, c) { trapped(S, c.t, { lean: .6 }); caesar(S, ...polar(.02, 75), -Math.PI / 2 + 1.1 * Math.sin(t * 2.4), { feel: [.3, .9, 1.4] }); } },
+    { say: 1, mood: HEAT, // from above: blue on both sides, a thin red ring in the middle
+      camera(k, t, S) { const a = lerp(.25, -.12, k), [x, z] = polar(a, lerp(150, 118, k)); return { from: [x, lerp(74, 30, smooth(k)), z], to: [0, 1, lerp(70, 74, k)], fov: 50, blur: 0, shake: .8 }; },
+      show(k, t, S, c) { trapped(S, c.t, { lean: 1.2 }); caesar(S, ...SPOT, 0); } },
+    { say: 1, at: .74, mood: HEAT, // the posts bend, crack and come down on us, and they pour in
+      camera(k, t, S) { const x = lerp(4.6, 2.2, k); return { from: [x, lerp(3.6, 2.2, smooth(k)), lerp(OUT - 15, OUT - 17, smooth(k))], to: [.8, lerp(2.3, 1.6, k), OUT - 1], fov: 54, focus: 12, blur: .015, shake: 1.6 + 2.5 * Math.exp(-Math.abs(t - .8) * 5), light: 40 }; },
+      show(k, t, S, c) { breach(S, c.t, t - .45, c); } },
+  ],
+  // So you send your riders out, the long way around. | Now the enemy has an army in front, and an army behind. | They run. | You wanted one little town. | Now you have almost all of Gaul.
+  riders: [
+    { say: 0, mood: GOLD, // out of the gate, right past us
+      camera(k, t, S) { const o = polar(GATE - .035, OUT + lerp(17, 13, k)), T = polar(GATE + .012, OUT + 1); return { from: [o[0], S.height(...o) + lerp(1.2, 1.6, k), o[1]], to: [T[0], 1.9, T[1]], fov: 50, focus: 12, blur: .02, shake: 1.6, light: 40 }; },
+      show(k, t, S, c) { trapped(S, c.t, { gate: GATE, depth: 165 }); riders(S, t * 13 + 14, 13, c.t); } },
+    { say: 0, at: .5, mood: HIGHSUN, // the long way round, seen from the sky
+      camera(k, t, S) { const a = lerp(1.25, .8, k), [x, z] = polar(a, 235); return { from: [x, lerp(225, 250, k), z], to: [polar(.9, 112)[0], 0, polar(.9, 112)[1]], fov: 56, blur: 0 }; },
+      show(k, t, S, c) { trapped(S, c.t, { gate: GATE, depth: 165 }); riders(S, lerp(50, LENGTH - 8, k), 13, c.t, 1.25); S.ride.visible = true; S.ride.material.uniforms.uHead.value = clamp((lerp(50, LENGTH - 8, k) + 14) / LENGTH); S.ride.material.uniforms.uA.value = smooth(t * 4); } },
+    { say: 1, mood: GOLD, // they hear hooves behind them and turn round. Too late
+      camera(k, t, S) { const x = lerp(2, 9, k), z = lerp(119, 116, k); return { from: [x, S.height(x, z) + lerp(5.0, 7.2, smooth(k)), z], to: [12, S.height(12, 150) + lerp(3.2, .8, k), 150], fov: 54, focus: 26, blur: .004, shake: 1.5, light: 55 }; },
+      show(k, t, S, c) { charge(S, c.t, t, c.len, 0); } },
+    { say: 2, mood: GOLD, // and the whole army runs, right over us
+      camera(k, t, S) { return { from: [lerp(-14, -11, k), S.height(-14, 160) + lerp(1.0, 1.5, k), lerp(157, 160, k)], to: [-3, 1.7, 118], fov: 52, focus: 11, blur: .02, shake: 2, light: 45 }; },
+      show(k, t, S, c) { flight(S, c.t, t); } },
+    { say: 3, mood: GOLD, // Caesar looks at his little town
+      camera(k, t, S) { const a = lerp(.75, .06, smooth(k)), r = lerp(5.4, 10.5, smooth(k)); return { from: [Math.sin(a) * r, lerp(3.4, 6.2, smooth(k)), 70 + Math.cos(a) * r], to: [0, lerp(2.4, 7.5, smooth(k)), lerp(70, 46, smooth(k))], fov: 48, focus: r, blur: .028, light: 60 }; },
+      show(k, t, S, c) { after(S, c.t); caesar(S, 0, 70, Math.PI, { feel: [.1, .5, 1], pose: [0, 0, 0, .3 * Math.sin(t * 2)] }); } },
+    { say: 4, mood: GOLD, // ... and gets a whole country
+      camera(k, t, S) { const u = smooth(k * 1.05), a = lerp(.12, .6, u), [y, r, ty, tz] = keys([[0, 6, 80, 8, 40], [.22, 30, 105, 8, 20], [.7, 175, 270, 2, 6], [1, 205, 300, 2, 4]], k); return { from: [Math.sin(a) * r, y, Math.cos(a) * r], to: [0, ty, tz], fov: lerp(48, 52, k), blur: 0 }; },
+      show(k, t, S, c) { after(S, c.t); caesar(S, 0, 70, Math.PI); S.flag.material.color.set('#e02b24'); flags(S, t); } },
+  ],
+};
+
+// ------------------------------------------------------------------ crowded scenes used more than once
+function trapped(S, t, { lean = 1, gate, depth = 999 } = {}) { // both walls under attack at once
+  wall(S, IN, UP); wall(S, OUT, UP, { gate, shake: lean, t }); tents(S); rampart(S, { n: 40 });
+  townsmen(S, 1, { fight: 1, n: 360 }); host(S, { max: depth, fight: m => m.r < OUT + 10 ? 1 : 0 }); torrent(S, t);
+  for (let i = 0; i < 110; i++) { const s = i % 2 ? 1 : -1, a = ((hash(i, 81) * 2.4 + s * t * .055 + 9) % 2.4) - 1.2, r = 69 + 12 * hash(i, 82); if (near(a, 0) < .075 && Math.abs(r - 75) < 5) continue; const [x, z] = polar(a, r); S.man('roman', { x, z, h: a + s * Math.PI / 2, r: hash(i, 83), speed: 4.2, dist: t * 4.2 }); }     // the reserves run to wherever it is worst
+  const post = gate === undefined ? undefined : a => near(a, gate) * OUT > 8;
+  guards(S, IN + 2.6, 330, -1, { fight: a => near(a, 0) < 1.5 ? 1 : 0, seed: 1 }); guards(S, OUT - 2.8, 400, 1, { fight: a => near(a, 0) < 1.4 ? 1 : 0, seed: 2, keep: post }); guards(S, OUT - 5.4, 150, 1, { a0: -1.3, a1: 1.3, seed: 3 });
+  // some climb the wall, some fall off it; spears in the air
+  for (let i = 0; i < 34; i++) { const T = 2.4 + hash(i, 61), u = ((t + hash(i, 62) * 9) % T) / T, a = (hash(i, 63) - .5) * 2.4, [x, z] = polar(a, OUT + 1.1), up = u < .55 ? 2.9 * smooth(u / .55) : 2.9 * (1 - smooth((u - .6) / .12)), off = u > .58 ? 1.4 * smooth((u - .58) / .15) : 0; const [X, Z] = polar(a, OUT + 1.1 + off); S.man('gaulB', { x: X, z: Z, up, h: a + Math.PI, r: hash(i, 64), speed: u < .55 ? 2 : 0, dist: t * 2, fall: u > .58 ? clamp((u - .58) / .35) : 0, keep: false }); }
+  for (let i = 0; i < 90; i++) { const T = 2.2, u = (t + hash(i, 65) * T) % T, a = (hash(i, 66) - .5) * 2.2, out = i % 2, p = polar(a, out ? OUT - 5 : OUT + 14 + 9 * hash(i, 67)), q = polar(a + .03, out ? OUT + 11 + 10 * hash(i, 67) : OUT - 6 - 8 * hash(i, 68)); S.shot([p[0], 2.2, p[1]], [q[0], S.height(...q) + .2, q[1]], u / 1.25, .22, 1.25); }
+  S.cloud(60, 3.2, t, (j, c) => { const a = (hash(j, c, 1) - .5) * 2.2; return polar(a, OUT + 2 + 6 * hash(j, c, 2)); }, 3.0, .13, 1); S.cloud(30, 3.2, t, (j, c) => polar((hash(j, c, 3) - .5) * 2.4, IN - 3 * hash(j, c, 4)), 2.4, .12, 2);
+}
+function torrent(S, t) { for (let i = 0; i < 230; i++) { const T = 7.2, u = ((t + hash(i, 71) * T) % T) / T, a = (hash(i, 72) - .5) * 2.3, r = lerp(TOP + .5, IN - 7, u), [x, z] = polar(a, r); S.man(i % 2 ? 'gaulA' : 'gaulB', { x, z, h: a, r: hash(i, 73), speed: 5, dist: u * T * 5 }); } }     // the town's men pour down the hill
+function flags(S, t) { for (let i = 0; i < 400; i++) { const r = 100 + 620 * Math.pow(hash(i, 1), .8), a = i * 2.39996, k = clamp((t - .35 - r / 330) * 2.5), [x, z] = polar(a, r); if (k > 0) S.banners.place(x, S.height(x, z), z, .5 + .5 * Math.sin(t * 2 + i) * .3, (.8 + r / 170) * back(k)); } }     // his flags go up over the whole country
+function storm(S, t, c) { // t: 0 when the first men reach the slope
+  for (let i = 0; i < 90; i++) { const a = (i % 15 / 14 - .5) * .85 + (hash(i, 1) - .5) * .05, late = Math.floor(i / 15) * .42 + hash(i, 2) * .3, u = t - late, top = lerp(35.5, 29, hash(i, 3)), v = 5.2, r = Math.max(top, 56 - Math.max(0, u + 1.6) * v), turnAt = (56 - top) / v - 1.6, f = u - turnAt;     // he runs, he is hit, he rolls back down
+    let R = r, fall = 0, up = 0, h = a + Math.PI; if (f > 0) { const g = clamp(f / 1.25); R = lerp(top, Math.min(47.5, top + 14), g * g * .75 + .25 * g); fall = clamp(f / .8); up = f < .5 ? 1.1 * Math.sin(Math.PI * f / .5) : 0; h = a + Math.PI + 1.7 * g; }
+    const [x, z] = polar(a, R); S.man('roman', { x, z, up, h, r: hash(i, 4), speed: f > 0 || u < -1.6 ? 0 : v, dist: (56 - r), fall }); if (f > 0 && f < 1.4) S.puff(x, S.height(x, z) + .3, z, 1.4 + f, .30 * (1 - f / 1.4), f / 1.4, hash(i, 6)); }
+  for (let i = 0; i < 34; i++) { const T = 1.9, u = (t + 20 + hash(i, 7) * T) % T, a = (hash(i, 8) - .5) * .95, p = polar(a, TOP - 1), q = polar(a + .04 * (hash(i, 9) - .5), 30 + 14 * hash(i, 10)); S.shot([p[0], RISE + 3, p[1]], [q[0], S.height(...q) + .1, q[1]], u / 1.05, .12, 1.3); }
+  S.cloud(30, 2.2, t + 20, (j, n) => polar((hash(j, n, 1) - .5) * .9, 32 + 14 * hash(j, n, 2)), 2.2, .12, 5);
+}
+function builders(S, t, edge) { // two men at a post: one holds it, one swings the mallet
+  for (let i = 0; i < 17; i++) { const a = edge - .10 + i * .022 - .12, [x, z] = polar(a, IN + 1.35 + .5 * (i % 2)); S.man('worker', { x, z, h: a + Math.PI + (i % 2 ? .4 : -.3), r: .06 + i * .055, fight: 1 }); }
+  for (let i = 0; i < 46; i++) { const a = edge - .75 + i * .017 + .012 * hash(i, 3), [x, z] = polar(a, IN + 3.4 + 2.6 * hash(i, 4)), d = t * 2.6 + i; if (near(a, edge - .13) < .10 && hash(i, 4) > .3) continue; const go = a + t * .05; const [X, Z] = polar(go, Math.hypot(x, z)); S.man('worker', { x: X, z: Z, h: go + Math.PI / 2, r: hash(i, 5), speed: 3.1, dist: t * 3.1 + i }); if (i % 2) S.posts.place(X + .32 * Math.sin(go) - 1.8 * Math.cos(go), S.height(X, Z) + 1.62, Z + .32 * Math.cos(go) + 1.8 * Math.sin(go), go + Math.PI / 2, .62, Math.PI / 2, 0, .95); }
+  for (let j = 0; j < 14; j++) { const a = edge - .02 - j * .012, [x, z] = polar(a, IN + .5), k = j / 14; S.puff(x, S.height(x, z) + .4, z, .7 + 1.5 * k, .32 * (1 - k), k, hash(j, 1)); }
+}
+function cart(S, t, c) { // a farmer comes with bread. The wall is already there
+  const stop = 1.0, z = IN + 3.9 + 5.5 * (1 - smooth(clamp(t / stop))) ** 1.2, hit = clamp((t - stop + .1) / .25), y = S.height(0, z); S.cart.place(0, y + .10 * Math.sin(hit * Math.PI), z, Math.PI, 1, .10 * Math.sin(hit * Math.PI));
+  for (let i = 0; i < 26; i++) { const x = (hash(i, 1) - .5) * 1.2, zz = z + (hash(i, 2) - .5) * 2.2, thrown = i % 3 === 0 && t > stop, u = Math.max(0, t - stop); if (thrown) { const vx = (hash(i, 3) - .5) * 4.2, vz = -1.2 + hash(i, 4) * 3.4, up = 2.2 + 2.4 * hash(i, 5), T = Math.min(u, .9), h = 1.6 + up * u - G * u * u / 2, roll = Math.min(u, 1.3); S.bread.place(x + vx * roll, S.height(x, zz) + Math.max(.2, h), zz + vz * roll, i, 1, T * 7 * (hash(i, 6) - .5)); } else S.bread.place(x, y + 1.18 + .24 * Math.floor(i / 9), zz, i, 1); }
+  for (const s of [-1, 1]) S.man('farmer', { x: s * .62, z: z + 2.4, h: Math.PI + s * .35 * smooth((t - stop) * 3), r: s < 0 ? .31 : .77, speed: t < stop ? 4 : 0, dist: -z * 1.2, low: 1, fight: 0 });
+}
+function garden(S, k) { // the ground between the wall and the hill, in front of the camera
+  for (let i = 0; i < 230; i++) { const x = (hash(i, 1) - .5) * 15, z = 46.8 + 7.6 * hash(i, 2), u = k((x + 7.5) / 15); if (near(x, -.35) < .22 && near(z, 50.6) < .3 || u <= 0) continue; S.stakes.place(x, S.height(x, z) - .75 * (1 - u) - .12, z, i, .9, -.42 + .2 * hash(i, 3), .3 * (hash(i, 4) - .5)); }
+  S.stakes.place(-.35, S.height(-.35, 50.9) - .12, 50.9, 0, .9, -.25);
+  for (let i = 0; i < 1500; i++) { const x = (hash(i, 5) - .5) * 17, z = 45.6 + 9.4 * Math.sqrt(hash(i, 6)), c = S.w.camera.position; if (Math.hypot(x - c.x, z - c.z) < 2.6 || Math.hypot(x + .35, z - 51.2) < .75) continue; S.tufts.place(x, S.height(x, z) - .03, z, i, .55 + .45 * hash(i, 7), .08 * Math.sin(i + S.w.shared.uTime.value * 1.8)); }
+}
+function planters(S, t) { for (let i = 0; i < 7; i++) { const x = -4.8 + i * 1.7, z = 48.2 + 1.2 * hash(i, 1); S.man('worker', { x, z, h: .2 + (hash(i, 2) - .5), r: .1 + i * .13, fight: .9 }); } }
+function ouch(S, t, len) { // he creeps, he steps on it, he hops on one leg, he sits down
+  const hit = len * .36, z0 = 47.6, z = Math.min(50.75, z0 + (50.75 - z0) * t / hit), u = t - hit, x = -.35, hop = u > 0 && u < 1.25 ? Math.abs(Math.sin(u * 7.6)) * .55 : 0, fall = clamp((u - 1.05) / .75), X = x + (u > 0 ? .4 * Math.sin(Math.min(u, 1.05) * 3.8) * Math.min(1, u) : 0);
+  S.man('gaulB', { x: X, z: z - .5 * smooth(u), up: hop, h: u > 0 ? 1.7 * Math.min(u, 1.05) : 0, r: .72, speed: u > 0 ? (u < 1.1 ? 2.2 : 0) : 1.2, dist: u > 0 ? 8 + u * 3.5 : t * 1.5, fight: 0, fall, size: 1.02 }); if (u > 0 && u < .5) for (let j = 0; j < 5; j++) S.puff(X, S.height(X, z) + .2, z, .5 + u, .25 * (1 - u * 2), u * 2, hash(j, 2));
+  for (let i = 0; i < 9; i++) { const a = hash(i, 1), xx = -6 + i * 1.5 + (Math.abs(-6 + i * 1.5) < 1.2 ? 2.4 : 0), zz = 43.6 + 1.6 * a + Math.min(t, hit + .2) * 1.0, stop = t > hit + .2; S.man(i % 2 ? 'gaulA' : 'gaulB', { x: xx, z: zz, h: stop ? Math.atan2(X - xx, z - zz) : 0, r: a, speed: stop ? 0 : 1.1, dist: t * 1.2 }); }
+}
+function wake(S, t, off) { S.cloud(110, 4, t, (j, c) => polar((hash(j, c, 1) - .5) * 2.5, 112 + off + 60 * hash(j, c, 2)), 7, .13, 3); }
+function breach(S, t, u, c) { // u: 0 when the posts give way
+  const crash = d => clamp((u - Math.abs(d) * .045) / .6) * (Math.abs(d) < 6.2 ? 1 : 0);
+  wall(S, IN, UP); wall(S, OUT, UP, { crash, shake: 3.2 * smooth(1 + u * 2), t }); tents(S);
+  host(S, { max: 150, fight: m => m.r < OUT + 10 ? 1 : 0, move: (m, o, i) => { const x = Math.sin(m.a) * m.r; if (Math.abs(x) > 7.5 || m.r > 135) return o; const start = .3 + (m.r - OUT - 5) * .05, v = 7, go = Math.max(0, u - start) * v, r = m.r - go; const hole = clamp((OUT + 7 - r) / 5), px = lerp(x, x * .72, hole) + (r < OUT - 6 ? Math.sign(x || 1) * (OUT - 6 - r) * .22 * hash(i, 3) : 0); const stop = OUT - 12.5 + 7.5 * hash(i, 5), z = Math.max(stop, r); return { ...o, x: px, z, h: Math.PI + (hash(i, 6) - .5) * .4, speed: go > 0 && z > stop ? v : 0, dist: go, fight: z <= stop ? 1 : go > 0 ? 0 : o.fight }; } });
+  guards(S, OUT - 2.8, 400, 1, { fight: 1, seed: 2, keep: a => near(a, HOLE) * OUT > 7.5 });
+  for (let i = 0; i < 22; i++) { const x = -6 + (i % 11) * 1.2 + (hash(i, 1) - .5) * .5, row = Math.floor(i / 11), hitAt = .12 + .3 * hash(i, 2) + row * .35, f = row === 0 || i % 3 === 0 ? clamp((u - hitAt) / .8) : 0; if (Math.abs(x - 2.8) < 1.0 && row === 1) continue; S.man('roman', { x, z: OUT - 4.4 - row * 3.4 - 1.9 * smooth(f), h: (hash(i, 3) - .5) * .5, r: hash(i, 4), fight: f > 0 ? 0 : 1, fall: f }); }
+  { const f = clamp((u - 1.15) / .85); S.man('roman', { x: 1.1, z: OUT - 9.8 - 1.2 * f, h: 0, r: .12, fight: f > 0 ? 0 : 1, fall: f }); S.man('gaulA', { x: .9, z: OUT - 8.1 - .5 * f, h: Math.PI, r: .4, fight: clamp((u - .3) * 3), speed: 0 }); }     // one man falls in front of us
+  chips(S, u, 150, HOLE * OUT, OUT - .5, 11, 1); for (let j = 0; j < 70 && u > 0; j++) { const k = clamp((u - .25 * hash(j, 1)) / 2.6); if (k <= 0 || k >= 1) continue; const x = (hash(j, 2) - .5) * 15 + 3, z = OUT - 1 - 7 * hash(j, 3) * Math.sqrt(k); S.puff(x, .5 + 2.6 * k, z, 1.6 + 4.6 * Math.sqrt(k), .22 * Math.pow(1 - k, 1.3), k, hash(j, 4)); }
+  for (let i = 0; i < 24; i++) { const T = 2.0, v = (t + hash(i, 65) * T) % T, x = (hash(i, 66) - .5) * 26; S.shot([x, 2.4, OUT + 16], [x * .8, .2, 72 + 10 * hash(i, 67)], v / 1.2, .2, 1.2); }
+}
+const path = s => { const k = clamp(s / LENGTH), a = lerp(GATE, .16, k), r = rideR(k); return s < 0 ? polar(GATE, OUT + 6 + s) : polar(a, r); };
+function riders(S, head, v, t, size = 1) { // two hundred horses on one long curve; `head`: how far the first has come
+  for (let i = 0; i < 132; i++) { const lane = (i % 4 - 1.5) * 2.3 + (hash(i, 1) - .5) * .9, s = head - Math.floor(i / 4) * 3.5 - hash(i, 2) * 1.6 - 1; if (s < -26) continue; const p = path(s), q = path(s + 1.5), h = Math.atan2(q[0] - p[0], q[1] - p[1]), sq = s < 4 ? .62 : 1, x = p[0] + Math.cos(h) * lane * sq, z = p[1] - Math.sin(h) * lane * sq; S.man('rider', { x, z, h, r: hash(i, 3), speed: v, dist: s * 1.05, size }); if (i % 2) S.puff(x - Math.sin(h) * 1.6, S.height(x, z) + .5, z - Math.cos(h) * 1.6, 2.2 * size, .16, hash(i, 4), hash(i, 5)); }
+}
+function charge(S, t, u, len) { // the giant army from behind: riders come over the grass, blue men turn round
+  trapped(S, t); S.crowds.gaulA.begin(); S.crowds.gaulB.begin(); townsmen(S, 1, { fight: 1, n: 240 });
+  const START = 190, front = START - Math.max(0, u) * 15;     // where the first horses are
+  host(S, { fight: m => m.r < OUT + 10 ? 1 : 0, move: (m, o, i) => { const x = o.x, z = o.z; if (z < 118) return o; const hitAt = (START - (z + 1.5)) / 15, d = u - hitAt - .1 * hash(i, 8), inWay = x > -10 && x < 34 && z > 124; if (z > 158 && x > -30 && x < 60) return null; const saw = smooth((u - .5 - .8 * hash(i, 7)) * 3); o.h = turnTo(o.h, 0, saw * (z > 120 ? 1 : 0)); if (inWay && d > 0) { const f = clamp(d / .85); if (hash(i, 9) < .72) { o.fall = f; o.x += (hash(i, 6) - .5) * 3 * f; o.z -= 3.4 * f; o.up = 1.0 * Math.sin(Math.PI * clamp(d / .55)); } else { o.z -= 5 * d; o.speed = 5; o.dist = 5 * d; o.h = Math.PI; } } return o; } });
+  for (let i = 0; i < 120; i++) { const row = Math.floor(i / 20), x = -9 + (i % 20) * 2.15 + (hash(i, 1) - .5) * .8, z = Math.max(121 + row * 3 + 5 * hash(i, 5), front + row * 4.2 + hash(i, 2) * 2.4), moving = z > 121.5 + row * 3 + 5 * hash(i, 5); S.man('rider', { x, z, h: Math.PI + (hash(i, 6) - .5) * .12, r: hash(i, 3), speed: moving ? 14 : 0, dist: (START - z) * 1.05, fight: moving ? 0 : 1 }); if (moving) S.puff(x, S.height(x, z) + .5, z + 2, 2.8, .20, hash(i, 4), hash(i, 7)); }
+}
+function flight(S, t, u) { // everybody runs away, past the camera, and throws everything down
+  wall(S, IN, UP); wall(S, OUT, UP); tents(S); guards(S, OUT - 2.8, 300, 1, { seed: 2 }); rampart(S, { n: 40 });
+  for (let i = 0; i < 1150; i++) { const x = -34 + 58 * hash(i, 1), v = 5.6 + 1.6 * hash(i, 2), z = 104 + 62 * hash(i, 3) + (u + .4) * v, side = x < -8 ? -1 : 1, h = side * .16 * hash(i, 4), px = x + side * u * .8, f = hash(i, 5) < .10 ? clamp((u - 1.2 * hash(i, 6)) / .8) : 0; if (Math.hypot(px + 13, z - 158) < 1.0) continue; S.man(i % 2 ? 'gaulA' : 'gaulB', { x: px, z: f ? 104 + 62 * hash(i, 3) + (.4 + Math.min(u, 1.2 * hash(i, 6) + .4)) * v : z, h, r: hash(i, 7), speed: f ? 0 : v, dist: (u + 9) * v, fall: f }); }
+  for (let i = 0; i < 70; i++) { const x = -34 + 62 * hash(i, 11), z = 99 + 14 * hash(i, 12) + u * 11.5; S.man('rider', { x, z, h: 0, r: hash(i, 13), speed: 12, dist: u * 12 + i }); S.puff(x, S.height(x, z) + .5, z - 2, 2.8, .2, hash(i, 14), hash(i, 15)); }
+  S.cloud(60, 2.4, t, (j, c) => [-34 + 62 * hash(j, c, 1), 112 + 50 * hash(j, c, 2)], 3.4, .14, 7);
+}
+function after(S, t) { // the field is his
+  wall(S, IN, UP); wall(S, OUT, UP); tents(S); S.crowds.roman.cheer.value = 1; guards(S, IN + 3, 230, -1, { seed: 1, keep: a => near(a, 0) > .05 }); guards(S, OUT - 3, 280, 1, { seed: 2 });
+  for (let i = 0; i < 420; i++) { const c = i % 6, a0 = -.62 + c * .25, row = Math.floor(i / 6 / 10), col = Math.floor(i / 6) % 10, r = OUT + 8 + row * 2.4, a = a0 + (col - 4.5) * 1.8 / r, [x, z] = polar(a, r); S.man('roman', { x, z, h: a + Math.PI, r: hash(i, 3) }); }
+  for (let i = 0; i < 90; i++) { const r = OUT + 26 + (i % 5) * 3, a = -.6 + i / 90 * 1.2, [x, z] = polar(a, r); S.man('rider', { x, z, h: a + Math.PI, r: hash(i, 5) }); }
+  for (let i = 0; i < 24; i++) { const s = i % 2 ? 1 : -1, [x, z] = polar(s * .035, 26 + Math.floor(i / 2) * 2.6); S.man(i % 3 ? 'gaulB' : 'gaulA', { x, z, h: 0, r: hash(i, 7), speed: 1.2, dist: t * 1.2, low: 1 }); }
+}
+
+export default { height, build, bare, reset, finish, scenes };
