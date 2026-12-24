@@ -10,6 +10,8 @@ tags: #history #agincourt #henryv #medieval #battle
 brief: Agincourt 1415: How Mud Beat the Best Knights in Europe | 0 3 14 15 16 17 18 20 21 22 24 31
 thumb: SICK. HUNGRY. / OUTNUMBERED. / THEY WON.
 thumb scene: arrows 6
+poster: henry | mud | STUCK IN MUD
+poster: albret | crush | NO ROOM
 ground: mud
 hills: .35
 forest: 10-400 60-1040

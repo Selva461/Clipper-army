@@ -348,7 +348,8 @@ def encoder(out, nvenc):
 # An engine that only learned to draw new things on the field draws every battle without those things exactly as before, so scenes
 # already drawn by the older one stay good. (new print, old print, the new things)
 # A change that alters how every man looks or where the camera stands, like the 23 Dec acting and phone cutting, gets no line here: its films are drawn again.
-SAME_PICTURE = [("f3c4cabfd3af80e86a70c46b92adc7db273de861", "bb21e408fd21352ed778377723496185c3130772", {"near", "forest"}),
+SAME_PICTURE = [("53af7746fe75ce4e5362dfa4437f6ab37611c437", "f3c4cabfd3af80e86a70c46b92adc7db273de861", {"cover"}),       # only covers changed, and no scene has one
+                ("f3c4cabfd3af80e86a70c46b92adc7db273de861", "bb21e408fd21352ed778377723496185c3130772", {"near", "forest"}),
                 ("bb21e408fd21352ed778377723496185c3130772", "dded7e84c86844aab589c94c9592edbea2cacac9", {"turban"}),
                 ("dded7e84c86844aab589c94c9592edbea2cacac9", "df7f2aa0b24239f9e80fe628c4dfb91f38337ca2", {"afoot"}),
                 ("df7f2aa0b24239f9e80fe628c4dfb91f38337ca2", "33e800a3d3152f3efc7c0737dc6db54e6a1b6fa3", {"lake"}),

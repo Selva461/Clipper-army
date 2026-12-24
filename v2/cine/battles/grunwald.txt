@@ -9,6 +9,8 @@ tags: #history #grunwald #poland #knights #battle
 brief: Grunwald 1410: They Sent the King Two Swords | 0 1 3 4 6 7 9 10 12 13 15 16
 thumb: TWO / SWORDS / BAD IDEA
 thumb scene: clash 6
+poster: ulrich | ring | SURROUNDED
+poster: vytautas | run | THEY RUN
 long: no
 ground: green
 forest: 60-700 40-230

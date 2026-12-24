@@ -10,6 +10,8 @@ tags: #history #caesar #alesia #rome #battle
 brief: Alesia 52 BC: Caesar Was Surrounded on Both Sides | 0 6 7 8 10 11 14 20 22 23 24 25
 thumb: TWO ARMIES / ONE CAESAR / NO WAY OUT
 thumb scene: both 5
+poster: caesar | both | SURROUNDED
+poster: vercingetorix | hungry | STARVING
 ground: green
 hills: .7
 wall: 160-1760 665 in build, hungry, arrive, both, night, hidden, cracking, cloak, behind, won, end

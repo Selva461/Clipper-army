@@ -8,6 +8,8 @@ tags: #history #hastings #1066 #england #battle
 brief: Hastings 1066: They Ran Away to Win England | 0 1 3 4 5 7 8 10 11 13 14 15
 thumb: THEY RAN / AWAY / TO WIN
 thumb scene: trick 5
+poster: william | trick | THEY RUN
+poster: harold | climb | NOBODY GETS IN
 long: no
 ground: green
 hills: 1.4

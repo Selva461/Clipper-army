@@ -22,6 +22,7 @@ Measured on the laptop's graphics card: 6.6 full-quality vertical frames a secon
     python make.py zama --list                    what one battle gives (1 long film, about 10 Shorts)
     python make.py zama --only zama_elephants     one Short
     python make.py zama --only shorts             every Short
+    python make.py zama --only covers             new covers for wide videos that are finished (10 s each)
     python make.py zama                           everything
 
 Results land in `v2\work\emperors\film_*` and `v2\work\emperors_long\film_*`, the folders the factory imports. The factory
@@ -61,6 +62,9 @@ that names the wrong line if there is a mistake.
   `## Short: name | hook | title`, at the end of the file, starts one more Short with scenes and words of its own (`film_<battle>_<name>`), under the same rules.
   Scenes: `[battle phase]`, `[hero name phase]`, `[quote name | words | source]`, `[map lon lat km: mark Place | Label | blue; route A > B red; swords Place; pulse Place]`.
   `{BIG WORDS}` appear on screen with the sentence after them, `{^BIG WORDS}` also show that moment from above, `{*BIG WORDS}` the wall or the stakes that stand there, from near.
+- `poster: saladin | sting | NO WATER | .6` is the YouTube cover: a shouting face in front, that phase seen from above behind it, up to three words in
+  capitals (what happens, true, never "the whole battle"), and how far into the phase (.6 if not said). The first `poster:` line is for the 3 to 5 minute
+  version, a second one for the long film. For the three Python battles they are in `casting.POSTERS`. Without one, the `thumb` words are used.
 - `long: no` makes Shorts only.
 - `brief: Title | 0 3 7 8` also makes the whole battle as a 3 to 5 minute wide video out of those scenes of the long film (count from 0, title cards included).
   They must tell the story on their own. Almost nothing is drawn again. For the three Python battles the lines are in `casting.BRIEFS`.

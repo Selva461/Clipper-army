@@ -9,6 +9,8 @@ tags: #history #saladin #hattin #crusades #battle
 brief: Hattin 1187: Saladin Beat an Army With Thirst | 0 1 11 12 15 16 18 22 23 24 25 26 32
 thumb: NO WATER / NO WAY BACK / ONE SULTAN
 thumb scene: fire 5
+poster: saladin | sting | NO WATER
+poster: guy | hill | NO WAY DOWN
 ground: dust
 hills: 1
 fire: 420-1500 470 in fire, escape

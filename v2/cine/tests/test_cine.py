@@ -331,6 +331,34 @@ def test_brief_is_a_whole_battle_made_of_the_long_films_own_scenes(name):
         assert render.fingerprint(brief, s, "e") == render.fingerprint(job, i, "e")
 
 
+@pytest.mark.parametrize("name", [n for n in EPISODES if ep(n) and n in casting.BRIEFS])
+def test_every_wide_video_has_a_cover_with_a_face_on_a_real_moment(name, monkeypatch, tmp_path):
+    drawn = []
+    def stills(job, wanted, folder):
+        drawn.append((job, wanted))
+        (tmp_path / "still.jpg").write_bytes(b"jpg")
+        return [tmp_path / "still.jpg"]
+    monkeypatch.setattr(render, "stills", stills)
+    for which in (0, 1):
+        make.thumbnail(name, ep(name), tmp_path / f"{which}.jpg", which)
+        job, [(k, _)] = drawn[-1]
+        scene, poster = job["scenes"][k], job["scenes"][k]["poster"]
+        a, b = (job["battle"]["phases"][scene["phase"]][s] for s in "ab")
+        assert poster["hero"] in casting.HEROES
+        assert 1 <= len(poster["words"].split()) <= 3 and 0 <= poster["at"] <= 1
+        assert any(max(a[u][4], b[u][4]) > 0.05 for u in b)                                             # somebody stands behind the face
+    assert drawn[0][0]["scenes"] != drawn[1][0]["scenes"]                                                # the two versions never share a cover
+
+
+def test_a_battle_file_says_what_is_wrong_with_its_cover():
+    text = (library.BATTLES / "hattin.txt").read_text(encoding="utf-8")
+    good = "poster: saladin | sting | NO WATER"
+    assert good in text
+    for bad in ("poster: nobody | sting | NO WATER", "poster: saladin | nowhere | NO WATER", "poster: saladin | sting | THIS IS TOO LONG", "poster: saladin | sting | quiet"):
+        with pytest.raises(library.Mistake):
+            library.build("hattin", text.replace(good, bad))
+
+
 def shot_lists(tmp_path, jobs):
     """What the director in web/battle.js would film, scene by scene, for each job."""
     web = tmp_path / "web"

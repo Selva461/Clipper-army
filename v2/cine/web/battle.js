@@ -172,6 +172,7 @@ export class Battle {
       const u = A.u, crowd = this.crowds[u.name], std = this.crowds[u.name + '+std'], big = { foot: 1, horse: 1.5, elephant: 2.6, chariot: 1.8 }[u.kind], home = u.side ? Math.PI : 0;
       let base = home; if (A.foe && A.gap < 60) { const dx = A.foe.R.x - A.R.x, dz = A.foe.R.z - A.R.z; base = Math.abs(dz) > Math.abs(dx) * .5 || A.gap > 20 ? (dz > 0 ? 0 : Math.PI) : Math.atan2(dx, dz); }
       for (const s of u.sol) {
+        if (this.toys && !u.leader && (u.kind === 'foot' || u.kind === 'horse') && (s.row % 3 || s.col % 3)) continue;     // on a cover: few men, each big enough to see
         this.soldier(u, s, ph, p, dur, o); if (!o.on) continue; let { x, z } = o, fight = 0, head = base;
         if (!o.fall && !u.leader && A.gap < 10) for (const B of A.foes) { const nx = clamp(x, B.R.x - B.R.w / 2, B.R.x + B.R.w / 2), nz = clamp(z, B.R.z - B.R.h / 2, B.R.z + B.R.h / 2), d = Math.hypot(nx - x, nz - z), reach = A.gap + (u.kind === 'foot' ? 4.2 : 6);
           if (d < reach) { const k = clamp(1 - (d - A.gap) / (reach - A.gap)), step = Math.max(0, A.gap / 2 - (u.kind === 'foot' ? .55 : 1.3)) * k, L = d || 1; x += (nx - x) / L * step + Math.sin(t * .9 + s.r * 40) * .18 * k; z += (nz - z) / L * step + Math.sin(t * 1.3 + s.r2 * 40) * .25 * k; fight = Math.max(fight, clamp(k * 1.5)); head = Math.atan2(nx - x, nz - z) + (s.r2 - .5) * .5; } }
@@ -184,7 +185,7 @@ export class Battle {
         const stride = u.kind === 'foot' ? .78 : u.kind === 'elephant' ? 1.5 : 1.35, run = u.kind === 'foot' ? clamp((o.sp - 2.6) / 3) : clamp((o.sp - 4) / 6), gait = mv * (1 + .6 * run);
         ps[0] = x; ps[1] = this.height(x, z); ps[2] = z; ps[3] = h; act[0] = o.dist / stride * Math.PI * (1 - .35 * run) + s.r * (u.kind === 'foot' ? 1.4 : 6.3); act[1] = gait; act[2] = u.kind === 'elephant' ? (A.gap < 40 && s.r > .4 ? .7 : 0) : fight; act[3] = o.fall;
         if ((x - cx) ** 2 + (z - cz) ** 2 < near2 && cy - ps[1] < 3) continue;     // nobody stands on the camera
-        vr[0] = s.r; vr[1] = s.r2; vr[2] = u.leader ? (this.wideNow ? 4.2 : 1.3) : (.9 + .19 * s.r2) * (this.wideNow ? { foot: 1.2, horse: 1.35, elephant: 2.1, chariot: 1.6 }[u.kind] : 1);     // from high above, the important things are drawn larger, as on any good map
+        vr[0] = s.r; vr[1] = s.r2; vr[2] = u.leader ? (this.wideNow ? 4.2 : 1.3) : this.toys ? { foot: 3.1, horse: 3.0, elephant: 2.6, chariot: 2.2 }[u.kind] : (.9 + .19 * s.r2) * (this.wideNow ? { foot: 1.2, horse: 1.35, elephant: 2.1, chariot: 1.6 }[u.kind] : 1);     // from high above, the important things are drawn larger, as on any good map
          vr[3] = u.look.weapon === 'sarissa' ? (s.row < 5 && A.gap < 30 ? 1 : 0) : u.look.weapon === 'spear' ? Math.max(fight, s.row < 2 && A.gap < 22 ? .8 : 0) : u.look.weapon === 'javelin' ? fight * .6 : 0;
         const front = base === 0 ? u.rows - 1 : 0, bearer = u.std && s.row === front && s.col % 14 === 7 && !o.fall; (bearer ? std : crowd).put(levelFor(x, z, big), ps, act, vr);
       }
@@ -199,7 +200,7 @@ export class Battle {
   }
   buildArrows() {
     for (const a of this.arrows || []) { this.group.remove(a.mesh); a.mesh.geometry.dispose(); a.mesh.material.dispose(); }
-    this.arrows = (this.ph.arrows || []).map(([pts, p0, p1, c]) => { const col = c[0] > 200 && c[1] > 200 ? [1.15, 1.0, .72] : [Math.pow(c[0] / 255, 2.2) * 2.2 + .02, Math.pow(c[1] / 255, 2.2) * 2.2 + .02, Math.pow(c[2] / 255, 2.2) * 2.2 + .02]; const mesh = ribbon(pts.map(q => [wx(q[0]), wz(q[1])]), 5.4, 0xffffff, (x, z) => this.height(x, z), 2.3); mesh.userData.u.uCol.value.setRGB(...col); this.group.add(mesh); return { mesh, p0, p1 }; });
+    this.arrows = (this.ph.arrows || []).map(([pts, p0, p1, c]) => { const col = c[0] > 200 && c[1] > 200 ? [1.15, 1.0, .72] : [Math.pow(c[0] / 255, 2.2) * 2.2 + .02, Math.pow(c[1] / 255, 2.2) * 2.2 + .02, Math.pow(c[2] / 255, 2.2) * 2.2 + .02]; const mesh = ribbon(pts.map(q => [wx(q[0]), wz(q[1])]), this.toys ? 8.5 : 5.4, 0xffffff, (x, z) => this.height(x, z), 2.3); mesh.userData.u.uCol.value.setRGB(...col); this.group.add(mesh); return { mesh, p0, p1 }; });
   }
   // ---------------------------------------------------------------- dust and missiles
   buildDust() {
@@ -307,7 +308,7 @@ export class Battle {
   portrait(t, dur) {
     const h = this.hero, cam = this.w.camera, tall = this.w.h > this.w.w, g = this.height(h.x, h.z), shots = h.shots ??= this.portraitPlan(h.cues || [], dur), s = shots.find(q => t < q.t1) || shots[shots.length - 1], e = smooth((t - s.t0) / (s.t1 - s.t0));
     // how far away, how high the camera stands, what height it looks at, how far round to the side
-    const [d0, d1, up, at, side] = { medium: [4.6, 3.9, 1.62, 1.66, .34], close: [2.75, 2.4, 1.88, 1.86, .3], low: [4.1, 3.5, .62, 1.72, .62], wide: [8.2, 6.6, 2.5, 1.5, .5] }[s.type], d = lerp(d0, d1, e) * (tall ? 1 : .9), a = s.dirn * (side - .2 * e), X = h.x + Math.sin(a) * d, Z = h.z + h.f * Math.cos(a) * d, aim = tall ? 0 : -h.f * .23 * d;
+    const [d0, d1, up, at, side] = { medium: [4.6, 3.9, 1.62, 1.66, .34], close: [2.75, 2.4, 1.88, 1.86, .3], low: [4.1, 3.5, .62, 1.72, .62], wide: [8.2, 6.6, 2.5, 1.5, .5], poster: [2.6, 2.6, 1.7, 1.86, .34] }[s.type], d = lerp(d0, d1, e) * (tall ? 1 : .9), a = s.dirn * (side - .2 * e), X = h.x + Math.sin(a) * d, Z = h.z + h.f * Math.cos(a) * d, aim = tall ? 0 : -h.f * .23 * d;
     cam.position.set(X, Math.max(g, this.height(X, Z)) + up, Z); cam.fov = tall ? 40 : 34; cam.near = .3; cam.far = 9000; cam.lookAt(h.x + aim * Math.cos(a), g + at, h.z - aim * h.f * Math.sin(a)); cam.updateProjectionMatrix(); cam.updateMatrixWorld();
     this.w.focus = d; this.w.aperture = s.type === 'wide' ? .03 : .05; const F = this.w.fill; F.color.setRGB(1, .93, .84); F.intensity = 2.0; F.position.set(X, g + 5, Z); F.target.position.set(h.x, g + 1.5, h.z); F.target.updateMatrixWorld(); this.w.shadowAround(h.x, 0, h.z - h.f * 14, 40);
     return { shot: { type: 'hero-card', t0: 0, t1: dur, key: null }, k: e, wide: 0 };

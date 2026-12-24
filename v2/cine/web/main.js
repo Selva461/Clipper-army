@@ -55,8 +55,27 @@ function exposures(seg, t) {
   const px = Math.hypot(cam.position.x - x, cam.position.z - z) / world.focus * H / (2 * Math.tan(cam.fov * Math.PI / 360)); return Math.round(clamp(px / 5, q.sub, q.sub * 3));
 }
 
+// YouTube cover for a whole battle: the armies as toy soldiers seen from above with their arrows, and one huge face cut out in front of them
+async function poster(seg) {
+  const t = seg.dur * (seg.poster.at ?? .55), cam = world.camera, cut = Object.assign(document.createElement('canvas'), { width: W, height: H }), c = cut.getContext('2d'); let v;
+  const shown = [], only = keep => { for (const o of [...battle.group.children, world.dome]) if (o.visible && !keep.has(o)) { shown.push(o); o.visible = false; } };
+  world.fade = 1; world.vig = 0;
+  await enter({ ...seg, kind: 'hero', hero: seg.poster.hero, cues: [[0, seg.dur, '']] }); world.setMood({ ...MOODS.day, az: battle.hero.f > 0 ? 332 : 152, el: 30 });
+  battle.hero.shots = [{ t0: 0, t1: seg.dur, type: 'poster', dirn: 1 }]; battle.shoot(t, seg.dur); battle.update(1, 5.25, seg.dur, cam); battle.crowds[`${seg.poster.hero} portrait`].pose.set(1.7, 0, 0, 0);     // a moment with the eyes wide open, and the mouth too
+  only(new Set(battle.crowds[`${seg.poster.hero} portrait`].levels.map(l => l.mesh))); world.aperture = 0; world.fogOn = 0;
+  world.expose(1, true); world.stencil(); c.drawImage(world.renderer.domElement, 0, 0); c.globalCompositeOperation = 'destination-in'; // everything that is not the person turns transparent
+  const mask = c.getImageData(0, 0, W, H); world.present(); c.globalCompositeOperation = 'copy'; c.drawImage(world.renderer.domElement, 0, 0); const face = c.getImageData(0, 0, W, H); for (let i = 0; i < face.data.length; i += 4) face.data[i + 3] = mask.data[i]; c.putImageData(face, 0, 0);
+  for (const o of shown) o.visible = true;
+  current = null; await enter({ ...seg, mood: 'day' }); world.fogOn = 0; battle.shots = [{ t0: 0, t1: seg.dur, type: 'tactic', key: battle.shots[0].key, heard: null, i: 0, dirn: 1 }];
+  battle.toys = true;
+  const ph = battle.ph, go = Object.keys(ph.a).filter(k => !battle.units.find(u => u.key === k)?.leader && ph.b[k]?.[4] > .1).map(k => { const [x, y] = ph.a[k], [X, Y] = ph.b[k], d = Math.hypot(X - x, Y - y); return d > 30 && [[[x, y], [X + (X - x) / d * 110, Y + (Y - y) / d * 110]], 0, .01, [255, 185, 0]]; }).filter(Boolean);
+  battle.ph = { ...ph, arrows: go }; battle.buildArrows();     // who is moving where, in big yellow arrows
+  cam.setViewOffset(W, H, W * .17, 0, W, H); v = pose(seg, t); world.aperture = 0; world.expose(1, true); world.present(); cam.clearViewOffset(); battle.toys = false; current = null; ui.frame(world.renderer.domElement); ui.poster(cut, seg.poster.words); return v;
+}
+
 window.draw = async (s, i) => { // frame i of scene s
-  const seg = job.scenes[s]; await enter(seg); const t = i / FPS, n = exposures(seg, t), cut = Math.min(1, (t + 1 / FPS) / .25), out = Math.min(1, (seg.dur - t) / .25);
+  const seg = job.scenes[s]; if (seg.poster) return poster(seg);
+  await enter(seg); const t = i / FPS, n = exposures(seg, t), cut = Math.min(1, (t + 1 / FPS) / .25), out = Math.min(1, (seg.dur - t) / .25);
   world.fade = Math.min(seg.fadeIn ? smooth(cut) : 1, seg.fadeOut ? smooth(out) : 1); let v; for (let k = 0; k < n; k++) { const tk = Math.max(0, t + (k / n - .5 + .5 / n) * .5 / FPS); v = pose(seg, tk); world.expose(1 / n, k === 0); }
   world.present(); ui.frame(world.renderer.domElement); overlay(seg, t, v);
 };

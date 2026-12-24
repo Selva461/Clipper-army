@@ -213,6 +213,12 @@ TOLD = {
 }
 # which moment makes the thumbnail: scene, seconds
 THUMBS = {"zama": (20, 13.0), "cannae": (27, 14.0), "gaugamela": (25, 6.0)}
+# YouTube covers: whose face, which phase lies behind it, up to three true words, how far into the phase. The first is for the 3 to 5 minute version, the second for the long film.
+POSTERS = {
+    "zama": [("scipio", "z_elephants", "STEP ASIDE", .5), ("hannibal", "z_rear", "BEHIND HIM", .6)],
+    "cannae": [("hannibal", "africans_turn", "IT'S A TRAP", .7), ("hannibal", "encircled", "NO WAY OUT", .6)],
+    "gaugamela": [("alexander", "g_wedge", "STRAIGHT AT HIM", .6), ("darius", "g_flee", "HE RAN", .6)],
+}
 
 
 def _match(label, table):

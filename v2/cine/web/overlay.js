@@ -94,5 +94,11 @@ export class Overlay {
     const total = lines.reduce((s, l) => s + l[1] * k * 1.06, 0); let y = this.h * .46 - total / 2;
     for (const [s, size, color] of lines) { let px = size * k * 1.12; while (this.measure(s, 'black', px) > this.w * .62) px *= .96; y += size * k * .53; c.save(); c.font = this.font('black', px); c.textAlign = 'left'; c.textBaseline = 'middle'; c.lineJoin = 'round'; c.lineWidth = px * .13; c.strokeStyle = 'rgba(8,6,6,.95)'; c.shadowColor = 'rgba(0,0,0,.8)'; c.shadowBlur = 24 * k; c.strokeText(s, 56 * k, y); c.shadowBlur = 0; c.fillStyle = color; c.fillText(s, 56 * k, y); c.restore(); y += size * k * .53; }
     this.text('EMPERORS AT WAR', 58 * k, this.h - 54 * k, 'name', 30 * k, { color: GOLD, align: 'left', track: 4 * k }); }
+  poster(face, words) { // cover: the battlefield behind, the face on the right with a light edge so that it stands off the crowd, up to three words
+    const c = this.x, w = this.w, h = this.h, k = h / 720; c.save(); c.filter = 'saturate(1.25) contrast(1.06)'; c.drawImage(this.c, 0, 0); c.filter = 'none';
+    const edge = Object.assign(document.createElement('canvas'), { width: w, height: h }), e = edge.getContext('2d'); for (let i = 0; i < 24; i++) e.drawImage(face, Math.cos(i / 24 * 6.283) * 7 * k, Math.sin(i / 24 * 6.283) * 7 * k); e.globalCompositeOperation = 'source-in'; e.fillStyle = '#fffaf0'; e.fillRect(0, 0, w, h);
+    c.shadowColor = 'rgba(0,0,0,.75)'; c.shadowBlur = 40 * k; c.drawImage(edge, 0, 0); c.shadowBlur = 0; c.filter = 'saturate(1.15) contrast(1.05)'; c.drawImage(face, 0, 0); c.restore();
+    if (!words) return; let px = 150 * k; while (this.measure(words, 'black', px) > w * .58) px *= .97; const W = this.measure(words, 'black', px) + px * .5, y = h - px * .95, x = 30 * k; c.save(); c.fillStyle = '#c81414'; c.shadowColor = 'rgba(0,0,0,.6)'; c.shadowBlur = 20 * k; c.beginPath(); c.roundRect(x, y - px * .62, W, px * 1.24, px * .12); c.fill(); c.restore(); this.text(words, x + px * .25, y + px * .04, 'black', px, { color: '#fffaf0', align: 'left', shadow: .5 });
+  }
   mark(tall) { this.text('EMPERORS AT WAR', this.tall ? this.w / 2 : 60 * this.u, this.h * (this.tall ? .925 : .055), 'name', (this.tall ? 28 : 22) * this.u, { a: .55, align: this.tall ? 'center' : 'left', track: 4, shadow: .4 }); }
 }

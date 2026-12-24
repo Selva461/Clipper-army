@@ -88,10 +88,17 @@ def finish(files, job, episode, folder, meta, cover=None):
     print("ready:", final, round(seconds, 1), "s", round(final.stat().st_size / 1e6, 1), "MB", flush=True)
 
 
-def thumbnail(ep_name, episode, out, lines=None, at=None):
-    k, sec = at or casting.THUMBS.get(ep_name) or next((i, 5.0) for i, (vis, _) in enumerate(episode.SEGMENTS) if vis[0] == "battle")
-    job = render.make_job(ep_name, "film", (1280, 720))
-    job["scenes"][k]["thumb"] = [[t, size, "#%02x%02x%02x" % tuple(c)] for t, size, c in lines or episode.THUMB["lines"]]
+def thumbnail(ep_name, episode, out, which=0):
+    """Cover: a battle's `which`th poster (the last one if it has fewer), or its big words over one scene if it has none."""
+    posters, job = casting.POSTERS.get(ep_name), render.make_job(ep_name, "film", (1280, 720))
+    if posters:
+        hero, phase, words, at = posters[min(which, len(posters) - 1)]
+        k = next(i for i, s in enumerate(job["scenes"]) if s["kind"] == "battle" and s["phase"] == phase)
+        job["scenes"][k]["poster"] = dict(hero=hero, words=words, at=at)
+        os.replace(render.stills(job, [(k, 1.0)], render.BUILD / ep_name / "thumb")[0], out)
+        return
+    k, sec = casting.THUMBS.get(ep_name) or next((i, 5.0) for i, (vis, _) in enumerate(episode.SEGMENTS) if vis[0] == "battle")
+    job["scenes"][k]["thumb"] = [[t, size, "#%02x%02x%02x" % tuple(c)] for t, size, c in episode.THUMB["lines"]]
     os.replace(render.stills(job, [(k, sec)], render.BUILD / ep_name / "thumb")[0], out)
 
 
@@ -103,7 +110,7 @@ def make_long(ep_name, episode, quality):
     job = render.make_job(ep_name, quality, frame_size(1920, 1080, quality))
     files = render.render(job, render.BUILD / ep_name / "scenes")
     meta = dict(title=episode.TITLE, description=long_text(episode, job["scenes"]), kind="battle", format="film3d", episode=ep_name)
-    finish(files, job, episode, WORK / "emperors_long" / f"film_{ep_name}", meta, lambda out: thumbnail(ep_name, episode, out))
+    finish(files, job, episode, WORK / "emperors_long" / f"film_{ep_name}", meta, lambda out: thumbnail(ep_name, episode, out, 1))
 
 
 def make_brief(ep_name, episode, quality):
@@ -114,12 +121,8 @@ def make_brief(ep_name, episode, quality):
     files = render.render(full, root / "scenes", set(picks[:-1]))
     last = render.render(job, root / "brief", {len(picks) - 1})[-1]
     text = "\n\n".join([episode.BLURB.split("\n\n")[0], *(["The full story is on the channel."] if getattr(episode, "LONG", True) else []), "Sources\n" + episode.SOURCES, VOICE_NOTE, episode.TAGS]) + "\n"
-    minutes = round(sum(s["dur"] for s in job["scenes"]) / 60)
-    cream, face = (245, 236, 210), next(i for i, (vis, _) in enumerate(episode.SEGMENTS) if vis[0] == "hero")          # a face gets more clicks than a field
-    name = re.split(r" \d", title)[0].upper()
-    lines = [(name, min(94, 94 * 9 // len(name)), cream), ("THE WHOLE BATTLE", 58, cream), (f"IN {minutes} MINUTES", 80, (220, 50, 40))]
     meta = dict(title=title, description=text, kind="battle", format="film3d", episode=ep_name)
-    finish([files[i] for i in picks[:-1]] + [last], job, episode, WORK / "emperors_long" / f"film_{ep_name}_brief", meta, lambda out: thumbnail(ep_name, episode, out, lines, (face, 4.0)))
+    finish([files[i] for i in picks[:-1]] + [last], job, episode, WORK / "emperors_long" / f"film_{ep_name}_brief", meta, lambda out: thumbnail(ep_name, episode, out))
 
 
 def make_short(ep_name, episode, short, quality):
@@ -134,7 +137,7 @@ def make_short(ep_name, episode, short, quality):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("episode")
-    ap.add_argument("--only", help="'long', 'brief', 'shorts' or the name of one Short")
+    ap.add_argument("--only", help="'long', 'brief', 'shorts', 'covers' (new covers for wide videos that are finished) or the name of one Short")
     ap.add_argument("--quality", default="film", choices=("film", "draft"), help="draft = half size, fast, for checking only")
     ap.add_argument("--list", action="store_true")
     a = ap.parse_args()
@@ -146,6 +149,13 @@ def main():
         return print("\n".join((["long: " + episode.TITLE] if getattr(episode, "LONG", True) else []) + (["brief: " + casting.BRIEFS[a.episode][0]] if a.episode in casting.BRIEFS else []) + [f"{s['name']}: {s['title']}" for s in shorts]))
     if a.only == "brief" and a.episode not in casting.BRIEFS:
         sys.exit(f"{a.episode} has no brief: line")
+    if a.only == "covers":
+        for which, end in enumerate(("_brief", "")):
+            folder = WORK / "emperors_long" / f"film_{a.episode}{end}"
+            if (folder / "meta.json").exists():
+                thumbnail(a.episode, episode, folder / "cover.jpg", which)
+                print("new cover:", folder / "cover.jpg", flush=True)
+        return
     if a.only not in (None, "long", "brief", "shorts"):
         shorts = [s for s in shorts if s["name"] == a.only]
         if not shorts:

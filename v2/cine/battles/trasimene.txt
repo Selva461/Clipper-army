@@ -8,6 +8,8 @@ tags: #history #hannibal #trasimene #rome #battle
 brief: Trasimene 217 BC: Hannibal Hid an Army in the Fog | 0 1 3 4 6 7 9 10 12 13 15
 thumb: HE HID / A WHOLE / ARMY
 thumb scene: wait 5
+poster: hannibal | wait | IN THE FOG | .8
+poster: flaminius | walk | HE CAN'T SEE
 long: no
 ground: green
 hills: 1.3

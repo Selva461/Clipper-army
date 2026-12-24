@@ -9,6 +9,8 @@ tags: #history #rome #teutoburg #arminius #battle
 brief: Teutoburg 9 AD: One Friend Destroyed Three Roman Legions | 0 3 4 7 12 14 15 20 21 26 30
 thumb: HE WAS / THEIR FRIEND / IT WAS A TRAP
 thumb scene: ambush 5
+poster: arminius | ambush | IT'S A TRAP
+poster: varus | storm | LOST
 ground: green
 hills: .5
 forest: 20-1900 60-420
