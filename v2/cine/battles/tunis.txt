@@ -1,7 +1,7 @@
-// Facts: Polybius, Histories 1.32-34 (checked 24 Dec 2026). No ships or siege machines.
+// Facts: Polybius, Histories 1.32-34 (checked against the text 24 Dec 2026): "very nearly a hundred elephants". No ships or siege machines.
 title: Why a Spartan Told Carthage to Leave the Hills
 opening: The Spartan who saved Carthage
-about: Tunis, North Africa, 255 BC. Carthage is losing to Rome because its generals hide in the hills. A Spartan general tells them to march onto the flat plain.
+about: Tunis, North Africa, 255 BC. Carthage is losing to Rome because its generals hide in the hills. A Spartan soldier tells them to march onto the flat plain.
 source: Polybius, Histories, book 1 (1.32-34)
 tags: #history #carthage #rome #sparta #battle
 thumb: LEAVE / THE / HILLS
@@ -39,8 +39,8 @@ Why would an army leave the safe hills to fight on flat ground? Carthage is losi
 [hero xanthippus hills]
 {THE REAL MISTAKE} Then a Spartan soldier named Xanthippus arrives. He sees the real mistake. Hills block Carthage's best weapons. War elephants and horses need flat ground.
 [battle plain]
-{DOWN TO THE PLAIN} So Xanthippus leads them down to the plain. He puts one hundred elephants in front. Behind them stands his main line. His riders guard both sides.
+{DOWN TO THE PLAIN} So Xanthippus leads them down to the plain. He puts almost one hundred elephants in front. Behind them stands his main line. His riders guard both sides.
 [battle charge]
-{THE ELEPHANTS HIT} The Roman foot soldiers charge forward. The elephants smash straight into them. At the same time, Carthaginian riders crush Rome's smaller horse units.
+{THE ELEPHANTS HIT} The Roman foot soldiers charge forward. The elephants smash straight into them. {^THEN THE RIDERS} At the same time, Carthaginian riders crush Rome's smaller horse units.
 [battle trap]
-{NO WAY OUT} Now Rome is hit from the front and both sides. Their army breaks. So why leave the hills? High ground only helps if it fits your weapons.
+{NO WAY OUT} Now Rome is hit from the front and both sides. Their army breaks. So why leave the hills? Xanthippus knew. High ground only helps if it fits your weapons.

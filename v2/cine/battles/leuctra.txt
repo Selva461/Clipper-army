@@ -1,5 +1,6 @@
 // Facts: Xenophon, Hellenica 6.4.3-14; Diodorus Siculus 15.53-56; Plutarch, Life of Pelopidas 20-23.
 // Left and right are as seen on screen: the king stood on the Spartan right, across from the deep Theban left (Hellenica 6.4.12-14).
+// Twelve and fifty deep: Hellenica 6.4.12. The rest told to avoid battle and draw back slowly: Diodorus 15.55.2. The aim, to beat the part around the king: Hellenica 6.4.12.
 // Sparta had lost before (Lechaeum 390 BC, Tegyra 375 BC), so the story never says undefeated.
 title: Why Epaminondas Stacked His Army Fifty Men Deep
 opening: The hammer that broke Sparta
@@ -29,8 +30,8 @@ hero: Cleombrotus | sp_r | King of Sparta, the red army | helmet=monte helmetCol
 
 phase stand day: sp_r+sp_m+sp_l back 40; th_l+th_m+th_r back 40; th_c forward 30; sp_c forward 30
 phase cavalry haze: th_c meets sp_c; sp_c back 90; sp_c falls 50
-phase hammer day: th_l meets sp_r; th_m back 60; th_r back 90; sp_r falls 45
-phase win dusk: cleombrotus falls; sp_r flees; sp_m flees; sp_l flees
+phase hammer day: th_l meets sp_r; th_m back 60; th_r back 90; sp_r falls 45; cleombrotus falls
+phase win dusk: sp_r flees; sp_m flees; sp_l flees
 
 # Opening
 [battle stand]
@@ -38,15 +39,13 @@ The most feared army in Greece is coming. And you have fewer men.
 
 ## Short: hammer | Fifty rows deep | Why Epaminondas Stacked His Army Fifty Men Deep
 [battle stand]
-The most feared army in Greece is marching at you. So why stand fifty men deep? {FIFTY MEN DEEP} These are the Spartans, and you have fewer men.
-{ONE THIN LINE} Greek armies stand in one long, even wall. About twelve men deep.
+The Spartans are marching at you, and you have fewer men. So why stand fifty men deep? {TWELVE MEN DEEP} The Spartans stand in a long wall, about twelve men deep.
 [hero epaminondas stand]
 {BREAK THE RULES} This is Epaminondas. He breaks the rules. He stacks his left side fifty men deep, like a giant hammer, right across from the Spartan king.
-{HOLD THE REST BACK} And the rest of his army? He tells them to walk slow and stay out of the fight.
+{HOLD THE REST BACK} And the rest of his army? He tells them to step back slowly, and stay out of the fight.
 [battle cavalry]
-{THE HAMMER HITS} First, his riders smash the Spartan horses back into their own men.
+{HORSES FIRST} First, his riders smash the Spartan horses back into their own men.
 [battle hammer]
-Then that giant hammer slams into the Spartan king.
+{THE HAMMER HITS} Then the giant hammer slams into the king's men. {THE KING FALLS} And King Cleombrotus falls.
 [battle win]
-{THE KING FALLS} The king falls. The Spartans run.
-{WHY FIFTY DEEP?} So why stack fifty rows deep on one side? Because you do not need to beat the whole army. You just have to break its strongest part.
+{THE SPARTANS RUN} The Spartans run. So why stand fifty deep on one side? Epaminondas did not have to beat the whole army. He just had to break its strongest part.

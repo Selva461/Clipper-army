@@ -1,5 +1,6 @@
 // Facts: Polybius, Histories 3.71-74; Livy, Ab Urbe Condita 21.54-56.
-// Polybius gives about 40,000 men on each side, so the story never says that the Roman army was bigger. The picture has rain, so the voice says cold and not snow.
+// Polybius gives Rome about 36,000 on foot and 4,000 riders (3.72.11-13), and Hannibal about 28,000 on foot and 10,000 riders (3.72.7-8), so the story never says that the Roman army was much bigger.
+// The middle was an even fight until Mago came (3.73.8). About 10,000 Romans broke out; most of the others died by the river (3.74.6-7). The picture has rain, so the voice says cold and not snow.
 title: How One Breakfast Destroyed a Roman Army
 opening: The freezing river trap
 about: Trebia, Northern Italy, 218 BC. Hannibal faces a tough Roman army in freezing cold, and uses hunger, ice, and a hidden ambush to break them.
@@ -29,7 +30,7 @@ hero: Mago | mago | Hannibal's brother in hiding | helmet=thracian helmetColor=#
 
 phase dawn storm: ro_m+ro_l+ro_r back 60; ca_m back 40; ca_c forward 340; mago gone
 phase river storm: ro_m+ro_l+ro_r forward 160; ca_c home; ro_m falls 85
-phase clash haze: ro_m meets ca_m; ro_l meets ca_c; ca_m back 40
+phase clash haze: ro_m meets ca_m; ro_l meets ca_c
 phase ambush haze: mago enters; mago behind ro_m; ro_l flees; ro_r flees
 phase win dusk: ro_m falls 40; ro_m flees
 
@@ -42,14 +43,14 @@ A tough Roman army marches out in the freezing cold. It wants a fight.
 How can one breakfast beat a Roman army? If you are Hannibal, a tough Roman army is right across the river.
 {WAKE THEM UP EARLY} So at dawn, you send fast riders to wake them up. Before breakfast.
 [hero sempronius dawn]
-{SENT OUT HUNGRY} The angry Roman general rushes his men out without eating.
+{SENT OUT HUNGRY} The Roman general wants a fight. He rushes his men out without eating.
 [battle river]
 {THROUGH THE ICY RIVER} But to reach you, they have to wade chest-deep through an icy river.
 [hero hannibal river]
 {WARM AND FED} So they climb out wet, and shaking like leaves. But your men sat by the fire. They are warm, and full of food.
 [battle clash]
-{STILL TOO STRONG} But Roman soldiers are tough. Their middle still pushes you back.
+{NOBODY GIVES WAY} But Roman soldiers are tough. In the middle, nobody gives way.
 [battle ambush]
-{FROM BEHIND} So your brother Mago springs out of the bushes behind them with two thousand hidden men.
+{FROM BEHIND} So your brother Mago springs out of the bushes behind them, with two thousand hidden men.
 [battle win]
-{NO WAY BACK} Most of the Romans never get home. So eat your breakfast.
+{NO WAY BACK} Ten thousand Romans fight their way out. Most of the others die by the river. So let your men eat breakfast.
