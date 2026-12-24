@@ -38,8 +38,8 @@ hero: Thorismund | vr | His son | helmet=none crown=laurel armor=scale armorColo
 
 phase dawn dawn: hu back 40; ol back 40; og back 40; al back 40; ro back 40; vg back 40; vr back 40
 phase hill day: vr right 60; vr forward 230 260x50; og forward 30; ro forward 60; ol forward 20
-phase clash day: hu meets al; ol meets ro; og meets vg; vr home; hu falls 88; al falls 80; vg falls 85; og falls 85
-phase king haze: vg forward 60; og back 70; og falls 60; al falls 65; al back 40; hu falls 75; vr behind og 260x50
+phase clash day: theodoric falls; hu meets al; ol meets ro; og meets vg; vr home; hu falls 88; al falls 80; vg falls 85; og falls 85
+phase king haze: vg forward 60; og back 70; og falls 60; al falls 65; al back 40; hu falls 75; hu back 190 on runs; vr behind og 260x50
 phase dusk dusk: og flees; vg right-of hu 90x220; hu falls 60; ro forward 30; ol flees; vr back 40
 phase retreat dusk: ol+og gone; hu home; hu becomes 340x70; hu back 110; hu falls 45; al home; ro home; vg home; vr home; vr gone
 phase wagons dusk: ro forward 70; vg forward 70; al forward 50
@@ -56,9 +56,9 @@ phase letgo day from morning: vg back 230; ro back 40
 [battle hill]
 {EVERYBODY IS AFRAID OF HIM} Purple is Attila the Hun. All of Europe is afraid of him. Red is Rome, and Rome cannot stop him alone.
 [battle clash]
-{TWO OLD ENEMIES} So Rome asks an old enemy for help. The Goths, in green. And together, they hold him.
+{TWO OLD ENEMIES} So Rome asks an old enemy for help. The Goths, in green. And together, they hold him. But then the old king of the Goths falls.
 [battle king]
-{ATTILA RUNS} The old king of the Goths falls. But his men ride on, straight at Attila. And Attila runs.
+{ATTILA RUNS} His men do not stop. They ride on, straight at Attila. And Attila runs.
 [battle wagons]
 {^LOCKED INSIDE} He hides behind a ring of wagons, like a hedgehog. They say he made a big fire, to jump in. Nobody was going to catch him alive.
 [hero aetius morning]

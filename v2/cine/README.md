@@ -51,6 +51,8 @@ that names the wrong line if there is a mistake.
   `lake: 880` makes everything south of that line water. `ridge: 400 660 8` puts the north army on a hill: top edge, foot, height in metres. Add ` in phase, phase` to show one only then.
 - **What happens:** `phase name mood: order; order`. Moods: dawn, day, haze, dusk, storm (grey, with rain), mist (you see about 100 metres), night (moonlight), thunder (rain at night). Orders: `a meets b`, `a behind b`, `a left-of b`, `a right-of b`,
   `a forward 90`, `a back 90`, `a left 90`, `a right 90`, `a enters`, `a flees`, `a falls 40` (40 of 100 stay), `a gone` (not there in this phase), `a home`, `a becomes 300x60`.
+  `theodoric falls`: a main character is thrown down when the voice says falls, fell, dies, died or is killed, and is not there in later phases.
+  `a back 190 on runs`: the unit waits until the voice says that word in the scene, then goes at full speed (`on almost|runs`: whichever comes first).
   `a+b` moves both. Each phase starts where the last one ended, or `phase x day from y`.
 - **Story:** `# Chapter | hook | Short title | Question?` starts a chapter; the first is the opening. Every chapter with a hook becomes a Short (15 to 180 s).
   The voice opens the Short (not the long film) with the question: something odd that somebody famous did, in words a child knows. After it, one sentence can say

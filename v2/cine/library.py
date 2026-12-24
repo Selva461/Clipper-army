@@ -175,6 +175,7 @@ def build(name, text):
     head, units, heroes, looks, phases, places, labels, alias, teams, props = {}, {}, {}, {}, {}, {}, {}, {}, {}, {}
     start, state, north, scenes, segments, chapters = {}, None, set(), {}, [], []
     color = lambda k: TEAM[teams["north" if k in north else "south"][1]]
+    last = None
     lines, story = text.splitlines(), next((i for i, l in enumerate(text.splitlines()) if l.startswith("# ")), None)
     if story is None:
         raise Mistake("no story: start it with a '# ' line")
@@ -243,9 +244,14 @@ def build(name, text):
                 if src not in phases:
                     raise Mistake(f"no phase {src!r} above {line!r}")
                 state = dict(phases[src][1])
-            a, b, routs = dict(state), dict(state), {}
+            a, b, routs, waits, down = dict(state), dict(state), {}, {}, []
+            lost = set(scenes.get(hints[hints.index("from") + 1] if "from" in hints else last, {}).get("lost", ()))
             for order in filter(None, (o.strip() for o in rest.split(";"))):
                 who, _, words = order.partition(" ")
+                words, _, cue = words.partition(" on ")             # `hu back 200 on runs`: not before the voice says that word, and then at full speed; `on almost|runs` takes the word that comes first
+                if words == "falls" and f"_{who}" in heroes:        # `theodoric falls`: a main character is thrown down, and is not there afterwards
+                    down.append(f"_{who}")
+                    continue
                 for k in who.split("+"):
                     if words.split()[:1] == ["enters"]:
                         a[k] = (*a[k][:4], 0)
@@ -253,11 +259,14 @@ def build(name, text):
                         a[k] = b[k] = (*b[k][:4], 0)
                         continue
                     b[k], flees = _move(b, start, k, words, north, line)
+                    if cue:
+                        waits[k] = cue.strip()
                     if flees:
                         routs[k] = "rout"
             arrows = [([a[k][:2], b[k][:2]], .05, .65, tuple(int(color(k)[i:i + 2], 16) for i in (1, 3, 5))) for k in a if a[k][4] and b[k][4] and abs(a[k][0] - b[k][0]) + abs(a[k][1] - b[k][1]) > 150]
             phases[p], state = (a, b, arrows, []), b
-            scenes[p] = dict(mood=next((h for h in hints if h in MOODS), "day"), **({"exit": routs} if routs else {}))
+            scenes[p] = dict(mood=next((h for h in hints if h in MOODS), "day"), **({"exit": routs} if routs else {}), **({"on": waits} if waits else {}), **({"down": down} if down else {}), **({"lost": sorted(lost | set(down))} if lost or down else {}))
+            last = p
         else:
             head[key] = f"{head[key]}\n{rest}" if key in head else rest
     for need in ("title", "opening", "about", "source", "tags", "thumb", "thumb scene"):
@@ -345,6 +354,11 @@ def build(name, text):
     for vis_, text_ in [*segments, *(whole or []), *(s for *_, story_ in own.values() for s in story_)]:
         if "{*" in text_ and (vis_[0] != "battle" or not any((k, vis_[1]) in seen for k in ("wall", "stakes"))):
             raise Mistake(f"{{*WORDS}} show a wall or stakes from near, and none stand in {vis_[-1]!r}: {text_[:60]!r}")
+    for p in order:
+        told = " ".join(t for v, t in [*segments, *(whole or []), *(s for *_, story_ in own.values() for s in story_)] if v == ("battle", p))
+        for cue in (w for words in scenes[p].get("on", {}).values() for w in words.split("|")):
+            if not re.search(rf"\b{re.escape(cue)}\b", told, re.I):
+                raise Mistake(f"phase {p!r} waits for the word {cue!r}, and nobody says it there")
     empty = [n for n, (*_, story_) in own.items() if not story_]
     if empty:
         raise Mistake(f"a Short without scenes: {', '.join(empty)}")

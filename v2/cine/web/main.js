@@ -63,7 +63,7 @@ async function poster(seg) {
   const shown = [], only = keep => { for (const o of [...battle.group.children, world.dome]) if (o.visible && !keep.has(o)) { shown.push(o); o.visible = false; } };
   world.fade = 1; world.vig = 0;
   await enter({ ...seg, kind: 'hero', hero: seg.poster.hero, cues: [[0, seg.dur, '']] }); world.setMood({ ...MOODS.day, az: battle.hero.f > 0 ? 332 : 152, el: 30 });
-  battle.hero.shots = [{ t0: 0, t1: seg.dur, type: 'poster', dirn: 1 }]; battle.shoot(t, seg.dur); battle.update(1, 5.25, seg.dur, cam); battle.crowds[`${seg.poster.hero} portrait`].pose.set(1.7, 0, 0, 0);     // a moment with the eyes wide open, and the mouth too
+  battle.hero.shots = [{ t0: 0, t1: seg.dur, type: 'poster', dirn: 1 }]; battle.shoot(t, seg.dur); battle.update(1, 5.25, seg.dur, cam); battle.crowds[`${seg.poster.hero} portrait`].pose.set(1.7, 0, 0, 0); battle.crowds[`${seg.poster.hero} portrait`].feel.set(0, 0, 0);     // a moment with the eyes wide open, and the mouth too
   only(new Set(battle.crowds[`${seg.poster.hero} portrait`].levels.map(l => l.mesh))); world.aperture = 0; world.fogOn = 0;
   world.expose(1, true); world.stencil(); c.drawImage(world.renderer.domElement, 0, 0); c.globalCompositeOperation = 'destination-in'; // everything that is not the person turns transparent
   const mask = c.getImageData(0, 0, W, H); world.present(); c.globalCompositeOperation = 'copy'; c.drawImage(world.renderer.domElement, 0, 0); const face = c.getImageData(0, 0, W, H); for (let i = 0; i < face.data.length; i += 4) face.data[i + 3] = mask.data[i]; c.putImageData(face, 0, 0);

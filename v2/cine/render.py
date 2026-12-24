@@ -95,10 +95,15 @@ def battle_job(ep_name, battle):
         for key, who in characters.items():
             if "leads" in who:
                 a[key], b[key] = (out_front(s, who["leads"], who["leads"] in cast["north"], cast["north"]) for s in (a, b))
+        gone = set(hint.get("lost", ())) - set(hint.get("down", ()))      # main characters who fell in an earlier phase
+        if "on" in hint:                                             # a commander rides off with his men
+            hint = {**hint, "on": {**hint["on"], **{k: hint["on"][who["leads"]] for k, who in characters.items() if who.get("leads") in hint["on"]}}}
         for s in (a, b):
             for key in [k for k in s if k in battle_only]:
                 del s[key]
-        phases[name] = dict(a=a, b=b, arrows=arrows, history=order[:upto], **{k: hint[k] for k in ("exit", "flows", "paths", "secret", "lanes", "through") if k in hint})
+            for key in gone:
+                s[key] = (*s[key][:4], 0)
+        phases[name] = dict(a=a, b=b, arrows=arrows, history=order[:upto], **{k: hint[k] for k in ("exit", "flows", "paths", "secret", "lanes", "through", "on", "down") if k in hint})
     colors = dict(battle["colors"])
     labels = {k: v for k, v in {**battle["labels"], **cast.get("labels", {})}.items() if v}
     units = {**cast["units"], **{k: who["look"] for k, who in characters.items()}}
@@ -350,7 +355,8 @@ def encoder(out, nvenc):
 # already drawn by the older one stay good. (new print, old print, the new things)
 # A change that alters how every man looks or where the camera stands, like the 23 Dec acting and phone cutting, gets no line here: its films are drawn again.
 BETTER = {"redraw"}       # no battle has this, so nothing finished is drawn again: 24 Dec, turning on a curve, a heavier gallop, men out of step
-SAME_PICTURE = [("296507394af6765890a3d5ab4ef42991a31c97b5", "df64d4fe57268ade2f7bdf1bd6ac58daee0942a4", {"stream"}),
+SAME_PICTURE = [("2dcab6f6fe20453d6ce38e3d8abd27384047aabe", "296507394af6765890a3d5ab4ef42991a31c97b5", BETTER),       # 24 Dec: main characters move while they stand, faces, heavier falls
+                ("296507394af6765890a3d5ab4ef42991a31c97b5", "df64d4fe57268ade2f7bdf1bd6ac58daee0942a4", {"stream"}),
                 ("df64d4fe57268ade2f7bdf1bd6ac58daee0942a4", "9f48d0a1b3ec7d13072f2b7f6be33d0234e7547e", {"cover"}),       # only covers changed, and no scene has one
                 ("9f48d0a1b3ec7d13072f2b7f6be33d0234e7547e", "f3c4cabfd3af80e86a70c46b92adc7db273de861", BETTER),
                 ("f3c4cabfd3af80e86a70c46b92adc7db273de861", "bb21e408fd21352ed778377723496185c3130772", {"near", "forest"}),

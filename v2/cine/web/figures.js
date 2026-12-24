@@ -5,7 +5,7 @@ import * as THREE from 'three';
 // ---------------------------------------------------------------- bones (one id per vertex)
 const B = { BODY: 0, HEAD: 1, THIGH_L: 2, THIGH_R: 3, SHIN_L: 4, SHIN_R: 5, ARM_L: 6, ARM_R: 7, CLOTH: 8,
   // mounts
-  M_BODY: 9, M_HEAD: 10, FL: 11, FR: 12, BL: 13, BR: 14, FL2: 15, FR2: 16, BL2: 17, BR2: 18, TAIL: 19, TRUNK: 20, EARS: 21, FLAG: 22, EYE: 23, MOUTH: 24 };
+  M_BODY: 9, M_HEAD: 10, FL: 11, FR: 12, BL: 13, BR: 14, FL2: 15, FR2: 16, BL2: 17, BR2: 18, TAIL: 19, TRUNK: 20, EARS: 21, FLAG: 22, EYE: 23, MOUTH: 24, BROW: 25 };
 
 const m4 = new THREE.Matrix4(), q4 = new THREE.Quaternion(), e3 = new THREE.Euler();
 
@@ -123,7 +123,7 @@ function human(b, k, l, { dy = 0, mounted = false, z0 = 0 } = {}) {
   b.add(cyl(0.06, 0.07, 0.12, l), skin, body, { at: o(0, 1.5, 0) });
   // characters, not mannequins: the head is a size and a half, with eyes you can read from across a field
   const H = B.HEAD, hy = 1.66, G = l === 2 ? 1.45 : 1.62, neck = 1.5 + dy, plain = b;
-  b = { add(geo, color, bone, t = {}) { if (bone !== H && bone !== B.EYE && bone !== B.MOUTH) return plain.add(geo, color, bone, t); const [x, y, z] = t.at, r = t.scale || [1, 1, 1]; return plain.add(geo, color, bone, { ...t, at: [x * G, neck + (y - neck) * G, z0 + (z - z0) * G], scale: r.map(v => v * G) }); } };
+  b = { add(geo, color, bone, t = {}) { if (bone !== H && bone !== B.EYE && bone !== B.MOUTH && bone !== B.BROW) return plain.add(geo, color, bone, t); const [x, y, z] = t.at, r = t.scale || [1, 1, 1]; return plain.add(geo, color, bone, { ...t, at: [x * G, neck + (y - neck) * G, z0 + (z - z0) * G], scale: r.map(v => v * G) }); } };
   b.add(sph(0.118, l), skin, H, { at: o(0, hy, 0.005), scale: [1.0, 1.06, 1], tint: SK });
   if (mid) {
     for (const s of [1, -1]) {
@@ -136,7 +136,7 @@ function human(b, k, l, { dy = 0, mounted = false, z0 = 0 } = {}) {
       b.add(sph(0.031, 1), '#fbf6ea', B.EYE, { at: o(0.044 * s, hy + 0.008, 0.099), scale: [0.95, 1.2, 0.55], rough: 0.3 });
       b.add(sph(0.0165, 1), '#1a1210', B.EYE, { at: o(0.040 * s, hy + 0.004, 0.1155), scale: [1, 1.25, 0.5], rough: 0.2 });
       const brow = k.beard || k.hair || '#3a2616';
-      b.add(box(0.062, 0.017, 0.02), brow, H, { at: o(0.045 * s, hy + 0.052, 0.112), rot: [0.1, 0.3 * s, 0.30 * s], opt: pick(3) });
+      b.add(box(0.062, 0.017, 0.02), brow, star ? B.BROW : H, { at: o(0.045 * s, hy + 0.052, 0.112), rot: [0.1, 0.3 * s, 0.30 * s], opt: pick(3) });
       if (!star) b.add(box(0.058, 0.014, 0.02), brow, H, { at: o(0.045 * s, hy + 0.062, 0.110), rot: [0.1, 0.3 * s, -0.24 * s], opt: 4 });
       if (cl) b.add(sph(0.0055, 1), '#ffffff', B.EYE, { at: o(0.040 * s + 0.006, hy + 0.013, 0.123), rough: 0.2 });
       if (cl) b.add(sph(0.026, 1), skin, H, { tint: SK, at: o(0.116 * s, hy, 0), scale: [0.5, 1.1, 0.8] });
@@ -393,6 +393,7 @@ const ANIM = /* glsl */`
 attribute vec4 iPos; attribute vec4 iAct; attribute vec4 iVar; attribute float aBone; attribute vec3 aMat;
 uniform float uTime, uHip, uKnee, uSh, uNeck, uKind, uWind, uZ0, uMz;
 uniform float uCheer;                       // shouting and shaking weapons, each man in his own time
+uniform vec3 uFeel;                         // main characters only: brows (0 stern, -1 sad), brows lifted, and how much they move while they stand
 uniform vec4 uPose;                         // acting, close-ups only: speaking, weapon arm, open hand, nod (each about 0..1)
 varying vec3 vMat; varying float vRand; varying float vShift; varying vec3 vP0;
 void rx(inout vec3 p, inout vec3 n, float py, float pz, float a){ float c=cos(a), s=sin(a);
@@ -421,7 +422,8 @@ void animate(inout vec3 p, inout vec3 n){
     }
   }
   // faces: everybody blinks, and whoever is being quoted speaks
-  bool head = is(1.)||is(23.)||is(24.);
+  bool head = is(1.)||is(23.)||is(24.)||is(25.);
+  if(is(25.)){ float s=p.x>0.?1.:-1., cx=.073*s, cy=uNeck+.343, a=uFeel.x*.62*s, c=cos(a), q=sin(a); p.xy-=vec2(cx,cy); p.xy=vec2(c*p.x-q*p.y,q*p.x+c*p.y)+vec2(cx,cy+.035*uFeel.y); }
   if(is(23.)){ float c=abs(fract(uTime*.29+r*7.)-.5)/.29; p.y=mix(p.y, uNeck+.252, .9*(1.-smoothstep(.04,.11,c))); }
   if(is(24.)){ float m=uNeck+.139, o=uPose.x*(.3+.7*abs(sin(uTime*10.)*sin(uTime*6.1+1.))); p.y=m+(p.y-m)*(.2+1.1*o); }
   // arms and weapons
@@ -430,10 +432,14 @@ void animate(inout vec3 p, inout vec3 n){
     if(is(7.)){ rx(p,n,uSh-.3,.3+uZ0, low*1.45 + strike*.25); rx(p,n,uSh,uZ0, .22*w*sin(ph)*(1.-low) - strike*.75 + ft*.18*sin(tt*.5) - .55*uPose.y - cheer*.8); p.y += cheer*.1; p.z += strike*.28; }
     if(is(6.)){ rx(p,n,uSh,uZ0, -.12*w*sin(ph) - ft*.12*sin(tt*.7+1.) - .5*uPose.z - cheer*.35); ry(p,n,.2,uZ0, .6*uPose.z); }
     if(head){ rx(p,n,uNeck,uZ0, .2*uPose.w); ry(p,n,0.,uZ0, (.25*sin(uTime*.6+r*30.)*(1.-w) + .12*ft*sin(tt)) ); }
-    if(is(8.)){ float d=clamp((uSh+.06-p.y)/1.05,0.,1.); p.z -= d*(.12+.34*w+.25*run) + d*.07*sin(uTime*5.+d*5.+r*20.); p.x += d*.04*sin(uTime*3.3+r*9.); }
+    if(is(8.)){ float d=clamp((uSh+.06-p.y)/1.05,0.,1.); p.z -= d*(.12+.34*w+.25*run) + d*.07*sin(uTime*5.+d*5.+r*20.); p.x += d*.04*sin(uTime*3.3+r*9.); if(uKind>.5){ p.z -= d*.42; p.y += d*d*.34; } }     // a rider's cloak lies over the back of the horse
     if(is(22.)){ float d=clamp((3.45-p.y)/1.15,0.,1.); p.z -= d*(.18+.3*w)+d*.13*sin(uTime*4.2+d*4.+p.x*3.+r*9.); n.z += .5*cos(uTime*4.2+d*4.+p.x*3.); }
     if(uKind<.5){ ry(p,n,0.,0., .09*w*sin(ph) + ft*.2*sin(tt)); rx(p,n,.9,0., (.05*w+.16*run) + ft*.12); rz(p,n,.9, .035*(1.-w)*(1.-ft)*sin(uTime*(.7+r*.5)+r*30.)); }     // nobody stands like a statue
+    if(uFeel.z>0.){ float k=uFeel.z*(1.-w), up=clamp((p.y-uSh+.5)/.5,0.,1.); ry(p,n,0.,uZ0, up*k*(.13*sin(uTime*.9)+.1*(uPose.y-uPose.z))); rx(p,n,uSh-.5,uZ0, k*(.05*sin(uTime*.7+1.)+.13*max(uPose.y,uPose.z))); p.z += k*up*.012*sin(uTime*1.9); }
   }
+  // a main character who stands: weight on one leg, then on the other, with the feet where they are
+  if(uKind<.5 && uFeel.z>0.){ float k=uFeel.z*(1.-w), s=sin(uTime*.8), h=clamp(p.y/.9,0.,1.); if(is(3.)||is(5.)) { rx(p,n,uHip,0.,-.2*k); if(is(5.)) rx(p,n,uKnee,0.,.26*k); } p.x += k*.05*s*h; p.y -= k*.012*s*s*h; }
+  if(uKind<.5) p.z += strike*.2;     // whoever strikes steps into it
   // mounts
   if(uKind>.5){
     float big = uKind>1.5&&uKind<2.5 ? 1. : 0.;
@@ -443,19 +449,26 @@ void animate(inout vec3 p, inout vec3 n){
     float a=-1., kk=0.; float zz=big>.5?.72:.45+uMz, zb=big>.5?-.98:-.6+uMz;
     if(is(11.)||is(15.)){a=pf;} if(is(12.)||is(16.)){a=pf+o1;} if(is(13.)||is(17.)){a=pf+o2;zz=zb;} if(is(14.)||is(18.)){a=pf+o3;zz=zb;}
     if(aBone>10.5&&aBone<18.5){ kk=K*max(0.,cos(a+.3)); if(aBone>14.5) rx(p,n,uKnee,zz, zz<uMz? kk*.9 : kk); rx(p,n,uHip,zz,-A*sin(a)); }
+    if((is(11.)||is(15.)) && big<.5){ float k=uFeel.z*(1.-w)*pow(max(0.,sin(uTime*.9+r*9.)),6.)*(.6+.4*sin(uTime*9.)); if(is(15.)) rx(p,n,uKnee,zz,1.1*k); rx(p,n,uHip,zz,-.7*k); }     // an impatient horse paws the ground
     if(is(19.)) { ry(p,n,0.,-1.+uMz, .35*sin(uTime*2.3+r*9.)); rx(p,n,1.4,-.9+uMz, .55*gal+.1*w); }
     if(is(20.)){ float d=clamp((2.35-p.y)/1.75,0.,1.); float up=ft; rx(p,n,2.3,1.86, -d*(.35+.25*sin(uTime*1.1+r*8.)) - up*d*1.5); p.x += d*d*.35*sin(uTime*1.4+r*7.); }
     if(is(21.)) ry(p,n,0.,1.1, sign(p.x)*(.3*sin(uTime*2.+r*6.)+.25*run));
     float rock = mix(.03*w+.115*gal, .03*w, big)*sin(ph+.6);
-    if(is(10.)||is(20.)||is(21.)) rx(p,n,1.5,.6+uMz, (.09*w+.08*gal)*sin(ph+1.)+.05*sin(uTime*.9+r*12.)*(1.-w) - ft*.12*big);
+    if(is(10.)||is(20.)||is(21.)) rx(p,n,1.5,.6+uMz, (.09*w+.08*gal)*sin(ph+1.)+.05*sin(uTime*.9+r*12.)*(1.-w) - ft*.12*big + uFeel.z*(1.-w)*.22*pow(max(0.,sin(uTime*1.1+r*5.)),8.)*sin(uTime*11.));
     if(!(aBone>10.5&&aBone<18.5)) { rx(p,n,1.2,0.,rock); p.y += .02*w*abs(sin(ph*.5+.3)) + gal*(.17*pow(.5+.5*sin(ph+2.1),1.4)-.05);
       if(rider||head||is(22.)) rx(p,n,uSh-.5,uZ0, .13*gal-.07*gal*sin(ph+.6)); }     // a gallop: one long float, one heavy landing, and the rider leans into it
   } else p.y += (.03+.02*fract(r*31.7))*w*abs(cos(ph)) + breathe;
   if(aMat.y>1.05 && !has((aMat.y-1.)*10., r)) p=vec3(0.,uNeck,0.);     // this man has no beard, or no plume
   // casualties: topple about the feet, then settle
   float f=iAct.w;
-  if(f>0.){ float e=f*f*(3.-2.*f); float side=r>.5?1.:-1.;
-    if(uKind<.5){ rx(p,n,0.,0., (r>.3?-1.:1.)*e*1.5); p.y=max(p.y,-.02)*mix(1.,.8,e)+.07*e; }
+  if(f>1.){ // a main character is thrown from the saddle: the animal rears, he slides off and hits the ground, and it stays beside him
+    float e=f-1., up=sin(3.1416*clamp(e/.75,0.,1.)), g=clamp((e-.16)/.42,0.,1.), hit=e>.58 ? .07*abs(sin((e-.58)*15.))*(1.-smoothstep(.58,.95,e)) : 0.;
+    if(uKind<.5) { rx(p,n,0.,0.,-g*g*1.5); p.y=max(p.y,.0)*mix(1.,.8,g)+hit+.07*g; }
+    else if(aBone>8.5 && !is(22.) && !head){ if(is(11.)||is(12.)||is(15.)||is(16.)) rx(p,n,uHip,.45+uMz,-.9*up); if(uKind<1.5) rx(p,n,.1,-.6+uMz,-.5*up); }
+    else { float seat=uSh-.55, to=uPose.x<0. ? -1. : 1.; if(uKind<1.5) rx(p,n,.1,-.6+uMz,-.5*up*(1.-g)); rz(p,n,seat, -1.62*g*to); p.y += (.24-seat)*g*g + hit; p.x += 1.25*g*to;     // on the side where the camera is
+      if(is(6.)||is(7.)) p.z += .1*g; if(is(8.)) p.y=max(p.y,.03); }
+  } else if(f>0.){ float e=f<.74 ? pow(f/.74,2.1) : 1.-.05*sin((f-.74)/.26*3.1416); float side=r>.5?1.:-1., b=sin(3.1416*min(f*1.15,1.));     // the knees go first, then the weight takes him down, and he bounces once
+    if(uKind<.5){ if(is(4.)||is(5.)) rx(p,n,uKnee,0.,.9*b); if(is(2.)||is(3.)||is(4.)||is(5.)) rx(p,n,uHip,0.,-.55*b); if(is(6.)||is(7.)) rx(p,n,uSh,0.,-1.3*b); p.y-=.13*b; rx(p,n,0.,0., (r>.3?-1.:1.)*e*1.5); p.y=max(p.y,-.02)*mix(1.,.8,e)+.07*e; }
     else { rz(p,n,0., side*e*1.5); p.y=max(p.y+e*.12,.0); } }
   p *= iVar.z;
   float c=cos(iPos.w), s=sin(iPos.w);
@@ -464,9 +477,9 @@ void animate(inout vec3 p, inout vec3 n){
   vMat=aMat; vP0=position; vRand=r; vShift=iVar.y;
 }`;
 
-export function crowdMaterial(kind, shared, tag, coats, envIntensity = 1, pose = new THREE.Vector4(), cheer = { value: 0 }) {
+export function crowdMaterial(kind, shared, tag, coats, envIntensity = 1, pose = new THREE.Vector4(), cheer = { value: 0 }, feel = new THREE.Vector3()) {
   const pv = PIVOTS[kind || 'foot'];
-  const uniforms = { uTime: shared.uTime, uHip: { value: pv.hip }, uKnee: { value: pv.knee }, uSh: { value: pv.sh }, uNeck: { value: pv.neck }, uKind: { value: pv.kind }, uWind: { value: 1 }, uZ0: { value: pv.z0 }, uMz: { value: pv.mz }, uPose: { value: pose }, uCheer: cheer, uTac: shared.uTac, uTag: { value: new THREE.Color(tag) } };
+  const uniforms = { uTime: shared.uTime, uHip: { value: pv.hip }, uKnee: { value: pv.knee }, uSh: { value: pv.sh }, uNeck: { value: pv.neck }, uKind: { value: pv.kind }, uWind: { value: 1 }, uZ0: { value: pv.z0 }, uMz: { value: pv.mz }, uPose: { value: pose }, uFeel: { value: feel }, uCheer: cheer, uTac: shared.uTac, uTag: { value: new THREE.Color(tag) } };
   const mat = new THREE.MeshStandardMaterial({ vertexColors: true, side: THREE.FrontSide, envMapIntensity: envIntensity });
   mat.onBeforeCompile = s => {
     Object.assign(s.uniforms, uniforms);
@@ -505,8 +518,8 @@ export function crowdMaterial(kind, shared, tag, coats, envIntensity = 1, pose =
 // One look drawn at three levels of detail. fill() takes the visible figures sorted into levels by the caller.
 export class Crowd {
   constructor(scene, look, max, shared) {
-    this.pose = new THREE.Vector4(); this.cheer = { value: 0 };
-    const { mat, depth } = crowdMaterial(look.mount, shared, look.tag || look.tunic, look.mount === 'horse' && !look.oneCoat, 1, this.pose, this.cheer);
+    this.pose = new THREE.Vector4(); this.cheer = { value: 0 }; this.feel = new THREE.Vector3();
+    const { mat, depth } = crowdMaterial(look.mount, shared, look.tag || look.tunic, look.mount === 'horse' && !look.oneCoat, 1, this.pose, this.cheer, this.feel);
     this.levels = [0, 1, 2].map(l => {
       const g = figure(look, l), cap = l === 0 ? Math.min(max, 160) : max;
       for (const [name] of [['iPos'], ['iAct'], ['iVar']]) g.setAttribute(name, new THREE.InstancedBufferAttribute(new Float32Array(cap * 4), 4).setUsage(THREE.DynamicDrawUsage));

@@ -236,7 +236,7 @@ def test_every_short_opens_with_its_own_question(name):
 def test_a_hill_camels_and_steel_horses_spare_every_battle_without_them(monkeypatch, tmp_path):
     new, before = render.engine_print(), "5b769e720fc1737c744a31282250ea896a051002"
     assert render.SAME_PICTURE[0][0] == new
-    turban, afoot, lake, hill = (before for _, before, _ in render.SAME_PICTURE[3:7])                              # the engine that first had hills and camels, before the lake
+    turban, afoot, lake, hill = (before for _, before, _ in render.SAME_PICTURE[4:8])                              # the engine that first had hills and camels, before the lake
     monkeypatch.setattr(render, "Farm", lambda *a: pytest.fail("drew a finished scene again"))
     for battle, engine in [({"props": {}}, before), ({"looks": {"a": {"mount": "horse"}}}, before), ({"ridge": [400, 660, 8]}, hill), ({"lake": 880}, lake), ({"looks": {"a": {"afoot": True}}}, afoot), ({"looks": {"a": {"helmet": "turban"}}}, turban), ({"looks": {"a": {"camel": True}}}, hill)]:
         job = dict(battle=battle, scenes=[dict(index=0, dur=1)])
@@ -266,6 +266,22 @@ def test_a_main_character_can_fight_on_foot():
     text = (library.BATTLES / "munda.txt").read_text(encoding="utf-8")
     with pytest.raises(library.Mistake, match="only 'on foot'"):
         library.build("x", text.replace("| on foot", "| on skis", 1))
+
+
+def test_a_king_falls_once_and_riders_flee_when_the_voice_says_so(tmp_path):
+    phases = render.battle_job("attila", ep("attila").BATTLE)["phases"]
+    assert phases["clash"]["down"] == ["_theodoric"] and phases["clash"]["b"]["_theodoric"][4] > .1
+    assert all(phases[p]["a"]["_theodoric"][4] == phases[p]["b"]["_theodoric"][4] == 0 for p in ("king", "dusk", "wagons"))
+    assert phases["king"]["on"] == {"hu": "runs", "_attila": "runs"}
+    job = render.make_job("attila", size=(1080, 1920), short="attila_part0")
+    shots = shot_lists(tmp_path, [job])[0]
+    for phase, who, word in (("clash", "_theodoric", "falls"), ("king", "_attila", "runs")):          # the picture is on him while it happens
+        k = next(i for i, s in enumerate(job["scenes"]) if s.get("phase") == phase)
+        a, b, _ = next(c for c in job["scenes"][k]["cues"] if word in c[2])
+        assert next(s for s in shots[k] if s["t1"] > (a + b) / 2)["key"] == who
+    text = (library.BATTLES / "attila.txt").read_text(encoding="utf-8")
+    with pytest.raises(library.Mistake, match="waits for the word"):
+        library.build("x", text.replace("on runs", "on dances"))
 
 
 def test_men_who_are_not_there_yet_leave_no_bodies_behind():
