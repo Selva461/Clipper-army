@@ -21,4 +21,7 @@ Commands, from `C:\clipper-army\v2`: `python -m checker check <folder>`, `measur
    Go on only if the good ones pass and the bad ones fail for the right reason.
 3. Apply `factory.patch`, run `python -m pytest -q tests`. From then on every unposted video is checked.
 
-State on 24 Dec: step 1 to 3 not done yet, the laptop is off. No Gemini or Whisper answer has been tried for real.
+State on 24 Dec, 14:40 UTC: step 1 done for an earlier version, so compare the files first. Step 2 half done: on ten real videos,
+without scores, five of six known-bad ones were stopped, and the two best had no serious faults. Pharsalus was missed; the longer second
+look for voice faults is meant to fix that and is not tried yet. Scores are missing, because Gemini's free daily limit was used up.
+Step 3 not done: nothing is connected to posting.
