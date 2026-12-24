@@ -31,7 +31,7 @@ Views below were read from the platforms on 23 Dec. Lines marked MODELLED are ou
 
 | Channel | Posts | Goal | Stop rule |
 |---|---|---|---|
-| **Emperors at War** | One wide whole-battle video a day when one is ready (3-5 min first, the 8-13 min film 3+ days later), 2 Shorts and 6 Reels a day | 1,000 subscribers + 4,000 hours by 31 Jan 2027; if missed, 8,000 hours in 2027 | 5 wide videos with under 100 views each after 72 hours: change title, thumbnail and opening before changing the subject |
+| **Emperors at War** | One wide whole-battle video a day when one is ready (3-5 min first, the 8-13 min film 3+ days later), 2 Shorts and 6 Reels a day | 1,000 subscribers + 4,000 hours by 31 Jan 2027; if missed, 8,000 hours in 2027 | After 72 hours, read impressions first. Under about 200 impressions: YouTube isn't showing the video, so work on the link from Shorts and on the subject. Above that with under 3% clicks: change title and thumbnail. Clicks but under 30% watched: change the opening |
 | **Peak Stream** | Stories stop. Next: 3D cutaways of how machines work, in English, on the engine built for the Tamil invention channel (`v2/invent`, PR 22) | One wide 3-5 min pilot that passes the production-quality rule, then 5 videos | After 5 videos, no video above 500 views or under 30% watched: next idea |
 | **Plot Twist Daily** | Stories stop. Channel rests | Gets a format only after the machines pilot is judged | n/a |
 | **ChatClipIt** | Channel rests (changed the same day: 125 views on 46 videos, and nothing left to post) | Gets a format only after the machines pilot is judged | n/a |
@@ -82,6 +82,13 @@ This is the main risk in the plan: Shorts find viewers, and the wide videos that
 and the stop rule counts at 72 hours after five wide videos, so the format stays. The cheapest fix comes first: every Short should
 carry YouTube's "Related video" link to the wide video of the same battle. That is a Studio setting, so it needs a browser signed in
 to the Emperors at War account.
+
+**From YouTube Studio, 24 Dec about 11:10 UTC** (read by the thread "Copy top channels' small winning habits"):
+
+- Wide videos: 10 thumbnail impressions in total, 0 clicks, 1 view. YouTube is hardly showing them, so nothing can be said yet about
+  titles or thumbnails. The stop rule above now looks at impressions first. The 200 and 3% lines are our own judgement.
+- Shorts: about 1,400 views, 621 engaged views, 42% stayed to watch, 58% swiped away, 25 likes, 2 new subscribers.
+- Related video links are blocked until Avles does YouTube's one-time identity check.
 
 ## Next checks
 - 29 Dec: first five wide videos at 72 hours against the stop rule.
