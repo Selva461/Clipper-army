@@ -43,7 +43,16 @@ UNKNOWN: whether our invention stories can do the same.
 
 | Voice | Licence | Verdict |
 |---|---|---|
-| Indic Tiny TTS Tamil (97 MB, runs on the processor) | CC BY 4.0, credit needed | Chosen |
+| Gemini 3.8 Flash TTS (30 voices, Tamil, takes style directions) | [Free of charge on the free plan](https://aistudio.google.com/docs/pricing); [Google does not claim the output](https://ai.google.dev/gemini-api/terms); Google may use what is sent | Now being compared: six voices and a pair taking turns. The daily limit is not on the price page |
+| Indic Tiny TTS Tamil (97 MB, runs on the processor) | CC BY 4.0, credit needed | First choice; Avles found it unnatural (24 Dec, 11:30 UTC) |
 | Indic Parler-TTS | Apache 2.0 | Backup, much heavier |
 | Indic-Speak (3.8B) | Own licence, commercial use with conditions | Later, needs a strong graphics card |
 | MMS Tamil | Non-commercial | Not allowed |
+
+## Facts for the next three films
+
+Links are in `v2/invent/films/`. What the films leave out, and why:
+
+- Washing machine: many pages credit Alva Fisher with the electric washer. His 1910 patent does not claim it, and the study by oldewash.com finds no clear first inventor, so the film says nobody knows.
+- Pressure cooker: Papin showed his digester in May 1679, and John Evelyn wrote about the supper of 12 April 1682. That the weighted valve gave Papin the idea for his 1690 piston is what the Linda Hall Library calls apparent, so the film only puts the two side by side.
+- Mixie: the story of the burnt German mixer comes from the Mathur family through Indian newspapers. The film tells what was asked, without making up a quote.
