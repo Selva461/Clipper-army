@@ -236,7 +236,7 @@ Done: the Google app is published (23 Dec) and Emperors at War is verified (21 D
 
 | Date | Version | Change |
 |---|---|---|
-| 24 Dec 2026 | 1.17 | Small habits copied from winning battle channels, and new covers for Emperors | Claude, asked by Avles |
+| 24 Dec 2026 | 1.17 | Small habits copied from winning battle channels, and new covers for Emperors |
 | 24 Dec 2026 | 1.16 | New: Invention Shorts in Tamil (Hindi later); waits until you create the channel |
 | 24 Dec 2026 | 1.15 | The problem chain is now used for about half of Emperors Shorts, with varied openings and titles, plus an optional made-up "unlucky soldier" |
 | 24 Dec 2026 | 1.14 | How Emperors Shorts are written: the "If you... But... So..." problem chain, with a 3-day test |
