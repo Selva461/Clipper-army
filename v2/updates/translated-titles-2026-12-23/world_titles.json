@@ -1454,6 +1454,111 @@
     "ru": "Как несколько мнимых пастухов поймали целую римскую армию. Кавдинское ущелье, 321 до н.э.",
     "bn": "কয়েকজন নকল রাখাল কীভাবে গোটা রোমান সেনাকে ফাঁদে ফেলে। কডাইন ফর্কস, ৩২১ খ্রিস্টপূর্ব"
    }
+  },
+  "emperors_long/film_hydaspes_brief": {
+   "title": "Alexander vs 200 Elephants: The Trick That Won at Hydaspes",
+   "titles": {
+    "es": "Alejandro contra 200 elefantes: el truco que ganó en Hidaspes, 326 a. C.",
+    "pt": "Alexandre contra 200 elefantes: o truque que venceu em Hidaspes, 326 a.C.",
+    "hi": "सिकंदर बनाम 200 हाथी: वह चाल जिसने हाइडेस्पीज़ जिताया, 326 ईसा पूर्व",
+    "id": "Aleksander lawan 200 gajah: tipuan yang memenangkan Hydaspes, 326 SM",
+    "ar": "الإسكندر ضد 200 فيل: الحيلة التي ربحت معركة هيداسبس، 326 ق.م",
+    "fr": "Alexandre contre 200 éléphants : la ruse qui a gagné à l'Hydaspe, 326 av. J.-C.",
+    "de": "Alexander gegen 200 Elefanten: Der Trick, der am Hydaspes siegte, 326 v. Chr.",
+    "ja": "アレクサンドロス対象200頭：ヒュダスペスを制した策略、紀元前326年",
+    "ru": "Александр против 200 слонов: хитрость, победившая на Гидаспе, 326 до н.э.",
+    "bn": "আলেকজান্ডার বনাম ২০০ হাতি: যে কৌশলে হাইডাসপিস জয়, ৩২৬ খ্রিস্টপূর্ব"
+   }
+  },
+  "emperors/film_hydaspes_part0": {
+   "title": "Alexander Made Noise Every Night. It Was a Trick",
+   "titles": {
+    "es": "Alejandro hacía ruido cada noche. Era un truco. Hidaspes, 326 a. C.",
+    "pt": "Alexandre fazia barulho toda noite. Era um truque. Hidaspes, 326 a.C.",
+    "hi": "सिकंदर हर रात शोर मचाता था। यह एक चाल थी। हाइडेस्पीज़, 326 ईसा पूर्व",
+    "id": "Aleksander membuat keributan tiap malam. Itu tipuan. Hydaspes, 326 SM",
+    "ar": "كان الإسكندر يُحدث ضجة كل ليلة. كانت خدعة. هيداسبس، 326 ق.م",
+    "fr": "Alexandre faisait du bruit chaque nuit. C'était une ruse. Hydaspe, 326 av. J.-C.",
+    "de": "Alexander machte jede Nacht Lärm. Es war ein Trick. Hydaspes, 326 v. Chr.",
+    "ja": "アレクサンドロスは毎晩騒いだ。それは策略だった。ヒュダスペス、紀元前326年",
+    "ru": "Александр шумел каждую ночь. Это была хитрость. Гидасп, 326 до н.э.",
+    "bn": "আলেকজান্ডার প্রতি রাতে শোরগোল করতেন। সেটা ছিল কৌশল। হাইডাসপিস, ৩২৬ খ্রিস্টপূর্ব"
+   }
+  },
+  "emperors/film_hydaspes_part1": {
+   "title": "The One Thing Alexander's Horses Were Afraid Of",
+   "titles": {
+    "es": "Lo único que asustaba a los caballos de Alejandro. Hidaspes, 326 a. C.",
+    "pt": "A única coisa que assustava os cavalos de Alexandre. Hidaspes, 326 a.C.",
+    "hi": "वह एक चीज़ जिससे सिकंदर के घोड़े डरते थे। हाइडेस्पीज़, 326 ईसा पूर्व",
+    "id": "Satu hal yang ditakuti kuda-kuda Aleksander. Hydaspes, 326 SM",
+    "ar": "الشيء الوحيد الذي خافت منه خيول الإسكندر. هيداسبس، 326 ق.م",
+    "fr": "La seule chose qui faisait peur aux chevaux d'Alexandre. Hydaspe, 326 av. J.-C.",
+    "de": "Das Einzige, wovor Alexanders Pferde Angst hatten. Hydaspes, 326 v. Chr.",
+    "ja": "アレクサンドロスの馬が唯一恐れたもの。ヒュダスペス、紀元前326年",
+    "ru": "Единственное, чего боялись кони Александра. Гидасп, 326 до н.э.",
+    "bn": "একটিমাত্র জিনিস, যাকে আলেকজান্ডারের ঘোড়ারা ভয় পেত। হাইডাসপিস, ৩২৬ খ্রিস্টপূর্ব"
+   }
+  },
+  "emperors/film_hydaspes_part2": {
+   "title": "Two Alexanders on the Same Night",
+   "titles": {
+    "es": "Dos Alejandros en la misma noche. Hidaspes, 326 a. C.",
+    "pt": "Dois Alexandres na mesma noite. Hidaspes, 326 a.C.",
+    "hi": "एक ही रात में दो सिकंदर। हाइडेस्पीज़, 326 ईसा पूर्व",
+    "id": "Dua Aleksander pada malam yang sama. Hydaspes, 326 SM",
+    "ar": "إسكندران في ليلة واحدة. هيداسبس، 326 ق.م",
+    "fr": "Deux Alexandre la même nuit. Hydaspe, 326 av. J.-C.",
+    "de": "Zwei Alexander in derselben Nacht. Hydaspes, 326 v. Chr.",
+    "ja": "同じ夜に、二人のアレクサンドロス。ヒュダスペス、紀元前326年",
+    "ru": "Два Александра в одну ночь. Гидасп, 326 до н.э.",
+    "bn": "একই রাতে দুই আলেকজান্ডার। হাইডাসপিস, ৩২৬ খ্রিস্টপূর্ব"
+   }
+  },
+  "emperors/film_hydaspes_part3": {
+   "title": "The Biggest Animals on the Field Had Nowhere to Go",
+   "titles": {
+    "es": "Los animales más grandes del campo no tenían adónde ir. Hidaspes, 326 a. C.",
+    "pt": "Os maiores animais do campo não tinham para onde ir. Hidaspes, 326 a.C.",
+    "hi": "मैदान के सबसे बड़े जानवरों के पास जाने की जगह नहीं थी। हाइडेस्पीज़, 326 ईसा पूर्व",
+    "id": "Hewan terbesar di medan perang tak punya jalan keluar. Hydaspes, 326 SM",
+    "ar": "أضخم الحيوانات في الساحة لم تجد مكانًا تذهب إليه. هيداسبس، 326 ق.م",
+    "fr": "Les plus gros animaux du champ de bataille n'avaient nulle part où aller. Hydaspe, 326 av. J.-C.",
+    "de": "Die größten Tiere auf dem Feld konnten nirgendwohin. Hydaspes, 326 v. Chr.",
+    "ja": "戦場で一番大きな動物に、逃げ場はなかった。ヒュダスペス、紀元前326年",
+    "ru": "Самым большим животным на поле было некуда деться. Гидасп, 326 до н.э.",
+    "bn": "মাঠের সবচেয়ে বড় প্রাণীদের যাওয়ার জায়গা ছিল না। হাইডাসপিস, ৩২৬ খ্রিস্টপূর্ব"
+   }
+  },
+  "emperors/film_hydaspes_part4": {
+   "title": "When 200 Elephants Panic",
+   "titles": {
+    "es": "Cuando 200 elefantes entran en pánico. Hidaspes, 326 a. C.",
+    "pt": "Quando 200 elefantes entram em pânico. Hidaspes, 326 a.C.",
+    "hi": "जब 200 हाथी घबरा जाते हैं। हाइडेस्पीज़, 326 ईसा पूर्व",
+    "id": "Ketika 200 gajah panik. Hydaspes, 326 SM",
+    "ar": "عندما يصاب 200 فيل بالذعر. هيداسبس، 326 ق.م",
+    "fr": "Quand 200 éléphants paniquent. Hydaspe, 326 av. J.-C.",
+    "de": "Wenn 200 Elefanten in Panik geraten. Hydaspes, 326 v. Chr.",
+    "ja": "200頭の象がパニックになったら。ヒュダスペス、紀元前326年",
+    "ru": "Когда 200 слонов впадают в панику. Гидасп, 326 до н.э.",
+    "bn": "যখন ২০০ হাতি আতঙ্কে ছোটে। হাইডাসপিস, ৩২৬ খ্রিস্টপূর্ব"
+   }
+  },
+  "emperors/film_hydaspes_part5": {
+   "title": "He Lost Everything, and Asked for One Thing",
+   "titles": {
+    "es": "Lo perdió todo, y pidió una sola cosa. Hidaspes, 326 a. C.",
+    "pt": "Ele perdeu tudo, e pediu uma só coisa. Hidaspes, 326 a.C.",
+    "hi": "उसने सब कुछ खो दिया, और बस एक चीज़ माँगी। हाइडेस्पीज़, 326 ईसा पूर्व",
+    "id": "Dia kehilangan segalanya, dan hanya meminta satu hal. Hydaspes, 326 SM",
+    "ar": "خسر كل شيء، وطلب شيئًا واحدًا. هيداسبس، 326 ق.م",
+    "fr": "Il a tout perdu, et n'a demandé qu'une chose. Hydaspe, 326 av. J.-C.",
+    "de": "Er verlor alles und bat nur um eines. Hydaspes, 326 v. Chr.",
+    "ja": "すべてを失った王が、一つだけ求めたもの。ヒュダスペス、紀元前326年",
+    "ru": "Он потерял всё и попросил только об одном. Гидасп, 326 до н.э.",
+    "bn": "তিনি সব হারালেন, আর চাইলেন শুধু একটি জিনিস। হাইডাসপিস, ৩২৬ খ্রিস্টপূর্ব"
+   }
   }
  },
  "already_uploaded": {
