@@ -156,4 +156,4 @@ All the archers do. {*SHARP AT BOTH ENDS} They make it sharp, and push it into t
 [battle mud]
 {THEN COMES THE STEEL} But thousands more come on foot, in heavy steel. And the field is deep mud. It is like running in a swimming pool.
 [battle axes]
-{NO MORE ARROWS} But now your arrows are gone. So you drop your bow, and run in, light and fast. At Agincourt, Henry of England beats the best knights in Europe, with a stick, and mud.
+{NO MORE ARROWS} But now your arrows are gone. So you drop your bow, and run in. At Agincourt, Henry of England beats the best knights in Europe, with a stick, and mud.
