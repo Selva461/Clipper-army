@@ -45,9 +45,9 @@ phase end dusk: pa gone; pb gone; pc gone; pl gone; cb forward 40; cz forward 60
 
 # Opening | Caesar runs out alone | Caesar Took a Shield and Ran In Alone | Why would the boss of an army run at the enemy alone?
 [battle alone]
-{ALL ALONE} This is Julius Caesar. He is fifty four years old, he is running at a whole army, and nobody is with him. And everybody up there is throwing spears at him.
+{WHERE ARE HIS FRIENDS?} This man is running at a whole army, and everybody up there is throwing spears at him. Where are his friends? He is fifty four years old, and his name is Julius Caesar.
 [battle stop]
-{HIS MEN DO NOT MOVE} His own men stand behind him, and watch. They have never lost with him. And today, they are too scared to take one more step.
+{HIS MEN DO NOT MOVE} His own men stand behind him, and watch. They have won with him for years. And today, they are too scared to take one more step.
 
 ## The whole battle in one minute
 [battle alone]
@@ -95,4 +95,4 @@ phase end dusk: pa gone; pb gone; pc gone; pl gone; cb forward 40; cz forward 60
 [battle break]
 {^THEY THINK HE RUNS} He is running away, they think. We have lost. And so they run too. It was not true. He was coming back. But when a whole army is running, nobody stops to ask. About thirty thousand of them never came home.
 [battle end]
-{ONE MORE YEAR} That evening, Caesar told his friends, I have often fought to win. Today, for the first time, I fought for my life. It was his last battle. Nobody could beat him in a war. And one year later, almost to the day, his own friends killed him, in Rome.
+{ONE MORE YEAR} That evening, Caesar told his friends, I have often fought to win. Today, for the first time, I fought for my life. It was his last battle, and now there was no army left that could stop him. And one year later, almost to the day, his own friends killed him, in Rome.

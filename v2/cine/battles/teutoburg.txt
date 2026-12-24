@@ -46,11 +46,11 @@ phase last storm: guides enters; guides left-of wl 120x40; back enters; back beh
 phase silent dusk: guides home; wl+wm+wr back 120; back gone; van+mid+rear+horse gone
 
 # Opening | They trusted the wrong man | He Was Their Friend, and He Planned the Ambush | How do fifteen thousand soldiers walk into a trap?
-[battle march]
-{THREE ROMAN LEGIONS} This is one of the strongest armies in the world. Three Roman legions, in red. They are marching through a forest in Germany, and they feel safe.
-{THEY HAVE A GUIDE} They feel safe because they have a friend with them. He speaks their language. He has fought beside them. He eats dinner with their general.
 [battle ambush]
-{HE IS THE TRAP} He is also the man who planned this. In a few days, almost nobody in that army will be alive. And the most powerful man on earth will be shouting at a door.
+{WHO BROUGHT THEM HERE?} Spears fly out of the trees, from every side. Who brought three Roman legions into this forest?
+{A FRIEND DID} A friend did. He speaks their language. He has fought beside them. He eats dinner with their general. And he planned all of this.
+[battle march]
+{THEY FELT SAFE} A few days before, they are still marching, and they feel safe. This is one of the strongest armies in the world. And soon, the most powerful man on earth will be shouting at a door.
 
 ## The whole battle in one minute
 [battle march]

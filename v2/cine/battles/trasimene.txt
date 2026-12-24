@@ -45,7 +45,7 @@ phase after day: ca home; ga home; nu home; ra gone; rb gone; rc home; rc falls 
 
 # Opening | Something is in the fog | He Hid a Whole Army in the Fog | How do you hide a whole army?
 [battle walk]
-{YOU CANNOT SEE A THING} These are Romans, walking along a lake. It is early, and the fog is so thick that they can hardly see each other. There is nobody here, they think.
+{WHO IS IN THE FOG?} Somebody is standing in this fog. Can you see him? The Romans cannot. They walk along a lake, and they can hardly see each other. There is nobody here, they think.
 [battle wait]
 {THEY ARE NOT ALONE} And right above them, on the hills, there is a whole army. Tens of thousands of men. They are standing very still, and they are waiting.
 
@@ -91,4 +91,4 @@ phase after day: ca home; ga home; nu home; ra gone; rb gone; rc home; rc falls 
 [battle clear]
 {SIX THOUSAND GET OUT} About six thousand men at the front fight their way through, and up a hill. They hear the noise behind them, but they cannot see who is winning. And then the sun comes out, and the fog is gone. {^NOW THEY CAN SEE} There is no army any more. Fifteen thousand Romans have fallen. The next day, those six thousand give up too.
 [battle after]
-{WHAT ROME WAS TOLD} In Rome, people stand at the gates for days, and wait for someone to come home. A man comes out and tells them, we have lost a great battle. That is all he says. How do you hide a whole army? You find a hill, some fog, and somebody who is too angry to look.
+{WHAT ROME WAS TOLD} In Rome, people stand at the gates for days, and wait for someone to come home. A man comes out and tells them, we have lost a great battle. That is all he says. {HE LETS THEM GO} And Hannibal lets thousands of prisoners go home, for free. Not the Romans. Only their friends, because he wants those friends for himself. How do you hide a whole army? You find a hill, some fog, and somebody who is too angry to look.

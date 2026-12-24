@@ -41,7 +41,7 @@ phase night dusk: ha home; hb home; ct home; ro back 40; pr gone
 
 # Opening | They had too many arrows | Forty Thousand Romans Against Ten Thousand Bows | Why did the richest man in Rome walk into a desert?
 [battle circle]
-{NOWHERE TO HIDE} Forty thousand Romans are standing in a desert. Around them ride about ten thousand men with bows. The arrows go through the shields. The arrows go through the armour.
+{HOW DO YOU FIGHT THIS?} How do you fight somebody who never comes close? Forty thousand Romans are standing in a desert, and around them ride about ten thousand men with bows. The arrows go through the shields. The arrows go through the armour.
 [battle camels]
 {JUST WAIT} But the Romans are not worried. They have a plan, and it is easy. We wait, until they have no arrows left. How long can it take?
 
@@ -85,4 +85,4 @@ phase night dusk: ha home; hb home; ct home; ro back 40; pr gone
 
 # The end | A lesson for Rome | Rome Never Forgot This Desert | How do you lose a war that nobody asked you to start? It is fifty three, before Christ. Crassus is stuck in the desert, and his son is dead.
 [battle evening]
-{THEN THE SUN GOES DOWN} What saves them that day is the night, because the Parthians do not like to fight in the dark. The Romans walk away, and they have to leave thousands of wounded men behind. A few days later, Crassus goes to talk about peace. There is a fight, and he dies. {ONLY ONE IN FOUR} A Greek writer says that twenty thousand Romans died, and ten thousand were taken away. About one in four came home. He had all the money in the world, and he wanted people to talk about him. Well. We still do.
+{THEN THE SUN GOES DOWN} What saves them that day is the night, because the Parthians do not like to fight in the dark. The Romans walk away, and they have to leave thousands of wounded men behind. A few days later, Crassus goes to talk about peace. There is a fight, and he dies. {ONLY ONE IN FOUR} A Greek writer says that twenty thousand Romans died, and ten thousand were taken away. About one in four came home. And Rome won nothing here. {STILL FAMOUS} He had all the money in the world, and he wanted people to talk about him. Well. We still do.

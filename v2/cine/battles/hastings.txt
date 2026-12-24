@@ -45,9 +45,9 @@ phase end dusk: hc flees; f1+f2 gone; ft forward 60
 
 # Opening | The wall nobody could break | The Wall That Beat an Army All Day | Why would an army run away on purpose?
 [battle climb]
-{UP THE HILL, AGAIN} These men have to run up a hill. At the top stands a wall. It is not made of stone. It is made of people. Shield next to shield, so close that there is no way in.
+{WOULD YOU RUN UP THIS HILL?} Would you run up this hill? At the top stands a wall, and it is made of people. Shield next to shield, so close that there is no way in.
 [battle trick]
-{THEN THEY RUN AWAY} All day long, nobody can break it. And then the men in red turn around, and run away. That is how they win England.
+{THEN THEY RUN AWAY} All day long, nobody can break it. And then the men in red turn around, and run away. Are they afraid? Or is this the best idea of the day?
 
 ## The whole battle in one minute
 [battle climb]

@@ -72,6 +72,7 @@ that names the wrong line if there is a mistake.
 - `speed: 1.08` makes the voice a little faster in this battle (0.95 without it, about 140 words a minute; 1.08 is about 160). Set it before the first drawing.
 - `long: no` makes Shorts only.
 - `brief: Title | 0 3 7 8` also makes the whole battle as a 3 to 5 minute wide video out of those scenes of the long film (count from 0, title cards included).
+  Scene 0 opens on danger, asks a question in the first two sentences and shows it in big words, and does not say who loses; the last scene says what the battle changed.
   They must tell the story on their own. Almost nothing is drawn again. For the three Python battles the lines are in `casting.BRIEFS`.
 
 The first three battles are older Python files in `episodes/` with their cast in `casting.py`.
