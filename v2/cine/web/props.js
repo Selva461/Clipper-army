@@ -15,6 +15,7 @@ export class Props {
     for (const { at: r, phases } of props.wagons || []) when(phases, () => this.wagons(wx(r[0]), wx(r[1]), wz(r[2]), wz(r[3])));
     for (const { at: [x, y], color, phases } of props.tent || []) when(phases, () => this.tent(wx(x), wz(y), color));
     this.fires = []; for (const { at: [x0, x1, y], phases } of props.fire || []) when(phases, () => this.fire(wx(x0), wx(x1), wz(y)));
+    for (const { at: [y0, y1], phases } of props.stream || []) when(phases, () => this.stream(wz(y0), wz(y1)));
     this.rain = new Set(props.rain || []); if (this.rain.size) this.buildRain();
     this.buildArrows();
     const shoot = battle.shoot.bind(battle), update = battle.update.bind(battle);
@@ -57,6 +58,20 @@ export class Props {
     this.set(towers, [leg(1, 1), leg(1, -1), leg(-1, 1), leg(-1, -1), slab(3.7, .25, 3.7, 4.9, '#8a6236'), slab(3.7, .9, .14, 5.5, '#9c7040', 0, 1.8), slab(3.7, .9, .14, 5.5, '#9c7040', 0, -1.8), slab(.14, .9, 3.7, 5.5, '#9c7040', 1.8), slab(.14, .9, 3.7, 5.5, '#9c7040', -1.8), { geo: roof, col: '#7c2a1c', vary: .1 }], { width: 4 });
     // two dark ditches in front and behind, so the line reads from above
     for (const s of [1, -1]) this.strip(x0, x1, z + s * 3.4, .9, '#2b2113');
+  }
+  stream(z0, z1) { // a river from left to right across the field; its banks are uneven, and men and horses sink into it (Battle.wade)
+    const b = this.b, X = 330, n = 110, rows = 10, pos = [], uv = [], idx = [], level = x => { const q = clamp(x, -150, 150); return Math.max(...[.1, .3, .5, .7, .9].map(k => b.height(q, lerp(z0, z1, k)))) + .12; };
+    for (let i = 0; i <= n; i++) { const x = lerp(-X, X, i / n), y = (level(x - 3) + level(x) + level(x + 3)) / 3; for (let j = 0; j <= rows; j++) { pos.push(x, y, lerp(z0, z1, j / rows)); uv.push(x, j / rows); if (i < n && j < rows) { const k = i * (rows + 1) + j; idx.push(k, k + 1, k + rows + 1, k + 1, k + rows + 2, k + rows + 1); } } }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals();
+    const m = new THREE.MeshStandardMaterial({ color: new THREE.Color(.05, .13, .14), roughness: .12, envMapIntensity: 1.4, transparent: true });
+    m.onBeforeCompile = s => { s.uniforms.tNoise = b.w.shared.tNoise; s.uniforms.uTime = b.w.shared.uTime;
+      s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vW; varying vec2 vB;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvW=position; vB=uv;');
+      s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vW; varying vec2 vB; uniform sampler2D tNoise; uniform float uTime;')
+        .replace('#include <color_fragment>', `#include <color_fragment>
+          float bank=min(vB.y,1.-vB.y)+(texture2D(tNoise,vW.xz*.011).g-.5)*.16, foam=smoothstep(.10,.05,bank)*smoothstep(.5,.62,texture2D(tNoise,vW.xz*.09+vec2(uTime*.05,0.)).r);
+          diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.62,.68,.66),foam*.6+.16*smoothstep(.60,.72,texture2D(tNoise,vW.xz*vec2(.02,.07)+vec2(uTime*.045,0.)).g)); diffuseColor.a*=smoothstep(.015,.06,bank);`)
+        .replace('#include <normal_fragment_maps>', 'vec3 a=texture2D(tNoise,vW.xz*vec2(.045,.08)+vec2(uTime*.05,0.)).rgb, c=texture2D(tNoise,vW.xz*.11+vec2(uTime*.07,uTime*.018)).gbr; normal=normalize(normal+(viewMatrix*vec4((a.r+c.r-1.)*.3,0.,(a.g+c.g-1.)*.3,0.)).xyz);'); };
+    const w = new THREE.Mesh(g, m); w.receiveShadow = true; w.frustumCulled = false; w.renderOrder = 2; b.group.add(w);
   }
   strip(x0, x1, z, half, col) {
     const n = Math.ceil((x1 - x0) / 3), pos = [], idx = []; for (let i = 0; i <= n; i++) { const x = lerp(x0, x1, i / n); for (const s of [-1, 1]) pos.push(x, this.b.height(x, z + s * half) + .06, z + s * half); if (i < n) { const k = i * 2; idx.push(k, k + 1, k + 2, k + 1, k + 3, k + 2); } }

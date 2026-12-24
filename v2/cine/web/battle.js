@@ -39,6 +39,8 @@ export class Battle {
     if (this.job.river) { const d = Math.abs(x - this.riverX(clamp(z, -400, 400))); h -= 2.6 * smooth(1 - (d - 5) / 9); }
     return h;
   }
+  // how deep somebody stands in a stream (0 on dry land, 1 in the middle of it); it only flows in the phases that have one
+  wade(z) { const s = this.job.props?.stream?.find(q => !q.phases || q.phases.includes(this.phName)); if (!s) return 0; const a = wz(s.at[0]), b = wz(s.at[1]); return smooth(Math.min(z - a, b - z) / 5 + .2); }
   buildGround() {
     const mk = (size, n, hole) => {
       const g = new THREE.PlaneGeometry(size, size, n, n); g.rotateX(-Math.PI / 2); const p = g.attributes.position;
@@ -186,7 +188,7 @@ export class Battle {
   update(p, t, dur, cam) {
     const ph = this.ph, o = {}, live = this.units.map(u => ({ u, R: this.rect(u, ph, p) })).filter(e => e.R && (!this.hero || !e.u.leader && e.u.side === (this.hero.f > 0 ? 0 : 1)) && Math.max(e.R.a, e.R.b) > .05), eng = []; this.live = live; this.w.shared.uTime.value = t;
     for (const c of Object.values(this.crowds)) c.begin(); this.rings ?? this.buildRings();
-    const stars = this.stars = []; for (const A of live) if (A.u.leader) { this.soldier(A.u, A.u.sol[0], ph, p, dur, o); if (o.on && A.R.al > .1) stars.push({ u: A.u, x: o.x, z: o.z, at: this.seat(A.u, o), r: (A.u.kind === 'foot' ? 1.5 : A.u.kind === 'chariot' ? 4.4 : 2.5) }); }
+    const stars = this.stars = []; for (const A of live) if (A.u.leader) { this.soldier(A.u, A.u.sol[0], ph, p, dur, o); if (o.on && A.R.al > .1) stars.push({ u: A.u, x: o.x, z: o.z, at: this.seat(A.u, o), r: { foot: 1.5, chariot: 4.4, elephant: 3.8 }[A.u.kind] || 2.5 }); }
     for (const A of live) { A.foes = live.filter(B => B.u.side !== A.u.side && !B.u.leader && B.R.al > .12 && A.R.al > .12); A.gap = 1e9;
       for (const B of A.foes) { const gx = Math.max(0, Math.abs(A.R.x - B.R.x) - (A.R.w + B.R.w) / 2), gz = Math.max(0, Math.abs(A.R.z - B.R.z) - (A.R.h + B.R.h) / 2), g = Math.hypot(gx, gz); if (g < A.gap) { A.gap = g; A.foe = B; } } if (A.gap < 9 && !A.u.leader) eng.push(A); }
     this.engaged = eng; const cx = cam.position.x, cy = cam.position.y, cz = cam.position.z, fov = cam.fov / 35, act = [0, 0, 0, 0], ps = [0, 0, 0, 0], vr = [0, 0, 1, 0], dir = cam.getWorldDirection(new THREE.Vector3());
@@ -207,7 +209,7 @@ export class Battle {
         const mv = clamp((o.sp - .25) / .7); let h = head + this.turned(o, head) * (fight ? .3 : 1); h += (s.r - .5) * .16;
         // whoever covers much ground in a short scene takes longer steps, not a blur of quick ones
         const stride = u.kind === 'foot' ? .78 : u.kind === 'elephant' ? 1.5 : 1.35, run = u.kind === 'foot' ? clamp((o.sp - 2.6) / 3) : clamp((o.sp - 4) / 6), gait = mv * (1 + .6 * run);
-        ps[0] = x; ps[1] = this.height(x, z); ps[2] = z; ps[3] = h; act[0] = o.dist / stride / Math.max(1, o.quick / { foot: 6, horse: 10, chariot: 10, elephant: 5 }[u.kind]) * Math.PI * (1 - .35 * run) + s.r * (u.kind === 'foot' ? 3.6 : 6.3); act[1] = gait; act[2] = u.kind === 'elephant' ? (A.gap < 40 && s.r > .4 ? .7 : 0) : fight; act[3] = o.fall;
+        ps[0] = x; ps[1] = this.height(x, z) - this.wade(z) * { foot: .85, horse: .95, elephant: 1.1, chariot: .6 }[u.kind]; ps[2] = z; ps[3] = h; act[0] = o.dist / stride / Math.max(1, o.quick / { foot: 6, horse: 10, chariot: 10, elephant: 5 }[u.kind]) * Math.PI * (1 - .35 * run) + s.r * (u.kind === 'foot' ? 3.6 : 6.3); act[1] = gait; act[2] = u.kind === 'elephant' ? (A.gap < 40 && s.r > .4 ? .7 : 0) : fight; act[3] = o.fall;
         if ((x - cx) ** 2 + (z - cz) ** 2 < near2 && cy - ps[1] < 3) continue;     // nobody stands on the camera
         vr[0] = s.r; vr[1] = s.r2; vr[2] = u.leader ? (this.wideNow ? 4.2 : 1.3) : this.toys ? { foot: 3.1, horse: 3.0, elephant: 2.6, chariot: 2.2 }[u.kind] : (.9 + .19 * s.r2) * (this.wideNow ? { foot: 1.2, horse: 1.35, elephant: 2.1, chariot: 1.6 }[u.kind] : 1);     // from high above, the important things are drawn larger, as on any good map
          vr[3] = u.look.weapon === 'sarissa' ? (s.row < 5 && A.gap < 30 ? 1 : 0) : u.look.weapon === 'spear' ? Math.max(fight, s.row < 2 && A.gap < 22 ? .8 : 0) : u.look.weapon === 'javelin' ? fight * .6 : 0;
@@ -216,7 +218,7 @@ export class Battle {
     }
     const up = this.hero ? null : this.spirit(this.seg, t - this.seg.clock); for (const { u } of live) if (!u.leader) this.crowds[u.name].cheer.value = up && (up.side === undefined || up.side === u.side) ? up.k : 0;
     if (this.hero) { const h = this.hero, c = this.crowds[h.hero + ' portrait']; c.pose.set(...this.act(t - h.clock)); c.put(0, [h.x, this.height(h.x, h.z), h.z, h.dir + .12 * Math.sin(t * .5)], [0, 0, 0, 0], [.52, .5, 1.12, 0]); }
-    for (const { u, m } of this.rings) { const q = !this.hero && stars.find(v => v.u === u); m.visible = !!q; if (!q) continue; const k = (this.wideNow ? 5.2 : u.kind === 'foot' ? 1.15 : u.kind === 'chariot' ? 3.6 : 2.0) * (1 + .04 * Math.sin(t * 3)); m.position.set(q.x, this.height(q.x, q.z) + (this.wideNow ? .5 : .09), q.z); m.scale.setScalar(k); }
+    for (const { u, m } of this.rings) { const q = !this.hero && stars.find(v => v.u === u); m.visible = !!q; if (!q) continue; const k = (this.wideNow ? 5.2 : { foot: 1.15, chariot: 3.6, elephant: 3.0 }[u.kind] || 2.0) * (1 + .04 * Math.sin(t * 3)); m.position.set(q.x, this.height(q.x, q.z) + (this.wideNow ? .5 : .09), q.z); m.scale.setScalar(k); }
     for (const b of this.bodies) { ps[0] = b.x; ps[1] = this.height(b.x, b.z); ps[2] = b.z; ps[3] = b.h; act[0] = b.s.r * 6; act[1] = 0; act[2] = 0; act[3] = 1; vr[0] = b.s.r; vr[1] = b.s.r2; vr[2] = 1; vr[3] = 0; this.crowds[b.unit.name].put(Math.max(1, levelFor(b.x, b.z, 1)), ps, act, vr); }
     for (const c of Object.values(this.crowds)) c.end();
     this.updateDust(p, t, dur, cam); this.updateMissiles(t); this.grassU.uC.value.set(cx + dir.x * 34, cz + dir.z * 34);
@@ -239,7 +241,7 @@ export class Battle {
   updateDust(p, t, dur, cam) {
     const src = []; for (const A of this.live) { if (A.u.leader) continue; const v = Math.abs(this.travel(A.u, this.ph, Math.min(1, p + .5 / dur)) - this.travel(A.u, this.ph, Math.max(0, p - .5 / dur))) + (A.R.a < .05 && p < .6 ? 2 : 0) + (this.ph.flows?.[A.u.key] && p < .85 ? 7 : 0); const w = A.u.kind === 'foot' ? .5 : 2.6; if (v > .3) src.push({ A, k: Math.min(9, v) * w * Math.sqrt(A.R.w * Math.max(4, A.R.h)) * .06, mv: v }); if (A.gap < 9) src.push({ A, k: .035 * A.R.w, clash: true }); }
     const tot = src.reduce((s, e) => s + e.k, 0), P = this.dP.array, Q = this.dQ.array, n = this.dustN, share = Math.min(1, tot / 26); const o = {}; let i = 0;
-    for (const e of src) { const m = Math.floor(n * share * e.k / (tot || 1)), sol = e.A.u.sol; for (let j = 0; j < m && i < n; j++) { const life = 3.2 + 2.4 * hash(j, 41), off = hash(j, 42) * life, c = Math.floor((t + off) / life), a = ((t + off) % life) / life, s = sol[Math.floor(hash(j, c, 43) * sol.length)], born = clamp(p - a * life / dur); this.soldier(e.A.u, s, this.ph, born, dur, o); if (!o.on) continue; let { x, z } = o; if (e.clash) { z = e.A.foe.R.z > e.A.R.z ? e.A.R.z + e.A.R.h / 2 + e.A.gap / 2 : e.A.R.z - e.A.R.h / 2 - e.A.gap / 2; if (e.A.foe.R.w < e.A.R.w) x = e.A.foe.R.x + (hash(j, c, 9) - .5) * e.A.foe.R.w; }
+    for (const e of src) { const m = Math.floor(n * share * e.k / (tot || 1)), sol = e.A.u.sol; for (let j = 0; j < m && i < n; j++) { const life = 3.2 + 2.4 * hash(j, 41), off = hash(j, 42) * life, c = Math.floor((t + off) / life), a = ((t + off) % life) / life, s = sol[Math.floor(hash(j, c, 43) * sol.length)], born = clamp(p - a * life / dur); this.soldier(e.A.u, s, this.ph, born, dur, o); if (!o.on || this.wade(o.z) > .1) continue; let { x, z } = o; if (e.clash) { z = e.A.foe.R.z > e.A.R.z ? e.A.R.z + e.A.R.h / 2 + e.A.gap / 2 : e.A.R.z - e.A.R.h / 2 - e.A.gap / 2; if (e.A.foe.R.w < e.A.R.w) x = e.A.foe.R.x + (hash(j, c, 9) - .5) * e.A.foe.R.w; }
         const g = this.height(x, z), sz = lerp(e.clash ? .8 : 1.1, e.clash ? 3 : 4.4, Math.sqrt(a)) * (.7 + .6 * hash(j, 44)); P[i * 4] = x + a * 2.6 + (hash(j, c, 45) - .5) * 3; P[i * 4 + 1] = g + .3 + a * (1.1 + sz * .28); P[i * 4 + 2] = z + (hash(j, c, 46) - .5) * 3; P[i * 4 + 3] = sz; Q[i * 4] = Math.min(1, a * 6) * Math.pow(1 - a, 1.5) * (e.clash ? .17 : clamp(.10 + e.mv * .022, 0, .30)); Q[i * 4 + 1] = hash(j, c, 47); Q[i * 4 + 2] = a; Q[i * 4 + 3] = g; i++; } }
     this.dG.instanceCount = i; this.dP.needsUpdate = this.dQ.needsUpdate = true;
   }
@@ -311,7 +313,8 @@ export class Battle {
     if (!seg.hero) { this.hero = null; return; }
     const side = this.job.phases[seg.phase] && seg.hero && Object.entries(this.job.units).find(([k, n]) => n === seg.hero)?.[0], south = side ? this.job.sides[side] : seg.side ?? 0, f = south ? -1 : 1;
     const own = foot => this.units.filter(u => u.side === south && (!foot || u.kind === 'foot') && !u.leader).map(u => this.rect(u, this.ph, 1)).filter(r => r && r.al > .1), mine = own(true).length ? own(true) : own(false).length ? own(false) : [{ z: f * -20, h: 0 }], z = f > 0 ? Math.max(...mine.map(r => r.z + r.h / 2)) : Math.min(...mine.map(r => r.z - r.h / 2));
-    this.hero = { ...seg, x: 3, z: z + f * 26, dir: f > 0 ? 0 : Math.PI, f };
+    const dry = [26, 18, 11, 6].find(d => !this.wade(z + f * d)) ?? 6;     // nobody is introduced standing in a river
+    this.hero = { ...seg, x: 3, z: z + f * dry, dir: f > 0 ? 0 : Math.PI, f };
   }
   // the pictures of an introduction or a quote: a new one with every sentence or two, each unlike the one before
   portraitPlan(cues, dur) {
@@ -362,7 +365,7 @@ export class Battle {
       P = [cx + Math.sin(az) * d * Math.cos(tilt), Math.sin(tilt) * d, cz + Math.cos(az) * d * Math.cos(tilt)]; T = [cx, 0, cz + (tall ? 0 : 4)]; ap = .22 * d / 100 * .1; foc = d; }
     else if (s.type === 'clash' && s.fight) { const f = s.fight, F = f.foe, zc = f.R.z < F.R.z ? (f.R.z + f.R.h / 2 + F.R.z - F.R.h / 2) / 2 : (f.R.z - f.R.h / 2 + F.R.z + F.R.h / 2) / 2, w = Math.min(f.R.w, F.R.w), xc = (Math.max(f.R.x - f.R.w / 2, F.R.x - F.R.w / 2) + Math.min(f.R.x + f.R.w / 2, F.R.x + F.R.w / 2)) / 2 + (hash(s.i, 8) - .5) * w * .5, a = (.25 + .55 * e) * D + (D > 0 ? .9 : -.9), d = 11.5 - 3.2 * e; set(xc + Math.sin(a) * d, 2.5 + 1.2 * (1 - e), zc + Math.cos(a) * d * .55, xc - Math.sin(a) * 3, 1.15, zc); fov = 34; foc = d; ap = .11; sh = 1; }
     else if (s.type === 'star') { // a main character: close, a little from below, the army soft behind them
-      const far = unit.kind === 'chariot' ? 8.4 : unit.look.afoot ? 5.8 : unit.kind === 'foot' ? 4.2 : 6.2, d = far * (1.12 - .22 * e) * (tall ? 1.12 : 1), a = D * (.62 - .34 * e), hi = unit.kind === 'foot' ? 1.45 : 2.35, side = tall ? 0 : D * .9;
+      const far = unit.kind === 'elephant' ? 11.5 : unit.kind === 'chariot' ? 8.4 : unit.look.afoot ? 5.8 : unit.kind === 'foot' ? 4.2 : 6.2, d = far * (1.12 - .22 * e) * (tall ? 1.12 : 1), a = D * (.62 - .34 * e), hi = { foot: 1.45, elephant: 3.9 }[unit.kind] || 2.35, side = tall ? 0 : D * .9;
       set(R.x + Math.sin(a) * d, hi * .74, R.z + fz * Math.cos(a) * d, R.x + side, hi * (tall ? 1.14 : 1.1), R.z); fov = tall ? 34 : 33; foc = d; ap = .11; sh = .3; }
     else if (s.type === 'near') { // a thing, not a man: from the side the enemy comes from
       const [a, b, y] = s.sight.at, x = wx((a + b) / 2), z = wz(y), pointed = s.sight.face, f = pointed ? (pointed === 'north' ? -1 : 1) : (R.z > z ? -1 : 1);

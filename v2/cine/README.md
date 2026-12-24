@@ -45,11 +45,11 @@ that names the wrong line if there is a mistake.
   far-right, then `row 1` (nearest the enemy) and a size such as `420x60`. Left and right are as seen on screen.
 - **Main characters:** `hero: Name | unit he leads | card line | look`. Give every one a different helmet or crown, crest, armour, cape and horse:
   `helmet=monte|thracian|conic crest=side|wings|lion crown=laurel|band|feathers|tiara armor=plate|scale cape=#.. coat=#.. beard=#.. curls=yes eyepatch=yes fur=#..`.
-  A test fails if two people look alike. `| on foot` after the look takes his horse away and gives him a shield. `same` as the look gives somebody from an older film (Hannibal, Scipio, Alexander) his own look back.
+  A test fails if two people look alike. `| on foot` after the look takes his horse away and gives him a shield. `mount=elephant` puts him on an elephant. `same` as the look gives somebody from an older film (Hannibal, Scipio, Alexander) his own look back.
 - **Things on the field** (positions run 0-1920 across and 0-1080 down; row 1 stands at 360 and 700): `forest: 10-400 60-1040`,
-  `wall: 160-1760 665`, `stakes: 440-760 575 north`, `tent: 960 880`, `fire: 420-1500 470`, `wagons: 700-1220 60-330` (a closed ring).
+  `wall: 160-1760 665`, `stakes: 440-760 575 north`, `tent: 960 880`, `stream: 450-630` (a river from left to right, between those two lines; whoever crosses it sinks in to the chest), `fire: 420-1500 470`, `wagons: 700-1220 60-330` (a closed ring).
   `lake: 880` makes everything south of that line water. `ridge: 400 660 8` puts the north army on a hill: top edge, foot, height in metres. Add ` in phase, phase` to show one only then.
-- **What happens:** `phase name mood: order; order`. Moods: dawn, day, haze, dusk, storm (grey, with rain), mist (you see about 100 metres). Orders: `a meets b`, `a behind b`, `a left-of b`, `a right-of b`,
+- **What happens:** `phase name mood: order; order`. Moods: dawn, day, haze, dusk, storm (grey, with rain), mist (you see about 100 metres), night (moonlight), thunder (rain at night). Orders: `a meets b`, `a behind b`, `a left-of b`, `a right-of b`,
   `a forward 90`, `a back 90`, `a left 90`, `a right 90`, `a enters`, `a flees`, `a falls 40` (40 of 100 stay), `a gone` (not there in this phase), `a home`, `a becomes 300x60`.
   `a+b` moves both. Each phase starts where the last one ended, or `phase x day from y`.
 - **Story:** `# Chapter | hook | Short title | Question?` starts a chapter; the first is the opening. Every chapter with a hook becomes a Short (15 to 180 s).
@@ -65,6 +65,7 @@ that names the wrong line if there is a mistake.
 - `poster: saladin | sting | NO WATER | .6` is the YouTube cover: a shouting face in front, that phase seen from above behind it, up to three words in
   capitals (what happens, true, never "the whole battle"), and how far into the phase (.6 if not said). The first `poster:` line is for the 3 to 5 minute
   version, a second one for the long film. For the three Python battles they are in `casting.POSTERS`. Without one, the `thumb` words are used.
+- `speed: 1.08` makes the voice a little faster in this battle (0.95 without it, about 140 words a minute; 1.08 is about 160). Set it before the first drawing.
 - `long: no` makes Shorts only.
 - `brief: Title | 0 3 7 8` also makes the whole battle as a 3 to 5 minute wide video out of those scenes of the long film (count from 0, title cards included).
   They must tell the story on their own. Almost nothing is drawn again. For the three Python battles the lines are in `casting.BRIEFS`.

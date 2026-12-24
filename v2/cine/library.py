@@ -9,6 +9,7 @@ import types
 from pathlib import Path
 
 import casting
+import voice
 
 BATTLES = Path(__file__).resolve().parent / "battles"
 CREAM, GOLD, IRON = "#f0e2ba", "#ffd05a", "#d8dde2"
@@ -54,8 +55,8 @@ SOLDIERS = {
     "steppe_rider": dict(armor="scale", armorColor="#6b4a30", helmet="conic", helmetColor="#8d9094", fur="#6a4526", weapon="bow", legs="trousers", legColor="#4a3a2c", beard="#17100a", sleeves=True, mount="horse", coat="#8a5f3a"),
 }
 # What can stand on the field, and how its place is written: across, then down (0 is the far edge, 1080 the near one).
-PROPS = {"forest": r"(\d+-\d+ \d+-\d+)", "wall": r"(\d+-\d+ \d+)", "stakes": r"(\d+-\d+ \d+) (?P<face>north|south)", "wagons": r"(\d+-\d+ \d+-\d+)", "tent": r"(\d+ \d+)(?: (?P<color>#\w{6}))?", "fire": r"(\d+-\d+ \d+)"}
-MOODS = ("dawn", "day", "haze", "dusk", "storm", "mist")
+PROPS = {"forest": r"(\d+-\d+ \d+-\d+)", "wall": r"(\d+-\d+ \d+)", "stakes": r"(\d+-\d+ \d+) (?P<face>north|south)", "wagons": r"(\d+-\d+ \d+-\d+)", "tent": r"(\d+ \d+)(?: (?P<color>#\w{6}))?", "fire": r"(\d+-\d+ \d+)", "stream": r"(\d+-\d+)"}
+MOODS = ("dawn", "day", "haze", "dusk", "storm", "mist", "night", "thunder")
 
 
 def dress(kind, color):
@@ -331,7 +332,7 @@ def build(name, text):
     for thing in (t for things in props.values() for t in things):
         if set(thing["phases"] or []) - set(phases):
             raise Mistake(f"no phase called {', '.join(set(thing['phases']) - set(phases))}: something stands there")
-    wet = [p for p in order if scenes[p]["mood"] == "storm"]
+    wet = [p for p in order if scenes[p]["mood"] in ("storm", "thunder")]
     if wet:
         props["rain"] = wet
     cast.update({k: head[k] for k in ("ridge", "lake") if k in head})
@@ -357,7 +358,7 @@ def build(name, text):
         if any(n >= len(segments) or segments[n][0][0] == "chapter" for n in brief[1]):
             raise Mistake(f"brief: names a scene that is not there or is a title card: {picks}")
     ep = types.SimpleNamespace(TITLE=head["title"], COLD_OPEN=head["opening"], BLURB=head["about"].replace("\n", "\n\n"), SOURCES=head["source"], TAGS=head["tags"], PLACES=places, REGIONS={},
-                               MAP_LABELS=[], SEGMENTS=segments, SHORTS=[], LONG=head.get("long", "yes") != "no", BRIEF=brief, ASKS={f"{name}_{n}": c["ask"] for n, c in cut.items() if c["ask"]},
+                               MAP_LABELS=[], SEGMENTS=segments, SHORTS=[], LONG=head.get("long", "yes") != "no", SPEED=float(head.get("speed", voice.USUAL)), BRIEF=brief, ASKS={f"{name}_{n}": c["ask"] for n, c in cut.items() if c["ask"]},
                                TOLD=[*([("part0", [(whole[0][0], f"{chapters[0]['ask']} {whole[0][1]}"), *whole[1:]], chapters[0]["hook"], chapters[0]["title"])] if whole else []),
                                      *((n, tale_, hook, title) for n, (hook, title, tale_) in own.items())], THUMB=dict(lines=[(t.strip(), n, c) for t, n, c in zip(head["thumb"].split("/"), (120, 120, 84), ((245, 236, 210), (245, 236, 210), (220, 50, 40)))]),
                                BATTLE=dict(phases=phases, labels=labels, colors={}, big=(), crescent=False, river=None))

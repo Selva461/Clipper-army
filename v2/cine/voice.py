@@ -9,6 +9,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 VOICE, SPEED, GAP_S = "bm_george", 0.95, 0.32
+USUAL = SPEED                  # a battle file can ask for another speed; render.make_job sets it for the battle it draws
 CACHE = Path(os.environ.get("CINE_BUILD", HERE / "build")) / "voice"
 MODELS = Path(os.environ.get("KOKORO_DIR", HERE.parent / "models"))
 

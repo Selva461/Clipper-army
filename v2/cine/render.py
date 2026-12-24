@@ -212,6 +212,7 @@ def brief_of(job, picks):
 
 def make_job(ep_name, quality="film", size=(1920, 1080), short=None, extra=None):
     episode = load(ep_name)
+    voice.SPEED = getattr(episode, "SPEED", voice.USUAL)
     cast = casting.CAST.get(ep_name) or casting.default_cast(episode.BATTLE)
     if short:
         episode, idx = asked(ep_name, episode, short)
@@ -349,7 +350,8 @@ def encoder(out, nvenc):
 # already drawn by the older one stay good. (new print, old print, the new things)
 # A change that alters how every man looks or where the camera stands, like the 23 Dec acting and phone cutting, gets no line here: its films are drawn again.
 BETTER = {"redraw"}       # no battle has this, so nothing finished is drawn again: 24 Dec, turning on a curve, a heavier gallop, men out of step
-SAME_PICTURE = [("df64d4fe57268ade2f7bdf1bd6ac58daee0942a4", "9f48d0a1b3ec7d13072f2b7f6be33d0234e7547e", {"cover"}),       # only covers changed, and no scene has one
+SAME_PICTURE = [("296507394af6765890a3d5ab4ef42991a31c97b5", "df64d4fe57268ade2f7bdf1bd6ac58daee0942a4", {"stream"}),
+                ("df64d4fe57268ade2f7bdf1bd6ac58daee0942a4", "9f48d0a1b3ec7d13072f2b7f6be33d0234e7547e", {"cover"}),       # only covers changed, and no scene has one
                 ("9f48d0a1b3ec7d13072f2b7f6be33d0234e7547e", "f3c4cabfd3af80e86a70c46b92adc7db273de861", BETTER),
                 ("f3c4cabfd3af80e86a70c46b92adc7db273de861", "bb21e408fd21352ed778377723496185c3130772", {"near", "forest"}),
                 ("bb21e408fd21352ed778377723496185c3130772", "dded7e84c86844aab589c94c9592edbea2cacac9", {"turban"}),
