@@ -103,6 +103,18 @@ def test_one_long_reading_is_cut_back_into_its_lines(name):
     assert [len(x) for x in got] == pytest.approx(sizes, abs=0.03 * gemini_voice.SR)
 
 
+@pytest.mark.parametrize("reader", ["Leda", "Aoede"])
+def test_a_reader_who_rushes_into_the_next_line_is_cut_at_the_right_place(reader):
+    real = json.loads((ROOT / "tests" / "rushed_reading.json").read_text(encoding="utf-8"))
+    r = real["readings"][reader]
+    wav = np.full(int(r["length"] * gemini_voice.SR), 0.3, np.float32)
+    for a, b in r["pauses"]:
+        wav[int(a * gemini_voice.SR):int(b * gemini_voice.SR)] = 0
+    lines = gemini_voice.cut(wav, real["lines"])
+    end = (lines[r["line"]].__array_interface__["data"][0] - wav.__array_interface__["data"][0]) / 4 + len(lines[r["line"]])
+    assert end / gemini_voice.SR == pytest.approx(r["ends_at"], abs=0.1)
+
+
 def test_a_reading_with_too_few_pauses_is_refused():
     with pytest.raises(RuntimeError):
         gemini_voice.cut(np.full(gemini_voice.SR, 0.3, np.float32), ["காயில்", "விஷம்"])
