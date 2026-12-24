@@ -42,7 +42,7 @@ Look at the man in the shiny armour. Everybody thinks that he is the king.
 
 ## Short: swap | This is not the king | This Man Is Not the King. He Is Only Wearing His Clothes.
 [battle swap]
-This is Megacles, in the king's armour. But he is not the king.
+This is Megacles. So why does he wear the king's armour?
 [hero pyrrhus swap]
 {THE REAL KING} The real king is Pyrrhus, and he hides behind his men. {TOO SHINY} Before, he wore the shiny armour. A rider went straight for him, and killed his horse.
 [battle hunt]
