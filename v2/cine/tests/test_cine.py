@@ -239,9 +239,9 @@ def test_every_short_opens_with_its_own_question(name):
 def test_a_hill_camels_and_steel_horses_spare_every_battle_without_them(monkeypatch, tmp_path):
     new, before = render.engine_print(), "5b769e720fc1737c744a31282250ea896a051002"
     assert render.SAME_PICTURE[0][0] == new
-    turban, afoot, lake, hill = (before for _, before, _ in render.SAME_PICTURE[4:8])                              # the engine that first had hills and camels, before the lake
+    turban, afoot, lake, hill = (before for _, before, _ in render.SAME_PICTURE[5:9])                              # the engine that first had hills and camels, before the lake
     monkeypatch.setattr(render, "Farm", lambda *a: pytest.fail("drew a finished scene again"))
-    for battle, engine in [({"props": {}}, before), ({"looks": {"a": {"mount": "horse"}}}, before), ({"ridge": [400, 660, 8]}, hill), ({"lake": 880}, lake), ({"looks": {"a": {"afoot": True}}}, afoot), ({"looks": {"a": {"helmet": "turban"}}}, turban), ({"looks": {"a": {"camel": True}}}, hill)]:
+    for battle, engine in [({"props": {}}, before), ({"looks": {"a": {"mount": "horse"}}}, before), ({"ridge": [400, 660, 8]}, hill), ({"lake": 880}, lake), ({"looks": {"a": {"afoot": True}}}, afoot), ({"looks": {"a": {"helmet": "turban"}}}, turban), ({"looks": {"a": {"camel": True}}}, hill), ({"looks": {"a": {"queen": True}}}, new)]:
         job = dict(battle=battle, scenes=[dict(index=0, dur=1)])
         (tmp_path / "scene_00.mp4").write_bytes(b"x")
         (tmp_path / "scene_00.id").write_text(render.fingerprint(job, 0, engine))
@@ -260,6 +260,11 @@ def test_a_battle_file_can_bring_back_somebody_from_an_older_film():
     assert library.build("x", text)[2]["hannibal"] == casting.LOOKS["hannibal"]
     with pytest.raises(library.Mistake, match="nobody called Flamin"):
         library.build("x", text.replace("| He leads this Roman army | helmet=monte", "| He leads this Roman army | same //", 1).replace("same //", "same\n//", 1).replace("hero: Flaminius", "hero: Flaminia", 1))
+
+
+def test_a_queen_wears_a_gown_and_carries_nothing():
+    look = render.battle_job("alexandria", ep("alexandria").BATTLE)["looks"]["cleopatra"]
+    assert look["queen"] and look["afoot"] and not {"shield", "weapon", "mount", "beard"} & set(look)
 
 
 def test_a_main_character_can_fight_on_foot():

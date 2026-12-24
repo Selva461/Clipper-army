@@ -106,7 +106,8 @@ function human(b, k, l, { dy = 0, mounted = false, z0 = 0 } = {}) {
     }
   }
   // tunic skirt, torso
-  b.add(cyl(0.165, 0.255, 0.36, l, false), k.tunic, body, { at: o(0, 0.86, 0), scale: [1, 1, 0.82], tint: 1 });
+  if (!k.queen || mounted) b.add(cyl(0.165, 0.255, 0.36, l, false), k.tunic, body, { at: o(0, 0.86, 0), scale: [1, 1, 0.82], tint: 1 });
+  if (k.queen && !mounted) b.add(loft([[0, .05, 0, .3, .25], [0, .1, 0, .3, .25], [0, .5, 0, .255, .225], [0, .8, 0, .225, .195], [0, .92, 0, .205, .165], [0, 1.02, 0, .18, .14]], l), k.armorColor, body, { at: o(0, 0, 0), rough: .8 });     // a long gown down to the ground
   const armor = k.armor && k.armor !== 'none';
   const ac = armor ? k.armorColor : k.tunic, am = k.armor === 'mail' || k.armor === 'scale' ? 0.75 : 0;
   b.add(loft([[0, .93, 0, .185, .14], [0, 1.03, .004, .172, .132], [0, 1.15, .012, .192, .148], [0, 1.28, .014, .216, .16], [0, 1.38, 0, .222, .14], [0, 1.45, -.006, .15, .1], [0, 1.5, -.004, .075, .075]], l), ac, body, { at: o(0, 0, 0), metal: k.armor === 'plate' ? .92 : am, rough: k.armor === 'plate' ? .3 : am ? 0.5 : 0.85, tint: armor ? 0 : 1 });
@@ -136,7 +137,8 @@ function human(b, k, l, { dy = 0, mounted = false, z0 = 0 } = {}) {
       b.add(sph(0.031, 1), '#fbf6ea', B.EYE, { at: o(0.044 * s, hy + 0.008, 0.099), scale: [0.95, 1.2, 0.55], rough: 0.3 });
       b.add(sph(0.0165, 1), '#1a1210', B.EYE, { at: o(0.040 * s, hy + 0.004, 0.1155), scale: [1, 1.25, 0.5], rough: 0.2 });
       const brow = k.beard || k.hair || '#3a2616';
-      b.add(box(0.062, 0.017, 0.02), brow, star ? B.BROW : H, { at: o(0.045 * s, hy + 0.052, 0.112), rot: [0.1, 0.3 * s, 0.30 * s], opt: pick(3) });
+      b.add(box(0.062, 0.017, 0.02), brow, star ? B.BROW : H, { at: o(0.045 * s, hy + 0.052, 0.112), rot: [0.1, 0.3 * s, (k.queen ? -.1 : .30) * s], opt: pick(3) });
+      if (k.queen) b.add(box(0.022, 0.008, 0.012), '#0f0c10', B.EYE, { at: o(0.072 * s, hy + 0.02, 0.1), rot: [0, 0.75 * s, 0.35 * s] });     // eye paint
       if (!star) b.add(box(0.058, 0.014, 0.02), brow, H, { at: o(0.045 * s, hy + 0.062, 0.110), rot: [0.1, 0.3 * s, -0.24 * s], opt: 4 });
       if (cl) b.add(sph(0.0055, 1), '#ffffff', B.EYE, { at: o(0.040 * s + 0.006, hy + 0.013, 0.123), rough: 0.2 });
       if (cl) b.add(sph(0.026, 1), skin, H, { tint: SK, at: o(0.116 * s, hy, 0), scale: [0.5, 1.1, 0.8] });
@@ -144,6 +146,13 @@ function human(b, k, l, { dy = 0, mounted = false, z0 = 0 } = {}) {
     b.add(sph(0.021, 1), skin, H, { tint: SK, at: o(0, hy - 0.022, 0.125), scale: [1, 0.95, 1.1] });
     if (cl && k.portrait) b.add(sph(0.026, 1), '#5a1a18', B.MOUTH, { at: o(0, hy - 0.062, 0.112), scale: [1.15, 0.62, 0.5], rough: 0.5 });     // in front of any beard, so it is seen to speak
     else if (cl) b.add(cap(0.007, 0.04, 1), '#6e2f28', H, { at: o(0, hy - 0.062, 0.106), rot: [0, 0, Math.PI / 2] });
+  }
+  if (k.queen) {     // long hair: down the back, a lock on each side of the face, a straight fringe
+    b.add(loft([[0, -.2, 0, .14, .055], [0, -.08, 0, .15, .07], [0, .04, 0, .14, .08]], l), k.hair, H, { at: o(0, hy, -0.07) });
+    if (mid) {
+      for (const s of [1, -1]) b.add(loft([[0, -.19, 0, .032, .045], [0, -.05, 0, .036, .06], [0, .09, 0, .03, .06]], l), k.hair, H, { at: o(0.118 * s, hy, 0.02) });
+      for (let i = -3; i <= 3; i++) b.add(box(0.034, 0.05, 0.03), k.hair, H, { at: o(Math.sin(i * .3) * 0.118, hy + 0.082, Math.cos(i * .3) * 0.112), rot: [0, i * .3, 0] });
+    }
   }
   if (k.beard && mid) b.add(sph(0.085, l), k.beard, H, { at: o(0, hy - 0.092, 0.042), scale: [1.12, 0.72, 0.86] });
   if (!star && !k.beard && mid) {

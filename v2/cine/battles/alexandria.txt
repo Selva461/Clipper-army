@@ -1,0 +1,64 @@
+// Facts: The Alexandrian War 4-9 and 33 (LacusCurtius, checked 24 Dec 2026): Arsinoe, the younger sister, rules the army through her tutor Ganymedes; he lifts sea water with wheels and pours it towards Caesar's part of the city;
+// first the water is a little salty, then nobody can drink it; panic, and some say that Caesar is too slow to order everybody on to the ships; he says that every sea shore has sweet water under it; wells dug all night, a great quantity found in that one night;
+// at the end Cleopatra gets the throne and Arsinoe is taken out of the country. Cleopatra stayed on Caesar's side of the lines (33). The plan was the tutor's, so the voice says so.
+title: Cleopatra's Sister Turned the Water Salty. Caesar Had One Night.
+opening: The water turns salty
+about: Alexandria, Egypt, winter of 48 to 47 BC. Cleopatra and Julius Caesar are trapped in the city by her own little sister. Then their drinking water turns into sea water.
+source: The Alexandrian War (4-9, 33), written by one of Caesar's officers
+tags: #history #cleopatra #juliuscaesar #ancientegypt #ancienthistory
+thumb: DO NOT / DRINK / THIS
+thumb scene: salt 3
+long: no
+ground: dry
+hills: .3
+lake: 990
+wall: 160-1760 560
+fire: 620-1300 830 in dig
+
+north: Arsinoe's army | purple
+south: Caesar and Cleopatra | red
+place: Alexandria, 29.90, 31.20
+
+unit: ar | north | pikeman | Arsinoe's army | middle row 1 520x110 | army outside, her army
+unit: al | north | spearman | | left row 1 380x90
+unit: aq | north | spearman | | right row 1 380x90
+unit: cr | south | legionary | Caesar's soldiers | middle row 1 420x60 | his soldiers, caesar's soldiers
+unit: cl | south | legionary | | left row 1 260x50
+unit: cq | south | legionary | | right row 1 260x50
+unit: gd | south | guard | | middle row 2 160x36
+hero: Caesar | cr | He leads the Romans, the red army | crown=laurel armorColor=#f4d27a cape=#ff2e3a coat=#f2efe8 mane=#ffffff
+hero: Cleopatra | gd | She wants her throne back | helmet=none crown=band gem=#25e0c8 queen=yes weapon=no armor=linen armorColor=#fbf6e6 cape=#12d6b8 capeTrim=#ffd05a trim=#ffd05a beard=no hair=#0d0908 greaves=no | on foot
+hero: Arsinoe | ar | Cleopatra's little sister | helmet=none crown=ring queen=yes weapon=no armor=linen armorColor=#e9b8ff cape=#b02fd0 capeTrim=#ffd05a beard=no hair=#7a3414 greaves=no | on foot
+
+phase trapped day: ar+al+aq forward 30
+phase salt haze: ar+al+aq forward 20
+phase panic dusk: cr back 110; cl back 130; cq back 130
+phase dig night: cr becomes 620x90; cl home; cq home
+phase morning dawn: cr becomes 420x60
+phase won day: ar flees; al flees; aq flees; cr+cl+cq forward 30
+
+# Opening
+[battle salt]
+Cleopatra is trapped in her own city. And the army outside belongs to her little sister.
+
+## Short: water | Her sister turns the water salty | Cleopatra's Sister Turned the Water Salty. Caesar Had One Night.
+[battle trapped]
+Who would trap Cleopatra in her own city? Her little sister.
+[hero cleopatra trapped]
+{TWO FAMOUS PEOPLE, ONE TRAP} Cleopatra is stuck in Alexandria, with Julius Caesar.
+[hero arsinoe salt]
+{THE LITTLE SISTER} The army outside belongs to her sister, Arsinoe. And her old teacher has a nasty idea.
+[battle salt]
+{SALT IN THE WATER} He pumps sea water into their drinking water.
+[battle panic]
+{NOBODY CAN DRINK IT} First it tastes strange. Then nobody can drink it. Caesar's soldiers panic. To the ships!
+[hero caesar dig]
+{ONE NIGHT TO FIX IT} But Caesar says, next to the sea, there is always sweet water under the ground. So, dig!
+[battle dig]
+{THEY DIG ALL NIGHT} They dig all night, like children on a beach.
+[battle morning]
+{SWEET WATER} And they find it, in one single night.
+[battle won]
+{MONTHS LATER} Months later, Caesar wins.
+[hero cleopatra won]
+{CLEOPATRA GETS HER THRONE} Cleopatra gets her throne. Her sister is sent away. The sister had the whole sea. Cleopatra had one good night of digging.
