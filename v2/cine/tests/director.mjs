@@ -3,14 +3,18 @@
 import { pathToFileURL } from 'node:url';
 import { join } from 'node:path';
 
-const { Battle } = await import(pathToFileURL(join(process.argv[2], 'battle.js')));
+const engine = file => import(pathToFileURL(join(process.argv[2], file)));
+const { Battle } = await engine('battle.js'), { Stage } = await engine('stage/stage.js');
 let text = ''; for await (const part of process.stdin) text += part;
-const out = JSON.parse(text).map(job => {
+const jobs = JSON.parse(text), plans = {};
+for (const seg of jobs.flatMap(job => job.scenes)) if (seg.stage) plans[seg.stage] ??= (await engine(`stage/${seg.stage}.js`)).default;
+const out = jobs.map(job => {
   const b = Object.create(Battle.prototype);
   Object.assign(b, { job: job.battle, seed: job.battle.seed || 1, q: { density: 1 }, w: { w: job.w, h: job.h, shared: {} }, group: { add() {} } });
   b.buildUnits();
   return job.scenes.map(seg => {
     if (seg.kind === 'map' || seg.kind === 'chapter') return null;
+    if (seg.kind === 'board') return Stage.prototype.shotsOf.call({ plan: plans[seg.stage], cue: Stage.prototype.cue }, seg).map(({ t0, t1, say }, i) => ({ t0, t1, type: 'planned', key: `${seg.board} ${i}` }));
     b.ph = b.job.phases[seg.phase]; b.introduce(seg);
     if (b.hero) return b.portraitPlan(b.hero.cues || [], seg.dur).map(s => ({ ...s, own: (b.hero.cues || []).some(c => c[0] <= s.t0 + .1 && c[1] > s.t0 + .1 && b.quoted(c[2])) }));
     return b.plan(seg).map(({ t0, t1, type, key, dirn }) => ({ t0, t1, type, key, dirn }));

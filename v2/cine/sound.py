@@ -192,6 +192,70 @@ def shout(rng, dur=0.7, men=14):
     return vowel / (np.abs(vowel).max() + 1e-9)
 
 
+def knock(rng):
+    """A mallet on a wooden post."""
+    n = int(0.3 * SR)
+    t, f = np.arange(n) / SR, rng.uniform(210, 330)
+    wood = sum(np.sin(2 * np.pi * f * m * t) * np.exp(-t * d) * g for m, d, g in ((1, 26, 1.0), (2.76, 40, 0.5), (5.4, 70, 0.25)))
+    return (wood + band(rng.standard_normal(n).astype(np.float32), 700, 3500) * np.exp(-t * 170) * 1.2).astype(np.float32) * 0.6
+
+
+def crack(rng):
+    """Thick posts bend, split and come down: a run of snaps that gets faster, then the weight of it."""
+    n = int(2.2 * SR)
+    out = np.zeros(n, np.float32)
+    for k in range(34):
+        at = 0.55 * (k / 33) ** 0.6 + (0.5 * rng.random() ** 2 if k > 24 else 0)
+        m = int(rng.uniform(0.03, 0.12) * SR)
+        t = np.arange(m) / SR
+        snap = band(rng.standard_normal(m).astype(np.float32), rng.uniform(250, 700), rng.uniform(2200, 5200)) * np.exp(-t * rng.uniform(40, 110))
+        i = int(at * SR)
+        out[i:i + m] += snap * rng.uniform(0.4, 1.4)
+    for at, f0 in ((0.52, 40), (0.72, 52), (0.95, 46)):
+        x = drum(f0, 0.3, 0.6, int(f0))
+        i = int(at * SR)
+        x = x[: n - i]
+        out[i:i + len(x)] += x * 0.8
+    return out / np.abs(out).max()
+
+
+def whoosh(dur, rng):
+    n = int(dur * SR)
+    k = np.linspace(0, 1, n, dtype=np.float32)
+    x = rng.standard_normal(n).astype(np.float32)
+    return (band(x, 180, 700) * np.sin(np.pi * k) ** 2 + band(x, 900, 3800) * np.sin(np.pi * k) ** 5 * 0.8) * 0.9
+
+
+QUIET = dict(fight=0, feet=0, hooves=0, elephants=0)
+
+
+def heard(scene):
+    """A planned scene says itself what is heard, by sentence: (what, from, to, how strong) in seconds of the scene."""
+    cues = scene["cues"]
+    return [(what, 0.0 if first == 0 else cues[first][0] - 0.1, scene["dur"] if last == len(cues) - 1 else cues[last][1] + 0.15, k) for what, first, last, k in scene["sounds"]]
+
+
+def planned_sound(bus, hits, start, scene, rng):
+    for what, a, b, k in heard(scene):
+        if what in QUIET:
+            battle_sound(bus, hits, start + a, b - a, {**QUIET, what: k}, rng)
+        elif what == "hammer":                                       # many mallets, and one close by that keeps time
+            for t in start + a + rng.random(int(11 * (b - a))) * (b - a):
+                put(hits, knock(rng), t, 0.22 * k * rng.uniform(0.4, 1), rng.uniform(-0.9, 0.9))
+            for t in np.arange(start + a + 0.1, start + b, 0.31):
+                put(hits, knock(rng), t, 0.55 * k, 0.25)
+        elif what == "crack":
+            put(hits, crack(rng), start + a + 0.1, 1.1 * k)
+        elif what == "horn":
+            for note, late in ((50, 0), (57, 0.04), (62, 0.09)):
+                put(hits, horn(note, min(2.6, b - a)), start + a + late, 0.38 * k, 0.2)
+        elif what == "whoosh":
+            put(hits, whoosh(min(1.6, b - a), rng), start + a, 0.5 * k)
+        elif what == "knock":
+            put(hits, thud(rng), start + a + 0.95, 0.9 * k)
+            put(hits, knock(rng), start + a + 0.95, 0.9 * k)
+
+
 def action(battle, name):
     """What can be heard in a battle scene: fighting, marching feet, hooves, elephants (0 to 1 each)."""
     ph, sides, units, looks = battle["phases"][name], battle["sides"], battle["units"], battle["looks"]
@@ -359,8 +423,10 @@ def build(scenes, texts, out, battle):
     n, rng = int(total * SR) + SR, np.random.default_rng(11)
     acts = []
     for s in scenes:
-        act = action(battle, s["phase"]) if s["kind"] == "battle" else dict(fight=0, feet=0, hooves=0, elephants=0)
-        act["heat"] = 0.28 if s["kind"] != "battle" else 0.5 + 0.45 * max(act["fight"], 0.8 * act["hooves"], 0.8 * act["elephants"])
+        act = action(battle, s["phase"]) if s["kind"] == "battle" else dict(QUIET)
+        for what, _, _, k in heard(s) if s["kind"] == "board" else ():
+            act[what] = max(act.get(what, 0), k)
+        act["heat"] = 0.28 if s["kind"] not in ("battle", "board") else 0.5 + 0.45 * max(act["fight"], 0.8 * act["hooves"], 0.8 * act["elephants"])
         acts.append(act)
     speech, spoken = narration(scenes, starts, texts, total)
     fx, hits = np.zeros((2, n), np.float32), np.zeros((2, n), np.float32)
@@ -369,6 +435,8 @@ def build(scenes, texts, out, battle):
     for s, t0, act in zip(scenes, starts, acts):
         if s["kind"] == "battle":
             battle_sound(fx, hits, t0, s["dur"], act, rng)
+        elif s["kind"] == "board":
+            planned_sound(fx, hits, t0, s, rng)
     fx, hits, music = room(fx, 1.1, 0.22), room(hits, 1.1, 0.22), score(scenes, starts, total, acts)
     level, gain = rms(speech), duck(spoken, n)
     mix = np.stack([speech, speech])

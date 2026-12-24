@@ -41,6 +41,7 @@ const vn = (x, y, s) => { const i = Math.floor(x), j = Math.floor(y), u = smooth
 const fbm = (x, y, s, o = 4) => { let a = 0, w = .5, f = 1; for (let k = 0; k < o; k++) { a += vn(x * f, y * f, s + k) * w; w *= .5; f *= 2.03; } return a; };
 
 export class Battle {
+  static palettes = PALETTES;
   constructor(world, job, quality) {
     this.w = world; this.job = job; this.q = quality; this.pal = PALETTES[job.ground || 'dry']; this.seed = job.seed || 1;
     this.scene = world.scene; this.group = new THREE.Group(); this.scene.add(this.group);
@@ -63,7 +64,7 @@ export class Battle {
   buildGround() {
     const mk = (size, n, hole) => {
       const g = new THREE.PlaneGeometry(size, size, n, n); g.rotateX(-Math.PI / 2); const p = g.attributes.position;
-      for (let i = 0; i < p.count; i++) { let x = p.getX(i), z = p.getZ(i); if (hole) { const k = Math.pow(Math.max(Math.abs(x), Math.abs(z)) / (size / 2), 1.6); const f = k * size / 2 / Math.max(1, Math.max(Math.abs(x), Math.abs(z))); x *= f; z *= f; p.setX(i, x); p.setZ(i, z); } p.setY(i, this.height(x, z)); }
+      for (let i = 0; i < p.count; i++) { let x = p.getX(i), z = p.getZ(i); if (hole) { const e = Math.max(Math.abs(x), Math.abs(z)) / (size / 2), k = this.warp ? this.warp(e) : Math.pow(e, 1.6); const f = k * size / 2 / Math.max(1, Math.max(Math.abs(x), Math.abs(z))); x *= f; z *= f; p.setX(i, x); p.setZ(i, z); } p.setY(i, this.height(x, z)); }
       g.computeVertexNormals(); return g;
     };
     const P = this.pal, u = this.gU = { tNoise: this.w.shared.tNoise, uTime: this.w.shared.uTime, cA: { value: new THREE.Vector3(...P.a) }, cB: { value: new THREE.Vector3(...P.b) }, cC: { value: new THREE.Vector3(...P.c) }, cH: { value: new THREE.Vector3(...P.hill) } };
@@ -86,7 +87,7 @@ export class Battle {
              +vec2(texture2D(tNoise,q3+vec2(e,0.)).g-texture2D(tNoise,q3-vec2(e,0.)).g,texture2D(tNoise,q3+vec2(0.,e)).g-texture2D(tNoise,q3-vec2(0.,e)).g)*2.4;
             normal=normalize(normal-(viewMatrix*vec4(b.x,0.,b.y,0.)).xyz*fade); }`);
     };
-    const near = new THREE.Mesh(mk(9000, 300, true), m); near.receiveShadow = true; near.frustumCulled = false; this.group.add(near);
+    const near = new THREE.Mesh(mk(9000, this.warp ? 480 : 300, true), m); near.receiveShadow = true; near.frustumCulled = false; this.group.add(near);
     if (this.job.river || this.job.lake) {
       const g = this.job.lake ? new THREE.PlaneGeometry(1800, 720, 1, 1) : new THREE.PlaneGeometry(60, 1400, 1, 1); g.rotateX(-Math.PI / 2);
       const wm = new THREE.MeshStandardMaterial({ color: new THREE.Color(.035, .075, .075), roughness: .08, metalness: 0, envMapIntensity: 1.5 });

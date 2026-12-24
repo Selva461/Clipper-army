@@ -12,6 +12,8 @@ import casting
 import voice
 
 BATTLES = Path(__file__).resolve().parent / "battles"
+STAGES = Path(__file__).resolve().parent / "web" / "stage"
+SOUNDS = ("fight", "feet", "hooves", "hammer", "crack", "horn", "whoosh", "knock")          # what a planned scene can ask for, by sentence
 CREAM, GOLD, IRON = "#f0e2ba", "#ffd05a", "#d8dde2"
 TEAM = {"red": "#e02b24", "blue": "#2f6fe8", "green": "#1c9a52", "purple": "#9a35d6", "orange": "#e8791c", "teal": "#159a9a"}
 SIDE_COLOR = {"red": "rome", "blue": "carthage", "purple": "macedon", "green": "persia", "orange": "gold", "teal": "persia"}       # colour words a map line may use
@@ -57,6 +59,21 @@ SOLDIERS = {
 # What can stand on the field, and how its place is written: across, then down (0 is the far edge, 1080 the near one).
 PROPS = {"forest": r"(\d+-\d+ \d+-\d+)", "wall": r"(\d+-\d+ \d+)", "stakes": r"(\d+-\d+ \d+) (?P<face>north|south)", "wagons": r"(\d+-\d+ \d+-\d+)", "tent": r"(\d+ \d+)(?: (?P<color>#\w{6}))?", "fire": r"(\d+-\d+ \d+)", "stream": r"(\d+-\d+)", "loaves": r"(\d+-\d+ \d+-\d+)"}
 MOODS = ("dawn", "day", "haze", "dusk", "storm", "mist", "night", "thunder")
+
+
+def _board(battle, rest, line):
+    """`name | sound 0-1 .8; sound 2`: a scene of the planned set in web/stage/<battle>.js, and what is heard from which sentence to which."""
+    name, sounds = (_parts(rest, 1, line) + [""])[:2]
+    script = STAGES / f"{battle}.js"
+    if not script.exists() or not re.search(rf"^  {re.escape(name)}: \[$", script.read_text(encoding="utf-8"), re.M):
+        raise Mistake(f"web/stage/{battle}.js has no scene called {name!r}: {line!r}")
+    heard = []
+    for part in filter(None, (s.strip() for s in sounds.split(";"))):
+        m = re.fullmatch(r"(\w+) (\d+)(?:-(\d+))?(?: (\d*\.\d+|1))?", part)
+        if not m or m[1] not in SOUNDS:
+            raise Mistake(f"a sound is one of {', '.join(SOUNDS)}, then its sentences and how strong (0 to 1), like `fight 0-1 .8`: {part!r}")
+        heard.append([m[1], int(m[2]), int(m[3] or m[2]), float(m[4] or 1)])
+    return ("board", battle, name, heard)
 
 
 def dress(kind, color):
@@ -333,8 +350,10 @@ def build(name, text):
             elif kind == "map":
                 view, _, items_ = rest.partition(":")
                 vis = ("map", tuple(float(v) for v in view.split()), _map_items(items_, line))
+            elif kind == "board":
+                vis = _board(name, rest, line)
             else:
-                raise Mistake(f"scenes are battle, hero, quote and map: {line!r}")
+                raise Mistake(f"scenes are battle, board, hero, quote and map: {line!r}")
             if kind in ("hero", "quote") and f"_{k}" not in heroes:
                 raise Mistake(f"no hero called {k!r}: {line!r}")
             if kind in ("battle", "hero") and vis[-1] not in phases:

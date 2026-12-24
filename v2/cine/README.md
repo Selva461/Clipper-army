@@ -64,6 +64,9 @@ that names the wrong line if there is a mistake.
   Danger in the first picture, one everyday comparison, and a last line that brings the beginning back. Say the hero's name when the camera should find him. Without it, that Short is only the opening of the film, which stops before anything is answered.
   `## Short: name | hook | title`, at the end of the file, starts one more Short with scenes and words of its own (`film_<battle>_<name>`), under the same rules.
   Scenes: `[battle phase]`, `[hero name phase]`, `[quote name | words | source]`, `[map lon lat km: mark Place | Label | blue; route A > B red; swords Place; pulse Place]`.
+  `[board name | fight 0-1 .8; crack 2]` shows a scene of a planned set, for the one Short that has to be as good as we can make it: `web/stage/<battle>.js` builds the
+  place and says what is seen, sentence by sentence (`say: 2` starts a shot with the third sentence, `at: .5` half way through it). After the bar: what is heard, from
+  which sentence to which (counted from 0), and how strong. Sounds: fight, feet, hooves, hammer, crack, horn, whoosh, knock. `web/stage/alesia.js` is the example.
   `{BIG WORDS}` appear on screen with the sentence after them, `{^BIG WORDS}` also show that moment from above, `{*BIG WORDS}` the wall or the stakes that stand there, from near.
 - `poster: saladin | sting | NO WATER | .6` is the YouTube cover: a shouting face in front, that phase seen from above behind it, up to three words in
   capitals (what happens, true, never "the whole battle"), and how far into the phase (.6 if not said). The first `poster:` line is for the 3 to 5 minute

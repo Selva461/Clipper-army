@@ -158,6 +158,11 @@ def scenes_for(episode, cast, lead=0.15):
         if kind == "battle":
             s.update(phase=vis[1], mood=moods.get(vis[1], {}).get("mood", "day"), caps=episode.BATTLE["phases"][vis[1]][3], first=first_battle)
             first_battle = False
+        elif kind == "board":
+            late = [what for what, _, last, _ in vis[3] if last >= len(cues)]
+            if late:
+                raise ValueError(f"scene {vis[2]} has {len(cues)} sentences, so {late[0]} cannot be heard after them")
+            s.update(stage=vis[1], board=vis[2], sounds=vis[3], print=stage_print(vis[1]))
         elif kind == "map":
             s.update(atlas_layers.scene(vis, cues, s["dur"], episode))
         elif kind == "chapter":
@@ -362,7 +367,8 @@ def encoder(out, nvenc):
 # already drawn by the older one stay good. (new print, old print, the new things)
 # A change that alters how every man looks or where the camera stands, like the 23 Dec acting and phone cutting, gets no line here: its films are drawn again.
 BETTER = {"redraw"}       # no battle has this, so nothing finished is drawn again: 24 Dec, turning on a curve, a heavier gallop, men out of step
-SAME_PICTURE = [("c87b2ea879e18137193a25d9183f91cb8e35bba8", "f7ba4a2120e0e448bf1d260073d9a937e7a68b4b", BETTER | {"queen"}),       # 24 Dec: in a Short, charging riders come at the camera
+SAME_PICTURE = [("98bb58aae570473bb8c65296700acfbf930c79ae", "c87b2ea879e18137193a25d9183f91cb8e35bba8", BETTER | {"queen"}),       # 24 Dec: planned sets (web/stage) and a finer ground for them; every other picture is unchanged
+                ("c87b2ea879e18137193a25d9183f91cb8e35bba8", "f7ba4a2120e0e448bf1d260073d9a937e7a68b4b", BETTER | {"queen"}),       # 24 Dec: in a Short, charging riders come at the camera
                 ("f7ba4a2120e0e448bf1d260073d9a937e7a68b4b", "694e00b40bbc6d3ba38adc19cda24028ee4b60bf", BETTER | {"queen"}),       # 24 Dec: an upright spear or flag stays upright whatever the arm does
                 ("694e00b40bbc6d3ba38adc19cda24028ee4b60bf", "e091fe2f954e6d93e4bfd18435a90648fd210c71", BETTER | {"queen"}),       # 24 Dec: Shorts open on whoever comes at the camera; elephants run like elephants
                 ("e091fe2f954e6d93e4bfd18435a90648fd210c71", "d2314b3cb9d39d4118dc0105b703758aa244faef", BETTER | {"queen"}),       # 24 Dec: elbows, bending trunks, blows, falls, a real gallop; finished films stay, those that should have it are drawn again on purpose
@@ -389,6 +395,11 @@ def engine_print():
     for f in sorted((HERE / "web").glob("*.js")):
         h.update(f.read_bytes())
     return h.hexdigest()
+
+
+def stage_print(name):
+    """A planned scene is drawn again when its own set changes; no other battle notices."""
+    return hashlib.sha1(b"".join((HERE / "web" / "stage" / f).read_bytes() for f in ("stage.js", f"{name}.js"))).hexdigest()
 
 
 def fingerprint(job, k, engine):

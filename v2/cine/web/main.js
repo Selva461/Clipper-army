@@ -9,12 +9,15 @@ const Q = { draft: { samples: 2, ao: 6, dof: 14, shadow: 2048, grass: 16000, dus
 const job = await (await fetch('/job.json')).json(), q = { ...Q[job.quality || 'film'], ...(job.q || {}) }, W = job.w, H = job.h, FPS = job.fps;
 await Promise.all(['700 20px Cinzel', '900 20px Cinzel', '600 20px Garamond', 'italic 600 20px Garamond'].map(f => document.fonts.load(f)));
 const world = new World(W, H, q), ui = new Overlay(W, H); document.body.appendChild(ui.c);
-let battle = null, atlas = null, current = null;
-const visible = kind => { if (battle) battle.group.visible = kind !== 'map'; if (atlas) atlas.group.visible = kind === 'map'; world.dome.visible = kind !== 'map'; };
+let battle = null, atlas = null, stage = null, current = null;
+const visible = kind => { if (battle) battle.group.visible = kind !== 'map' && kind !== 'board'; if (stage) stage.group.visible = kind === 'board'; if (atlas) atlas.group.visible = kind === 'map'; world.dome.visible = kind !== 'map'; };
+
+async function openStage(name) { const { Stage } = await import('./stage/stage.js'); return new Stage(world, job.battle, q, (await import(`./stage/${name}.js`)).default); }     // a planned set, loaded only by the videos that have one
 
 async function enter(seg) {
   if (current === seg) return; current = seg;
   if (seg.kind === 'map') { atlas ??= new Atlas(world, job); world.setMood('atlas'); await atlas.setView(seg); }
+  else if (seg.kind === 'board') stage ??= await openStage(seg.stage);
   else { battle ??= new Battle(world, job.battle, q); battle.setPhase(seg.phase); battle.introduce(seg); world.setMood(battle.hero ? { ...MOODS.dawn, az: battle.hero.f > 0 ? 332 : 118, el: 24 } : seg.mood || 'day'); battle.plan(seg); }
   visible(seg.kind); world.fogOn = seg.kind === 'map' ? 0 : 1;
 }
@@ -22,6 +25,7 @@ async function enter(seg) {
 function pose(seg, t) { // everything that moves, at scene time t
   const p = clamp(t / seg.dur);
   if (seg.kind === 'map') { world.shared.uTac.value = 0; atlas.update(seg, t); return {}; }
+  if (seg.kind === 'board') return stage.pose(seg, t);
   const v = battle.shoot(t, seg.dur); battle.arrowA = seg.kind === 'battle' ? v.wide : 0; world.shared.uTac.value = v.shot.type === 'tactic' && seg.kind === 'battle' ? 1 : 0; battle.update(battle.hero ? 1 : p, t + seg.clock, seg.dur, world.camera); return v;
 }
 
@@ -34,6 +38,7 @@ function overlay(seg, t, v) {
   if (seg.kind === 'quote') { ui.quote(seg.text, seg.source, inOut(0, seg.dur, .5), t, !!seg.hero); if (seg.words) ui.spoken(seg.words, t, '', 0); return; }
   const beats = seg.beats || [], b = beats.findLastIndex(x => t >= x.t0 - .1), beat = b < 0 ? null : beats[b], beatA = beat ? smooth((t - beat.t0 + .1) / .22) * smooth((Math.min(beats[b + 1]?.t0 ?? 1e9, seg.dur, beat.t0 + 6.5) - t) / .2) : 0, hooked = seg.words && seg.hook && t < seg.hookEnd;
   if (seg.kind === 'hero') ui.card(seg.name, seg.line, B.teams[battle.hero.f > 0 ? 0 : 1]?.color || '#e9c878', smooth((t - .25) / .5) * (battle.hero.blow === null ? 1 : 1 - smooth((t - battle.hero.blow + 2.2) / .4)), beatA);     // the name makes room for whoever steps up to strike him
+  if (seg.kind === 'board') for (const [at, name, color, up] of v.tags) ui.pointer(at, world.camera, name, color, smooth((v.local - .15) * 4) * smooth((v.len - v.local) * 5), t, up, true);
   if (seg.kind === 'battle') { // say little: the two armies, and whoever is being talked about right now (an army already named by its biggest unit is not named twice)
     const key = v.shot.type === 'tactic' && v.shot.heard ? battle.names.findLast(n => n[0] <= t + .3 && n[0] >= v.shot.t0 - .4)?.[1].split('#')[0] || v.shot.heard : v.shot.heard, A = battle.live.find(x => x.u.key === key), secret = battle.ph.secret || [], name = key && !secret.includes(key) && (B.labels[key] || A?.u.leader), a = smooth((t - v.shot.t0 - .15) * 3) * smooth((v.shot.t1 - t) * 4), top = A && { foot: 3.0, horse: 4.0, elephant: 5.4, chariot: 4.2 }[A.u.kind];
     const high = v.shot.type === 'tactic', crown = u => high ? 14 : { foot: 3.4, horse: 5.0, chariot: 5.2, elephant: 6.9 }[u.kind];
@@ -44,7 +49,7 @@ function overlay(seg, t, v) {
     if (v.wide > 0) for (const f of battle.fights()) ui.clash([f[0], battle.height(...f) + 1, f[1]], world.camera, v.wide, t);
     if (!beats.length && !B.teams.length && !seg.words) for (const [text, p0] of seg.caps || []) if (v.wide) ui.caption(text, v.wide * smooth((p - Math.min(p0, .02)) * 9));
   }
-  if (beat && !hooked) ui.headline(beat.text, beatA);
+  if (beat && !hooked) ui.headline(beat.text, seg.end && seg.kind === 'board' ? beatA * (1 - smooth((t - seg.dur + 2.4) / .3)) : beatA);     // the end card stands alone
   if (seg.words) ui.spoken(seg.words, t, seg.hook || '', seg.hook ? smooth(((seg.hookEnd ?? 1e9) - t) / .4) : 0); else if (!seg.clean) ui.mark();
   if (seg.end) { const a = smooth((t - seg.dur + 2.2) / .5); if (a > 0) { ui.x.fillStyle = `rgba(6,5,8,${.55 * a})`; ui.x.fillRect(0, 0, W, H); ui.title(seg.end[0], seg.end[1], a, .46); } }
 }
@@ -53,7 +58,8 @@ function overlay(seg, t, v) {
 // and its shutter closes sooner, so that a wild ride stays readable
 let shutter = .5;
 function exposures(seg, t) {
-  shutter = .5; if (q.sub < 2 || seg.kind === 'map' || battle.hero) return q.sub;
+  shutter = .5; if (seg.kind === 'board') { if (q.sub < 2) return q.sub; const px = stage.speed(seg, t, FPS); shutter = clamp(.5 * 14 / Math.max(px, 1), .16, .5); return Math.round(clamp(px * shutter / 2.5, q.sub, q.sub * 3)); }
+  if (q.sub < 2 || seg.kind === 'map' || battle.hero) return q.sub;
   const cam = world.camera; battle.shoot(t, seg.dur); const x = cam.position.x, z = cam.position.z; const v = battle.shoot(Math.min(seg.dur, t + .5 / FPS), seg.dur); if (v.shot.type === 'tactic') return q.sub;
   const px = Math.hypot(cam.position.x - x, cam.position.z - z) / world.focus * H / (2 * Math.tan(cam.fov * Math.PI / 360)); shutter = clamp(.5 * 14 / Math.max(px, 1), .16, .5); return Math.round(clamp(px * shutter / 2.5, q.sub, q.sub * 3));
 }

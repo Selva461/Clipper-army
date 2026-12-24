@@ -1,8 +1,10 @@
 """Checks that need no graphics card: every battle maps cleanly onto the engine, and the text and sound pieces add up."""
 import json
+import re
 import shutil
 import subprocess
 import sys
+import types
 from pathlib import Path
 
 import numpy as np
@@ -239,7 +241,7 @@ def test_every_short_opens_with_its_own_question(name):
 def test_a_hill_camels_and_steel_horses_spare_every_battle_without_them(monkeypatch, tmp_path):
     new, before = render.engine_print(), "5b769e720fc1737c744a31282250ea896a051002"
     assert render.SAME_PICTURE[0][0] == new
-    turban, afoot, lake, hill = (before for _, before, _ in render.SAME_PICTURE[13:17])                              # the engine that first had hills and camels, before the lake
+    turban, afoot, lake, hill = (before for _, before, _ in render.SAME_PICTURE[14:18])                              # the engine that first had hills and camels, before the lake
     monkeypatch.setattr(render, "Farm", lambda *a: pytest.fail("drew a finished scene again"))
     for battle, engine in [({"props": {}}, before), ({"looks": {"a": {"mount": "horse"}}}, before), ({"ridge": [400, 660, 8]}, hill), ({"lake": 880}, lake), ({"looks": {"a": {"afoot": True}}}, afoot), ({"looks": {"a": {"helmet": "turban"}}}, turban), ({"looks": {"a": {"camel": True}}}, hill), ({"looks": {"a": {"queen": True}}}, new)]:
         job = dict(battle=battle, scenes=[dict(index=0, dur=1)])
@@ -495,6 +497,61 @@ def test_words_about_a_wall_or_stakes_can_show_them_from_near(tmp_path):
     phase = next(line.split()[1] for line in text.splitlines() if line.startswith("phase "))
     with pytest.raises(library.Mistake, match="none stand"):
         library.build("x", f"{text}\n\n## Short: chain | A hook | A title\n[battle {phase}]\n{{*THE WALL}} What do you do?\n")
+
+
+def board_scenes():
+    """Every planned scene of every battle, with the shots its script has for it."""
+    for name in library.names():
+        for short in render.shorts_of(name, ep(name)):
+            for s in render.make_job(name, size=(1080, 1920), short=short["name"])["scenes"]:
+                if s["kind"] == "board":
+                    script = (library.STAGES / f"{s['stage']}.js").read_text(encoding="utf-8")
+                    shots = re.search(rf"^  {s['board']}: \[$(.*?)^  \],$", script, re.M | re.S)[1]
+                    yield s, [(int(a), float(b or 0)) for a, b in re.findall(r"^    \{ say: (\d+),(?: at: ([.\d]+),)?", shots, re.M)]
+
+
+def test_a_planned_scene_has_a_picture_for_every_sentence_in_order():
+    scenes = list(board_scenes())
+    assert scenes
+    for s, shots in scenes:
+        assert shots == sorted(set(shots)) and shots[0] == (0, 0), s["board"]
+        assert {say for say, _ in shots} <= set(range(len(s["cues"]))), s["board"]
+        gaps = [i for i in range(len(s["cues"])) if i not in {say for say, _ in shots}]
+        assert all(i - 1 not in gaps for i in gaps), s["board"]                   # one moving picture may carry two sentences, never three
+
+
+def test_a_planned_scene_is_heard_sentence_by_sentence():
+    s = next(s for s, _ in board_scenes() if any(what == "crack" for what, *_ in s["sounds"]))
+    spans = sound.heard(s)
+    assert all(0 <= a < b <= s["dur"] for _, a, b, _ in spans)
+    rng, n = np.random.default_rng(1), int((s["dur"] + 4) * sound.SR)
+    loud = {}
+    for what in library.SOUNDS:
+        fx, hits = np.zeros((2, n), np.float32), np.zeros((2, n), np.float32)
+        sound.planned_sound(fx, hits, 0.0, {**s, "sounds": [[what, 1, 1, 1.0]]}, rng)
+        both, start = np.abs(fx + hits).max(0), int((s["cues"][1][0] - 0.2) * sound.SR)
+        loud[what] = both.max()
+        assert both[:start].max() == 0, what                                      # nothing before its sentence
+    assert min(loud.values()) > 0.05, loud
+
+
+def test_a_planned_scene_is_drawn_again_only_when_its_own_set_changes(monkeypatch):
+    job = render.make_job("alesia", size=(1080, 1920), short="alesia_chain")
+    before = render.fingerprint(job, 0, "engine")
+    monkeypatch.setattr(render, "stage_print", lambda name: "new")
+    assert render.fingerprint(render.make_job("alesia", size=(1080, 1920), short="alesia_chain"), 0, "engine") != before
+
+
+def test_a_battle_file_cannot_ask_for_a_planned_scene_or_sound_that_is_not_there():
+    text = (library.BATTLES / "alesia.txt").read_text(encoding="utf-8")
+    for old, wrong in (("[board hook", "[board nowhere"), ("| fight 0-2;", "| singing 0-1 .8;"), ("| fight 0-2;", "| fight one;")):
+        assert old in text
+        with pytest.raises(library.Mistake):
+            library.build("alesia", text.replace(old, wrong))
+    with pytest.raises(ValueError, match="cannot be heard"):
+        episode = types.SimpleNamespace(**vars(ep("alesia")))
+        episode.SEGMENTS, episode.BEATS = [(("board", "alesia", "hook", [["fight", 0, 9, 1.0]]), "One. Two.")], [[]]
+        render.scenes_for(episode, dict(scenes={}, order=[]))
 
 
 def test_motion_tells_a_still_picture_from_a_moving_one(tmp_path):
