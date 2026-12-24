@@ -1,6 +1,6 @@
 # Clipper Army master runbook: machine version
 
-Version 1.18, 24 Dec 2026. Owner: Avles. Readers: Claude sessions, project threads, any coding agent.
+Version 1.19, 24 Dec 2026. Owner: Avles. Readers: Claude sessions, project threads, any coding agent.
 Plain-English twin: `docs/runbook/RUNBOOK-plain.md` (same steps, same numbers, written for Avles to check).
 
 ---
@@ -330,6 +330,10 @@ YT: AI disclosure optional for TTS fiction; tick "altered/synthetic" for realist
 
 R8.1 **Watchable muted** test (STANDING): a muted viewer must stay for the visuals alone. Cut/change every 2-3 s
 (Shorts), 3-5 s (long-form scenes).
+R8.1a **Works without sound and without English (new 24 Dec, MrBeast-leaderboard dossier):** when choosing a Short's
+moment or beat, prefer one a viewer understands with the sound off and no English (action, faces, a visible result).
+The top views-gained channels of 2026 are mostly visual couple/family Shorts. Fits R12A. Research:
+`docs/research/high-volume-shorts-channels-2026-12-24.md`.
 R8.2 **Allowed sources only**: Pexels, Pixabay (key in .env), our own recorded gameplay (incl. our own Minecraft), CC0
 models (Quaternius, Kenney, KayKit, Poly Haven), public-domain archival/paintings, Natural Earth maps, code-rendered
 graphics. **Banned**: others' Minecraft parkour, GTA footage (non-commercial), Google Earth Studio, any clip we did not
@@ -526,6 +530,12 @@ fill only the window the video is in.
 R13.2 **Read for every Short (Studio-only, not in the API):** Shown in feed, Stayed to watch (target ≥70%), % viewed.
 API has views, engagedViews, AVD, avg % viewed. Until a Studio reader exists, a laptop session reads Studio in the
 built-in browser (Avles signed in) once per 72 h report.
+R13.2a **Judge Shorts on engaged views, % watched (Stayed to watch) and subscribers gained, never public views alone**
+(new 24 Dec). VERIFIED: since 31 Mar 2025 a public Shorts view counts every start or replay with no minimum watch time;
+YPP eligibility and Shorts revenue use engaged views (YT Help 10059070). Bars, kill lines and winner triggers that say
+"views" mean engaged views for Shorts where the API or Studio has them. Public totals and "views gained" leaderboards
+also swing when videos are deleted or privated (Cadel and Mia: about 4,300 public videos and 9.4B public views gone 17-21
+Dec 2026; cause unknown).
 R13.3 **Long-form**: intro = % still watching at 30 s (VERIFIED definition, YT Help 9314415); key moments (top moments,
 spikes, dips) show only for videos ≥60 s with ≥100 views. AVD target ≥25% (kill line), CTR ≥5% good (3D test bar).
 R13.4 **Retention diagnosis (new step, from YT Help 9314415):**
@@ -573,6 +583,9 @@ stays live.
 R14A.4 **Every re-run changes at least 3 of these** (substantive, not cosmetic): new opening 2-3 s (re-cut or re-voiced
 first line), new on-screen hook text angle, new title and caption angle, different music bed, re-edited structure (new cold
 open / beat order), new background footage. The story itself stays.
+**Always required in every re-run (new 24 Dec): a new opening, a new cover AND a new title.** A title or call-to-action
+change alone is never a re-run: it is the high-spam-risk pattern (inauthentic content, renamed from "repetitious" 15 Jul
+2025, YT Help 1311392). Never copy the 20-40 identical uploads a day of the big Shorts farms.
 **Banned changes** (detection evasion = spam policy): speed-up/pitch shift, mirror/flip, crop/zoom to dodge matching, heavy
 filters, noise overlays, metadata-only changes.
 R14A.5 **Dose:** start with 3 re-runs per winner, at least 7 days apart, never 2 re-runs of the same video in one day.
@@ -696,6 +709,7 @@ long ChatClipIt items going to IG; Related-video links; Test & compare titles/th
 
 | Date | Version | Change | Who |
 |---|---|---|---|
+| 24 Dec 2026 | 1.19 | From the MrBeast-leaderboard dossier: re-runs always change opening, cover and title (R14A.4); Shorts judged on engaged views, % watched, subs gained (R13.2a); prefer moments that work muted and without English (R8.1a); 25/day identical uploads rejected | Claude, asked by Avles via coordinator |
 | 24 Dec 2026 | 1.18 | PTD vs Peak Stream test closed (no winner, both stopped); Peak Stream machines = English v2/invent films after Avles approves the first Tamil films, no separate pilot | Claude, from channel plan thread |
 | 24 Dec 2026 | 1.17 | New R10.7 small habits of winning battle channels (topic crowding check, opening, speed, ending, pinned comment, end screen, channel page; 4-video test); R10.6 Emperors covers drawn by the engine | Claude, asked by Avles |
 | 24 Dec 2026 | 1.16 | New R8.3B Invention Shorts in Tamil (Hindi later), engine v2/invent PR #22; channel not created yet, not in channels.json | Claude, asked by Avles via coordinator |

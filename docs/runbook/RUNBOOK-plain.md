@@ -1,6 +1,6 @@
 # Clipper Army: how we do everything (plain version)
 
-Version 1.18, 24 Dec 2026. This is the version for Avles to read and check. Claude follows a more detailed twin
+Version 1.19, 24 Dec 2026. This is the version for Avles to read and check. Claude follows a more detailed twin
 (`RUNBOOK-machine.md`) with the exact commands and file names. Both say the same thing. If you change a step here,
 Claude changes it in both.
 
@@ -118,6 +118,8 @@ record book of every video. The dashboard "My Channels" (Desktop shortcut) shows
 - Voice: Kokoro (free, on the laptop). Each channel has its own voice. Shorts are fast but natural; long videos slower.
 - Instagram gets the "AI" label on every Reel automatically, because Instagram requires it for AI voices.
 - Backgrounds must be fun to watch **with the sound off**, changing every 2-3 seconds.
+- **New (24 Dec): pick moments people understand with the sound off and without English** (action, faces, a clear
+  result). The most-viewed Shorts channels of 2026 are mostly this kind, and it helps us reach the whole world.
 - Only footage we're allowed to use: Pexels, Pixabay, our own recordings, free 3D models, public-domain paintings,
   maps and our own animations. Never other people's Minecraft parkour or GTA footage.
 - Story look: cartoon style, comic as backup. Every story Short opens with our title card, which is also its cover.
@@ -167,6 +169,9 @@ You changed the target from the US to the whole world. This is how every channel
 - For Shorts, two numbers only YouTube Studio shows: **"Shown in feed"** (did YouTube show it?) and **"Stayed to watch"**
   (did people stay? aim for 70%+). If it wasn't shown, the problem is the channel, not the video. If it was shown but
   people swiped, the opening is the problem.
+- **New (24 Dec): for Shorts we judge "engaged views", how much people watched, and new subscribers, never the public
+  view count alone.** Since March 2025 YouTube counts a public view every time a Short starts or replays, even for one
+  second. Money and monetization use engaged views.
 - For long videos: how many are still watching at 30 seconds, the average watch time (stop line 25%), and the dips.
 - **New: reading the retention graph.** A drop early = the opening didn't match the title. A dip in the middle = that
   part was boring, so we cut that kind of beat in future stories. A bump = people rewatched (great, or confusing). A
@@ -189,6 +194,8 @@ When one of our videos gets popular, we post it again on the same channel with r
 - **Only our own videos**, never other people's footage, and only on the same channel.
 - **When:** after 3 days the video has 3x the channel's usual views and people watched it at least as long as usual.
 - **Each repost changes at least 3 things:** a new opening, new hook text, a new title and caption, different music, a re-edit or new background. The story stays the same.
+- **New (24 Dec): the opening, the cover and the title always change.** Changing only the title is never a repost, and we
+  never copy the big channels' 20-40 identical uploads a day: that is what YouTube's spam rules target.
 - **Never tricks** like speeding it up, flipping it or cropping it to fool YouTube. YouTube bans that as spam.
 - **How many:** 3 reposts, at least a week apart. Reposts stay under a fifth of a channel's videos. More only if the numbers hold.
 - **Stop at once** if YouTube or Instagram shows any warning, if two reposts in a row get under half the original's views, or if the channel's other videos start dropping.
@@ -236,6 +243,7 @@ Done: the Google app is published (23 Dec) and Emperors at War is verified (21 D
 
 | Date | Version | Change |
 |---|---|---|
+| 24 Dec 2026 | 1.19 | Reposts always get a new opening, cover and title; Shorts judged on engaged views; pick moments that work muted and without English |
 | 24 Dec 2026 | 1.18 | Plot Twist Daily vs Peak Stream test closed with no winner; Peak Stream's machines films come after the Tamil ones |
 | 24 Dec 2026 | 1.17 | Small habits copied from winning battle channels, and new covers for Emperors |
 | 24 Dec 2026 | 1.16 | New: Invention Shorts in Tamil (Hindi later); waits until you create the channel |
