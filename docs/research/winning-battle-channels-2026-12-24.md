@@ -75,7 +75,9 @@ These bars are our judgement for a channel this small, not a published benchmark
 
 ## Ready to paste: channel description
 
-> The strangest moments in the greatest battles, told in 3D so that anyone can follow. One trick, one mistake, one person who changed everything: Hannibal, Alexander, Caesar, Attila and people you have never heard of. Every story is checked against the ancient writers, and the sources are under each video. New battles every week.
+> The strangest moments in history's greatest battles, animated so that anyone can follow. One trick, one mistake, one person who changed everything: Hannibal, Alexander, Leonidas, Cleopatra and people you have never heard of. New battles every week. The voice is made with AI.
+
+Checked against the 9 public videos on 24 Dec: the Thermopylae and Actium Shorts name no sources, so the text doesn't promise sources under every video.
 
 ## How it was read
 
