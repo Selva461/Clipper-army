@@ -1409,6 +1409,51 @@
     "ru": "Как палка и грязное поле победили рыцарей Франции. Азенкур, 1415",
     "bn": "একটি লাঠি আর কাদামাঠ কীভাবে ফ্রান্সের নাইটদের হারায়। আজিনকোর্ট, ১৪১৫"
    }
+  },
+  "emperors/film_pelium_silence": {
+   "title": "Alexander Told His Army to Be Quiet. Then the Enemy Ran.",
+   "titles": {
+    "es": "Alejandro mandó callar a su ejército. Y el enemigo huyó. Pelio, 335 a. C.",
+    "pt": "Alexandre mandou seu exército ficar em silêncio. E o inimigo fugiu. Pélion, 335 a.C.",
+    "hi": "सिकंदर ने अपनी सेना को चुप रहने को कहा। फिर दुश्मन भाग गया। पेलियम, 335 ईसा पूर्व",
+    "id": "Aleksander menyuruh pasukannya diam. Lalu musuh pun kabur. Pelium, 335 SM",
+    "ar": "أمر الإسكندر جيشه بالصمت. ثم هرب العدو. بيليوم، 335 ق.م",
+    "fr": "Alexandre a ordonné le silence à son armée. Puis l'ennemi a fui. Pélion, 335 av. J.-C.",
+    "de": "Alexander befahl seinem Heer zu schweigen. Dann floh der Feind. Pelion, 335 v. Chr.",
+    "ja": "アレクサンドロスは全軍に沈黙を命じた。すると敵が逃げた。ペリオン、紀元前335年",
+    "ru": "Александр велел армии молчать. И враг побежал. Пелион, 335 до н.э.",
+    "bn": "আলেকজান্ডার সেনাকে চুপ থাকতে বললেন। তারপর শত্রু পালাল। পেলিয়াম, ৩৩৫ খ্রিস্টপূর্ব"
+   }
+  },
+  "emperors/film_heraclea_swap": {
+   "title": "This Man Is Not the King. He Is Only Wearing His Clothes.",
+   "titles": {
+    "es": "Este hombre no es el rey. Solo lleva su ropa. Heraclea, 280 a. C.",
+    "pt": "Este homem não é o rei. Só está usando as roupas dele. Heracleia, 280 a.C.",
+    "hi": "यह आदमी राजा नहीं है। इसने बस राजा के कपड़े पहने हैं। हेराक्लिया, 280 ईसा पूर्व",
+    "id": "Pria ini bukan raja. Dia hanya memakai pakaiannya. Heraclea, 280 SM",
+    "ar": "هذا الرجل ليس الملك. إنه يرتدي ملابسه فقط. هيراكليا، 280 ق.م",
+    "fr": "Cet homme n'est pas le roi. Il porte seulement ses habits. Héraclée, 280 av. J.-C.",
+    "de": "Dieser Mann ist nicht der König. Er trägt nur seine Kleider. Herakleia, 280 v. Chr.",
+    "ja": "この男は王ではない。王の服を着ているだけだ。ヘラクレア、紀元前280年",
+    "ru": "Этот человек не царь. На нём просто царская одежда. Гераклея, 280 до н.э.",
+    "bn": "এই লোকটি রাজা নয়। সে শুধু রাজার পোশাক পরেছে। হেরাক্লিয়া, ২৮০ খ্রিস্টপূর্ব"
+   }
+  },
+  "emperors/film_caudine_shepherd": {
+   "title": "How a Few Fake Shepherds Trapped a Whole Roman Army",
+   "titles": {
+    "es": "Cómo unos falsos pastores atraparon a todo un ejército romano. Horcas Caudinas, 321 a. C.",
+    "pt": "Como falsos pastores prenderam um exército romano inteiro. Forcas Caudinas, 321 a.C.",
+    "hi": "कुछ नक़ली चरवाहों ने पूरी रोमन सेना को कैसे फँसाया। कॉडाइन फ़ोर्क्स, 321 ईसा पूर्व",
+    "id": "Bagaimana beberapa gembala palsu menjebak seluruh pasukan Romawi. Caudine Forks, 321 SM",
+    "ar": "كيف أوقع رعاة مزيفون جيشًا رومانيًا كاملًا في الفخ. شعب كاوديوم، 321 ق.م",
+    "fr": "Comment de faux bergers ont piégé toute une armée romaine. Fourches Caudines, 321 av. J.-C.",
+    "de": "Wie ein paar falsche Hirten ein ganzes Römerheer fingen. Kaudinische Pässe, 321 v. Chr.",
+    "ja": "偽の羊飼い数人が、ローマ軍を丸ごと罠にかけた。カウディウム、紀元前321年",
+    "ru": "Как несколько мнимых пастухов поймали целую римскую армию. Кавдинское ущелье, 321 до н.э.",
+    "bn": "কয়েকজন নকল রাখাল কীভাবে গোটা রোমান সেনাকে ফাঁদে ফেলে। কডাইন ফর্কস, ৩২১ খ্রিস্টপূর্ব"
+   }
   }
  },
  "already_uploaded": {
