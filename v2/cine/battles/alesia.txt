@@ -1,5 +1,6 @@
 // Facts: Caesar, Gallic War 7.63-90 (Wikisource translation, checked 22 Dec 2026); Plutarch, Caesar 27; Cassius Dio 40.39-41 and 43.19 for the surrender and the end.
 // The Short `chain`: 7.69 (only a blockade can take it), 7.72-73 (too long a line, too few men, so hidden stakes), 7.74 (second line facing out), 7.87-88 (riders go around and hit them from behind).
+// "Almost all of Gaul": 7.89-90 (the Aedui and Arverni give in; some peoples fight on in 51 BC, book 8).
 // Caesar's figure for the relief army is his own and most historians think it is too high; the story says so.
 title: He Was Surrounded While Surrounding Them — Caesar's Craziest Battle
 opening: The man between two walls
@@ -140,8 +141,8 @@ phase end dusk: town falls 60
 {TWO WALLS} Today there is a giant statue of him, on that hill in France. He lost, and he is a hero there. And Caesar? He won because of a shovel. When everyone expected him to run, or to fight, he did something boring. He built a wall. And then he built another one.
 
 ## Short: chain | One enemy in front, one behind | How Caesar Got Trapped Between Two Armies, and Won
-[board hook | fight 0-1 .8; whoosh 2]
-You are Julius Caesar. There is an army in front of you, and an army behind you. How did you get here? You only wanted one little town.
+[board hook | fight 0 .8; whoosh 1]
+You are Julius Caesar, with an army in front of you, and an army behind you. How did you get here? You only wanted one little town.
 [board hill | feet 0 .6; fight 1 .6]
 {RUN UP THAT HILL?} But the town sits on a steep hill. You cannot just run up.
 [board wall | hammer 0-1; knock 2; whoosh 3; hammer 5 .5]
