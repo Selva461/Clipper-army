@@ -1,0 +1,1761 @@
+{
+ "films": {
+  "emperors_long/film_zama": {
+   "title": "Hannibal Sent 80 War Elephants at Scipio. Why Did Scipio Open Lanes in His Army?",
+   "titles": {
+    "es": "Aníbal envió 80 elefantes contra Escipión. ¿Por qué Escipión abrió pasillos?",
+    "pt": "Aníbal enviou 80 elefantes contra Cipião. Por que Cipião abriu corredores?",
+    "hi": "हैनिबल ने 80 हाथी भेजे। सिपियो ने सेना में रास्ते क्यों खोले?",
+    "id": "Hannibal kirim 80 gajah ke Scipio. Kenapa Scipio buka lorong?",
+    "ar": "أرسل حنبعل 80 فيلاً ضد سكيبيو. لماذا فتح سكيبيو ممرات؟",
+    "fr": "Hannibal a envoyé 80 éléphants contre Scipion. Pourquoi Scipion a-t-il ouvert des couloirs ?",
+    "de": "Hannibal schickte 80 Elefanten gegen Scipio. Warum öffnete Scipio Gassen?",
+    "ja": "ハンニバルは象80頭を投入。なぜスキピオは通路を開けたのか？",
+    "ru": "Ганнибал пустил 80 слонов на Сципиона. Зачем открыли проходы?",
+    "bn": "হ্যানিবাল ৮০ হাতি পাঠান। সিপিও কেন পথ খোলেন?"
+   }
+  },
+  "emperors/film_cannae_alps": {
+   "title": "How Do You Get War Elephants Over a River and the Snowy Alps? Hannibal, 218 BC",
+   "titles": {
+    "es": "¿Cómo cruzar elefantes de guerra por un río y los Alpes nevados? Aníbal, 218 a. C.",
+    "pt": "Como levar elefantes por um rio e pelos Alpes nevados? Aníbal, 218 a.C.",
+    "hi": "नदी और बर्फीले आल्प्स पार हाथी कैसे ले जाएं? हैनिबल, 218 ईसा पूर्व",
+    "id": "Bagaimana bawa gajah lewat sungai dan Alpen bersalju? Hannibal, 218 SM",
+    "ar": "كيف تعبر الأفيال نهراً وجبال الألب الثلجية؟ حنبعل، 218 ق.م",
+    "fr": "Comment faire passer des éléphants sur un fleuve et les Alpes enneigées ? Hannibal, 218 av. J.-C.",
+    "de": "Wie bringt man Elefanten über Fluss und verschneite Alpen? Hannibal, 218 v. Chr.",
+    "ja": "川と雪のアルプスを戦象でどう越える？ハンニバル、紀元前218年",
+    "ru": "Как провести слонов через реку и снежные Альпы? Ганнибал, 218 до н.э.",
+    "bn": "নদী ও তুষারাবৃত আল্পস পেরিয়ে হাতি কীভাবে নেবেন? হ্যানিবাল, ২১৮ খ্রিস্টপূর্ব"
+   }
+  },
+  "emperors/film_cannae_ambush": {
+   "title": "Why Did a Roman Army Walk Right Under Hannibal's Hidden Men? Lake Trasimene, 217 BC",
+   "titles": {
+    "es": "¿Por qué un ejército romano caminó bajo los hombres ocultos de Aníbal? Trasimeno, 217 a. C.",
+    "pt": "Por que um exército romano andou sob homens escondidos de Aníbal? Trasimeno, 217 a.C.",
+    "hi": "रोमन सेना हैनिबल के छुपे सैनिकों के नीचे क्यों चली? ट्रासिमीन झील, 217 ईसा पूर्व",
+    "id": "Kenapa pasukan Romawi lewat tepat di bawah prajurit Hannibal yang sembunyi? Trasimene, 217 SM",
+    "ar": "لماذا سار جيش روماني تحت جنود حنبعل المختبئين؟ تراسيمينو، 217 ق.م",
+    "fr": "Pourquoi une armée romaine passa-t-elle sous les hommes cachés d'Hannibal ? Trasimène, 217 av. J.-C.",
+    "de": "Warum lief ein Römerheer unter Hannibals versteckten Männern lang? Trasimenischer See, 217 v. Chr.",
+    "ja": "なぜローマ軍はハンニバルの伏兵の真下を歩いたのか？トラシメーノ湖、紀元前217年",
+    "ru": "Почему римляне шли под скрытыми людьми Ганнибала? Тразимен, 217 до н.э.",
+    "bn": "হ্যানিবালের লুকানো সেনার নিচে রোমানরা হাঁটল কেন? ট্রাসিমিন হ্রদ, ২১৭ খ্রিস্টপূর্ব"
+   }
+  },
+  "emperors/film_cannae_crescent": {
+   "title": "Why Did Hannibal Put His Weaker Men in the Middle? Cannae, 216 BC",
+   "titles": {
+    "es": "¿Por qué Aníbal puso a sus hombres más débiles al centro? Cannas, 216 a. C.",
+    "pt": "Por que Aníbal pôs os homens mais fracos no meio? Canas, 216 a.C.",
+    "hi": "हैनिबल ने कमज़ोर सैनिक बीच में क्यों रखे? कैने, 216 ईसा पूर्व",
+    "id": "Kenapa Hannibal taruh pasukan terlemah di tengah? Kanna, 216 SM",
+    "ar": "لماذا وضع حنبعل أضعف جنوده في الوسط؟ كاناي، 216 ق.م",
+    "fr": "Pourquoi Hannibal a-t-il mis ses hommes les plus faibles au centre ? Cannes, 216 av. J.-C.",
+    "de": "Warum stellte Hannibal schwächere Männer in die Mitte? Cannae, 216 v. Chr.",
+    "ja": "なぜハンニバルは弱い兵を中央に置いたのか？カンナエ、紀元前216年",
+    "ru": "Почему Ганнибал поставил слабых в центр? Канны, 216 до н.э.",
+    "bn": "হ্যানিবাল দুর্বল সেনাদের মাঝখানে রাখলেন কেন? কানাই, ২১৬ খ্রিস্টপূর্ব"
+   }
+  },
+  "emperors/film_cannae_oath": {
+   "title": "What Did 9-Year-Old Hannibal Promise His Father About Rome?",
+   "titles": {
+    "es": "¿Qué le prometió Aníbal a su padre sobre Roma a los 9 años?",
+    "pt": "O que Aníbal prometeu ao pai sobre Roma aos 9 anos?",
+    "hi": "9 साल के हैनिबल ने रोम को लेकर पिता से क्या वादा किया?",
+    "id": "Apa janji Hannibal usia 9 tahun ke ayahnya soal Roma?",
+    "ar": "ماذا وعد حنبعل والده بشأن روما وهو في التاسعة؟",
+    "fr": "Qu'a promis Hannibal à son père sur Rome à 9 ans ?",
+    "de": "Was versprach der 9-jährige Hannibal seinem Vater über Rom?",
+    "ja": "9歳のハンニバルはローマについて父に何を誓った？",
+    "ru": "Что 9-летний Ганнибал поклялся отцу насчёт Рима?",
+    "bn": "৯ বছরের হ্যানিবাল রোম নিয়ে বাবাকে কী প্রতিজ্ঞা করেন?"
+   }
+  },
+  "emperors/film_cannae_paullus": {
+   "title": "Why Did a Wounded Roman Leader Say No to a Horse and a Way Out? Cannae, 216 BC",
+   "titles": {
+    "es": "¿Por qué un líder romano herido rechazó un caballo para huir? Cannas, 216 a. C.",
+    "pt": "Por que um líder romano ferido recusou um cavalo para fugir? Canas, 216 a.C.",
+    "hi": "घायल रोमन नेता ने भागने के घोड़े को ना क्यों कहा? कैने, 216 ईसा पूर्व",
+    "id": "Kenapa pemimpin Roma yang terluka menolak kuda kabur? Kanna, 216 SM",
+    "ar": "لماذا رفض قائد روماني جريح حصاناً للهروب؟ كاناي، 216 ق.م",
+    "fr": "Pourquoi un chef romain blessé a-t-il refusé un cheval pour fuir ? Cannes, 216 av. J.-C.",
+    "de": "Warum lehnte ein verwundeter Römerführer ein Fluchtpferd ab? Cannae, 216 v. Chr.",
+    "ja": "なぜ負傷したローマ将軍は逃げる馬を断ったのか？カンナエ、紀元前216年",
+    "ru": "Почему раненый вождь Рима отказался от коня для бегства? Канны, 216 до н.э.",
+    "bn": "আহত রোমান নেতা পালানোর ঘোড়া ফেরালেন কেন? কানাই, ২১৬ খ্রিস্টপূর্ব"
+   }
+  },
+  "emperors/film_cannae_refused": {
+   "title": "Rome Lost a Giant Army in One Day. Why Did It Refuse to Talk Peace? 216 BC",
+   "titles": {
+    "es": "Roma perdió un ejército gigante en un día. ¿Por qué rechazó hablar de paz? 216 a. C.",
+    "pt": "Roma perdeu um exército gigante num dia. Por que recusou falar de paz? 216 a.C.",
+    "hi": "रोम ने एक दिन में बड़ी सेना खोई। शांति से इनकार क्यों किया? 216 ईसा पूर्व",
+    "id": "Roma kehilangan pasukan besar sehari. Kenapa tolak damai? 216 SM",
+    "ar": "خسرت روما جيشاً ضخماً في يوم. لماذا رفضت السلام؟ 216 ق.م",
+    "fr": "Rome a perdu une armée géante en un jour. Pourquoi refuser de parler de paix ? 216 av. J.-C.",
+    "de": "Rom verlor an einem Tag ein Riesenheer. Warum lehnte es Frieden ab? 216 v. Chr.",
+    "ja": "ローマは1日で大軍を失った。なぜ和平を拒否したのか？紀元前216年",
+    "ru": "Рим потерял армию за день. Зачем отказался от мира? 216 до н.э.",
+    "bn": "একদিনে বিশাল সেনা হারায় রোম। শান্তি নাকচ কেন? ২১৬ খ্রিস্টপূর্ব"
+   }
+  },
+  "emperors/film_cannae_ride": {
+   "title": "Hannibal's Horsemen Were Winning. Why Did They Stop the Chase? Cannae, 216 BC",
+   "titles": {
+    "es": "Los jinetes de Aníbal ganaban. ¿Por qué dejaron de perseguir? Cannas, 216 a. C.",
+    "pt": "Os cavaleiros de Aníbal venciam. Por que pararam a perseguição? Canas, 216 a.C.",
+    "hi": "हैनिबल के घुड़सवार जीत रहे थे। पीछा क्यों रोका? कैने, 216 ईसा पूर्व",
+    "id": "Pasukan berkuda Hannibal menang. Kenapa berhenti mengejar? Kanna, 216 SM",
+    "ar": "كان فرسان حنبعل منتصرين. لماذا أوقفوا المطاردة؟ كاناي، 216 ق.م",
+    "fr": "Les cavaliers d'Hannibal gagnaient. Pourquoi ont-ils arrêté la poursuite ? Cannes, 216 av. J.-C.",
+    "de": "Hannibals Reiter siegten. Warum stoppten sie die Verfolgung? Cannae, 216 v. Chr.",
+    "ja": "ハンニバルの騎兵は優勢だった。なぜ追撃をやめたのか？カンナエ、紀元前216年",
+    "ru": "Всадники Ганнибала побеждали. Зачем прервали погоню? Канны, 216 до н.э.",
+    "bn": "হ্যানিবালের অশ্বারোহীরা জিতছিল। ধাওয়া থামাল কেন? কানাই, ২১৬ খ্রিস্টপূর্ব"
+   }
+  },
+  "emperors/film_cannae_ring": {
+   "title": "How Did a Smaller Army Surround 80,000 Romans? Cannae, 216 BC",
+   "titles": {
+    "es": "¿Cómo rodeó un ejército menor a 80,000 romanos? Cannas, 216 a. C.",
+    "pt": "Como um exército menor cercou 80.000 romanos? Canas, 216 a.C.",
+    "hi": "छोटी सेना ने 80,000 रोमनों को कैसे घेरा? कैने, 216 ईसा पूर्व",
+    "id": "Bagaimana pasukan lebih kecil mengepung 80.000 prajurit Romawi? Kanna, 216 SM",
+    "ar": "كيف حاصر جيش أصغر 80,000 روماني؟ كاناي، 216 ق.م",
+    "fr": "Comment une armée plus petite a-t-elle encerclé 80 000 Romains ? Cannes, 216 av. J.-C.",
+    "de": "Wie umschloss ein kleineres Heer 80.000 Römer? Cannae, 216 v. Chr.",
+    "ja": "小さな軍はどうやってローマ兵8万人を包囲したのか？カンナエ、紀元前216年",
+    "ru": "Как меньшая армия окружила 80 000 римлян? Канны, 216 до н.э.",
+    "bn": "ছোট সেনা ৮০,০০০ রোমানকে ঘিরে ফেলল কীভাবে? কানাই, ২১৬ খ্রিস্টপূর্ব"
+   }
+  },
+  "emperors/film_cannae_trap": {
+   "title": "The Romans Thought They Were Winning. What Did They Miss? Cannae, 216 BC",
+   "titles": {
+    "es": "Los romanos creían ganar. ¿Qué no vieron? Cannas, 216 a. C.",
+    "pt": "Os romanos achavam que venciam. O que não viram? Canas, 216 a.C.",
+    "hi": "रोमनों को लगा वे जीत रहे हैं। उनसे क्या चूक हुई? कैने, 216 ईसा पूर्व",
+    "id": "Pasukan Roma kira menang. Apa yang mereka lewatkan? Kanna, 216 SM",
+    "ar": "ظن الرومان أنهم ينتصرون. ما الذي فاتهم؟ كاناي، 216 ق.م",
+    "fr": "Les Romains pensaient gagner. Qu'ont-ils raté ? Cannes, 216 av. J.-C.",
+    "de": "Die Römer glaubten zu siegen. Was übersahen sie? Cannae, 216 v. Chr.",
+    "ja": "ローマ軍は勝っていると信じた。何を見落としたのか？カンナエ、紀元前216年",
+    "ru": "Римляне верили в победу. Что они не заметили? Канны, 216 до н.э.",
+    "bn": "রোমানরা ভাবল জিতছে। কী মিস করেছিল তারা? কানাই, ২১৬ খ্রিস্টপূর্ব"
+   }
+  },
+  "emperors/film_gaugamela_chariots": {
+   "title": "Why Did Alexander's Men Step Aside for 200 Bladed Chariots? Gaugamela, 331 BC",
+   "titles": {
+    "es": "¿Por qué los hombres de Alejandro se apartaron de 200 carros con cuchillas? 331 a. C.",
+    "pt": "Por que os homens de Alexandre saíram da frente de 200 carros? 331 a.C.",
+    "hi": "200 ब्लेड वाले रथों से सिकंदर के सैनिक क्यों हटे? गॉगमेला, 331 ईसा पूर्व",
+    "id": "Kenapa pasukan Aleksander menepi dari 200 kereta sabit? 331 SM",
+    "ar": "لماذا ابتعد جنود الإسكندر عن 200 عربة ذات شفرات؟ 331 ق.م",
+    "fr": "Pourquoi les hommes d'Alexandre se sont-ils écartés devant 200 chars à faux ? 331 av. J.-C.",
+    "de": "Warum traten Alexanders Männer vor 200 Sichelwagen zur Seite? 331 v. Chr.",
+    "ja": "なぜアレクサンドロス軍は鎌戦車200台を避けたのか？紀元前331年",
+    "ru": "Почему люди Александра расступились перед 200 колесницами? 331 до н.э.",
+    "bn": "২০০ কাস্তে-রথ দেখে আলেকজান্ডারের সেনারা সরল কেন? ৩৩১ খ্রিস্টপূর্ব"
+   }
+  },
+  "emperors/film_gaugamela_coldopen": {
+   "title": "What Did Alexander See Before He Raced at the Persian King? Gaugamela, 331 BC",
+   "titles": {
+    "es": "¿Qué vio Alejandro antes de cargar contra el rey persa? Gaugamela, 331 a. C.",
+    "pt": "O que Alexandre viu antes de avançar contra o rei persa? Gaugamela, 331 a.C.",
+    "hi": "फ़ारसी राजा की ओर दौड़ने से पहले सिकंदर ने क्या देखा? गॉगमेला, 331 ईसा पूर्व",
+    "id": "Apa yang Aleksander lihat sebelum menyerbu raja Persia? Gaugamela, 331 SM",
+    "ar": "ماذا رأى الإسكندر قبل أن يندفع نحو ملك الفرس؟ غوغميلا، 331 ق.م",
+    "fr": "Qu'a vu Alexandre avant de charger le roi perse ? Gaugamèles, 331 av. J.-C.",
+    "de": "Was sah Alexander, bevor er auf den Perserkönig losstürmte? Gaugamela, 331 v. Chr.",
+    "ja": "ペルシャ王へ突撃する前、アレクサンドロスは何を見たのか？ガウガメラ、紀元前331年",
+    "ru": "Что увидел Александр перед рывком к царю персов? Гавгамелы, 331 до н.э.",
+    "bn": "পারস্য রাজার দিকে ছোটার আগে আলেকজান্ডার কী দেখেন? গাউগামেলা, ৩৩১ খ্রিস্টপূর্ব"
+   }
+  },
+  "emperors/film_gaugamela_family": {
+   "title": "What Did Alexander Do With His Enemy's Mother, Wife and Children? Issus, 333 BC",
+   "titles": {
+    "es": "¿Qué hizo Alejandro con la madre, esposa e hijos de su rival? Issos, 333 a. C.",
+    "pt": "O que Alexandre fez com a mãe, esposa e filhos do rival? Isso, 333 a.C.",
+    "hi": "दुश्मन की माँ, पत्नी और बच्चों के साथ सिकंदर ने क्या किया? इसस, 333 ईसा पूर्व",
+    "id": "Apa yang Aleksander lakukan pada ibu, istri, dan anak musuh? Issos, 333 SM",
+    "ar": "ماذا فعل الإسكندر بأم خصمه وزوجته وأطفاله؟ إسوس، 333 ق.م",
+    "fr": "Qu'a fait Alexandre de la mère, de la femme et des enfants de son rival ? Issos, 333 av. J.-C.",
+    "de": "Was tat Alexander mit Mutter, Frau und Kindern seines Gegners? Issos, 333 v. Chr.",
+    "ja": "敵の母・妻・子をアレクサンドロスはどう扱ったのか？イッソス、紀元前333年",
+    "ru": "Как Александр поступил с матерью, женой и детьми врага? Исс, 333 до н.э.",
+    "bn": "প্রতিদ্বন্দ্বীর মা, স্ত্রী ও সন্তানদের কী করেন আলেকজান্ডার? ইস্যুস, ৩৩৩ খ্রিস্টপূর্ব"
+   }
+  },
+  "emperors/film_gaugamela_offer": {
+   "title": "Why Did Alexander Say No to Silver, Land and a Princess?",
+   "titles": {
+    "es": "¿Por qué Alejandro rechazó plata, tierras y una princesa?",
+    "pt": "Por que Alexandre recusou prata, terras e uma princesa?",
+    "hi": "सिकंदर ने चाँदी, ज़मीन और राजकुमारी को ना क्यों कहा?",
+    "id": "Kenapa Aleksander menolak perak, tanah, dan putri raja?",
+    "ar": "لماذا رفض الإسكندر الفضة والأرض وأميرة؟",
+    "fr": "Pourquoi Alexandre a-t-il refusé l'argent, des terres et une princesse ?",
+    "de": "Warum lehnte Alexander Silber, Land und eine Prinzessin ab?",
+    "ja": "なぜアレクサンドロスは銀と領土と王女を断ったのか？",
+    "ru": "Почему Александр отверг серебро, земли и царевну?",
+    "bn": "রুপা, জমি ও রাজকন্যা ফিরিয়ে দিলেন কেন আলেকজান্ডার?"
+   }
+  },
+  "emperors/film_gaugamela_plain": {
+   "title": "Why Did a King Make a Battlefield as Flat as a Race Track? Gaugamela, 331 BC",
+   "titles": {
+    "es": "¿Por qué un rey dejó un campo tan plano como una pista? Gaugamela, 331 a. C.",
+    "pt": "Por que um rei deixou o campo liso como uma pista? Gaugamela, 331 a.C.",
+    "hi": "राजा ने मैदान को रेस ट्रैक जैसा सपाट क्यों बनाया? गॉगमेला, 331 ईसा पूर्व",
+    "id": "Kenapa raja meratakan medan seperti lintasan balap? Gaugamela, 331 SM",
+    "ar": "لماذا سوّى ملك ساحة المعركة كحلبة سباق؟ غوغميلا، 331 ق.م",
+    "fr": "Pourquoi un roi a-t-il aplani un champ comme une piste ? Gaugamèles, 331 av. J.-C.",
+    "de": "Warum machte ein König ein Schlachtfeld flach wie eine Rennbahn? Gaugamela, 331 v. Chr.",
+    "ja": "なぜ王は戦場を競馬場のように平らにしたのか？ガウガメラ、紀元前331年",
+    "ru": "Почему царь сровнял поле как беговую дорожку? Гавгамелы, 331 до н.э.",
+    "bn": "রাজা যুদ্ধক্ষেত্রকে দৌড়ের মাঠের মতো সমান করলেন কেন? গাউগামেলা, ৩৩১ খ্রিস্টপূর্ব"
+   }
+  },
+  "emperors/film_zama_betrayed": {
+   "title": "Why Did Hannibal's Own Soldiers Fight Each Other? Zama, 202 BC",
+   "titles": {
+    "es": "¿Por qué los propios soldados de Aníbal pelearon entre sí? Zama, 202 a. C.",
+    "pt": "Por que os próprios soldados de Aníbal lutaram entre si? Zama, 202 a.C.",
+    "hi": "हैनिबल के अपने सैनिक आपस में क्यों लड़े? ज़ामा, 202 ईसा पूर्व",
+    "id": "Kenapa tentara Hannibal sendiri saling serang? Zama, 202 SM",
+    "ar": "لماذا قاتل جنود حنبعل بعضهم بعضاً؟ زاما، 202 ق.م",
+    "fr": "Pourquoi les propres soldats d'Hannibal se sont-ils battus entre eux ? Zama, 202 av. J.-C.",
+    "de": "Warum kämpften Hannibals eigene Soldaten gegeneinander? Zama, 202 v. Chr.",
+    "ja": "なぜハンニバルの兵士同士が戦ったのか？ザマ、紀元前202年",
+    "ru": "Почему солдаты Ганнибала дрались друг с другом? Зама, 202 до н.э.",
+    "bn": "হ্যানিবালের নিজের সেনারাই নিজেদের মধ্যে লড়ল কেন? জামা, ২০২ খ্রিস্টপূর্ব"
+   }
+  },
+  "emperors/film_zama_coldopen": {
+   "title": "Why Did Scipio Stop His Army in the Middle of a Battle? Zama, 202 BC",
+   "titles": {
+    "es": "¿Por qué Escipión detuvo a su ejército a mitad de la batalla? Zama, 202 a. C.",
+    "pt": "Por que Cipião parou o exército no meio da batalha? Zama, 202 a.C.",
+    "hi": "लड़ाई के बीच सिपियो ने सेना क्यों रोकी? ज़ामा, 202 ईसा पूर्व",
+    "id": "Kenapa Scipio hentikan pasukan di tengah perang? Zama, 202 SM",
+    "ar": "لماذا أوقف سكيبيو جيشه في منتصف المعركة؟ زاما، 202 ق.م",
+    "fr": "Pourquoi Scipion a-t-il arrêté son armée en pleine bataille ? Zama, 202 av. J.-C.",
+    "de": "Warum stoppte Scipio sein Heer mitten in der Schlacht? Zama, 202 v. Chr.",
+    "ja": "なぜスキピオは戦いの途中で軍を止めたのか？ザマ、紀元前202年",
+    "ru": "Почему Сципион остановил армию посреди боя? Зама, 202 до н.э.",
+    "bn": "যুদ্ধের মাঝে সিপিও সেনাদের থামালেন কেন? জামা, ২০২ খ্রিস্টপূর্ব"
+   }
+  },
+  "emperors/film_zama_elephants": {
+   "title": "How Do You Stop 80 Charging War Elephants? Zama, 202 BC",
+   "titles": {
+    "es": "¿Cómo detener a 80 elefantes de guerra cargando? Zama, 202 a. C.",
+    "pt": "Como parar 80 elefantes de guerra atacando? Zama, 202 a.C.",
+    "hi": "दौड़ते 80 युद्ध हाथियों को कैसे रोकें? ज़ामा, 202 ईसा पूर्व",
+    "id": "Bagaimana menghentikan 80 gajah perang yang menyerbu? Zama, 202 SM",
+    "ar": "كيف توقف 80 فيلاً حربياً مهاجماً؟ زاما، 202 ق.م",
+    "fr": "Comment stopper 80 éléphants de guerre en charge ? Zama, 202 av. J.-C.",
+    "de": "Wie stoppt man 80 angreifende Kriegselefanten? Zama, 202 v. Chr.",
+    "ja": "突撃する戦象80頭をどう止める？ザマ、紀元前202年",
+    "ru": "Как остановить 80 атакующих боевых слонов? Зама, 202 до н.э.",
+    "bn": "ছুটে আসা ৮০ যুদ্ধহাতি কীভাবে থামাবেন? জামা, ২০২ খ্রিস্টপূর্ব"
+   }
+  },
+  "emperors/film_zama_fire": {
+   "title": "How Were Two Armies Ruined in One Night? Scipio in Africa, 203 BC",
+   "titles": {
+    "es": "¿Cómo se arruinaron dos ejércitos en una noche? Escipión en África, 203 a. C.",
+    "pt": "Como dois exércitos foram destruídos numa noite? Cipião na África, 203 a.C.",
+    "hi": "एक रात में दो सेनाएँ कैसे तबाह हुईं? अफ़्रीका में सिपियो, 203 ईसा पूर्व",
+    "id": "Bagaimana dua pasukan hancur dalam satu malam? Scipio di Afrika, 203 SM",
+    "ar": "كيف دُمّر جيشان في ليلة واحدة؟ سكيبيو في أفريقيا، 203 ق.م",
+    "fr": "Comment deux armées ont-elles été ruinées en une nuit ? Scipion en Afrique, 203 av. J.-C.",
+    "de": "Wie wurden zwei Heere in einer Nacht ruiniert? Scipio in Afrika, 203 v. Chr.",
+    "ja": "なぜ二軍は一夜で壊滅したのか？アフリカのスキピオ、紀元前203年",
+    "ru": "Как две армии погибли за одну ночь? Сципион в Африке, 203 до н.э.",
+    "bn": "এক রাতেই দুই সেনা ধ্বংস হলো কীভাবে? আফ্রিকায় সিপিও, ২০৩ খ্রিস্টপূর্ব"
+   }
+  },
+  "emperors/film_zama_lagoon": {
+   "title": "Rome Gave Its Hardest Job to a 25-Year-Old. What Did He Do First? Scipio in Spain",
+   "titles": {
+    "es": "Roma dio su tarea más dura a un joven de 25 años. ¿Qué hizo primero? Escipión en España",
+    "pt": "Roma deu a missão mais dura a um jovem de 25 anos. O que ele fez? Cipião na Espanha",
+    "hi": "रोम ने सबसे कठिन काम 25 साल के युवक को दिया। उसने पहले क्या किया? स्पेन में सिपियो",
+    "id": "Roma beri tugas terberat ke pemuda 25 tahun. Apa langkahnya? Scipio di Spanyol",
+    "ar": "أعطت روما أصعب مهمة لشاب في الـ25. ماذا فعل أولاً؟ سكيبيو في إسبانيا",
+    "fr": "Rome a confié la pire mission à un jeune de 25 ans. Qu'a-t-il fait ? Scipion en Espagne",
+    "de": "Rom gab einem 25-Jährigen den härtesten Job. Was tat er zuerst? Scipio in Spanien",
+    "ja": "25歳に最難関の任務。最初に何をした？スペインのスキピオ",
+    "ru": "Рим дал сложнейшую задачу 25-летнему. Что он сделал? Сципион в Испании",
+    "bn": "২৫ বছরের যুবককে কঠিন কাজ। প্রথমে কী করেন? স্পেনে সিপিও"
+   }
+  },
+  "emperors/film_zama_meeting": {
+   "title": "Why Did Hannibal and Scipio Meet Face to Face Before Their Battle? Zama, 202 BC",
+   "titles": {
+    "es": "¿Por qué Aníbal y Escipión se reunieron cara a cara antes de pelear? Zama, 202 a. C.",
+    "pt": "Por que Aníbal e Cipião se encontraram antes da batalha? Zama, 202 a.C.",
+    "hi": "लड़ाई से पहले हैनिबल और सिपियो आमने-सामने क्यों मिले? ज़ामा, 202 ईसा पूर्व",
+    "id": "Kenapa Hannibal dan Scipio bertemu tatap muka sebelum perang? Zama, 202 SM",
+    "ar": "لماذا التقى حنبعل وسكيبيو وجهاً لوجه قبل المعركة؟ زاما، 202 ق.م",
+    "fr": "Pourquoi Hannibal et Scipion se sont-ils vus avant la bataille ? Zama, 202 av. J.-C.",
+    "de": "Warum trafen sich Hannibal und Scipio vor der Schlacht? Zama, 202 v. Chr.",
+    "ja": "なぜハンニバルとスキピオは開戦前に会談したのか？ザマ、紀元前202年",
+    "ru": "Зачем Ганнибал и Сципион встретились перед боем? Зама, 202 до н.э.",
+    "bn": "যুদ্ধের আগে হ্যানিবাল ও সিপিও মুখোমুখি হলেন কেন? জামা, ২০২ খ্রিস্টপূর্ব"
+   }
+  },
+  "emperors/film_zama_own_trick": {
+   "title": "How Was Hannibal Beaten by His Own Best Trick? Zama, 202 BC",
+   "titles": {
+    "es": "¿Cómo vencieron a Aníbal con su propio truco? Zama, 202 a. C.",
+    "pt": "Como Aníbal perdeu para o próprio truque? Zama, 202 a.C.",
+    "hi": "हैनिबल अपनी ही चाल से कैसे हारा? ज़ामा, 202 ईसा पूर्व",
+    "id": "Bagaimana Hannibal kalah oleh triknya sendiri? Zama, 202 SM",
+    "ar": "كيف هُزم حنبعل بحيلته الخاصة؟ زاما، 202 ق.م",
+    "fr": "Comment Hannibal a-t-il été battu par sa propre ruse ? Zama, 202 av. J.-C.",
+    "de": "Wie wurde Hannibal durch seinen eigenen Trick besiegt? Zama, 202 v. Chr.",
+    "ja": "なぜハンニバルは自らの策で敗れたのか？ザマ、紀元前202年",
+    "ru": "Как Ганнибала победили его собственным трюком? Зама, 202 до н.э.",
+    "bn": "নিজের কৌশলেই হ্যানিবাল হারলেন কীভাবে? জামা, ২০২ খ্রিস্টপূর্ব"
+   }
+  },
+  "emperors/film_zama_poison": {
+   "title": "Why Was Rome Still Hunting Hannibal Years After It Beat Him?",
+   "titles": {
+    "es": "¿Por qué Roma seguía cazando a Aníbal años después de vencerlo?",
+    "pt": "Por que Roma caçava Aníbal anos depois de vencê-lo?",
+    "hi": "हराने के सालों बाद भी रोम हैनिबल का पीछा क्यों कर रहा था?",
+    "id": "Kenapa Roma masih memburu Hannibal bertahun-tahun setelah menang?",
+    "ar": "لماذا ظلت روما تطارد حنبعل بعد سنوات من هزيمته؟",
+    "fr": "Pourquoi Rome chassait-elle encore Hannibal des années après sa défaite ?",
+    "de": "Warum jagte Rom Hannibal noch Jahre nach seinem Sieg?",
+    "ja": "なぜローマは勝利から何年たってもハンニバルを追い続けたのか？",
+    "ru": "Зачем Рим охотился на Ганнибала спустя годы после победы?",
+    "bn": "হারানোর বহু বছর পরও হ্যানিবালকে খুঁজছিল রোম কেন?"
+   }
+  },
+  "emperors/film_zama_switch": {
+   "title": "Why Did Scipio Line Up for Battle Before the Enemy's Breakfast? Spain, 206 BC",
+   "titles": {
+    "es": "¿Por qué Escipión formó antes del desayuno del enemigo? España, 206 a. C.",
+    "pt": "Por que Cipião formou o exército antes do café do inimigo? Espanha, 206 a.C.",
+    "hi": "दुश्मन के नाश्ते से पहले सिपियो ने सेना क्यों सजाई? स्पेन, 206 ईसा पूर्व",
+    "id": "Kenapa Scipio berbaris sebelum musuh sarapan? Spanyol, 206 SM",
+    "ar": "لماذا صفّ سكيبيو جيشه قبل فطور العدو؟ إسبانيا، 206 ق.م",
+    "fr": "Pourquoi Scipion a-t-il rangé son armée avant le petit déjeuner ennemi ? Espagne, 206 av. J.-C.",
+    "de": "Warum stellte Scipio sein Heer vor dem Frühstück des Feindes auf? Spanien, 206 v. Chr.",
+    "ja": "なぜスキピオは敵の朝食前に布陣したのか？スペイン、紀元前206年",
+    "ru": "Почему Сципион построил войско до завтрака врага? Испания, 206 до н.э.",
+    "bn": "শত্রুর নাশতার আগেই সিপিও বাহিনী সাজালেন কেন? স্পেন, ২০৬ খ্রিস্টপূর্ব"
+   }
+  },
+  "emperors/film_zama_sword": {
+   "title": "Why Did Young Scipio Draw His Sword on Other Romans? After Cannae, 216 BC",
+   "titles": {
+    "es": "¿Por qué el joven Escipión sacó su espada contra otros romanos? Tras Cannas, 216 a. C.",
+    "pt": "Por que o jovem Cipião sacou a espada contra outros romanos? Após Canas, 216 a.C.",
+    "hi": "युवा सिपियो ने दूसरे रोमनों पर तलवार क्यों निकाली? कैने के बाद, 216 ईसा पूर्व",
+    "id": "Kenapa Scipio muda mencabut pedang ke sesama orang Romawi? Usai Kanna, 216 SM",
+    "ar": "لماذا أشهر سكيبيو الشاب سيفه على رومان مثله؟ بعد كاناي، 216 ق.م",
+    "fr": "Pourquoi le jeune Scipion a-t-il menacé d'autres Romains de son épée ? 216 av. J.-C.",
+    "de": "Warum zog der junge Scipio das Schwert gegen andere Römer? Nach Cannae, 216 v. Chr.",
+    "ja": "なぜ若きスキピオはローマ人に剣を抜いたのか？カンナエ後、紀元前216年",
+    "ru": "Почему юный Сципион обнажил меч на римлян? После Канн, 216 до н.э.",
+    "bn": "তরুণ সিপিও রোমানদের দিকেই তলোয়ার তুললেন কেন? কানাইয়ের পর, ২১৬ খ্রিস্টপূর্ব"
+   }
+  },
+  "emperors/film_gaugamela_night": {
+   "title": "Why Did Darius Make His Whole Army Stand Awake All Night? Gaugamela, 331 BC",
+   "titles": {
+    "es": "¿Por qué Darío tuvo a su ejército en pie y despierto toda la noche? Gaugamela, 331 a. C.",
+    "pt": "Por que Dario deixou o exército em pé e acordado a noite toda? Gaugamela, 331 a.C.",
+    "hi": "डेरियस ने पूरी सेना को रात भर जगाकर खड़ा क्यों रखा? गॉगमेला, 331 ईसा पूर्व",
+    "id": "Kenapa Darius menyuruh pasukannya berdiri terjaga semalaman? Gaugamela, 331 SM",
+    "ar": "لماذا أبقى داريوس جيشه كله واقفًا مستيقظًا طوال الليل؟ غوغميلا، 331 ق.م",
+    "fr": "Pourquoi Darius a-t-il gardé son armée debout toute la nuit ? Gaugamèles, 331 av. J.-C.",
+    "de": "Warum ließ Darius sein ganzes Heer die Nacht wach stehen? Gaugamela, 331 v. Chr.",
+    "ja": "なぜダレイオスは全軍を一晩中立たせたのか？ガウガメラ、紀元前331年",
+    "ru": "Почему Дарий заставил всё войско стоять без сна всю ночь? Гавгамелы, 331 до н.э.",
+    "bn": "দারিয়ুস কেন পুরো সেনাকে সারারাত জাগিয়ে দাঁড় করিয়ে রাখেন? গাউগামেলা, ৩৩১ খ্রিস্টপূর্ব"
+   }
+  },
+  "emperors/film_gaugamela_sideways": {
+   "title": "Why Did Alexander March His Army Sideways Instead of Forward? Gaugamela, 331 BC",
+   "titles": {
+    "es": "¿Por qué Alejandro movió a su ejército de lado y no de frente? Gaugamela, 331 a. C.",
+    "pt": "Por que Alexandre moveu o exército para o lado, e não para a frente? Gaugamela, 331 a.C.",
+    "hi": "सिकंदर ने सेना को आगे नहीं, बगल की ओर क्यों चलाया? गॉगमेला, 331 ईसा पूर्व",
+    "id": "Kenapa Aleksander menggerakkan pasukannya ke samping, bukan maju? Gaugamela, 331 SM",
+    "ar": "لماذا سار الإسكندر بجيشه جانبًا لا إلى الأمام؟ غوغميلا، 331 ق.م",
+    "fr": "Pourquoi Alexandre a-t-il fait marcher son armée de côté ? Gaugamèles, 331 av. J.-C.",
+    "de": "Warum ließ Alexander sein Heer seitwärts statt vorwärts marschieren? Gaugamela, 331 v. Chr.",
+    "ja": "なぜアレクサンドロスは軍を前ではなく横へ進めたのか？ガウガメラ、紀元前331年",
+    "ru": "Почему Александр повёл войско вбок, а не вперёд? Гавгамелы, 331 до н.э.",
+    "bn": "আলেকজান্ডার সেনাকে সামনে নয়, পাশে চালালেন কেন? গাউগামেলা, ৩৩১ খ্রিস্টপূর্ব"
+   }
+  },
+  "emperors_long/film_cannae": {
+   "title": "Rome Sent 86,000 Men to Crush Hannibal. Why Did Winning the Middle Destroy Them?",
+   "titles": {
+    "es": "Roma envió 86,000 hombres para aplastar a Aníbal. ¿Por qué ganar el centro los destruyó?",
+    "pt": "Roma enviou 86.000 homens para esmagar Aníbal. Por que vencer no centro os destruiu?",
+    "hi": "रोम ने हैनिबल को कुचलने के लिए 86,000 सैनिक भेजे। बीच में जीतना ही उन्हें क्यों ले डूबा?",
+    "id": "Roma kirim 86.000 pasukan untuk hancurkan Hannibal. Kenapa menang di tengah jadi bencana?",
+    "ar": "أرسلت روما 86,000 جندي لسحق حنبعل. لماذا دمّرهم الفوز في الوسط؟",
+    "fr": "Rome a envoyé 86 000 hommes pour écraser Hannibal. Pourquoi gagner au centre les a perdus ?",
+    "de": "Rom schickte 86.000 Mann gegen Hannibal. Warum wurde der Sieg in der Mitte ihr Ende?",
+    "ja": "ローマは8万6000人を送った。なぜ中央で勝って滅びたのか？",
+    "ru": "Рим послал 86 000 человек раздавить Ганнибала. Почему победа в центре их погубила?",
+    "bn": "হ্যানিবালকে গুঁড়িয়ে দিতে ৮৬,০০০ সেনা পাঠায় রোম। মাঝখানে জেতাই কেন সর্বনাশ হলো?"
+   }
+  },
+  "emperors_long/film_zama_brief": {
+   "title": "Zama 202 BC: How Rome Beat 80 War Elephants in One Day",
+   "titles": {
+    "es": "Zama, 202 a. C.: cómo Roma venció a 80 elefantes de guerra en un día",
+    "pt": "Zama, 202 a.C.: como Roma venceu 80 elefantes de guerra em um dia",
+    "hi": "ज़ामा, 202 ईसा पूर्व: रोम ने एक दिन में 80 जंगी हाथियों को कैसे हराया",
+    "id": "Zama, 202 SM: cara Roma kalahkan 80 gajah perang dalam sehari",
+    "ar": "زاما، 202 ق.م: كيف هزمت روما 80 فيلًا حربيًا في يوم واحد",
+    "fr": "Zama, 202 av. J.-C. : comment Rome a battu 80 éléphants de guerre en un jour",
+    "de": "Zama, 202 v. Chr.: Wie Rom 80 Kriegselefanten an einem Tag besiegte",
+    "ja": "ザマ、紀元前202年：ローマは1日で戦象80頭をどう倒したのか",
+    "ru": "Зама, 202 до н.э.: как Рим победил 80 боевых слонов за один день",
+    "bn": "জামা, ২০২ খ্রিস্টপূর্ব: রোম কীভাবে একদিনে ৮০টি যুদ্ধহাতিকে হারায়"
+   }
+  },
+  "emperors_long/film_cannae_brief": {
+   "title": "Cannae 216 BC: Hannibal's Perfect Trap in 4 Minutes",
+   "titles": {
+    "es": "Cannas, 216 a. C.: la trampa perfecta de Aníbal en 4 minutos",
+    "pt": "Canas, 216 a.C.: a armadilha perfeita de Aníbal em 4 minutos",
+    "hi": "कैने, 216 ईसा पूर्व: हैनिबल का अचूक जाल, 4 मिनट में",
+    "id": "Kanna, 216 SM: jebakan sempurna Hannibal dalam 4 menit",
+    "ar": "كاناي، 216 ق.م: فخ حنبعل المثالي في 4 دقائق",
+    "fr": "Cannes, 216 av. J.-C. : le piège parfait d'Hannibal en 4 minutes",
+    "de": "Cannae, 216 v. Chr.: Hannibals perfekte Falle in 4 Minuten",
+    "ja": "カンナエ、紀元前216年：4分でわかるハンニバルの完璧な罠",
+    "ru": "Канны, 216 до н.э.: идеальная ловушка Ганнибала за 4 минуты",
+    "bn": "কানাই, ২১৬ খ্রিস্টপূর্ব: ৪ মিনিটে হ্যানিবালের নিখুঁত ফাঁদ"
+   }
+  },
+  "emperors_long/film_gaugamela_brief": {
+   "title": "Gaugamela 331 BC: The Gap That Beat an Empire",
+   "titles": {
+    "es": "Gaugamela, 331 a. C.: el hueco que venció a un imperio",
+    "pt": "Gaugamela, 331 a.C.: a brecha que derrubou um império",
+    "hi": "गॉगमेला, 331 ईसा पूर्व: वह दरार जिसने एक साम्राज्य को हरा दिया",
+    "id": "Gaugamela, 331 SM: celah yang mengalahkan sebuah kekaisaran",
+    "ar": "غوغميلا، 331 ق.م: الثغرة التي أسقطت إمبراطورية",
+    "fr": "Gaugamèles, 331 av. J.-C. : la brèche qui a fait tomber un empire",
+    "de": "Gaugamela, 331 v. Chr.: Die Lücke, die ein Weltreich stürzte",
+    "ja": "ガウガメラ、紀元前331年：帝国を倒した「すき間」",
+    "ru": "Гавгамелы, 331 до н.э.: брешь, которая погубила империю",
+    "bn": "গাউগামেলা, ৩৩১ খ্রিস্টপূর্ব: যে ফাঁক এক সাম্রাজ্যকে হারিয়ে দেয়"
+   }
+  },
+  "emperors_long/film_marathon_brief": {
+   "title": "Marathon 490 BC: Why the Greeks Ran at a Giant Army",
+   "titles": {
+    "es": "Maratón, 490 a. C.: por qué los griegos corrieron contra un ejército gigante",
+    "pt": "Maratona, 490 a.C.: por que os gregos correram contra um exército gigante",
+    "hi": "मैराथन, 490 ईसा पूर्व: यूनानी विशाल सेना की ओर दौड़ क्यों पड़े",
+    "id": "Marathon, 490 SM: kenapa orang Yunani berlari menyerbu pasukan raksasa",
+    "ar": "ماراثون، 490 ق.م: لماذا ركض اليونانيون نحو جيش عملاق",
+    "fr": "Marathon, 490 av. J.-C. : pourquoi les Grecs ont couru vers une armée géante",
+    "de": "Marathon, 490 v. Chr.: Warum die Griechen auf ein Riesenheer losrannten",
+    "ja": "マラトン、紀元前490年：なぜギリシャ軍は巨大な敵軍へ走ったのか",
+    "ru": "Марафон, 490 до н.э.: почему греки побежали на огромное войско",
+    "bn": "ম্যারাথন, ৪৯০ খ্রিস্টপূর্ব: বিশাল সেনার দিকে গ্রিকরা ছুটে গেল কেন"
+   }
+  },
+  "emperors_long/film_hattin_brief": {
+   "title": "Hattin 1187: Saladin Beat an Army With Thirst",
+   "titles": {
+    "es": "Hattin, 1187: Saladino venció a un ejército con la sed",
+    "pt": "Hattin, 1187: Saladino venceu um exército com a sede",
+    "hi": "हत्तीन, 1187: सलादीन ने प्यास से एक सेना को हरा दिया",
+    "id": "Hattin, 1187: Saladin mengalahkan pasukan dengan rasa haus",
+    "ar": "حطين، 1187: صلاح الدين هزم جيشًا بالعطش",
+    "fr": "Hattin, 1187 : Saladin a vaincu une armée par la soif",
+    "de": "Hattin, 1187: Saladin besiegte ein Heer mit Durst",
+    "ja": "ヒッティーン、1187年：サラディンは「渇き」で軍を破った",
+    "ru": "Хаттин, 1187: Саладин победил армию жаждой",
+    "bn": "হাত্তিন, ১১৮৭: তৃষ্ণা দিয়ে এক সেনাবাহিনীকে হারান সালাদিন"
+   }
+  },
+  "emperors_long/film_agincourt_brief": {
+   "title": "Agincourt 1415: How Mud Beat the Best Knights in Europe",
+   "titles": {
+    "es": "Azincourt, 1415: cómo el barro venció a los mejores caballeros de Europa",
+    "pt": "Azincourt, 1415: como a lama venceu os melhores cavaleiros da Europa",
+    "hi": "एजिनकोर्ट, 1415: कीचड़ ने यूरोप के सबसे अच्छे शूरवीरों को कैसे हराया",
+    "id": "Agincourt, 1415: cara lumpur mengalahkan ksatria terbaik Eropa",
+    "ar": "أجينكور، 1415: كيف هزم الطين أفضل فرسان أوروبا",
+    "fr": "Azincourt, 1415 : comment la boue a battu les meilleurs chevaliers d'Europe",
+    "de": "Azincourt, 1415: Wie Schlamm Europas beste Ritter besiegte",
+    "ja": "アジャンクール、1415年：泥はどうやって欧州最強の騎士を倒したのか",
+    "ru": "Азенкур, 1415: как грязь победила лучших рыцарей Европы",
+    "bn": "আজিনকোর্ট, ১৪১৫: কাদা কীভাবে ইউরোপের সেরা নাইটদের হারায়"
+   }
+  },
+  "emperors_long/film_alesia_brief": {
+   "title": "Alesia 52 BC: Caesar Was Surrounded on Both Sides",
+   "titles": {
+    "es": "Alesia, 52 a. C.: César quedó rodeado por ambos lados",
+    "pt": "Alésia, 52 a.C.: César ficou cercado dos dois lados",
+    "hi": "अलेसिया, 52 ईसा पूर्व: सीज़र दोनों तरफ़ से घिर गया",
+    "id": "Alesia, 52 SM: Caesar terkepung dari dua sisi",
+    "ar": "أليسيا، 52 ق.م: قيصر محاصر من الجهتين",
+    "fr": "Alésia, 52 av. J.-C. : César encerclé des deux côtés",
+    "de": "Alesia, 52 v. Chr.: Caesar war von beiden Seiten eingeschlossen",
+    "ja": "アレシア、紀元前52年：内と外から囲まれたカエサル",
+    "ru": "Алезия, 52 до н.э.: Цезарь в окружении с двух сторон",
+    "bn": "আলেসিয়া, ৫২ খ্রিস্টপূর্ব: দুই দিক থেকেই ঘেরাও হন সিজার"
+   }
+  },
+  "emperors_long/film_teutoburg_brief": {
+   "title": "Teutoburg 9 AD: One Friend Destroyed Three Roman Legions",
+   "titles": {
+    "es": "Teutoburgo, 9 d. C.: un amigo destruyó tres legiones romanas",
+    "pt": "Teutoburgo, 9 d.C.: um amigo destruiu três legiões romanas",
+    "hi": "ट्यूटोबर्ग, 9 ईस्वी: एक दोस्त ने तीन रोमन सेनाएँ मिटा दीं",
+    "id": "Teutoburg, 9 M: satu teman menghancurkan tiga legiun Romawi",
+    "ar": "توتوبورغ، 9 م: صديق واحد دمّر ثلاثة فيالق رومانية",
+    "fr": "Teutobourg, 9 apr. J.-C. : un ami a détruit trois légions romaines",
+    "de": "Teutoburger Wald, 9 n. Chr.: Ein Freund vernichtete drei römische Legionen",
+    "ja": "トイトブルク、西暦9年：一人の友がローマ3軍団を滅ぼした",
+    "ru": "Тевтобургский лес, 9 н.э.: один друг погубил три римских легиона",
+    "bn": "টিউটোবার্গ, ৯ খ্রিস্টাব্দ: এক বন্ধু ধ্বংস করে তিন রোমান লিজিয়ন"
+   }
+  },
+  "emperors_long/film_ainjalut_brief": {
+   "title": "Ain Jalut 1260: The Slaves Who Stopped the Mongols",
+   "titles": {
+    "es": "Ain Yalut, 1260: los esclavos que frenaron a los mongoles",
+    "pt": "Ain Jalut, 1260: os escravos que pararam os mongóis",
+    "hi": "ऐन जालूत, 1260: वे ग़ुलाम जिन्होंने मंगोलों को रोक दिया",
+    "id": "Ain Jalut, 1260: para budak yang menghentikan bangsa Mongol",
+    "ar": "عين جالوت، 1260: المماليك الذين أوقفوا المغول",
+    "fr": "Aïn Djalout, 1260 : les esclaves qui ont arrêté les Mongols",
+    "de": "Ain Dschalut, 1260: Die Sklaven, die die Mongolen stoppten",
+    "ja": "アイン・ジャールート、1260年：モンゴル軍を止めた奴隷たち",
+    "ru": "Айн-Джалут, 1260: рабы, которые остановили монголов",
+    "bn": "আইন জালুত, ১২৬০: যে দাসেরা মঙ্গোলদের থামিয়েছিল"
+   }
+  },
+  "emperors_long/film_pharsalus_brief": {
+   "title": "Pharsalus 48 BC: Caesar Won With Half the Men",
+   "titles": {
+    "es": "Farsalia, 48 a. C.: César ganó con la mitad de hombres",
+    "pt": "Farsalos, 48 a.C.: César venceu com metade dos homens",
+    "hi": "फ़ारसालस, 48 ईसा पूर्व: सीज़र आधे सैनिकों के साथ जीत गया",
+    "id": "Pharsalus, 48 SM: Caesar menang dengan separuh jumlah pasukan",
+    "ar": "فرسالوس، 48 ق.م: قيصر انتصر بنصف عدد الجنود",
+    "fr": "Pharsale, 48 av. J.-C. : César a gagné avec deux fois moins d'hommes",
+    "de": "Pharsalos, 48 v. Chr.: Caesar siegte mit halb so vielen Männern",
+    "ja": "ファルサルス、紀元前48年：カエサルは半分の兵力で勝った",
+    "ru": "Фарсал, 48 до н.э.: Цезарь победил вдвое меньшими силами",
+    "bn": "ফার্সালাস, ৪৮ খ্রিস্টপূর্ব: অর্ধেক সেনা নিয়ে জিতলেন সিজার"
+   }
+  },
+  "emperors_long/film_thermopylae_brief": {
+   "title": "Thermopylae 480 BC: The Last Stand of Leonidas and His 300",
+   "titles": {
+    "es": "Termópilas, 480 a. C.: la última resistencia de Leónidas y sus 300",
+    "pt": "Termópilas, 480 a.C.: a última resistência de Leônidas e seus 300",
+    "hi": "थर्मोपिली, 480 ईसा पूर्व: लियोनिडास और उसके 300 की आख़िरी लड़ाई",
+    "id": "Thermopylae, 480 SM: pertahanan terakhir Leonidas dan 300 prajuritnya",
+    "ar": "ثيرموبيلاي، 480 ق.م: الوقفة الأخيرة لليونيداس ورجاله الـ300",
+    "fr": "Thermopyles, 480 av. J.-C. : le dernier combat de Léonidas et ses 300",
+    "de": "Thermopylen, 480 v. Chr.: Der letzte Kampf des Leonidas und seiner 300",
+    "ja": "テルモピュライ、紀元前480年：レオニダスと300人の最後の戦い",
+    "ru": "Фермопилы, 480 до н.э.: последний бой Леонида и его 300 воинов",
+    "bn": "থার্মোপাইলি, ৪৮০ খ্রিস্টপূর্ব: লিওনিডাস ও তাঁর ৩০০ সেনার শেষ লড়াই"
+   }
+  },
+  "emperors_long/film_boudica_brief": {
+   "title": "Boudica 60 AD: The Queen Who Burned Three Roman Towns",
+   "titles": {
+    "es": "Boudica, 60 d. C.: la reina que quemó tres ciudades romanas",
+    "pt": "Boudica, 60 d.C.: a rainha que queimou três cidades romanas",
+    "hi": "बूडिका, 60 ईस्वी: वह रानी जिसने तीन रोमन शहर जला दिए",
+    "id": "Boudica, 60 M: ratu yang membakar tiga kota Romawi",
+    "ar": "بوديكا، 60 م: الملكة التي أحرقت ثلاث مدن رومانية",
+    "fr": "Boudicca, 60 apr. J.-C. : la reine qui a brûlé trois villes romaines",
+    "de": "Boudicca, 60 n. Chr.: Die Königin, die drei römische Städte niederbrannte",
+    "ja": "ブーディカ、西暦60年：ローマの町を3つ焼いた女王",
+    "ru": "Боудикка, 60 н.э.: царица, которая сожгла три римских города",
+    "bn": "বৌদিকা, ৬০ খ্রিস্টাব্দ: যে রানি তিনটি রোমান শহর পুড়িয়ে দেন"
+   }
+  },
+  "emperors_long/film_attila_brief": {
+   "title": "Attila 451 AD: Rome Had Him Trapped, Then Let Him Go",
+   "titles": {
+    "es": "Atila, 451 d. C.: Roma lo tenía atrapado y lo dejó escapar",
+    "pt": "Átila, 451 d.C.: Roma o tinha encurralado e o deixou escapar",
+    "hi": "अत्तिला, 451 ईस्वी: रोम ने उसे घेर लिया था, फिर जाने दिया",
+    "id": "Attila, 451 M: Roma sudah mengepungnya, lalu membiarkannya pergi",
+    "ar": "أتيلا، 451 م: روما حاصرته ثم تركته يرحل",
+    "fr": "Attila, 451 apr. J.-C. : Rome le tenait au piège, puis l'a laissé partir",
+    "de": "Attila, 451 n. Chr.: Rom hatte ihn in der Falle und ließ ihn gehen",
+    "ja": "アッティラ、西暦451年：ローマは追い詰めた彼をなぜか逃がした",
+    "ru": "Аттила, 451 н.э.: Рим загнал его в ловушку и отпустил",
+    "bn": "আত্তিলা, ৪৫১ খ্রিস্টাব্দ: রোম তাঁকে ফাঁদে ফেলেও ছেড়ে দেয়"
+   }
+  },
+  "emperors/film_attila_part0": {
+   "title": "Attila Was Ready to Die That Night",
+   "titles": {
+    "es": "Aquella noche, Atila estaba listo para morir",
+    "pt": "Naquela noite, Átila estava pronto para morrer",
+    "hi": "उस रात अत्तिला मरने को तैयार था",
+    "id": "Malam itu, Attila sudah siap mati",
+    "ar": "في تلك الليلة كان أتيلا مستعدًا للموت",
+    "fr": "Cette nuit-là, Attila était prêt à mourir",
+    "de": "In jener Nacht war Attila bereit zu sterben",
+    "ja": "その夜、アッティラは死を覚悟した",
+    "ru": "В ту ночь Аттила был готов умереть",
+    "bn": "সেই রাতে আত্তিলা মরতে প্রস্তুত ছিলেন"
+   }
+  },
+  "emperors/film_attila_part1": {
+   "title": "The Roman Boy Who Grew Up With the Huns",
+   "titles": {
+    "es": "El niño romano que creció entre los hunos",
+    "pt": "O menino romano que cresceu entre os hunos",
+    "hi": "वह रोमन लड़का जो हूणों के बीच बड़ा हुआ",
+    "id": "Anak Romawi yang tumbuh besar bersama bangsa Hun",
+    "ar": "الصبي الروماني الذي كبر بين الهون",
+    "fr": "Le garçon romain qui a grandi chez les Huns",
+    "de": "Der römische Junge, der bei den Hunnen aufwuchs",
+    "ja": "フン族の中で育ったローマの少年",
+    "ru": "Римский мальчик, который вырос среди гуннов",
+    "bn": "যে রোমান ছেলে হুনদের মধ্যে বড় হয়েছিল"
+   }
+  },
+  "emperors/film_attila_part2": {
+   "title": "They Hated Each Other. Attila Made Them Friends",
+   "titles": {
+    "es": "Romanos y godos se odiaban. Atila los hizo amigos",
+    "pt": "Romanos e godos se odiavam. Átila os tornou amigos",
+    "hi": "रोमन और गोथ एक-दूसरे से नफ़रत करते थे। अत्तिला ने उन्हें दोस्त बना दिया",
+    "id": "Romawi dan Goth saling benci. Attila membuat mereka berteman",
+    "ar": "الرومان والقوط كرهوا بعضهم. أتيلا جعلهم أصدقاء",
+    "fr": "Romains et Goths se détestaient. Attila en a fait des amis",
+    "de": "Römer und Goten hassten sich. Attila machte sie zu Freunden",
+    "ja": "憎み合うローマとゴートを、アッティラが味方同士にした",
+    "ru": "Римляне и готы ненавидели друг друга. Аттила их подружил",
+    "bn": "রোমান ও গথরা একে অপরকে ঘৃণা করত। আত্তিলাই তাদের বন্ধু বানান"
+   }
+  },
+  "emperors/film_attila_part3": {
+   "title": "The King Died, and His Army Got Stronger",
+   "titles": {
+    "es": "El rey murió y su ejército se hizo más fuerte",
+    "pt": "O rei morreu, e seu exército ficou mais forte",
+    "hi": "राजा मारा गया, और उसकी सेना और ताक़तवर हो गई",
+    "id": "Sang raja tewas, dan pasukannya justru makin kuat",
+    "ar": "مات الملك، فازداد جيشه قوة",
+    "fr": "Le roi est mort, et son armée est devenue plus forte",
+    "de": "Der König starb, und sein Heer wurde stärker",
+    "ja": "王が死に、軍はさらに強くなった",
+    "ru": "Король погиб, а его войско стало сильнее",
+    "bn": "রাজা মারা গেলেন, আর তাঁর সেনা আরও শক্তিশালী হলো"
+   }
+  },
+  "emperors/film_attila_part4": {
+   "title": "He Could Have Finished Attila. He Said Go Home.",
+   "titles": {
+    "es": "Pudo acabar con Atila. Pero dijo: «Vuelve a casa»",
+    "pt": "Ele podia ter acabado com Átila. Mas disse: \"Vá para casa\"",
+    "hi": "वह अत्तिला को ख़त्म कर सकता था। उसने कहा, घर जाओ",
+    "id": "Dia bisa menghabisi Attila. Tapi dia berkata: pulanglah",
+    "ar": "كان يستطيع القضاء على أتيلا. لكنه قال: عُد إلى بلادك",
+    "fr": "Il pouvait en finir avec Attila. Il a dit : « Rentre chez toi »",
+    "de": "Er hätte Attila erledigen können. Doch er sagte: Geh nach Hause",
+    "ja": "アッティラを倒せたのに、彼は味方に「帰れ」と言った",
+    "ru": "Он мог добить Аттилу. Но сказал союзнику: иди домой",
+    "bn": "তিনি আত্তিলাকে শেষ করতে পারতেন। কিন্তু মিত্রকে বললেন, বাড়ি যাও"
+   }
+  },
+  "emperors/film_attila_part5": {
+   "title": "Why Rome Needed Attila Alive",
+   "titles": {
+    "es": "Por qué Roma necesitaba vivo a Atila",
+    "pt": "Por que Roma precisava de Átila vivo",
+    "hi": "रोम को अत्तिला ज़िंदा क्यों चाहिए था",
+    "id": "Kenapa Roma butuh Attila tetap hidup",
+    "ar": "لماذا احتاجت روما إلى أتيلا حيًا",
+    "fr": "Pourquoi Rome avait besoin d'Attila vivant",
+    "de": "Warum Rom Attila lebend brauchte",
+    "ja": "なぜローマには生きたアッティラが必要だったのか",
+    "ru": "Почему Риму был нужен живой Аттила",
+    "bn": "রোমের কেন জীবিত আত্তিলাকে দরকার ছিল"
+   }
+  },
+  "emperors/film_gaugamela_chase": {
+   "title": "What Did Alexander Find When He Chased the Persian King in the Dark? Gaugamela, 331 BC",
+   "titles": {
+    "es": "¿Qué encontró Alejandro al perseguir al rey persa en la oscuridad? Gaugamela, 331 a. C.",
+    "pt": "O que Alexandre achou ao perseguir o rei persa no escuro? Gaugamela, 331 a.C.",
+    "hi": "अँधेरे में फ़ारसी राजा का पीछा करते हुए सिकंदर को क्या मिला? गॉगमेला, 331 ईसा पूर्व",
+    "id": "Apa yang ditemukan Aleksander saat mengejar raja Persia di kegelapan? Gaugamela, 331 SM",
+    "ar": "ماذا وجد الإسكندر حين طارد ملك الفرس في الظلام؟ غوغميلا، 331 ق.م",
+    "fr": "Qu'a trouvé Alexandre en poursuivant le roi perse dans le noir ? Gaugamèles, 331 av. J.-C.",
+    "de": "Was fand Alexander, als er den Perserkönig im Dunkeln jagte? Gaugamela, 331 v. Chr.",
+    "ja": "闇の中でペルシャ王を追ったアレクサンドロスは何を見つけたのか？ガウガメラ、紀元前331年",
+    "ru": "Что нашёл Александр, когда гнался за царём персов в темноте? Гавгамелы, 331 до н.э.",
+    "bn": "অন্ধকারে পারস্য রাজার পিছু নিয়ে আলেকজান্ডার কী পেলেন? গাউগামেলা, ৩৩১ খ্রিস্টপূর্ব"
+   }
+  },
+  "emperors/film_gaugamela_rescue": {
+   "title": "Why Did Alexander Stop Chasing the King He Had Wanted for Years? Gaugamela, 331 BC",
+   "titles": {
+    "es": "¿Por qué Alejandro dejó de perseguir al rey que buscaba desde hacía años? 331 a. C.",
+    "pt": "Por que Alexandre parou de perseguir o rei que queria havia anos? Gaugamela, 331 a.C.",
+    "hi": "सिकंदर ने उस राजा का पीछा क्यों छोड़ा जिसे वह सालों से पकड़ना चाहता था? 331 ईसा पूर्व",
+    "id": "Kenapa Aleksander berhenti mengejar raja yang ia incar bertahun-tahun? Gaugamela, 331 SM",
+    "ar": "لماذا توقف الإسكندر عن مطاردة الملك الذي أراده لسنوات؟ غوغميلا، 331 ق.م",
+    "fr": "Pourquoi Alexandre a-t-il cessé de poursuivre le roi qu'il voulait depuis des années ?",
+    "de": "Warum jagte Alexander den König nicht weiter, den er seit Jahren wollte? 331 v. Chr.",
+    "ja": "なぜアレクサンドロスは何年も狙った王を追うのをやめたのか？ガウガメラ、紀元前331年",
+    "ru": "Почему Александр бросил погоню за царём, которого хотел поймать годами? 331 до н.э.",
+    "bn": "বহু বছর ধরে চাওয়া রাজাকে ধাওয়া করা আলেকজান্ডার থামালেন কেন? ৩৩১ খ্রিস্টপূর্ব"
+   }
+  },
+  "emperors_long/film_gaugamela": {
+   "title": "Darius Built the Perfect Battlefield. Why Did Alexander Start Walking Off It?",
+   "titles": {
+    "es": "Darío preparó el campo de batalla perfecto. ¿Por qué Alejandro empezó a salirse de él?",
+    "pt": "Dario preparou o campo de batalha perfeito. Por que Alexandre começou a sair dele?",
+    "hi": "डेरियस ने जंग का मैदान एकदम सही बनाया। सिकंदर उससे बाहर क्यों जाने लगा?",
+    "id": "Darius membuat medan perang sempurna. Kenapa Aleksander malah berjalan keluar darinya?",
+    "ar": "داريوس جهّز ساحة المعركة المثالية. لماذا بدأ الإسكندر يخرج منها؟",
+    "fr": "Darius a préparé le champ de bataille parfait. Pourquoi Alexandre a-t-il commencé à en sortir ?",
+    "de": "Darius baute das perfekte Schlachtfeld. Warum marschierte Alexander davon weg?",
+    "ja": "ダレイオスは完璧な戦場を用意した。なぜアレクサンドロスはそこから離れ始めたのか？",
+    "ru": "Дарий подготовил идеальное поле боя. Почему Александр начал уходить с него?",
+    "bn": "দারিয়ুস নিখুঁত যুদ্ধক্ষেত্র বানালেন। আলেকজান্ডার কেন সেখান থেকে সরে যেতে লাগলেন?"
+   }
+  },
+  "emperors/film_marathon_part0": {
+   "title": "They Ran Straight at a Giant Army",
+   "titles": {
+    "es": "Corrieron de frente contra un ejército gigante. Maratón, 490 a. C.",
+    "pt": "Eles correram direto contra um exército gigante. Maratona, 490 a.C.",
+    "hi": "वे सीधे एक विशाल सेना की ओर दौड़ पड़े। मैराथन, 490 ईसा पूर्व",
+    "id": "Mereka berlari lurus menyerbu pasukan raksasa. Marathon, 490 SM",
+    "ar": "ركضوا مباشرة نحو جيش عملاق. ماراثون، 490 ق.م",
+    "fr": "Ils ont foncé droit sur une armée géante. Marathon, 490 av. J.-C.",
+    "de": "Sie rannten direkt auf ein Riesenheer zu. Marathon, 490 v. Chr.",
+    "ja": "彼らは巨大な敵軍へまっすぐ走った。マラトン、紀元前490年",
+    "ru": "Они побежали прямо на огромное войско. Марафон, 490 до н.э.",
+    "bn": "তারা সোজা ছুটে গেল এক বিশাল সেনার দিকে। ম্যারাথন, ৪৯০ খ্রিস্টপূর্ব"
+   }
+  },
+  "emperors/film_marathon_part1": {
+   "title": "The Real Marathon Runner Did Not Run to Athens",
+   "titles": {
+    "es": "El verdadero corredor de Maratón no corrió a Atenas",
+    "pt": "O verdadeiro corredor de Maratona não correu até Atenas",
+    "hi": "मैराथन का असली धावक एथेंस की ओर नहीं दौड़ा था",
+    "id": "Pelari Marathon yang asli tidak berlari ke Athena",
+    "ar": "عدّاء ماراثون الحقيقي لم يركض إلى أثينا",
+    "fr": "Le vrai coureur de Marathon n'a pas couru jusqu'à Athènes",
+    "de": "Der echte Marathonläufer lief nicht nach Athen",
+    "ja": "本当のマラトンの走者はアテネへ走っていなかった",
+    "ru": "Настоящий марафонский бегун бежал не в Афины",
+    "bn": "ম্যারাথনের আসল দৌড়বিদ এথেন্সে দৌড়ে যাননি"
+   }
+  },
+  "emperors/film_marathon_part2": {
+   "title": "Why the Greeks Made Their Own Army Weak",
+   "titles": {
+    "es": "Por qué los griegos debilitaron su propio ejército. Maratón, 490 a. C.",
+    "pt": "Por que os gregos enfraqueceram o próprio exército. Maratona, 490 a.C.",
+    "hi": "यूनानियों ने अपनी ही सेना को कमज़ोर क्यों किया। मैराथन, 490 ईसा पूर्व",
+    "id": "Kenapa orang Yunani melemahkan pasukannya sendiri. Marathon, 490 SM",
+    "ar": "لماذا أضعف اليونانيون جيشهم بأنفسهم. ماراثون، 490 ق.م",
+    "fr": "Pourquoi les Grecs ont affaibli leur propre armée. Marathon, 490 av. J.-C.",
+    "de": "Warum die Griechen ihr eigenes Heer schwächten. Marathon, 490 v. Chr.",
+    "ja": "なぜギリシャ軍は自軍をわざと弱くしたのか。マラトン、紀元前490年",
+    "ru": "Почему греки ослабили собственное войско. Марафон, 490 до н.э.",
+    "bn": "গ্রিকরা কেন নিজেদের সেনাকেই দুর্বল করল। ম্যারাথন, ৪৯০ খ্রিস্টপূর্ব"
+   }
+  },
+  "emperors/film_marathon_part3": {
+   "title": "They Lost the Middle and Won the Battle",
+   "titles": {
+    "es": "Perdieron el centro y ganaron la batalla. Maratón, 490 a. C.",
+    "pt": "Perderam o centro e venceram a batalha. Maratona, 490 a.C.",
+    "hi": "बीच का हिस्सा हारे, फिर भी जंग जीत गए। मैराथन, 490 ईसा पूर्व",
+    "id": "Mereka kalah di tengah, tapi memenangkan pertempuran. Marathon, 490 SM",
+    "ar": "خسروا الوسط وربحوا المعركة. ماراثون، 490 ق.م",
+    "fr": "Ils ont perdu le centre et gagné la bataille. Marathon, 490 av. J.-C.",
+    "de": "Sie verloren die Mitte und gewannen die Schlacht. Marathon, 490 v. Chr.",
+    "ja": "中央で負けて、戦いに勝った。マラトン、紀元前490年",
+    "ru": "Они проиграли в центре, но выиграли битву. Марафон, 490 до н.э.",
+    "bn": "মাঝখানে হেরেও তারা যুদ্ধ জিতল। ম্যারাথন, ৪৯০ খ্রিস্টপূর্ব"
+   }
+  },
+  "emperors/film_gaugamela_one_step": {
+   "title": "How Do You Stop 200 Chariots With Blades? One Step.",
+   "titles": {
+    "es": "¿Cómo se detienen 200 carros con cuchillas? Con un solo paso.",
+    "pt": "Como parar 200 carros com lâminas? Com um só passo.",
+    "hi": "ब्लेड वाले 200 रथों को कैसे रोकें? बस एक क़दम से।",
+    "id": "Bagaimana menghentikan 200 kereta perang berbilah? Satu langkah saja.",
+    "ar": "كيف توقف 200 عربة ذات شفرات؟ بخطوة واحدة.",
+    "fr": "Comment arrêter 200 chars armés de lames ? En un seul pas.",
+    "de": "Wie stoppt man 200 Streitwagen mit Klingen? Mit einem Schritt.",
+    "ja": "刃のついた戦車200台をどう止める？たった一歩で。",
+    "ru": "Как остановить 200 колесниц с лезвиями? Одним шагом.",
+    "bn": "ধারালো ফলা লাগানো ২০০ রথ থামাবেন কীভাবে? মাত্র এক পা সরে।"
+   }
+  },
+  "emperors_long/film_hastings_brief": {
+   "title": "Hastings 1066: They Ran Away to Win England",
+   "titles": {
+    "es": "Hastings, 1066: huyeron para conquistar Inglaterra",
+    "pt": "Hastings, 1066: eles fugiram para conquistar a Inglaterra",
+    "hi": "हेस्टिंग्स, 1066: वे भागे, और इंग्लैंड जीत लिया",
+    "id": "Hastings, 1066: mereka kabur demi merebut Inggris",
+    "ar": "هاستينغز، 1066: هربوا ليفوزوا بإنجلترا",
+    "fr": "Hastings, 1066 : ils ont fui pour conquérir l'Angleterre",
+    "de": "Hastings, 1066: Sie liefen davon, um England zu erobern",
+    "ja": "ヘイスティングズ、1066年：逃げてイングランドを手に入れた軍",
+    "ru": "Гастингс, 1066: они побежали, чтобы завоевать Англию",
+    "bn": "হেস্টিংস, ১০৬৬: পালিয়েই তারা ইংল্যান্ড জয় করে"
+   }
+  },
+  "emperors/film_hastings_part0": {
+   "title": "The Wall That Beat an Army All Day",
+   "titles": {
+    "es": "El muro de escudos que frenó a un ejército todo el día. Hastings, 1066",
+    "pt": "O muro de escudos que segurou um exército o dia todo. Hastings, 1066",
+    "hi": "ढालों की वह दीवार जिसने दिन भर एक सेना को रोके रखा। हेस्टिंग्स, 1066",
+    "id": "Dinding perisai yang menahan satu pasukan seharian. Hastings, 1066",
+    "ar": "جدار الدروع الذي صدّ جيشًا طوال اليوم. هاستينغز، 1066",
+    "fr": "Le mur de boucliers qui a tenu tête à une armée tout un jour. Hastings, 1066",
+    "de": "Der Schildwall, der ein Heer den ganzen Tag aufhielt. Hastings, 1066",
+    "ja": "一日中、軍を食い止めた盾の壁。ヘイスティングズ、1066年",
+    "ru": "Стена щитов, которая весь день сдерживала армию. Гастингс, 1066",
+    "bn": "যে ঢালের দেয়াল সারাদিন এক সেনাকে ঠেকিয়ে রাখে। হেস্টিংস, ১০৬৬"
+   }
+  },
+  "emperors/film_hastings_part1": {
+   "title": "Three Men Wanted One Crown",
+   "titles": {
+    "es": "Tres hombres querían una sola corona. Inglaterra, 1066",
+    "pt": "Três homens queriam uma só coroa. Inglaterra, 1066",
+    "hi": "तीन लोग, एक ही ताज। इंग्लैंड, 1066",
+    "id": "Tiga pria menginginkan satu mahkota. Inggris, 1066",
+    "ar": "ثلاثة رجال أرادوا تاجًا واحدًا. إنجلترا، 1066",
+    "fr": "Trois hommes voulaient la même couronne. Angleterre, 1066",
+    "de": "Drei Männer wollten eine Krone. England, 1066",
+    "ja": "一つの王冠を三人が狙った。イングランド、1066年",
+    "ru": "Трое хотели одну корону. Англия, 1066",
+    "bn": "তিনজন চেয়েছিলেন একটিই মুকুট। ইংল্যান্ড, ১০৬৬"
+   }
+  },
+  "emperors/film_hastings_part2": {
+   "title": "They Thought He Was Dead, So He Showed His Face",
+   "titles": {
+    "es": "Creían que había muerto, así que mostró la cara. Hastings, 1066",
+    "pt": "Achavam que ele estava morto, então ele mostrou o rosto. Hastings, 1066",
+    "hi": "सबको लगा वह मर गया, तो उसने अपना चेहरा दिखाया। हेस्टिंग्स, 1066",
+    "id": "Mereka mengira ia tewas, maka ia menunjukkan wajahnya. Hastings, 1066",
+    "ar": "ظنوا أنه مات، فكشف لهم عن وجهه. هاستينغز، 1066",
+    "fr": "On le croyait mort, alors il a montré son visage. Hastings, 1066",
+    "de": "Sie hielten ihn für tot, also zeigte er sein Gesicht. Hastings, 1066",
+    "ja": "死んだと思われた彼は、兜を上げて顔を見せた。ヘイスティングズ、1066年",
+    "ru": "Его считали мёртвым, и он показал лицо. Гастингс, 1066",
+    "bn": "সবাই ভেবেছিল তিনি মৃত, তাই তিনি মুখ দেখালেন। হেস্টিংস, ১০৬৬"
+   }
+  },
+  "emperors/film_hastings_part3": {
+   "title": "They Ran Away on Purpose, and It Worked",
+   "titles": {
+    "es": "Huyeron a propósito, y funcionó. Hastings, 1066",
+    "pt": "Eles fugiram de propósito, e deu certo. Hastings, 1066",
+    "hi": "वे जानबूझकर भागे, और चाल काम कर गई। हेस्टिंग्स, 1066",
+    "id": "Mereka sengaja kabur, dan berhasil. Hastings, 1066",
+    "ar": "هربوا عمدًا، ونجحت الخدعة. هاستينغز، 1066",
+    "fr": "Ils ont fui exprès, et ça a marché. Hastings, 1066",
+    "de": "Sie flohen mit Absicht, und es klappte. Hastings, 1066",
+    "ja": "わざと逃げる作戦が成功した。ヘイスティングズ、1066年",
+    "ru": "Они побежали нарочно, и это сработало. Гастингс, 1066",
+    "bn": "তারা ইচ্ছে করেই পালায়, আর কৌশলটা কাজে লাগে। হেস্টিংস, ১০৬৬"
+   }
+  },
+  "emperors/film_hastings_part4": {
+   "title": "Did an Arrow Really Kill King Harold?",
+   "titles": {
+    "es": "¿De verdad una flecha mató al rey Haroldo? Hastings, 1066",
+    "pt": "Foi mesmo uma flecha que matou o rei Haroldo? Hastings, 1066",
+    "hi": "क्या राजा हेरोल्ड सच में तीर से मरे थे? हेस्टिंग्स, 1066",
+    "id": "Benarkah anak panah yang menewaskan Raja Harold? Hastings, 1066",
+    "ar": "هل قتل سهمٌ الملك هارولد حقًا؟ هاستينغز، 1066",
+    "fr": "Une flèche a-t-elle vraiment tué le roi Harold ? Hastings, 1066",
+    "de": "Tötete wirklich ein Pfeil König Harold? Hastings, 1066",
+    "ja": "ハロルド王は本当に矢で死んだのか？ヘイスティングズ、1066年",
+    "ru": "Правда ли, что короля Гарольда убила стрела? Гастингс, 1066",
+    "bn": "রাজা হ্যারল্ড কি সত্যিই তিরের আঘাতে মারা যান? হেস্টিংস, ১০৬৬"
+   }
+  },
+  "emperors_long/film_carrhae_brief": {
+   "title": "Carrhae 53 BC: How 10,000 Riders Beat 40,000 Romans",
+   "titles": {
+    "es": "Carras, 53 a. C.: cómo 10,000 jinetes vencieron a 40,000 romanos",
+    "pt": "Carras, 53 a.C.: como 10.000 cavaleiros venceram 40.000 romanos",
+    "hi": "कैरी, 53 ईसा पूर्व: 10,000 घुड़सवारों ने 40,000 रोमनों को कैसे हराया",
+    "id": "Carrhae, 53 SM: cara 10.000 penunggang kuda kalahkan 40.000 tentara Romawi",
+    "ar": "كارهاي، 53 ق.م: كيف هزم 10,000 فارس 40,000 روماني",
+    "fr": "Carrhes, 53 av. J.-C. : comment 10 000 cavaliers ont battu 40 000 Romains",
+    "de": "Carrhae, 53 v. Chr.: Wie 10.000 Reiter 40.000 Römer besiegten",
+    "ja": "カルラエ、紀元前53年：騎兵1万がローマ兵4万を破った方法",
+    "ru": "Карры, 53 до н.э.: как 10 000 всадников победили 40 000 римлян",
+    "bn": "কারহে, ৫৩ খ্রিস্টপূর্ব: ১০,০০০ ঘোড়সওয়ার কীভাবে ৪০,০০০ রোমানকে হারায়"
+   }
+  },
+  "emperors/film_carrhae_part0": {
+   "title": "Forty Thousand Romans Against Ten Thousand Bows",
+   "titles": {
+    "es": "Cuarenta mil romanos contra diez mil arcos. Carras, 53 a. C.",
+    "pt": "Quarenta mil romanos contra dez mil arcos. Carras, 53 a.C.",
+    "hi": "चालीस हज़ार रोमन बनाम दस हज़ार धनुष। कैरी, 53 ईसा पूर्व",
+    "id": "Empat puluh ribu tentara Romawi melawan sepuluh ribu busur. Carrhae, 53 SM",
+    "ar": "أربعون ألف روماني في مواجهة عشرة آلاف قوس. كارهاي، 53 ق.م",
+    "fr": "Quarante mille Romains contre dix mille arcs. Carrhes, 53 av. J.-C.",
+    "de": "Vierzigtausend Römer gegen zehntausend Bögen. Carrhae, 53 v. Chr.",
+    "ja": "ローマ兵4万 対 弓1万。カルラエ、紀元前53年",
+    "ru": "Сорок тысяч римлян против десяти тысяч луков. Карры, 53 до н.э.",
+    "bn": "চল্লিশ হাজার রোমান বনাম দশ হাজার ধনুক। কারহে, ৫৩ খ্রিস্টপূর্ব"
+   }
+  },
+  "emperors/film_carrhae_part1": {
+   "title": "He Had All the Money in Rome. He Wanted One More Thing",
+   "titles": {
+    "es": "Era el hombre más rico de Roma. Pero quería una cosa más",
+    "pt": "Ele era o homem mais rico de Roma. Mas queria mais uma coisa",
+    "hi": "वह रोम का सबसे अमीर आदमी था। फिर भी उसे एक चीज़ और चाहिए थी",
+    "id": "Dia orang terkaya di Roma. Tapi dia ingin satu hal lagi",
+    "ar": "كان أغنى رجل في روما. لكنه أراد شيئًا واحدًا آخر",
+    "fr": "C'était l'homme le plus riche de Rome. Il voulait encore une chose",
+    "de": "Er war der reichste Mann Roms. Doch er wollte noch etwas",
+    "ja": "ローマ一の大富豪が、もう一つだけ欲しがったもの",
+    "ru": "Он был богаче всех в Риме. Но хотел ещё кое-что",
+    "bn": "তিনি ছিলেন রোমের সবচেয়ে ধনী মানুষ। তবু আরও একটা জিনিস চাইতেন"
+   }
+  },
+  "emperors/film_carrhae_part2": {
+   "title": "The Army That Hid Its Armour Under Coats",
+   "titles": {
+    "es": "El ejército que escondió su armadura bajo mantos. Carras, 53 a. C.",
+    "pt": "O exército que escondeu a armadura sob mantos. Carras, 53 a.C.",
+    "hi": "वह सेना जिसने अपने कवच चोगों के नीचे छिपाए। कैरी, 53 ईसा पूर्व",
+    "id": "Pasukan yang menyembunyikan baju zirahnya di balik jubah. Carrhae, 53 SM",
+    "ar": "الجيش الذي أخفى دروعه تحت المعاطف. كارهاي، 53 ق.م",
+    "fr": "L'armée qui cachait ses armures sous des manteaux. Carrhes, 53 av. J.-C.",
+    "de": "Das Heer, das seine Rüstung unter Mänteln versteckte. Carrhae, 53 v. Chr.",
+    "ja": "外套の下に鎧を隠していた軍。カルラエ、紀元前53年",
+    "ru": "Армия, которая спрятала доспехи под плащами. Карры, 53 до н.э.",
+    "bn": "যে সেনা আলখাল্লার নিচে বর্ম লুকিয়ে রেখেছিল। কারহে, ৫৩ খ্রিস্টপূর্ব"
+   }
+  },
+  "emperors/film_carrhae_part3": {
+   "title": "He Waited for Them to Run Out of Arrows",
+   "titles": {
+    "es": "Esperó a que se les acabaran las flechas. Carras, 53 a. C.",
+    "pt": "Ele esperou que as flechas deles acabassem. Carras, 53 a.C.",
+    "hi": "वह उनके तीर ख़त्म होने का इंतज़ार करता रहा। कैरी, 53 ईसा पूर्व",
+    "id": "Dia menunggu sampai anak panah mereka habis. Carrhae, 53 SM",
+    "ar": "انتظر حتى تنفد سهامهم. كارهاي، 53 ق.م",
+    "fr": "Il attendait qu'ils n'aient plus de flèches. Carrhes, 53 av. J.-C.",
+    "de": "Er wartete, bis ihnen die Pfeile ausgehen. Carrhae, 53 v. Chr.",
+    "ja": "彼は敵の矢が尽きるのを待った。カルラエ、紀元前53年",
+    "ru": "Он ждал, когда у них кончатся стрелы. Карры, 53 до н.э.",
+    "bn": "তিনি অপেক্ষা করছিলেন কখন ওদের তির ফুরোবে। কারহে, ৫৩ খ্রিস্টপূর্ব"
+   }
+  },
+  "emperors/film_carrhae_part4": {
+   "title": "The Trap That Caught His Own Son",
+   "titles": {
+    "es": "La trampa en la que cayó su propio hijo. Carras, 53 a. C.",
+    "pt": "A armadilha que pegou o próprio filho dele. Carras, 53 a.C.",
+    "hi": "वह जाल जिसमें उसका अपना बेटा फँस गया। कैरी, 53 ईसा पूर्व",
+    "id": "Jebakan yang menjerat putranya sendiri. Carrhae, 53 SM",
+    "ar": "الفخ الذي وقع فيه ابنه. كارهاي، 53 ق.م",
+    "fr": "Le piège où est tombé son propre fils. Carrhes, 53 av. J.-C.",
+    "de": "Die Falle, in die sein eigener Sohn ging. Carrhae, 53 v. Chr.",
+    "ja": "実の息子がかかった罠。カルラエ、紀元前53年",
+    "ru": "Ловушка, в которую попал его собственный сын. Карры, 53 до н.э.",
+    "bn": "যে ফাঁদে পড়ে তাঁর নিজেরই ছেলে। কারহে, ৫৩ খ্রিস্টপূর্ব"
+   }
+  },
+  "emperors/film_carrhae_part5": {
+   "title": "Rome Never Forgot This Desert",
+   "titles": {
+    "es": "Roma nunca olvidó este desierto. Carras, 53 a. C.",
+    "pt": "Roma nunca esqueceu este deserto. Carras, 53 a.C.",
+    "hi": "रोम इस रेगिस्तान को कभी नहीं भूला। कैरी, 53 ईसा पूर्व",
+    "id": "Roma tak pernah melupakan gurun ini. Carrhae, 53 SM",
+    "ar": "لم تنسَ روما هذه الصحراء أبدًا. كارهاي، 53 ق.م",
+    "fr": "Rome n'a jamais oublié ce désert. Carrhes, 53 av. J.-C.",
+    "de": "Rom vergaß diese Wüste nie. Carrhae, 53 v. Chr.",
+    "ja": "ローマが決して忘れなかった砂漠。カルラエ、紀元前53年",
+    "ru": "Рим никогда не забыл эту пустыню. Карры, 53 до н.э.",
+    "bn": "রোম এই মরুভূমিকে কখনও ভোলেনি। কারহে, ৫৩ খ্রিস্টপূর্ব"
+   }
+  },
+  "emperors_long/film_trasimene_brief": {
+   "title": "Trasimene 217 BC: Hannibal Hid an Army in the Fog",
+   "titles": {
+    "es": "Trasimeno, 217 a. C.: Aníbal escondió un ejército en la niebla",
+    "pt": "Trasimeno, 217 a.C.: Aníbal escondeu um exército na névoa",
+    "hi": "ट्रासिमीन, 217 ईसा पूर्व: हैनिबल ने कोहरे में पूरी सेना छिपा दी",
+    "id": "Trasimene, 217 SM: Hannibal menyembunyikan pasukan di balik kabut",
+    "ar": "تراسيمينو، 217 ق.م: حنبعل أخفى جيشًا في الضباب",
+    "fr": "Trasimène, 217 av. J.-C. : Hannibal a caché une armée dans le brouillard",
+    "de": "Trasimenischer See, 217 v. Chr.: Hannibal versteckte ein Heer im Nebel",
+    "ja": "トラシメーノ湖、紀元前217年：ハンニバルは霧に軍を隠した",
+    "ru": "Тразимен, 217 до н.э.: Ганнибал спрятал армию в тумане",
+    "bn": "ট্রাসিমিন, ২১৭ খ্রিস্টপূর্ব: হ্যানিবাল কুয়াশায় এক সেনাবাহিনী লুকিয়ে রাখেন"
+   }
+  },
+  "emperors/film_trasimene_part0": {
+   "title": "He Hid a Whole Army in the Fog",
+   "titles": {
+    "es": "Escondió un ejército entero en la niebla. Trasimeno, 217 a. C.",
+    "pt": "Ele escondeu um exército inteiro na névoa. Trasimeno, 217 a.C.",
+    "hi": "उसने पूरी की पूरी सेना कोहरे में छिपा दी। ट्रासिमीन, 217 ईसा पूर्व",
+    "id": "Dia menyembunyikan seluruh pasukannya di balik kabut. Trasimene, 217 SM",
+    "ar": "أخفى جيشًا كاملًا في الضباب. تراسيمينو، 217 ق.م",
+    "fr": "Il a caché toute une armée dans le brouillard. Trasimène, 217 av. J.-C.",
+    "de": "Er versteckte ein ganzes Heer im Nebel. Trasimenischer See, 217 v. Chr.",
+    "ja": "彼は全軍を霧の中に隠した。トラシメーノ湖、紀元前217年",
+    "ru": "Он спрятал целую армию в тумане. Тразимен, 217 до н.э.",
+    "bn": "তিনি গোটা এক সেনাবাহিনী কুয়াশায় লুকিয়ে ফেলেন। ট্রাসিমিন, ২১৭ খ্রিস্টপূর্ব"
+   }
+  },
+  "emperors/film_trasimene_part1": {
+   "title": "He Lost an Eye to Win This Battle",
+   "titles": {
+    "es": "Perdió un ojo para ganar esta batalla. Trasimeno, 217 a. C.",
+    "pt": "Ele perdeu um olho para vencer esta batalha. Trasimeno, 217 a.C.",
+    "hi": "यह जंग जीतने के लिए उसने एक आँख गँवा दी। ट्रासिमीन, 217 ईसा पूर्व",
+    "id": "Dia kehilangan satu mata demi memenangkan pertempuran ini. Trasimene, 217 SM",
+    "ar": "فقد إحدى عينيه ليربح هذه المعركة. تراسيمينو، 217 ق.م",
+    "fr": "Il a perdu un œil pour gagner cette bataille. Trasimène, 217 av. J.-C.",
+    "de": "Er verlor ein Auge, um diese Schlacht zu gewinnen. Trasimenischer See, 217 v. Chr.",
+    "ja": "この戦いに勝つため、彼は片目を失った。トラシメーノ湖、紀元前217年",
+    "ru": "Он лишился глаза ради этой победы. Тразимен, 217 до н.э.",
+    "bn": "এই যুদ্ধ জিততে তিনি একটি চোখ হারান। ট্রাসিমিন, ২১৭ খ্রিস্টপূর্ব"
+   }
+  },
+  "emperors/film_trasimene_part2": {
+   "title": "He Burned Farms Just to Make One Man Angry",
+   "titles": {
+    "es": "Quemó granjas solo para enfurecer a un hombre. Trasimeno, 217 a. C.",
+    "pt": "Ele queimou fazendas só para enfurecer um homem. Trasimeno, 217 a.C.",
+    "hi": "सिर्फ़ एक आदमी को ग़ुस्सा दिलाने के लिए उसने खेत जला दिए। ट्रासिमीन, 217 ईसा पूर्व",
+    "id": "Dia membakar ladang hanya untuk membuat satu orang marah. Trasimene, 217 SM",
+    "ar": "أحرق المزارع فقط ليُغضب رجلًا واحدًا. تراسيمينو، 217 ق.م",
+    "fr": "Il a brûlé des fermes juste pour énerver un seul homme. Trasimène, 217 av. J.-C.",
+    "de": "Er brannte Höfe nieder, nur um einen Mann wütend zu machen. Trasimenischer See, 217 v. Chr.",
+    "ja": "たった一人を怒らせるために農地を焼いた。トラシメーノ湖、紀元前217年",
+    "ru": "Он сжёг фермы, только чтобы разозлить одного человека. Тразимен, 217 до н.э.",
+    "bn": "শুধু একজনকে রাগাতে তিনি খামার পুড়িয়ে দেন। ট্রাসিমিন, ২১৭ খ্রিস্টপূর্ব"
+   }
+  },
+  "emperors/film_trasimene_part3": {
+   "title": "They Walked Into a Trap They Could Not See",
+   "titles": {
+    "es": "Entraron en una trampa que no podían ver. Trasimeno, 217 a. C.",
+    "pt": "Eles entraram numa armadilha que não podiam ver. Trasimeno, 217 a.C.",
+    "hi": "वे ऐसे जाल में चले गए जो दिखता ही नहीं था। ट्रासिमीन, 217 ईसा पूर्व",
+    "id": "Mereka masuk ke jebakan yang tak terlihat. Trasimene, 217 SM",
+    "ar": "دخلوا فخًا لم يستطيعوا رؤيته. تراسيمينو، 217 ق.م",
+    "fr": "Ils sont entrés dans un piège invisible. Trasimène, 217 av. J.-C.",
+    "de": "Sie liefen in eine Falle, die sie nicht sehen konnten. Trasimenischer See, 217 v. Chr.",
+    "ja": "見えない罠の中へ、彼らは歩いて入った。トラシメーノ湖、紀元前217年",
+    "ru": "Они вошли в ловушку, которую не могли увидеть. Тразимен, 217 до н.э.",
+    "bn": "তারা এমন এক ফাঁদে ঢুকল যা চোখে দেখা যায় না। ট্রাসিমিন, ২১৭ খ্রিস্টপূর্ব"
+   }
+  },
+  "emperors/film_trasimene_part4": {
+   "title": "The Ground Shook, and Nobody Noticed",
+   "titles": {
+    "es": "La tierra tembló y nadie se dio cuenta. Trasimeno, 217 a. C.",
+    "pt": "A terra tremeu, e ninguém percebeu. Trasimeno, 217 a.C.",
+    "hi": "धरती काँपी, और किसी को पता ही नहीं चला। ट्रासिमीन, 217 ईसा पूर्व",
+    "id": "Bumi berguncang, dan tak ada yang sadar. Trasimene, 217 SM",
+    "ar": "اهتزت الأرض ولم يلاحظ أحد. تراسيمينو، 217 ق.م",
+    "fr": "La terre a tremblé, et personne ne l'a remarqué. Trasimène, 217 av. J.-C.",
+    "de": "Die Erde bebte, und niemand merkte es. Trasimenischer See, 217 v. Chr.",
+    "ja": "大地が揺れたのに、誰も気づかなかった。トラシメーノ湖、紀元前217年",
+    "ru": "Земля дрожала, но никто этого не заметил. Тразимен, 217 до н.э.",
+    "bn": "মাটি কেঁপে উঠল, অথচ কেউ টেরই পেল না। ট্রাসিমিন, ২১৭ খ্রিস্টপূর্ব"
+   }
+  },
+  "emperors/film_trasimene_part5": {
+   "title": "They Got Out, and Then the Fog Lifted",
+   "titles": {
+    "es": "Lograron salir, y entonces se levantó la niebla. Trasimeno, 217 a. C.",
+    "pt": "Eles escaparam, e então a névoa se foi. Trasimeno, 217 a.C.",
+    "hi": "वे बच निकले, और फिर कोहरा छँट गया। ट्रासिमीन, 217 ईसा पूर्व",
+    "id": "Mereka lolos, lalu kabut pun terangkat. Trasimene, 217 SM",
+    "ar": "نجوا من الفخ، ثم انقشع الضباب. تراسيمينو، 217 ق.م",
+    "fr": "Ils s'en sont sortis, puis le brouillard s'est levé. Trasimène, 217 av. J.-C.",
+    "de": "Sie entkamen, und dann lichtete sich der Nebel. Trasimenischer See, 217 v. Chr.",
+    "ja": "脱出した彼らの前で、霧が晴れた。トラシメーノ湖、紀元前217年",
+    "ru": "Они вырвались, и тут туман рассеялся. Тразимен, 217 до н.э.",
+    "bn": "তারা বেরিয়ে এল, আর তখনই কুয়াশা কেটে গেল। ট্রাসিমিন, ২১৭ খ্রিস্টপূর্ব"
+   }
+  },
+  "emperors_long/film_munda_brief": {
+   "title": "Munda 45 BC: The Day Caesar Fought for His Life",
+   "titles": {
+    "es": "Munda, 45 a. C.: el día en que César luchó por su vida",
+    "pt": "Munda, 45 a.C.: o dia em que César lutou pela própria vida",
+    "hi": "मुंडा, 45 ईसा पूर्व: जिस दिन सीज़र अपनी जान के लिए लड़ा",
+    "id": "Munda, 45 SM: hari Caesar bertarung demi nyawanya",
+    "ar": "موندا، 45 ق.م: يوم قاتل قيصر من أجل حياته",
+    "fr": "Munda, 45 av. J.-C. : le jour où César s'est battu pour sa vie",
+    "de": "Munda, 45 v. Chr.: Der Tag, an dem Caesar um sein Leben kämpfte",
+    "ja": "ムンダ、紀元前45年：カエサルが命がけで戦った日",
+    "ru": "Мунда, 45 до н.э.: день, когда Цезарь сражался за свою жизнь",
+    "bn": "মুন্ডা, ৪৫ খ্রিস্টপূর্ব: যেদিন সিজার নিজের প্রাণের জন্য লড়েন"
+   }
+  },
+  "emperors/film_munda_part0": {
+   "title": "Caesar Took a Shield and Ran In Alone",
+   "titles": {
+    "es": "César tomó un escudo y se lanzó solo al combate. Munda, 45 a. C.",
+    "pt": "César pegou um escudo e avançou sozinho. Munda, 45 a.C.",
+    "hi": "सीज़र ने ढाल उठाई और अकेला ही टूट पड़ा। मुंडा, 45 ईसा पूर्व",
+    "id": "Caesar mengambil perisai dan menyerbu sendirian. Munda, 45 SM",
+    "ar": "أخذ قيصر درعًا واندفع وحده. موندا، 45 ق.م",
+    "fr": "César a pris un bouclier et a foncé seul. Munda, 45 av. J.-C.",
+    "de": "Caesar nahm einen Schild und stürmte allein los. Munda, 45 v. Chr.",
+    "ja": "カエサルは盾を取り、一人で突っ込んだ。ムンダ、紀元前45年",
+    "ru": "Цезарь схватил щит и бросился в бой один. Мунда, 45 до н.э.",
+    "bn": "সিজার ঢাল তুলে একাই ঝাঁপিয়ে পড়েন। মুন্ডা, ৪৫ খ্রিস্টপূর্ব"
+   }
+  },
+  "emperors/film_munda_part1": {
+   "title": "He Had Beaten Everybody. Then Came the Sons",
+   "titles": {
+    "es": "César había vencido a todos. Luego llegaron los hijos de Pompeyo. Munda, 45 a. C.",
+    "pt": "César tinha vencido todos. Então vieram os filhos de Pompeu. Munda, 45 a.C.",
+    "hi": "सीज़र सबको हरा चुका था। फिर पॉम्पी के बेटे आए। मुंडा, 45 ईसा पूर्व",
+    "id": "Caesar sudah mengalahkan semua. Lalu datang putra-putra Pompey. Munda, 45 SM",
+    "ar": "هزم قيصر الجميع. ثم جاء أبناء بومبيوس. موندا، 45 ق.م",
+    "fr": "César avait battu tout le monde. Puis vinrent les fils de Pompée. Munda, 45 av. J.-C.",
+    "de": "Caesar hatte alle besiegt. Dann kamen die Söhne des Pompeius. Munda, 45 v. Chr.",
+    "ja": "カエサルは全員に勝った。そこへポンペイウスの息子たちが来た。ムンダ、紀元前45年",
+    "ru": "Цезарь победил всех. Потом пришли сыновья Помпея. Мунда, 45 до н.э.",
+    "bn": "সিজার সবাইকে হারিয়েছিলেন। তারপর এল পম্পেইয়ের ছেলেরা। মুন্ডা, ৪৫ খ্রিস্টপূর্ব"
+   }
+  },
+  "emperors/film_munda_part2": {
+   "title": "Caesar's Best Officer Was Now on the Other Side",
+   "titles": {
+    "es": "El mejor oficial de César ahora estaba en el otro bando. Munda, 45 a. C.",
+    "pt": "O melhor oficial de César agora estava do outro lado. Munda, 45 a.C.",
+    "hi": "सीज़र का सबसे अच्छा अफ़सर अब दुश्मन की तरफ़ था। मुंडा, 45 ईसा पूर्व",
+    "id": "Perwira terbaik Caesar kini ada di pihak lawan. Munda, 45 SM",
+    "ar": "أفضل ضباط قيصر صار في صف العدو. موندا، 45 ق.م",
+    "fr": "Le meilleur officier de César était désormais en face. Munda, 45 av. J.-C.",
+    "de": "Caesars bester Offizier stand nun auf der anderen Seite. Munda, 45 v. Chr.",
+    "ja": "カエサル最高の将校が、今は敵側にいた。ムンダ、紀元前45年",
+    "ru": "Лучший офицер Цезаря теперь был на другой стороне. Мунда, 45 до н.э.",
+    "bn": "সিজারের সেরা সেনাপতি এবার শত্রুর পক্ষে। মুন্ডা, ৪৫ খ্রিস্টপূর্ব"
+   }
+  },
+  "emperors/film_munda_part3": {
+   "title": "They Threw 200 Spears at Caesar",
+   "titles": {
+    "es": "Le lanzaron 200 lanzas a César. Munda, 45 a. C.",
+    "pt": "Atiraram 200 lanças em César. Munda, 45 a.C.",
+    "hi": "उन्होंने सीज़र पर 200 भाले फेंके। मुंडा, 45 ईसा पूर्व",
+    "id": "Mereka melempar 200 tombak ke arah Caesar. Munda, 45 SM",
+    "ar": "رموا قيصر بـ200 رمح. موندا، 45 ق.م",
+    "fr": "Ils ont lancé 200 javelots sur César. Munda, 45 av. J.-C.",
+    "de": "Sie warfen 200 Speere auf Caesar. Munda, 45 v. Chr.",
+    "ja": "カエサルに200本の槍が投げられた。ムンダ、紀元前45年",
+    "ru": "В Цезаря бросили 200 копий. Мунда, 45 до н.э.",
+    "bn": "সিজারের দিকে ছোড়া হয় ২০০ বর্শা। মুন্ডা, ৪৫ খ্রিস্টপূর্ব"
+   }
+  },
+  "emperors/film_munda_part4": {
+   "title": "One Man Turned Around, and a Whole Army Ran",
+   "titles": {
+    "es": "Un hombre dio la vuelta y todo un ejército huyó. Munda, 45 a. C.",
+    "pt": "Um homem deu meia-volta, e um exército inteiro fugiu. Munda, 45 a.C.",
+    "hi": "एक आदमी मुड़ा, और पूरी सेना भाग खड़ी हुई। मुंडा, 45 ईसा पूर्व",
+    "id": "Satu orang berbalik, dan seluruh pasukan kabur. Munda, 45 SM",
+    "ar": "استدار رجل واحد، فهرب جيش كامل. موندا، 45 ق.م",
+    "fr": "Un homme a fait demi-tour, et toute une armée a fui. Munda, 45 av. J.-C.",
+    "de": "Ein Mann drehte um, und ein ganzes Heer floh. Munda, 45 v. Chr.",
+    "ja": "一人が向きを変え、全軍が逃げ出した。ムンダ、紀元前45年",
+    "ru": "Один человек повернул назад, и побежала вся армия. Мунда, 45 до н.э.",
+    "bn": "একজন ঘুরে দাঁড়াল, আর গোটা সেনা পালাল। মুন্ডা, ৪৫ খ্রিস্টপূর্ব"
+   }
+  },
+  "emperors/film_munda_part5": {
+   "title": "He Won the War, and Had One Year Left",
+   "titles": {
+    "es": "César ganó la guerra, y le quedaba un año de vida. Munda, 45 a. C.",
+    "pt": "César venceu a guerra, e só lhe restava um ano de vida. Munda, 45 a.C.",
+    "hi": "सीज़र जंग जीत गया, पर उसके पास बस एक साल बचा था। मुंडा, 45 ईसा पूर्व",
+    "id": "Caesar menang perang, dan hidupnya tinggal satu tahun. Munda, 45 SM",
+    "ar": "ربح قيصر الحرب، وبقي له عام واحد. موندا، 45 ق.م",
+    "fr": "César a gagné la guerre, et il lui restait un an à vivre. Munda, 45 av. J.-C.",
+    "de": "Caesar gewann den Krieg und hatte noch ein Jahr zu leben. Munda, 45 v. Chr.",
+    "ja": "カエサルは戦争に勝ち、余命は一年だった。ムンダ、紀元前45年",
+    "ru": "Цезарь выиграл войну, и жить ему оставался год. Мунда, 45 до н.э.",
+    "bn": "সিজার যুদ্ধ জিতলেন, হাতে ছিল আর এক বছর। মুন্ডা, ৪৫ খ্রিস্টপূর্ব"
+   }
+  },
+  "emperors_long/film_grunwald_brief": {
+   "title": "Grunwald 1410: They Sent the King Two Swords",
+   "titles": {
+    "es": "Grunwald, 1410: le enviaron dos espadas al rey",
+    "pt": "Grunwald, 1410: mandaram duas espadas ao rei",
+    "hi": "ग्रुनवाल्ड, 1410: उन्होंने राजा को दो तलवारें भेजीं",
+    "id": "Grunwald, 1410: mereka mengirim dua pedang kepada sang raja",
+    "ar": "غرونفالد، 1410: أرسلوا إلى الملك سيفين",
+    "fr": "Grunwald, 1410 : ils ont envoyé deux épées au roi",
+    "de": "Grunwald, 1410: Sie schickten dem König zwei Schwerter",
+    "ja": "グルンヴァルト、1410年：王に送られた二本の剣",
+    "ru": "Грюнвальд, 1410: королю прислали два меча",
+    "bn": "গ্রুনওয়াল্ড, ১৪১০: রাজাকে পাঠানো হয় দুটি তলোয়ার"
+   }
+  },
+  "emperors/film_grunwald_part0": {
+   "title": "They Sent the King Two Swords. Bad Idea",
+   "titles": {
+    "es": "Le enviaron dos espadas al rey. Mala idea. Grunwald, 1410",
+    "pt": "Mandaram duas espadas ao rei. Má ideia. Grunwald, 1410",
+    "hi": "उन्होंने राजा को दो तलवारें भेजीं। बड़ी ग़लती। ग्रुनवाल्ड, 1410",
+    "id": "Mereka mengirim dua pedang kepada raja. Ide buruk. Grunwald, 1410",
+    "ar": "أرسلوا إلى الملك سيفين. فكرة سيئة. غرونفالد، 1410",
+    "fr": "Ils ont envoyé deux épées au roi. Mauvaise idée. Grunwald, 1410",
+    "de": "Sie schickten dem König zwei Schwerter. Schlechte Idee. Grunwald, 1410",
+    "ja": "王に剣を二本送った。それが間違いだった。グルンヴァルト、1410年",
+    "ru": "Они прислали королю два меча. Плохая идея. Грюнвальд, 1410",
+    "bn": "তারা রাজাকে দুটি তলোয়ার পাঠায়। বড় ভুল। গ্রুনওয়াল্ড, ১৪১০"
+   }
+  },
+  "emperors/film_grunwald_part1": {
+   "title": "He Let Them Cook in Their Armour",
+   "titles": {
+    "es": "El rey los dejó cocerse al sol en sus armaduras. Grunwald, 1410",
+    "pt": "O rei os deixou cozinhar ao sol nas armaduras. Grunwald, 1410",
+    "hi": "राजा ने उन्हें धूप में कवच के अंदर तपने दिया। ग्रुनवाल्ड, 1410",
+    "id": "Sang raja membiarkan mereka kepanasan di dalam zirah. Grunwald, 1410",
+    "ar": "تركهم الملك يحترقون تحت الشمس داخل دروعهم. غرونفالد، 1410",
+    "fr": "Le roi les a laissés cuire au soleil dans leurs armures. Grunwald, 1410",
+    "de": "Der König ließ sie in ihren Rüstungen in der Sonne schmoren. Grunwald, 1410",
+    "ja": "王は騎士たちを鎧のまま炎天下で待たせた。グルンヴァルト、1410年",
+    "ru": "Король заставил их жариться на солнце в доспехах. Грюнвальд, 1410",
+    "bn": "রাজা তাদের বর্মের ভেতর রোদে সেদ্ধ হতে দেন। গ্রুনওয়াল্ড, ১৪১০"
+   }
+  },
+  "emperors/film_grunwald_part2": {
+   "title": "What the King Did With the Two Swords",
+   "titles": {
+    "es": "Lo que hizo el rey con las dos espadas. Grunwald, 1410",
+    "pt": "O que o rei fez com as duas espadas. Grunwald, 1410",
+    "hi": "राजा ने उन दो तलवारों का क्या किया। ग्रुनवाल्ड, 1410",
+    "id": "Apa yang dilakukan raja dengan dua pedang itu. Grunwald, 1410",
+    "ar": "ماذا فعل الملك بالسيفين. غرونفالد، 1410",
+    "fr": "Ce que le roi a fait des deux épées. Grunwald, 1410",
+    "de": "Was der König mit den zwei Schwertern machte. Grunwald, 1410",
+    "ja": "王は二本の剣をどうしたのか。グルンヴァルト、1410年",
+    "ru": "Что король сделал с двумя мечами. Грюнвальд, 1410",
+    "bn": "সেই দুই তলোয়ার নিয়ে রাজা কী করলেন। গ্রুনওয়াল্ড, ১৪১০"
+   }
+  },
+  "emperors/film_grunwald_part3": {
+   "title": "Did They Run Away, or Was It a Trick?",
+   "titles": {
+    "es": "¿Huyeron, o fue un truco? Grunwald, 1410",
+    "pt": "Eles fugiram, ou foi um truque? Grunwald, 1410",
+    "hi": "क्या वे भागे थे, या यह एक चाल थी? ग्रुनवाल्ड, 1410",
+    "id": "Mereka kabur, atau itu tipuan? Grunwald, 1410",
+    "ar": "هل هربوا، أم كانت خدعة؟ غرونفالد، 1410",
+    "fr": "Ont-ils fui, ou était-ce une ruse ? Grunwald, 1410",
+    "de": "Flohen sie, oder war es ein Trick? Grunwald, 1410",
+    "ja": "逃げたのか、それとも罠だったのか？グルンヴァルト、1410年",
+    "ru": "Они сбежали, или это была хитрость? Грюнвальд, 1410",
+    "bn": "তারা কি পালিয়েছিল, নাকি ওটা ছিল কৌশল? গ্রুনওয়াল্ড, ১৪১০"
+   }
+  },
+  "emperors/film_grunwald_part4": {
+   "title": "One Knight Rode Straight at the King",
+   "titles": {
+    "es": "Un caballero cabalgó directo hacia el rey. Grunwald, 1410",
+    "pt": "Um cavaleiro avançou direto contra o rei. Grunwald, 1410",
+    "hi": "एक शूरवीर सीधे राजा की ओर दौड़ पड़ा। ग्रुनवाल्ड, 1410",
+    "id": "Seorang ksatria berkuda lurus ke arah raja. Grunwald, 1410",
+    "ar": "فارس واحد انطلق مباشرة نحو الملك. غرونفالد، 1410",
+    "fr": "Un chevalier a foncé droit sur le roi. Grunwald, 1410",
+    "de": "Ein Ritter ritt direkt auf den König zu. Grunwald, 1410",
+    "ja": "一人の騎士が王へまっすぐ突進した。グルンヴァルト、1410年",
+    "ru": "Один рыцарь поскакал прямо на короля. Грюнвальд, 1410",
+    "bn": "এক নাইট সোজা রাজার দিকে ঘোড়া ছোটাল। গ্রুনওয়াল্ড, ১৪১০"
+   }
+  },
+  "emperors/film_grunwald_part5": {
+   "title": "They Brought Chains for the Losers",
+   "titles": {
+    "es": "Llevaron cadenas para los perdedores. Grunwald, 1410",
+    "pt": "Eles levaram correntes para os perdedores. Grunwald, 1410",
+    "hi": "वे हारने वालों के लिए ज़ंजीरें लाए थे। ग्रुनवाल्ड, 1410",
+    "id": "Mereka membawa rantai untuk pihak yang kalah. Grunwald, 1410",
+    "ar": "أحضروا سلاسل للخاسرين. غرونفالد، 1410",
+    "fr": "Ils avaient apporté des chaînes pour les perdants. Grunwald, 1410",
+    "de": "Sie brachten Ketten für die Verlierer mit. Grunwald, 1410",
+    "ja": "彼らは敗者のために鎖を持ってきた。グルンヴァルト、1410年",
+    "ru": "Они привезли цепи для проигравших. Грюнвальд, 1410",
+    "bn": "তারা পরাজিতদের জন্য শিকল এনেছিল। গ্রুনওয়াল্ড, ১৪১০"
+   }
+  },
+  "emperors/film_zama_full_stop": {
+   "title": "He Stopped in the Middle of a Battle, and Beat Hannibal",
+   "titles": {
+    "es": "Se detuvo en plena batalla y venció a Aníbal. Zama, 202 a. C.",
+    "pt": "Ele parou no meio da batalha e venceu Aníbal. Zama, 202 a.C.",
+    "hi": "वह जंग के बीच में रुक गया, और हैनिबल को हरा दिया। ज़ामा, 202 ईसा पूर्व",
+    "id": "Dia berhenti di tengah pertempuran, lalu mengalahkan Hannibal. Zama, 202 SM",
+    "ar": "توقف في منتصف المعركة، وهزم حنبعل. زاما، 202 ق.م",
+    "fr": "Il s'est arrêté en pleine bataille, et il a battu Hannibal. Zama, 202 av. J.-C.",
+    "de": "Er hielt mitten in der Schlacht an und besiegte Hannibal. Zama, 202 v. Chr.",
+    "ja": "戦いの途中で止まり、ハンニバルに勝った男。ザマ、紀元前202年",
+    "ru": "Он остановился посреди битвы и победил Ганнибала. Зама, 202 до н.э.",
+    "bn": "যুদ্ধের মাঝখানে থেমে গিয়েও তিনি হ্যানিবালকে হারান। জামা, ২০২ খ্রিস্টপূর্ব"
+   }
+  },
+  "emperors/film_cannae_lose_the_middle": {
+   "title": "Hannibal Let Rome Push Him Back. It Was a Trap.",
+   "titles": {
+    "es": "Aníbal dejó que Roma lo hiciera retroceder. Era una trampa. Cannas, 216 a. C.",
+    "pt": "Aníbal deixou Roma empurrá-lo para trás. Era uma armadilha. Canas, 216 a.C.",
+    "hi": "हैनिबल ने रोम को उसे पीछे धकेलने दिया। यह एक जाल था। कैने, 216 ईसा पूर्व",
+    "id": "Hannibal membiarkan Romawi memukulnya mundur. Itu jebakan. Kanna, 216 SM",
+    "ar": "ترك حنبعل روما تدفعه إلى الخلف. كان ذلك فخًا. كاناي، 216 ق.م",
+    "fr": "Hannibal a laissé Rome le faire reculer. C'était un piège. Cannes, 216 av. J.-C.",
+    "de": "Hannibal ließ sich von Rom zurückdrängen. Es war eine Falle. Cannae, 216 v. Chr.",
+    "ja": "ハンニバルはわざとローマに押された。それは罠だった。カンナエ、紀元前216年",
+    "ru": "Ганнибал дал Риму оттеснить себя. Это была ловушка. Канны, 216 до н.э.",
+    "bn": "হ্যানিবাল রোমকে তাঁকে পিছু হটাতে দেন। সেটা ছিল ফাঁদ। কানাই, ২১৬ খ্রিস্টপূর্ব"
+   }
+  },
+  "emperors/film_zama_chain": {
+   "title": "Never Try to Stop an Elephant. Do This Instead.",
+   "titles": {
+    "es": "Nunca intentes detener a un elefante. Haz esto. Zama, 202 a. C.",
+    "pt": "Nunca tente parar um elefante. Faça isto. Zama, 202 a.C.",
+    "hi": "हाथी को रोकने की कोशिश कभी मत करो। यह करो। ज़ामा, 202 ईसा पूर्व",
+    "id": "Jangan pernah mencoba menghentikan gajah. Lakukan ini. Zama, 202 SM",
+    "ar": "لا تحاول أبدًا إيقاف فيل. افعل هذا بدلًا من ذلك. زاما، 202 ق.م",
+    "fr": "N'essayez jamais d'arrêter un éléphant. Faites plutôt ceci. Zama, 202 av. J.-C.",
+    "de": "Versuch nie, einen Elefanten zu stoppen. Mach lieber das. Zama, 202 v. Chr.",
+    "ja": "象を止めようとするな。こうすればいい。ザマ、紀元前202年",
+    "ru": "Никогда не пытайтесь остановить слона. Сделайте вот что. Зама, 202 до н.э.",
+    "bn": "হাতিকে কখনও থামাতে যাবেন না। বরং এটা করুন। জামা, ২০২ খ্রিস্টপূর্ব"
+   }
+  },
+  "emperors/film_alesia_chain": {
+   "title": "How Caesar Got Trapped Between Two Armies, and Won",
+   "titles": {
+    "es": "Cómo César quedó atrapado entre dos ejércitos, y ganó. Alesia, 52 a. C.",
+    "pt": "Como César ficou preso entre dois exércitos, e venceu. Alésia, 52 a.C.",
+    "hi": "सीज़र दो सेनाओं के बीच कैसे फँसा, और फिर भी जीता। अलेसिया, 52 ईसा पूर्व",
+    "id": "Bagaimana Caesar terjepit di antara dua pasukan, lalu menang. Alesia, 52 SM",
+    "ar": "كيف حوصر قيصر بين جيشين، وانتصر. أليسيا، 52 ق.م",
+    "fr": "Comment César s'est retrouvé piégé entre deux armées, et a gagné. Alésia, 52 av. J.-C.",
+    "de": "Wie Caesar zwischen zwei Heeren festsaß und trotzdem siegte. Alesia, 52 v. Chr.",
+    "ja": "カエサルは二つの軍に挟まれ、どうやって勝ったのか。アレシア、紀元前52年",
+    "ru": "Как Цезарь оказался зажат между двумя армиями и победил. Алезия, 52 до н.э.",
+    "bn": "দুই সেনার মাঝে আটকে পড়েও সিজার কীভাবে জিতলেন। আলেসিয়া, ৫২ খ্রিস্টপূর্ব"
+   }
+  },
+  "emperors/film_agincourt_chain": {
+   "title": "How a Stick and a Muddy Field Beat the Knights of France",
+   "titles": {
+    "es": "Cómo un palo y un campo de barro vencieron a los caballeros de Francia. Azincourt, 1415",
+    "pt": "Como uma estaca e um campo de lama venceram os cavaleiros da França. Azincourt, 1415",
+    "hi": "एक डंडे और कीचड़ भरे मैदान ने फ़्रांस के शूरवीरों को कैसे हराया। एजिनकोर्ट, 1415",
+    "id": "Bagaimana sebatang kayu dan ladang berlumpur mengalahkan ksatria Prancis. Agincourt, 1415",
+    "ar": "كيف هزمت عصا وحقل موحل فرسان فرنسا. أجينكور، 1415",
+    "fr": "Comment un bâton et un champ de boue ont battu les chevaliers de France. Azincourt, 1415",
+    "de": "Wie ein Stock und ein Schlammfeld Frankreichs Ritter besiegten. Azincourt, 1415",
+    "ja": "棒と泥の野原が、フランスの騎士を倒した。アジャンクール、1415年",
+    "ru": "Как палка и грязное поле победили рыцарей Франции. Азенкур, 1415",
+    "bn": "একটি লাঠি আর কাদামাঠ কীভাবে ফ্রান্সের নাইটদের হারায়। আজিনকোর্ট, ১৪১৫"
+   }
+  },
+  "emperors/film_pelium_silence": {
+   "title": "Alexander Told His Army to Be Quiet. Then the Enemy Ran.",
+   "titles": {
+    "es": "Alejandro mandó callar a su ejército. Y el enemigo huyó. Pelio, 335 a. C.",
+    "pt": "Alexandre mandou seu exército ficar em silêncio. E o inimigo fugiu. Pélion, 335 a.C.",
+    "hi": "सिकंदर ने अपनी सेना को चुप रहने को कहा। फिर दुश्मन भाग गया। पेलियम, 335 ईसा पूर्व",
+    "id": "Aleksander menyuruh pasukannya diam. Lalu musuh pun kabur. Pelium, 335 SM",
+    "ar": "أمر الإسكندر جيشه بالصمت. ثم هرب العدو. بيليوم، 335 ق.م",
+    "fr": "Alexandre a ordonné le silence à son armée. Puis l'ennemi a fui. Pélion, 335 av. J.-C.",
+    "de": "Alexander befahl seinem Heer zu schweigen. Dann floh der Feind. Pelion, 335 v. Chr.",
+    "ja": "アレクサンドロスは全軍に沈黙を命じた。すると敵が逃げた。ペリオン、紀元前335年",
+    "ru": "Александр велел армии молчать. И враг побежал. Пелион, 335 до н.э.",
+    "bn": "আলেকজান্ডার সেনাকে চুপ থাকতে বললেন। তারপর শত্রু পালাল। পেলিয়াম, ৩৩৫ খ্রিস্টপূর্ব"
+   }
+  },
+  "emperors/film_heraclea_swap": {
+   "title": "This Man Is Not the King. He Is Only Wearing His Clothes.",
+   "titles": {
+    "es": "Este hombre no es el rey. Solo lleva su ropa. Heraclea, 280 a. C.",
+    "pt": "Este homem não é o rei. Só está usando as roupas dele. Heracleia, 280 a.C.",
+    "hi": "यह आदमी राजा नहीं है। इसने बस राजा के कपड़े पहने हैं। हेराक्लिया, 280 ईसा पूर्व",
+    "id": "Pria ini bukan raja. Dia hanya memakai pakaiannya. Heraclea, 280 SM",
+    "ar": "هذا الرجل ليس الملك. إنه يرتدي ملابسه فقط. هيراكليا، 280 ق.م",
+    "fr": "Cet homme n'est pas le roi. Il porte seulement ses habits. Héraclée, 280 av. J.-C.",
+    "de": "Dieser Mann ist nicht der König. Er trägt nur seine Kleider. Herakleia, 280 v. Chr.",
+    "ja": "この男は王ではない。王の服を着ているだけだ。ヘラクレア、紀元前280年",
+    "ru": "Этот человек не царь. На нём просто царская одежда. Гераклея, 280 до н.э.",
+    "bn": "এই লোকটি রাজা নয়। সে শুধু রাজার পোশাক পরেছে। হেরাক্লিয়া, ২৮০ খ্রিস্টপূর্ব"
+   }
+  },
+  "emperors/film_caudine_shepherd": {
+   "title": "How a Few Fake Shepherds Trapped a Whole Roman Army",
+   "titles": {
+    "es": "Cómo unos falsos pastores atraparon a todo un ejército romano. Horcas Caudinas, 321 a. C.",
+    "pt": "Como falsos pastores prenderam um exército romano inteiro. Forcas Caudinas, 321 a.C.",
+    "hi": "कुछ नक़ली चरवाहों ने पूरी रोमन सेना को कैसे फँसाया। कॉडाइन फ़ोर्क्स, 321 ईसा पूर्व",
+    "id": "Bagaimana beberapa gembala palsu menjebak seluruh pasukan Romawi. Caudine Forks, 321 SM",
+    "ar": "كيف أوقع رعاة مزيفون جيشًا رومانيًا كاملًا في الفخ. شعب كاوديوم، 321 ق.م",
+    "fr": "Comment de faux bergers ont piégé toute une armée romaine. Fourches Caudines, 321 av. J.-C.",
+    "de": "Wie ein paar falsche Hirten ein ganzes Römerheer fingen. Kaudinische Pässe, 321 v. Chr.",
+    "ja": "偽の羊飼い数人が、ローマ軍を丸ごと罠にかけた。カウディウム、紀元前321年",
+    "ru": "Как несколько мнимых пастухов поймали целую римскую армию. Кавдинское ущелье, 321 до н.э.",
+    "bn": "কয়েকজন নকল রাখাল কীভাবে গোটা রোমান সেনাকে ফাঁদে ফেলে। কডাইন ফর্কস, ৩২১ খ্রিস্টপূর্ব"
+   }
+  },
+  "emperors_long/film_hydaspes_brief": {
+   "title": "Alexander vs 200 Elephants: The Trick That Won at Hydaspes",
+   "titles": {
+    "es": "Alejandro contra 200 elefantes: el truco que ganó en Hidaspes, 326 a. C.",
+    "pt": "Alexandre contra 200 elefantes: o truque que venceu em Hidaspes, 326 a.C.",
+    "hi": "सिकंदर बनाम 200 हाथी: वह चाल जिसने हाइडेस्पीज़ जिताया, 326 ईसा पूर्व",
+    "id": "Aleksander lawan 200 gajah: tipuan yang memenangkan Hydaspes, 326 SM",
+    "ar": "الإسكندر ضد 200 فيل: الحيلة التي ربحت معركة هيداسبس، 326 ق.م",
+    "fr": "Alexandre contre 200 éléphants : la ruse qui a gagné à l'Hydaspe, 326 av. J.-C.",
+    "de": "Alexander gegen 200 Elefanten: Der Trick, der am Hydaspes siegte, 326 v. Chr.",
+    "ja": "アレクサンドロス対象200頭：ヒュダスペスを制した策略、紀元前326年",
+    "ru": "Александр против 200 слонов: хитрость, победившая на Гидаспе, 326 до н.э.",
+    "bn": "আলেকজান্ডার বনাম ২০০ হাতি: যে কৌশলে হাইডাসপিস জয়, ৩২৬ খ্রিস্টপূর্ব"
+   }
+  },
+  "emperors/film_hydaspes_part0": {
+   "title": "Alexander Made Noise Every Night. It Was a Trick",
+   "titles": {
+    "es": "Alejandro hacía ruido cada noche. Era un truco. Hidaspes, 326 a. C.",
+    "pt": "Alexandre fazia barulho toda noite. Era um truque. Hidaspes, 326 a.C.",
+    "hi": "सिकंदर हर रात शोर मचाता था। यह एक चाल थी। हाइडेस्पीज़, 326 ईसा पूर्व",
+    "id": "Aleksander membuat keributan tiap malam. Itu tipuan. Hydaspes, 326 SM",
+    "ar": "كان الإسكندر يُحدث ضجة كل ليلة. كانت خدعة. هيداسبس، 326 ق.م",
+    "fr": "Alexandre faisait du bruit chaque nuit. C'était une ruse. Hydaspe, 326 av. J.-C.",
+    "de": "Alexander machte jede Nacht Lärm. Es war ein Trick. Hydaspes, 326 v. Chr.",
+    "ja": "アレクサンドロスは毎晩騒いだ。それは策略だった。ヒュダスペス、紀元前326年",
+    "ru": "Александр шумел каждую ночь. Это была хитрость. Гидасп, 326 до н.э.",
+    "bn": "আলেকজান্ডার প্রতি রাতে শোরগোল করতেন। সেটা ছিল কৌশল। হাইডাসপিস, ৩২৬ খ্রিস্টপূর্ব"
+   }
+  },
+  "emperors/film_hydaspes_part1": {
+   "title": "The One Thing Alexander's Horses Were Afraid Of",
+   "titles": {
+    "es": "Lo único que asustaba a los caballos de Alejandro. Hidaspes, 326 a. C.",
+    "pt": "A única coisa que assustava os cavalos de Alexandre. Hidaspes, 326 a.C.",
+    "hi": "वह एक चीज़ जिससे सिकंदर के घोड़े डरते थे। हाइडेस्पीज़, 326 ईसा पूर्व",
+    "id": "Satu hal yang ditakuti kuda-kuda Aleksander. Hydaspes, 326 SM",
+    "ar": "الشيء الوحيد الذي خافت منه خيول الإسكندر. هيداسبس، 326 ق.م",
+    "fr": "La seule chose qui faisait peur aux chevaux d'Alexandre. Hydaspe, 326 av. J.-C.",
+    "de": "Das Einzige, wovor Alexanders Pferde Angst hatten. Hydaspes, 326 v. Chr.",
+    "ja": "アレクサンドロスの馬が唯一恐れたもの。ヒュダスペス、紀元前326年",
+    "ru": "Единственное, чего боялись кони Александра. Гидасп, 326 до н.э.",
+    "bn": "একটিমাত্র জিনিস, যাকে আলেকজান্ডারের ঘোড়ারা ভয় পেত। হাইডাসপিস, ৩২৬ খ্রিস্টপূর্ব"
+   }
+  },
+  "emperors/film_hydaspes_part2": {
+   "title": "Two Alexanders on the Same Night",
+   "titles": {
+    "es": "Dos Alejandros en la misma noche. Hidaspes, 326 a. C.",
+    "pt": "Dois Alexandres na mesma noite. Hidaspes, 326 a.C.",
+    "hi": "एक ही रात में दो सिकंदर। हाइडेस्पीज़, 326 ईसा पूर्व",
+    "id": "Dua Aleksander pada malam yang sama. Hydaspes, 326 SM",
+    "ar": "إسكندران في ليلة واحدة. هيداسبس، 326 ق.م",
+    "fr": "Deux Alexandre la même nuit. Hydaspe, 326 av. J.-C.",
+    "de": "Zwei Alexander in derselben Nacht. Hydaspes, 326 v. Chr.",
+    "ja": "同じ夜に、二人のアレクサンドロス。ヒュダスペス、紀元前326年",
+    "ru": "Два Александра в одну ночь. Гидасп, 326 до н.э.",
+    "bn": "একই রাতে দুই আলেকজান্ডার। হাইডাসপিস, ৩২৬ খ্রিস্টপূর্ব"
+   }
+  },
+  "emperors/film_hydaspes_part3": {
+   "title": "The Biggest Animals on the Field Had Nowhere to Go",
+   "titles": {
+    "es": "Los animales más grandes del campo no tenían adónde ir. Hidaspes, 326 a. C.",
+    "pt": "Os maiores animais do campo não tinham para onde ir. Hidaspes, 326 a.C.",
+    "hi": "मैदान के सबसे बड़े जानवरों के पास जाने की जगह नहीं थी। हाइडेस्पीज़, 326 ईसा पूर्व",
+    "id": "Hewan terbesar di medan perang tak punya jalan keluar. Hydaspes, 326 SM",
+    "ar": "أضخم الحيوانات في الساحة لم تجد مكانًا تذهب إليه. هيداسبس، 326 ق.م",
+    "fr": "Les plus gros animaux du champ de bataille n'avaient nulle part où aller. Hydaspe, 326 av. J.-C.",
+    "de": "Die größten Tiere auf dem Feld konnten nirgendwohin. Hydaspes, 326 v. Chr.",
+    "ja": "戦場で一番大きな動物に、逃げ場はなかった。ヒュダスペス、紀元前326年",
+    "ru": "Самым большим животным на поле было некуда деться. Гидасп, 326 до н.э.",
+    "bn": "মাঠের সবচেয়ে বড় প্রাণীদের যাওয়ার জায়গা ছিল না। হাইডাসপিস, ৩২৬ খ্রিস্টপূর্ব"
+   }
+  },
+  "emperors/film_hydaspes_part4": {
+   "title": "When 200 Elephants Panic",
+   "titles": {
+    "es": "Cuando 200 elefantes entran en pánico. Hidaspes, 326 a. C.",
+    "pt": "Quando 200 elefantes entram em pânico. Hidaspes, 326 a.C.",
+    "hi": "जब 200 हाथी घबरा जाते हैं। हाइडेस्पीज़, 326 ईसा पूर्व",
+    "id": "Ketika 200 gajah panik. Hydaspes, 326 SM",
+    "ar": "عندما يصاب 200 فيل بالذعر. هيداسبس، 326 ق.م",
+    "fr": "Quand 200 éléphants paniquent. Hydaspe, 326 av. J.-C.",
+    "de": "Wenn 200 Elefanten in Panik geraten. Hydaspes, 326 v. Chr.",
+    "ja": "200頭の象がパニックになったら。ヒュダスペス、紀元前326年",
+    "ru": "Когда 200 слонов впадают в панику. Гидасп, 326 до н.э.",
+    "bn": "যখন ২০০ হাতি আতঙ্কে ছোটে। হাইডাসপিস, ৩২৬ খ্রিস্টপূর্ব"
+   }
+  },
+  "emperors/film_hydaspes_part5": {
+   "title": "He Lost Everything, and Asked for One Thing",
+   "titles": {
+    "es": "Lo perdió todo, y pidió una sola cosa. Hidaspes, 326 a. C.",
+    "pt": "Ele perdeu tudo, e pediu uma só coisa. Hidaspes, 326 a.C.",
+    "hi": "उसने सब कुछ खो दिया, और बस एक चीज़ माँगी। हाइडेस्पीज़, 326 ईसा पूर्व",
+    "id": "Dia kehilangan segalanya, dan hanya meminta satu hal. Hydaspes, 326 SM",
+    "ar": "خسر كل شيء، وطلب شيئًا واحدًا. هيداسبس، 326 ق.م",
+    "fr": "Il a tout perdu, et n'a demandé qu'une chose. Hydaspe, 326 av. J.-C.",
+    "de": "Er verlor alles und bat nur um eines. Hydaspes, 326 v. Chr.",
+    "ja": "すべてを失った王が、一つだけ求めたもの。ヒュダスペス、紀元前326年",
+    "ru": "Он потерял всё и попросил только об одном. Гидасп, 326 до н.э.",
+    "bn": "তিনি সব হারালেন, আর চাইলেন শুধু একটি জিনিস। হাইডাসপিস, ৩২৬ খ্রিস্টপূর্ব"
+   }
+  }
+ },
+ "already_uploaded": {
+  "emperors/002": {
+   "title": "Why Did Alexander Oversleep Before His Biggest Battle? Gaugamela, 331 BC",
+   "titles": {
+    "es": "¿Por qué Alejandro durmió de más antes de su mayor batalla? Gaugamela, 331 a. C.",
+    "pt": "Por que Alexandre dormiu demais antes da maior batalha? Gaugamela, 331 a.C.",
+    "hi": "सबसे बड़ी लड़ाई से पहले सिकंदर ज़्यादा क्यों सो गया? गॉगमेला, 331 ईसा पूर्व",
+    "id": "Kenapa Aleksander kesiangan sebelum perang terbesarnya? Gaugamela, 331 SM",
+    "ar": "لماذا نام الإسكندر طويلاً قبل أكبر معاركه؟ غوغميلا، 331 ق.م",
+    "fr": "Pourquoi Alexandre a-t-il dormi trop tard avant sa plus grande bataille ? Gaugamèles, 331 av. J.-C.",
+    "de": "Warum verschlief Alexander vor seiner größten Schlacht? Gaugamela, 331 v. Chr.",
+    "ja": "なぜアレクサンドロスは大一番の前に寝坊したのか？ガウガメラ、紀元前331年",
+    "ru": "Почему Александр проспал перед главной битвой? Гавгамелы, 331 до н.э.",
+    "bn": "সবচেয়ে বড় যুদ্ধের আগে আলেকজান্ডার বেশি ঘুমিয়ে পড়লেন কেন? গাউগামেলা, ৩৩১ খ্রিস্টপূর্ব"
+   }
+  },
+  "emperors/003": {
+   "title": "Why Did Asia's Best Horsemen Run From Camels? Cyrus vs Croesus at Sardis",
+   "titles": {
+    "es": "¿Por qué los mejores jinetes de Asia huyeron de camellos? Ciro vs. Creso en Sardis",
+    "pt": "Por que os melhores cavaleiros da Ásia fugiram de camelos? Ciro vs. Creso em Sardes",
+    "hi": "एशिया के सबसे अच्छे घुड़सवार ऊँटों से क्यों भागे? साइरस बनाम क्रोसस, सार्डिस",
+    "id": "Kenapa penunggang terbaik Asia lari dari unta? Kores vs Krosus di Sardis",
+    "ar": "لماذا هرب أفضل فرسان آسيا من الجمال؟ كورش ضد كرويسوس في ساردس",
+    "fr": "Pourquoi les meilleurs cavaliers d'Asie ont-ils fui des chameaux ? Cyrus vs Crésus à Sardes",
+    "de": "Warum flohen Asiens beste Reiter vor Kamelen? Kyros gegen Krösus bei Sardes",
+    "ja": "なぜアジア最強の騎馬隊はラクダから逃げたのか？サルディスの戦い",
+    "ru": "Почему лучшая конница Азии бежала от верблюдов? Кир против Креза у Сард",
+    "bn": "এশিয়ার সেরা অশ্বারোহীরা উট দেখে পালাল কেন? সার্ডিসে সাইরাস বনাম ক্রিসাস"
+   }
+  },
+  "emperors/004": {
+   "title": "Why Did 300 Spartans Comb Their Hair Before Facing Xerxes? Thermopylae, 480 BC",
+   "titles": {
+    "es": "¿Por qué 300 espartanos se peinaron antes de enfrentar a Jerjes? Termópilas, 480 a. C.",
+    "pt": "Por que 300 espartanos pentearam o cabelo antes de Xerxes? Termópilas, 480 a.C.",
+    "hi": "ज़ेरेक्सीज़ के सामने 300 स्पार्टन बाल क्यों संवार रहे थे? थर्मोपाइली, 480 ईसा पूर्व",
+    "id": "Kenapa 300 prajurit Sparta menyisir rambut sebelum lawan Xerses? Termopilai, 480 SM",
+    "ar": "لماذا مشّط 300 إسبرطي شعرهم قبل خشايارشا؟ ثيرموبيلاي، 480 ق.م",
+    "fr": "Pourquoi 300 Spartiates se sont-ils coiffés devant Xerxès ? Thermopyles, 480 av. J.-C.",
+    "de": "Warum kämmten 300 Spartaner vor Xerxes ihr Haar? Thermopylen, 480 v. Chr.",
+    "ja": "なぜスパルタ300人はクセルクセスを前に髪をとかしたのか？テルモピュライ、紀元前480年",
+    "ru": "Почему 300 спартанцев причесались перед Ксерксом? Фермопилы, 480 до н.э.",
+    "bn": "জেরক্সেসের সামনে ৩০০ স্পার্টান চুল আঁচড়াচ্ছিল কেন? থার্মোপাইলি, ৪৮০ খ্রিস্টপূর্ব"
+   }
+  },
+  "emperors/005": {
+   "title": "Why Did Emperor Ashoka Carve an Apology Into Stone After Winning a War?",
+   "titles": {
+    "es": "¿Por qué el emperador Ashoka talló una disculpa en piedra tras ganar una guerra?",
+    "pt": "Por que o imperador Ashoka gravou um pedido de desculpas na pedra após vencer?",
+    "hi": "युद्ध जीतने के बाद सम्राट अशोक ने पत्थर पर माफ़ी क्यों लिखी?",
+    "id": "Kenapa Kaisar Asoka mengukir maaf di batu setelah menang perang?",
+    "ar": "لماذا نحت الإمبراطور أشوكا اعتذاراً على صخرة بعد النصر؟",
+    "fr": "Pourquoi l'empereur Ashoka a-t-il gravé des excuses dans la pierre après sa victoire ?",
+    "de": "Warum meißelte Kaiser Ashoka nach dem Sieg eine Entschuldigung in Stein?",
+    "ja": "なぜアショーカ王は勝利の後に石へ謝罪を刻んだのか？",
+    "ru": "Почему император Ашока высек извинение на камне после победы?",
+    "bn": "যুদ্ধ জিতে সম্রাট অশোক পাথরে ক্ষমা খোদাই করলেন কেন?"
+   }
+  },
+  "emperors/006": {
+   "title": "Why Did Mark Antony Pack Sails for a Battle Fought With Oars? Actium, 31 BC",
+   "titles": {
+    "es": "¿Por qué Marco Antonio llevó velas a una batalla de remos? Accio, 31 a. C.",
+    "pt": "Por que Marco Antônio levou velas para uma batalha de remos? Áccio, 31 a.C.",
+    "hi": "चप्पू वाली लड़ाई में मार्क एंटनी पाल क्यों ले गए? ऐक्टियम, 31 ईसा पूर्व",
+    "id": "Kenapa Markus Antonius bawa layar ke perang dayung? Aktium, 31 SM",
+    "ar": "لماذا حمل مارك أنطوني أشرعة في معركة مجاذيف؟ أكتيوم، 31 ق.م",
+    "fr": "Pourquoi Marc Antoine a-t-il pris des voiles pour une bataille de rames ? Actium, 31 av. J.-C.",
+    "de": "Warum packte Marcus Antonius Segel für eine Ruderschlacht ein? Actium, 31 v. Chr.",
+    "ja": "なぜマルクス・アントニウスは櫂の戦いに帆を持参したのか？アクティウム、紀元前31年",
+    "ru": "Почему Марк Антоний взял паруса в бой на вёслах? Акций, 31 до н.э.",
+    "bn": "দাঁড়ের যুদ্ধে মার্ক অ্যান্টনি পাল নিয়েছিলেন কেন? অ্যাক্টিয়াম, ৩১ খ্রিস্টপূর্ব"
+   }
+  },
+  "emperors/007": {
+   "title": "A Prophecy Said Rome's Enemy Would Die Today. Why Was Maxentius in the River?",
+   "titles": {
+    "es": "Una profecía dijo que el enemigo de Roma moriría hoy. ¿Por qué Majencio estaba en el río?",
+    "pt": "Profecia disse que inimigo de Roma morreria hoje. Por que Maxêncio estava no rio?",
+    "hi": "भविष्यवाणी थी कि रोम का दुश्मन आज मरेगा। मैक्सेंटियस नदी में क्यों था?",
+    "id": "Musuh Roma diramal mati hari ini. Kenapa Maksentius di sungai?",
+    "ar": "نبوءة قالت إن عدو روما سيموت اليوم. لماذا كان ماكسنتيوس في النهر؟",
+    "fr": "Prophétie : l'ennemi de Rome mourrait aujourd'hui. Pourquoi Maxence était-il dans le fleuve ?",
+    "de": "Roms Feind sollte heute sterben. Warum war Maxentius im Fluss?",
+    "ja": "ローマの敵は今日死ぬと予言された。なぜマクセンティウスは川に？",
+    "ru": "Пророчество сулило гибель врага Рима. Зачем Максенций был в реке?",
+    "bn": "ভবিষ্যদ্বাণী: রোমের শত্রু আজ মরবে। ম্যাক্সেন্টিয়াস নদীতে কেন?"
+   }
+  },
+  "emperors/008": {
+   "title": "A Chain Locked the Harbour. How Did 70 Warships Get Inside? Constantinople, 1453",
+   "titles": {
+    "es": "Una cadena cerró el puerto. ¿Cómo entraron 70 barcos de guerra? Constantinopla, 1453",
+    "pt": "Uma corrente fechou o porto. Como 70 navios entraram? Constantinopla, 1453",
+    "hi": "बंदरगाह पर जंजीर थी। 70 जंगी जहाज़ अंदर कैसे गए? कॉन्स्टेंटिनोपल, 1453",
+    "id": "Rantai mengunci pelabuhan. Bagaimana 70 kapal masuk? Konstantinopel, 1453",
+    "ar": "سلسلة أغلقت الميناء. كيف دخلت 70 سفينة حربية؟ القسطنطينية، 1453",
+    "fr": "Une chaîne fermait le port. Comment 70 navires de guerre sont-ils entrés ? Constantinople, 1453",
+    "de": "Eine Kette sperrte den Hafen. Wie kamen 70 Kriegsschiffe hinein? Konstantinopel, 1453",
+    "ja": "鎖で閉ざされた港。なぜ軍艦70隻が侵入できたのか？コンスタンティノープル、1453年",
+    "ru": "Цепь закрыла гавань. Как вошли 70 военных кораблей? Константинополь, 1453",
+    "bn": "শিকলে বন্দর বন্ধ। ৭০টি যুদ্ধজাহাজ ঢুকল কীভাবে? কনস্টান্টিনোপল, ১৪৫৩"
+   }
+  },
+  "emperors/009": {
+   "title": "How Do You Stop a Thousand War Elephants With Carts? Panipat, 1526",
+   "titles": {
+    "es": "¿Cómo detener a 1,000 elefantes de guerra con carretas? Panipat, 1526",
+    "pt": "Como parar 1.000 elefantes de guerra com carroças? Panipat, 1526",
+    "hi": "गाड़ियों से 1,000 युद्ध हाथियों को कैसे रोकें? पानीपत, 1526",
+    "id": "Bagaimana menghentikan 1.000 gajah perang pakai gerobak? Panipat, 1526",
+    "ar": "كيف توقف 1,000 فيل حربي بالعربات؟ بانيبات، 1526",
+    "fr": "Comment stopper 1 000 éléphants de guerre avec des chariots ? Panipat, 1526",
+    "de": "Wie stoppt man 1.000 Kriegselefanten mit Karren? Panipat, 1526",
+    "ja": "戦象1,000頭を荷車でどう止める？パーニーパット、1526年",
+    "ru": "Как остановить 1 000 боевых слонов повозками? Панипат, 1526",
+    "bn": "গাড়ি দিয়ে ১,০০০ যুদ্ধহাতি কীভাবে থামাবেন? পানিপথ, ১৫২৬"
+   }
+  },
+  "emperors/010": {
+   "title": "One Arrow Decided This Battle: Second Panipat, 1556",
+   "titles": {
+    "es": "Una flecha decidió esta batalla: Segunda de Panipat, 1556",
+    "pt": "Uma flecha decidiu essa batalha: Segunda de Panipat, 1556",
+    "hi": "एक तीर ने लड़ाई का फ़ैसला किया: दूसरा पानीपत, 1556",
+    "id": "Satu anak panah menentukan perang ini: Panipat Kedua, 1556",
+    "ar": "سهم واحد حسم هذه المعركة: بانيبات الثانية، 1556",
+    "fr": "Une flèche a décidé de cette bataille : Deuxième bataille de Panipat, 1556",
+    "de": "Ein Pfeil entschied diese Schlacht: Zweite Schlacht bei Panipat, 1556",
+    "ja": "矢1本が決めた戦い：第二次パーニーパットの戦い、1556年",
+    "ru": "Одна стрела решила исход битвы: Второй Панипат, 1556",
+    "bn": "এক তীরেই যুদ্ধের ফয়সালা: দ্বিতীয় পানিপথ, ১৫৫৬"
+   }
+  },
+  "emperors/011": {
+   "title": "Why Did Napoleon Give His Enemy the Best Hill? Austerlitz, 1805",
+   "titles": {
+    "es": "¿Por qué Napoleón le dio a su enemigo la mejor colina? Austerlitz, 1805",
+    "pt": "Por que Napoleão deu ao inimigo a melhor colina? Austerlitz, 1805",
+    "hi": "नेपोलियन ने दुश्मन को सबसे अच्छी पहाड़ी क्यों दी? ऑस्टरलिट्ज़, 1805",
+    "id": "Kenapa Napoleon beri bukit terbaik ke musuh? Austerlitz, 1805",
+    "ar": "لماذا منح نابليون عدوه أفضل تل؟ أوسترليتز، 1805",
+    "fr": "Pourquoi Napoléon a-t-il laissé la meilleure colline à son ennemi ? Austerlitz, 1805",
+    "de": "Warum überließ Napoleon dem Feind den besten Hügel? Austerlitz, 1805",
+    "ja": "なぜナポレオンは敵に最高の丘を譲ったのか？アウステルリッツ、1805年",
+    "ru": "Почему Наполеон отдал врагу лучший холм? Аустерлиц, 1805",
+    "bn": "নেপোলিয়ন শত্রুকে সেরা পাহাড় দিলেন কেন? অস্টারলিটজ, ১৮০৫"
+   }
+  },
+  "emperors/012": {
+   "title": "Why Did a General With 600,000 Men Beg His King for Houses? Qin vs Chu",
+   "titles": {
+    "es": "¿Por qué un general con 600,000 hombres pidió casas a su rey? Qin vs. Chu",
+    "pt": "Por que um general com 600.000 homens pediu casas ao rei? Qin vs. Chu",
+    "hi": "600,000 सैनिकों वाले सेनापति ने राजा से घर क्यों माँगे? किन बनाम चू",
+    "id": "Kenapa jenderal dengan 600.000 pasukan minta rumah ke raja? Qin vs Chu",
+    "ar": "لماذا طلب قائد معه 600,000 جندي منازل من ملكه؟ تشين ضد تشو",
+    "fr": "Pourquoi un général avec 600 000 hommes a-t-il demandé des maisons au roi ? Qin vs Chu",
+    "de": "Warum bat ein Feldherr mit 600.000 Mann den König um Häuser? Qin gegen Chu",
+    "ja": "60万の兵を率いる将軍はなぜ王に家をねだったのか？秦 vs 楚",
+    "ru": "Почему полководец с 600 000 человек просил дома у царя? Цинь против Чу",
+    "bn": "৬ লাখ সেনার সেনাপতি রাজার কাছে বাড়ি চাইলেন কেন? কিন বনাম চু"
+   }
+  },
+  "emperors_long/001": {
+   "title": "11 Battles Won by One Clever Trick: Alexander to Napoleon (Full Series)",
+   "titles": {
+    "es": "11 batallas ganadas con un truco: de Alejandro a Napoleón (Serie completa)",
+    "pt": "11 batalhas vencidas com um truque: de Alexandre a Napoleão (Série completa)",
+    "hi": "एक चाल से जीती 11 लड़ाइयाँ: सिकंदर से नेपोलियन (पूरी सीरीज़)",
+    "id": "11 perang menang karena satu trik: Aleksander ke Napoleon (Seri Lengkap)",
+    "ar": "11 معركة حسمتها حيلة واحدة: من الإسكندر إلى نابليون (سلسلة كاملة)",
+    "fr": "11 batailles gagnées par une ruse : d'Alexandre à Napoléon (Série complète)",
+    "de": "11 Schlachten durch einen Trick gewonnen: Alexander bis Napoleon (Komplette Serie)",
+    "ru": "11 битв, выигранных хитростью: от Александра до Наполеона (Полный цикл)",
+    "bn": "এক কৌশলে ১১ যুদ্ধ জয়: আলেকজান্ডার থেকে নেপোলিয়ন (সম্পূর্ণ সিরিজ)",
+    "ja": "奇策で勝った11の戦い：アレクサンドロスからナポレオン（全編）"
+   }
+  },
+  "emperors_long/002": {
+   "title": "Rome Sent 86,000 Men to Crush Hannibal. Then He Let Them Win the Middle",
+   "titles": {
+    "es": "Roma envió 86,000 hombres. Luego Aníbal los dejó ganar en el centro",
+    "pt": "Roma enviou 86.000 homens. Depois Aníbal os deixou vencer no meio",
+    "hi": "रोम ने 86,000 सैनिक भेजे। फिर हैनिबल ने उन्हें बीच में जीतने दिया",
+    "id": "Roma kirim 86.000 pasukan. Lalu Hannibal biarkan mereka menang di tengah",
+    "ar": "أرسلت روما 86,000 جندي. ثم تركهم حنبعل يفوزون في الوسط",
+    "fr": "Rome a envoyé 86 000 hommes. Puis Hannibal les a laissés gagner au centre",
+    "de": "Rom schickte 86.000 Mann. Dann ließ Hannibal sie in der Mitte gewinnen",
+    "ja": "ローマは8万6千を送った。ハンニバルは中央を譲った",
+    "ru": "Рим послал 86 000 против Ганнибала. Тот дал им взять центр",
+    "bn": "রোম ৮৬,০০০ সেনা পাঠায়। হ্যানিবাল মাঝখানটা জিততে দেন"
+   }
+  }
+ }
+}
