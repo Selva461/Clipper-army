@@ -393,7 +393,7 @@ then switched on for a channel. Exception: /sharpen and /in-your-own-words tasks
 
 R10.1 Factory keeps 3 days of uploads scheduled ahead per channel (`publishAt`), slots in channels.json (UTC):
 see R12A.6 for the worldwide slot plan (current US-evening slots: PTD 23:00, 02:00 | Peak 23:30, 02:30 | ChatClipIt
-00:00, 03:00 | Emperors 14:00). Volume per channel is set by R2.3 (since 23 Dec: Emperors 2 Shorts + 1 wide/day when ready; ChatClipIt rests; PTD rests; Peak Stream pilot only). Long-form max 1/day/channel.
+00:00, 03:00 | Emperors 14:00). Volume per channel is set by R2.3 (since 23 Dec: Emperors 2 Shorts + 1 wide/day when ready; ChatClipIt rests; PTD rests; Peak Stream: nothing until its v2/invent machines films start). Long-form max 1/day/channel.
 R10.2 Limits: API videos.insert = own bucket, 100 uploads/day per project (VERIFIED). Channel cap ~10 uploads/day
 (observed). `max_uploads_24h` in channels.json.
 R10.3 Upload fields: title (R5.8 / R6.1), description (Shorts: empty or one line; long: R6.1 blurb), not made for kids,
