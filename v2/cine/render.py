@@ -362,7 +362,8 @@ def encoder(out, nvenc):
 # already drawn by the older one stay good. (new print, old print, the new things)
 # A change that alters how every man looks or where the camera stands, like the 23 Dec acting and phone cutting, gets no line here: its films are drawn again.
 BETTER = {"redraw"}       # no battle has this, so nothing finished is drawn again: 24 Dec, turning on a curve, a heavier gallop, men out of step
-SAME_PICTURE = [("f7ba4a2120e0e448bf1d260073d9a937e7a68b4b", "694e00b40bbc6d3ba38adc19cda24028ee4b60bf", BETTER | {"queen"}),       # 24 Dec: an upright spear or flag stays upright whatever the arm does
+SAME_PICTURE = [("c87b2ea879e18137193a25d9183f91cb8e35bba8", "f7ba4a2120e0e448bf1d260073d9a937e7a68b4b", BETTER | {"queen"}),       # 24 Dec: in a Short, charging riders come at the camera
+                ("f7ba4a2120e0e448bf1d260073d9a937e7a68b4b", "694e00b40bbc6d3ba38adc19cda24028ee4b60bf", BETTER | {"queen"}),       # 24 Dec: an upright spear or flag stays upright whatever the arm does
                 ("694e00b40bbc6d3ba38adc19cda24028ee4b60bf", "e091fe2f954e6d93e4bfd18435a90648fd210c71", BETTER | {"queen"}),       # 24 Dec: Shorts open on whoever comes at the camera; elephants run like elephants
                 ("e091fe2f954e6d93e4bfd18435a90648fd210c71", "d2314b3cb9d39d4118dc0105b703758aa244faef", BETTER | {"queen"}),       # 24 Dec: elbows, bending trunks, blows, falls, a real gallop; finished films stay, those that should have it are drawn again on purpose
                 ("d2314b3cb9d39d4118dc0105b703758aa244faef", "568ac154dabeb04608f0124e6d59f8a4cd788908", BETTER | {"queen"}),       # 24 Dec: a film opens low, on men who come at the camera; finished films stay

@@ -20,7 +20,7 @@ place: Adrianople, 26.55, 41.67
 unit: go_m | north | tribesman | Goths at the wagons | middle row 1 460x70 | goths, wagons
 unit: go_l | north | tribesman | | left row 1 220x55
 unit: go_r | north | tribesman | | right row 1 220x55
-unit: go_c | north | noble_rider | Returning Gothic riders | left row 2 280x60 | gothic riders, riders
+unit: go_c | north | noble_rider | Returning Gothic riders | far-left row 1 280x60 | gothic riders, riders
 unit: ro_m | south | footman | Roman soldiers | middle row 1 460x65 | romans
 unit: ro_l | south | rider | Roman horses | left row 1 180x50 | roman horses
 unit: ro_r | south | rider | | right row 1 180x50
