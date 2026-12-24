@@ -29,6 +29,9 @@ Views below were read from the platforms on 23 Dec. Lines marked MODELLED are ou
 
 ## Decisions
 
+**Update, 24 Dec 14:12 UTC, Avles: "focus only on emperor channel".** All work goes to Emperors at War. The rows for the other three
+channels are off: no new format, no pilot and no posts until Avles says otherwise.
+
 | Channel | Posts | Goal | Stop rule |
 |---|---|---|---|
 | **Emperors at War** | One wide whole-battle video a day when one is ready (3-5 min first, the 8-13 min film 3+ days later), 2 Shorts and 6 Reels a day | 1,000 subscribers + 4,000 hours by 31 Jan 2027; if missed, 8,000 hours in 2027 | After 72 hours, read impressions first. Under about 200 impressions: YouTube isn't showing the video, so work on the link from Shorts and on the subject. Above that with under 3% clicks: change title and thumbnail. Clicks but under 30% watched: change the opening |
