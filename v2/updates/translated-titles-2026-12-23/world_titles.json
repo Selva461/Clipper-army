@@ -1364,6 +1364,51 @@
     "ru": "Ганнибал дал Риму оттеснить себя. Это была ловушка. Канны, 216 до н.э.",
     "bn": "হ্যানিবাল রোমকে তাঁকে পিছু হটাতে দেন। সেটা ছিল ফাঁদ। কানাই, ২১৬ খ্রিস্টপূর্ব"
    }
+  },
+  "emperors/film_zama_chain": {
+   "title": "Never Try to Stop an Elephant. Do This Instead.",
+   "titles": {
+    "es": "Nunca intentes detener a un elefante. Haz esto. Zama, 202 a. C.",
+    "pt": "Nunca tente parar um elefante. Faça isto. Zama, 202 a.C.",
+    "hi": "हाथी को रोकने की कोशिश कभी मत करो। यह करो। ज़ामा, 202 ईसा पूर्व",
+    "id": "Jangan pernah mencoba menghentikan gajah. Lakukan ini. Zama, 202 SM",
+    "ar": "لا تحاول أبدًا إيقاف فيل. افعل هذا بدلًا من ذلك. زاما، 202 ق.م",
+    "fr": "N'essayez jamais d'arrêter un éléphant. Faites plutôt ceci. Zama, 202 av. J.-C.",
+    "de": "Versuch nie, einen Elefanten zu stoppen. Mach lieber das. Zama, 202 v. Chr.",
+    "ja": "象を止めようとするな。こうすればいい。ザマ、紀元前202年",
+    "ru": "Никогда не пытайтесь остановить слона. Сделайте вот что. Зама, 202 до н.э.",
+    "bn": "হাতিকে কখনও থামাতে যাবেন না। বরং এটা করুন। জামা, ২০২ খ্রিস্টপূর্ব"
+   }
+  },
+  "emperors/film_alesia_chain": {
+   "title": "How Caesar Got Trapped Between Two Armies, and Won",
+   "titles": {
+    "es": "Cómo César quedó atrapado entre dos ejércitos, y ganó. Alesia, 52 a. C.",
+    "pt": "Como César ficou preso entre dois exércitos, e venceu. Alésia, 52 a.C.",
+    "hi": "सीज़र दो सेनाओं के बीच कैसे फँसा, और फिर भी जीता। अलेसिया, 52 ईसा पूर्व",
+    "id": "Bagaimana Caesar terjepit di antara dua pasukan, lalu menang. Alesia, 52 SM",
+    "ar": "كيف حوصر قيصر بين جيشين، وانتصر. أليسيا، 52 ق.م",
+    "fr": "Comment César s'est retrouvé piégé entre deux armées, et a gagné. Alésia, 52 av. J.-C.",
+    "de": "Wie Caesar zwischen zwei Heeren festsaß und trotzdem siegte. Alesia, 52 v. Chr.",
+    "ja": "カエサルは二つの軍に挟まれ、どうやって勝ったのか。アレシア、紀元前52年",
+    "ru": "Как Цезарь оказался зажат между двумя армиями и победил. Алезия, 52 до н.э.",
+    "bn": "দুই সেনার মাঝে আটকে পড়েও সিজার কীভাবে জিতলেন। আলেসিয়া, ৫২ খ্রিস্টপূর্ব"
+   }
+  },
+  "emperors/film_agincourt_chain": {
+   "title": "How a Stick and a Muddy Field Beat the Knights of France",
+   "titles": {
+    "es": "Cómo un palo y un campo de barro vencieron a los caballeros de Francia. Azincourt, 1415",
+    "pt": "Como uma estaca e um campo de lama venceram os cavaleiros da França. Azincourt, 1415",
+    "hi": "एक डंडे और कीचड़ भरे मैदान ने फ़्रांस के शूरवीरों को कैसे हराया। एजिनकोर्ट, 1415",
+    "id": "Bagaimana sebatang kayu dan ladang berlumpur mengalahkan ksatria Prancis. Agincourt, 1415",
+    "ar": "كيف هزمت عصا وحقل موحل فرسان فرنسا. أجينكور، 1415",
+    "fr": "Comment un bâton et un champ de boue ont battu les chevaliers de France. Azincourt, 1415",
+    "de": "Wie ein Stock und ein Schlammfeld Frankreichs Ritter besiegten. Azincourt, 1415",
+    "ja": "棒と泥の野原が、フランスの騎士を倒した。アジャンクール、1415年",
+    "ru": "Как палка и грязное поле победили рыцарей Франции. Азенкур, 1415",
+    "bn": "একটি লাঠি আর কাদামাঠ কীভাবে ফ্রান্সের নাইটদের হারায়। আজিনকোর্ট, ১৪১৫"
+   }
   }
  },
  "already_uploaded": {
