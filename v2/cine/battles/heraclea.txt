@@ -42,11 +42,11 @@ Look at the man in the shiny armour. Everybody thinks that he is the king.
 
 ## Short: swap | This is not the king | This Man Is Not the King. He Is Only Wearing His Clothes.
 [battle swap]
-Do you see the king? No. This is Megacles, in the king's armour.
+This is Megacles, in the king's armour. But he is not the king.
 [hero pyrrhus swap]
 {THE REAL KING} The real king is Pyrrhus, and he hides behind his men. {TOO SHINY} Before, he wore the shiny armour. A rider went straight for him, and killed his horse.
 [battle hunt]
-{THE WRONG MAN} So he gave it to his friend. Now the Romans hunt the wrong man. And they get him. A rider holds up the king's helmet, and shouts that the king is dead.
+{THE WRONG MAN} So he gave it to Megacles. Now the Romans hunt the wrong man. And they get him. A rider holds up the king's helmet, and shouts that the king is dead.
 [battle doubt]
 {HIS OWN MEN BELIEVE IT} But his own men believe it, too. Like a team without its captain.
 [battle face]
@@ -54,4 +54,4 @@ Do you see the king? No. This is Megacles, in the king's armour.
 [battle elephants]
 {THEN COME THE ELEPHANTS} And then come his elephants. The Roman horses panic, and run.
 [battle win]
-{THE KING WINS} He wins. The armour almost got him killed. And giving it away almost lost him the battle.
+{THE KING WINS} Pyrrhus wins. The armour almost got him killed. And giving it away almost lost him the battle.

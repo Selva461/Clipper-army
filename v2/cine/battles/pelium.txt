@@ -50,6 +50,6 @@ Can you scare an army away, without a word? {AN ARMY ON THE HILLS} Alexander is 
 [battle turn]
 {^AND BACK AGAIN} To the left. Like a marching band, only without the music. {THE ENEMY JUST STARES} And the men on the hills just stare.
 [battle walk]
-{STRAIGHT AT THEM} Then the quiet army walks straight at them. The first men leave their hill.
+{STRAIGHT AT THEM} Then his army walks straight at them, still quiet. The first men leave their hill.
 [battle shout]
-{NOW MAKE SOME NOISE} And now, everybody shouts, and bangs his spear on his shield. The enemy runs, back to the town. So, without a word? Almost. Alexander needed one big shout.
+{NOW MAKE SOME NOISE} And now, the whole army shouts, and bangs spears on shields. The enemy runs, back to the town. So, without a word? Almost. Alexander needed one big shout.
