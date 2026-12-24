@@ -15,7 +15,7 @@ import voice
 
 SR, LEAD = 48000, 0.15
 METRES = 0.22                       # one diagram pixel, as in web/battle.js
-MUSIC_DB, SFX_DB = -20, -19         # under the voice (runbook: music 18 to 24 dB under)
+MUSIC_DB, SFX_DB, HIT_DB = -20, -19, 5         # under the voice (runbook: music 18 to 24 dB under); HIT_DB: the top of a blow, 7 dB under the tops of the voice
 MOUNTED = ("horse", "elephant", "chariot")
 CHORDS = [(38, 45, 50, 53), (34, 41, 50, 53), (31, 43, 50, 58), (33, 45, 52, 57),          # Dm  Bb  Gm  Am
           (38, 45, 50, 57), (36, 43, 52, 55), (34, 46, 50, 53), (33, 45, 49, 52)]          # Dm  C   Bb  A
@@ -166,6 +166,32 @@ def roar(n, rng):
     return out
 
 
+def clash(rng):
+    """One blow close to the camera: two blades, the shield behind them and the weight of the man."""
+    n = int(0.8 * SR)
+    out = np.zeros(n, np.float32)
+    for at, x, g in ((0, blade(rng), 0.6), (0.012, blade(rng), 0.45), (0.02, thud(rng), 1.0), (0.05, drum(74, 0.12, 0.6, int(rng.integers(99))), 0.55)):
+        i = int(at * SR)
+        x = x[: n - i]
+        out[i:i + len(x)] += x * g
+    return out / np.abs(out).max()
+
+
+def shout(rng, dur=0.7, men=14):
+    """A line of men shouting one "ha!" together: many throats, each with its own pitch and moment."""
+    n = int((dur + 0.3) * SR)
+    t, out = np.arange(n) / SR, np.zeros(n, np.float32)
+    for _ in range(men):
+        late, length, f0 = rng.uniform(0, 0.12), dur * rng.uniform(0.6, 1.0), rng.uniform(115, 230)
+        k = np.clip((t - late) / length, 0, 1)
+        pitch = f0 * (1 + 0.22 * np.sin(np.pi * np.sqrt(k)) - 0.25 * k) * (1 + 0.012 * np.sin(2 * np.pi * rng.uniform(5, 8) * t))
+        throat = (np.cumsum(pitch) / SR) % 1.0 * 2 - 1
+        out += (throat * np.clip((t - late) / 0.03, 0, 1) * (1 - k) ** 0.6).astype(np.float32)
+    out += rng.standard_normal(n).astype(np.float32) * np.abs(out) * 0.35
+    vowel = band(out, 550, 950) + 0.8 * band(out, 1050, 1500) + 0.3 * band(out, 2300, 3100)
+    return vowel / (np.abs(vowel).max() + 1e-9)
+
+
 def action(battle, name):
     """What can be heard in a battle scene: fighting, marching feet, hooves, elephants (0 to 1 each)."""
     ph, sides, units, looks = battle["phases"][name], battle["sides"], battle["units"], battle["looks"]
@@ -196,12 +222,13 @@ def action(battle, name):
     return dict(fight=fight, feet=feet, hooves=hooves, elephants=elephants)
 
 
-def battle_sound(bus, start, dur, act, rng):
+def battle_sound(bus, hits, start, dur, act, rng):
+    """The noise of the many goes on `bus`, everything that is one blow, step or cry on `hits`, so neither can bury the other."""
     n = int((dur + 0.6) * SR)
     edge = envelope(n, 0.35, 0.7)
     for ch in range(2):
         i = int(start * SR)
-        bed = roar(n, rng) * (0.05 + 0.75 * act["fight"] + 0.14 * act["feet"])
+        bed = roar(n, rng) * (0.05 + 0.5 * act["fight"] + 0.12 * act["feet"])
         rumble = band(rng.standard_normal(n).astype(np.float32), 32, 110) * (0.9 * act["hooves"] + 0.7 * act["elephants"] + 0.35 * act["feet"])
         x = (bed + rumble) * edge
         x = x[: bus.shape[1] - i]
@@ -210,23 +237,32 @@ def battle_sound(bus, start, dur, act, rng):
     when = lambda m: start + rng.random(m) * dur  # noqa: E731
     if act["fight"]:
         for t in when(count(9 * act["fight"])):
-            put(bus, blade(rng), t, 0.05 + 0.20 * rng.random() ** 3, rng.uniform(-0.9, 0.9))
+            put(hits, blade(rng), t, 0.05 + 0.20 * rng.random() ** 3, rng.uniform(-0.9, 0.9))
         for t in when(count(14 * act["fight"])):
-            put(bus, thud(rng), t, 0.10 + 0.35 * rng.random() ** 2, rng.uniform(-0.8, 0.8))
+            put(hits, thud(rng), t, 0.10 + 0.35 * rng.random() ** 2, rng.uniform(-0.8, 0.8))
+        for i, t in enumerate(np.arange(start + 0.1, start + dur - 0.3, 0.62)):          # single blows near the camera stand out of the noise; the first is the lines meeting
+            put(hits, clash(rng), t + rng.uniform(0, 0.3) * (i > 0), (1.0 if i == 0 else rng.uniform(0.4, 0.8)) * act["fight"], rng.uniform(-0.6, 0.6))
+        for t in np.arange(start + 0.15, start + dur - 0.8, 2.9):
+            put(hits, shout(rng), t + rng.uniform(0, 0.8), 0.6 * act["fight"], rng.uniform(-0.6, 0.6))
     if act["feet"] and not act["fight"]:
         for step in np.arange(start + 0.2, start + dur, 0.54):
             for _ in range(9):
-                put(bus, thud(rng), step + rng.normal(0, 0.028), 0.13 * act["feet"], rng.uniform(-0.8, 0.8))
+                put(hits, thud(rng), step + rng.normal(0, 0.028), 0.13 * act["feet"], rng.uniform(-0.8, 0.8))
     if act["hooves"]:
         for _ in range(int(3 + 9 * act["hooves"])):
             t, pan = start + rng.random() * 0.5, rng.uniform(-0.9, 0.9)
             while t < start + dur:
                 for beat in (0, 0.10, 0.21):
-                    put(bus, hoof(rng), t + beat + rng.normal(0, 0.008), 0.16 * act["hooves"], pan)
+                    put(hits, hoof(rng), t + beat + rng.normal(0, 0.008), 0.16 * act["hooves"], pan)
                 t += 0.47 + rng.normal(0, 0.02)
+        t = start + 0.1
+        while t < start + dur:                                                              # one horse close by, over the many
+            for beat, g in ((0, 0.8), (0.11, 0.65), (0.22, 1.0)):
+                put(hits, hoof(rng), t + beat + rng.normal(0, 0.006), 0.4 * g * act["hooves"], 0.5 * math.sin(t))
+            t += 0.46 + rng.normal(0, 0.012)
     if act["elephants"]:
         for t in np.arange(start + 0.5 + rng.random(), start + dur - 1.5, 7.0):
-            put(bus, trumpet_elephant(rng), t + rng.random() * 1.6, 0.34 * act["elephants"], rng.uniform(-0.7, 0.7))
+            put(hits, trumpet_elephant(rng), t + rng.random() * 1.6, 0.34 * act["elephants"], rng.uniform(-0.7, 0.7))
 
 
 # ------------------------------------------------------------------ the score
@@ -325,16 +361,16 @@ def build(scenes, texts, out, battle):
         act["heat"] = 0.28 if s["kind"] != "battle" else 0.5 + 0.45 * max(act["fight"], 0.8 * act["hooves"], 0.8 * act["elephants"])
         acts.append(act)
     speech, spoken = narration(scenes, starts, texts, total)
-    fx = np.zeros((2, n), np.float32)
+    fx, hits = np.zeros((2, n), np.float32), np.zeros((2, n), np.float32)
     for ch in range(2):
         fx[ch] += band(rng.standard_normal(n).astype(np.float32), 150, 600) * 0.05        # open air, so silence is never digital
     for s, t0, act in zip(scenes, starts, acts):
         if s["kind"] == "battle":
-            battle_sound(fx, t0, s["dur"], act, rng)
-    fx, music = room(fx, 1.1, 0.22), score(scenes, starts, total, acts)
+            battle_sound(fx, hits, t0, s["dur"], act, rng)
+    fx, hits, music = room(fx, 1.1, 0.22), room(hits, 1.1, 0.22), score(scenes, starts, total, acts)
     level, gain = rms(speech), duck(spoken, n)
     mix = np.stack([speech, speech])
-    mix += (music / rms(music) * level * db(MUSIC_DB) + fx / rms(fx) * level * db(SFX_DB)) * gain
+    mix += (music / rms(music) * level * db(MUSIC_DB) + fx / rms(fx) * level * db(SFX_DB) + hits * level * db(HIT_DB)) * gain
     out = Path(out)
     raw = out.with_suffix(".raw.wav")
     sf.write(raw, (mix[:, : int(total * SR)] / max(1.0, float(np.abs(mix).max()))).T, SR, subtype="PCM_24")
