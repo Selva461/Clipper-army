@@ -437,7 +437,7 @@ void animate(inout vec3 p, inout vec3 n){
   // mounts
   if(uKind>.5){
     float big = uKind>1.5&&uKind<2.5 ? 1. : 0.;
-    float A = mix(.5+.35*run, .36, big)*w, K = mix(.9+.5*run,.45,big)*w;
+    float A = mix(.5+.45*run, .36, big)*w, K = mix(.9+.5*run,.45,big)*w;
     float gal = run*(1.-big);
     float pf = ph, o1 = mix(3.14, .7, gal), o2 = mix(1.57, 2.7, gal), o3 = mix(4.71, 3.3, gal);
     float a=-1., kk=0.; float zz=big>.5?.72:.45+uMz, zb=big>.5?-.98:-.6+uMz;
@@ -446,10 +446,11 @@ void animate(inout vec3 p, inout vec3 n){
     if(is(19.)) { ry(p,n,0.,-1.+uMz, .35*sin(uTime*2.3+r*9.)); rx(p,n,1.4,-.9+uMz, .55*gal+.1*w); }
     if(is(20.)){ float d=clamp((2.35-p.y)/1.75,0.,1.); float up=ft; rx(p,n,2.3,1.86, -d*(.35+.25*sin(uTime*1.1+r*8.)) - up*d*1.5); p.x += d*d*.35*sin(uTime*1.4+r*7.); }
     if(is(21.)) ry(p,n,0.,1.1, sign(p.x)*(.3*sin(uTime*2.+r*6.)+.25*run));
-    float rock = mix(.03*w+.075*gal, .03*w, big)*sin(ph+.6);
-    if(is(10.)||is(20.)||is(21.)) rx(p,n,1.5,.6+uMz, .09*w*sin(ph+1.)+.05*sin(uTime*.9+r*12.)*(1.-w) - ft*.12*big);
-    if(!(aBone>10.5&&aBone<18.5)) { rx(p,n,1.2,0.,rock); p.y += (.02*w+.085*gal)*abs(sin(ph*.5+.3)); }
-  } else p.y += .035*w*abs(cos(ph)) + breathe;
+    float rock = mix(.03*w+.115*gal, .03*w, big)*sin(ph+.6);
+    if(is(10.)||is(20.)||is(21.)) rx(p,n,1.5,.6+uMz, (.09*w+.08*gal)*sin(ph+1.)+.05*sin(uTime*.9+r*12.)*(1.-w) - ft*.12*big);
+    if(!(aBone>10.5&&aBone<18.5)) { rx(p,n,1.2,0.,rock); p.y += .02*w*abs(sin(ph*.5+.3)) + gal*(.17*pow(.5+.5*sin(ph+2.1),1.4)-.05);
+      if(rider||head||is(22.)) rx(p,n,uSh-.5,uZ0, .13*gal-.07*gal*sin(ph+.6)); }     // a gallop: one long float, one heavy landing, and the rider leans into it
+  } else p.y += (.03+.02*fract(r*31.7))*w*abs(cos(ph)) + breathe;
   if(aMat.y>1.05 && !has((aMat.y-1.)*10., r)) p=vec3(0.,uNeck,0.);     // this man has no beard, or no plume
   // casualties: topple about the feet, then settle
   float f=iAct.w;

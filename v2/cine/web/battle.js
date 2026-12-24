@@ -7,6 +7,9 @@ import { Props } from './props.js';
 
 export const S = 0.22;                         // metres per diagram pixel (1920x1080 diagram = 422 x 238 m)
 const wx = x => (x - 960) * S, wz = y => (y - 540) * S;
+// riders and chariots turn along a curve once the way they go is more than BEND away from where they look: r = its radius in metres, s = seconds for the turn
+const BEND = 1.2, CURVE = { horse: { r: 2.4, s: 1.3 }, elephant: { r: 3, s: 2.8 }, chariot: { r: 5.5, s: 2.6 } };
+const LANE = 9;     // metres between two blocks of men who have stepped aside
 const SPACING = { foot: [1.12, 1.4], horse: [2.3, 3.5], elephant: [7.2, 7], chariot: [6.4, 7] };
 const PALETTES = {
   dry:   { a: [.42, .315, .12], b: [.58, .43, .19], c: [.23, .29, .085], grass: [.40, .43, .12], hill: [.33, .335, .14], tree: [.07, .16, .04] },
@@ -134,7 +137,17 @@ export class Battle {
   }
   // one soldier at progress p: position, heading, speed, casualties. dur = seconds the phase lasts
   // how far a body turns away from where it faces to where it goes; someone who slowly backs off keeps facing the enemy
-  turned(o, facing) { const d = Math.atan2(Math.sin(o.dir - facing), Math.cos(o.dir - facing)); return Math.abs(d) > 2.5 && o.sp < 2.2 ? 0 : d * clamp((o.sp - .25) / .7); }
+  turned(o, facing) {
+    const d = Math.atan2(Math.sin(o.dir - facing), Math.cos(o.dir - facing)); if (Math.abs(d) > 2.5 && o.slow) return 0;
+    if (!o.bend || Math.abs(d) < BEND) return d * clamp((o.sp - .25) / .7);
+    return (Math.abs(d) > 2.2 && d * o.bend.side < 0 ? d + 2 * Math.PI * o.bend.side : d) * o.bend.k;     // animals and wheels turn along a curve, and do not turn back when they stop
+  }
+  // riders and chariots can't turn on the spot: whoever has to go back the way he came rides half a circle first. How far round he is after e seconds, and where that puts him
+  bend(unit, dir, e) {
+    const home = unit.side ? Math.PI : 0, d = Math.atan2(Math.sin(dir - home), Math.cos(dir - home)); if (Math.abs(d) < BEND) return null;
+    const { r, s } = CURVE[unit.kind], side = Math.abs(d) > 2.2 ? (unit.side ? 1 : -1) : Math.sign(d), k = smooth(e / s), turn = (Math.abs(d) > 2.2 && d * side < 0 ? 2 * Math.PI - Math.abs(d) : Math.abs(d)) * k, back = 1 - smooth((e - s) / 5), f = Math.sin(turn) * r * back, l = (1 - Math.cos(turn)) * r * back * side;
+    return { k, side, way: turn * r, x: Math.sin(home) * f + Math.cos(home) * l, z: Math.cos(home) * f - Math.sin(home) * l };
+  }
   // where a main character's body is; a chariot's driver stands well behind the point the chariot turns around
   seat(u, o) {
     if (u.kind !== 'chariot') return [o.x, o.z];
@@ -151,10 +164,20 @@ export class Battle {
       if (flow) { const f = flow[Math.floor(s.r3 * .999 * flow.length)], T = f.length - 1, k = smooth(t * 1.15) * T, i = Math.min(T - 1, Math.floor(k)), g = k - i; const x1 = lerp(f[i][0], f[i + 1][0], g), y1 = lerp(f[i][1], f[i + 1][1], g), m = clamp(k); x = lerp(x, wx(x1) + (s.r - .5) * 5, m * .97); z = lerp(z, wz(y1) + (s.v - .5) * R.h + (s.r2 - .5) * 34 * m, m); }
       if (a[4] < .05 && b[4] > .05) z += (unit.side ? 1 : -1) * (1 - smooth(t * dur / 6)) * (13 + 4 * s.r);     // arrivals march on from behind
       if (mode === 'rout' && fade && s.r3 >= b[4]) { const e = smooth((t - .25) / .75) * 95, dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || 1; const ax = L > 20 ? dx / L : (R.x < 0 ? -.6 : .6), az = L > 20 ? dy / L : (unit.side ? 1 : -1); x += (ax + (s.r - .5) * .7) * e; z += (az + (s.r2 - .5) * .5) * e; }
+      const lane = ph.lanes?.[unit.key], open = ph.through?.[unit.key];     // men who step aside leave lanes, and what comes at them runs down those
+      if (lane) { const g = LANE * smooth((t - .3) / .16), n = lane + 1, w = R.w / n, j = Math.min(lane, Math.floor(s.u * n)); x = R.x - R.w / 2 + j * w + (s.u * n - j) * (w - g * lane / n) + j * g * (1 - lane / n) ; }
+      if (open) { const Q = this.rect(this.units.find(u => u.key === open), ph, t), n = ph.lanes[open], j = Math.min(n - 1, Math.floor(s.u * n)), w = (Q.w - n * LANE) / (n + 1); x = lerp(x, Q.x - Q.w / 2 + (j + 1) * w + (j + .5) * LANE + (s.r2 - .5) * 1.5, smooth((t - .1) / .3)); }
       return [x + (s.r - .5) * unit.jx, z + (s.r2 - .5) * unit.jz];
     };
     const p0 = pos(q), dt = .35 / dur, p1 = pos(Math.min(1, q + dt)), pm = q + dt > 1 ? pos(1 - dt) : p0, dx = p1[0] - pm[0], dz = p1[1] - pm[1], sp = fall ? 0 : q >= 1 ? 0 : Math.hypot(dx, dz) / .35;
-    out.x = p0[0]; out.z = p0[1]; out.sp = sp; out.dir = Math.atan2(dx, dz); out.fall = fall; out.dist = this.travel(unit, ph, q) + (a[4] < .05 ? smooth(q * dur / 6) * 15 : flow || mode === 'rout' && fade ? smooth(q * 1.2) * 90 : 0); return out;
+    out.x = p0[0]; out.z = p0[1]; out.sp = sp; out.dir = Math.atan2(dx, dz); out.fall = fall; out.bend = null;
+    const go = Math.hypot(b[0] - a[0], b[1] - a[1]) * S; out.slow = !flow && !(mode === 'rout' && fade && s.r3 >= b[4]) && go * 2.1 / dur < 2.2;     // at his fastest he only walks: a man who backs off
+    if (unit.kind !== 'foot' && !out.slow && !fall && b[4] > .05 | fade && (go > 12 || flow || fade)) {
+      const from = !flow && go < 12 ? .25 : 0, last = from || flow ? .84 : .68, u = clamp(q, from + .02, last), a0 = pos(u), a1 = pos(u + dt), way = Math.atan2(a1[0] - a0[0], a1[1] - a0[1]), now = this.bend(unit, way, (q - from) * dur);
+      if (now) { const soon = this.bend(unit, way, (q - from) * dur + .35) || now; out.dir = way; out.bend = now; out.x += now.x; out.z += now.z; out.sp = Math.max(sp, q >= 1 ? 0 : (soon.way - now.way) / .35); }
+    }
+    out.quick = (go * 2.1 + (flow || mode === 'rout' && fade ? 162 : 0)) / dur;     // his highest speed in this scene
+    out.dist = (out.bend?.way || 0) + this.travel(unit, ph, q) + (a[4] < .05 ? smooth(q * dur / 6) * 15 : flow || mode === 'rout' && fade ? smooth(q * 1.2) * 90 : 0); return out;
   }
   travel(unit, ph, q) { const a = ph.a[unit.key], b = ph.b[unit.key]; return (Math.hypot(b[0] - a[0], b[1] - a[1]) + Math.abs(b[2] - a[2]) * .4) * S * smooth(q * 1.4); }
   collectBodies(name) { // everyone who fell in the scenes before this one stays on the field
@@ -182,8 +205,9 @@ export class Battle {
           if (w > 0 && far < 3 * w) { const add = (w - far / 3) * (off < 0 ? -1 : 1); x += nz * add; z -= nx * add; }
         }
         const mv = clamp((o.sp - .25) / .7); let h = head + this.turned(o, head) * (fight ? .3 : 1); h += (s.r - .5) * .16;
+        // whoever covers much ground in a short scene takes longer steps, not a blur of quick ones
         const stride = u.kind === 'foot' ? .78 : u.kind === 'elephant' ? 1.5 : 1.35, run = u.kind === 'foot' ? clamp((o.sp - 2.6) / 3) : clamp((o.sp - 4) / 6), gait = mv * (1 + .6 * run);
-        ps[0] = x; ps[1] = this.height(x, z); ps[2] = z; ps[3] = h; act[0] = o.dist / stride * Math.PI * (1 - .35 * run) + s.r * (u.kind === 'foot' ? 1.4 : 6.3); act[1] = gait; act[2] = u.kind === 'elephant' ? (A.gap < 40 && s.r > .4 ? .7 : 0) : fight; act[3] = o.fall;
+        ps[0] = x; ps[1] = this.height(x, z); ps[2] = z; ps[3] = h; act[0] = o.dist / stride / Math.max(1, o.quick / { foot: 6, horse: 10, chariot: 10, elephant: 5 }[u.kind]) * Math.PI * (1 - .35 * run) + s.r * (u.kind === 'foot' ? 3.6 : 6.3); act[1] = gait; act[2] = u.kind === 'elephant' ? (A.gap < 40 && s.r > .4 ? .7 : 0) : fight; act[3] = o.fall;
         if ((x - cx) ** 2 + (z - cz) ** 2 < near2 && cy - ps[1] < 3) continue;     // nobody stands on the camera
         vr[0] = s.r; vr[1] = s.r2; vr[2] = u.leader ? (this.wideNow ? 4.2 : 1.3) : this.toys ? { foot: 3.1, horse: 3.0, elephant: 2.6, chariot: 2.2 }[u.kind] : (.9 + .19 * s.r2) * (this.wideNow ? { foot: 1.2, horse: 1.35, elephant: 2.1, chariot: 1.6 }[u.kind] : 1);     // from high above, the important things are drawn larger, as on any good map
          vr[3] = u.look.weapon === 'sarissa' ? (s.row < 5 && A.gap < 30 ? 1 : 0) : u.look.weapon === 'spear' ? Math.max(fight, s.row < 2 && A.gap < 22 ? .8 : 0) : u.look.weapon === 'javelin' ? fight * .6 : 0;
@@ -238,7 +262,7 @@ export class Battle {
       cuts.sort((a, b) => a - b);
     }
     for (const b of beats.filter(b => b.top || b.near)) for (let i = cuts.length - 1; i > 0; i--) if (cuts[i] > b.t0 + .01 && cuts[i] < b.t0 + look && !beats.some(q => Math.abs(q.t0 - cuts[i]) < .01)) cuts.splice(i, 1);     // time to take the plan in
-    if (tall) this.noLinger(cuts, dur, look);
+    if (tall) this.noLinger(cuts, dur, look, seg.end ? 6.4 : 5);
     // who the voice is talking about between two moments; a name that only comes up near the end of a shot belongs to the next one
     const present = this.units.filter(u => u.leader && ph.a[u.key] && Math.max(ph.a[u.key][4], ph.b[u.key][4]) > .1), known = strong.concat(present), names = []; for (const [t0, t1, text] of cues) { const low = text.toLowerCase(), taken = []; for (const word of Object.keys(A).sort((a, b) => b.length - a.length)) for (const m of low.matchAll(new RegExp('\\b' + word, 'g'))) { const [key, group] = A[word].split('#'); if (taken.some(([a, b]) => m.index < b && m.index + word.length > a) || !known.some(u => u.key === key) || (group && !ph.flows?.[key])) continue; taken.push([m.index, m.index + word.length]); names.push([t0 + (t1 - t0) * m.index / low.length, A[word]]); } } names.sort((a, b) => a[0] - b[0]);
     // the moment the voice says a main character's name, the picture cuts to them, unless a plan is being shown from above
@@ -266,7 +290,7 @@ export class Battle {
       if (tall && type !== 'tactic' && type !== 'star' && r.al < .6 && pick.length) type = 'clash';     // men who are nearly gone: show the fight that finished them
       if (tall && type !== 'tactic' && last?.type === type && last.key === u.key) type = { front: 'hero', hero: 'over', over: 'front', chase: 'hero', clash: 'over' }[type] || type;     // never the same picture twice
       const grp0 = ph.flows?.[u.key] ? +(grp ?? i % ph.flows[u.key].length) : null;
-      if (['front', 'hero', 'chase', 'over'].includes(type) && this.amidEnemies(u, { type, t0, t1, grp: grp0 }, dur)) type = last?.type === 'follow' && last.key === u.key ? 'meet' : 'follow';
+      if (['front', 'hero', 'chase', 'over'].includes(type) && (last?.type === 'follow' && last.key === u.key || this.amidEnemies(u, { type, t0, t1, grp: grp0 }, dur))) type = last?.type === 'follow' && last.key === u.key ? 'meet' : 'follow';
       if (type === 'tactic') lastWide = i; shots.push({ t0, t1, type, key: u.key, heard: heard && r.al > .1 ? heard : null, i, dirn: again ? -last.dirn : hash(i, seg.index, 3) > .5 ? 1 : -1, grp: grp0, fight: pick.length ? pick[Math.floor(hash(i, 4) * pick.length)] : null });
     }); return this.shots = shots;
   }
@@ -275,8 +299,8 @@ export class Battle {
     if (u.kind !== 'chariot' && u.kind !== 'elephant') return false;
     return [0, .5, 1].some(k => { const t = lerp(s.t0, s.t1, k), f = this.focusOn(s, u, t, dur); return this.live0(t / dur).some(({ u: v, R }) => v.side !== u.side && Math.abs(f.x - R.x) < R.w / 2 + 14 && Math.abs(f.z - R.z) < R.h / 2 + 14); });
   }
-  // on a phone nothing stays on screen for longer than five seconds
-  noLinger(cuts, dur, look) { for (let i = 0; i < cuts.length; i++) { const gap = (cuts[i + 1] ?? dur) - cuts[i]; if (gap > 5) cuts.splice(i + 1, 0, cuts[i] + Math.min(look, gap / 2)); } }
+  // on a phone nothing stays on screen for longer than five seconds, except the last picture: the channel's name comes over that one
+  noLinger(cuts, dur, look, last = 5) { for (let i = 0; i < cuts.length; i++) { const gap = (cuts[i + 1] ?? dur) - cuts[i]; if (gap > (i === cuts.length - 1 ? last : 5)) cuts.splice(i + 1, 0, cuts[i] + Math.min(look, gap / 2)); } }
   // shouting, cheering, banging on shields: when the voice says it, the men it is said of do it
   spirit(seg, t) {
     const cue = seg.cues?.find(c => t >= c[0] - .2 && t < c[1] + .4 && /\b(shout|cheer|bang|roar|scream|yell|angry|sing|laugh)/i.test(c[2])); if (!cue) return null;
