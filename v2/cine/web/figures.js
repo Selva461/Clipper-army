@@ -5,7 +5,8 @@ import * as THREE from 'three';
 // ---------------------------------------------------------------- bones (one id per vertex)
 const B = { BODY: 0, HEAD: 1, THIGH_L: 2, THIGH_R: 3, SHIN_L: 4, SHIN_R: 5, ARM_L: 6, ARM_R: 7, CLOTH: 8,
   // mounts
-  M_BODY: 9, M_HEAD: 10, FL: 11, FR: 12, BL: 13, BR: 14, FL2: 15, FR2: 16, BL2: 17, BR2: 18, TAIL: 19, TRUNK: 20, EARS: 21, FLAG: 22, EYE: 23, MOUTH: 24, BROW: 25 };
+  M_BODY: 9, M_HEAD: 10, FL: 11, FR: 12, BL: 13, BR: 14, FL2: 15, FR2: 16, BL2: 17, BR2: 18, TAIL: 19, TRUNK: 20, EARS: 21, FLAG: 22, EYE: 23, MOUTH: 24, BROW: 25,
+  UPPER_L: 26, UPPER_R: 27, FORE_R: 28 };     // upper arms: they follow the shoulder; what hangs on ARM_L and ARM_R also follows the elbow
 
 const m4 = new THREE.Matrix4(), q4 = new THREE.Quaternion(), e3 = new THREE.Euler();
 
@@ -92,6 +93,7 @@ function human(b, k, l, { dy = 0, mounted = false, z0 = 0 } = {}) {
   // legs
   for (const s of [1, -1]) {
     const th = s > 0 ? B.THIGH_L : B.THIGH_R, sh = s > 0 ? B.SHIN_L : B.SHIN_R;
+    if (k.queen && !mounted) continue;     // a gown down to the ground
     if (mounted) {
       b.add(cap(0.085, 0.3, l), leg, body, { at: o(0.27 * s, 0.82, 0.12), rot: [-1.0, 0, 0.62 * s], tint: 0 });
       b.add(cap(0.06, 0.32, l), k.legs === 'trousers' ? leg : skin, body, { at: o(0.36 * s, 0.5, 0.2), rot: [0.18, 0, 0.05 * s] });
@@ -209,9 +211,9 @@ function human(b, k, l, { dy = 0, mounted = false, z0 = 0 } = {}) {
   // arms: left holds the shield forward, right holds the weapon
   const AL = B.ARM_L, AR = B.ARM_R;
   for (const [s, bone] of [[1, AL], [-1, AR]]) {
-    b.add(loft([[.215 * s, 1.44, 0, .07, .075], [.25 * s, 1.36, .008, .08, .085], [.262 * s, 1.24, .03, .066, .072], [.266 * s, 1.14, .055, .058, .062]], l), k.sleeves || armor ? k.tunic : skin, bone, { at: o(0, 0, 0), tint: k.sleeves || armor ? 1 : 0 });
-    b.add(cap(0.052, 0.21, l), k.sleeves ? k.tunic : skin, bone, { at: o(0.265 * s, 1.13, 0.16), rot: [-1.25, 0, 0], tint: k.sleeves ? 1 : 0 });
-    if (mid) b.add(sph(0.066, l), skin, bone, { tint: SK, at: o(0.265 * s, 1.09, 0.3) });
+    b.add(loft([[.215 * s, 1.44, 0, .07, .075], [.25 * s, 1.36, .008, .08, .085], [.262 * s, 1.24, .03, .066, .072], [.266 * s, 1.14, .055, .058, .062]], l), k.sleeves || armor ? k.tunic : skin, bone === AL ? B.UPPER_L : B.UPPER_R, { at: o(0, 0, 0), tint: k.sleeves || armor ? 1 : 0 });
+    b.add(cap(0.052, 0.21, l), k.sleeves ? k.tunic : skin, bone === AR ? B.FORE_R : bone, { at: o(0.265 * s, 1.13, 0.16), rot: [-1.25, 0, 0], tint: k.sleeves ? 1 : 0 });
+    if (mid) b.add(sph(0.066, l), skin, bone === AR ? B.FORE_R : bone, { tint: SK, at: o(0.265 * s, 1.09, 0.3) });
   }
   const sd = k.shield;
   if (sd?.shape === 'heater') { // a knight's shield: flat top, pointed foot, a cross on it if `cross` says so
@@ -420,71 +422,110 @@ bool has(float o, float r){ float a=fract(r*13.37), b=fract(r*29.1), c=fract(r*5
 bool f0(float f){ return f<=0.; }
 void animate(inout vec3 p, inout vec3 n){
   float ph=iAct.x, w=min(iAct.y,1.), run=clamp(iAct.y-1.,0.,.6)/.6, ft=iAct.z, r=iVar.x, tt=uTime*(3.2+r*1.6)+r*40.;
-  float strike = ft*pow(max(0., sin(tt)), 3.), cheer = iAct.w>0. ? 0. : uCheer*(1.-ft)*pow(max(0., sin(uTime*(5.+r*1.5)+r*40.)), 2.);
+  float cheer = iAct.w>0. ? 0. : uCheer*(1.-ft)*pow(max(0., sin(uTime*(5.+r*1.5)+r*40.)), 2.);
   float breathe = sin(uTime*1.7+r*20.)*.006*(1.-w);
-  bool rider = uKind>.5 && aBone<8.5; bool mount = aBone>8.5 && !is(22.);
+  bool handL = is(6.), handR = is(7.)||is(28.), armL = handL||is(26.), armR = handR||is(27.);
+  bool rider = uKind>.5 && (aBone<8.5||armL||armR);
+  float cy = fract(uTime*(.5+.22*r)+r*9.), up0 = smoothstep(0.,.42,cy)*(1.-smoothstep(.46,.56,cy)), hit0 = smoothstep(.46,.56,cy)*(1.-smoothstep(.66,.95,cy));     // a blow: draw back slowly, strike fast, stand in it, recover
+  float cyB = fract(cy+.35+.3*fract(r*43.)), hurt = ft*smoothstep(0.,.05,cyB)*(1.-smoothstep(.07,.34,cyB))*step(.35,fract(r*17.7+floor(uTime*(.5+.22*r)+r*9.)*.37));     // and some of the time he takes one
+  float wind = ft*up0, blow = ft*hit0;
   if(uKind<.5 || uKind>2.5){
     if(uKind<.5 || rider){
-      float A=(.52+.3*run)*w, K=(.75+.7*run)*w;
       if(uKind<.5){
-        float sL=sin(ph), sR=-sL;
-        float kL=K*max(0.,cos(ph+.35))+.08*w, kR=K*max(0.,-cos(ph+.35))+.08*w;
-        float brace=.34*ft*(1.-w);
-        if(is(4.)) rx(p,n,uKnee,0.,kL); if(is(5.)) rx(p,n,uKnee,0.,kR+brace);
-        if(is(2.)||is(4.)) rx(p,n,uHip,0.,-A*sL-brace); if(is(3.)||is(5.)) rx(p,n,uHip,0.,-A*sR+brace);
+        float A=(.5+.42*run)*w, K=(.8+1.0*run)*w, sL=sin(ph), sR=-sL, st=.3*ft*(1.-w);
+        float kL=K*max(0.,cos(ph+.35))+(.1+.12*run)*w, kR=K*max(0.,-cos(ph+.35))+(.1+.12*run)*w;
+        float tL=-A*sL-st-.42*blow+.1*wind, tR=-A*sR+st+.18*blow; kL+=.35*blow+.16*ft; kR+=st+.1*ft;     // he fights in a low stance, and steps into the blow
+        if((is(4.)||is(5.)) && p.y<.14) rx(p,n,.09,0., is(4.) ? -.75*(tL+kL) : -.75*(tR+kR));     // the foot stays flat on the ground
+        if(is(4.)) rx(p,n,uKnee,0.,kL); if(is(5.)) rx(p,n,uKnee,0.,kR);
+        if(is(2.)||is(4.)) rx(p,n,uHip,0.,tL); if(is(3.)||is(5.)) rx(p,n,uHip,0.,tR);
       }
     }
   }
   // faces: everybody blinks, and whoever is being quoted speaks
   bool head = is(1.)||is(23.)||is(24.)||is(25.);
   if(is(25.)){ float s=p.x>0.?1.:-1., cx=.073*s, cy=uNeck+.343, a=uFeel.x*.62*s, c=cos(a), q=sin(a); p.xy-=vec2(cx,cy); p.xy=vec2(c*p.x-q*p.y,q*p.x+c*p.y)+vec2(cx,cy+.035*uFeel.y); }
-  if(is(23.)){ float c=abs(fract(uTime*.29+r*7.)-.5)/.29; p.y=mix(p.y, uNeck+.252, .9*(1.-smoothstep(.04,.11,c))); }
+  if(is(23.) && iAct.w>.6) p.y=mix(p.y, uNeck+.252, .9); else if(is(23.)){ float c=abs(fract(uTime*.29+r*7.)-.5)/.29; p.y=mix(p.y, uNeck+.252, .9*(1.-smoothstep(.04,.11,c))); }
   if(is(24.)){ float m=uNeck+.139, o=uPose.x*(.3+.7*abs(sin(uTime*10.)*sin(uTime*6.1+1.))); p.y=m+(p.y-m)*(.2+1.1*o); }
   // arms and weapons
-  if(aBone<8.5 || is(22.) || head){
-    float low = iVar.w;                       // spear levelled
-    if(is(7.)){ rx(p,n,uSh-.3,.3+uZ0, low*1.45 + strike*.25); rx(p,n,uSh,uZ0, .22*w*sin(ph)*(1.-low) - strike*.75 + ft*.18*sin(tt*.5) - .55*uPose.y - cheer*.8); p.y += cheer*.1; p.z += strike*.28; }
-    if(is(6.)){ rx(p,n,uSh,uZ0, -.12*w*sin(ph) - ft*.12*sin(tt*.7+1.) - .5*uPose.z - cheer*.35); ry(p,n,.2,uZ0, .6*uPose.z); }
-    if(head){ rx(p,n,uNeck,uZ0, .2*uPose.w); ry(p,n,0.,uZ0, (.25*sin(uTime*.6+r*30.)*(1.-w) + .12*ft*sin(tt)) ); }
-    if(is(8.)){ float d=clamp((uSh+.06-p.y)/1.05,0.,1.); p.z -= d*(.12+.34*w+.25*run) + d*.07*sin(uTime*5.+d*5.+r*20.); p.x += d*.04*sin(uTime*3.3+r*9.); if(uKind>.5){ p.z -= d*.42; p.y += d*d*.34; } }     // a rider's cloak lies over the back of the horse
+  bool man = aBone<8.5||armL||armR||is(22.)||head;
+  if(man){
+    float low = iVar.w, el=1.13+uSh-1.4, ez=uZ0+.045;                       // low: spear levelled
+    float idle = (1.-w)*(1.-ft)*pow(max(0.,sin(uTime*.55+r*47.)),10.);       // now and then somebody moves his shoulders and settles again
+    float sw = sin(ph)*w*(1.-low);
+    if(armR){
+      float eb = -.12-(.22+.75*run)*w*(1.-low) + mix(-.5*wind+1.55*blow, .5*wind-.35*blow, low) - .35*uPose.y*(1.+.35*sin(uTime*2.7)) - cheer*.5 + .25*idle;
+      float sb = (.3+.35*run)*sw + mix(-1.75*wind-.85*blow, .45*wind-.5*blow, low) + ft*.1*sin(tt*.5) - .6*uPose.y - cheer*1.1 + .3*hurt;
+      if(handR){ if(is(7.)) rx(p,n,uSh-.31,.3+uZ0, low*(1.45-eb-sb-.34*blow+.16*wind-.14*ft));     // a levelled spear stays level
+        rx(p,n,el,ez,eb); }
+      rx(p,n,uSh,uZ0,sb); p.y += cheer*.1; p.z += low*(.34*blow-.22*wind); }
+    if(armL){
+      if(handL) rx(p,n,el,ez, -(.1+.3*run)*w - .3*uPose.z*(1.+.4*sin(uTime*3.1)) - .25*ft - .2*idle);
+      rx(p,n,uSh,uZ0, -(.2+.3*run)*sin(ph)*w - ft*(.18+.1*sin(tt*.7+1.)) - .5*hurt + .35*blow - .55*uPose.z - cheer*.35); ry(p,n,.2,uZ0, .6*uPose.z - .25*wind); }
+    if(head){ rx(p,n,uNeck,uZ0, .2*uPose.w + .16*blow - .4*hurt - .1*run*w + .06*w*cos(ph*2.)); ry(p,n,0.,uZ0, (.28*sin(uTime*.6+r*30.)*(1.-w) - .12*sin(ph)*w + .12*ft*sin(tt) + .5*idle*sin(r*99.)) ); }
+    if(is(8.)){ float d=clamp((uSh+.06-p.y)/1.05,0.,1.); p.z -= d*(.12+.34*w+.35*run) + d*.07*sin(uTime*5.+d*5.+r*20.) + d*d*.12*w*sin(ph*2.+d*3.); p.x += d*.04*sin(uTime*3.3+r*9.) - d*.1*sin(ph)*w*(uKind<.5?1.:0.); if(uKind>.5){ p.z -= d*.42; p.y += d*d*.34; } }     // a rider's cloak lies over the back of the horse
     if(is(22.)){ float d=clamp((3.45-p.y)/1.15,0.,1.); p.z -= d*(.18+.3*w)+d*.13*sin(uTime*4.2+d*4.+p.x*3.+r*9.); n.z += .5*cos(uTime*4.2+d*4.+p.x*3.); }
-    if(uKind<.5){ ry(p,n,0.,0., .09*w*sin(ph) + ft*.2*sin(tt)); rx(p,n,.9,0., (.05*w+.16*run) + ft*.12); rz(p,n,.9, .035*(1.-w)*(1.-ft)*sin(uTime*(.7+r*.5)+r*30.)); }     // nobody stands like a statue
-    if(uFeel.z>0.){ float k=uFeel.z*(1.-w), up=clamp((p.y-uSh+.5)/.5,0.,1.); ry(p,n,0.,uZ0, up*k*(.13*sin(uTime*.9)+.1*(uPose.y-uPose.z))); rx(p,n,uSh-.5,uZ0, k*(.05*sin(uTime*.7+1.)+.13*max(uPose.y,uPose.z))); p.z += k*up*.012*sin(uTime*1.9); }
+    // the trunk bends and turns above the hips, against the legs: this is where the weight is seen
+    float up=clamp((p.y-(uSh-.52))/.4,0.,1.); if(armL||armR||head||is(8.)||is(22.)) up=1.;
+    float twist = .2*sin(ph)*w + .5*wind - .55*blow + .25*hurt*sin(r*70.) + .15*idle, bend = (.06*w+.24*run) + .14*ft - .16*wind + .34*blow - .42*hurt;
+    if(uKind>.5){ twist*=.7; bend=.05*w - .1*wind + .22*blow - .25*hurt; }
+    ry(p,n,0.,uZ0, up*twist); rx(p,n,uSh-.5,uZ0, up*bend);
+    if(uKind<.5) rz(p,n,.9, up*(.05*sin(ph)*w + .045*(1.-w)*(1.-ft)*sin(uTime*(.7+r*.5)+r*30.)));     // nobody stands like a statue
+    if(uFeel.z>0.){ float k=uFeel.z*(1.-w), u2=clamp((p.y-uSh+.5)/.5,0.,1.); ry(p,n,0.,uZ0, u2*k*(.13*sin(uTime*.9)+.1*(uPose.y-uPose.z))); rx(p,n,uSh-.5,uZ0, k*(.05*sin(uTime*.7+1.)+.13*max(uPose.y,uPose.z))); p.z += k*u2*.012*sin(uTime*1.9); }
   }
   // a main character who stands: weight on one leg, then on the other, with the feet where they are
   if(uKind<.5 && uFeel.z>0.){ float k=uFeel.z*(1.-w), s=sin(uTime*.8), h=clamp(p.y/.9,0.,1.); if(is(3.)||is(5.)) { rx(p,n,uHip,0.,-.2*k); if(is(5.)) rx(p,n,uKnee,0.,.26*k); } p.x += k*.05*s*h; p.y -= k*.012*s*s*h; }
-  if(uKind<.5) p.z += strike*.2;     // whoever strikes steps into it, and is pushed back when the other one strikes
-  if(uKind<.5 && ft>0. && f0(iAct.w)){ float hit=ft*pow(max(0.,sin(tt+2.4)),7.), up=clamp(p.y/1.5,0.,1.); rx(p,n,0.,0.,-.2*hit*up); p.z -= hit*.16*up; p.x += hit*.07*up*sin(r*50.); }
+  if(uKind<.5){ float h=clamp(p.y/.9,0.,1.); p.z += (.26*blow-.1*wind-.24*hurt)*h; p.y -= (.09*blow+.05*ft+.05*hurt)*h; p.x += h*(.035*sin(ph)*w + .06*hurt*sin(r*50.)); }     // the hips go forward and down with a blow, and over the leg he stands on
   // mounts
   if(uKind>.5){
     float big = uKind>1.5&&uKind<2.5 ? 1. : 0.;
-    float A = mix(.5+.45*run, .36, big)*w, K = mix(.9+.5*run,.45,big)*w;
+    float A = mix(.5+.62*run, .36, big)*w, K = mix(1.0+.95*run,.55,big)*w;
     float gal = run*(1.-big);
     float pf = ph, o1 = mix(3.14, .7, gal), o2 = mix(1.57, 2.7, gal), o3 = mix(4.71, 3.3, gal);
     float a=-1., kk=0.; float zz=big>.5?.72:.45+uMz, zb=big>.5?-.98:-.6+uMz;
     if(is(11.)||is(15.)){a=pf;} if(is(12.)||is(16.)){a=pf+o1;} if(is(13.)||is(17.)){a=pf+o2;zz=zb;} if(is(14.)||is(18.)){a=pf+o3;zz=zb;}
-    if(aBone>10.5&&aBone<18.5){ kk=K*max(0.,cos(a+.3)); if(aBone>14.5) rx(p,n,uKnee,zz, zz<uMz? kk*.9 : kk); rx(p,n,uHip,zz,-A*sin(a)); }
+    if(aBone>10.5&&aBone<18.5){ kk=K*max(0.,cos(a+.3)); if(aBone>14.5) rx(p,n,uKnee,zz, zz<uMz? kk*.75 : kk*1.1); rx(p,n,uHip,zz,-A*sin(a)); }
     if((is(11.)||is(15.)) && big<.5){ float k=uFeel.z*(1.-w)*pow(max(0.,sin(uTime*.9+r*9.)),6.)*(.6+.4*sin(uTime*9.)); if(is(15.)) rx(p,n,uKnee,zz,1.1*k); rx(p,n,uHip,zz,-.7*k); }     // an impatient horse paws the ground
     if(is(19.)) { ry(p,n,0.,-1.+uMz, .35*sin(uTime*2.3+r*9.)); rx(p,n,1.4,-.9+uMz, .55*gal+.1*w); }
     if(is(20.)){ float d=clamp((2.35-p.y)/1.75,0.,1.); float up=ft; rx(p,n,2.3,1.86, -d*(.35+.25*sin(uTime*1.1+r*8.)) - up*d*1.5); p.x += d*d*.35*sin(uTime*1.4+r*7.); }
     if(is(21.)) ry(p,n,0.,1.1, sign(p.x)*(.3*sin(uTime*2.+r*6.)+.25*run));
-    float rock = mix(.03*w+.115*gal, .03*w, big)*sin(ph+.6);
-    if(is(10.)||is(20.)||is(21.)) rx(p,n,1.5,.6+uMz, (.09*w+.08*gal)*sin(ph+1.)+.05*sin(uTime*.9+r*12.)*(1.-w) - ft*.12*big + uFeel.z*(1.-w)*.22*pow(max(0.,sin(uTime*1.1+r*5.)),8.)*sin(uTime*11.));
-    if(!(aBone>10.5&&aBone<18.5)) { rx(p,n,1.2,0.,rock); p.y += .02*w*abs(sin(ph*.5+.3)) + gal*(.17*pow(.5+.5*sin(ph+2.1),1.4)-.05);
-      if(rider||head||is(22.)) rx(p,n,uSh-.5,uZ0, .13*gal-.07*gal*sin(ph+.6)); }     // a gallop: one long float, one heavy landing, and the rider leans into it
-  } else p.y += (.03+.02*fract(r*31.7))*w*abs(cos(ph)) + breathe;
+    float rock = mix(.035*w+.15*gal, .04*w, big)*sin(ph+.6);
+    if(big<.5 && !man && !(aBone>10.5&&aBone<18.5)) { float zc=max(p.z-uMz,-1.1); p.y -= .16*gal*sin(ph+1.4)*(zc*zc-.25); }     // the back bends and stretches with every jump
+    if(is(10.)||is(20.)||is(21.)) rx(p,n,1.5,.6+uMz, (.1*w+.09*gal)*sin(ph+1.9)+.05*sin(uTime*.9+r*12.)*(1.-w) - ft*.12*big + uFeel.z*(1.-w)*.22*pow(max(0.,sin(uTime*1.1+r*5.)),8.)*sin(uTime*11.));
+    if(uKind>2.5 && (man || p.z<-.9)){ float j=w*(.02+.035*run)*sin(ph*2.+r*9.); p.y += j*smoothstep(-.9,-1.5,p.z); if(man) rx(p,n,uSh-.6,uZ0,.16*gal+j*1.5); }     // a cart rolls and jolts, it does not gallop
+    else if(!(aBone>10.5&&aBone<18.5)) { rx(p,n,1.2,0.,rock); p.y += .02*w*abs(sin(ph*.5+.3)) + gal*(.25*pow(.5+.5*sin(ph+2.1),1.4)-.07);
+      if(man) { rx(p,n,uSh-.5,uZ0, .2*gal-.13*gal*sin(ph+.2)); p.y += gal*.05*sin(ph+1.2); } }     // a gallop: one long float, one heavy landing, and the rider leans into it
+  } else p.y += (.045+.02*fract(r*31.7)+.09*run)*w*(abs(cos(ph))-.35) + breathe*step(.9,p.y);
   if(aMat.y>1.05 && !has((aMat.y-1.)*10., r)) p=vec3(0.,uNeck,0.);     // this man has no beard, or no plume
   // casualties: topple about the feet, then settle
   float f=iAct.w;
   if(f>1.){ // a main character is thrown from the saddle: the animal rears, he slides off and hits the ground, and it stays beside him
     float e=f-1., up=sin(3.1416*clamp(e/.75,0.,1.)), g=clamp((e-.16)/.42,0.,1.), hit=e>.58 ? .07*abs(sin((e-.58)*15.))*(1.-smoothstep(.58,.95,e)) : 0.;
     if(uKind<.5) { rx(p,n,0.,0.,-g*g*1.5); p.y=max(p.y,.0)*mix(1.,.8,g)+hit+.07*g; }
-    else if(aBone>8.5 && !is(22.) && !head){ if(is(11.)||is(12.)||is(15.)||is(16.)) rx(p,n,uHip,.45+uMz,-.9*up); if(uKind<1.5) rx(p,n,.1,-.6+uMz,-.5*up); }
-    else { float seat=uSh-.55, to=uPose.x<0. ? -1. : 1.; if(uKind<1.5) rx(p,n,.1,-.6+uMz,-.5*up*(1.-g)); rz(p,n,seat, -1.62*g*to); p.y += (.24-seat)*g*g + hit; p.x += 1.25*g*to;     // on the side where the camera is
-      if(is(6.)||is(7.)) p.z += .1*g; if(is(8.)) p.y=max(p.y,.03); }
-  } else if(f>0.){ float e=f<.74 ? pow(f/.74,2.1) : 1.-.05*sin((f-.74)/.26*3.1416); float side=r>.5?1.:-1., b=sin(3.1416*min(f*1.15,1.));     // the knees go first, then the weight takes him down, and he bounces once
-    if(uKind<.5){ if(is(4.)||is(5.)) rx(p,n,uKnee,0.,.9*b); if(is(2.)||is(3.)||is(4.)||is(5.)) rx(p,n,uHip,0.,-.55*b); if(is(6.)||is(7.)) rx(p,n,uSh,0.,-1.3*b); p.y-=.13*b; rx(p,n,0.,0., (r>.3?-1.:1.)*e*1.5); p.y=max(p.y,-.02)*mix(1.,.8,e)+.07*e; }
-    else { rz(p,n,0., side*e*1.5); p.y=max(p.y+e*.12,.0); } }
+    else if(!man){ if(is(11.)||is(12.)||is(15.)||is(16.)) rx(p,n,uHip,.45+uMz,-.9*up); if(uKind<1.5) rx(p,n,.1,-.6+uMz,-.5*up); }
+    else { float seat=uSh-.55, fly=sin(3.1416*clamp(e/.6,0.,1.)); if(armL||armR) rx(p,n,uSh,uZ0,-1.9*fly-(armR?.9:.2)*g); if(head) rx(p,n,uNeck,uZ0,.5*fly-.25*g); if(p.y>seat+.1) rx(p,n,seat+.1,uZ0,-.45*fly+.3*g); float to=uPose.x<0. ? -1. : 1.; if(uKind<1.5) rx(p,n,.1,-.6+uMz,-.5*up*(1.-g)); rz(p,n,seat, -1.62*g*to); p.y += (.24-seat)*g*g + hit; p.x += 1.8*g*to;     // on the side where the camera is
+      if(armL||armR){ float fl=sin(3.1416*clamp(e/.6,0.,1.)); p.y += .2*fl; p.z += .1*g; } if(is(8.)) p.y=max(p.y,.03); }
+  } else if(f>0.){     // three ways to go down: over the knees on to the face, thrown on the back, or round and on to the side. Nobody falls like a board
+    float how=fract(r*91.7), buckle=smoothstep(0.,.42,f)*(1.-smoothstep(.5,.85,f)), q=clamp((f-.3)/.5,0.,1.), e=q*q*(1.2-.2*q), thump=f>.8 ? .05*abs(sin((f-.8)*31.4))*(1.-smoothstep(.8,1.,f)) : 0., limp=smoothstep(.5,1.,f), side=r>.5?1.:-1., fly=sin(3.1416*clamp((f-.05)/.8,0.,1.));
+    if(how>.4 && how<.7){ q=clamp(f/.62,0.,1.); e=q*q*(1.2-.2*q); buckle*=.35; }
+    if(uKind<.5){
+      bool leg=is(2.)||is(3.)||is(4.)||is(5.), left=is(2.)||is(4.); float back=how>.4&&how<.7 ? 1. : 0.;
+      if(handL||handR) rx(p,n,1.13,.045, (.9-.6*back)*fly+(handR?.75:.2)*limp);
+      if(armL||armR){ rx(p,n,uSh,0., -(1.+1.3*back)*fly-(armR?1.9:.35)*limp); rz(p,n,uSh, (armR?-1.:1.)*(.5*fly+.25*limp)); }
+      if(head){ rx(p,n,uNeck,0., mix(.55,-.5,back)*fly); ry(p,n,0.,0., .8*side*limp); }
+      if(!leg) rx(p,n,.95,0., mix(.55*buckle-.25*fly, -.5*fly, back)+.12*limp*side);
+      if(is(4.)||is(5.)) rx(p,n,uKnee,0., 1.5*buckle+.5*fly*back+(left?1.1:.15)*limp);
+      if(leg) rx(p,n,uHip,0., -.15*buckle-(left?.95:.5)*fly*back-(left?.8:.05)*limp*(1.-back));
+      p.y -= .43*buckle;
+      if(how>=.7){ ry(p,n,0.,0., 2.2*side*e); rz(p,n,0., side*e*1.52); } else rx(p,n,0.,0., (back>.5?-1.:1.)*e*1.54);
+      p.z += (back>.5?-.45:.2)*e; p.y=max(p.y,-.02)*mix(1.,.82,e)+.07*e+thump;
+    } else {     // the horse goes down in front, rolls over, and the rider is thrown clear
+      float dive=sin(3.1416*clamp(f/.75,0.,1.));
+      if(is(11.)||is(12.)||is(15.)||is(16.)) { if(aBone>14.5) rx(p,n,uKnee,.45+uMz,1.5*dive+.7*limp); rx(p,n,uHip,.45+uMz,-.8*dive-.3*limp); }
+      if(is(13.)||is(14.)||is(17.)||is(18.)) rx(p,n,uHip,-.6+uMz,.5*dive);
+      if(is(10.)||is(20.)||is(21.)) rx(p,n,1.4,.6+uMz,.5*dive+.25*limp);
+      if(man){ if(armL||armR) rx(p,n,uSh,uZ0,-2.2*fly-(armR?.8:.1)*limp); rx(p,n,uSh-.5,uZ0,.9*e); p.z += 1.5*e*(1.-.3*step(1.5,uKind)); p.y -= (uSh-1.35)*e*.55; }
+      else { rx(p,n,.1,-.6+uMz,.34*dive); p.y -= .3*dive*clamp((p.z-uMz+.6)/1.2,0.,1.); }
+      rz(p,n,0., side*e*1.5); p.y=max(p.y+e*.12+thump,.0); } }
   p *= iVar.z;
   float c=cos(iPos.w), s=sin(iPos.w);
   p.xz = vec2(c*p.x + s*p.z, -s*p.x + c*p.z); n.xz = vec2(c*n.x + s*n.z, -s*n.x + c*n.z);

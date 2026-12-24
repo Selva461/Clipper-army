@@ -39,7 +39,7 @@ hero: Porus | el | The king on the biggest elephant | mount=elephant helmet=none
 hero: Attalus | gd | He looks a bit like Alexander | helmet=none crown=band curls=yes gem=#8a2fc0 armor=plate armorColor=#d8dde2 cape=#5fd0ff hair=#c9862e coat=#c9b08a mane=#5a3a20
 
 phase camp night: el back 20
-phase noise night: ca+co left 620; el left 560; pi gone; pa gone; pb gone; ph back 60
+phase noise night: ca+co left 620; el left 560; pi gone; pa gone; pb gone; ph back 130
 phase back night: ca+co right 620; el right 560; pi gone; pa gone; pb gone
 phase asleep night: ca+co left 620; pi gone; pa gone; pb gone; el back 40
 phase storm thunder: el gone; pi gone; pa gone; pb gone; ca home; co home; ph gone; gd gone; ca+co forward 190

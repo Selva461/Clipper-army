@@ -100,6 +100,11 @@ Settings: `CINE_BROWSER` (browser path), `CINE_BUILD` (cache folder), `CINE_WORK
 
 three.js is MIT licensed (`web/vendor/LICENSE`). Cinzel and EB Garamond are under the SIL Open Font License.
 
+## How bodies move
+
+`animate()` in `web/figures.js` moves every man, horse, elephant and cart on the graphics card: hips, knees, ankles, elbows, a trunk that bends and turns over the hips, a blow in four steps (draw back, strike, stand in it, recover), a jolt when he is hit, three ways to fall, and a gallop with a bending back. `iAct` holds the gait, the fight and the fall of each one. Elbow and shoulder have parts of their own (`UPPER_*`, `FORE_R`), so a levelled spear stays level.
+`apart()` in `web/battle.js` keeps bodies from standing in each other.
+
 ## Rating a finished video
 
 `python rate.py build/all/emperors/film_x/final.mp4` sends the file to Gemini (free plan, key from `.env`) and asks for nine scores, twice, each time in a new conversation. `python rate.py --table` lists every rating so far. The goal for a video is 9 overall. Never change `QUESTION` to get a better number: a changed question starts a new series, and its scores do not compare with the old ones. Gemini's score is one AI's opinion, so check it against views and % watched.
