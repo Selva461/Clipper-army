@@ -6,7 +6,7 @@ import * as THREE from 'three';
 const B = { BODY: 0, HEAD: 1, THIGH_L: 2, THIGH_R: 3, SHIN_L: 4, SHIN_R: 5, ARM_L: 6, ARM_R: 7, CLOTH: 8,
   // mounts
   M_BODY: 9, M_HEAD: 10, FL: 11, FR: 12, BL: 13, BR: 14, FL2: 15, FR2: 16, BL2: 17, BR2: 18, TAIL: 19, TRUNK: 20, EARS: 21, FLAG: 22, EYE: 23, MOUTH: 24, BROW: 25,
-  UPPER_L: 26, UPPER_R: 27, FORE_R: 28 };     // upper arms: they follow the shoulder; what hangs on ARM_L and ARM_R also follows the elbow
+  UPPER_L: 26, UPPER_R: 27, FORE_R: 28, POLE: 29 };     // upper arms: they follow the shoulder; what hangs on ARM_L and ARM_R also follows the elbow; a pole goes with the hand but stays upright
 
 const m4 = new THREE.Matrix4(), q4 = new THREE.Quaternion(), e3 = new THREE.Euler();
 
@@ -239,8 +239,8 @@ function human(b, k, l, { dy = 0, mounted = false, z0 = 0 } = {}) {
   const hx = -0.265, hyW = 1.09, hz = 0.3, wood = '#6a4a2a', steel = { metal: 0.95, rough: 0.25 };
   const pole = (len, up) => { // spear held upright-ish; the shader levels it through the arm bone
     const lean = star ? .17 : 0, lx = Math.sin(lean), ly = Math.cos(lean), tip = up + len / 2 + 0.1;     // a hero's spear leans out, clear of the face
-    b.add(cyl(0.024, 0.026, len, l === 0 ? 1 : 2), wood, AR, { at: o(hx - lx * up, hyW + ly * up, hz), rot: [0, 0, lean] });
-    b.add(new THREE.ConeGeometry(l === 2 ? 0.055 : 0.052, 0.3, 4), '#cfd3d6', AR, { at: o(hx - lx * tip, hyW + ly * tip, hz), rot: [0, 0, lean], ...steel });
+    b.add(cyl(0.024, 0.026, len, l === 0 ? 1 : 2), wood, B.POLE, { at: o(hx - lx * up, hyW + ly * up, hz), rot: [0, 0, lean] });
+    b.add(new THREE.ConeGeometry(l === 2 ? 0.055 : 0.052, 0.3, 4), '#cfd3d6', B.POLE, { at: o(hx - lx * tip, hyW + ly * tip, hz), rot: [0, 0, lean], ...steel });
   };
   if (k.weapon === 'spear') pole(2.3, 0.35);
   if (k.weapon === 'sarissa') pole(5.4, 1.75);
@@ -255,15 +255,15 @@ function human(b, k, l, { dy = 0, mounted = false, z0 = 0 } = {}) {
     b.add(box(.035, .2, .24), '#d9dde0', AR, { at: o(hx, hyW + .68, hz + .19), ...steel }); b.add(box(.05, .1, .12), '#8d9094', AR, { at: o(hx, hyW + .68, hz + .05), ...steel });
   }
   if (k.weapon === 'standard') {        // standard bearer: tall pole with a cloth flag
-    b.add(cyl(0.024, 0.026, 3.7, 1), wood, AR, { at: o(hx, 1.95, hz) });
-    b.add(box(1.0, 0.05, 0.05), '#c9a04a', AR, { at: o(hx, 3.45, hz), ...steel });
+    b.add(cyl(0.024, 0.026, 3.7, 1), wood, B.POLE, { at: o(hx, 1.95, hz) });
+    b.add(box(1.0, 0.05, 0.05), '#c9a04a', B.POLE, { at: o(hx, 3.45, hz), ...steel });
     const f = new THREE.PlaneGeometry(0.95, 1.15, 6, 8); f.translate(0, -0.6, 0);
     b.add(f, k.flag, B.FLAG, { at: o(hx, 3.44, hz + 0.05), rough: 0.9 });
     b.add(f, k.flag, B.FLAG, { at: o(hx, 3.44, hz + 0.045), rot: [0, Math.PI, 0], rough: 0.9 });
     const e = new THREE.CircleGeometry(0.24, 18); e.translate(0, -0.55, 0);
     b.add(e, k.flagMark || '#e2b84a', B.FLAG, { at: o(hx, 3.44, hz + 0.056), rough: 0.6 });
     b.add(e, k.flagMark || '#e2b84a', B.FLAG, { at: o(hx, 3.44, hz + 0.038), rot: [0, Math.PI, 0], rough: 0.6 });
-    b.add(sph(0.09, 1), '#e2b84a', AR, { at: o(hx, 3.88, hz), scale: [1, 1.3, 1], ...steel });
+    b.add(sph(0.09, 1), '#e2b84a', B.POLE, { at: o(hx, 3.88, hz), scale: [1, 1.3, 1], ...steel });
   }
   if (k.fur && mid) for (let i = 0; i < 12; i++) { const a = i / 12 * 6.283; b.add(sph(0.075, 1), i % 2 ? k.fur : '#ffffff', body, { at: o(Math.sin(a) * .185, 1.47 + (i % 2) * .02, Math.cos(a) * .115 - .01) }); }
   if (k.cape && mid) {
@@ -424,7 +424,7 @@ void animate(inout vec3 p, inout vec3 n){
   float ph=iAct.x, w=min(iAct.y,1.), run=clamp(iAct.y-1.,0.,.6)/.6, ft=iAct.z, r=iVar.x, tt=uTime*(3.2+r*1.6)+r*40.;
   float cheer = iAct.w>0. ? 0. : uCheer*(1.-ft)*pow(max(0., sin(uTime*(5.+r*1.5)+r*40.)), 2.);
   float breathe = sin(uTime*1.7+r*20.)*.006*(1.-w);
-  bool handL = is(6.), handR = is(7.)||is(28.), armL = handL||is(26.), armR = handR||is(27.);
+  bool handL = is(6.), pole = is(29.)||is(22.), handR = is(7.)||is(28.)||pole, armL = handL||is(26.), armR = handR||is(27.);
   bool rider = uKind>.5 && (aBone<8.5||armL||armR);
   float cy = fract(uTime*(.5+.22*r)+r*9.), up0 = smoothstep(0.,.42,cy)*(1.-smoothstep(.46,.56,cy)), hit0 = smoothstep(.46,.56,cy)*(1.-smoothstep(.66,.95,cy));     // a blow: draw back slowly, strike fast, stand in it, recover
   float cyB = fract(cy+.35+.3*fract(r*43.)), hurt = ft*smoothstep(0.,.05,cyB)*(1.-smoothstep(.07,.34,cyB))*step(.35,fract(r*17.7+floor(uTime*(.5+.22*r)+r*9.)*.37));     // and some of the time he takes one
@@ -455,7 +455,7 @@ void animate(inout vec3 p, inout vec3 n){
     if(armR){
       float eb = -.12-(.22+.75*run)*w*(1.-low) + mix(-.5*wind+1.55*blow, .5*wind-.35*blow, low) - .35*uPose.y*(1.+.35*sin(uTime*2.7)) - cheer*.5 + .25*idle;
       float sb = (.3+.35*run)*sw + mix(-1.75*wind-.85*blow, .45*wind-.5*blow, low) + ft*.1*sin(tt*.5) - .6*uPose.y - cheer*1.1 + .3*hurt;
-      if(handR){ if(is(7.)) rx(p,n,uSh-.31,.3+uZ0, low*(1.45-eb-sb-.34*blow+.16*wind-.14*ft));     // a levelled spear stays level
+      if(handR){ if(pole) rx(p,n,uSh-.31,.3+uZ0, mix(-.92*(eb+sb), 1.45-eb-sb-.34*blow+.16*wind-.14*ft, low));     // an upright spear stays upright and a levelled one level, whatever the arm does
         rx(p,n,el,ez,eb); }
       rx(p,n,uSh,uZ0,sb); p.y += cheer*.1; p.z += low*(.34*blow-.22*wind); }
     if(armL){
