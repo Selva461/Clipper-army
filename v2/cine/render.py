@@ -162,7 +162,7 @@ def scenes_for(episode, cast, lead=0.15):
             s.update(text=vis[1].strip("\u201c\u201d"), source=vis[2], hero=vis[3] if len(vis) > 3 else None, phase=cast.get("quote") or cast["order"][0], mood="dawn", fadeIn=True, fadeOut=True)
         elif kind == "hero":
             s.update(hero=vis[1], name=vis[2], line=vis[3], phase=vis[4], mood="dawn")
-        s["beats"] = [dict(t0=cues[min(n, len(cues) - 1)][0], text=words.lstrip("^ "), top=words.startswith("^")) for n, words in episode.BEATS[i]] if cues else []
+        s["beats"] = [dict(t0=cues[min(n, len(cues) - 1)][0], text=words.lstrip("^* "), top=words.startswith("^"), **({"near": True} if words.startswith("*") else {})) for n, words in episode.BEATS[i]] if cues else []
         out.append(s)
     if out:
         out[-1]["fadeOut"] = True
@@ -347,7 +347,8 @@ def encoder(out, nvenc):
 # An engine that only learned to draw new things on the field draws every battle without those things exactly as before, so scenes
 # already drawn by the older one stay good. (new print, old print, the new things)
 # A change that alters how every man looks or where the camera stands, like the 23 Dec acting and phone cutting, gets no line here: its films are drawn again.
-SAME_PICTURE = [("bb21e408fd21352ed778377723496185c3130772", "dded7e84c86844aab589c94c9592edbea2cacac9", {"turban"}),
+SAME_PICTURE = [("f3c4cabfd3af80e86a70c46b92adc7db273de861", "bb21e408fd21352ed778377723496185c3130772", {"near", "forest"}),
+                ("bb21e408fd21352ed778377723496185c3130772", "dded7e84c86844aab589c94c9592edbea2cacac9", {"turban"}),
                 ("dded7e84c86844aab589c94c9592edbea2cacac9", "df7f2aa0b24239f9e80fe628c4dfb91f38337ca2", {"afoot"}),
                 ("df7f2aa0b24239f9e80fe628c4dfb91f38337ca2", "33e800a3d3152f3efc7c0737dc6db54e6a1b6fa3", {"lake"}),
                 ("33e800a3d3152f3efc7c0737dc6db54e6a1b6fa3", "5b769e720fc1737c744a31282250ea896a051002", {"ridge", "camel", "barding"}),
@@ -373,7 +374,8 @@ def render(job, out_dir, only=None):
     engine = engine_print()
     battle = job.get("battle") or {}
     used = {*(battle.get("props") or {}), *({"ridge", "lake"} & set(battle)), *(k for look in battle.get("looks", {}).values() for k in ("camel", "barding", "afoot") if look.get(k)),
-            *("turban" for look in battle.get("looks", {}).values() if look.get("helmet") == "turban")}
+            *("turban" for look in battle.get("looks", {}).values() if look.get("helmet") == "turban"),
+            *("near" for s in job["scenes"] for b in s.get("beats", []) if b.get("near"))}
     for new, before, things in SAME_PICTURE:
         if engine == new and (not used & things if things else "props" not in battle and not used):
             engine = before

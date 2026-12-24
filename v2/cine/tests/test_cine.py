@@ -236,9 +236,9 @@ def test_every_short_opens_with_its_own_question(name):
 def test_a_hill_camels_and_steel_horses_spare_every_battle_without_them(monkeypatch, tmp_path):
     new, before = render.engine_print(), "5b769e720fc1737c744a31282250ea896a051002"
     assert render.SAME_PICTURE[0][0] == new
-    afoot, lake, hill = (before for _, before, _ in render.SAME_PICTURE[:3])                              # the engine that first had hills and camels, before the lake
+    turban, afoot, lake, hill = (before for _, before, _ in render.SAME_PICTURE[:4])                              # the engine that first had hills and camels, before the lake
     monkeypatch.setattr(render, "Farm", lambda *a: pytest.fail("drew a finished scene again"))
-    for battle, engine in [({"props": {}}, before), ({"looks": {"a": {"mount": "horse"}}}, before), ({"ridge": [400, 660, 8]}, hill), ({"lake": 880}, lake), ({"looks": {"a": {"afoot": True}}}, afoot), ({"looks": {"a": {"helmet": "turban"}}}, new), ({"looks": {"a": {"camel": True}}}, hill)]:
+    for battle, engine in [({"props": {}}, before), ({"looks": {"a": {"mount": "horse"}}}, before), ({"ridge": [400, 660, 8]}, hill), ({"lake": 880}, lake), ({"looks": {"a": {"afoot": True}}}, afoot), ({"looks": {"a": {"helmet": "turban"}}}, turban), ({"looks": {"a": {"camel": True}}}, hill)]:
         job = dict(battle=battle, scenes=[dict(index=0, dur=1)])
         (tmp_path / "scene_00.mp4").write_bytes(b"x")
         (tmp_path / "scene_00.id").write_text(render.fingerprint(job, 0, engine))
@@ -391,3 +391,25 @@ def test_a_short_can_tell_its_own_story(name):
         assert 25 <= sum(x["dur"] for x in job["scenes"]) <= 60 and job["scenes"][0]["hook"] == s["hook"]
         assert make.short_text(own, {**s, "scenes": scenes}).startswith(voice.sentences(text[0])[0])
     assert json.dumps(render.make_job(name)) == before
+
+
+def test_a_battle_file_can_hold_one_more_short_of_its_own():
+    text = (library.BATTLES / "marathon.txt").read_text(encoding="utf-8")
+    phase = next(line.split()[1] for line in text.splitlines() if line.startswith("phase "))
+    more = f"\n\n## Short: chain | A hook | A title\n[battle {phase}]\nWhat do you do? You run.\n"
+    plain, own = library.build("x", text)[0], library.build("x", text + more)[0]
+    assert own.TOLD == [*plain.TOLD, ("chain", [(("battle", phase), "What do you do? You run.")], "A hook", "A title")]
+    assert own.SEGMENTS == plain.SEGMENTS                                                          # the long film does not change
+    for wrong in (more + more, "\n\n## Short: chain | A hook | A title\n", "\n\n## Short: two words | A hook | A title\n"):
+        with pytest.raises(library.Mistake):
+            library.build("x", text + wrong)
+
+
+@pytest.mark.skipif(not shutil.which("node"), reason="needs node to run the director")
+def test_words_about_a_wall_or_stakes_can_show_them_from_near(tmp_path):
+    film = shot_lists(tmp_path, [render.make_job("agincourt", size=(1080, 1920), short="agincourt_chain")])[0]
+    assert "near" in [s["type"] for s in film[1]]
+    text = (library.BATTLES / "marathon.txt").read_text(encoding="utf-8")
+    phase = next(line.split()[1] for line in text.splitlines() if line.startswith("phase "))
+    with pytest.raises(library.Mistake, match="none stand"):
+        library.build("x", f"{text}\n\n## Short: chain | A hook | A title\n[battle {phase}]\n{{*THE WALL}} What do you do?\n")

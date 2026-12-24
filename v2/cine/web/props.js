@@ -41,7 +41,7 @@ export class Props {
     const layers = [], cone = (r, h, y) => { const g = new THREE.ConeGeometry(r, h, 9, 2); const p = g.attributes.position; for (let i = 0; i < p.count; i++) { const k = 1 + .34 * (hash(Math.round(Math.atan2(p.getZ(i), p.getX(i)) * 9), Math.round(p.getY(i) * 5), y) - .5); p.setX(i, p.getX(i) * k); p.setZ(i, p.getZ(i) * k); } g.translate(0, y, 0); g.computeVertexNormals(); return g; };
     for (const [r, h, y] of [[2.3, 3.4, 4.3], [1.9, 3.1, 6.1], [1.4, 2.8, 7.9], [.85, 2.4, 9.5]]) layers.push({ geo: cone(r, h, y), col: ['#1f3a1c', '#264522', '#2d4f27', '#35592c'][layers.length], vary: .45 });
     const trunk = new THREE.CylinderGeometry(.13, .24, 5, 7); trunk.translate(0, 2.4, 0);
-    this.set(places, [{ geo: trunk, col: '#3f2c1c', vary: .3 }, ...layers], { clearOver: true, width: 3.4 });
+    this.set(places, [{ geo: trunk, col: '#3f2c1c', vary: .3 }, ...layers], { clearOver: true, width: 5.6 });
   }
   wall(x0, x1, z) {
     const posts = [], banks = [], towers = [];
@@ -103,14 +103,15 @@ export class Props {
   clear(shoot, t, dur) {
     if (!this.sets.length) return;
     const b = this.b, first = shoot(t, dur), s = first.shot, id = `${b.phName}|${b.hero?.hero || ''}|${dur}|${s.t0}|${s.type}`; if (id === this.shotId) return; this.shotId = id;
-    const lines = [], cam = b.w.camera, high = s.type === 'tactic'; for (let i = 0; i <= 6; i++) { shoot(lerp(s.t0, s.t1 - .001, i / 6), dur); const d = cam.getWorldDirection(V()); lines.push([cam.position.x, cam.position.z, d.x, d.z, Math.min(b.w.focus + 4, 46), Math.tan(cam.fov * Math.PI / 360) * cam.aspect * .8]); }
+    const lines = [], cam = b.w.camera, high = s.type === 'tactic', steps = this.sets.some(q => q.clearOver) ? 48 : 6;     // in the woods a camera that rides along passes a tree every moment
+    for (let i = 0; i <= steps; i++) { shoot(lerp(s.t0, s.t1 - .001, i / steps), dur); const d = cam.getWorldDirection(V()); lines.push([cam.position.x, cam.position.z, d.x, d.z, Math.min(b.w.focus + 4, 46), Math.tan(cam.fov * Math.PI / 360) * cam.aspect * .8]); }
     const blocks = high ? [...b.live0(s.t0 / dur), ...b.live0(s.t1 / dur)].map(e => e.R) : [];
     for (const { places, meshes, at, clearOver, width } of this.sets) {
       const none = new THREE.Matrix4().makeScale(0, 0, 0);
       places.forEach((p, i) => {
         let hide = false;
         if (high) hide = clearOver && blocks.some(r => Math.abs(p.x - r.x) < r.w / 2 + 2 && p.z > r.z - r.h / 2 - 2 && p.z < r.z + r.h / 2 + 7);
-        else for (const [x, z, dx, dz, len, spread] of lines) { const L = Math.hypot(dx, dz) || 1, ax = dx / L, az = dz / L, along = (p.x - x) * ax + (p.z - z) * az, off = Math.abs((p.x - x) * az - (p.z - z) * ax); if (along > -width && along < len && off < width * .5 + Math.max(0, along) * spread) { hide = true; break; } }
+        else if (s.type !== 'near' || clearOver) for (const [x, z, dx, dz, len, spread] of lines) { const L = Math.hypot(dx, dz) || 1, ax = dx / L, az = dz / L, along = (p.x - x) * ax + (p.z - z) * az, off = Math.abs((p.x - x) * az - (p.z - z) * ax); if (along > -width && along < len && off < width * .5 + Math.max(0, along) * spread) { hide = true; break; } }
         for (const m of meshes) m.setMatrixAt(i, hide ? none : at[i]);
       });
       for (const m of meshes) m.instanceMatrix.needsUpdate = true;

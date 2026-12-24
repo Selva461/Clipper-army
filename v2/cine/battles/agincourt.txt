@@ -1,4 +1,5 @@
 // Facts: Gesta Henrici Quinti (an English priest who was there; new translation, University of Southampton); Jean Le Fevre and Monstrelet, chronicles; National Archives (UK), Agincourt 600.
+// The Short `chain`: Gesta (stakes six feet long, sharp at both ends, ordered days before; arrows gone, then axes, stakes and swords); the stakes were pulled up and set again (British Journal for Military History on the Gesta).
 // Army sizes are debated: 6,000 (Gesta) to about 8,500 English (Curry); 12,000 (Curry) to 24,000 or more French (Rogers). Checked 22 Dec 2026.
 title: They Were Sick, Starving and Trapped — Then the Mud Saved Them
 opening: The army that should have lost
@@ -140,3 +141,19 @@ This is Henry the Fifth, king of England. He is twenty nine years old. {HE WANTS
 {HE WAITED TOO SHORT} But Henry got sick, and he died first. He was only two months too early.
 [battle after]
 {LOOK AT THE GROUND} The knights had the best armour, the best horses, and the best names. They looked at the enemy, and saw a joke. They should have looked at the ground.
+
+## Short: chain | Knights are coming. You have a stick. | How a Stick and a Muddy Field Beat the Knights of France
+[battle horses]
+Hundreds of horsemen are racing at you. What do you do? You have a bow, and no armour. So you take a stick.
+[battle arrows]
+All the archers do. {*SHARP AT BOTH ENDS} They make it sharp, and push it into the ground. No horse wants to run into that. But the knights wait. And you are hungry.
+[battle closer]
+{WALK CLOSER} So you pull out your stick, and walk closer, and shoot.
+[battle horses]
+{NOW THEY ARE ANGRY} But now the riders are angry, and they come.
+[battle back]
+{NO, THANK YOU} The horses see the sticks. They turn around, and run into their own men.
+[battle mud]
+{THEN COMES THE STEEL} But thousands more come on foot, in heavy steel. And the field is deep mud. It is like running in a swimming pool.
+[battle axes]
+{NO MORE ARROWS} But now your arrows are gone. So you drop your bow, and run in, light and fast. At Agincourt, the best knights in Europe lose, to a stick, and mud.

@@ -265,7 +265,7 @@ def build(name, text):
     if set(teams) != {"north", "south"} or not phases:
         raise Mistake("needs a north and a south army, and at least one phase")
 
-    vis, words, tale = None, [], None
+    vis, words, tale, own = None, [], None, {}
 
     def close():
         if vis:
@@ -283,6 +283,13 @@ def build(name, text):
             vis, words = None, []
             if s == "#":
                 break
+            if s.startswith("## Short:"):                       # one more Short with scenes and words of its own; the long film does not show it
+                short, hook, title = _parts(s[len("## Short:"):], 3, line)
+                if not short.isidentifier() or short in own:
+                    raise Mistake(f"a Short of its own has a short name that nobody else has: {line!r}")
+                own[short] = (hook, title, [])
+                tale = own[short][2]
+                continue
             if s.startswith("##"):                              # what the opening's Short tells instead: the whole battle, with its end
                 if len(chapters) != 1 or not chapters[0]["ask"] or "tale" in chapters[0]:
                     raise Mistake(f"the one minute story stands once, after the opening, and the opening has a question: {line!r}")
@@ -333,6 +340,13 @@ def build(name, text):
     whole = chapters[0].get("tale")
     if whole == []:
         raise Mistake("the one minute story after the opening has no scenes")
+    seen = {(k, p) for k in ("wall", "stakes") for thing in props.get(k, []) for p in thing["phases"] or order}
+    for vis_, text_ in [*segments, *(whole or []), *(s for *_, story_ in own.values() for s in story_)]:
+        if "{*" in text_ and (vis_[0] != "battle" or not any((k, vis_[1]) in seen for k in ("wall", "stakes"))):
+            raise Mistake(f"{{*WORDS}} show a wall or stakes from near, and none stand in {vis_[-1]!r}: {text_[:60]!r}")
+    empty = [n for n, (*_, story_) in own.items() if not story_]
+    if empty:
+        raise Mistake(f"a Short without scenes: {', '.join(empty)}")
     cut = {f"part{i}": c for i, c in enumerate(chapters) if c["title"] and "tale" not in c}
     shorts = [(n, c["scenes"], c["hook"], c["title"]) for n, c in cut.items()]
     moment, sec = head["thumb scene"].split()
@@ -344,7 +358,8 @@ def build(name, text):
             raise Mistake(f"brief: names a scene that is not there or is a title card: {picks}")
     ep = types.SimpleNamespace(TITLE=head["title"], COLD_OPEN=head["opening"], BLURB=head["about"].replace("\n", "\n\n"), SOURCES=head["source"], TAGS=head["tags"], PLACES=places, REGIONS={},
                                MAP_LABELS=[], SEGMENTS=segments, SHORTS=[], LONG=head.get("long", "yes") != "no", BRIEF=brief, ASKS={f"{name}_{n}": c["ask"] for n, c in cut.items() if c["ask"]},
-                               TOLD=[("part0", [(whole[0][0], f"{chapters[0]['ask']} {whole[0][1]}"), *whole[1:]], chapters[0]["hook"], chapters[0]["title"])] if whole else [], THUMB=dict(lines=[(t.strip(), n, c) for t, n, c in zip(head["thumb"].split("/"), (120, 120, 84), ((245, 236, 210), (245, 236, 210), (220, 50, 40)))]),
+                               TOLD=[*([("part0", [(whole[0][0], f"{chapters[0]['ask']} {whole[0][1]}"), *whole[1:]], chapters[0]["hook"], chapters[0]["title"])] if whole else []),
+                                     *((n, tale_, hook, title) for n, (hook, title, tale_) in own.items())], THUMB=dict(lines=[(t.strip(), n, c) for t, n, c in zip(head["thumb"].split("/"), (120, 120, 84), ((245, 236, 210), (245, 236, 210), (220, 50, 40)))]),
                                BATTLE=dict(phases=phases, labels=labels, colors={}, big=(), crescent=False, river=None))
     thumb = next((i for i, (v, _) in enumerate(segments) if v == ("battle", moment)), None)
     if thumb is None:

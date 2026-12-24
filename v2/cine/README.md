@@ -56,8 +56,9 @@ that names the wrong line if there is a mistake.
   when and where we are, because nobody has seen the chapter before.
   After the opening, `## The whole battle in one minute` starts scenes of their own for the opening's Short: the question, what happens, the end and the answer,
   in under 60 seconds (about 130 words). Without it, that Short is only the opening of the film, which stops before anything is answered.
+  `## Short: name | hook | title`, at the end of the file, starts one more Short with scenes and words of its own (`film_<battle>_<name>`), under the same rules.
   Scenes: `[battle phase]`, `[hero name phase]`, `[quote name | words | source]`, `[map lon lat km: mark Place | Label | blue; route A > B red; swords Place; pulse Place]`.
-  `{BIG WORDS}` appear on screen with the sentence after them, `{^BIG WORDS}` also show that moment from above.
+  `{BIG WORDS}` appear on screen with the sentence after them, `{^BIG WORDS}` also show that moment from above, `{*BIG WORDS}` the wall or the stakes that stand there, from near.
 - `long: no` makes Shorts only.
 - `brief: Title | 0 3 7 8` also makes the whole battle as a 3 to 5 minute wide video out of those scenes of the long film (count from 0, title cards included).
   They must tell the story on their own. Almost nothing is drawn again. For the three Python battles the lines are in `casting.BRIEFS`.

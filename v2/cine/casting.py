@@ -172,6 +172,8 @@ SHORTS = {
 # A Short never ends on a promise. The openings of the long films used to be Shorts too, and asked a question nobody answered.
 # Gaugamela: Arrian, Anabasis 3.8 (ground levelled, 200 chariots), 3.13 (sideways, ranks opened), 3.14 (the gap, Darius the first to run).
 # Zama: Polybius 15.14 (bugle, wounded to the rear, one line, equal in numbers and bravery, riders back at the right moment), 15.15 (Hannibal gets away), 15.16 (he tired the Romans first).
+# Zama, `chain`: Polybius 15.9 (straight roads, fast men in them with orders to fight and then fall back down the roads), 15.12 (horns, some turn on their own riders, the rest cost the fast men dearly, then leave by the gaps).
+# The `chain` Shorts (Zama, Alesia, Agincourt) are a test since 24 Dec 2026: one problem after the other, "But... So...", told to "you". Compare them with the other Shorts before writing more.
 # Cannae: Polybius 3.113-114 (crescent, 80,000 against about 40,000 on foot), 3.115 (centre gives way, Africans turn in), 3.116 (riders from behind).
 TOLD = {
     "zama": [
@@ -182,7 +184,14 @@ TOLD = {
             (("battle", "z_meet"), "{THE BEST AGAINST THE BEST} Now the two lines crash together. Same numbers, same courage. Nobody takes a step back."),
             (("battle", "z_rear"), "{LOOK BEHIND HANNIBAL} And then, horses. The riders of Rome are back, and they hit him from behind."),
             (("battle", "z_end"), "{HANNIBAL LOSES} Hannibal gets away, but his army does not. So who stops in the middle of a battle? Scipio. And he wins it."),
-        ], "Who stops in the middle of a battle?", "He Stopped in the Middle of a Battle, and Beat Hannibal")],
+        ], "Who stops in the middle of a battle?", "He Stopped in the Middle of a Battle, and Beat Hannibal"),
+        ("chain", [
+            (("battle", "z_elephants"), "Eighty war elephants are running at your army. What do you do? You stand close together, and hold up your shields."),
+            (("battle", "z_deploy_r"), "{TOO HEAVY} But an elephant is as heavy as a truck. It walks right through a shield. {^LEAVE A ROAD} So you leave empty roads, all the way through your own army."),
+            (("battle", "z_lanes"), "{SOMEBODY HAS TO GO FIRST} But an elephant does not know about your road. So you put your fastest men in it. They fight, and then they run back, down the road."),
+            (("battle", "z_elephants"), "{MAKE SOME NOISE} But now the elephants are coming. So everybody blows a horn, all at once. {WRONG WAY} Some of them panic, and run into their own riders. The others hit your fast men hard. {^THE OPEN DOOR} But then they see the empty roads. And out they go."),
+            (("battle", "z_clash"), "{THE ELEPHANTS OF HANNIBAL} That is how Rome beat the elephants of Hannibal. You cannot stop an elephant. {SCIPIO OF ROME} So Scipio held the door open."),
+        ], "80 elephants. What do you do?", "Never Try to Stop an Elephant. Do This Instead.")],
     "cannae": [
         ("lose_the_middle", [
             (("battle", "coldopen"), "Why does Hannibal want the middle of his army to lose? Red is Rome, with eighty thousand men on foot. Blue has about half."),
