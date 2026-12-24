@@ -34,8 +34,8 @@ record book of every video. The dashboard "My Channels" (Desktop shortcut) shows
 ## 3. Every day, automatically
 
 1. Every 30 minutes while the laptop is on (and right after you log in), the factory runs once.
-2. It writes new stories, turns them into videos, checks them, and schedules YouTube uploads **3 days ahead**, so
-   When the laptop is off, YouTube and Facebook still post from videos uploaded up to 10 days ahead, and Emperors
+2. It writes new stories, turns them into videos, checks them, and schedules YouTube and Facebook uploads up to 10 days
+   ahead (it was **3 days ahead** before 24 Dec), so they keep posting even when the laptop is off. Emperors
    Instagram Reels post from a small Google script that holds up to 42 Reels. Other channels' Instagram waits until the
    laptop is back on.
 3. It collects the numbers for each video at 1 day, 3 days and 7 days.
