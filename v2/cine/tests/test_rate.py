@@ -1,6 +1,8 @@
 """The rater, without a network: what is sent, what is kept, and what is refused."""
+import io
 import json
 import sys
+import urllib.error
 from pathlib import Path
 
 import pytest
@@ -62,3 +64,27 @@ def test_an_answer_without_scores_is_an_error_and_the_video_is_still_deleted(gem
     with pytest.raises(RuntimeError):
         rate.rate(video, 1)
     assert calls[-1][0] == "DELETE" and not rate.RATINGS.exists()
+
+
+def test_a_rating_that_was_given_is_kept_when_the_next_one_fails(gemini):
+    calls, replies, video = gemini
+    replies += [answer(overall=6), b'{"candidates": []}']
+    with pytest.raises(RuntimeError):
+        rate.rate(video, 2)
+    kept, = rate.RATINGS.glob("*.json")
+    assert [r["overall"] for r in json.loads(kept.read_text(encoding="utf-8"))["ratings"]] == [6] and calls[-1][0] == "DELETE"
+
+
+@pytest.mark.parametrize("quota, asked", [("GenerateRequestsPerDayPerProjectPerModel-FreeTier", 1), ("GenerateRequestsPerMinutePerProjectPerModel-FreeTier", 3)])
+def test_only_the_limit_per_minute_is_waited_out(monkeypatch, quota, asked):
+    tries, waits = [], []
+
+    def refuse(req, timeout):
+        tries.append(req)
+        raise urllib.error.HTTPError(req.full_url, 429, "", {}, io.BytesIO(("x" * 900 + quota).encode()))
+    monkeypatch.setattr(rate, "key", lambda: "k")
+    monkeypatch.setattr(rate.urllib.request, "urlopen", refuse)
+    monkeypatch.setattr(rate.time, "sleep", waits.append)
+    with pytest.raises(RuntimeError, match="daily limit" if asked == 1 else "answered 429: "):
+        rate.call("GET", "https://x", tries=3)
+    assert len(tries) == asked and len(waits) == asked - 1

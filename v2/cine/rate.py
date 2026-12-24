@@ -69,9 +69,9 @@ def call(method, url, data=None, headers=None, tries=5):
             with urllib.request.urlopen(req, timeout=600) as r:
                 return r.read(), r.headers
         except urllib.error.HTTPError as e:
-            said = e.read().decode(errors="replace")[:600]
+            said = e.read().decode(errors="replace")       # looked through whole: "PerDay" comes late in it
             if e.code not in (429, 500, 503) or "PerDay" in said or n == tries - 1:
-                raise RuntimeError(f"Gemini answered {e.code}: {said}") from None
+                raise RuntimeError(f"Gemini answered {e.code}{' (daily limit reached)' if 'PerDay' in said else ''}: {said[:600]}") from None
             time.sleep(30 * (n + 1))
 
 
@@ -120,15 +120,16 @@ def rate(path, times):
     """Rate one video `times` times and keep every answer in build/ratings, under the fingerprint of the file."""
     print_ = hashlib.sha1(path.read_bytes()).hexdigest()[:8]
     fps = 4 if seconds(path) <= 90 else 2                               # fast cuts need more than Gemini's one picture a second
+    out = RATINGS / f"{name_of(path)}_{print_}_{SHEET}.json"
+    said = json.loads(out.read_text(encoding="utf-8"))["ratings"] if out.exists() else []
     file = upload(path)
     try:
-        said = [ask(file, fps) for _ in range(times)]
+        for _ in range(times):                                          # kept one by one: the daily limit may stop the next
+            said.append(ask(file, fps))
+            RATINGS.mkdir(parents=True, exist_ok=True)
+            out.write_text(json.dumps(dict(video=name_of(path), file=print_, sheet=SHEET, model=MODEL, at=time.time(), ratings=said), indent=1, ensure_ascii=False), encoding="utf-8")
     finally:
         call("DELETE", f"{API}/v1beta/{file['name']}")
-    RATINGS.mkdir(parents=True, exist_ok=True)
-    out = RATINGS / f"{name_of(path)}_{print_}_{SHEET}.json"
-    before = json.loads(out.read_text(encoding="utf-8"))["ratings"] if out.exists() else []
-    out.write_text(json.dumps(dict(video=name_of(path), file=print_, sheet=SHEET, model=MODEL, at=time.time(), ratings=before + said), indent=1, ensure_ascii=False), encoding="utf-8")
     return out
 
 
