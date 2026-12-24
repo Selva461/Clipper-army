@@ -136,6 +136,9 @@ def test_finish_keeps_post_records_and_skips_work_already_done(monkeypatch, tmp_
         make.finish([scene], job, e, folder, dict(title="T"))
     meta = json.loads((folder / "meta.json").read_text())
     assert len(calls) == 1 and meta["youtube"]["id"] == "abc" and meta["title"] == "T"
+    make.finish([scene], job, e, folder, dict(title="T", description="new"), was=dict(title="T"))                # only the text changed: the video stays as it is
+    meta = json.loads((folder / "meta.json").read_text())
+    assert len(calls) == 1 and meta["youtube"]["id"] == "abc" and meta["description"] == "new"
 
 
 def test_big_words_are_shown_but_never_spoken():

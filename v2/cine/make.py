@@ -67,13 +67,19 @@ def recipe(files, texts):
     return h.hexdigest()
 
 
-def finish(files, job, episode, folder, meta, cover=None):
-    """Picture + sound + captions + meta.json. meta.json goes last: the factory only looks at folders that have one."""
+def finish(files, job, episode, folder, meta, cover=None, was=None):
+    """Picture + sound + captions + meta.json. meta.json goes last: the factory only looks at folders that have one.
+    `was`: the same meta with its former description. A video finished with that one only gets the new text, its file stays untouched."""
     folder.mkdir(parents=True, exist_ok=True)
     texts, final, mark = [t for _, t in episode.SEGMENTS], folder / "final.mp4", folder / "recipe.id"
     now = recipe(files, [texts, meta])
     if final.exists() and mark.exists() and mark.read_text() == now:
         return print("up to date:", folder, flush=True)
+    if was and final.exists() and mark.exists() and mark.read_text() == recipe(files, [texts, was]):
+        note = folder / "meta.json"
+        note.write_text(json.dumps({**json.loads(note.read_text(encoding="utf-8")), **meta}, indent=1, ensure_ascii=False), encoding="utf-8")
+        mark.write_text(now)
+        return print("new description:", folder, flush=True)
     wav = render.BUILD / f"{folder.name}.wav"
     spoken, seconds = sound.build(job["scenes"], texts, wav, job["battle"])
     join(files, wav, seconds, final)
@@ -120,9 +126,11 @@ def make_brief(ep_name, episode, quality):
     job, root = render.brief_of(full, picks), render.BUILD / ep_name
     files = render.render(full, root / "scenes", set(picks[:-1]))
     last = render.render(job, root / "brief", {len(picks) - 1})[-1]
-    text = "\n\n".join([episode.BLURB.split("\n\n")[0], *(["The full story is on the channel."] if getattr(episode, "LONG", True) else []), "Sources\n" + episode.SOURCES, VOICE_NOTE, episode.TAGS]) + "\n"
+    text = "\n\n".join([episode.BLURB.split("\n\n")[0], "Sources\n" + episode.SOURCES, VOICE_NOTE, episode.TAGS]) + "\n"
     meta = dict(title=title, description=text, kind="battle", format="film3d", episode=ep_name)
-    finish([files[i] for i in picks[:-1]] + [last], job, episode, WORK / "emperors_long" / f"film_{ep_name}_brief", meta, lambda out: thumbnail(ep_name, episode, out))
+    first, rest = text.split("\n\n", 1)
+    was = {**meta, "description": f"{first}\n\nThe full story is on the channel.\n\n{rest}"}       # until 24 Dec 2026 it promised a long film that may not be there yet
+    finish([files[i] for i in picks[:-1]] + [last], job, episode, WORK / "emperors_long" / f"film_{ep_name}_brief", meta, lambda out: thumbnail(ep_name, episode, out), was)
 
 
 def make_short(ep_name, episode, short, quality):
