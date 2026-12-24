@@ -1,6 +1,6 @@
 # Clipper Army master runbook: machine version
 
-Version 1.14, 24 Dec 2026. Owner: Avles. Readers: Claude sessions, project threads, any coding agent.
+Version 1.15, 24 Dec 2026. Owner: Avles. Readers: Claude sessions, project threads, any coding agent.
 Plain-English twin: `docs/runbook/RUNBOOK-plain.md` (same steps, same numbers, written for Avles to check).
 
 ---
@@ -278,7 +278,10 @@ In the Emperors engine: `star` looks and `characters` in `casting.py`; a test fa
 ---
 
 R6.6 **Emperors Shorts: the "problem chain" shape (CURRENT, Avles 24 Dec 04:20 UTC: "Copy that strategies for our channel").**
-Every NEW Emperors at War Short is written this way. Research: `docs/research/animation-pages-2026-12-24.md` (PR #20), memory
+ABOUT HALF of new Emperors at War Shorts are written this way (changed in 1.15; "half" is a judgement, not evidence).
+The other half use our other Short shapes (question Shorts etc.). Vary openings and titles across chain Shorts: never the same
+first line or title pattern twice in a row. EVIDENCE the shape wears out: We Make Build's first big chain Reel 24.6M views, its
+six newest 120K-275K. Research: `docs/research/animation-pages-2026-12-24.md` (PR #20), memory
 `animation-pages-research`. Copy the METHOD only: never their scripts, characters, titles, artwork or invented quotes.
 1. **One problem that keeps getting worse until it is solved.** Told to "you": "If you [do the obvious thing]... But [it fails
    / a new danger]... So [the trick]... But... So...", 5-7 links, each worse than the last. EVIDENCE: You Made It / Liam3d
@@ -299,7 +302,10 @@ Every NEW Emperors at War Short is written this way. Research: `docs/research/an
 9. **Titles:** a "How/Why" question naming the trick and the stakes, e.g. "Why Can't a Tank Crush This Czech Trap?" style
    (theirs: 4.6-5.2M), never their exact titles. Cover: 2-3 big words (white/yellow), one part circled (OBSERVED on
    Segment Zero covers; effect not measured).
-10. **Facts:** every link is checked against the named source before it is drawn (R6.3). Don't make a costly trick look easy
+10. **Optional unlucky soldier (story device):** our OWN invented character who tries each idea first and fails, then the
+    real trick works. Must read clearly as a story device (generic name or none, e.g. "the unlucky soldier"); never presented
+    as a real historical person, never given a made-up historical claim, quote or deed. Real events stay sourced (R6.3).
+11. **Facts:** every link is checked against the named source before it is drawn (R6.3). Don't make a costly trick look easy
     if the source says it cost lives.
 WARNING (EVIDENCE): the plain "hole becomes a bunker" version is crowded: Liam3d's 9 oldest listed Shorts median 8.5M, newest
 14 median 46K. Use the shape on battles; don't open a copycat page.
@@ -654,6 +660,7 @@ long ChatClipIt items going to IG; Related-video links; Test & compare titles/th
 
 | Date | Version | Change | Who |
 |---|---|---|---|
+| 24 Dec 2026 | 1.15 | R6.6 now about half of new Emperors Shorts (shape wears out: We Make Build 24.6M first, newest 120-275K), varied openings/titles, optional invented unlucky soldier as a clear story device | Claude, asked via coordinator |
 | 24 Dec 2026 | 1.14 | New R6.6 Emperors Shorts problem-chain shape (Segment Zero / BuildBruhh methods, evidence vs guess marked, 72 h three-Short test) | Claude, asked by Avles |
 | 23 Dec 2026 | 1.13 | ChatClipIt rests on every platform (was group-chat 1/day in 1.12) | Claude (channel plan thread), asked by Avles |
 | 23 Dec 2026 | 1.12 | Channel plan (Avles gave Claude the content decision, goal monetization): Emperors = money channel; PTD rests; Peak Stream → machines pilot; ChatClipIt group-chat only 1/day; story long-form stopped; R21 bars + stop rules | Claude (channel plan thread), asked by Avles |
