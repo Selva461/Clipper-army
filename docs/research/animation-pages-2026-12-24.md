@@ -159,7 +159,7 @@ The movement score says how much the picture changes between two samples. We alr
 
 ### Proposed test
 
-Make one Emperors Short with at most 12 scene changes a minute, one battlefield, and a camera or crowd that is always moving (score 20 or more). Judge it after 72 hours against the middle value of the other new Shorts. This is not approved yet.
+Make one Emperors Short with at most 12 scene changes a minute, one battlefield, and a camera or crowd that is always moving (score 20 or more). Judge it after 72 hours against the middle value of the other new Shorts. It has been requested with a Short that was already waiting to be drawn, and it can still be called off.
 
 ## What to do on Emperors at War
 
