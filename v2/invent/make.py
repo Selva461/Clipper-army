@@ -1,5 +1,6 @@
 """One command per video: voice, picture, sound, checks and the upload text.
 
+    python make.py motor_ta --voice gemini-puck     the same film in another voice
     python make.py motor_ta             finished video in build/<film>/, with upload.json and REPORT.txt
     python make.py motor_ta --draft     same picture, silent timings, to look at before the voice exists
 
@@ -19,10 +20,10 @@ TAGS = {"ta": "#Tamil #TamilScience #தமிழ்"}
 LONGEST_S = 176
 
 
-def upload_text(story):
+def upload_text(story, voice_name):
     body = " ".join(shown for scene in story["scenes"][:2] for shown, _ in scene["lines"])
     sources = "\n".join(f"- {url}" for url in dict.fromkeys(story["sources"].values()))
-    return dict(title=story["title"], description=f"{body}\n\n{TAGS[story['lang']]}\n\nSources:\n{sources}\n\n{voice.CREDIT}", language=story["lang"], ai_voice=True)
+    return dict(title=story["title"], description=f"{body}\n\n{TAGS[story['lang']]}\n\nSources:\n{sources}\n\n{voice.credit(voice_name)}", language=story["lang"], ai_voice=True)
 
 
 def problems(name, timeline):
@@ -46,14 +47,15 @@ def problems(name, timeline):
     return bad
 
 
-def make(name, draft=False, workers=1):
-    story, folder = voice.film(name), HERE / "build" / name
-    timeline = voice.build(name, draft)
+def make(film, draft=False, workers=1, voice_name=None):
+    timeline = voice.build(film, draft, voice_name)
+    name = timeline["id"]
+    folder = HERE / "build" / name
     render.film(name, workers)
-    (folder / "upload.json").write_text(json.dumps(upload_text(story), ensure_ascii=False, indent=1), encoding="utf-8")
+    (folder / "upload.json").write_text(json.dumps(upload_text(voice.film(film), timeline["voice"]), ensure_ascii=False, indent=1), encoding="utf-8")
     bad = problems(name, timeline)
     (folder / "REPORT.txt").write_text(f"{name}: " + ("OK" if not bad else "CHECK: " + "; ".join(bad)) + "\n", encoding="utf-8")
-    return bad
+    return folder / "REPORT.txt"
 
 
 if __name__ == "__main__":
@@ -61,6 +63,6 @@ if __name__ == "__main__":
     ap.add_argument("film")
     ap.add_argument("--draft", action="store_true")
     ap.add_argument("--workers", type=int, default=1)
+    ap.add_argument("--voice", choices=voice.VOICES)
     a = ap.parse_args()
-    make(a.film, a.draft, a.workers)
-    print((HERE / "build" / a.film / "REPORT.txt").read_text(encoding="utf-8"), end="")
+    print(make(a.film, a.draft, a.workers, a.voice).read_text(encoding="utf-8"), end="")
