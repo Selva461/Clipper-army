@@ -400,8 +400,11 @@ export class Battle {
     const L = s.t1 - s.t0, g = t - s.t0 - L / 2, D = s.dirn, turn = (a, near = 1) => { const x = P[0] - T[0], z = P[2] - T[2], c = Math.cos(a), n = Math.sin(a); P[0] = T[0] + (c * x + n * z) * near; P[2] = T[2] + (c * z - n * x) * near; P[1] = T[1] + (P[1] - T[1]) * near; };
     if (s.type === 'tactic') { turn(D * g * .3, Math.max(.6, 1 - .13 * g)); const w = D * g * 11; P[0] += w; T[0] += w; }
     else if (s.type === 'star') turn(D * g * .42);
+    else if (s.type === 'front') { // low and close along the first rank: shields, legs and spears pass right in front of it
+      const big = unit.kind === 'foot' ? 1 : 1.5, R = this.focus, fz = unit.side ? -1 : 1, z = R.z + fz * R.h / 2, x = R.x + D * g * 4.2 * big; P[0] = x; P[1] = 1.15 * big; P[2] = z + fz * 1.9 * big; T[0] = x + D * 5 * big; T[1] = 1.3 * big; T[2] = z - fz * 1.6 * big;
+    }
     // along the line of men; slowly where big animals stand in the way
-    else if (s.type === 'front' || s.type === 'hero' || s.type === 'over' || s.type === 'near') { const w = D * g * (s.type === 'hero' ? 1.6 : unit.kind !== 'foot' ? 8 : this.live?.some(A => A.u.side === unit.side && A.u.kind !== 'foot' && !A.u.leader && Math.abs(A.R.z - T[2]) < 22 && Math.abs(A.R.x - T[0]) < A.R.w / 2 + 12) ? 1 : 5); P[0] += w; T[0] += w; }
+    else if (s.type === 'hero' || s.type === 'over' || s.type === 'near') { const w = D * g * (s.type === 'hero' ? 1.6 : unit.kind !== 'foot' ? 8 : this.live?.some(A => A.u.side === unit.side && A.u.kind !== 'foot' && !A.u.leader && Math.abs(A.R.z - T[2]) < 22 && Math.abs(A.R.x - T[0]) < A.R.w / 2 + 12) ? 1 : 5); P[0] += w; T[0] += w; }
     else turn(D * g * .3, 1 - .08 * g);
   }
   shoot(t, dur) { // place the camera; returns { shot, k, wide } so labels and arrows know when to show
