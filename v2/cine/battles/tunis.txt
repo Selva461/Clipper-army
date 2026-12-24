@@ -43,4 +43,4 @@ Why would an army leave the safe hills to fight on flat ground? Carthage is losi
 [battle charge]
 {THE ELEPHANTS HIT} The Roman foot soldiers charge forward. The elephants smash straight into them. {^THEN THE RIDERS} At the same time, Carthaginian riders crush Rome's smaller horse units.
 [battle trap]
-{NO WAY OUT} Now Rome is hit from the front and both sides. Their army breaks. So why leave the hills? Xanthippus knew. High ground only helps if it fits your weapons.
+{NO WAY OUT} Now Rome is hit from the front and both sides. Their army breaks. So why leave the hills? Xanthippus knew. The ground has to fit your weapons.
