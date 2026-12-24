@@ -1,0 +1,259 @@
+--- a/v2/factory/stages.py
++++ b/v2/factory/stages.py
+@@ -5,6 +5,7 @@
+ import json
+ import re
+ import sqlite3
++import time
+ from dataclasses import dataclass, field
+ from datetime import datetime, timedelta
+ from pathlib import Path
+@@ -39,6 +40,8 @@
+     render: Callable[[str, list[dict]], list[Path]] | None = None   # v3.render_stories
+     ai: Any = None                           # factory.ai.AI
+     precheck: Callable[[Path], Any] | None = None                   # storycraft report or None
++    judge: Callable[[Path, str], dict] | None = None                # checker.gate.judge; None = no quality check
++    judged: Callable[[Path], dict | None] | None = None             # checker.gate.answer: the kept answer for this very file
+     log: Callable[[str], None] = print
+     clients: dict = field(default_factory=dict)
+     drive: Callable[[Path], Any] | None = None   # token file -> drive.Drive
+@@ -136,7 +139,64 @@
+                 l.event("check:retry", str(e)[:500], v["id"])
+                 continue  # stays new: the next tick looks again
+             why = [f"{str(e)[:500]} ({tries} tries)"]
+-        l.move_video(v["id"], "new", "held" if why else "ready", "; ".join(why))
++        l.move_video(v["id"], "new", "held" if why else "waiting" if d.judge else "ready", "; ".join(why))
++        done += 1
++    if d.judge:  # ready before the checker existed, or redrawn since: nothing new is posted from it until it is checked
++        for v in _unposted(l, cfg, "ready"):
++            if not _passed(v, d) and l.post(v["id"], "instagram") is None:  # with the cloud script already: it stays, and is checked too
++                l.move_video(v["id"], "ready", "waiting", "")
++    return done
++
++
++# ---------------------------------------------------------------------------------------------- quality
++QUALITY_MINUTES = 25  # start no new check after this long in one tick
++
++
++def _unposted(l: Ledger, cfg: dict, state: str) -> list:
++    """Videos in this state that some platform of a posting channel has not published yet, next ones up first."""
++    out = []
++    for key, ch in cfg["channels"].items():
++        for v in l.q("SELECT * FROM videos WHERE channel=? AND state=? ORDER BY lane, id", key, state):
++            got = {r["platform"]: r["state"] for r in l.q("SELECT platform, state FROM posts WHERE video_id=?", v["id"])}
++            if any(got.get(p) in (None, "cloud") for p in ("youtube", "instagram", "facebook") if ch.get(p)):
++                out.append(v)
++    return out
++
++
++def _passed(v, d: Deps) -> bool:
++    old = d.judged(Path(v["folder"]))
++    return old is not None and old["answer"] == "pass"
++
++
++def quality(l: Ledger, cfg: dict, d: Deps) -> int:
++    """Avles 24 Dec: only good videos are posted. The checker's answer decides: pass -> ready, fail -> held with the reason,
++    wait -> asked again in a later tick. A video is never posted because the check could not be done."""
++    if d.judge is None or l.cooling("quality"):
++        return 0
++    done, t0 = 0, time.monotonic()
++    pace = {k: ch["youtube"]["max_uploads_24h"] + sum((ch.get(p) or {}).get("per_day", 0) for p in ("instagram", "facebook"))
++            for k, ch in cfg["channels"].items()}
++    todo = [v for v in _unposted(l, cfg, "ready") if not _passed(v, d)] + _unposted(l, cfg, "waiting")
++    for v in [v for v in todo if pace[v["channel"]]]:  # a resting channel's videos wait without using up the free AI calls
++        if time.monotonic() - t0 > QUALITY_MINUTES * 60:
++            break
++        try:
++            r = d.judge(Path(v["folder"]), v["channel"])
++        except (RuntimeError, OSError, ClipperError) as e:
++            l.event("quality:error", f"{type(e).__name__}: {e}", v["id"])
++            l.set_health("quality", False, f"{v['id']} could not be checked: {str(e)[:300]}")
++            continue
++        if r["answer"] == "wait":  # Gemini's free limit or an outage: the next videos would get the same answer
++            l.cool("quality", (now() + timedelta(hours=1)).timestamp(), r["why"][0])
++            l.set_health("quality", False, f"{r['why'][0]}. Unchecked videos wait")
++            break
++        if r["answer"] == "fail":
++            l.move_video(v["id"], v["state"], "held", "Quality: " + "; ".join(r["why"])[:900])
++        elif v["state"] == "waiting":
++            l.move_video(v["id"], "waiting", "ready", "")
++        l.event(f"quality:{r['answer']}", f"score {r['score']}; " + "; ".join(r["why"]), v["id"])
++        l.set_health("quality", True, f"last checked {v['id']}: {r['answer']}")
++        d.log(f"  quality {v['id']}: {r['answer']} {r['score'] if r['score'] is not None else ''} {'; '.join(r['why'])[:200]}")
+         done += 1
+     return done
+ 
+@@ -202,7 +262,7 @@
+         if not w or d.render is None:
+             continue
+         per_day = len(ch["youtube"]["slots_utc"])
+-        stock = l.q("SELECT COUNT(*) n FROM videos v WHERE channel=? AND state IN ('new','ready') AND NOT EXISTS "
++        stock = l.q("SELECT COUNT(*) n FROM videos v WHERE channel=? AND state IN ('new','waiting','ready') AND NOT EXISTS "
+                     "(SELECT 1 FROM posts p WHERE p.video_id=v.id AND p.platform='youtube')", key)[0]["n"]
+         need = per_day * (ch["youtube"]["buffer_days"] + 1) - stock
+         # one per tick (every 30 min): enough for 2 posts a day, and never a long graphics-card burst that
+--- a/v2/factory/ledger.py
++++ b/v2/factory/ledger.py
+@@ -24,7 +24,7 @@
+   lane INTEGER NOT NULL DEFAULT 0,   -- posting order between folders (channels.json order), then by id
+   seconds REAL,
+   genes TEXT NOT NULL DEFAULT '{}',
+-  state TEXT NOT NULL,            -- new | ready | held | retired
++  state TEXT NOT NULL,            -- new | waiting (for the quality checker) | ready | held | retired
+   reason TEXT NOT NULL DEFAULT '',
+   created_at TEXT NOT NULL,
+   updated_at TEXT NOT NULL
+@@ -72,8 +72,8 @@
+     "published": set(),
+     "failed": set(),
+ }
+-VIDEO_MOVES = {"new": {"ready", "held", "retired"}, "held": {"ready", "retired"}, "ready": {"held", "retired"},
+-               "retired": set()}
++VIDEO_MOVES = {"new": {"waiting", "ready", "held", "retired"}, "waiting": {"ready", "held", "retired"}, "held": {"ready", "retired"},
++               "ready": {"waiting", "held", "retired"}, "retired": set()}
+ 
+ 
+ def alive(pid: int) -> bool:
+--- a/v2/factory/runner.py
++++ b/v2/factory/runner.py
+@@ -10,7 +10,7 @@
+ 
+ ORDER = [("import", stages.import_videos), ("check", stages.check), ("youtube", stages.youtube),
+          ("cloud", stages.cloud), ("instagram", stages.instagram), ("facebook", stages.facebook), ("archive", stages.archive),
+-         ("write", stages.write), ("render", stages.render),
++         ("quality", stages.quality), ("write", stages.write), ("render", stages.render),
+          ("import2", stages.import_videos), ("check2", stages.check), ("collect", stages.collect),
+          ("health", stages.health)]
+ LEASE_S = 3 * 3600  # a tick that dies leaves the lease; after this the next tick may run
+--- a/v2/factory/__main__.py
++++ b/v2/factory/__main__.py
+@@ -76,6 +76,7 @@
+ def deps(l: Ledger, cfg: dict) -> stages.Deps:
+     from clipper import llm
+     from .ai import AI
++    from checker import gate, hear
+     from .cloud import Folder
+     from .youtube import Channel
+ 
+@@ -85,7 +86,7 @@
+     order = [p for p in cfg["ai"]["order"] if p in llm.providers()]
+     return stages.Deps(work=core.WORK, data=core.DATA, youtube=Channel, instagram=instagram, facebook=facebook, render=render, drive=drive.Drive,
+                        ai=AI(l, cfg["ai"]["limits"], order) if order else None, precheck=precheck, log=log,
+-                       cloud=Folder)
++                       cloud=Folder, judge=lambda folder, ch: gate.judge(folder, ch, hear=hear.hear), judged=gate.answer)
+ 
+ 
+ def main(argv: list[str]) -> int:
+@@ -109,6 +110,8 @@
+                 print(f"no video {args[0]!r}")
+                 return 1
+             if cmd == "ok":
++                from checker import gate
++                gate.approve(Path(v["folder"]))
+                 l.move_video(v["id"], v["state"], "ready", "OK from Avles")
+             else:
+                 l.move_video(v["id"], v["state"], "held", " ".join(args[1:]) or "held by hand")
+--- a/v2/dashboard/read.py
++++ b/v2/dashboard/read.py
+@@ -498,7 +498,7 @@
+     for key, ch in cfg["channels"].items():
+         plats = [p for p in PLATFORMS if ch.get(p)]
+         rows = []
+-        for v in l.q("SELECT * FROM videos WHERE channel=? AND state IN ('ready','held') ORDER BY lane, id", key):
++        for v in l.q("SELECT * FROM videos WHERE channel=? AND state IN ('ready','waiting','held') ORDER BY lane, id", key):
+             posts = {p["platform"]: p for p in l.q("SELECT * FROM posts WHERE video_id=?", v["id"])}
+             cells, recent = {}, False
+             for p in plats:
+@@ -506,6 +506,8 @@
+                 if po is None:
+                     if v["state"] == "held":
+                         cells[p] = {"status": "held", "text": f"Held: {v['reason']}"}
++                    elif v["state"] == "waiting":
++                        cells[p] = {"status": "queued", "text": "Waiting for the quality check"}
+                     elif h is not None and not h["ok"]:
+                         m = re.search(r'"message":"([^"]+)"', h["detail"])  # Meta's own sentence, not the request URL
+                         cells[p] = {"status": "blocked", "text": "Queued, but can't post: "
+--- a/v2/tests/test_factory.py
++++ b/v2/tests/test_factory.py
+@@ -972,3 +972,81 @@
+     import core
+     assert core.unlabel("**Title:** Midnight Bass and the Cactus Clause") == "Midnight Bass and the Cactus Clause"
+     assert core.unlabel("Why Did Alexander Oversleep? Gaugamela, 331 BC") == "Why Did Alexander Oversleep? Gaugamela, 331 BC"
++
++
++# ------------------------------------------------------------------ 24 Dec: only checked, good videos are posted
++def _judge(d, *answers):
++    """The checker, answering in this order; it keeps its answer in the folder like the real one."""
++    left, asked = list(answers), []
++
++    def judge(folder, ch):
++        asked.append(Path(folder).name)
++        a = left.pop(0)
++        r = {"answer": a, "score": 8.0, "why": [] if a == "pass" else ["a horse floats"]}
++        (Path(folder) / "q.json").write_text(json.dumps(r), encoding="utf-8")
++        return r
++    d.judge, d.asked = judge, asked
++    d.judged = lambda folder: json.loads(f.read_text(encoding="utf-8")) if (f := Path(folder) / "q.json").exists() else None
++
++
++def test_only_videos_that_pass_the_quality_check_are_posted(env, clip):
++    l, d, _, _ = env
++    c = cfg()
++    _judge(d, "pass", "fail")
++    for n in (1, 2):
++        make_folder(d.work, f"t/00{n}", clip)
++    stages.import_videos(l, c, d)
++    stages.check(l, c, d)
++    assert stages.youtube(l, c, d) == 0                                       # nothing goes out unchecked
++    assert stages.quality(l, c, d) == 2
++    assert stages.youtube(l, c, d) == 1
++    assert (l.video("t/001")["state"], l.video("t/002")["state"]) == ("ready", "held")
++    assert "a horse floats" in l.video("t/002")["reason"]
++
++
++def test_an_unanswered_check_keeps_the_video_waiting_and_is_shown(env, clip):
++    l, d, _, _ = env
++    c = cfg()
++    _judge(d, "wait", "pass")
++    make_folder(d.work, "t/001", clip)
++    stages.import_videos(l, c, d)
++    stages.check(l, c, d)
++    assert stages.quality(l, c, d) == 0 and stages.youtube(l, c, d) == 0
++    assert l.video("t/001")["state"] == "waiting" and not l.health("quality")["ok"]
++    assert stages.quality(l, c, d) == 0 and d.asked == ["001"]                 # it rests an hour before asking again
++
++
++def test_videos_that_were_ready_before_the_checker_are_checked_first(env, clip):
++    l, d, _, _ = env
++    c = cfg()
++    make_folder(d.work, "t/001", clip)
++    stages.import_videos(l, c, d)
++    stages.check(l, c, d)
++    assert l.video("t/001")["state"] == "ready"
++    _judge(d, "fail")
++    stages.check(l, c, d)
++    assert stages.youtube(l, c, d) == 0
++    stages.quality(l, c, d)
++    assert l.video("t/001")["state"] == "held"
++
++
++def test_a_resting_channel_uses_no_checks(env, clip):
++    l, d, _, _ = env
++    c = cfg(youtube={"slots_utc": ["10:00"], "buffer_days": 3, "max_uploads_24h": 0})
++    _judge(d)
++    make_folder(d.work, "t/001", clip)
++    stages.import_videos(l, c, d)
++    stages.check(l, c, d)
++    assert stages.quality(l, c, d) == 0 and d.asked == []
++
++
++def test_a_check_that_crashes_never_lets_the_video_through(env, clip):
++    l, d, _, _ = env
++    c = cfg()
++    _judge(d)
++    d.judge = lambda folder, ch: (_ for _ in ()).throw(RuntimeError("no Whisper"))
++    make_folder(d.work, "t/001", clip)
++    stages.import_videos(l, c, d)
++    stages.check(l, c, d)
++    stages.quality(l, c, d)
++    assert stages.youtube(l, c, d) == 0 and "no Whisper" in l.health("quality")["detail"]
