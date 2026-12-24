@@ -32,7 +32,7 @@ Views below were read from the platforms on 23 Dec. Lines marked MODELLED are ou
 | Channel | Posts | Goal | Stop rule |
 |---|---|---|---|
 | **Emperors at War** | One wide whole-battle video a day when one is ready (3-5 min first, the 8-13 min film 3+ days later), 2 Shorts and 6 Reels a day | 1,000 subscribers + 4,000 hours by 31 Jan 2027; if missed, 8,000 hours in 2027 | 5 wide videos with under 100 views each after 72 hours: change title, thumbnail and opening before changing the subject |
-| **Peak Stream** | Stories stop. Next: 3D cutaways of how machines work | One wide 3-5 min pilot that passes the production-quality rule, then 5 videos | After 5 videos, no video above 500 views or under 30% watched: next idea |
+| **Peak Stream** | Stories stop. Next: 3D cutaways of how machines work, in English, on the engine built for the Tamil invention channel (`v2/invent`, PR 22) | One wide 3-5 min pilot that passes the production-quality rule, then 5 videos | After 5 videos, no video above 500 views or under 30% watched: next idea |
 | **Plot Twist Daily** | Stories stop. Channel rests | Gets a format only after the machines pilot is judged | n/a |
 | **ChatClipIt** | Channel rests (changed the same day: 125 views on 46 videos, and nothing left to post) | Gets a format only after the machines pilot is judged | n/a |
 
@@ -58,8 +58,33 @@ Views below were read from the platforms on 23 Dec. Lines marked MODELLED are ou
 Making 4,000 hours by 31 January is a long shot from 1 subscriber: about 39 days are left, and it needs at least one breakout.
 Missing it doesn't stop the plan. The hours keep counting for 365 days.
 
+## Results, 24 Dec 2026 (public channel pages, read about 10:30 UTC)
+
+**Plot Twist Daily against Peak Stream: no winner, both stopped.** The planned test needed views and % watched, and there is
+nothing to compare.
+
+| Channel | Public videos | Views in total | Shorts above 1 view |
+|---|---|---|---|
+| Plot Twist Daily (new storytelling rules) | 21, including the one ChatClipIt video posted there by mistake | 5 | 0 |
+| Peak Stream (old way) | 19 | 3 | 0 |
+
+The better storytelling rules made no difference, because almost nobody was shown the videos or chose them. This does not prove
+the stories are bad. It proves that this format on these channels gets no audience.
+
+**Emperors at War, 2 subscribers:**
+
+| Kind | Public videos | Views |
+|---|---|---|
+| Shorts | 6 | 1,426 (466, 367, 293, 179, 104, 17) |
+| Wide videos | 3, between 22 hours and 2 days old | 0 |
+
+This is the main risk in the plan: Shorts find viewers, and the wide videos that earn watch hours have found none yet. It is early,
+and the stop rule counts at 72 hours after five wide videos, so the format stays. The cheapest fix comes first: every Short should
+carry YouTube's "Related video" link to the wide video of the same battle. That is a Studio setting, so it needs a browser signed in
+to the Emperors at War account.
+
 ## Next checks
-- 24 Dec: read the Plot Twist Daily against Peak Stream test.
+- 29 Dec: first five wide videos at 72 hours against the stop rule.
 - 72 hours after each wide Emperors video: views, average time watched, subscribers gained.
 - 20 Jan: hours and subscribers against the old bar; if it is met, apply the same day.
 - Later, Avles only: Facebook sign-in and app switch, then Meta's interest form for Content Monetization.
