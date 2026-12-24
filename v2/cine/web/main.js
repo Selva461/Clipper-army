@@ -49,15 +49,17 @@ function overlay(seg, t, v) {
 }
 
 // a fast camera needs more exposures, or its blur falls apart into separate ghost pictures
+// and its shutter closes sooner, so that a wild ride stays readable
+let shutter = .5;
 function exposures(seg, t) {
-  if (q.sub < 2 || seg.kind === 'map' || battle.hero) return q.sub;
+  shutter = .5; if (q.sub < 2 || seg.kind === 'map' || battle.hero) return q.sub;
   const cam = world.camera; battle.shoot(t, seg.dur); const x = cam.position.x, z = cam.position.z; const v = battle.shoot(Math.min(seg.dur, t + .5 / FPS), seg.dur); if (v.shot.type === 'tactic') return q.sub;
-  const px = Math.hypot(cam.position.x - x, cam.position.z - z) / world.focus * H / (2 * Math.tan(cam.fov * Math.PI / 360)); return Math.round(clamp(px / 5, q.sub, q.sub * 3));
+  const px = Math.hypot(cam.position.x - x, cam.position.z - z) / world.focus * H / (2 * Math.tan(cam.fov * Math.PI / 360)); shutter = clamp(.5 * 14 / Math.max(px, 1), .16, .5); return Math.round(clamp(px * shutter / 2.5, q.sub, q.sub * 3));
 }
 
 window.draw = async (s, i) => { // frame i of scene s
   const seg = job.scenes[s]; await enter(seg); const t = i / FPS, n = exposures(seg, t), cut = Math.min(1, (t + 1 / FPS) / .25), out = Math.min(1, (seg.dur - t) / .25);
-  world.fade = Math.min(seg.fadeIn ? smooth(cut) : 1, seg.fadeOut ? smooth(out) : 1); let v; for (let k = 0; k < n; k++) { const tk = Math.max(0, t + (k / n - .5 + .5 / n) * .5 / FPS); v = pose(seg, tk); world.expose(1 / n, k === 0); }
+  world.fade = Math.min(seg.fadeIn ? smooth(cut) : 1, seg.fadeOut ? smooth(out) : 1); let v; for (let k = 0; k < n; k++) { const tk = Math.max(0, t + (k / n - .5 + .5 / n) * shutter / FPS); v = pose(seg, tk); world.expose(1 / n, k === 0); }
   world.present(); ui.frame(world.renderer.domElement); overlay(seg, t, v);
 };
 window.stats = () => { const r = world.renderer.info.render; return `${r.triangles} triangles, ${r.calls} calls`; };

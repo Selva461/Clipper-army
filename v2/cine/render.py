@@ -98,7 +98,7 @@ def battle_job(ep_name, battle):
         for s in (a, b):
             for key in [k for k in s if k in battle_only]:
                 del s[key]
-        phases[name] = dict(a=a, b=b, arrows=arrows, history=order[:upto], **{k: hint[k] for k in ("exit", "flows", "paths", "secret") if k in hint})
+        phases[name] = dict(a=a, b=b, arrows=arrows, history=order[:upto], **{k: hint[k] for k in ("exit", "flows", "paths", "secret", "lanes", "through") if k in hint})
     colors = dict(battle["colors"])
     labels = {k: v for k, v in {**battle["labels"], **cast.get("labels", {})}.items() if v}
     units = {**cast["units"], **{k: who["look"] for k, who in characters.items()}}
@@ -348,7 +348,9 @@ def encoder(out, nvenc):
 # An engine that only learned to draw new things on the field draws every battle without those things exactly as before, so scenes
 # already drawn by the older one stay good. (new print, old print, the new things)
 # A change that alters how every man looks or where the camera stands, like the 23 Dec acting and phone cutting, gets no line here: its films are drawn again.
-SAME_PICTURE = [("f3c4cabfd3af80e86a70c46b92adc7db273de861", "bb21e408fd21352ed778377723496185c3130772", {"near", "forest"}),
+BETTER = {"redraw"}       # no battle has this, so nothing finished is drawn again: 24 Dec, turning on a curve, a heavier gallop, men out of step
+SAME_PICTURE = [("9f48d0a1b3ec7d13072f2b7f6be33d0234e7547e", "f3c4cabfd3af80e86a70c46b92adc7db273de861", BETTER),
+                ("f3c4cabfd3af80e86a70c46b92adc7db273de861", "bb21e408fd21352ed778377723496185c3130772", {"near", "forest"}),
                 ("bb21e408fd21352ed778377723496185c3130772", "dded7e84c86844aab589c94c9592edbea2cacac9", {"turban"}),
                 ("dded7e84c86844aab589c94c9592edbea2cacac9", "df7f2aa0b24239f9e80fe628c4dfb91f38337ca2", {"afoot"}),
                 ("df7f2aa0b24239f9e80fe628c4dfb91f38337ca2", "33e800a3d3152f3efc7c0737dc6db54e6a1b6fa3", {"lake"}),

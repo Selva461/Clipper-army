@@ -124,7 +124,7 @@ CAST = {
                 "thess": "Parmenion's riders", "res": "The second line", "brk": "Persian riders"},
         alias={"chariot": "ch", "wall of": "phal", "alexander's men": "phal", "his horses": "comp", "best riders": "comp", "his riders": "comp", "alexander(?!')": "*Alexander", "he turns his horses": "*Alexander", "he goes back": "*Alexander", "alexander has to choose": "*Alexander", "the persian riders": "plc", "green riders": "prc", "straight through the line": "brk",
                "parmenion": "parm", "second line": "res", "green line": "pc", "green is persia": "pc", "green has": "pc", "the king of persia": "*Darius", "the most powerful man": "*Darius", "at the king": "*Darius", "the middle of the persian": "pc", "darius(?!')": "*Darius", "purple": "comp"},
-        scenes={"g_deploy_p": dict(mood="dawn"), "g_deploy_m": dict(mood="dawn"), "g_oblique": dict(mood="day"), "g_chariots": dict(mood="day"), "g_gap": dict(mood="day"),
+        scenes={"g_deploy_p": dict(mood="dawn"), "g_deploy_m": dict(mood="dawn"), "g_oblique": dict(mood="day"), "g_chariots": dict(mood="day", lanes={"phal": 4, "res": 4}, through={"ch": "phal"}), "g_gap": dict(mood="day"),
                 "g_wedge": dict(mood="haze"), "g_flee": dict(mood="haze"), "g_crisis": dict(mood="haze", exit={"pc": "rout"}), "g_return": dict(mood="dusk"), "g_end": dict(mood="dusk"),
                 "g_coldopen": dict(mood="haze"), "g_coldopen_flee": dict(mood="haze")},
         order=["g_chariots", "g_gap", "g_wedge", "g_flee", "g_crisis", "g_return", "g_end"], quote="g_deploy_m"),
@@ -205,10 +205,11 @@ TOLD = {
         ("one_step", [
             (("battle", "g_chariots"), "Two hundred chariots are racing at you, with blades on the wheels. What do you do? {THE KING'S SECRET WEAPON} The king of Persia even made the whole field flat, just for them."),
             (("battle", "g_oblique"), "{^WALK AWAY} So Alexander walks sideways, off the flat ground. Now the king has to follow him."),
-            (("battle", "g_chariots"), "And here come the chariots. {STEP ASIDE} Alexander's men just step aside. Most of the chariots race straight through the holes, and hit nobody."),
+            (("battle", "g_chariots"), "And here come the chariots. {^STEP ASIDE} Alexander's men just take one step aside. Most of the chariots race straight through the holes, and hit nobody."),
             (("battle", "g_gap"), "{^LOOK AT THE GREEN LINE} Now watch the green line. It stretches to follow him, and it breaks."),
             (("battle", "g_wedge"), "{STRAIGHT AT THE KING} Alexander turns, and rides into the hole. Not at the soldiers. At the king."),
-            (("battle", "g_flee"), "{THE KING RUNS} And Darius runs. One old writer says he was the first to run. His giant army falls apart. So, what do you do? You take one step to the side."),
+            (("battle", "g_flee"), "{THE KING RUNS} And Darius runs. One old writer says he was the first to run. His giant army falls apart. So, what do you do?"),
+            (("battle", "g_chariots"), "{^ONE STEP TO THE SIDE} You take one step to the side, and let them drive past."),
         ], "200 chariots are coming. What do you do?", "How Do You Stop 200 Chariots With Blades? One Step.")],
 }
 # which moment makes the thumbnail: scene, seconds
