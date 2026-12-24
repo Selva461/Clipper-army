@@ -1,6 +1,6 @@
 # Clipper Army: how we do everything (plain version)
 
-Version 1.15, 24 Dec 2026. This is the version for Avles to read and check. Claude follows a more detailed twin
+Version 1.16, 24 Dec 2026. This is the version for Avles to read and check. Claude follows a more detailed twin
 (`RUNBOOK-machine.md`) with the exact commands and file names. Both say the same thing. If you change a step here,
 Claude changes it in both.
 
@@ -98,6 +98,12 @@ record book of every video. The dashboard "My Channels" (Desktop shortcut) shows
   question-style Shorts: if 2 of 3 do better, this stays the normal way; if none does, we drop it.
 - **New Emperors look (you OK'd it on 22 Dec):** 3D cartoon armies made on your laptop, with no AI cost for each video. One command
   makes the long film and 9-10 Shorts, and it carries on by itself if the laptop was shut down.
+
+- **Invention Shorts in Tamil, then Hindi (your idea, 24 Dec):** 3D Shorts on how everyday things were invented and what people
+  fixed along the way, plus "build it at home" Shorts. Tamil first. Each film is one story file with a source for every fact, and
+  the script is written in Tamil from the start, never translated. One command makes the checked video and its upload text, and it
+  never posts by itself. The channel doesn't exist yet, so nothing posts until you create it. The first 10 Shorts are a test: if
+  most are under 30% watched or none passes 1,000 views 3 days after the 10th, we stop.
 
 ## 6b. Your rules from 23 Dec, and Gemini as the worker
 
@@ -224,6 +230,7 @@ Done: the Google app is published (23 Dec) and Emperors at War is verified (21 D
 
 | Date | Version | Change |
 |---|---|---|
+| 24 Dec 2026 | 1.16 | New: Invention Shorts in Tamil (Hindi later); waits until you create the channel |
 | 24 Dec 2026 | 1.15 | The problem chain is now used for about half of Emperors Shorts, with varied openings and titles, plus an optional made-up "unlucky soldier" |
 | 24 Dec 2026 | 1.14 | How Emperors Shorts are written: the "If you... But... So..." problem chain, with a 3-day test |
 | 23 Dec 2026 | 1.13 | ChatClipIt rests too |

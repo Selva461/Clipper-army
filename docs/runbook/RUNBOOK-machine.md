@@ -1,6 +1,6 @@
 # Clipper Army master runbook: machine version
 
-Version 1.15, 24 Dec 2026. Owner: Avles. Readers: Claude sessions, project threads, any coding agent.
+Version 1.16, 24 Dec 2026. Owner: Avles. Readers: Claude sessions, project threads, any coding agent.
 Plain-English twin: `docs/runbook/RUNBOOK-plain.md` (same steps, same numbers, written for Avles to check).
 
 ---
@@ -355,6 +355,24 @@ ChatClipIt group-chat: chat UI under half the frame + motion underneath (IG "tex
 
 ---
 
+R8.3B **Invention Shorts, Tamil first, Hindi later (Avles 24 Dec 04:22 UTC: "something in Tamil and Hindi... how motor was
+invented... what people improved along the way... First make Tamil ones").** STATUS: the channel does NOT exist yet. Do NOT add it
+to channels.json and do NOT post until Avles has created it (planned name Kandupudi, @kandupudi, unconfirmed). Hindi starts after
+Tamil's bet result.
+1. Engine `v2/invent` (PR #22, branch claude/project-thread-4o0fq8, not merged as of 24 Dec). No AI calls, no paid services.
+2. One story file per film, `films/<name>.json`: each line `[shown on screen, spoken]`, opening words, title, and a source for
+   every fact and date (museum, university or government page).
+3. Script written in the language from the start, never translated. Spoken text only in that language's letters; years written
+   the way people say them (a test checks this for Tamil). Shape: strange fact, first version, what went wrong, fix, what went
+   wrong, fix, the one in your home.
+4. `python make.py <film>` (`--draft` for a quick look) gives `build/<film>/` video, `upload.json` (title, description, sources,
+   voice credit, AI-voice flag) and `REPORT.txt` (OK or what is wrong). It never posts. Run `python -m pytest -q tests` first.
+5. Voice credit (Indic Tiny TTS, CC BY 4.0) in every description; AI voice declared where the platform asks.
+6. Rules: `v2/invent/README.md`. Channel kit, first 10 Shorts and stop rule: `v2/invent/channels/tamil.md` (10 Shorts, 1/day,
+   5 inventions + 5 home builds; kill 72 h after the 10th if most are under 30% watched or none above 1,000 views; the kind with
+   the higher median gets two thirds of the next 10; numbers are a judgement). Research:
+   `docs/research/tamil-hindi-invention-channels-2026-12-24.md`.
+
 ## R9. Render, export and pre-post checks
 
 R9.1 Export spec: 1080x1920 (long-form 1920x1080), 30 fps, H.264 High, closed GOP 15, BT.709, AAC 48 kHz, `+faststart`.
@@ -660,6 +678,7 @@ long ChatClipIt items going to IG; Related-video links; Test & compare titles/th
 
 | Date | Version | Change | Who |
 |---|---|---|---|
+| 24 Dec 2026 | 1.16 | New R8.3B Invention Shorts in Tamil (Hindi later), engine v2/invent PR #22; channel not created yet, not in channels.json | Claude, asked by Avles via coordinator |
 | 24 Dec 2026 | 1.15 | R6.6 now about half of new Emperors Shorts (shape wears out: We Make Build 24.6M first, newest 120-275K), varied openings/titles, optional invented unlucky soldier as a clear story device | Claude, asked via coordinator |
 | 24 Dec 2026 | 1.14 | New R6.6 Emperors Shorts problem-chain shape (Segment Zero / BuildBruhh methods, evidence vs guess marked, 72 h three-Short test) | Claude, asked by Avles |
 | 23 Dec 2026 | 1.13 | ChatClipIt rests on every platform (was group-chat 1/day in 1.12) | Claude (channel plan thread), asked by Avles |
