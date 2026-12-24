@@ -1,6 +1,6 @@
 # Clipper Army master runbook: machine version
 
-Version 1.16, 24 Dec 2026. Owner: Avles. Readers: Claude sessions, project threads, any coding agent.
+Version 1.17, 24 Dec 2026. Owner: Avles. Readers: Claude sessions, project threads, any coding agent.
 Plain-English twin: `docs/runbook/RUNBOOK-plain.md` (same steps, same numbers, written for Avles to check).
 
 ---
@@ -412,6 +412,24 @@ faces in 69-80% of top thumbnails; text median 5 words, 28% none; high contrast 
 For our faceless channels: a character face from our own cartoon/comic style showing clear emotion, OR one bold object
 (Emperors: map/army shape), bright subject on darker background, ≤5 words that add to the title (never repeat it),
 avoid YouTube red/white/black. Test 3 versions via R10.5.
+Emperors since 24 Dec: `poster:` lines in the battle file (or `casting.POSTERS`) draw it: shouting main character cut out in front, the
+moment from above with big arrows, ≤3 true words saying what happens (never "the whole battle", never a quote nobody said).
+`python make.py <battle> --only covers` redraws covers of finished wide videos. Look at each cover small (320 px) before posting.
+R10.7 **Small habits of the winning battle channels (new step, researched 24 Dec, `docs/research/winning-battle-channels-2026-12-24.md`;
+Emperors wide videos, a test).** Evidence is what hits share; flops share some of it too, so cause is not proven.
+1. *Pick:* before a new wide battle, search it on YouTube with "this month". >10 small-channel uploads with most under 2K views =
+   crowded: skip it, or only make Shorts. Prefer a battle few have told with one ordinary object or odd trick that beat an army
+   (next: Hydaspes noise, Masada ramp, Syracuse, Tyre causeway, Leuctra). This filters R8.3A's "highest proven demand". Never copy a hit's title.
+2. *Title:* "How ...?" with the odd object or two numbers, then "| Battle of X".
+3. *Open:* the odd concrete moment first, stakes, the reversal hinted within 20-40 s, no greeting. Backstory ≤20 s at a time, then an event.
+4. *Speak:* 160-170 wpm for NEW wide battles (films already drawn keep 0.95: a new speed means drawing them again).
+5. *End:* strongest last picture, or the lesson in one line, then the exact name of the next video.
+6. *Around it:* chapters start at 0:00, ≥3, each ≥10 s, and are checked on the public page; description = small story + sources + 3 hashtags;
+   pinned comment that links the next video or asks something people argue about; end screen with 1-2 chosen videos, and old
+   videos' end screens moved to the newest hit. Pinning and end screens are Studio only.
+7. *Channel page:* picture, description, links filled in before anything else.
+Test: next 4 wide battles do all of it. 72 h after posting: 2 of 4 over 200 views with ≥35% watched = normal way; all under 50 =
+change the topic choice. Few impressions = topic/channel, impressions but <3% clicks = cover. (Bars are Claude's judgement.)
 
 ---
 
@@ -678,6 +696,7 @@ long ChatClipIt items going to IG; Related-video links; Test & compare titles/th
 
 | Date | Version | Change | Who |
 |---|---|---|---|
+| 24 Dec 2026 | 1.17 | New R10.7 small habits of winning battle channels (topic crowding check, opening, speed, ending, pinned comment, end screen, channel page; 4-video test); R10.6 Emperors covers drawn by the engine | Claude, asked by Avles |
 | 24 Dec 2026 | 1.16 | New R8.3B Invention Shorts in Tamil (Hindi later), engine v2/invent PR #22; channel not created yet, not in channels.json | Claude, asked by Avles via coordinator |
 | 24 Dec 2026 | 1.15 | R6.6 now about half of new Emperors Shorts (shape wears out: We Make Build 24.6M first, newest 120-275K), varied openings/titles, optional invented unlucky soldier as a clear story device | Claude, asked via coordinator |
 | 24 Dec 2026 | 1.14 | New R6.6 Emperors Shorts problem-chain shape (Segment Zero / BuildBruhh methods, evidence vs guess marked, 72 h three-Short test) | Claude, asked by Avles |

@@ -1,6 +1,6 @@
 # Clipper Army: how we do everything (plain version)
 
-Version 1.16, 24 Dec 2026. This is the version for Avles to read and check. Claude follows a more detailed twin
+Version 1.17, 24 Dec 2026. This is the version for Avles to read and check. Claude follows a more detailed twin
 (`RUNBOOK-machine.md`) with the exact commands and file names. Both say the same thing. If you change a step here,
 Claude changes it in both.
 
@@ -136,6 +136,12 @@ record book of every video. The dashboard "My Channels" (Desktop shortcut) shows
 - **New: thumbnails.** In a big July 2026 study of 500 breakout videos, most top thumbnails had a face. For us that means
   a cartoon character face with a clear emotion (or one bold object for Emperors), a bright subject on a dark
   background, and at most 5 words that add to the title.
+- **New: small habits copied from winning battle channels (24 Dec, a test on Emperors long videos).** One shouting face in front of the
+  battle from above, with up to 3 words. Before picking a battle, Claude checks YouTube: if many small channels posted it this month
+  and got few views, we skip it and pick one few people have told, with one odd trick. The video opens on the strangest moment, talks a
+  bit faster, and ends by naming the next video. Chapters, a pinned comment, an end screen and a filled-in channel page go around it.
+  The next 4 long videos do all of this. After 72 hours: if 2 of 4 pass 200 views and people watch at least 35%, it stays. If all four
+  stay under 50 views, we change which battles we pick.
 - **Instagram:** Reels up to 3 minutes, max 5 hashtags, AI label on, no "comment for part 2". Meta sometimes says
   "processing failed" but posts anyway, so the system keeps checking. ChatClipIt: only original posts for 30 days, then
   you press Review.
@@ -230,6 +236,7 @@ Done: the Google app is published (23 Dec) and Emperors at War is verified (21 D
 
 | Date | Version | Change |
 |---|---|---|
+| 24 Dec 2026 | 1.17 | Small habits copied from winning battle channels, and new covers for Emperors | Claude, asked by Avles |
 | 24 Dec 2026 | 1.16 | New: Invention Shorts in Tamil (Hindi later); waits until you create the channel |
 | 24 Dec 2026 | 1.15 | The problem chain is now used for about half of Emperors Shorts, with varied openings and titles, plus an optional made-up "unlucky soldier" |
 | 24 Dec 2026 | 1.14 | How Emperors Shorts are written: the "If you... But... So..." problem chain, with a 3-day test |
