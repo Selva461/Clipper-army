@@ -50,8 +50,8 @@ phase end dusk: town falls 60
 
 # Opening | Trapped between two armies | He Was Surrounded While Surrounding Them | How can you be surrounded, while you surround somebody else?
 [battle both]
-{CAESAR IS IN THE MIDDLE} Look at this. In the middle, in red, is Julius Caesar. In front of him is an army. Behind him is another army. He is trapped between the two.
-{HE BUILT THIS HIMSELF} And here is the crazy part. He built this. He put himself there on purpose. This is the story of the strangest battle Rome ever fought, and how one red cloak ended it.
+{WHO BUILDS HIS OWN TRAP?} Thousands of men are running at him from the front, and thousands more from behind. Who would build a trap, and then stay inside it?
+{HE BUILT THIS HIMSELF} Julius Caesar would. That is him, in the middle, in red. And he put himself there on purpose.
 
 ## The whole battle in one minute
 [battle locked]
@@ -128,7 +128,7 @@ phase end dusk: town falls 60
 {BUT WHERE ARE HIS RIDERS?} But Caesar has one more trick. He has sent his riders around, outside the wall. And suddenly, there they are. {^BEHIND THEM} Behind the Gauls.
 [battle won]
 {THEY RUN} The picked men turn around, and there are horses. They run. And when the giant army sees that, it runs too. All of it. By night, the hills are empty.
-{SO CLOSE} Think about how close that was. One hour more, and maybe Caesar is a man you never heard of.
+{ROME STAYS} The next day, Vercingetorix gives himself up. He wanted to throw Rome out of Gaul. And now Rome stays.
 
 # The last ride | One man gives himself up | He Gave Himself Up to Save Everyone Else | Why did the leader of the Gauls give himself up? Caesar has beaten the army that came to save him.
 [hero vercingetorix end]

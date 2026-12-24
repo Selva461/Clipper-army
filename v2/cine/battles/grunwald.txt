@@ -44,10 +44,10 @@ phase ring dusk: ta gone; tc gone; tb becomes 340x90; po home; po meets tb; li l
 phase end dusk: ta gone; tb gone; tc gone; li home; li forward 330; pf home; pf forward 330; po home; po forward 400
 
 # Opening | Two swords as a present | They Sent the King Two Swords. Bad Idea | Why would you give your enemy two swords?
-[battle wait]
-{COME OUT AND FIGHT} It is a hot day in July. The most feared knights in Europe are standing in the sun, in full armour. And the enemy is in the forest, in the shade, and does not come out.
+[battle clash]
+{WHO GIVES HIS ENEMY A SWORD?} Two giant armies crash into each other, and this battle started with a present. Would you give your enemy a sword? The knights in blue gave him two.
 [hero jagiello wait]
-{A PRESENT} So the knights send two men with two swords. Here, a present, they say. One for you, and one for your cousin. Maybe this will help you to be brave.
+{A FEW HOURS BEFORE} A few hours before, the most feared knights in Europe are standing in the hot sun, in full armour. But this king stays in the forest, in the shade. So they send him two swords. One for you, they say, and one for your cousin. Maybe this will help you to be brave.
 
 ## The whole battle in one minute
 [battle wait]
@@ -93,4 +93,4 @@ phase end dusk: ta gone; tb gone; tc gone; li home; li forward 330; pf home; pf 
 [battle ring]
 {^ALL AROUND THEM} Now there are riders on every side. Ulrich does not run. He falls, with almost all of the men who lead his army.
 [battle end]
-{WHAT WAS IN THE WAGONS} In the camp, the Poles open the wagons, and they find chains. The knights had brought them for their prisoners. They were that sure that they would win. So the king's men put the knights in their own chains. Imagine how that felt. And the two swords? The king took them home. For hundreds of years, they were a treasure of Poland.
+{WHAT WAS IN THE WAGONS} By the evening, the knights that everybody was afraid of are beaten. In the camp, the Poles open the wagons, and they find chains. The knights had brought them for their prisoners. They were that sure that they would win. So the king's men put the knights in their own chains. Imagine how that felt. And the two swords? The king took them home. For hundreds of years, they were a treasure of Poland.

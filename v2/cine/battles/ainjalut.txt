@@ -51,8 +51,8 @@ phase road dusk: ft+lw gone; qg becomes 200x50; bb right-of qg 200x50
 
 # Opening | The sultan throws away his helmet | He Threw Away His Helmet, and Everything Changed | Why would a leader throw away his helmet, in the middle of a battle?
 [battle helmet]
-{THE LINE IS BREAKING} The most feared army in the world is winning again. One side of the other army is falling apart. And then its leader does something crazy. He takes off his helmet, and throws it on the ground.
-{EVERYBODY CAN SEE HIM} Now every one of his men can see his face. And he rides straight at them.
+{YOUR MEN RUN. WHAT DO YOU DO?} The Mongols are breaking through, and your men start to run. What do you do? This man takes off his helmet, and throws it on the ground.
+{EVERYBODY CAN SEE HIM} Now every one of his men can see his face. And he rides straight at the most feared army in the world.
 [hero qutuz helmet]
 {HE WAS ONCE A SLAVE} He is a sultan. But when he was a boy, somebody sold him, like a horse. And so were most of his men.
 
