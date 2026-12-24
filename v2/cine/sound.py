@@ -261,8 +261,10 @@ def battle_sound(bus, hits, start, dur, act, rng):
                 put(hits, hoof(rng), t + beat + rng.normal(0, 0.006), 0.4 * g * act["hooves"], 0.5 * math.sin(t))
             t += 0.46 + rng.normal(0, 0.012)
     if act["elephants"]:
-        for t in np.arange(start + 0.5 + rng.random(), start + dur - 1.5, 7.0):
-            put(hits, trumpet_elephant(rng), t + rng.random() * 1.6, 0.34 * act["elephants"], rng.uniform(-0.7, 0.7))
+        for i, t in enumerate(np.arange(start + 0.25, start + dur - 1.5, 5.5)):
+            put(hits, trumpet_elephant(rng), t + rng.random() * 1.6 * (i > 0), 0.6 * act["elephants"], rng.uniform(-0.6, 0.6))
+        for t in np.arange(start + 0.1, start + dur, 0.42):                                  # one heavy foot after the other
+            put(hits, drum(44, 0.16, 0.5, int(rng.integers(99))), t + rng.normal(0, 0.02), 0.6 * act["elephants"], rng.uniform(-0.4, 0.4))
 
 
 # ------------------------------------------------------------------ the score
