@@ -13,6 +13,7 @@ thumb scene: squeezed 4
 poster: porus | squeezed | NO ROOM
 poster: alexander | storm | IN THE STORM
 speed: 1.08
+moving: part3
 long: no
 ground: green
 hills: 1.2

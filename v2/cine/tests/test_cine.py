@@ -239,7 +239,7 @@ def test_every_short_opens_with_its_own_question(name):
 def test_a_hill_camels_and_steel_horses_spare_every_battle_without_them(monkeypatch, tmp_path):
     new, before = render.engine_print(), "5b769e720fc1737c744a31282250ea896a051002"
     assert render.SAME_PICTURE[0][0] == new
-    turban, afoot, lake, hill = (before for _, before, _ in render.SAME_PICTURE[5:9])                              # the engine that first had hills and camels, before the lake
+    turban, afoot, lake, hill = (before for _, before, _ in render.SAME_PICTURE[6:10])                              # the engine that first had hills and camels, before the lake
     monkeypatch.setattr(render, "Farm", lambda *a: pytest.fail("drew a finished scene again"))
     for battle, engine in [({"props": {}}, before), ({"looks": {"a": {"mount": "horse"}}}, before), ({"ridge": [400, 660, 8]}, hill), ({"lake": 880}, lake), ({"looks": {"a": {"afoot": True}}}, afoot), ({"looks": {"a": {"helmet": "turban"}}}, turban), ({"looks": {"a": {"camel": True}}}, hill), ({"looks": {"a": {"queen": True}}}, new)]:
         job = dict(battle=battle, scenes=[dict(index=0, dur=1)])
@@ -297,6 +297,21 @@ def test_a_king_falls_once_and_riders_flee_when_the_voice_says_so(tmp_path):
     text = (library.BATTLES / "attila.txt").read_text(encoding="utf-8")
     with pytest.raises(library.Mistake, match="waits for the word"):
         library.build("x", text.replace("on runs", "on dances"))
+
+
+def test_archers_take_axes_and_keep_them():
+    phases = render.battle_job("agincourt", ep("agincourt").BATTLE)["phases"]
+    assert phases["axes"]["takes"] == {"al": ["axe", "drop"], "ar": ["axe", "drop"]} and phases["after"]["takes"] == {"al": ["axe", ""], "ar": ["axe", ""]}
+    assert "takes" not in phases["crush"]
+    text = (library.BATTLES / "agincourt.txt").read_text(encoding="utf-8")
+    for bad, says in (("al takes flute on drop", "can take an axe"), ("al takes axe on sing", "waits for the word")):
+        with pytest.raises(library.Mistake, match=says):
+            library.build("x", text.replace("al takes axe on drop", bad))
+
+
+def test_only_the_short_named_in_the_file_has_a_camera_that_never_stands_still():
+    moving, other = (render.make_job("hydaspes", size=(1080, 1920), short=f"hydaspes_{n}") for n in ("part3", "part1"))
+    assert all(s["glide"] for s in moving["scenes"]) and not any("glide" in s for s in other["scenes"])
 
 
 def test_men_who_are_not_there_yet_leave_no_bodies_behind():
@@ -480,3 +495,12 @@ def test_words_about_a_wall_or_stakes_can_show_them_from_near(tmp_path):
     phase = next(line.split()[1] for line in text.splitlines() if line.startswith("phase "))
     with pytest.raises(library.Mistake, match="none stand"):
         library.build("x", f"{text}\n\n## Short: chain | A hook | A title\n[battle {phase}]\n{{*THE WALL}} What do you do?\n")
+
+
+def test_motion_tells_a_still_picture_from_a_moving_one(tmp_path):
+    import motion
+    still, moving = tmp_path / "still.mp4", tmp_path / "moving.mp4"
+    for out, source in ((still, "color=gray:s=108x192:d=4"), (moving, "testsrc=s=108x192:d=4,scroll=h=0.02")):
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", source, str(out)], check=True)
+    (a, _), (b, _) = (motion.measure(motion.pictures_of(v, False)) for v in (still, moving))
+    assert a < 1 < 10 < b

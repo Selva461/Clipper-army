@@ -103,7 +103,7 @@ def battle_job(ep_name, battle):
                 del s[key]
             for key in gone:
                 s[key] = (*s[key][:4], 0)
-        phases[name] = dict(a=a, b=b, arrows=arrows, history=order[:upto], **{k: hint[k] for k in ("exit", "flows", "paths", "secret", "lanes", "through", "on", "down") if k in hint})
+        phases[name] = dict(a=a, b=b, arrows=arrows, history=order[:upto], **{k: hint[k] for k in ("exit", "flows", "paths", "secret", "lanes", "through", "on", "down", "takes") if k in hint})
     colors = dict(battle["colors"])
     labels = {k: v for k, v in {**battle["labels"], **cast.get("labels", {})}.items() if v}
     units = {**cast["units"], **{k: who["look"] for k, who in characters.items()}}
@@ -230,6 +230,9 @@ def make_job(ep_name, quality="film", size=(1920, 1080), short=None, extra=None)
             s.update(words=words_of(s["cues"]), hook=hook if k == 0 else "", hookEnd=3.2, fadeIn=False, fadeOut=False, first=k == 0)
             t += s["dur"]
         whole = getattr(episode, "LONG", True) or getattr(episode, "BRIEF", None)
+        if short in getattr(episode, "MOVING", ()):
+            for s in scenes:
+                s["glide"] = True
         scenes[-1]["end"] = ["Emperors at War", "Full battle on the channel" if whole else "More battles on the channel"]
         scenes[-1]["dur"] = round((scenes[-1]["dur"] + 1.6) * FPS) / FPS
     return dict(w=size[0], h=size[1], fps=FPS, quality=quality, q=extra or {}, battle=battle_job(ep_name, episode.BATTLE), scenes=scenes,
@@ -355,7 +358,8 @@ def encoder(out, nvenc):
 # already drawn by the older one stay good. (new print, old print, the new things)
 # A change that alters how every man looks or where the camera stands, like the 23 Dec acting and phone cutting, gets no line here: its films are drawn again.
 BETTER = {"redraw"}       # no battle has this, so nothing finished is drawn again: 24 Dec, turning on a curve, a heavier gallop, men out of step
-SAME_PICTURE = [("6210a58e077ab256632bf2f79522d7639bed7bae", "2dcab6f6fe20453d6ce38e3d8abd27384047aabe", BETTER | {"queen", "loaves"}),       # 24 Dec: fighters stagger, swords mark a fight seen from above
+SAME_PICTURE = [("f9c06a34ffe70d8323211dbe40b69230a4a19742", "6210a58e077ab256632bf2f79522d7639bed7bae", BETTER | {"queen"}),       # 24 Dec: soldiers can take axes, a blow in a portrait, a gliding camera; only battles that ask for them look different
+                ("6210a58e077ab256632bf2f79522d7639bed7bae", "2dcab6f6fe20453d6ce38e3d8abd27384047aabe", BETTER | {"queen", "loaves"}),       # 24 Dec: fighters stagger, swords mark a fight seen from above
                 ("2dcab6f6fe20453d6ce38e3d8abd27384047aabe", "296507394af6765890a3d5ab4ef42991a31c97b5", BETTER),       # 24 Dec: main characters move while they stand, faces, heavier falls
                 ("296507394af6765890a3d5ab4ef42991a31c97b5", "df64d4fe57268ade2f7bdf1bd6ac58daee0942a4", {"stream"}),
                 ("df64d4fe57268ade2f7bdf1bd6ac58daee0942a4", "9f48d0a1b3ec7d13072f2b7f6be33d0234e7547e", {"cover"}),       # only covers changed, and no scene has one

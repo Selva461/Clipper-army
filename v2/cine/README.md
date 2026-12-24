@@ -51,6 +51,7 @@ that names the wrong line if there is a mistake.
   `lake: 880` makes everything south of that line water. `ridge: 400 660 8` puts the north army on a hill: top edge, foot, height in metres. Add ` in phase, phase` to show one only then.
 - **What happens:** `phase name mood: order; order`. Moods: dawn, day, haze, dusk, storm (grey, with rain), mist (you see about 100 metres), night (moonlight), thunder (rain at night). Orders: `a meets b`, `a behind b`, `a left-of b`, `a right-of b`,
   `a forward 90`, `a back 90`, `a left 90`, `a right 90`, `a enters`, `a flees`, `a falls 40` (40 of 100 stay), `a gone` (not there in this phase), `a home`, `a becomes 300x60`.
+  `al takes axe on drop`: from that word on, and in later phases, these soldiers carry axes. A hero scene whose voice says "hits so hard" shows an enemy stepping up and striking.
   `theodoric falls`: a main character is thrown down when the voice says falls, fell, dies, died or is killed, and is not there in later phases.
   `a back 190 on runs`: the unit waits until the voice says that word in the scene, then goes at full speed (`on almost|runs`: whichever comes first).
   `a+b` moves both. Each phase starts where the last one ended, or `phase x day from y`.
@@ -67,6 +68,7 @@ that names the wrong line if there is a mistake.
 - `poster: saladin | sting | NO WATER | .6` is the YouTube cover: a shouting face in front, that phase seen from above behind it, up to three words in
   capitals (what happens, true, never "the whole battle"), and how far into the phase (.6 if not said). The first `poster:` line is for the 3 to 5 minute
   version, a second one for the long film. For the three Python battles they are in `casting.POSTERS`. Without one, the `thumb` words are used.
+- `moving: part3` is a test of 24 Dec 2026: in that Short the camera never stands still.
 - `speed: 1.08` makes the voice a little faster in this battle (0.95 without it, about 140 words a minute; 1.08 is about 160). Set it before the first drawing.
 - `long: no` makes Shorts only.
 - `brief: Title | 0 3 7 8` also makes the whole battle as a 3 to 5 minute wide video out of those scenes of the long film (count from 0, title cards included).

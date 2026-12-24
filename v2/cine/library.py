@@ -245,10 +245,16 @@ def build(name, text):
                     raise Mistake(f"no phase {src!r} above {line!r}")
                 state = dict(phases[src][1])
             a, b, routs, waits, down = dict(state), dict(state), {}, {}, []
-            lost = set(scenes.get(hints[hints.index("from") + 1] if "from" in hints else last, {}).get("lost", ()))
+            earlier = scenes.get(hints[hints.index("from") + 1] if "from" in hints else last, {})
+            lost, takes = set(earlier.get("lost", ())), {k: [w, ""] for k, (w, _) in earlier.get("takes", {}).items()}
             for order in filter(None, (o.strip() for o in rest.split(";"))):
                 who, _, words = order.partition(" ")
                 words, _, cue = words.partition(" on ")             # `hu back 200 on runs`: not before the voice says that word, and then at full speed; `on almost|runs` takes the word that comes first
+                if words.startswith("takes "):                      # `al takes axe on drop`: from that word on, and in the phases after this one
+                    if who not in units or words[6:] != "axe":
+                        raise Mistake(f"a unit of soldiers can take an axe: {line!r}")
+                    takes[who] = ["axe", cue.strip()]
+                    continue
                 if words == "falls" and f"_{who}" in heroes:        # `theodoric falls`: a main character is thrown down, and is not there afterwards
                     down.append(f"_{who}")
                     continue
@@ -265,7 +271,7 @@ def build(name, text):
                         routs[k] = "rout"
             arrows = [([a[k][:2], b[k][:2]], .05, .65, tuple(int(color(k)[i:i + 2], 16) for i in (1, 3, 5))) for k in a if a[k][4] and b[k][4] and abs(a[k][0] - b[k][0]) + abs(a[k][1] - b[k][1]) > 150]
             phases[p], state = (a, b, arrows, []), b
-            scenes[p] = dict(mood=next((h for h in hints if h in MOODS), "day"), **({"exit": routs} if routs else {}), **({"on": waits} if waits else {}), **({"down": down} if down else {}), **({"lost": sorted(lost | set(down))} if lost or down else {}))
+            scenes[p] = dict(mood=next((h for h in hints if h in MOODS), "day"), **({"exit": routs} if routs else {}), **({"on": waits} if waits else {}), **({"down": down} if down else {}), **({"takes": takes} if takes else {}), **({"lost": sorted(lost | set(down))} if lost or down else {}))
             last = p
         else:
             head[key] = f"{head[key]}\n{rest}" if key in head else rest
@@ -356,7 +362,7 @@ def build(name, text):
             raise Mistake(f"{{*WORDS}} show a wall or stakes from near, and none stand in {vis_[-1]!r}: {text_[:60]!r}")
     for p in order:
         told = " ".join(t for v, t in [*segments, *(whole or []), *(s for *_, story_ in own.values() for s in story_)] if v == ("battle", p))
-        for cue in (w for words in scenes[p].get("on", {}).values() for w in words.split("|")):
+        for cue in (w for words in [*scenes[p].get("on", {}).values(), *(c for _, c in scenes[p].get("takes", {}).values() if c)] for w in words.split("|")):
             if not re.search(rf"\b{re.escape(cue)}\b", told, re.I):
                 raise Mistake(f"phase {p!r} waits for the word {cue!r}, and nobody says it there")
     empty = [n for n, (*_, story_) in own.items() if not story_]
@@ -379,6 +385,7 @@ def build(name, text):
     thumb = next((i for i, (v, _) in enumerate(segments) if v == ("battle", moment)), None)
     if thumb is None:
         raise Mistake(f"thumb scene {moment!r} is not a battle scene of the story")
+    ep.MOVING = {f"{name}_{n.strip()}" for n in head.get("moving", "").split(",") if n.strip()}        # Shorts whose camera never stands still
     ep.POSTERS = [_poster(line, heroes, segments) for line in head.get("poster", "").splitlines()]
     return ep, cast, looks, shorts, (thumb, float(sec))
 

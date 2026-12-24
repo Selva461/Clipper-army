@@ -121,21 +121,25 @@ export class Battle {
       this.lookN[name] = (this.lookN[name] || 0) + sol.length;
       if (std) this.lookN[name + '+std'] = (this.lookN[name + '+std'] || 0) + 8;
     }
+    for (const key of new Set(Object.values(P).flatMap(p => Object.keys(p.takes || {})))) { const u = this.units.find(v => v.key === key); if (u) { u.axe = u.name + '+axe'; this.lookN[u.axe] = (this.lookN[u.axe] || 0) + u.sol.length; } }
     for (const [n, k] of Object.entries(job.looks)) if (k.portrait) this.lookN[n] = 1;
     this.crowds = {};
-    for (const [name, n] of Object.entries(this.lookN)) { const [base, s] = name.split('+'), look = job.looks[base]; this.crowds[name] = new Crowd(this.group, s ? { ...look, weapon: 'standard', shield: null } : look, n * 2 + 64, this.w.shared); }
+    for (const [name, n] of Object.entries(this.lookN)) { const [base, s] = name.split('+'), look = job.looks[base]; this.crowds[name] = new Crowd(this.group, s ? { ...look, weapon: s === 'axe' ? 'axe' : 'standard', shield: null } : look, n * 2 + 64, this.w.shared); }
   }
   // a gold ring on the ground around each main character, as in a game, so the eye finds them in any crowd
   buildRings() {
     this.rings = this.units.filter(u => u.leader).map(u => { const m = new THREE.Mesh(new THREE.RingGeometry(.86, 1, 48).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: new THREE.Color(2.2, 1.5, .42), side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -40 })); m.visible = false; this.group.add(m); return { u, m }; });
   }
-  setPhase(name) { this.on = {}; this.downs = {}; this.ph = this.job.phases[name]; this.phName = name; this.bodies = this.collectBodies(name); this.buildArrows(); }
+  // has this unit thrown away its bows and taken axes by now?
+  axed(u) { return this.arms?.[u.key] <= this.w.shared.uTime.value - (this.seg?.clock || 0); }
+  setPhase(name) { for (const c of Object.values(this.crowds || {})) c.pose?.set(0, 0, 0, 0); this.on = {}; this.downs = {}; this.arms = {}; this.ph = this.job.phases[name]; this.phName = name; this.bodies = this.collectBodies(name); this.buildArrows(); }
   // how far along its move a unit is. `on runs` in a battle file: it waits for that word, and then goes at full speed
   pace(unit, p) { const g = this.on?.[unit.key]; return g ? clamp((p * g.dur - g.t) / g.L) / 1.4 : p; }
   // the second at which the voice says one of these words
   moment(seg, words) { const r = new RegExp(`\\b(${words})\\b`, 'i'); for (const [a, b, text] of seg.cues || []) { const m = text.match(r); if (m) return a + (b - a) * m.index / text.length; } return null; }
   timing(seg) {
-    this.on = {}; this.downs = {}; if (seg.hero) return;
+    this.on = {}; this.downs = {}; this.arms = {}; for (const [key, [, word]] of Object.entries(this.ph.takes || {})) this.arms[key] = word && !seg.hero ? this.moment(seg, word) ?? seg.dur * .3 : -1e9;
+    if (seg.hero) return;
     for (const [key, word] of Object.entries(this.ph.on || {})) { const u = this.units.find(v => v.key === key), a = this.ph.a[key], b = this.ph.b[key]; if (!u || !a) continue;
       const go = Math.hypot(b[0] - a[0], b[1] - a[1]) * S, t = Math.min(this.moment(seg, word) ?? seg.dur * .3, seg.dur - 4.2), fast = go * 1.5 / (u.kind === 'foot' ? 4.5 : 12), left = Math.max(2.5, seg.dur + 1.5 - t), L = clamp(Math.min(fast * 1.6, left), Math.min(Math.max(fast, 2.5), left), left);     // still on the move when the picture changes
       this.on[key] = { t, L, dur: seg.dur, away: (b[1] - a[1]) * (u.side ? 1 : -1) > 40 }; }
@@ -206,7 +210,7 @@ export class Battle {
     this.engaged = eng; const cx = cam.position.x, cy = cam.position.y, cz = cam.position.z, fov = cam.fov / 35, act = [0, 0, 0, 0], ps = [0, 0, 0, 0], vr = [0, 0, 1, 0], dir = cam.getWorldDirection(new THREE.Vector3());
     const near2 = this.hero ? 0 : 5; const levelFor = (x, z, big) => { const dx = x - cx, dz = z - cz, d = Math.hypot(dx, cy, dz) * fov / big; if ((dx * dir.x + dz * dir.z - cy * dir.y) < -12) return 2; return d < this.q.near ? 0 : d < this.q.mid ? 1 : 2; };
     for (const A of live) {
-      const u = A.u, crowd = this.crowds[u.name], std = this.crowds[u.name + '+std'], big = { foot: 1, horse: 1.5, elephant: 2.6, chariot: 1.8 }[u.kind], home = u.side ? Math.PI : 0;
+      const u = A.u, crowd = this.crowds[u.axe && this.axed(u) ? u.axe : u.name], std = this.crowds[u.name + '+std'], big = { foot: 1, horse: 1.5, elephant: 2.6, chariot: 1.8 }[u.kind], home = u.side ? Math.PI : 0;
       let base = home; if (A.foe && A.gap < 60) { const dx = A.foe.R.x - A.R.x, dz = A.foe.R.z - A.R.z; base = Math.abs(dz) > Math.abs(dx) * .5 || A.gap > 20 ? (dz > 0 ? 0 : Math.PI) : Math.atan2(dx, dz); }
       for (const s of u.sol) {
         if (this.toys && !u.leader && (u.kind === 'foot' || u.kind === 'horse') && (s.row % 3 || s.col % 3)) continue;     // on a cover: few men, each big enough to see
@@ -228,10 +232,13 @@ export class Battle {
         const front = base === 0 ? u.rows - 1 : 0, bearer = u.std && s.row === front && s.col % 14 === 7 && !o.fall; (bearer ? std : crowd).put(levelFor(x, z, big), ps, act, vr);
       }
     }
-    const up = this.hero ? null : this.spirit(this.seg, t - this.seg.clock); for (const { u } of live) if (!u.leader) this.crowds[u.name].cheer.value = up && (up.side === undefined || up.side === u.side) ? up.k : 0;
+    const up = this.hero ? null : this.spirit(this.seg, t - this.seg.clock); for (const { u } of live) if (!u.leader) for (const n of [u.name, u.axe]) if (n) this.crowds[n].cheer.value = up && (up.side === undefined || up.side === u.side) ? up.k : 0;
     if (!this.hero) for (const { u } of live) if (u.leader) { const c = this.crowds[u.name], s = t - this.seg.clock, fallen = s > this.downs?.[u.key], q = stars.find(v => v.u === u), beat = Math.pow(Math.max(0, Math.sin(s * 1.25 + u.key.length)), 3), loud = up || eng.some(A => A.u.side === u.side) ? 1 : 0; // he turns, points and calls out to his men
       c.pose.set(fallen ? this.shots?.find(v => v.key === u.key && v.t0 <= this.downs[u.key] && v.t1 > this.downs[u.key])?.dirn * (u.side ? -1 : 1) || 1 : 0, fallen || !q ? 0 : beat * (.35 + 1.1 * loud), fallen ? 0 : Math.pow(Math.max(0, Math.sin(s * .8 + 2)), 5) * .8, .3 * beat); c.feel.set(loud ? 0 : -.4, 0, fallen ? 0 : 1); }
-    if (this.hero) { const h = this.hero, c = this.crowds[h.hero + ' portrait']; c.pose.set(...this.act(t - h.clock)); c.feel.set(...this.feeling(t - h.clock), 1); c.put(0, [h.x, this.height(h.x, h.z), h.z, h.dir + .12 * Math.sin(t * .5)], [0, 0, 0, 0], [.52, .5, 1.12, 0]); }
+    if (this.hero) { const h = this.hero, c = this.crowds[h.hero + ' portrait'], blow = h.blow === null ? 9 : t - h.clock - h.blow, hurt = blow > 0 && blow < 1.6 ? Math.pow(1 - blow / 1.6, 2) * smooth(blow / .08) : 0; c.pose.set(...this.act(t - h.clock)); c.feel.set(...this.feeling(t - h.clock), 1); c.put(0, [h.x, this.height(h.x, h.z), h.z - h.f * .22 * hurt, h.dir + .12 * Math.sin(t * .5) - .5 * hurt], [0, 0, 0, 0], [.52, .5, 1.12, 0]);
+      if (hurt) { c.pose.w = -2.2 * hurt; c.feel.set(-.75, 1.2, 1); }
+      if (blow > -2.6 && blow < 2.2) { const foe = this.units.find(u => u.side !== (h.f > 0 ? 0 : 1) && u.kind === 'foot' && !u.leader), away = smooth((blow - .7) / 1.4) * 2.4 + smooth((-blow - .5) / 1.8) * 3, X = h.x - h.f * (1.3 + away), Z = h.z + h.f * .3, lift = smooth((blow + 1.3) / .7) * (1 - smooth((blow + .14) / .16));     // somebody steps up, strikes, and goes back
+        if (foe) { const q = this.crowds[foe.name]; q.pose.y = 3.8 * lift - .9 * smooth((blow + .1) / .1) * (1 - smooth((blow - .3) / .5)); q.put(0, [X, this.height(X, Z), Z, Math.atan2(h.x - X, h.z - Z)], [away * 4, Math.min(1, away * .8), 0, 0], [.31, .5, 1.08, 0]); } } }
     for (const { u, m } of this.rings) { const q = !this.hero && stars.find(v => v.u === u); m.visible = !!q && !(t - this.seg.clock > this.downs?.[u.key]); if (!m.visible) continue; const k = (this.wideNow ? 5.2 : { foot: 1.15, chariot: 3.6, elephant: 3.0 }[u.kind] || 2.0) * (1 + .04 * Math.sin(t * 3)); m.position.set(q.x, this.height(q.x, q.z) + (this.wideNow ? .5 : .09), q.z); m.scale.setScalar(k); }
     for (const b of this.bodies) { ps[0] = b.x; ps[1] = this.height(b.x, b.z); ps[2] = b.z; ps[3] = b.h; act[0] = b.s.r * 6; act[1] = 0; act[2] = 0; act[3] = 1; vr[0] = b.s.r; vr[1] = b.s.r2; vr[2] = 1; vr[3] = 0; this.crowds[b.unit.name].put(Math.max(1, levelFor(b.x, b.z, 1)), ps, act, vr); }
     for (const c of Object.values(this.crowds)) c.end();
@@ -341,7 +348,7 @@ export class Battle {
     const side = this.job.phases[seg.phase] && seg.hero && Object.entries(this.job.units).find(([k, n]) => n === seg.hero)?.[0], south = side ? this.job.sides[side] : seg.side ?? 0, f = south ? -1 : 1;
     const own = foot => this.units.filter(u => u.side === south && (!foot || u.kind === 'foot') && !u.leader).map(u => this.rect(u, this.ph, 1)).filter(r => r && r.al > .1), mine = own(true).length ? own(true) : own(false).length ? own(false) : [{ z: f * -20, h: 0 }], z = f > 0 ? Math.max(...mine.map(r => r.z + r.h / 2)) : Math.min(...mine.map(r => r.z - r.h / 2));
     const dry = [26, 18, 11, 6].find(d => !this.wade(z + f * d)) ?? 6;     // nobody is introduced standing in a river
-    this.hero = { ...seg, x: 3, z: z + f * dry, dir: f > 0 ? 0 : Math.PI, f };
+    this.hero = { ...seg, x: 3, z: z + f * dry, dir: f > 0 ? 0 : Math.PI, f, blow: this.moment(seg, 'hits so hard') };     // `blow`: when the voice says that he is struck
   }
   // the pictures of an introduction or a quote: a new one with every sentence or two, each unlike the one before
   portraitPlan(cues, dur) {
@@ -367,7 +374,7 @@ export class Battle {
   portrait(t, dur) {
     const h = this.hero, cam = this.w.camera, tall = this.w.h > this.w.w, g = this.height(h.x, h.z), shots = h.shots ??= this.portraitPlan(h.cues || [], dur), s = shots.find(q => t < q.t1) || shots[shots.length - 1], e = smooth((t - s.t0) / (s.t1 - s.t0));
     // how far away, how high the camera stands, what height it looks at, how far round to the side
-    const [d0, d1, up, at, side] = { medium: [4.6, 3.9, 1.62, 1.66, .34], close: [2.75, 2.4, 1.88, 1.86, .3], low: [4.1, 3.5, .62, 1.72, .62], wide: [8.2, 6.6, 2.5, 1.5, .5], poster: [2.6, 2.6, 1.7, 1.86, .34] }[s.type], d = lerp(d0, d1, e) * (tall ? 1 : .9), a = s.dirn * (side - .2 * e), X = h.x + Math.sin(a) * d, Z = h.z + h.f * Math.cos(a) * d, aim = tall ? 0 : -h.f * .23 * d;
+    const [d0, d1, up, at, side] = { medium: [4.6, 3.9, 1.62, 1.66, .34], close: [2.75, 2.4, 1.88, 1.86, .3], low: [4.1, 3.5, .62, 1.72, .62], wide: [8.2, 6.6, 2.5, 1.5, .5], poster: [2.6, 2.6, 1.7, 1.86, .34] }[s.type], d = lerp(d0, d1, e) * (tall ? 1 : .9), a = s.dirn * (side - .2 * e + (h.glide ? (s.t0 + s.t1 - 2 * t) * .19 : 0)), X = h.x + Math.sin(a) * d, Z = h.z + h.f * Math.cos(a) * d, aim = tall ? 0 : -h.f * .23 * d;
     cam.position.set(X, Math.max(g, this.height(X, Z)) + up, Z); cam.fov = tall ? 40 : 34; cam.near = .3; cam.far = 9000; cam.lookAt(h.x + aim * Math.cos(a), g + at, h.z - aim * h.f * Math.sin(a)); cam.updateProjectionMatrix(); cam.updateMatrixWorld();
     this.w.focus = d; this.w.aperture = s.type === 'wide' ? .03 : .05; const F = this.w.fill; F.color.setRGB(1, .93, .84); F.intensity = 2.0; F.position.set(X, g + 5, Z); F.target.position.set(h.x, g + 1.5, h.z); F.target.updateMatrixWorld(); this.w.shadowAround(h.x, 0, h.z - h.f * 14, 40);
     return { shot: { type: 'hero-card', t0: 0, t1: dur, key: null }, k: e, wide: 0 };
@@ -388,6 +395,15 @@ export class Battle {
     const [x, z] = at(pool[best], p); return this.focus = { ...R, x, z, w: 6, h: 5 };
   }
   live0(p) { const live = this.units.map(u => ({ u, R: this.rect(u, this.ph, p) })).filter(e => e.R && e.R.al > .12 && !e.u.leader); for (const A of live) { A.gap = 1e9; for (const B of live) if (B.u.side !== A.u.side) { const g = Math.hypot(Math.max(0, Math.abs(A.R.x - B.R.x) - (A.R.w + B.R.w) / 2), Math.max(0, Math.abs(A.R.z - B.R.z) - (A.R.h + B.R.h) / 2)); if (g < A.gap) { A.gap = g; A.foe = B; } } } return live; }
+  // `moving:` Shorts: the camera never stands still. It travels along the line of men, circles main characters, and sweeps over the field
+  glide(P, T, s, t, unit) {
+    const L = s.t1 - s.t0, g = t - s.t0 - L / 2, D = s.dirn, turn = (a, near = 1) => { const x = P[0] - T[0], z = P[2] - T[2], c = Math.cos(a), n = Math.sin(a); P[0] = T[0] + (c * x + n * z) * near; P[2] = T[2] + (c * z - n * x) * near; P[1] = T[1] + (P[1] - T[1]) * near; };
+    if (s.type === 'tactic') { turn(D * g * .3, Math.max(.6, 1 - .13 * g)); const w = D * g * 11; P[0] += w; T[0] += w; }
+    else if (s.type === 'star') turn(D * g * .42);
+    // along the line of men; slowly where big animals stand in the way
+    else if (s.type === 'front' || s.type === 'hero' || s.type === 'over' || s.type === 'near') { const w = D * g * (s.type === 'hero' ? 1.6 : unit.kind !== 'foot' ? 8 : this.live?.some(A => A.u.side === unit.side && A.u.kind !== 'foot' && !A.u.leader && Math.abs(A.R.z - T[2]) < 22 && Math.abs(A.R.x - T[0]) < A.R.w / 2 + 12) ? 1 : 5); P[0] += w; T[0] += w; }
+    else turn(D * g * .3, 1 - .08 * g);
+  }
   shoot(t, dur) { // place the camera; returns { shot, k, wide } so labels and arrows know when to show
     if (this.hero) { this.wideNow = false; this.closeUp = null; return this.portrait(t, dur); }
     const s = this.shots.find(q => t < q.t1) || this.shots[this.shots.length - 1], k = clamp((t - s.t0) / (s.t1 - s.t0)), e = smooth(k), p = t / dur, cam = this.w.camera, unit = this.units.find(u => u.key === s.key), R = this.focusOn(s, unit, t, dur), tall = this.w.h > this.w.w, big = unit.kind === 'elephant' ? 1.9 : unit.kind === 'foot' ? 1 : 1.35;
@@ -412,6 +428,7 @@ export class Battle {
     else { const x = R.x + D * (.25 * Math.min(R.w, 90) + Math.min(R.w * .3, 9) * (1 - 2 * e)); set(x, (7.5 + 2.5 * e) * Math.sqrt(big), frontZ + fz * (20 - 3 * e) * Math.sqrt(big), x - D * 9, .8, R.z); fov = 34; ap = .05; foc = 21 * Math.sqrt(big); }
     if (tall && s.type !== 'tactic') fov *= unit.kind === 'elephant' && s.type !== 'chase' ? 1.08 : s.type === 'chase' || s.type === 'over' || s.type === 'aerial' ? 1 : 1.2;
     const n = (a, b) => (Math.sin(t * a + b) + .5 * Math.sin(t * a * 2.3 + b * 2)) * sh; P[0] += n(1.7, 1) * .035; P[1] += n(2.3, 2) * .03 * big; T[0] += n(1.9, 4) * .035; T[1] += n(2.9, 5) * .03;
+    if (this.seg.glide) this.glide(P, T, s, t, unit);
     P[1] = Math.max(P[1], this.height(P[0], P[2]) + .45); cam.position.set(...P); cam.fov = fov; cam.up.set(0, 1, 0); cam.lookAt(...T); cam.near = s.type === 'tactic' ? 4 : .3; cam.far = 9000; cam.updateProjectionMatrix(); cam.updateMatrixWorld();
     { const f = this.w.fill, m = this.w.mood; f.color.setRGB(...m.hor); f.intensity = 1.5; f.position.set(P[0], P[1] + 4, P[2]); f.target.position.set(T[0], T[1], T[2]); f.target.updateMatrixWorld(); }
     const d = foc ?? 10; this.w.focus = d; this.w.aperture = ap * .5 * (this.q.dofK ?? 1); const rad = s.type === 'tactic' ? d * .62 : clamp(d * 3.2, 26, 90); const g = cam.getWorldDirection(new THREE.Vector3()), kf = s.type === 'tactic' ? d : rad * .72; this.w.shadowAround(P[0] + g.x * kf, 0, P[2] + g.z * kf, rad);

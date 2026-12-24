@@ -164,7 +164,7 @@ export class Props {
   fly(t) { // archers shoot over the heads of whoever stands in front, at any enemy they can reach
     if (!this.arrows) return; let n = 0; const o = this.o, b = this.b, big = b.wideNow ? 3.2 : 1;
     if (!b.hero) for (const A of b.live) {
-      if (A.u.look.weapon !== 'bow' || A.R.al < .1 || !A.foe || A.gap > 78 || A.gap < 1) continue; const R = A.R, B = A.foe.R;
+      if (A.u.look.weapon !== 'bow' || A.u.axe && b.axed(A.u) || A.R.al < .1 || !A.foe || A.gap > 78 || A.gap < 1) continue; const R = A.R, B = A.foe.R;
       for (let j = 0; j < 210 && n < 900; j++) {
         const per = 2.7 + .7 * hash(j, 61), T = t + hash(j, 62) * per, c = Math.floor(T / per), a = (T % per) / 1.9; if (a > 1) continue;
         const x0 = R.x + (hash(j, c, 63) - .5) * R.w, z0 = R.z + (hash(j, c, 64) - .5) * R.h, x1 = clamp(x0, B.x - B.w / 2, B.x + B.w / 2) + (hash(j, c, 65) - .5) * 9, z1 = B.z + (hash(j, c, 66) - .5) * B.h, D = Math.hypot(x1 - x0, z1 - z0); if (D > 110) continue;

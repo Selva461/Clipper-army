@@ -248,6 +248,10 @@ function human(b, k, l, { dy = 0, mounted = false, z0 = 0 } = {}) {
     b.add(box(0.075, 0.62, 0.018), '#d9dde0', AR, { at: o(hx - (star ? .13 : 0), hyW + 0.36 - (star ? .03 : 0), hz + 0.02), rot: [0.15, 0, star ? .4 : 0], ...steel });     // a hero's sword leans out, clear of the face
     if (mid) { b.add(box(0.12, 0.025, 0.04), '#b98a3a', AR, { at: o(hx, hyW + 0.06, hz), metal: 0.9, rough: 0.3 }); b.add(sph(0.026, 1), '#b98a3a', AR, { at: o(hx, hyW - 0.09, hz), metal: 0.9, rough: 0.3 }); }
   }
+  if (k.weapon === 'axe') {     // a woodcutter's axe with a broad blade, seen from any side
+    b.add(cyl(.026, .03, .95, l === 0 ? 1 : 2), wood, AR, { at: o(hx, hyW + .3, hz + .03), rot: [.15, 0, 0] });
+    b.add(box(.035, .2, .24), '#d9dde0', AR, { at: o(hx, hyW + .68, hz + .19), ...steel }); b.add(box(.05, .1, .12), '#8d9094', AR, { at: o(hx, hyW + .68, hz + .05), ...steel });
+  }
   if (k.weapon === 'standard') {        // standard bearer: tall pole with a cloth flag
     b.add(cyl(0.024, 0.026, 3.7, 1), wood, AR, { at: o(hx, 1.95, hz) });
     b.add(box(1.0, 0.05, 0.05), '#c9a04a', AR, { at: o(hx, 3.45, hz), ...steel });

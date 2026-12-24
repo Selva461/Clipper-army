@@ -45,14 +45,14 @@ phase horses day: hl meets al 200x46; hr meets ar 200x46; hl+hr falls 55
 phase back haze: hl back 260; hr back 260; hl+hr falls 25; k1 forward 40
 phase mud haze: hl+hr gone; k1 forward 95 720x90
 phase crush haze: k1 meets men 420x110; k1 falls 55; k2 forward 130 700x64
-phase axes haze: al left-of k1 170x90; ar right-of k1 170x90; k1 falls 25; k2 falls 60
+phase axes haze: al takes axe on drop; ar takes axe on drop; al left-of k1 170x90; ar right-of k1 170x90; k1 falls 25; k2 falls 60
 phase line3 dusk: k1 gone; k2 back 120; k2 falls 25; k3 forward 40
 phase after dusk: k2 gone; k3 flees; al home; ar home
 
 # Opening | They should have lost | They Were Sick and Starving, and They Still Won | How does a sick and hungry army beat the best knights in Europe?
 [battle arrows]
 {THEY SHOULD LOSE} The army in red is sick. It is hungry. It has walked four hundred kilometres in the rain. In front of it, in blue, stand the knights of France, the best fighters in Europe.
-{TWO HOURS LATER} A few hours from now, one of these armies will be destroyed. And it is not the red one.
+{TWO HOURS LATER} A few hours from now, one of these armies will be destroyed. Which one would you bet on?
 [battle mud]
 {THE REAL WINNER} People will say it was the king. People will say it was the arrows. But the first thing that beat the knights of France was a field, full of mud.
 
