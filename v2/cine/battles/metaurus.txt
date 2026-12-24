@@ -1,6 +1,6 @@
 // Nero stood on the Roman right, marched behind his own line and struck the other end (Livy 27.48), so he goes from right to left on screen.
 // Mago still landed in Italy later, so the story never says that this was Hannibal's last help.
-// Facts: Polybius, Histories 11.1-3; Livy, Ab Urbe Condita 27.43-49 (checked 24 Dec 2026). No ships or siege machines.
+// Facts: Polybius, Histories 11.1-3; Livy, Ab Urbe Condita 27.43-49 (checked against the text 24 Dec 2026). The trumpets were heard by Hasdrubal's scouts (Livy 27.47). No ships or siege machines.
 title: How Two Trumpet Calls Doomed Hannibal's Brother
 opening: Trapped by the river
 about: Metaurus River, Italy, 207 BC. Hasdrubal marches to help Hannibal, until a secret Roman march traps him against a river.
@@ -43,7 +43,7 @@ If you bring help to Hannibal, how do you hide from Rome? Hasdrubal is marching 
 [hero nero river]
 {A SECRET MARCH} So he faces one Roman army. He thinks the other Roman general is far south. But Roman general Nero makes a secret forced march north.
 [battle march]
-{TWO TRUMPETS} He leaves most men behind to fool Hannibal. Then Nero joins the northern camp. At dawn, Hasdrubal hears two Roman trumpets instead of one. Two generals are here.
+{TWO TRUMPETS} He leaves most men behind to fool Hannibal. Then Nero joins the northern camp. Hasdrubal's scouts hear two Roman trumpets instead of one. Two generals are here.
 [battle clash]
 {BACK TO THE RIVER} So Hasdrubal tries to slip away at night. But his guides run off. Trapped by the river, he has to fight. His men hold the front.
 [battle flank]

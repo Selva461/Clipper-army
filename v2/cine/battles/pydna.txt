@@ -1,9 +1,11 @@
 // Facts: Polybius, Histories 29.17; Livy, Ab Urbe Condita 44.40-41; Plutarch, Life of Aemilius Paullus 18-22.
-// Lucius Aemilius Paullus is called Aemilius here, because Cannae has his father Paullus. The unlucky soldier is explicitly marked as made up (story device).
+// Spears of 14 cubits, about six metres, and five rows of points in front of every man: Polybius 18.29. Aemilius's fear, "never seen a sight more fearful": Plutarch 19.2.
+// The gaps, and the order to split up and go into them: Plutarch 20.
+// Lucius Aemilius Paullus is called Aemilius here, because Cannae has his father Paullus. "Our soldier" is explicitly marked as made up (story device).
 title: How Rough Ground Broke an Unbeatable Wall of Spears
 opening: Inside the wall of spears
 about: Pydna, Greece, 168 BC. A Roman army faces a wall of six-metre Macedonian spears, until uneven ground opens gaps in the line.
-source: Polybius, Histories, book 29 (29.17); Livy, History of Rome, book 44 (44.40-41); Plutarch, Life of Aemilius Paullus (18-22)
+source: Polybius, Histories, book 29 (29.17); Livy, History of Rome, book 44 (44.40-41); Plutarch, Life of Aemilius Paullus (18-22); spear length: Polybius, book 18 (18.29)
 tags: #history #rome #pydna #macedon #battle
 thumb: SIX-METRE / SPEARS / ONE GAP
 thumb scene: stand 3
@@ -15,19 +17,20 @@ north: Macedon | purple
 south: Romans | red
 place: Pydna, 22.62, 40.37
 
-unit: mac_m | north | pikeman | Macedonian spear wall | middle row 1 540x80 | spear wall, long sticks, blocks
+unit: mac_m | north | pikeman | Macedonian spear wall | middle row 1 540x80 | spear wall, spear points, long sticks, blocks
 unit: mac_l | north | pikeman | | left row 1 260x80
 unit: mac_r | north | pikeman | | right row 1 260x80
-unit: ro_m | south | legionary | Roman soldiers | middle row 1 440x55 | romans, roman soldier, unlucky soldier
-unit: ro_l | south | light | | left row 1 200x45
-unit: ro_r | south | rider | | right row 1 180x45
-hero: Aemilius | ro_m | Roman general, the red army | helmet=monte helmetColor=#ffd05a crest=side plume=#ffffff armorColor=#ffd05a cape=#d92b2b beard=#7a6a58 coat=#efe9de mane=#ffffff
+unit: ro_m | south | legionary | Roman soldiers | middle row 1 440x55 | romans
+unit: ro_l | south | legionary | | left row 1 200x55
+unit: ro_r | south | legionary | | right row 1 200x55
+hero: Aemilius | ro_r | Roman general, the red army | helmet=monte helmetColor=#ffd05a crest=side plume=#ffffff armorColor=#ffd05a cape=#d92b2b beard=#7a6a58 coat=#efe9de mane=#ffffff
+hero: Our soldier | ro_m | Made up, but the battle is real | helmet=monte helmetColor=#b9bec6 crest=side plume=#2f9e44 armor=mail armorColor=#8f979f cape=#7a4a22 beard=#c46a2a hair=#c46a2a | on foot
 hero: Perseus | mac_m | King of Macedon, the purple army | helmet=thracian helmetColor=#b57edc crest=wings armor=scale armorColor=#8a4dff cape=#4a1a7a beard=#2a1a10 hair=#2a1a10 coat=#2a2422 mane=#0f0c0b
 
 phase stand day: mac_m+mac_l+mac_r back 30; ro_m+ro_l+ro_r back 30
-phase push haze: mac_m+mac_l+mac_r forward 90; ro_m+ro_l+ro_r back 80
-phase rocks haze: mac_m becomes 420x95; mac_l left 40; mac_r right 40
-phase gaps day: ro_m forward 120; ro_l forward 120; mac_m falls 45
+phase push haze: mac_m+mac_l+mac_r forward 40; ro_m meets mac_m; ro_m falls 85
+phase rocks haze: ro_m+ro_l+ro_r back 70; mac_m becomes 300x95; mac_m forward 40; mac_l left 130; mac_r right 130
+phase gaps day: ro_m meets mac_m; ro_l left-of mac_m 130x80; ro_r right-of mac_m 130x80; mac_m falls 45
 phase win dusk: mac_m flees; mac_l flees; mac_r flees
 
 # Opening
@@ -36,16 +39,14 @@ A wall of six-metre spears is marching at the Romans. And their swords are tiny.
 
 ## Short: spears | The unlucky soldier | How Rough Ground Broke an Unbeatable Wall of Spears
 [battle stand]
-How do you beat a wall of six-metre spears, with a tiny sword? Ask our unlucky Roman soldier.
-{HE IS MADE UP} He is made up, but the battle is real.
+How do you beat a wall of six-metre spears with a short sword? Ask our soldier, the unluckiest man in the Roman army. {HE IS MADE UP} He is made up, but the battle is real.
 [battle push]
-{CANNOT REACH} He runs forward to swing his short sword. He cannot even get close. Ten sharp points are in his face, like a giant steel hedge.
+{CANNOT REACH} The Romans run in and swing. They cannot even get close. Rows of spear points, five deep, stick out at every man, like a giant steel hedge.
 [hero aemilius push]
-{PUSHED BACK} Even the Roman general, Aemilius, is terrified. The Romans are pushed back toward the rough hills.
+{THE GENERAL IS AFRAID} Even the Roman general, Aemilius, is afraid. He has never seen anything so frightening.
 [battle rocks]
-{THE GROUND IS UNEVEN} Then our unlucky soldier stumbles on the rough ground.
-{GAPS OPEN UP} The giant spear wall cannot march straight over uneven ground. Gaps open up between the blocks, and Aemilius sees them.
+{STEP BY STEP, BACK} So our soldier steps back, and the spear wall follows. {^GAPS OPEN UP} But the ground is rough. The wall bends, and gaps open up.
 [battle gaps]
-{GET INSIDE THE SPEARS} He shouts: split up and run into the holes!
+{INTO THE GAPS} Aemilius sees them. He shouts: split up, and run into the gaps! Our soldier slips past the points.
 [battle win]
-Our soldier slips past the points. Up close, a long spear is useless. And the wall falls apart.
+{TOO LONG TO TURN} Up close, a six-metre spear is useless. The wall falls apart. Our soldier is not so unlucky, after all.

@@ -1,5 +1,5 @@
-// Facts: Ammianus Marcellinus, Res Gestae 31.12-13 (checked 24 Dec 2026). No ships or siege machines.
-// The unlucky soldier is explicitly marked as made up (story device).
+// Facts: Ammianus Marcellinus, Res Gestae 31.12-13 (checked against the text 24 Dec 2026). "Eight miles" is only one reading; the text says they arrived at the eighth hour, so the story says hours. No ships or siege machines.
+// The fires were lit to add to the heat. Valens's body was never found (31.13.12-17). "Our man" is explicitly marked as made up (story device).
 title: How Hungry Soldiers Walked Into a Gothic Trap
 opening: Smoke and wagons
 about: Adrianople, Thrace, 378 AD. Emperor Valens marches his hungry, thirsty Roman soldiers into battle against Goths circled behind wagons.
@@ -21,32 +21,33 @@ unit: go_m | north | tribesman | Goths at the wagons | middle row 1 460x70 | got
 unit: go_l | north | tribesman | | left row 1 220x55
 unit: go_r | north | tribesman | | right row 1 220x55
 unit: go_c | north | noble_rider | Returning Gothic riders | left row 2 280x60 | gothic riders, riders
-unit: ro_m | south | footman | Roman soldiers | middle row 1 460x65 | romans, unlucky soldier, our soldier
-unit: ro_l | south | rider | | left row 1 180x50 | roman horses
+unit: ro_m | south | footman | Roman soldiers | middle row 1 460x65 | romans
+unit: ro_l | south | rider | Roman horses | left row 1 180x50 | roman horses
 unit: ro_r | south | rider | | right row 1 180x50
-hero: Valens | ro_m | Roman emperor, the red army | helmet=conic helmetColor=#f0b429 crest=lion armor=plate armorColor=#e3b84e cape=#5e1a6e beard=#3a2416 coat=#efe9de mane=#ffffff
+hero: Our man | ro_m | Made up, but the battle is real | helmet=conic helmetColor=#9aa1a8 crest=side plume=#35b6c9 armor=mail armorColor=#7c848c cape=#c9a26a beard=#1f1a17 hair=#1f1a17 | on foot
+hero: Valens | ro_r | Roman emperor, the red army | helmet=conic helmetColor=#f0b429 crest=lion armor=plate armorColor=#e3b84e cape=#5e1a6e beard=#3a2416 coat=#efe9de mane=#ffffff
 hero: Fritigern | go_m | Leader of the Goths, the green army | helmet=thracian helmetColor=#7f95a8 crest=wings armor=mail armorColor=#5c5f66 cape=#4e6b2c beard=#8a5a2b hair=#8a5a2b coat=#2a2422 mane=#0f0c0b
 
 phase heat day: go_m+go_l+go_r back 60; ro_m+ro_l+ro_r back 60; go_c gone
 phase march day: ro_m+ro_l+ro_r forward 60; go_c gone
 phase fire haze: ro_m+ro_l+ro_r forward 40; ro_m falls 85; go_c gone
 phase ambush haze: go_c enters; go_c meets ro_l; ro_l flees; go_m meets ro_m; ro_m becomes 320x90
-phase win dusk: valens falls; ro_m falls 35; ro_m flees; ro_r flees
+phase win dusk: ro_m falls 35; ro_m flees; ro_r flees
 
 # Opening
 [battle heat]
 The Roman soldiers are hungry and thirsty. And a ring of wagons stands in their way.
 
-## Short: wagons | The unlucky soldier | How Hungry Soldiers Walked Into a Gothic Trap
+## Short: wagons | Hungry, hot and late | How Hungry Soldiers Walked Into a Gothic Trap
 [battle heat]
-Can a tired army survive a fight in burning heat? This unlucky soldier is made up. He shows Adrianople in three seventy eight.
+Can a tired army win a fight in burning heat? Ask our man in the front row. {HE IS MADE UP} He is made up, but the battle is real. Adrianople, in the year three seventy eight.
 [battle march]
-{EIGHT MILES, NO FOOD} Emperor Valens marches him eight miles in the August sun. No food. No water. Ahead sits a ring of Gothic wagons. Their riders are away.
+{NO FOOD, HOT SUN} Emperor Valens marches him for hours in the August sun. Our man is hungry, and his throat is dry. {A RING OF WAGONS} Ahead sits a ring of Gothic wagons. Their riders are away.
 [hero fritigern march]
-{STALLING FOR TIME} Gothic leader Fritigern sends peace talks to stall for time. Meanwhile, Goths light grass fires. Smoke chokes our thirsty soldier.
+{STALLING FOR TIME} The Gothic leader, Fritigern, sends men to talk about peace. He only wants time. And his Goths light fires, to make it even hotter.
 [battle fire]
-{BEFORE TALKS END} Romans attack before talks end. They push up to the wagons.
+{BEFORE THE TALKS END} Some Romans attack before the talks end.
 [battle ambush]
-{LIKE LIGHTNING} Suddenly, Gothic riders return like lightning. They smash the Roman horses. Our soldier is packed so tight he cannot lift his sword.
+{LIKE LIGHTNING} Suddenly, the Gothic riders are back, like lightning. They smash the Roman horses. Our man is packed so tight, he cannot lift his sword.
 [battle win]
-{THE LINE BREAKS} The Roman line breaks. And Emperor Valens falls. So, can a tired army survive? Not this one.
+{THE LINE BREAKS} The Roman line breaks. And Emperor Valens is gone. Nobody ever finds his body. So feed your army first.
