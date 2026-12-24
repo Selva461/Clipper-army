@@ -45,7 +45,7 @@ that names the wrong line if there is a mistake.
   far-right, then `row 1` (nearest the enemy) and a size such as `420x60`. Left and right are as seen on screen.
 - **Main characters:** `hero: Name | unit he leads | card line | look`. Give every one a different helmet or crown, crest, armour, cape and horse:
   `helmet=monte|thracian|conic crest=side|wings|lion crown=laurel|band|feathers|tiara armor=plate|scale cape=#.. coat=#.. beard=#.. curls=yes eyepatch=yes fur=#..`.
-  A test fails if two people look alike. `| on foot` after the look takes his horse away and gives him a shield. `mount=elephant` puts him on an elephant. `same` as the look gives somebody from an older film (Hannibal, Scipio, Alexander) his own look back.
+  A test fails if two people look alike. `| on foot` after the look takes his horse away and gives him a shield. `mount=elephant` puts him on an elephant. `queen=yes weapon=no` with `| on foot` gives a woman long hair and a long gown in `armorColor`, and nothing in her hands. `same` as the look gives somebody from an older film (Hannibal, Scipio, Alexander) his own look back.
 - **Things on the field** (positions run 0-1920 across and 0-1080 down; row 1 stands at 360 and 700): `forest: 10-400 60-1040`,
   `wall: 160-1760 665`, `stakes: 440-760 575 north`, `tent: 960 880`, `stream: 450-630` (a river from left to right, between those two lines; whoever crosses it sinks in to the chest), `fire: 420-1500 470`, `wagons: 700-1220 60-330` (a closed ring).
   `lake: 880` makes everything south of that line water. `ridge: 400 660 8` puts the north army on a hill: top edge, foot, height in metres. Add ` in phase, phase` to show one only then.
