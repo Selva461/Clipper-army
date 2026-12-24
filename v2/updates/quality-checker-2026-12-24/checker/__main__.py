@@ -45,12 +45,13 @@ def main() -> int:
     ap.add_argument("what", nargs="*")
     for name in ("ask", "rule", "where", "video", "fix"):
         ap.add_argument(f"--{name}", default="all" if name == "where" else "")
+    ap.add_argument("--words", action="store_true", help="the question is about what the voice says")
     a = ap.parse_args()
     if a.command == "report":
         print(report())
     elif a.command == "learn":
         all_ = lessons.load()
-        new = lessons.add(all_, " ".join(a.what), ask=a.ask, rule=a.rule, where=a.where, video=a.video, fix=a.fix)
+        new = lessons.add(all_, " ".join(a.what), ask=a.ask, rule=a.rule, where=a.where, video=a.video, fix=a.fix, words=a.words)
         lessons.save(all_)
         print(f"on the list: {new['id']}")
     elif a.command == "check":

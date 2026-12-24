@@ -344,6 +344,6 @@ def test_gemini_requests_have_the_right_shape(tmp_path):
     g.path, g.seconds, g.api, g.file = tmp_path, 30, Api(), {"uri": "u", "name": "n"}
     assert [f["at"] for f in g.faults(lessons.to_ask(lessons.load(), "emperors"))["faults"]] == [2.0]
     assert "Is any person's head" in sent[0]["contents"][0]["parts"][1]["text"]
-    assert g.confirm([{"at": 1, "claim": "a"}, {"at": 29.5, "claim": "b"}]) == [True, False]
+    assert g.confirm([{"at": 1, "claim": "a", "words": False}, {"at": 29.5, "claim": "b", "words": True}]) == [True, False]
     clips = [p["videoMetadata"] for p in sent[1]["contents"][0]["parts"] if "videoMetadata" in p]
-    assert clips == [{"fps": 12, "startOffset": "0.00s", "endOffset": "4.00s"}, {"fps": 12, "startOffset": "26.00s", "endOffset": "30.00s"}]
+    assert clips == [{"fps": 12, "startOffset": "0.00s", "endOffset": "4.00s"}, {"fps": 4, "startOffset": "18.00s", "endOffset": "30.00s"}]

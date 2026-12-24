@@ -15,6 +15,8 @@ from pathlib import Path
 RATE = Path(__file__).resolve().parents[1] / "cine" / "rate.py"
 AROUND = 2.0                                      # seconds before and after a fault in the second look
 CLOSE = 12                                        # pictures a second in the second look
+AROUND_WORDS, CLOSE_WORDS = 6.0, 4                # is the voice about something else than the picture: whole sentences, fewer pictures
+WORDS = {"story", "narration", "pictures match words"}    # areas that need the longer look
 EYES = ("gemini-3.7-flash", "gemini-3.6-flash", "gemini-3.5-flash", "gemini-3-flash-preview")   # steps 2 and 3, first one that answers.
 #   The free plan gives each model 20 questions a day, so the scoring model of rate.py is kept for scores only
 CLIPS = 8                                         # second looks in one call (Gemini takes at most 10 videos)
@@ -123,13 +125,14 @@ class Gemini:
         return got
 
     def confirm(self, claims: list[dict]) -> list[bool]:
-        """claims: [{at, claim}]. True where a close look at that moment agrees."""
+        """claims: [{at, claim, words}]. True where a close look at that moment agrees; words: it is about what is said."""
         out = []
         for k in range(0, len(claims), CLIPS):
             some, parts = claims[k:k + CLIPS], [{"text": CONFIRM}]
             for n, c in enumerate(some, 1):
-                a = min(max(0.0, c["at"] - AROUND), max(0.0, self.seconds - 2 * AROUND))
-                parts += [{"text": f"Clip {n}:"}, self._video(CLOSE, a, min(self.seconds, a + 2 * AROUND)), {"text": f"Claim {n}: {c['claim']}"}]
+                reach, fps = (AROUND_WORDS, CLOSE_WORDS) if c["words"] else (AROUND, CLOSE)
+                a = min(max(0.0, c["at"] - reach), max(0.0, self.seconds - 2 * reach))
+                parts += [{"text": f"Clip {n}:"}, self._video(fps, a, min(self.seconds, a + 2 * reach)), {"text": f"Claim {n}: {c['claim']}"}]
             said = {c["clip"]: c["true"] for c in self._ask(parts, CONFIRM_SHAPE)["clips"]}
             out += [said.get(n) == "yes" for n in range(1, len(some) + 1)]
         return out

@@ -18,7 +18,7 @@ from typing import Callable
 from . import lessons as past, rules, words
 from .measure import measure
 from .rules import Finding
-from .watch import Busy, Gemini
+from .watch import WORDS, Busy, Gemini
 
 BAR_FILE = Path(__file__).resolve().parent / "bar.json"
 CLOSE_CALL = 0.5          # a score this near the bar is asked a second time; the middle of both counts
@@ -91,7 +91,7 @@ def seen(g: Gemini, asked: list[dict], all_: list[dict], video: str, where: str)
     out = [Finding(a["id"], True, known[a["id"]]["what"], known=True) for a in yes if a["id"] in WHOLE_VIDEO and not got["answered"].strip()]
     near = [a for a in yes if a["id"] not in WHOLE_VIDEO and a["at"] >= 0]
     serious = [f for f in got["faults"] if f["severity"] >= 3]
-    claims = [{"at": a["at"], "claim": f"The answer to this question is yes: {known[a['id']]['ask']}"} for a in near] + [{"at": f["at"], "claim": f["what"]} for f in serious]
+    claims = [{"at": a["at"], "claim": f"The answer to this question is yes: {known[a['id']]['ask']}", "words": known[a["id"]].get("words", False)} for a in near] + [{"at": f["at"], "claim": f["what"], "words": f["area"] in WORDS} for f in serious]
     agreed = g.confirm(claims) if claims else []
     for a, ok in zip(near, agreed):
         out.append(Finding(a["id"], ok, known[a["id"]]["what"] + ("" if ok else " (not seen on a second look)"), round(a["at"], 1), known=ok))
@@ -101,7 +101,7 @@ def seen(g: Gemini, asked: list[dict], all_: list[dict], video: str, where: str)
             continue                                                      # the same moment is already reported as a past mistake
         out.append(Finding("new: " + f["area"], ok, f["what"] + ("" if ok else " (not seen on a second look)"), round(f["at"], 1)))
         if ok:
-            past.add(all_, f["what"], ask=f["question"], where=where, video=video, state="watching")
+            past.add(all_, f["what"], ask=f["question"], where=where, video=video, state="watching", words=f["area"] in WORDS)
     out += [Finding(f["area"], False, f["what"], round(f["at"], 1)) for f in got["faults"] if f["severity"] < 3]
     return out
 

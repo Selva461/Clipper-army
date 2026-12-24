@@ -1,6 +1,6 @@
 """The list of past mistakes, lessons.json. Every mistake that was corrected once is looked for in every later video.
 
-A lesson is either measured (`rule` names a rule in rules.py that now catches it) or seen (`ask`, a yes/no question Gemini answers).
+words: true = it is about what the voice says, so the second look is longer. A lesson is either measured (`rule` names a rule in rules.py that now catches it) or seen (`ask`, a yes/no question Gemini answers).
 state: "active" = proven real. "watching" = found by Gemini once and confirmed on a second look; it becomes active when a second
 video has it, or when a person confirms it. Nothing is ever removed automatically."""
 from __future__ import annotations
@@ -40,7 +40,8 @@ def caught(all_: list[dict], id_: str, video: str) -> None:
             x["state"] = "active"
 
 
-def add(all_: list[dict], what: str, *, ask: str = "", rule: str = "", where: str = "all", video: str = "", state: str = "active", fix: str = "") -> dict:
+def add(all_: list[dict], what: str, *, ask: str = "", rule: str = "", where: str = "all", video: str = "", state: str = "active", fix: str = "",
+        words: bool = False) -> dict:
     """Write a new mistake down. The same question or rule twice is one lesson."""
     if bool(ask) == bool(rule):
         raise ValueError("a lesson needs either a yes/no question (ask) or the name of a measured rule (rule)")
@@ -52,6 +53,6 @@ def add(all_: list[dict], what: str, *, ask: str = "", rule: str = "", where: st
     while any(x["id"] == id_ for x in all_):
         id_, n = f"{base}-{n}", n + 1
     new = {"id": id_, "what": what, "where": where, "state": state, "since": date.today().isoformat(), "caught": 0, "videos": [video] if video else [], "fix": fix,
-           **({"ask": ask} if ask else {"rule": rule})}
+           **({"ask": ask} if ask else {"rule": rule}), **({"words": True} if words else {})}
     all_.append(new)
     return new
