@@ -1,0 +1,61 @@
+// Facts: Livy, History of Rome 9.2-9.6 (Gutenberg, Wikisource and Loeb translations, checked 24 Dec 2026): ten Samnite soldiers dressed as shepherds, all with the same story that a friendly town, Luceria, was nearly lost;
+// a long safe road and a short one through the Caudine Forks; the far end blocked with trees and huge stones, the way back closed too, men on the heights; the camp the Romans built anyway; the peace;
+// the army, unarmed and in tunics, sent under the yoke while the Samnites mocked them. 321 BC. The unlucky soldier is ours, and the voice says so.
+title: How a Few Fake Shepherds Trapped a Whole Roman Army
+opening: The short road
+about: The Caudine Forks, Italy, 321 BC. A Roman army believes a shepherd and takes the short road. The unlucky soldier in this story is made up. The trap was real.
+source: Livy, History of Rome, book 9 (9.2-9.6)
+tags: #history #rome #ancientrome #samnites #ancienthistory
+thumb: NEVER / TRUST A / SHEPHERD
+thumb scene: stuck 3
+long: no
+ground: green
+hills: 1.7
+ridge: 330 540 12
+forest: 60-560 40-190
+forest: 1340-1860 40-190
+wall: 700-1220 610 in blocked, back, stuck, digging, yoke
+tent: 560 960 in digging
+tent: 860 990 in digging
+tent: 1160 960 in digging
+fire: 900-1020 930 in digging
+
+north: The Samnites | orange
+south: The Romans | red
+place: Caudium, 14.60, 41.13
+
+unit: sa | north | spearman | The Samnites | middle row 1 460x70 | samnites, samnite
+unit: sb | north | tribesman | | left row 1 340x70
+unit: sc | north | spearman | | right row 1 340x70
+unit: ra | south | legionary | The Romans | middle row 1 240x130 | romans, roman army, whole army
+unit: rb | south | legionary | | mid-left row 2 230x110
+unit: rc | south | legionary | | mid-right row 2 230x110
+hero: Pontius | sa | He leads the Samnites | helmet=thracian helmetColor=#e8791c crest=wings armor=plate armorColor=#b5552a cape=#f2b84a beard=#1a100a hair=#1a100a coat=#3a2416 mane=#e8c890
+hero: The unlucky soldier | ra | We made him up. His army was real. | helmet=monte helmetColor=#6f8f9a armor=mail armorColor=#7a8a90 cape=#37e0d0 greaves=no beard=no hair=#d86a24 | on foot
+
+phase walk day: sa+sb+sc gone; ra+rb+rc back 200; ra+rb+rc forward 200
+phase blocked day: sa+sb+sc gone
+phase back haze: sa+sb+sc enters; ra+rb+rc back 120
+phase stuck haze: sa+sb+sc forward 30
+phase digging dusk: ra becomes 300x90
+phase yoke dawn: sa+sb+sc forward 60; ra+rb+rc back 60
+
+# Opening
+[battle stuck]
+A whole Roman army is stuck in a valley. And there is an enemy on every hill.
+
+## Short: shepherd | He trusted a shepherd | How a Few Fake Shepherds Trapped a Whole Roman Army
+[battle stuck]
+How did a whole army get stuck in here? They believed a shepherd.
+[hero the_unlucky_soldier walk]
+{THE UNLUCKY SOLDIER} We made up this unlucky soldier, but his army was real. A shepherd tells him, your friends are in trouble. Hurry!
+[battle walk]
+{TAKE THE SHORT ROAD} One road is long and safe. One is short, between the mountains. Guess which one Rome takes.
+[battle blocked]
+{*THE ROAD IS CLOSED} But the road is closed, with a wall of trees. So they turn around.
+[battle back]
+{^LOOK UP} But now the way back is closed, too. And on the hills stand the Samnites. The shepherd was one of them.
+[battle digging]
+{HE BUILDS A CAMP} So the unlucky soldier builds a camp. That is like locking your door, when the thief is already inside.
+[battle yoke]
+{THE WHOLE ARMY GIVES UP} In the end, they all give up. They must bend down, and walk under a low gate, while the Samnites laugh. It was a short road, and a very long walk.

@@ -223,7 +223,8 @@ def make_job(ep_name, quality="film", size=(1920, 1080), short=None, extra=None)
         for k, s in enumerate(scenes):
             s.update(words=words_of(s["cues"]), hook=hook if k == 0 else "", hookEnd=3.2, fadeIn=False, fadeOut=False, first=k == 0)
             t += s["dur"]
-        scenes[-1]["end"] = ["Emperors at War", "Full battle on the channel"]
+        whole = getattr(episode, "LONG", True) or getattr(episode, "BRIEF", None)
+        scenes[-1]["end"] = ["Emperors at War", "Full battle on the channel" if whole else "More battles on the channel"]
         scenes[-1]["dur"] = round((scenes[-1]["dur"] + 1.6) * FPS) / FPS
     return dict(w=size[0], h=size[1], fps=FPS, quality=quality, q=extra or {}, battle=battle_job(ep_name, episode.BATTLE), scenes=scenes,
                 tokens={n: casting.LOOKS[n] for n in atlas_layers.TOKENS.values()})

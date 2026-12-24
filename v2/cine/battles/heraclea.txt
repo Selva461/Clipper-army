@@ -1,0 +1,57 @@
+// Facts: Plutarch, Life of Pyrrhus 16-17 (Perrin translation, LacusCurtius, checked 24 Dec 2026): the splendid armour everybody saw, Oplax who killed the king's horse, cloak and armour given to Megacles,
+// Pyrrhus behind his own men, Dexous who killed Megacles and carried the helmet and cloak around, shouting that he had killed the king, joy on one side and fear on the other, the king riding along the line with his face bare,
+// the elephants, the Roman horses that ran away with their riders. Plutarch gives two very different counts of the fallen, so none is given here.
+title: This Man Is Not the King. He Is Only Wearing His Clothes.
+opening: The wrong king
+about: Heraclea, southern Italy, 280 BC. Everybody on the field wants to kill King Pyrrhus. So he gives his armour to a friend, and hides. It nearly costs him the battle.
+source: Plutarch, Life of Pyrrhus (16-17)
+tags: #history #pyrrhus #rome #ancienthistory #battle
+thumb: NOT / THE / KING
+thumb scene: swap 3
+long: no
+ground: dry
+hills: .6
+
+north: The army of Pyrrhus | green
+south: The Romans | red
+place: Heraclea, 16.70, 40.22
+
+unit: mg | north | rider | | middle row 1 150x44
+unit: pl | north | pikeman | The king's army | mid-left row 1 330x90 | his own men, his men, king's army
+unit: pr | north | pikeman | | mid-right row 1 330x90
+unit: pk | north | hoplite | | middle row 3 200x50
+unit: el | north | elephant | The king's elephants | far-right row 3 300x90 | elephants
+unit: ho | north | rider | | far-left row 2 220x60
+unit: ra | south | legionary | The Romans | middle row 1 420x80 | romans, roman
+unit: rb | south | legionary | | mid-left row 2 380x60
+unit: rc | south | legionary | | mid-right row 2 380x60
+unit: rh | south | rider | Roman riders | right row 1 260x60 | roman horses, a rider, roman riders, one rider
+hero: Pyrrhus | pk | He is the real king | crown=band gem=#2fd07a armor=linen armorColor=#c9b48c greaves=no cape=#6f5a3a hair=#9a3f1c beard=#9a3f1c coat=#b8845a mane=#f0e2c4
+hero: Megacles | mg | He is only a friend of the king | helmet=thracian helmetColor=#fff0a8 crest=wings plume=#ffffff armor=plate armorColor=#fff0a8 cape=#0fc46a coat=#f7f3ea mane=#ffffff
+
+phase swap day: mg forward 40
+phase hunt day: ra meets mg; rh left-of mg
+phase doubt haze: mg gone; ra+rb+rc forward 90; pl+pr back 70; pl+pr falls 80; rh home
+phase face haze: pk forward 190; pl+pr back 10
+phase elephants day: el left 560; el forward 200; pl+pr forward 60; rh right 40
+phase win day: el forward 90; ho behind ra; ra flees; rb flees; rc flees; rh flees
+
+# Opening
+[battle swap]
+Look at the man in the shiny armour. Everybody thinks that he is the king.
+
+## Short: swap | This is not the king | This Man Is Not the King. He Is Only Wearing His Clothes.
+[battle swap]
+Do you see the king? No. This is Megacles, in the king's armour.
+[hero pyrrhus swap]
+{THE REAL KING} The real king is Pyrrhus, and he hides behind his men. {TOO SHINY} Before, he wore the shiny armour. A rider went straight for him, and killed his horse.
+[battle hunt]
+{THE WRONG MAN} So he gave it to his friend. Now the Romans hunt the wrong man. And they get him. A rider holds up the king's helmet, and shouts that the king is dead.
+[battle doubt]
+{HIS OWN MEN BELIEVE IT} But his own men believe it, too. Like a team without its captain.
+[battle face]
+{NOW HE SHOWS HIS FACE} So now, Pyrrhus has to come out. He rides along his army with no helmet, so that they see his face.
+[battle elephants]
+{THEN COME THE ELEPHANTS} And then come his elephants. The Roman horses panic, and run.
+[battle win]
+{THE KING WINS} He wins. The armour almost got him killed. And giving it away almost lost him the battle.

@@ -393,6 +393,13 @@ def test_a_short_can_tell_its_own_story(name):
     assert json.dumps(render.make_job(name)) == before
 
 
+def test_a_short_promises_the_whole_battle_only_when_there_is_one():
+    def last_card(name):
+        return render.make_job(name, size=(1080, 1920), short=render.shorts_of(name, ep(name))[0]["name"])["scenes"][-1]["end"][1]
+    assert {last_card(n) for n in ("zama", "marathon", "alesia")} == {"Full battle on the channel"}
+    assert last_card("pelium") == "More battles on the channel"
+
+
 def test_a_battle_file_can_hold_one_more_short_of_its_own():
     text = (library.BATTLES / "marathon.txt").read_text(encoding="utf-8")
     phase = next(line.split()[1] for line in text.splitlines() if line.startswith("phase "))
