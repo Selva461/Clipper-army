@@ -34,7 +34,7 @@ phase win dusk: mac_m flees; mac_l flees; mac_r flees
 [battle stand]
 A wall of six-metre spears is marching at the Romans. And their swords are tiny.
 
-## Short: pydna_spears | The unlucky soldier | How Rough Ground Broke an Unbeatable Wall of Spears
+## Short: spears | The unlucky soldier | How Rough Ground Broke an Unbeatable Wall of Spears
 [battle stand]
 How do you beat a wall of six-metre spears, with a tiny sword? Ask our unlucky Roman soldier.
 {HE IS MADE UP} He is made up, but the battle is real.

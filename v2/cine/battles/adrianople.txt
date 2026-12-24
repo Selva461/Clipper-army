@@ -37,7 +37,7 @@ phase win dusk: valens falls; ro_m falls 35; ro_m flees; ro_r flees
 [battle heat]
 The Roman soldiers are hungry and thirsty. And a ring of wagons stands in their way.
 
-## Short: adrianople_wagons | The unlucky soldier | How Hungry Soldiers Walked Into a Gothic Trap
+## Short: wagons | The unlucky soldier | How Hungry Soldiers Walked Into a Gothic Trap
 [battle heat]
 Can a tired army survive a fight in burning heat? This unlucky soldier is made up. He shows Adrianople in three seventy eight.
 [battle march]

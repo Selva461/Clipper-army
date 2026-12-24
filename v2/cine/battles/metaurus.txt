@@ -37,7 +37,7 @@ phase win dusk: hasdrubal falls; ca_m falls 35; ca_m flees; ca_l flees; ca_r fle
 [battle river]
 Two Roman armies are closing in. Hasdrubal is trapped against a dark river.
 
-## Short: metaurus_chain | Two trumpets | How Two Trumpet Calls Doomed Hannibal's Brother
+## Short: chain | Two trumpets | How Two Trumpet Calls Doomed Hannibal's Brother
 [battle river]
 If you bring help to Hannibal, how do you hide from Rome? Hasdrubal is marching through Italy with fresh soldiers and elephants.
 [hero nero river]

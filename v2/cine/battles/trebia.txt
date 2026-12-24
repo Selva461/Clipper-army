@@ -37,7 +37,7 @@ phase win dusk: ro_m falls 40; ro_m flees
 [battle dawn]
 A tough Roman army marches out in the freezing cold. It wants a fight.
 
-## Short: trebia_chain | Freezing and hungry | How One Breakfast Destroyed a Roman Army
+## Short: chain | Freezing and hungry | How One Breakfast Destroyed a Roman Army
 [battle dawn]
 How can one breakfast beat a Roman army? If you are Hannibal, a tough Roman army is right across the river.
 {WAKE THEM UP EARLY} So at dawn, you send fast riders to wake them up. Before breakfast.

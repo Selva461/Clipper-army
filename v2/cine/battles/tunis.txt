@@ -33,7 +33,7 @@ phase trap dusk: ca_l behind ro_m; ca_r right-of ro_m; ro_m falls 40; ro_m flees
 [battle hills]
 Carthage is losing. Their army hides in the hills. A Spartan stranger tells them to march onto the flat plain.
 
-## Short: tunis_plain | Leave the hills | Why a Spartan Told Carthage to Leave the Hills
+## Short: plain | Leave the hills | Why a Spartan Told Carthage to Leave the Hills
 [battle hills]
 Why would an army leave the safe hills to fight on flat ground? Carthage is losing to Rome. Their generals keep hiding on high ground.
 [hero xanthippus hills]

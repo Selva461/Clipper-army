@@ -36,7 +36,7 @@ phase win dusk: cleombrotus falls; sp_r flees; sp_m flees; sp_l flees
 [battle stand]
 The most feared army in Greece is coming. And you have fewer men.
 
-## Short: leuctra_hammer | Fifty rows deep | Why Epaminondas Stacked His Army Fifty Men Deep
+## Short: hammer | Fifty rows deep | Why Epaminondas Stacked His Army Fifty Men Deep
 [battle stand]
 The most feared army in Greece is marching at you. So why stand fifty men deep? {FIFTY MEN DEEP} These are the Spartans, and you have fewer men.
 {ONE THIN LINE} Greek armies stand in one long, even wall. About twelve men deep.
