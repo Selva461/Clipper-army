@@ -117,8 +117,9 @@ def judge(folder: Path, channel: str = "", *, hear: Callable | None = None, gemi
     meta = json.loads(meta_f.read_text(encoding="utf-8")) if meta_f.exists() else {}
     name, all_ = f"{folder.parent.name}/{folder.name}", past.load(lessons_file)
     result = {"video": name, "title": meta.get("title", ""), "file": stamp(final), "at": time.strftime("%Y-%m-%d %H:%M"), "answer": "", "why": [], "score": None}
-    if old:                                                               # Gemini was busy last time: the free part is still right
-        m, found = old["measured"], [Finding(**f) for f in old["found"]]
+    looked, scores = False, []
+    if old:                                                               # Gemini was busy last time: what is done stays done
+        m, found, looked, scores = old["measured"], [Finding(**f) for f in old["found"]], old["looked"], old["scores"]
     else:
         m = measure(final)
         found = rules.picture(m) + rules.sounds(m) + listen(folder, m, hear)
@@ -131,19 +132,27 @@ def judge(folder: Path, channel: str = "", *, hear: Callable | None = None, gemi
         need = b["bar"] - (TEST_ROOM if meta.get("test") else 0)
         try:
             with gemini(final, m["seconds"]) as g:
-                scores = [g.rate()]
-                if abs(scores[0]["overall"] - need) <= CLOSE_CALL:
-                    scores.append(g.rate())
-                found += seen(g, past.to_ask(all_, channel), all_, name, channel.split("_")[0] or "all")
+                if not looked:
+                    found += seen(g, past.to_ask(all_, channel), all_, name, channel.split("_")[0] or "all")
+                    looked = True
+                if not count or not any(f.block for f in found):          # scores are scarce: none for a video that is stopped already
+                    if not scores:
+                        scores.append(g.rate())
+                    if len(scores) == 1 and abs(scores[0]["overall"] - need) <= CLOSE_CALL:
+                        scores.append(g.rate())
         except Busy as e:
-            return write(folder, {**result, "answer": "wait", "why": [f"Gemini could not answer yet: {e}"[:300]]})
-        parts = {k: statistics.median(s[k] for s in scores) for k, v in scores[0].items() if isinstance(v, (int, float))}
-        result |= {"score": parts["overall"], "parts": parts, "bar": need, "fixes": scores[0].get("fixes", [])}
-        if parts["overall"] < need:
-            found.append(Finding("score", True, f"score {parts['overall']:g} of 10, the bar is {need:g}. First fix: {(result['fixes'] or ['-'])[0]}"))
-        low = [f"{k.replace('_', ' ')} {v:g}" for k, v in parts.items() if v < PART_FLOOR]
-        if low:
-            found.append(Finding("weak_part", True, f"too weak: {', '.join(low)}"))
+            if count:
+                past.save(all_, lessons_file)
+            return write(folder, {**result, "found": [f.dict() for f in found], "looked": looked, "scores": scores,
+                                  "answer": "wait", "why": [f"Gemini could not answer yet: {e}"[:600]]})
+        if scores:
+            parts = {k: statistics.median(s[k] for s in scores) for k, v in scores[0].items() if isinstance(v, (int, float))}
+            result |= {"score": parts["overall"], "parts": parts, "bar": need, "fixes": scores[0].get("fixes", [])}
+            if parts["overall"] < need:
+                found.append(Finding("score", True, f"score {parts['overall']:g} of 10, the bar is {need:g}. First fix: {(result['fixes'] or ['-'])[0]}"))
+            low = [f"{k.replace('_', ' ')} {v:g}" for k, v in parts.items() if v < PART_FLOOR]
+            if low:
+                found.append(Finding("weak_part", True, f"too weak: {', '.join(low)}"))
     stops = [f for f in found if f.block]
     result |= {"answer": "fail" if stops else "pass", "found": [f.dict() for f in found],
                "why": [("KNOWN MISTAKE AGAIN: " if f.known else "") + f.text + (f" ({f.at:g} s)" if f.at is not None and f"{f.at:g}" not in f.text else "") for f in sorted(stops, key=lambda f: not f.known)]}

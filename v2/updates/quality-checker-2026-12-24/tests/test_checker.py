@@ -177,7 +177,7 @@ def fault(**over):
 def test_a_good_video_passes_and_is_not_checked_twice(desk):
     g = gemini()
     assert desk(g)["answer"] == "pass"
-    assert g.calls == ["rate", "faults"]
+    assert g.calls == ["faults", "rate"]
     assert desk(gemini(overall=[1.0]))["answer"] == "pass"                    # the kept answer, no new call
 
 
@@ -239,6 +239,43 @@ def test_when_gemini_is_busy_the_video_waits_and_the_measuring_is_kept(desk, mon
     assert desk(gemini())["answer"] == "pass"
 
 
+def test_when_only_the_score_is_missing_the_faults_are_not_asked_again(desk):
+    class NoScore(FakeGemini):
+        found = [fault(severity=2)]
+
+        def rate(self):
+            raise watch.Busy("429")
+    r = desk(NoScore)
+    assert r["answer"] == "wait" and r["looked"]
+    g = gemini()
+    r = desk(g)
+    assert g.calls == ["rate"] and r["answer"] == "pass" and "inside out" in r["found"][-1]["text"]
+
+
+def test_a_stopped_video_does_not_use_up_a_score(desk):
+    g = gemini(yes=["floating-head"])
+    assert desk(g)["answer"] == "fail" and "rate" not in g.calls
+
+
+def test_when_one_model_has_reached_its_limit_the_next_one_looks():
+    asked = []
+
+    class Api:
+        API = "http://x"
+
+        def call(self, method, url, data=None, headers=None, tries=5):
+            asked.append(url.split("/")[-1].split(":")[0])
+            if len(asked) < 3:
+                raise RuntimeError("Gemini answered 429")
+            return b'{"candidates": [{"content": {"parts": [{"text": "{\\"ok\\": 1}"}]}}]}', {}
+    g = object.__new__(watch.Gemini)
+    g.api = Api()
+    assert g._ask([], {}) == {"ok": 1} and asked == list(watch.EYES[:3])
+    Api.call = lambda *a, **k: (_ for _ in ()).throw(RuntimeError("Gemini answered 503"))
+    with pytest.raises(watch.Busy, match=watch.EYES[-1]):
+        g._ask([], {})
+
+
 def test_a_broken_file_never_reaches_gemini(desk):
     film(desk.folder / "final.mp4", size="720x1280")
     g = gemini(busy=True)
@@ -298,7 +335,7 @@ def test_gemini_requests_have_the_right_shape(tmp_path):
     class Api:
         API, MODEL = "http://x", "m"
 
-        def call(self, method, url, data=None, headers=None):
+        def call(self, method, url, data=None, headers=None, tries=5):
             sent.append(json.loads(data))
             said = {"clips": [{"clip": 1, "really": "", "true": "yes"}, {"clip": 2, "really": "", "true": "unsure"}]} if len(sent) == 2 else \
                 {"faults": [fault(), fault(at=99)], "lessons": [], "asked": "", "answered": ""}

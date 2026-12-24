@@ -1,10 +1,10 @@
 """Gemini watches the finished file (free key, nothing public). Three steps, each a new conversation:
 
-    1. rate     the unchanged question of cine/rate.py, so scores compare with every earlier rating
-    2. faults   every fault with its time, by area, and a yes/no answer for every past mistake
-    3. confirm  only if step 2 found something serious: the few seconds around it again, many pictures a second
+    faults   every fault with its time, by area, and a yes/no answer for every past mistake
+    confirm  only if that found something serious: the few seconds around it again, many pictures a second
+    rate     the unchanged question of cine/rate.py, so scores compare with every earlier rating
 
-Why step 3: video models are weak at judging motion and physics and sometimes report things that are not there (TRAVL 2025,
+Why confirm: video models are weak at judging motion and physics and sometimes report things that are not there (TRAVL 2025,
 Physion-Eval 2026). A fault stops a video only when a second look at the very moment agrees."""
 from __future__ import annotations
 
@@ -15,6 +15,8 @@ from pathlib import Path
 RATE = Path(__file__).resolve().parents[1] / "cine" / "rate.py"
 AROUND = 2.0                                      # seconds before and after a fault in the second look
 CLOSE = 12                                        # pictures a second in the second look
+EYES = ("gemini-3.7-flash", "gemini-3.6-flash", "gemini-3.5-flash", "gemini-3-flash-preview")   # steps 2 and 3, first one that answers.
+#   The free plan gives each model 20 questions a day, so the scoring model of rate.py is kept for scores only
 CLIPS = 8                                         # second looks in one call (Gemini takes at most 10 videos)
 
 AREAS = {
@@ -100,12 +102,15 @@ class Gemini:
 
     def _ask(self, parts: list[dict], shape: dict) -> dict:
         body = {"contents": [{"role": "user", "parts": parts}], "generationConfig": {"responseMimeType": "application/json", "responseSchema": shape, "temperature": 0}}
-        try:
-            answer = json.loads(self.api.call("POST", f"{self.api.API}/v1beta/models/{self.api.MODEL}:generateContent", json.dumps(body).encode(),
-                                              {"Content-Type": "application/json"})[0])
-            return json.loads("".join(p.get("text", "") for p in answer["candidates"][0]["content"]["parts"] if not p.get("thought")))
-        except (RuntimeError, OSError, KeyError, IndexError, ValueError) as e:
-            raise Busy(f"{type(e).__name__}: {str(e)[:400]}") from e
+        why = []
+        for model in EYES:
+            try:
+                answer = json.loads(self.api.call("POST", f"{self.api.API}/v1beta/models/{model}:generateContent", json.dumps(body).encode(),
+                                                  {"Content-Type": "application/json"}, tries=1)[0])
+                return json.loads("".join(p.get("text", "") for p in answer["candidates"][0]["content"]["parts"] if not p.get("thought")))
+            except (RuntimeError, OSError, KeyError, IndexError, ValueError) as e:
+                why.append(f"{model} {type(e).__name__}: {' '.join(str(e).split())[:120]}")
+        raise Busy("; ".join(why))
 
     def _video(self, fps: float, start: float | None = None, end: float | None = None) -> dict:
         cut = {} if start is None else {"startOffset": f"{start:.2f}s", "endOffset": f"{end:.2f}s"}

@@ -59,5 +59,9 @@ Limits were set while looking at these few videos, so they fit them by design. T
 ## 6. Not proven yet
 
 - That a higher score means more views. After about 30 checked videos with 72 hour numbers, compare the two and drop checks that tell nothing.
-- How often Gemini is wrong on our videos, and how many videos its free limit allows a day.
+- How often Gemini is wrong on our videos.
+- How many videos a day fit the free limit. Seen on the laptop: `gemini-3.7-flash` stops at 20 questions a day, and Google counts
+  per project and per model, with the day ending at midnight Pacific (https://ai.google.dev/gemini-api/docs/rate-limits). So the
+  scoring model is used only for scores, only for videos nothing else has stopped, and the fault hunt goes to the first of four
+  other models that answers.
 - The bar of 7: our best rated video has 8.0 and 7.5, old-look Shorts got 3-4 in the Gemini app (another question), so many of those may be held.

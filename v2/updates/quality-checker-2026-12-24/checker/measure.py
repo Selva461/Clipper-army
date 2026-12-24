@@ -14,6 +14,7 @@ import numpy as np
 SMALL = 128                    # the long side of the small picture
 BLACK = 0.004                  # average relative luminance of a black picture
 FLASH_STEP, FLASH_DARK, FLASH_AREA = 0.10, 0.80, 0.25    # WCAG 2.2 "general flash": change >= 10%, darker side < 80%, over 25% of the picture
+REPEAT = 0.2                   # a repeated frame: this small a part of the change around it. Encoding alone leaves 0.15 (ffmpeg 9)
 CUT_MIN, CUT_RATIO = 12.0, 3.0  # a cut: this much change in one frame, and this many times the change around it
 QUARTER = 0.25                 # seconds between samples for `motion`, the measure used for the rivals' videos on 24 Dec
 
@@ -134,7 +135,7 @@ def stutters(pic: dict, cut: list[int]) -> list[int]:
     """Frames that repeat the one before while the picture around them is moving. Frames beside a cut are left out."""
     d, base = pic["change"], around(pic["change"], 4)
     near = {i + k for i in cut for k in range(-4, 5)}
-    return [i for i in range(1, len(d) - 1) if i not in near and base[i] >= 1.0 and d[i] < 0.1 * base[i]]
+    return [i for i in range(1, len(d) - 1) if i not in near and base[i] >= 1.0 and d[i] < REPEAT * base[i]]
 
 
 def sound(path: Path, seconds: float) -> dict:
