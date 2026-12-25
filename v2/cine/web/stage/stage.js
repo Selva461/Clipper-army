@@ -15,6 +15,13 @@ export const glide = k => .6 * k + .4 * smooth(k);                         // a 
 const OUT_S = .24, IN_S = .46;                                       // a whip: this long out of the old picture, this long into the new one
 const STRIDE = { foot: .78, horse: 1.35, chariot: 1.35, elephant: 1.5 };
 
+// a man thrown backwards, u seconds ago: he drops like a stone, rolls `turns` times (a quarter more or less, so that he ends on his back) and slows down by himself.
+// For man(): fall, fight, and how many metres he has gone
+export function tumble(u, turns = 2.25) {
+  const drop = .36, v = .5 / drop, T = 2 * (turns - .25) / v, q = T ? clamp((u - drop) / T) : 0, n = u < drop ? .25 * (Math.max(0, u) / drop) ** 2 : .25 + (turns - .25) * (1 - (1 - q) ** 2);
+  return { fall: u > 0 ? 3 + n : 0, fight: turns > .3 ? smooth((n - .1) / .25) * (1 - smooth((n - turns + .4) / .36)) : 0, gone: .8 * Math.sin(Math.min(n, .25) * TAU) + 2.7 * Math.max(0, n - .25), hit: u - drop };
+}
+
 // a smooth way through keys [k, ...numbers]
 export function keys(list, k) {
   if (k <= list[0][0]) return list[0].slice(1);
@@ -42,8 +49,8 @@ export class Stage {
     for (const o of this.group.children) if (o.isInstancedMesh) { for (let i = 0; i < o.count; i++) { o.getMatrixAt(i, m); if (bare(m.elements[12], m.elements[14])) o.setMatrixAt(i, none); } o.instanceMatrix.needsUpdate = true; }
   }
   // ---------------------------------------------------------------- things
-  many(geo, color, n, { rough = 1, metal = 0, vary = .3, shadow = true } = {}) {
-    const m = new THREE.InstancedMesh(geo, new THREE.MeshStandardMaterial({ color, roughness: rough, metalness: metal, envMapIntensity: .7, flatShading: true }), n), c = new THREE.Color();
+  many(geo, color, n, { rough = 1, metal = 0, vary = .3, shadow = true, flat = true } = {}) {
+    const m = new THREE.InstancedMesh(geo, new THREE.MeshStandardMaterial({ color, roughness: rough, metalness: metal, envMapIntensity: .7, flatShading: flat }), n), c = new THREE.Color();
     for (let i = 0; i < n; i++) m.setColorAt(i, c.setScalar(1 - vary / 2 + vary * hash(i, 91)));
     m.castShadow = shadow; m.receiveShadow = true; m.frustumCulled = false; m.count = 0; this.group.add(m); return m;
   }
@@ -53,13 +60,14 @@ export class Stage {
     return { meshes, begin() { this.n = 0; }, place(x, y, z, ry = 0, s = 1, rx = 0, rz = 0, sy = s) { o.position.set(x, y, z); o.rotation.set(rx, ry, rz, 'YXZ'); o.scale.set(s, sy, s); o.updateMatrix(); for (const m of meshes) m.setMatrixAt(this.n, o.matrix); this.n++; }, end() { for (const m of meshes) { m.count = this.n; m.visible = this.n > 0; m.instanceMatrix.needsUpdate = true; } } };
   }
   // ---------------------------------------------------------------- people
-  crowd(name, look, n) { this.crowds[name] = new Crowd(this.group, look, n + 8, this.w.shared); this.crowds[name].kind = look.mount || 'foot'; return this.crowds[name]; }
+  crowd(name, look, n) { this.crowds[name] = new Crowd(this.group, look, n + 8, this.w.shared, look.mount ? undefined : [0, 1, 2, 3]); this.crowds[name].kind = look.mount || 'foot'; return this.crowds[name]; }
   // one figure: x, z, h (where he looks), dist (how far he has walked), speed (metres a second), fight 0-1, fall 0-1, up (above the ground), size, low (weapon down), r (who he is)
   man(name, m) {
-    const c = this.crowds[name], cam = this.w.camera.position, y = this.height(m.x, m.z) + (m.up || 0), dx = m.x - cam.x, dy = y - cam.y, dz = m.z - cam.z, size = (m.size || 1) * (1 + .8 * this.high), foot = c.kind === 'foot';
+    const c = this.crowds[name], cam = this.w.camera.position, dx = m.x - cam.x, dz = m.z - cam.z, e = this.eye, side = Math.abs(dx * e.x + dz * e.z), deep = Math.abs(dx * this.dir.x + dz * this.dir.z) + Math.abs(cam.y * this.dir.y) + 40; if (side > deep * e.w + 7) return;     // out of the picture: most of a great army, most of the time
+    const y = this.height(m.x, m.z) + (m.up || 0), dy = y - cam.y, size = (m.size || 1) * (1 + .8 * this.high), foot = c.kind === 'foot';
     const dir = this.dir, along = dx * dir.x + dy * dir.y + dz * dir.z, d = Math.hypot(dx, dy, dz); if (along < -14) return; if (d < (foot ? 1.7 : 2.4) * size && !m.keep) return;     // nobody fills the picture with the back of his head
     const v = m.speed || 0, run = foot ? clamp((v - 2.4) / 2.6) : clamp((v - 4) / 6), far = d * this.fovK / size / (foot ? 1 : 1.5), r = m.r ?? .5;
-    c.put(far < this.q.near ? 0 : far < this.q.mid ? 1 : 2, [m.x, y, m.z, m.h || 0], [(m.dist || 0) / STRIDE[c.kind] * Math.PI * (1 - .35 * run) + r * 6.3, clamp((v - .15) / .6) * (1 + .6 * run), m.fight || 0, m.fall || 0], [r, m.r2 ?? hash(r * 9999, 3), size * (m.same ? 1 : .92 + .16 * hash(r * 9999, 5)), m.low || 0]);
+    c.put(far < this.q.near ? 0 : far < this.q.mid ? 1 : foot && far > this.q.mid * 2.3 ? 3 : 2, [m.x, y, m.z, m.h || 0], [(m.dist || 0) / STRIDE[c.kind] * Math.PI * (1 - .35 * run) + r * 6.3, clamp((v - .15) / .6) * (1 + .6 * run), m.fight || 0, m.fall || 0], [r, m.r2 ?? hash(r * 9999, 3), size * (m.same ? 1 : .92 + .16 * hash(r * 9999, 5)), m.low || 0]);
   }
   // ---------------------------------------------------------------- air
   puff(x, y, z, size, alpha, age, r) { const i = this.dustI; if (i >= this.dustN || alpha <= .004) return; this.dustI++; this.dP.array.set([x, y, z, size], i * 4); this.dQ.array.set([alpha, r, age, this.height(x, z)], i * 4); }
@@ -110,14 +118,14 @@ export class Stage {
     const P = f.from.slice(), T = f.to.slice(); P[0] += n(9.7, 1) * .05; P[1] += n(12.3, 2) * .05; T[0] += n(8.9, 4) * .04; T[1] += n(11.9, 5) * .04; P[1] = Math.max(P[1], H(P[0], P[2]) + .35);
     cam.position.set(...P); cam.fov = f.fov; cam.up.set(f.roll, 1, 0).normalize(); cam.lookAt(...T); const d = Math.hypot(P[0] - T[0], P[1] - T[1], P[2] - T[2]); cam.near = d > 90 ? 2 : .2; cam.far = 9000; cam.updateProjectionMatrix(); cam.updateMatrixWorld();
     this.high = smooth((P[1] - 45) / 70); w.shared.uTac.value = this.high;     // from high above the men are bigger and in the plain colour of their army, or nobody could tell them apart
-    this.dir = cam.getWorldDirection(new THREE.Vector3()); this.fovK = cam.fov / 35; w.focus = f.focus; w.aperture = f.blur * .5; const rad = f.light, kf = Math.min(d, rad * .8);
+    this.dir = cam.getWorldDirection(new THREE.Vector3()); { const x = new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 0); this.eye = { x: x.x, z: x.z, w: Math.tan(cam.fov * Math.PI / 360) * cam.aspect * 1.12 }; } this.fovK = cam.fov / 35; w.focus = f.focus; w.aperture = f.blur * .5; const rad = f.light, kf = Math.min(d, rad * .8);
     w.shadowAround(P[0] + this.dir.x * kf, H(T[0], T[2]) * .5, P[2] + this.dir.z * kf, rad);
     { const L = w.fill, m = w.mood; L.color.setRGB(...m.hor); L.intensity = 1.5; L.position.set(P[0], P[1] + 4, P[2]); L.target.position.set(...T); L.target.updateMatrixWorld(); }
     for (const c of Object.values(this.crowds)) { c.begin(); c.cheer.value = 0; c.pose.set(0, 0, 0, 0); c.feel.set(0, 0, 0); } this.dustI = this.shaftI = 0;
-    const tags = []; this.plan.reset(this); s.show(k, local, this, { seg, t, tags, len: s.t1 - s.t0 }); this.plan.finish(this, t);
-    for (const c of Object.values(this.crowds)) c.end(); this.dG.instanceCount = this.dustI; this.dP.needsUpdate = this.dQ.needsUpdate = true; this.shafts.count = this.shaftI; this.shafts.instanceMatrix.needsUpdate = true;
+    const tags = [], c = { seg, t, tags, len: s.t1 - s.t0 }; this.plan.reset(this); s.show(k, local, this, c); this.plan.finish(this, t);
+    for (const n of Object.values(this.crowds)) n.end(); this.dG.instanceCount = this.dustI; this.dP.needsUpdate = this.dQ.needsUpdate = true; this.shafts.count = this.shaftI; this.shafts.instanceMatrix.needsUpdate = true;
     this.grassU.uC.value.set(P[0] + this.dir.x * 34, P[2] + this.dir.z * 34);
-    return { shot: s, tags, local, len: s.t1 - s.t0 };
+    return { shot: s, tags, count: c.count, local, len: s.t1 - s.t0 };
   }
   // how far the picture moves in one frame: fast cameras need more exposures
   speed(seg, t, fps) { const c = this.w.camera.position; this.pose(seg, t); const a = c.clone(), d = this.dir.clone(); this.pose(seg, Math.min(seg.dur, t + .5 / fps)); return (a.distanceTo(c) / Math.max(4, this.w.focus) + (d.angleTo(this.dir) > .004 ? d.angleTo(this.dir) : 0)) * this.w.h / (2 * Math.tan(this.w.camera.fov * Math.PI / 360)); }

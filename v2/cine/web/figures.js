@@ -375,8 +375,18 @@ function plate(b, k, l, o, body) {
   b.add(new THREE.TorusGeometry(.2, .02, 5, 20), trim, body, { at: o(0, 1.03, 0), rot: [Math.PI / 2, 0, 0], scale: [1.04, .86, 1], ...g });
 }
 
+// the men at the horizon, a few pixels high: a coat, a head, legs that walk, and the colour of the shield. A tenth of the work of the plainest whole figure
+function farMan(b, k) {
+  const top = k.armor !== 'none' ? k.armorColor : k.tunic, sd = k.shield, s = sd?.shape === 'round' ? [.5, .5] : [.46, .9];
+  b.add(new THREE.CylinderGeometry(.19, .15, .42, 5, 1, true), top, B.BODY, { at: [0, 1.2, 0], tint: k.armor === 'none' ? 1 : 0 }).add(new THREE.CylinderGeometry(.16, .26, .36, 5, 1, true), k.tunic, B.BODY, { at: [0, .86, 0], tint: 1 });
+  b.add(new THREE.OctahedronGeometry(.15), k.skin, B.HEAD, { at: [0, 1.56, 0], tint: .5 }).add(new THREE.ConeGeometry(.17, .22, 5, 1, true), k.helmet ? k.helmetColor : k.hair || k.helmetColor, B.HEAD, { at: [0, 1.7, 0] });
+  for (const [x, th] of [[.1, B.THIGH_L], [-.1, B.THIGH_R]]) b.add(new THREE.CylinderGeometry(.09, .06, .8, 3, 1, true), k.legs === 'trousers' ? k.legColor : k.skin, th, { at: [x, .4, 0] });
+  if (sd) b.add(new THREE.BoxGeometry(s[0], s[1], .05), sd.color, B.BODY, { at: [.26, 1.05, .22], rot: [0, .4, 0] });
+  if (k.weapon === 'spear') b.add(new THREE.CylinderGeometry(.02, .02, 2.3, 3, 1, true), '#6b4a2a', B.BODY, { at: [-.3, 1.3, .1] });
+}
 export function figure(look, level) {
   const b = new Builder();
+  if (level === 3) { if (!look.mount) { farMan(b, look); return b.build(); } level = 2; }
   if (look.camel) camel(b, look, level);
   else if (look.mount === 'horse') { horse(b, look, level); human(b, look, level, { dy: 0.62, mounted: true, z0: -0.04 }); }
   else if (look.mount === 'elephant') { elephant(b, look, level); human(b, look, level, { dy: 2.0, mounted: true, z0: 0.72 }); }
@@ -395,7 +405,7 @@ export function figure(look, level) {
 }
 
 // ---------------------------------------------------------------- vertex animation
-// iPos: x, y, z, heading · iAct: gait phase, gait amount 0..1.6 (1 = march, above = run), fight 0..1, fall 0..1
+// iPos: x, y, z, heading · iAct: gait phase, gait amount 0..1.6 (1 = march, above = run), fight 0..1, fall 0..1. Fall 3 and more: head over heels downhill, 3 + turns; then z says how curled up he is, and `weapon lowered` how steep the ground is
 // iVar: random, colour shift, scale, weapon lowered 0..1
 // z0: how far behind the middle of the mount its rider sits; mz: how far its animals stand ahead of it (both as built in figure())
 const PIVOTS = {
@@ -421,7 +431,7 @@ bool is(float b){ return abs(aBone-b)<.5; }
 bool has(float o, float r){ float a=fract(r*13.37), b=fract(r*29.1), c=fract(r*51.7); return o<1.5 ? a<.30 : o<2.5 ? a>.30&&a<.46 : o<3.5 ? b<.6 : o<4.5 ? b>=.6 : o<5.5 ? c<.74 : a>.46&&a<.60; }
 bool f0(float f){ return f<=0.; }
 void animate(inout vec3 p, inout vec3 n){
-  float ph=iAct.x, w=min(iAct.y,1.), run=clamp(iAct.y-1.,0.,.6)/.6, ft=iAct.z, r=iVar.x, tt=uTime*(3.2+r*1.6)+r*40.;
+  float ph=iAct.x, w=min(iAct.y,1.), run=clamp(iAct.y-1.,0.,.6)/.6, ft=iAct.w>2.9?0.:iAct.z, r=iVar.x, tt=uTime*(3.2+r*1.6)+r*40.;
   float cheer = iAct.w>0. ? 0. : uCheer*(1.-ft)*pow(max(0., sin(uTime*(5.+r*1.5)+r*40.)), 2.);
   float breathe = sin(uTime*1.7+r*20.)*.006*(1.-w);
   bool handL = is(6.), pole = is(29.)||is(22.), handR = is(7.)||is(28.)||pole, armL = handL||is(26.), armR = handR||is(27.);
@@ -449,7 +459,7 @@ void animate(inout vec3 p, inout vec3 n){
   // arms and weapons
   bool man = aBone<8.5||armL||armR||is(22.)||head;
   if(man){
-    float low = iVar.w, el=1.13+uSh-1.4, ez=uZ0+.045;                       // low: spear levelled
+    float low = iAct.w>2.9?0.:iVar.w, el=1.13+uSh-1.4, ez=uZ0+.045;                       // low: spear levelled
     float idle = (1.-w)*(1.-ft)*pow(max(0.,sin(uTime*.55+r*47.)),10.);       // now and then somebody moves his shoulders and settles again
     float sw = sin(ph)*w*(1.-low);
     if(armR){
@@ -498,7 +508,16 @@ void animate(inout vec3 p, inout vec3 n){
   if(aMat.y>1.05 && !has((aMat.y-1.)*10., r)) p=vec3(0.,uNeck,0.);     // this man has no beard, or no plume
   // casualties: topple about the feet, then settle
   float f=iAct.w;
-  if(f>1.){ // a main character is thrown from the saddle: the animal rears, he slides off and hits the ground, and it stays beside him
+  if(f>2.9){ // thrown on his back, and over and over down the slope, curled up; in the end he lies there, loose
+    float th=(f-3.)*6.2832, k=iAct.z, down=smoothstep(0.,1.4,th), limp=(1.-k)*down, q=min(th,1.571); bool leg=is(2.)||is(3.)||is(4.)||is(5.), left=is(2.)||is(4.);
+    if(handL||handR) rx(p,n,1.13,.045,-1.1*k-.35*limp);
+    if(armL||armR){ float s=armR?-1.:1.; rx(p,n,uSh,0.,-1.1*k-(.5+.3*s)*limp+.5*k*sin(th+s*1.5)); rz(p,n,uSh,s*(.3*k+(1.+.3*s)*limp)); }
+    if(head) rx(p,n,uNeck,0.,.55*k-.15*limp);
+    if(!leg) rx(p,n,uSh-.5,0.,.75*k);
+    if(is(4.)||is(5.)) rx(p,n,uKnee,0.,1.8*k+(left?1.1:.2)*limp);
+    if(leg) rx(p,n,uHip,0.,-1.45*k-(left?.8:.1)*limp);
+    p.y-=.8; rx(p,n,0.,0.,-th); p.y+=.8*cos(q)+mix(.1,.4,k)*sin(q); rx(p,n,0.,0.,-iVar.w*down);
+  } else if(f>1.){ // a main character is thrown from the saddle: the animal rears, he slides off and hits the ground, and it stays beside him
     float e=f-1., up=sin(3.1416*clamp(e/.75,0.,1.)), g=clamp((e-.16)/.42,0.,1.), hit=e>.58 ? .07*abs(sin((e-.58)*15.))*(1.-smoothstep(.58,.95,e)) : 0.;
     if(uKind<.5) { rx(p,n,0.,0.,-g*g*1.5); p.y=max(p.y,.0)*mix(1.,.8,g)+hit+.07*g; }
     else if(!man){ if(is(11.)||is(12.)||is(15.)||is(16.)) rx(p,n,uHip,.45+uMz,-.9*up); if(uKind<1.5) rx(p,n,.1,-.6+uMz,-.5*up); }
@@ -571,12 +590,12 @@ export function crowdMaterial(kind, shared, tag, coats, envIntensity = 1, pose =
   return { mat, depth };
 }
 
-// One look drawn at three levels of detail. fill() takes the visible figures sorted into levels by the caller.
+// One look drawn at three levels of detail, or four (3: men at the horizon). fill() takes the visible figures sorted into levels by the caller.
 export class Crowd {
-  constructor(scene, look, max, shared) {
+  constructor(scene, look, max, shared, levels = [0, 1, 2]) {
     this.pose = new THREE.Vector4(); this.cheer = { value: 0 }; this.feel = new THREE.Vector3();
     const { mat, depth } = crowdMaterial(look.mount, shared, look.tag || look.tunic, look.mount === 'horse' && !look.oneCoat, 1, this.pose, this.cheer, this.feel);
-    this.levels = [0, 1, 2].map(l => {
+    this.levels = levels.map(l => {
       const g = figure(look, l), cap = l === 0 ? Math.min(max, 160) : max;
       for (const [name] of [['iPos'], ['iAct'], ['iVar']]) g.setAttribute(name, new THREE.InstancedBufferAttribute(new Float32Array(cap * 4), 4).setUsage(THREE.DynamicDrawUsage));
       g.instanceCount = 0;
@@ -591,5 +610,5 @@ export class Crowd {
     const i = L.n++ * 4, a = L.g.attributes;
     for (let k = 0; k < 4; k++) { a.iPos.array[i + k] = pos[k]; a.iAct.array[i + k] = act[k]; a.iVar.array[i + k] = vr[k]; }
   }
-  end() { for (const L of this.levels) { L.g.instanceCount = L.n; L.mesh.visible = L.n > 0; for (const n of ['iPos', 'iAct', 'iVar']) L.g.attributes[n].needsUpdate = true; } }
+  end() { for (const L of this.levels) { L.g.instanceCount = L.n; L.mesh.visible = L.n > 0; for (const n of ['iPos', 'iAct', 'iVar']) { const a = L.g.attributes[n]; a.clearUpdateRanges(); if (L.n) { a.addUpdateRange(0, L.n * 4); a.needsUpdate = true; } } } }     // only what is used goes to the graphics card
 }

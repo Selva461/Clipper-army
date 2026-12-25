@@ -232,7 +232,7 @@ def make_job(ep_name, quality="film", size=(1920, 1080), short=None, extra=None)
         scenes = [scenes[i] for i in idx]
         t = 0.0
         for k, s in enumerate(scenes):
-            s.update(words=words_of(s["cues"]), hook=hook if k == 0 else "", hookEnd=3.2, fadeIn=False, fadeOut=False, first=k == 0)
+            s.update(words=words_of(s["cues"]), hook=hook if k == 0 else "", hookEnd=2.5 if s["kind"] == "board" else 3.2, fadeIn=False, fadeOut=False, first=k == 0)
             t += s["dur"]
         for a, b in zip(scenes, scenes[1:]):
             if a["kind"] == b["kind"] == "board":                     # a planned set moves on from one scene into the next, so each knows its neighbour
@@ -370,7 +370,8 @@ def encoder(out, nvenc):
 # already drawn by the older one stay good. (new print, old print, the new things)
 # A change that alters how every man looks or where the camera stands, like the 23 Dec acting and phone cutting, gets no line here: its films are drawn again.
 BETTER = {"redraw"}       # no battle has this, so nothing finished is drawn again: 24 Dec, turning on a curve, a heavier gallop, men out of step
-SAME_PICTURE = [("98bb58aae570473bb8c65296700acfbf930c79ae", "c87b2ea879e18137193a25d9183f91cb8e35bba8", BETTER | {"queen"}),       # 24 Dec: planned sets (web/stage) and a finer ground for them; every other picture is unchanged
+SAME_PICTURE = [("d1ed76024b5234918e2b3f2954de9f4e863b87e1", "98bb58aae570473bb8c65296700acfbf930c79ae", BETTER | {"queen"}),       # 25 Dec: men who roll down a slope, and less blur in planned sets
+                ("98bb58aae570473bb8c65296700acfbf930c79ae", "c87b2ea879e18137193a25d9183f91cb8e35bba8", BETTER | {"queen"}),       # 24 Dec: planned sets (web/stage) and a finer ground for them; every other picture is unchanged
                 ("c87b2ea879e18137193a25d9183f91cb8e35bba8", "f7ba4a2120e0e448bf1d260073d9a937e7a68b4b", BETTER | {"queen"}),       # 24 Dec: in a Short, charging riders come at the camera
                 ("f7ba4a2120e0e448bf1d260073d9a937e7a68b4b", "694e00b40bbc6d3ba38adc19cda24028ee4b60bf", BETTER | {"queen"}),       # 24 Dec: an upright spear or flag stays upright whatever the arm does
                 ("694e00b40bbc6d3ba38adc19cda24028ee4b60bf", "e091fe2f954e6d93e4bfd18435a90648fd210c71", BETTER | {"queen"}),       # 24 Dec: Shorts open on whoever comes at the camera; elephants run like elephants
