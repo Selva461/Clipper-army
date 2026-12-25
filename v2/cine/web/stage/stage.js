@@ -4,13 +4,15 @@
 import * as THREE from 'three';
 import { Crowd } from '../figures.js';
 import { Battle } from '../battle.js';
-import { clamp, lerp, smooth, hash, ribbon } from '../world.js';
+import { MOODS, clamp, lerp, smooth, hash, ribbon } from '../world.js';
 
 export { clamp, lerp, smooth, hash, ribbon };
 export const TAU = Math.PI * 2;
 export const polar = (a, r) => [Math.sin(a) * r, Math.cos(a) * r];       // angle 0 is south, towards +z
 export const back = k => { k = clamp(k); const c = 1.7, q = k - 1; return 1 + (c + 1) * q * q * q + c * q * q; };      // comes up, a little too far, and settles
 export const turnTo = (a, b, k) => a + Math.atan2(Math.sin(b - a), Math.cos(b - a)) * k;
+export const glide = k => .6 * k + .4 * smooth(k);                         // a camera that is still moving when its shot begins and ends
+const OUT_S = .24, IN_S = .46;                                       // a whip: this long out of the old picture, this long into the new one
 const STRIDE = { foot: .78, horse: 1.35, chariot: 1.35, elephant: 1.5 };
 
 // a smooth way through keys [k, ...numbers]
@@ -68,22 +70,47 @@ export class Stage {
     o.position.set(...a); o.lookAt(...b); o.scale.setScalar(size); o.updateMatrix(); this.shafts.setMatrixAt(this.shaftI++, o.matrix);
   }
   // ---------------------------------------------------------------- the frame
-  mood(name) { if (this.moodNow === name) return; this.moodNow = name; this.w.setMood(name); }     // a name, or a mood of the plan's own
+  mood(mood) { const key = JSON.stringify(mood); if (this.moodNow === key) return; this.moodNow = key; this.w.setMood(mood); }
   // the shots of a scene with their times: each starts with a sentence (`say`), or part of the way through it (`at`)
   shotsOf(seg) {
-    if (this.timed?.seg === seg) return this.timed.list; const plan = this.plan.scenes[seg.board]; if (!plan) throw new Error(`no scene called ${seg.board} on this stage`);
+    this.timed ??= new Map(); if (this.timed.has(seg)) return this.timed.get(seg); const plan = this.plan.scenes[seg.board]; if (!plan) throw new Error(`no scene called ${seg.board} on this stage`);
     const start = s => { const c = seg.cues[s.say]; if (!c) throw new Error(`${seg.board}: sentence ${s.say} is not spoken`); return s.say === 0 && !s.at ? 0 : c[0] - .12 + (s.at || 0) * (c[1] - c[0]); };
     const list = plan.map(s => ({ ...s, t0: start(s) })); list.forEach((s, i) => { s.t1 = list[i + 1]?.t0 ?? seg.dur; });
-    this.timed = { seg, list }; return list;
+    this.timed.set(seg, list); return list;
+  }
+  // what the shot's own camera does at scene time t. A little past its end it simply carries on, for the shot that flies away from there
+  view(seg, s, t) {
+    const len = s.t1 - s.t0, f = s.camera(Math.min(1.25, (t - s.t0) / len), t - s.t0, this, seg, t), [P, T] = [f.from, f.to], d = Math.hypot(P[0] - T[0], P[1] - T[1], P[2] - T[2]);
+    const mood = s.mood || 'day'; return { shake: 0, roll: 0, fov: 40, blur: .03, ...f, focus: f.focus || d, light: f.light || clamp(d * 1.9, 24, 190), mood: typeof mood === 'string' ? MOODS[mood] : mood };
+  }
+  // The camera at scene time t, with the way from one picture to the next, so that nothing starts or stops at a cut:
+  // `fly: seconds`: the camera really flies there from the last picture. `whip: [yaw, tilt]`: a quick turn of the head, begun in the old picture and finished in the new one
+  camera(seg, t) {
+    const list = this.shotsOf(seg), i = Math.max(0, list.findLastIndex(q => t >= q.t0)), s = list[i], local = t - s.t0, f = this.view(seg, s, t), old = list[i - 1] ? [seg, list[i - 1], t] : seg.before ? [seg.before, this.shotsOf(seg.before).at(-1), t + seg.before.dur] : null;
+    if (s.fly && old && local < s.fly) this.between(this.view(...old), f, local / s.fly);
+    const next = list[i + 1] || (seg.after && this.plan.scenes[seg.after][0]), left = s.t1 - t;
+    if (s.whip && old && local < IN_S) this.turn(f, s.whip, -(IN_S / OUT_S) * Math.pow(1 - local / IN_S, 3));
+    if (next?.whip && left < OUT_S) this.turn(f, next.whip, Math.pow(1 - left / OUT_S, 3));
+    return [s, f];
+  }
+  turn(f, [yaw, tilt], k) { // the same speed on both sides of the cut: three times the angle over the time
+    const d = [0, 1, 2].map(j => f.to[j] - f.from[j]), flat = Math.hypot(d[0], d[2]), a = Math.atan2(d[0], d[2]) - yaw * k, e = clamp(Math.atan2(d[1], flat) + tilt * k, -1.5, 1.5), D = Math.hypot(flat, d[1]);
+    f.to = [f.from[0] + Math.sin(a) * Math.cos(e) * D, f.from[1] + Math.sin(e) * D, f.from[2] + Math.cos(a) * Math.cos(e) * D];
+  }
+  between(a, f, k) { // round the middle of the place, never through it, and up and down in even steps for the eye
+    const u = k * k * k * (k * (6 * k - 15) + 10), mix = key => { f[key] = lerp(a[key], f[key], u); }, round = p => [Math.atan2(p[0], p[2]), Math.hypot(p[0], p[2]), p[1]], [A, B] = [round(a.from), round(f.from)], look = q => { const d = [0, 1, 2].map(j => q.to[j] - q.from[j]), D = Math.hypot(...d); return [Math.atan2(d[0], d[2]), Math.asin(d[1] / D), D]; }, [p, q] = [look(a), look(f)];
+    const [x, z] = polar(turnTo(A[0], B[0], u), lerp(A[1], B[1], u)), y = Math.exp(lerp(Math.log(Math.max(1, A[2])), Math.log(Math.max(1, B[2])), u)), h = turnTo(p[0], q[0], u), e = lerp(p[1], q[1], u), D = lerp(p[2], q[2], u);
+    f.from = [x, y, z]; f.to = [x + Math.sin(h) * Math.cos(e) * D, y + Math.sin(e) * D, z + Math.cos(h) * Math.cos(e) * D]; for (const key of ['fov', 'roll', 'blur', 'focus', 'light', 'shake']) mix(key);
+    if (a.mood !== f.mood) { const m = Math.round(u * 16) / 16, blend = (v, w) => Array.isArray(v) ? v.map((n, j) => lerp(n, w[j], m)) : lerp(v, w, m); f.mood = m === 1 ? f.mood : Object.fromEntries(Object.keys(f.mood).map(n => [n, n === 'az' ? turnTo(a.mood.az * Math.PI / 180, f.mood.az * Math.PI / 180, m) * 180 / Math.PI : blend(a.mood[n], f.mood[n])])); }
   }
   cue(seg, i, at = 0) { const c = seg.cues[i]; return c[0] + at * (c[1] - c[0]); }
   pose(seg, t) {
-    const list = this.shotsOf(seg), s = list.findLast(q => t >= q.t0) || list[0], local = t - s.t0, k = clamp(local / (s.t1 - s.t0)), cam = this.w.camera, w = this.w;
-    this.mood(s.mood || 'day'); w.shared.uTime.value = t + seg.clock;     const f = s.camera(k, local, this, seg, t), H = (x, z) => this.height(x, z), sh = f.shake || 0, n = (a, b) => (Math.sin(t * a + b) + .5 * Math.sin(t * a * 2.3 + b * 2)) * sh;
+    const [s, f] = this.camera(seg, t), local = t - s.t0, k = clamp(local / (s.t1 - s.t0)), cam = this.w.camera, w = this.w;
+    this.mood(f.mood); w.shared.uTime.value = t + seg.clock; const H = (x, z) => this.height(x, z), sh = f.shake, n = (a, b) => (Math.sin(t * a + b) + .5 * Math.sin(t * a * 2.3 + b * 2)) * sh;
     const P = f.from.slice(), T = f.to.slice(); P[0] += n(9.7, 1) * .05; P[1] += n(12.3, 2) * .05; T[0] += n(8.9, 4) * .04; T[1] += n(11.9, 5) * .04; P[1] = Math.max(P[1], H(P[0], P[2]) + .35);
-    cam.position.set(...P); cam.fov = f.fov || 40; cam.up.set(f.roll || 0, 1, 0).normalize(); cam.lookAt(...T); const d = Math.hypot(P[0] - T[0], P[1] - T[1], P[2] - T[2]); cam.near = d > 90 ? 2 : .2; cam.far = 9000; cam.updateProjectionMatrix(); cam.updateMatrixWorld();
+    cam.position.set(...P); cam.fov = f.fov; cam.up.set(f.roll, 1, 0).normalize(); cam.lookAt(...T); const d = Math.hypot(P[0] - T[0], P[1] - T[1], P[2] - T[2]); cam.near = d > 90 ? 2 : .2; cam.far = 9000; cam.updateProjectionMatrix(); cam.updateMatrixWorld();
     this.high = smooth((P[1] - 45) / 70); w.shared.uTac.value = this.high;     // from high above the men are bigger and in the plain colour of their army, or nobody could tell them apart
-    this.dir = cam.getWorldDirection(new THREE.Vector3()); this.fovK = cam.fov / 35; w.focus = f.focus || d; w.aperture = (f.blur ?? .03) * .5; const rad = f.light || clamp(d * 1.9, 24, 190), kf = Math.min(d, rad * .8);
+    this.dir = cam.getWorldDirection(new THREE.Vector3()); this.fovK = cam.fov / 35; w.focus = f.focus; w.aperture = f.blur * .5; const rad = f.light, kf = Math.min(d, rad * .8);
     w.shadowAround(P[0] + this.dir.x * kf, H(T[0], T[2]) * .5, P[2] + this.dir.z * kf, rad);
     { const L = w.fill, m = w.mood; L.color.setRGB(...m.hor); L.intensity = 1.5; L.position.set(P[0], P[1] + 4, P[2]); L.target.position.set(...T); L.target.updateMatrixWorld(); }
     for (const c of Object.values(this.crowds)) { c.begin(); c.cheer.value = 0; c.pose.set(0, 0, 0, 0); c.feel.set(0, 0, 0); } this.dustI = this.shaftI = 0;
@@ -93,5 +120,5 @@ export class Stage {
     return { shot: s, tags, local, len: s.t1 - s.t0 };
   }
   // how far the picture moves in one frame: fast cameras need more exposures
-  speed(seg, t, fps) { const c = this.w.camera.position; this.pose(seg, t); const a = c.clone(); this.pose(seg, Math.min(seg.dur, t + .5 / fps)); return a.distanceTo(c) / Math.max(4, this.w.focus) * this.w.h / (2 * Math.tan(this.w.camera.fov * Math.PI / 360)); }
+  speed(seg, t, fps) { const c = this.w.camera.position; this.pose(seg, t); const a = c.clone(), d = this.dir.clone(); this.pose(seg, Math.min(seg.dur, t + .5 / fps)); return (a.distanceTo(c) / Math.max(4, this.w.focus) + (d.angleTo(this.dir) > .004 ? d.angleTo(this.dir) : 0)) * this.w.h / (2 * Math.tan(this.w.camera.fov * Math.PI / 360)); }
 }
