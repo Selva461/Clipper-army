@@ -511,7 +511,7 @@ void animate(inout vec3 p, inout vec3 n){
       if(handL) rx(p,n,el,ez, -(.1+.35*run)*w - .3*uPose.z*(1.+.4*sin(uTime*3.1)) - .25*ft - .35*guard - .2*idle - .5*work);
       rx(p,n,uSh,uZ0, (.18+.2*run)*cos(late)*w*swing - ft*(.18+.1*sin(tt*.7+1.)) - .5*hurt - .55*guard + .35*blow - .55*uPose.z - cheer*.35); ry(p,n,.2,uZ0, .6*uPose.z - .25*wind + .3*guard); }
     if(foot){     // the ready-made movement; an arm that levels a spear, carries a shield or points at something does that instead
-      float own = armR ? max(low, smoothstep(0.,.5,abs(uPose.y))) : armL ? max(uArms.x*mix(.75,.6,ft)*(1.-uCheer), smoothstep(0.,.5,abs(uPose.z))) : 0.; own *= 1.-smoothstep(0.,.12,iAct.w);
+      float own = armR ? max(low, smoothstep(0.,.5,abs(uPose.y))) : armL ? max(uArms.x*mix(.75,.6,ft)*(1.-uCheer), smoothstep(0.,.5,abs(uPose.z))) : 0.; if(iVar.w<0.) own=.85; own *= 1.-smoothstep(0.,.12,iAct.w);     // who bows lets his arms hang
       if(armL||armR){
         int j = is(26.) ? J_upper_l : is(27.) ? J_upper_r : handL ? J_fore_l : is(28.) ? J_fore_r : J_hand_r;
         if(pole){ vec3 g=JOINT[J_hand_r], m=g, o=n, c=a; follow(m,o,J_hand_r); follow(a,b,j); float up=(1.-ft)*(1.-smoothstep(0.,.3,iAct.w)); a=mix(a,c-g+m,up); b=mix(b,n,up); }     // who only walks holds his spear upright
