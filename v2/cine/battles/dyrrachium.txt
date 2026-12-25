@@ -31,6 +31,7 @@ unit: cl | south | legionary | | left row 1 260x50
 unit: cq | south | legionary | | right row 1 260x50
 hero: Caesar | cr | He leads the red army | crown=laurel armorColor=#f4d27a cape=#ff2e3a coat=#f2efe8 mane=#ffffff
 hero: Pompey | pr | He leads the blue army | helmet=thracian helmetColor=#3a62c8 crest=wings armorColor=#8fb4ff trim=#ffffff cape=#3a3f8f capeTrim=#ffffff hair=#cfc8bc coat=#1a1614 mane=#0c0a0a
+set: cr cl cq | pr pl pq | coast
 
 phase ring day: pr+pl+pq back 40
 phase hungry dusk: cr becomes 420x60
@@ -43,17 +44,17 @@ phase after dawn from ring: cr+cl+cq forward 170; pr flees; pl flees; pq flees
 Caesar's men are throwing something over the wall. It is not a spear. It is bread.
 
 ## Short: bread | An army is scared of bread | Why Did Julius Caesar's Enemy Hide a Loaf of Bread?
-[battle throw]
-{*SCARED OF BREAD?} Who is scared of a loaf of bread? A whole army.
-[hero caesar ring]
+[scene bread.throw, siege.above 1]
+{SCARED OF BREAD?} Who is scared of a loaf of bread? A whole army.
+[scene speech.leader caesar, siege.build 1, siege.above 1.6]
 {HE TRAPS A BIGGER ARMY} Julius Caesar has fewer men. But he builds a long wall, and traps the bigger army against the sea.
-[battle hungry]
+[scene bread.hungry, bread.roots 1, bread.eat 1.62]
 {NOTHING LEFT TO EAT} But his own men run out of food first. So they dig up roots, mix them with milk, and make a kind of bread.
-[battle throw]
-The enemy laughs at them. {*THEN THE BREAD FLIES} So Caesar's men throw the bread over the wall. As long as roots grow here, they say, we stay.
-[hero pompey throw]
+[scene speech.laugh them, bread.throw 1, speech.men 2 | laugh 0; horde 1 .5; horde 2 .5]
+The enemy laughs at them. {THEN THE BREAD FLIES} So Caesar's men throw the bread over the wall. As long as roots grow here, they say, we stay.
+[scene bread.look pompey, bread.hide pompey 2]
 {HIDE IT, QUICKLY!} Pompey, the other general, looks at it. I am fighting wild animals, he says. Hide it, before my soldiers see it!
-[battle breakout]
-{^POMPEY BREAKS OUT} And this time, Pompey breaks out, and wins.
-[battle after]
+[scene siege.breaks]
+{POMPEY BREAKS OUT} And this time, Pompey breaks out, and wins.
+[scene clash.run, clash.above 0.5, bread.look pompey 1, flight.faces them 2]
 {A FEW WEEKS LATER} But a few weeks later, the same men beat him for good. He could hide the bread. He could not hide from the men who ate it.

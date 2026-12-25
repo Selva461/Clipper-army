@@ -290,6 +290,24 @@ def whoosh(dur, rng):
     return (band(x, 180, 700) * np.sin(np.pi * k) ** 2 + band(x, 900, 3800) * np.sin(np.pi * k) ** 5 * 0.8) * 0.9
 
 
+def rush(dur, rng):
+    """Water that runs by: a wide low noise that swells, and a bright one that gurgles."""
+    n = int(max(.4, dur) * SR)
+    t, x = np.arange(n, dtype=np.float32) / SR, rng.standard_normal(n).astype(np.float32)
+    ends = np.minimum(1, np.minimum(t, t[::-1]) / .15)
+    return (band(x, 120, 700) * (.8 + .2 * np.sin(1.7 * t)) + band(x, 900, 4200) * (.35 + .25 * np.sin(5.3 * t + 2 * np.sin(1.1 * t)))) * ends * .55
+
+
+def blaze(dur, rng):
+    """Dry grass that burns: a soft roar and many small cracks."""
+    n = int(max(.4, dur) * SR)
+    t, x = np.arange(n, dtype=np.float32) / SR, rng.standard_normal(n).astype(np.float32)
+    out = band(x, 90, 500) * (.5 + .15 * np.sin(2.9 * t))
+    for at in rng.integers(0, max(1, n - 900), int(22 * dur) + 1):
+        out[at:at + 900] += band(rng.standard_normal(900).astype(np.float32), 1500, 7000) * np.exp(-np.arange(900, dtype=np.float32) / 130) * rng.uniform(.3, 1.4)
+    return out * np.minimum(1, np.minimum(t, t[::-1]) / .15) * .6
+
+
 QUIET = dict(fight=0, feet=0, hooves=0, elephants=0)
 
 
@@ -327,6 +345,8 @@ def planned_sound(bus, hits, start, scene, rng):
             put(hits, whoosh(min(1.6, b - a), rng), start + a, 0.5 * k)
         elif what == "laugh":
             put(hits, laugh(rng), start + a, 2.0 * k)
+        elif what in ("water", "fire"):
+            put(hits, (rush if what == "water" else blaze)(b - a, rng), start + a, 1.0 * k)
         elif what == "crunch":
             put(hits, crunch(rng), start + a, 2.2 * k)
         elif what == "blow":                                         # one blow close by: iron on a shield, and the ground under it

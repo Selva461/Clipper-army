@@ -26,6 +26,7 @@ unit: ro_r | south | rider | | right row 1 220x55
 unit: nero | south | legionary | Nero's picked men | right row 2 200x55 | nero, picked men
 hero: Nero | nero | Roman consul in secret march | helmet=monte helmetColor=#ffd05a crest=side plume=#ff3b2f armor=plate armorColor=#c9ced4 cape=#ff7a1c beard=#3a2416 coat=#efe9de mane=#ffffff
 hero: Hasdrubal | ca_m | Hannibal's brother | helmet=conic helmetColor=#8a4dff crest=wings armor=scale armorColor=#5c3a7a cape=#6a2fa0 beard=#1a120c coat=#d8d2c4 mane=#0f0c0b
+set: ro_m ro_l ro_r nero | ca_m ca_l ca_r | river
 
 phase river dawn: ca_m+ca_l+ca_r back 50; ro_m+ro_l+ro_r back 40; nero gone
 phase march day: ro_m+ro_l+ro_r forward 30; ca_m+ca_l+ca_r back 20; nero enters
@@ -38,15 +39,15 @@ phase win dusk: hasdrubal falls; ca_m falls 35; ca_m flees; ca_l flees; ca_r fle
 Two Roman armies are closing in. Hasdrubal is trapped against a dark river.
 
 ## Short: chain | Two trumpets | How Two Trumpet Calls Doomed Hannibal's Brother
-[battle river]
+[scene march.low hasdrubal, march.elephants them 1]
 If you bring help to Hannibal, how do you hide from Rome? Hasdrubal is marching through Italy with fresh soldiers and elephants.
-[hero nero river]
+[scene speech.men, speech.leader hasdrubal 1, march.low nero night 2]
 {A SECRET MARCH} So he faces one Roman army. He thinks the other Roman general is far south. But Roman general Nero makes a secret forced march north.
-[battle march]
+[scene camp.above, march.side nero night 1, signal.horns 2]
 {TWO TRUMPETS} He leaves most men behind to fool Hannibal. Then Nero joins the northern camp. Hasdrubal's scouts hear two Roman trumpets instead of one. Two generals are here.
-[battle clash]
+[scene march.side hasdrubal night, speech.leader hasdrubal night 1, river.trapped them 2, clash.close 3]
 {BACK TO THE RIVER} So Hasdrubal tries to slip away at night. But his guides run off. Trapped by the river, he has to fight. His men hold the front.
-[battle flank]
+[scene speech.leader nero, flank.above 1, flank.low 2]
 {FROM THE SIDE} So Nero pulls troops from his right side. He marches behind his own line. His men slam into Hasdrubal's side.
-[battle win]
+[scene clash.falls hasdrubal, flight.faces them 1, camp.fires them 2, flight.above them 3]
 {HELP IS GONE} Hasdrubal falls. His army breaks. Hannibal waits in the south. But the help never comes.

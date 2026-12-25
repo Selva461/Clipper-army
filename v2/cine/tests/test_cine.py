@@ -265,7 +265,13 @@ def test_a_battle_file_can_bring_back_somebody_from_an_older_film():
         library.build("x", text.replace("| He leads this Roman army | helmet=monte", "| He leads this Roman army | same //", 1).replace("same //", "same\n//", 1).replace("hero: Flaminius", "hero: Flaminia", 1))
 
 
-def test_the_bread_is_seen_when_the_voice_speaks_of_it(tmp_path):
+def test_the_bread_is_seen_when_the_voice_speaks_of_it(tmp_path, monkeypatch):
+    planned = render.make_job("dyrrachium", size=(1080, 1920), short="dyrrachium_bread")
+    assert [bool(re.search(r"bread\.(throw|look)", s["board"])) for s in planned["scenes"]] == [True, False, False, True, True, False, True]
+    text = (library.BATTLES / "dyrrachium.txt").read_text(encoding="utf-8")            # and the same words in the pictures that battle.js picks itself
+    (tmp_path / "dyrrachium.txt").write_text(re.sub(r"^\[scene .*bread\.throw.*\]$", "[battle throw]", text, flags=re.M).replace("{SCARED", "{*SCARED").replace("{THEN", "{*THEN"), encoding="utf-8")
+    monkeypatch.setattr(library, "BATTLES", tmp_path)
+    monkeypatch.setattr(render, "LOADED", {})
     job = render.make_job("dyrrachium", size=(1080, 1920), short="dyrrachium_bread")
     assert len(job["battle"]["props"]["loaves"]) == 2
     shots = shot_lists(tmp_path, [job])[0]
@@ -536,9 +542,10 @@ def test_a_planned_film_flows_from_picture_to_picture(tmp_path):
 
 
 def test_the_eight_scenes_are_the_same_in_the_battle_file_and_on_the_stage():
-    script = (library.STAGES / "scenes.js").read_text(encoding="utf-8")
-    views = re.search(r"^const VIEWS = \{$(.*?)^\};$", script, re.M | re.S)[1]
-    drawn = {kind: set(re.findall(r"(?:^|\{ |^    )(\w+): \(S, k", body, re.M)) for kind, body in re.findall(r"^  (\w+): (\{.*?\}),$(?=\n  \w|\Z|\n$)", views, re.M | re.S)}
+    drawn = {}
+    for file, name in (("scenes.js", "const VIEWS"), ("places.js", "export const PLACE_VIEWS")):
+        views = re.search(rf"^{name} = \{{$(.*?)^\}};$", (library.STAGES / file).read_text(encoding="utf-8"), re.M | re.S)[1]
+        drawn |= {kind: set(re.findall(r"(?:^|\{ |^    )(\w+): \(S, k", body, re.M)) for kind, body in re.findall(r"^  (\w+): (\{.*?\}),$(?=\n  \w|\Z|\n$)", views, re.M | re.S)}
     assert drawn == {k: set(v) for k, v in library.SCENES.items()}
     assert {what for vs in library.SCENES.values() for what, _ in vs.values()} <= {*library.SOUNDS, "hush"}
 
@@ -573,7 +580,7 @@ def test_the_camera_flows_through_every_view_of_the_eight_scenes(tmp_path, land)
     assert len(shots) == len(views) and all(s["joined"] for s in shots)
     for a, b in zip(shots, shots[1:]):
         assert abs(a["last"] - b["first"]) < 7, (a["key"], b["key"], a["last"], b["first"])
-    assert all(s["slowest"] > .02 for s in shots), [s["key"] for s in shots if s["slowest"] <= .02]
+    assert all(s["slowest"] > .02 for s in shots), [(views[i], s["slowest"]) for i, s in enumerate(shots) if s["slowest"] <= .02]
 
 
 def test_a_planned_scene_is_heard_sentence_by_sentence():

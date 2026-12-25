@@ -26,6 +26,7 @@ unit: ro_r | south | legionary | | right row 1 200x55
 hero: Aemilius | ro_r | Roman general, the red army | helmet=monte helmetColor=#ffd05a crest=side plume=#ffffff armorColor=#ffd05a cape=#d92b2b beard=#7a6a58 coat=#efe9de mane=#ffffff
 hero: Our soldier | ro_m | Made up, but the battle is real | helmet=monte helmetColor=#b9bec6 crest=side plume=#2f9e44 armor=mail armorColor=#8f979f cape=#7a4a22 beard=#c46a2a hair=#c46a2a | on foot
 hero: Perseus | mac_m | King of Macedon, the purple army | helmet=thracian helmetColor=#b57edc crest=wings armor=scale armorColor=#8a4dff cape=#4a1a7a beard=#2a1a10 hair=#2a1a10 coat=#2a2422 mane=#0f0c0b
+set: ro_m ro_l ro_r | mac_m mac_l mac_r | plain
 
 phase stand day: mac_m+mac_l+mac_r back 30; ro_m+ro_l+ro_r back 30
 phase push haze: mac_m+mac_l+mac_r forward 40; ro_m meets mac_m; ro_m falls 85
@@ -38,15 +39,15 @@ phase win dusk: mac_m flees; mac_l flees; mac_r flees
 A wall of six-metre spears is marching at the Romans. And their swords are tiny.
 
 ## Short: spears | The unlucky soldier | How Rough Ground Broke an Unbeatable Wall of Spears
-[battle stand]
+[scene pikes.front them, speech.leader our_soldier 1, speech.men 2]
 How do you beat a wall of six-metre spears with a short sword? Ask our soldier, the unluckiest man in the Roman army. {HE IS MADE UP} He is made up, but the battle is real.
-[battle push]
+[scene pikes.side them, pikes.front them 2, pikes.side them 2.55]
 {CANNOT REACH} The Romans run in and swing. They cannot even get close. Rows of spear points, five deep, stick out at every man, like a giant steel hedge.
-[hero aemilius push]
+[scene speech.leader aemilius, pikes.front them 1]
 {THE GENERAL IS AFRAID} Even the Roman general, Aemilius, is afraid. He has never seen anything so frightening.
-[battle rocks]
-{STEP BY STEP, BACK} So our soldier steps back, and the spear wall follows. {^GAPS OPEN UP} But the ground is rough. The wall bends, and gaps open up.
-[battle gaps]
+[scene pikes.side them, pikes.gaps them 1]
+{STEP BY STEP, BACK} So our soldier steps back, and the spear wall follows. {GAPS OPEN UP} But the ground is rough. The wall bends, and gaps open up.
+[scene speech.leader aemilius, pikes.gaps them 2]
 {INTO THE GAPS} Aemilius sees them. He shouts: split up, and run into the gaps! Our soldier slips past the points.
-[battle win]
+[scene clash.close our_soldier, flight.faces them 1, speech.laugh our_soldier 2]
 {TOO LONG TO TURN} Up close, a six-metre spear is useless. The wall falls apart. Our soldier is not so unlucky, after all.

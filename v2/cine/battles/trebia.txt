@@ -27,6 +27,7 @@ unit: mago | south | rider | Mago's hidden men | far-right row 2 180x50 | mago, 
 hero: Hannibal | ca_m | He leads Carthage, the blue army | same
 hero: Sempronius | ro_m | Roman general, the red army | helmet=monte helmetColor=#dfe4ea crest=side plume=#ff3b2f armor=scale armorColor=#b06a4a cape=#c92a2a beard=#4a3525 coat=#efe9de mane=#ffffff
 hero: Mago | mago | Hannibal's brother in hiding | helmet=thracian helmetColor=#c98a4a armor=mail armorColor=#5a4a7a cape=#c9d24a beard=#1a120c hair=#1a120c coat=#2a2422 mane=#3a2416
+set: ca_m ca_c mago | ro_m ro_l ro_r | river
 
 phase dawn storm: ro_m+ro_l+ro_r back 60; ca_m back 40; ca_c forward 340; mago gone
 phase river storm: ro_m+ro_l+ro_r forward 160; ca_c home; ro_m falls 85
@@ -39,18 +40,19 @@ phase win dusk: ro_m falls 40; ro_m flees
 A tough Roman army marches out in the freezing cold. It wants a fight.
 
 ## Short: chain | Freezing and hungry | How One Breakfast Destroyed a Roman Army
-[battle dawn]
+[scene river.cross them, speech.leader hannibal 1]
 How can one breakfast beat a Roman army? If you are Hannibal, a tough Roman army is right across the river.
+[scene charge.low dawn, camp.above them dawn 1]
 {WAKE THEM UP EARLY} So at dawn, you send fast riders to wake them up. Before breakfast.
-[hero sempronius dawn]
+[scene speech.leader sempronius, march.low them 1]
 {SENT OUT HUNGRY} The Roman general wants a fight. He rushes his men out without eating.
-[battle river]
+[scene river.above them]
 {THROUGH THE ICY RIVER} But to reach you, they have to wade chest-deep through an icy river.
-[hero hannibal river]
+[scene river.cross them, camp.fires 1, bread.eat 2]
 {WARM AND FED} So they climb out wet, and shaking like leaves. But your men sat by the fire. They are warm, and full of food.
-[battle clash]
+[scene clash.run, clash.close 1]
 {NOBODY GIVES WAY} But Roman soldiers are tough. In the middle, nobody gives way.
-[battle ambush]
+[scene ambush.rush them, clash.close 0.62]
 {FROM BEHIND} So your brother Mago springs out of the bushes behind them, with two thousand hidden men.
-[battle win]
+[scene flight.above them, river.trapped them 1, bread.eat 2]
 {NO WAY BACK} Ten thousand Romans fight their way out. Most of the others die by the river. So let your men eat breakfast.

@@ -12,6 +12,21 @@ export const polar = (a, r) => [Math.sin(a) * r, Math.cos(a) * r];       // angl
 export const back = k => { k = clamp(k); const c = 1.7, q = k - 1; return 1 + (c + 1) * q * q * q + c * q * q; };      // comes up, a little too far, and settles
 export const turnTo = (a, b, k) => a + Math.atan2(Math.sin(b - a), Math.cos(b - a)) * k;
 export const glide = k => .6 * k + .4 * smooth(k);                         // a camera that is still moving when its shot begins and ends
+// two men fight each other: one strikes, the other's shield takes it or he is thrown back, and then it is his turn. A blow lands every TURN seconds, on the man and not in the air.
+// at: x, z and h (from the first man to the second), t, r (who they are), gap (how far apart), end: at that second the first man strikes the other down. a, b: names of crowds; ra, rb: r of each
+const TURN = 1.12, BLOW = 1.1;
+export function duel(S, a, b, { x, z, h, t, r, gap = 1.3, end = 1e6, ra = r, rb = hash(r * 999, 2), size = 1.05, pole = 0 }) {
+  const over = end < 1e5, q = over ? t - end : t + r * TURN * 7, k = Math.floor(q / TURN), w = q - k * TURN, done = over && k >= 0, by = n => over && n === 0 ? 0 : hash(r * 9999, n + 50, 3) < .5 ? 0 : 1, hard = n => over && n === 0 || hash(r * 9999, n + 50, 4) < .4;
+  const last = by(k), next = by(k + 1), since = done ? q : w, to = TURN - w, g = h + .22 * Math.sin(t * .7 + r * 9), ux = Math.sin(g), uz = Math.cos(g); let push = 0;
+  for (let n = done ? -3 : k - 3; n <= (done ? 0 : k); n++) { const s = q - n * TURN; push += (by(n) ? -1 : 1) * (hard(n) ? .26 : .11) * smooth(s / .12) * (1 - .75 * smooth((s - .3) / 1.6)); }      // the one who strikes wins ground, and loses a part of it again
+  for (const i of [0, 1]) {
+    const mine = done ? i === 0 : last === i, soon = !done && next === i && to < BLOW / 2, blow = n => 1 + Math.floor(hash(r * 9999, n + 50, 5) * (pole ? 0 : 5)) + (pole ? 3 : 0), s = i ? 1 : -1;
+    const part = mine && since < BLOW / 2 ? [blow(done ? 0 : k), .5 + since / BLOW] : !mine && since < .55 ? [hard(done ? 0 : k) ? 7 : 6, since / .55] : soon ? [blow(k + 1), .5 - to / BLOW] : [0, .5];
+    const lunge = .2 * gap * ((soon ? smooth(1 - to / .26) : 0) + (mine ? 1 - smooth(since / .5) : 0)), off = s * gap / 2 + push - s * lunge, fall = done && i === 1 ? clamp((since - .05) / .85) : 0, X = x + ux * (off + (fall ? .35 * smooth(since / .5) : 0)), Z = z + uz * (off + (fall ? .35 * smooth(since / .5) : 0));
+    S.man(i ? b : a, { x: X, z: Z, h: i ? g + Math.PI : g, r: i ? rb : ra, size, keep: true, fight: fall > .1 ? 0 : 3 + 2 * part[0] + clamp(part[1], 0, .98), fall });
+  }
+  if (since < .3 && k > -40) { const X = x + ux * (push + (last ? -.2 : .2)), Z = z + uz * (push + (last ? -.2 : .2)), y = S.height(X, Z) + 1.2; for (let j = 0; j < 5; j++) { const g = j * 1.26 + r * 9, m = since / .3; S.puff(X + Math.cos(g) * .5 * m, y + Math.sin(g) * .45 * m, Z, .1 + .3 * m, .55 * (1 - m), m, hash(j, 3)); } }     // where iron meets wood
+}
 export const beat = (r, time) => time * (.5 + .22 * r) * 1.5 + r * 9;       // how many knocks (each lands at .5) a man with fight 2 has made: the same clock as in figures.js
 const OUT_S = .24, IN_S = .46;                                       // a whip: this long out of the old picture, this long into the new one
 

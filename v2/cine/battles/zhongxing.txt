@@ -31,11 +31,12 @@ unit: mb | south | horse_archer | | left row 1 300x80
 unit: mc | south | horse_archer | | right row 1 300x80
 hero: Genghis Khan | ma | Nobody beats his riders | helmet=conic helmetColor=#f6f2e6 gem=#2f8cff armor=scale armorColor=#2b4a7a fur=#f4f0e6 cape=#3fb0ff capeTrim=#ffffff beard=#6a6460 hair=#6a6460 legs=trousers legColor=#e0d4b8 sleeves=yes coat=#e6dcc4 mane=#1a1410
 hero: Li Anquan | ca | He is the king inside the city | helmet=none crown=tiara gem=#ff8a1e armor=scale armorColor=#ff9f2e cape=#7a1f12 capeTrim=#ffd05a beard=#2a1a12 hair=#2a1a12 legs=trousers legColor=#4a2418 sleeves=yes coat=#7a5232 | on foot
+set: ma mb mc | ca cb cc | river
 
 phase siege day: ma+mb+mc back 30
 phase river haze: ma+mb+mc back 20
 phase rising storm: ma home
-phase flood storm: ma+mb+mc back 130 on runs; ma+mb+mc falls 75
+phase flood storm: ma+mb+mc back 130; ma+mb+mc falls 75
 phase leave dusk: ma flees; mb flees; mc flees
 phase peace dawn from siege: ma forward 60
 
@@ -44,21 +45,21 @@ phase peace dawn from siege: ma forward 60
 Genghis Khan wanted to put a city under water. Now his own camp is under water.
 
 ## Short: flood | The river turns on him | How Did Genghis Khan Lose to a River, and Still Win?
-[battle flood]
+[scene city.flood, speech.leader genghis_khan 1]
 Why is Genghis Khan's camp under water? He did it himself.
-[hero genghis_khan siege]
+[scene charge.low, city.wall 2]
 {HORSES CAN'T CLIMB WALLS} A little earlier. In the open, his riders beat almost everybody. But this city has walls, and horses can't climb.
-[battle river]
+[scene speech.leader genghis_khan, city.bank 1]
 {SO HE TAKES THE RIVER} So he takes the river. His men build a long bank of earth, and send the water at the city.
-[battle rising]
+[scene city.water, speech.leader li_anquan storm 1]
 {THE WATER RISES} It is like filling a bath, with a whole city inside. The water rises, and rises.
-[battle flood]
-{^THE WRONG WAY} But then the bank breaks. And the water runs the wrong way, right into his own camp.
-[battle leave]
+[scene city.burst, city.flood 1]
+{THE WRONG WAY} But then the bank breaks. And the water runs the wrong way, right into his own camp.
+[scene march.low dusk]
 {HE HAS TO GO} So Genghis Khan packs up, and leaves.
-[battle peace]
+[scene city.envoy]
 {ONE LAST TRY} But he sends one man into the city, just to talk.
-[hero li_anquan peace]
+[scene speech.leader li_anquan, speech.men li_anquan 1]
 {THE KING SAYS YES} And the king inside says yes. He gives his daughter, and asks for peace.
-[battle peace]
+[scene city.flood, speech.laugh genghis_khan 1]
 The river beat Genghis Khan. The city gave up anyway.
