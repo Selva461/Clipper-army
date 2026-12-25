@@ -276,7 +276,7 @@ function garden(S, k, men = false) { // the ground between the wall and the hill
   for (let i = 0; i < 1500; i++) { const x = (hash(i, 5) - .5) * 17, z = 45.6 + 9.4 * Math.sqrt(hash(i, 6)), c = S.w.camera.position; if (Math.hypot(x - c.x, z - c.z) < 2.6 || Math.hypot(x + .35, z - 51.2) < .75) continue; S.tufts.place(x, S.height(x, z) - .03, z, i, .55 + .45 * hash(i, 7), .08 * Math.sin(i + S.w.shared.uTime.value * 1.8)); }
 }
 function planters(S, t) { for (let i = 0; i < 7; i++) { const [x, z] = PLANT[i]; knock(S, x, z, .2 + .6 * (hash(i, 2) - .5), .1 + i * .13); } }
-const LANDS = .8, WHO = afraid(.43);      // when he hits the ground again; a man who goes down backwards (figures.js)
+const LANDS = .6, WHO = afraid(.43);      // when he hits the ground again; a man who goes down backwards (figures.js)
 function ouch(S, t) { // his weight comes down on it: he shoots into the air, backwards, and lands flat on his back with everything he carries. The others stop dead, and then they run
   const u = t - .07, X = -.35, z = 50.6, hurt = smooth(u * 9), f = clamp(u / LANDS * .6 + Math.max(0, u - LANDS) * .4 / LANDS, 0, 1), fly = clamp(u / LANDS); S.crowds.gaulB.feel.set(0, 1.2 * hurt, 0); S.crowds.gaulB.pose.x = hurt * (1 - smooth((u - LANDS) * 4));
   S.man('gaulB', { x: X, z: z - .7 * fly, h: .1, r: WHO, size: 1.08, speed: u > 0 ? 0 : 1.2, dist: t * 1.2, fall: f });
@@ -296,7 +296,7 @@ function breach(S, t, u, c) { // u: 0 when the posts give way. Before that the c
   guards(S, OUT - 2.8, 400, 1, { fight: 1, seed: 2, keep: a => near(a, HOLE) * OUT > 7.5 });
   for (let i = 0; i < 20; i++) { // they hold it with their shoulders; it gives, they run from under it, turn round, close up, and take the blow
     const row = Math.floor(i / 10), x0 = -6 + (i % 10) * 1.3 + .4 * (hash(i, 1) - .5) + row * .6, run = u + .12 - .16 * hash(i, 2) - row * .12, line = OUT - 6.9 - row * 1.7, z0 = OUT - 1.25 - row * 1.5 - 2.4 * heave * smooth(1.15 - Math.abs(x0) / 9), went = run > 0 ? Math.min(1, run / .82) : 0, go = went * went * (1.7 - .7 * went), z = lerp(z0, line, go), x = lerp(x0, x0 * .92, go);
-    const met = u - 1.5 - .12 * hash(i, 5) - .12 * row, turn = run <= 0 ? 0 : went < 1 ? smooth(run / .2) : 1 - smooth((run - .82) / .26), falls = [2, 4, 6, 7, 15, 18].includes(i), f = falls ? clamp((met - .3 * hash(i, 6)) / .85) : 0;     // the first blow throws a few of them off their feet
+    const met = u - 1.72 - .12 * hash(i, 5) - .12 * row, turn = run <= 0 ? 0 : went < 1 ? smooth(run / .2) : 1 - smooth((run - .82) / .26), falls = [2, 6, 15].includes(i), f = falls ? clamp((met - .12 * hash(i, 6)) / .85) : 0;     // the first blow, once the Gauls are there, throws a few of them off their feet
     S.man('roman', { x, z: z - (met > 0 ? (falls ? 1.1 : .6) * (1 - Math.exp(-met * 5)) : 0), h: turnTo((hash(i, 3) - .5) * .3, Math.PI + (hash(i, 7) - .5) * .5, turn), r: afraid(falls ? [.19, .215, .31, .43][i % 4] : hash(i, 4)), speed: went > 0 && went < 1 ? 7 * smooth(run * 6) : 0, dist: (z0 - z) * (turn > .5 ? 1 : -1), fight: f > 0 ? 0 : run <= 0 ? .35 : smooth((run - .95) * 5), fall: f });
   }
   for (let j = 0; j < 24; j++) { const k = (slam - .55 - .25 * hash(j, 21)) / (.7 + .4 * hash(j, 22)); if (k > 0 && k < 1) S.puff(-6 + 13 * hash(j, 23), .2 + .5 * k, OUT - 7.5 - 3 * hash(j, 24), .5 + 1.6 * Math.sqrt(k), .4 * (1 - k) ** 1.5, k, hash(j, 25)); }      // from under their heels
