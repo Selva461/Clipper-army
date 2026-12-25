@@ -41,7 +41,7 @@ function build(S) {
   S.foot = S.kit([part(new THREE.SphereGeometry(1, 26, 18).scale(.98, .62, 1.6).translate(0, .62, 1.75), leather), part(new THREE.SphereGeometry(1, 26, 18).scale(.78, .85, 2.2).translate(0, .85, .1), leather), part(new THREE.SphereGeometry(.85, 22, 16).scale(1, 1.1, 1.05).translate(0, .85, -1.5), leather), part(new THREE.SphereGeometry(1, 24, 14).scale(1.02, .2, 2.95).translate(0, .16, .4), '#4a2f18'), part(new THREE.CylinderGeometry(.98, .86, 1.3, 20).translate(0, 2.1, -1.3), leather), part(new THREE.TorusGeometry(.93, .13, 10, 24).rotateX(Math.PI / 2).translate(0, 1.9, -1.3), '#4a2f18'), part(new THREE.CylinderGeometry(1.35, 1.0, 9, 22).translate(0, 7, -1.3), '#5b4a34'), ...[1.0, 1.7, 2.4].map(z => part(new THREE.TorusGeometry(.72, .07, 8, 18, Math.PI).translate(0, .62 - .12 * (z - 1), z), '#4a2f18'))], 1);
   // people
   S.crowd('roman', L.alesia_line, 1500); S.crowd('worker', { ...L.alesia_line, shield: null, weapon: 'mallet' }, 90); S.crowd('rider', { ...L.alesia_horse, armorColor: red, cloth: red }, 260); S.crowd('farmer', { ...L.alesia_rl, shield: null, weapon: null }, 80); S.crowd('caesar', L.caesar, 2);
-  S.crowd('gaulA', L.alesia_relief, 5200); S.crowd('gaulB', L.alesia_rl, 5200);
+  S.crowd('gaulA', L.alesia_relief, 5200); S.crowd('gaulB', L.alesia_rl, 5200); S.crowd('jumper', { ...L.alesia_rl, weapon: 'axe', beard: '#c9702a', hair: '#c9702a' }, 2);
   // the giant army, once and for all: who stands where
   S.host = []; for (let r = OUT + 5, row = 0; r < 226; r += 2.2, row++) { const n = Math.floor(2.7 * r / 1.95); for (let i = 0; i < n; i++) { const a = -1.35 + 2.7 * (i + .5) / n, arc = a * r, col = Math.floor((arc + 400) / 19), rank = Math.floor((r - OUT) / 27); if (((arc + 400) % 19) > 17.6 || ((r - OUT) % 27) > 25.4) continue; const j = S.host.length, e = hash(col, rank, 5); if (e < .10 && rank > 1) continue; S.host.push({ a: a + (hash(j, 1) - .5) * .9 / r, r: r + (hash(j, 2) - .5) * 1.1, look: hash(col, rank, 3) < .5 ? 'gaulA' : 'gaulB', q: hash(j, 4), late: hash(col, rank, 9) }); } }
   const pts = (a0, a1, r) => Array.from({ length: 34 }, (_, i) => polar(lerp(a0, a1, i / 33), typeof r === 'function' ? r(i / 33) : r));
@@ -160,7 +160,7 @@ const scenes = {
       camera(k, t, S) { const a = lerp(.25, -.12, k), [x, z] = polar(a, lerp(150, 118, k)); return { from: [x, lerp(74, 30, glide(k)), z], to: [0, 1, lerp(70, 74, k)], fov: 50, blur: 0, shake: .8 }; },
       show(k, t, S, c) { trapped(S, c.t, { lean: 1.2 }); caesar(S, ...SPOT, 0); } },
     { say: 1, at: .74, whip: [.28, 0], mood: STORM, // the posts bend, crack and come down on us, and they pour in
-      camera(k, t, S, seg) { const u = t + s0(S, seg) - seg.cues[2][0], q = .4 * k + .6 * smooth((k - .15) / .6); return { from: [lerp(10.5, 8.6, q), lerp(3.0, 3.6, q), lerp(OUT - 7.6, OUT - 11.8, q)], to: [lerp(.6, -.6, q), lerp(2.2, 1.6, q), OUT - 1.6], fov: 54, focus: 13, blur: .012, shake: 1.2 + 11 * impact(HIT, u) + 4 * impact(-1.1, u) + 5 * impact(-.5, u), light: 40 }; },
+      camera(k, t, S, seg) { const u = t + s0(S, seg) - seg.cues[2][0], q = .4 * k + .6 * smooth((k - .15) / .6); return { from: [lerp(10.5, 8.6, q), lerp(3.0, 3.6, q), lerp(OUT - 7.6, OUT - 11.8, q)], to: [lerp(.6, .5, q), lerp(2.2, 1.5, q), OUT - 1.6], fov: 54, focus: 13, blur: .012, shake: 1.2 + 11 * impact(HIT, u) + 4 * impact(-1.1, u) + 5 * impact(-.5, u), light: 40 }; },
       show(k, t, S, c) { breach(S, c.t, c.t - S.cue(c.seg, 2), c); } },
   ],
   // So you send your riders out, the long way around. | Now the enemy has an army in front, and an army behind. | They run. | You wanted one little town. | Now you have almost all of Gaul.
@@ -173,7 +173,7 @@ const scenes = {
       show(k, t, S, c) { trapped(S, c.t, { gate: GATE, depth: 165 }); riders(S, lerp(38, LENGTH - 8, k), 13, c.t, 1.25); S.ride.visible = true; S.ride.material.uniforms.uHead.value = clamp((lerp(38, LENGTH - 8, k) + 14) / LENGTH); S.ride.material.uniforms.uA.value = smooth(t * 4) * smooth((c.len - t) * 4); } },
     { say: 1, fly: .7, mood: BURST, // in the middle of the giant army: the wall in front ... and a quick turn of the head: hooves
       camera(k, t, S, seg) { const w = smooth((t - behind(S, seg) + .45) / .5), a = lerp(Math.PI + .12, .02, w) + .2 * (k - .5), x = lerp(1.5, 8, k), z = lerp(130, 121, w) - 4 * k * (1 - w), y = S.height(x, z) + lerp(lerp(5.2, 4.0, k), lerp(3.2, 4.2, k), w); return { from: [x, y, z], to: [x + Math.sin(a) * 28, lerp(3.4, S.height(x, 150) + 2.6, w), z + Math.cos(a) * 28], fov: 54, focus: 26, blur: .004, shake: 1.2, light: 60 }; },
-      show(k, t, S, c) { charge(S, c.t, t - behind(S, c.seg) + .9); } },
+      show(k, t, S, c) { charge(S, c.t, t - behind(S, c.seg) + 1.45); } },
     { say: 2, whip: [.28, 0], mood: GOLD, // and the whole army runs, right over us
       camera(k, t, S) { return { from: [lerp(-14, -11, k), S.height(-14, 160) + lerp(2.7, 3.3, k), lerp(157, 160, k)], to: [-3, 1.2, 118], fov: 50, focus: 14, blur: .02, shake: 2, light: 45 }; },
       show(k, t, S, c) { flight(S, c.t, t); } },
@@ -258,30 +258,42 @@ function garden(S, k, men = false, tall = 1) { // the ground between the wall an
   for (let i = 0; i < 1500; i++) { const x = (hash(i, 5) - .5) * 17, z = 45.6 + 9.4 * Math.sqrt(hash(i, 6)), c = S.w.camera.position; if (Math.hypot(x - c.x, z - c.z) < 2.6 || Math.hypot(x + .35, z - 51.2) < .75) continue; S.tufts.place(x, S.height(x, z) - .03, z, i, tall * (.55 + .45 * hash(i, 7)), .08 * Math.sin(i + S.w.shared.uTime.value * 1.8)); }
 }
 function planters(S, t) { for (let i = 0; i < 7; i++) { const [x, z] = PLANT[i]; knock(S, x, z, .2 + .6 * (hash(i, 2) - .5), .1 + i * .13); } }
-const LINE = Array.from({ length: 15 }, (_, i) => ({ x: (i - 7) * .82 + .3 * (hash(i, 31) - .5), back: 1.5 * hash(i, 32) + .12 * Math.abs(i - 7), r: afraid([.02, .16, .26, .54, .61, .78][i % 6]), when: .16 + .11 * Math.abs(i - 6) + .1 * hash(i, 33) }));
+const LINE = Array.from({ length: 15 }, (_, i) => ({ x: (i - 7) * .82 + .3 * (hash(i, 31) - .5) + .4 * Math.sign(i - 8), back: 1.5 * hash(i, 32) + .12 * Math.abs(i - 7), r: afraid([.02, .16, .26, .54, .61, .78][i % 6]), when: .16 + .11 * Math.abs(i - 6) + .1 * hash(i, 33) }));
 const LEFT = 8, SEES = .62;      // who is still standing at the end, and when he notices
-function ouch(S, t) { // a whole line comes running through the dark. One after the other finds a stick and is gone in the grass, until only one is left. He looks left, he looks right, and he goes home
+function ouch(S, t) { // a whole line comes running through the dark. One after the other finds a stick and is gone in the pit it stands in, until only one is left. He looks left, he looks right, and he goes home
   for (const n of ['gaulA', 'gaulB']) S.crowds[n].feel.set(0, 1.1, 0);
   LINE.forEach(({ x, back, r, when }, i) => {
-    const v = 3.6, last = i === LEFT, stop = last ? SEES : when, go = v * (Math.min(t, stop) + (t > stop ? .16 * (1 - Math.exp(-(t - stop) / .16)) : 0)), f = last ? 0 : clamp((t - when) / .62), home = last ? Math.max(0, t - SEES - .75) : 0, away = 4.8 * Math.max(0, home - .15 * (1 - Math.exp(-home / .15))), look = last ? 1.1 * Math.sin((t - SEES) * 8.4) * smooth((t - SEES) * 6) * (1 - smooth(home * 6)) : 0, z = 47.0 - back + go - away;
-    S.man(i % 2 && !last ? 'gaulA' : 'gaulB', { x, z, h: last ? look + Math.PI * smooth(home * 4) : .25 * (hash(i, 34) - .5), r, speed: t < stop ? v : away > .1 ? 4.8 : 0, dist: go + away, fall: f, size: last ? 1.06 : 1 });
+    const v = 3.6, last = i === LEFT, stop = last ? SEES : when, go = v * (Math.min(t, stop) + (t > stop ? .16 * (1 - Math.exp(-(t - stop) / .16)) : 0)), f = last ? 0 : clamp((t - when) / 1.1), drop = last ? 0 : Math.max(0, t - when - .09), home = last ? Math.max(0, t - SEES - .75) : 0, away = 4.8 * Math.max(0, home - .15 * (1 - Math.exp(-home / .15))), look = last ? 1.1 * Math.sin((t - SEES) * 8.4) * smooth((t - SEES) * 6) * (1 - smooth(home * 6)) : 0, z = 47.0 - back + go - away;
+    S.man(i % 2 && !last ? 'gaulA' : 'gaulB', { x, z, h: last ? look + Math.PI * smooth(home * 4) : .25 * (hash(i, 34) - .5), r, speed: t < stop ? v : away > .1 ? 4.8 : 0, dist: go + away, fall: f, up: -Math.min(2.6, 7.5 * drop * drop), size: last ? 1.06 : 1 });
     for (let j = 0; j < 7 && !last; j++) { const k = (t - when - .3 - .02 * j) / (.45 + .3 * hash(i, j, 6)), a = hash(i, j, 4) * TAU, out = .9 * (1 - (1 - k) ** 2.2); if (k > 0 && k < 1) S.puff(x + Math.sin(a) * out, S.height(x, z) + .15 + .5 * hash(i, j, 5) * k, z + .5 + Math.cos(a) * out, .25 + .9 * Math.sqrt(k), .4 * (1 - k) ** 1.4, k, hash(i, j)); }      // where he lands
   });
 }
-function shoe(S, q) { // q: its way down, 0-1; it lands on the stick when the picture ends
-  const u = .095, k = clamp(q), [x, z] = [X6, Z6 + .06]; S.foot.place(x, S.height(x, z) + u * (7.4 * (1 - k ** 7) + 4.6 - .35 * smooth((k - .93) / .07)), z, .12, u, -.3 * (1 - k ** 7));
+const DOWN = .56;      // when the shoe is on the stick
+function shoe(S, q) { // q: 0-1 through the picture: it comes down, stands on the stick, trembles, and jumps up again
+  const u = .095, k = clamp(q / DOWN), ow = clamp((q - DOWN - .2) / (.94 - DOWN - .2)), on = Math.max(0, q - DOWN), [x, z] = [X6, Z6 + .06], up = 7.4 * (1 - k ** 6) + 9 * ow ** 1.4, shake = on > 0 && !ow ? Math.sin(on * 190) * Math.exp(-on * 9) : 0;
+  S.foot.place(x + .012 * shake, S.height(x, z) + u * (up + 4.6 - .4 * smooth(on / .04) * (1 - ow)), z + .10 * ow, .12 + .05 * shake, u, -.3 * (1 - k ** 6) - .55 * smooth(ow * 1.6), .09 * shake);
+  for (let i = 0; i < 9; i++) { const p = (on - .01 * i) / .3, a = i * 2.4; if (p > 0 && p < 1) S.puff(x + Math.sin(a) * .32 * p, S.height(x, z) + .04 + .12 * p, z + Math.cos(a) * .32 * p, .05 + .16 * p, .4 * (1 - p), p, hash(i, 14)); }
 }
 function wake(S, t, off) { S.cloud(110, 4, t, (j, c) => polar((hash(j, c, 1) - .5) * 2.5, 112 + off + 60 * hash(j, c, 2)), 7, .13, 3); }
+// who he must be for his blow from above to land at the second `at` of the clock
+const striker = at => { const T = Math.round(at * 100) / 100; for (let r = .2; r < .4; r += .0005) if (Math.abs(beat(r, T) % 1 - .5) < .02) return r; return .3; };
+const BLOW = 1.62, FIRST = 9;      // the first Gaul through the hole jumps at this Roman, and his blow lands now
+function duel(S, u, x) { // u: seconds since the wall gave way
+  const from = OUT + .5, to = OUT - 5.55, k = clamp((u - BLOW + .95) / .95), z = lerp(from, to, k), leap = clamp((u - BLOW + .42) / .42), w = u - BLOW; if (u < BLOW - .95) return;
+  S.crowds.jumper.feel.set(-1, 1.2, .8); S.crowds.jumper.pose.set(1, 0, 0, 0); S.man('jumper', { x: x + .12, z: z - .5 * smooth(w * 3), h: Math.PI, r: striker(S.w.shared.uTime.value - w), up: 1.05 * Math.sin(Math.PI * leap) * (leap < 1 ? 1 : 0), speed: leap > 0 ? 0 : 6.4, dist: 6.4 * k, fight: u > BLOW - .6 ? 2 : 0, size: 1.2, keep: true });
+  for (let j = 0; j < 12; j++) { const p = (w - .012 * (j % 4)) / (.35 + .25 * hash(j, 26)), a = j * 2.4; if (p > 0 && p < 1) S.puff(x + Math.sin(a) * .9 * p, 1.25 + (.7 * Math.cos(a) + .2) * p, to - .75 - .5 * p, .18 + .7 * p, .5 * (1 - p), p, hash(j, 27)); }
+  chips(S, w, 9, x, to - .8, 1, 1);
+}
 function breach(S, t, u, c) { // u: 0 when the posts give way. Before that the crowd behind them pushes, three times, harder and harder
   const slam = Math.max(0, u - HIT);
   const push = k => k > 0 && k < 1 ? Math.sin(Math.PI * k) ** 1.5 : 0, heave = .13 * push((u + 1.35) / .5) + .22 * push((u + .75) / .5) + .3 * smooth((u + .2) / .2) * (u < .8 ? 1 : 0);
   wall(S, IN, UP); wall(S, OUT, UP, { breaks: u }); tents(S);
   host(S, { fight: m => m.r < OUT + 10 ? 1 : 0, move: (m, o, i) => { const x = Math.sin(m.a) * m.r; if (Math.abs(x) > 7.5 || m.r > 135) return o; const start = .44 + (m.r - OUT - 5) * .02, v = 9.5, go = Math.max(0, u - start) * v, r = m.r - go; const hole = clamp((OUT + 7 - r) / 5), px = lerp(x, x * .72, hole) + (r < OUT - 6 ? Math.sign(x || 1) * (OUT - 6 - r) * .22 * hash(i, 3) : 0); const stop = OUT - 5.9 + 5.5 * hash(i, 5) ** 1.6 - 2.3 * smooth((u - 1.35) / .7), z = Math.max(stop, r); return { ...o, x: px, z, h: Math.PI + (hash(i, 6) - .5) * .4, speed: go > 0 && z > stop ? v : 0, dist: go, fight: z <= stop ? 1 : go > 0 ? 0 : o.fight }; } });
   guards(S, OUT - 2.8, 400, 1, { fight: 1, seed: 2, keep: a => near(a, HOLE) * OUT > 7.5 });
-  for (let i = 0; i < 20; i++) { // they hold it with their shoulders; it gives, they run from under it, turn round, close up, and take the blow
+  for (let i = 0; i < 17; i++) { // they hold it with their shoulders; it gives, they run from under it, turn round, close up, and take the blow
     const row = Math.floor(i / 10), x0 = -6 + (i % 10) * 1.3 + .4 * (hash(i, 1) - .5) + row * .6, run = u + .12 - .16 * hash(i, 2) - row * .12, line = OUT - 6.9 - row * 1.7, z0 = OUT - 1.25 - row * 1.5 - 2.4 * heave * smooth(1.15 - Math.abs(x0) / 9), went = run > 0 ? Math.min(1, run / .82) : 0, go = went * went * (1.7 - .7 * went), z = lerp(z0, line, go), x = lerp(x0, x0 * .92, go);
-    const met = u - 1.72 - .12 * hash(i, 5) - .12 * row, turn = run <= 0 ? 0 : went < 1 ? smooth(run / .2) : 1 - smooth((run - .82) / .26), falls = [2, 6, 15].includes(i), f = falls ? clamp((met - .12 * hash(i, 6)) / .85) : 0;     // the first blow, once the Gauls are there, throws a few of them off their feet
-    S.man('roman', { x, z: z - (met > 0 ? (falls ? 1.1 : .6) * (1 - Math.exp(-met * 5)) : 0), h: turnTo((hash(i, 3) - .5) * .3, Math.PI + (hash(i, 7) - .5) * .5, turn), r: afraid(falls ? [.19, .215, .31, .43][i % 4] : hash(i, 4)), speed: went > 0 && went < 1 ? 7 * smooth(run * 6) : 0, dist: (z0 - z) * (turn > .5 ? 1 : -1), fight: f > 0 ? 0 : run <= 0 ? .35 : smooth((run - .95) * 5), fall: f });
+    const met = u - 1.72 - .12 * hash(i, 5) - .12 * row, turn = run <= 0 ? 0 : went < 1 ? smooth(run / .2) : 1 - smooth((run - .82) / .26), first = i === FIRST, falls = first || [2, 15].includes(i), f = first ? clamp((u - BLOW - .03) / .8) : falls ? clamp((met - .12 * hash(i, 6)) / .85) : 0, flung = first ? Math.max(0, u - BLOW) : 0;     // the first blow, once the Gauls are there, throws a few of them off their feet
+    if (first) duel(S, u, x); S.man('roman', { x: x - .5 * (1 - Math.exp(-flung * 6)), z: z - .8 * (1 - Math.exp(-flung * 6)) - (met > 0 && !first ? (falls ? 1.1 : .6) * (1 - Math.exp(-met * 5)) : 0), h: turnTo((hash(i, 3) - .5) * .3, Math.PI + (hash(i, 7) - .5) * .5, turn), r: afraid(falls ? [.19, .215, .31, .43][i % 4] : hash(i, 4)), speed: went > 0 && went < 1 ? 7 * smooth(run * 6) : 0, dist: (z0 - z) * (turn > .5 ? 1 : -1), fight: f > 0 ? 0 : run <= 0 ? .35 : smooth((run - .95) * 5), fall: f });
   }
   for (let j = 0; j < 24; j++) { const k = (slam - .55 - .25 * hash(j, 21)) / (.7 + .4 * hash(j, 22)); if (k > 0 && k < 1) S.puff(-6 + 13 * hash(j, 23), .2 + .5 * k, OUT - 7.5 - 3 * hash(j, 24), .5 + 1.6 * Math.sqrt(k), .4 * (1 - k) ** 1.5, k, hash(j, 25)); }      // from under their heels
   chips(S, u - .12, 26, HOLE * OUT, OUT - .4, 9, 1); chips(S, u - .5, 34, HOLE * OUT, OUT - .8, 12, 1);
@@ -293,9 +305,10 @@ function riders(S, head, v, t, size = 1) { // two hundred horses on one long cur
   for (let i = 0; i < 132; i++) { const lane = (i % 4 - 1.5) * 2.3 + (hash(i, 1) - .5) * .9, s = head - Math.floor(i / 4) * 3.5 - hash(i, 2) * 1.6 - 1; if (s < -26) continue; const p = path(s), q = path(s + 1.5), h = Math.atan2(q[0] - p[0], q[1] - p[1]), sq = s < 4 ? .62 : 1, x = p[0] + Math.cos(h) * lane * sq, z = p[1] - Math.sin(h) * lane * sq; S.man('rider', { x, z, h, r: hash(i, 3), speed: v, dist: s * 1.05, size }); if (i % 2) S.puff(x - Math.sin(h) * 1.6, S.height(x, z) + .5, z - Math.cos(h) * 1.6, 2.2 * size, .16, hash(i, 4), hash(i, 5)); }
 }
 function charge(S, t, u) { // the giant army from behind: riders come over the grass, blue men turn round
-  trapped(S, t); S.crowds.gaulA.begin(); S.crowds.gaulB.begin(); S.standards.begin(); townsmen(S, 1, { fight: 1, n: 240 });
+  trapped(S, t); for (const n of ['gaulA', 'gaulB']) S.crowds[n].cheer.value = .85 * smooth((1.2 - u) * 3); S.crowds.gaulA.begin();     // they shout at the wall, and hear nothing behind them
+  S.crowds.gaulB.begin(); S.standards.begin(); townsmen(S, 1, { fight: 1, n: 240 });
   const START = 170, front = START - Math.max(0, u) * 15;     // where the first horses are
-  host(S, { plain: u > -.6, fight: m => m.r < OUT + 10 ? 1 : 0, move: (m, o, i) => { const x = o.x, z = o.z; if (z < 118) return o; const hitAt = (START - (z + 1.5)) / 15, d = u - hitAt - .1 * hash(i, 8), inWay = x > -31 && x < 46 && z > 124; if (z > 143 && x > -55 && x < 75) return null; const saw = smooth((u - .35 - Math.max(0, 158 - z) / 38 * .8 - .15 * hash(i, 7)) * 4); o.h = turnTo(o.h, 0, saw * (z > 120 ? 1 : 0)); if (inWay && d > 0) { const f = clamp(d / .85); if (hash(i, 9) < .72) { o.fall = f; o.x += (hash(i, 6) - .5) * 3 * f; o.z -= 3.4 * f; o.up = 1.0 * Math.sin(Math.PI * clamp(d / .55)); } else { o.z -= 5 * d; o.speed = 5; o.dist = 5 * d; o.h = Math.PI; } } return o; } });
+  host(S, { plain: u > 1.15, fight: m => m.r < OUT + 10 ? 1 : 0, move: (m, o, i) => { const x = o.x, z = o.z; if (z < 118) return o; const hitAt = (START - (z + 1.5)) / 15, d = u - hitAt - .1 * hash(i, 8), inWay = x > -31 && x < 46 && z > 124; if (z > 143 && x > -55 && x < 75) return null; const saw = smooth((u - .35 - Math.max(0, 158 - z) / 38 * .8 - .15 * hash(i, 7)) * 4); o.h = turnTo(o.h, 0, saw * (z > 120 ? 1 : 0)); if (inWay && d > 0) { const f = clamp(d / .85); if (hash(i, 9) < .72) { o.fall = f; o.x += (hash(i, 6) - .5) * 3 * f; o.z -= 3.4 * f; o.up = 1.0 * Math.sin(Math.PI * clamp(d / .55)); } else { o.z -= 5 * d; o.speed = 5; o.dist = 5 * d; o.h = Math.PI; } } return o; } });
   for (let i = 0; i < 140; i++) { const row = Math.floor(i / 35), x = -30 + (i % 35) * 2.15 + (hash(i, 1) - .5) * .8, z = Math.max(121 + row * 3 + 5 * hash(i, 5), front + row * 4.2 + hash(i, 2) * 2.4), moving = z > 121.5 + row * 3 + 5 * hash(i, 5); S.man('rider', { x, z, h: Math.PI + (hash(i, 6) - .5) * .12, r: hash(i, 3), speed: moving ? 14 : 0, dist: (START - z) * 1.05, fight: moving ? 0 : 1, size: 1.2 }); if (moving) S.puff(x, S.height(x, z) + .5, z + 2, 2.8, .20, hash(i, 4), hash(i, 7)); }
 }
 function flight(S, t, u) { // everybody runs away, past the camera, screaming
