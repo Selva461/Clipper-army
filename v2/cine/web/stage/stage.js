@@ -75,7 +75,7 @@ export class Stage {
   cloud(n, life, t, at, size, alpha, seed = 0) { for (let j = 0; j < n; j++) { const T = t + hash(j, seed, 42) * life, c = Math.floor(T / life), a = (T % life) / life, p = at(j, c); if (!p) continue; this.puff(p[0] + a * 2.2, (p[2] ?? this.height(p[0], p[1])) + .3 + a * size * .7, p[1] + a, lerp(size * .35, size, Math.sqrt(a)), alpha * Math.min(1, a * 6) * Math.pow(1 - a, 1.4), a, hash(j, c, 47)); } }
   shot(p0, p1, k, arc = .2, size = 1) { // a thrown spear or arrow at k of its way
     if (k <= 0 || k >= 1.5 || this.shaftI >= 400) return; const D = Math.hypot(p1[0] - p0[0], p1[2] - p0[2]), at = u => [lerp(p0[0], p1[0], u), lerp(p0[1], p1[1], u) + D * arc * 4 * u * (1 - u), lerp(p0[2], p1[2], u)], u = Math.min(k, .985), a = at(u), b = at(u + .015), o = this.o;
-    o.position.set(...a); o.lookAt(...b); o.scale.setScalar(size); o.updateMatrix(); this.shafts.setMatrixAt(this.shaftI++, o.matrix);
+    const c = this.w.camera.position; if (Math.hypot(a[0] - c.x, a[1] - c.y, a[2] - c.z) < 3) return; o.position.set(...a); o.lookAt(...b); o.scale.setScalar(size); o.updateMatrix(); this.shafts.setMatrixAt(this.shaftI++, o.matrix);
   }
   // ---------------------------------------------------------------- the frame
   mood(mood) { const key = JSON.stringify(mood); if (this.moodNow === key) return; this.moodNow = key; this.w.setMood(mood); }

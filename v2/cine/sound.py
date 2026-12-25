@@ -232,6 +232,20 @@ def chant(rng):
     return cry + shields
 
 
+def rocks(bus, hits, start, dur, k, rng):
+    """Heavy rocks roll down a hill: the ground growls, they hit it again and again, and the last one comes right past you."""
+    n = min(int((dur + 0.3) * SR), bus.shape[1] - int(start * SR))
+    i, t = int(start * SR), np.arange(n) / SR
+    grow = (0.2 + 0.8 * np.clip(t / dur, 0, 1) ** 1.5) * envelope(n, 0.2, 0.3)
+    for ch in range(2):
+        x = rng.standard_normal(n).astype(np.float32)
+        bus[ch, i:i + n] += (band(x, 35, 170) * 2.2 + band(x, 170, 600) * 0.7 * (0.6 + 0.4 * np.sin(2 * np.pi * 7 * t))) * grow * k
+    for m in range(int(7 * dur)):
+        at = dur * (m + rng.random()) / int(7 * dur)
+        put(hits, thud(rng), start + at, k * (0.25 + 0.6 * (at / dur) ** 2) * rng.uniform(0.6, 1), rng.uniform(-0.8, 0.8))
+    put(hits, drum(42, 0.5, 0.6), start + dur - 0.42, 0.8 * k)
+
+
 def horde(bus, hits, start, dur, k, rng):
     """A sea of men on the move: the ground shakes and the war cry comes nearer, from a murmur behind the hills to all around you."""
     n = min(int((dur + 0.4) * SR), bus.shape[1] - int(start * SR))
@@ -264,6 +278,8 @@ def planned_sound(bus, hits, start, scene, rng):
     for what, a, b, k in heard(scene):
         if what in QUIET:
             battle_sound(bus, hits, start + a, b - a, {**QUIET, what: k}, rng)
+        elif what == "rocks":
+            rocks(bus, hits, start + a, b - a, k, rng)
         elif what == "horde":
             horde(bus, hits, start + a, b - a, k, rng)
         elif what == "hammer":                                       # many mallets, and one close by that keeps time
