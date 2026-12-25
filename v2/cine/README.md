@@ -109,6 +109,10 @@ three.js is MIT licensed (`web/vendor/LICENSE`). Cinzel and EB Garamond are unde
 `animate()` in `web/figures.js` moves every man, horse, elephant and cart on the graphics card. `iAct` holds the gait, the fight and the fall of each one.
 
 Men on foot use ready-made movements: `moves.py` turns the KayKit files into `web/moves.js` (a place and a turn for 14 joints, frame by frame), and the shader blends what a man is in the middle of: idle, walk, run, five blows with a guard between them, a parry, a hit, cheering, two ways to fall, and `fight: 2` for work with a mallet. What we add ourselves: the timing of a blow (slow wind-up, strike in four frames, a stop when it lands), feet that stand still while they are on the ground (`plant()`; `STEP` says how long a step is), shields that stay in front, levelled spears, faces, and arms that point. A new movement: one line in `CLIPS` in `moves.py`, run it, and `take(M_name, ...)` in the shader. Riders and animals keep movements of their own: a trunk that bends and turns, and a gallop with a bending back.
+
+Heavy things that break are worked out once with real physics (Rapier, Apache 2.0) and only played back: `physics/alesia_wall.mjs` gives every post and rail its weight, lets the crowd push, and writes where each piece is, 30 times a second, and when it hits the ground to `web/stage/alesia_fall.js` (113 KB). `web/stage/ruin.js` plays any such file. At most 50 pieces; Rapier itself is never needed to draw a video.
+
+Faces act by themselves (`faces` in the shader of `web/figures.js`): who flees is scared and looks over his shoulder, who strikes grits his teeth, who is hit or falls opens his eyes and mouth wide, everybody blinks and looks about. Two men in five have worried brows (`worried`, `afraid()` in `alesia.js` picks them). Mouths are only on the 160 men nearest to the camera.
 `apart()` in `web/battle.js` keeps bodies from standing in each other.
 
 ## Rating a finished video

@@ -6,7 +6,7 @@ import { JOINTS, CLIPS, DATA } from './moves.js';
 // ---------------------------------------------------------------- bones (one id per vertex)
 const B = { BODY: 0, HEAD: 1, THIGH_L: 2, THIGH_R: 3, SHIN_L: 4, SHIN_R: 5, ARM_L: 6, ARM_R: 7, CLOTH: 8,
   // mounts
-  M_BODY: 9, M_HEAD: 10, FL: 11, FR: 12, BL: 13, BR: 14, FL2: 15, FR2: 16, BL2: 17, BR2: 18, TAIL: 19, TRUNK: 20, EARS: 21, FLAG: 22, EYE: 23, MOUTH: 24, BROW: 25,
+  M_BODY: 9, M_HEAD: 10, FL: 11, FR: 12, BL: 13, BR: 14, FL2: 15, FR2: 16, BL2: 17, BR2: 18, TAIL: 19, TRUNK: 20, EARS: 21, FLAG: 22, EYE: 23, MOUTH: 24, BROW: 25, BROW_MAN: 30, PUPIL: 31,
   UPPER_L: 26, UPPER_R: 27, FORE_R: 28, POLE: 29 };     // upper arms: they follow the shoulder; what hangs on ARM_L and ARM_R also follows the elbow; a pole goes with the hand but stays upright
 
 const m4 = new THREE.Matrix4(), q4 = new THREE.Quaternion(), e3 = new THREE.Euler();
@@ -84,7 +84,7 @@ function shieldGeo(w, h, bend, l, oval) {
 }
 
 // ---------------------------------------------------------------- people
-// Parts that differ from man to man: 1 dark beard, 2 light beard, 3 stern brows, 4 worried brows, 5 plume, 6 moustache.
+// Parts that differ from man to man: 1 dark beard, 2 light beard, 3 stern and 4 worried men (their brows, see `worried`), 5 plume, 6 moustache.
 // Main characters (`star`) have none of these: their look is fixed, and nobody else in the army wears it.
 // look: skin, tunic, armor (mail|linen|scale|none), armorColor, legs, legColor, helmet, helmetColor, plume,
 //       shield {shape, color, trim}, weapon, cape, beard
@@ -127,7 +127,7 @@ function human(b, k, l, { dy = 0, mounted = false, z0 = 0 } = {}) {
   b.add(cyl(0.06, 0.07, 0.12, l), skin, body, { at: o(0, 1.5, 0) });
   // characters, not mannequins: the head is a size and a half, with eyes you can read from across a field
   const H = B.HEAD, hy = 1.66, G = l === 2 ? 1.45 : 1.62, neck = 1.5 + dy, plain = b;
-  b = { add(geo, color, bone, t = {}) { if (bone !== H && bone !== B.EYE && bone !== B.MOUTH && bone !== B.BROW) return plain.add(geo, color, bone, t); const [x, y, z] = t.at, r = t.scale || [1, 1, 1]; return plain.add(geo, color, bone, { ...t, at: [x * G, neck + (y - neck) * G, z0 + (z - z0) * G], scale: r.map(v => v * G) }); } };
+  b = { add(geo, color, bone, t = {}) { if (bone !== H && bone !== B.EYE && bone !== B.MOUTH && bone !== B.BROW && bone !== B.BROW_MAN && bone !== B.PUPIL) return plain.add(geo, color, bone, t); const [x, y, z] = t.at, r = t.scale || [1, 1, 1]; return plain.add(geo, color, bone, { ...t, at: [x * G, neck + (y - neck) * G, z0 + (z - z0) * G], scale: r.map(v => v * G) }); } };
   b.add(sph(0.118, l), skin, H, { at: o(0, hy, 0.005), scale: [1.0, 1.06, 1], tint: SK });
   if (mid) {
     for (const s of [1, -1]) {
@@ -138,17 +138,15 @@ function human(b, k, l, { dy = 0, mounted = false, z0 = 0 } = {}) {
         continue;
       }
       b.add(sph(0.031, 1), '#fbf6ea', B.EYE, { at: o(0.044 * s, hy + 0.008, 0.099), scale: [0.95, 1.2, 0.55], rough: 0.3 });
-      b.add(sph(0.0165, 1), '#1a1210', B.EYE, { at: o(0.040 * s, hy + 0.004, 0.1155), scale: [1, 1.25, 0.5], rough: 0.2 });
+      b.add(sph(0.0165, 1), '#1a1210', B.PUPIL, { at: o(0.040 * s, hy + 0.004, 0.1155), scale: [1, 1.25, 0.5], rough: 0.2 });
       const brow = k.beard || k.hair || '#3a2616';
-      b.add(box(0.062, 0.017, 0.02), brow, star ? B.BROW : H, { at: o(0.045 * s, hy + 0.052, 0.112), rot: [0.1, 0.3 * s, (k.queen ? -.1 : .30) * s], opt: pick(3) });
+      b.add(box(0.062, 0.017, 0.02), brow, star ? B.BROW : B.BROW_MAN, { at: o(0.045 * s, hy + 0.052, 0.112), rot: [0.1, 0.3 * s, (k.queen ? -.1 : .30) * s] });
       if (k.queen) b.add(box(0.022, 0.008, 0.012), '#0f0c10', B.EYE, { at: o(0.072 * s, hy + 0.02, 0.1), rot: [0, 0.75 * s, 0.35 * s] });     // eye paint
-      if (!star) b.add(box(0.058, 0.014, 0.02), brow, H, { at: o(0.045 * s, hy + 0.062, 0.110), rot: [0.1, 0.3 * s, -0.24 * s], opt: 4 });
-      if (cl) b.add(sph(0.0055, 1), '#ffffff', B.EYE, { at: o(0.040 * s + 0.006, hy + 0.013, 0.123), rough: 0.2 });
+      if (cl) b.add(sph(0.0055, 1), '#ffffff', B.PUPIL, { at: o(0.040 * s + 0.006, hy + 0.013, 0.123), rough: 0.2 });
       if (cl) b.add(sph(0.026, 1), skin, H, { tint: SK, at: o(0.116 * s, hy, 0), scale: [0.5, 1.1, 0.8] });
     }
     b.add(sph(0.021, 1), skin, H, { tint: SK, at: o(0, hy - 0.022, 0.125), scale: [1, 0.95, 1.1] });
-    if (cl && k.portrait) b.add(sph(0.026, 1), '#5a1a18', B.MOUTH, { at: o(0, hy - 0.062, 0.112), scale: [1.15, 0.62, 0.5], rough: 0.5 });     // in front of any beard, so it is seen to speak
-    else if (cl) b.add(cap(0.007, 0.04, 1), '#6e2f28', H, { at: o(0, hy - 0.062, 0.106), rot: [0, 0, Math.PI / 2] });
+    if (cl) b.add(sph(0.026, 1), '#5a1a18', B.MOUTH, { at: o(0, hy - 0.062, 0.112), scale: [1.15, 0.62, 0.5], rough: 0.5 });     // in front of any beard, so it is seen to speak, shout and scream; shut it is a line
   }
   if (k.queen) {     // long hair: down the back, a lock on each side of the face, a straight fringe
     b.add(loft([[0, -.2, 0, .14, .055], [0, -.08, 0, .15, .07], [0, .04, 0, .14, .08]], l), k.hair, H, { at: o(0, hy, -0.07) });
@@ -486,11 +484,15 @@ void animate(inout vec3 p, inout vec3 n){
     }
     if(f>0. && f<=1.){ float k=min(f/.12,1.); fade(1.-k); take(fract(r*91.7)<.5 ? M_fall : M_fall_b, f, k); }
   }
-  // faces: everybody blinks, and whoever is being quoted speaks
-  bool head = is(1.)||is(23.)||is(24.)||is(25.);
-  if(is(25.)){ float s=p.x>0.?1.:-1., cx=.073*s, cy=uNeck+.343, a=uFeel.x*.62*s, c=cos(a), q=sin(a); p.xy-=vec2(cx,cy); p.xy=vec2(c*p.x-q*p.y,q*p.x+c*p.y)+vec2(cx,cy+.035*uFeel.y); }
-  if(is(23.) && iAct.w>.6) p.y=mix(p.y, uNeck+.252, .9); else if(is(23.)){ float c=abs(fract(uTime*.29+r*7.)-.5)/.29; p.y=mix(p.y, uNeck+.252, .9*(1.-smoothstep(.04,.11,c))); }
-  if(is(24.)){ float m=uNeck+.139, o=max(uPose.x, .75*run*step(uKind,.5))*(.3+.7*abs(sin(uTime*10.)*sin(uTime*6.1+1.))); p.y=m+(p.y-m)*(.2+1.1*o); }
+  // faces. Everybody blinks and looks about; what happens to a man shows by itself: scared when he flees, is hit or falls, straining when he strikes or takes a blow; and whoever is being quoted speaks
+  bool head = is(1.)||is(23.)||is(24.)||is(25.)||is(30.)||is(31.), browMan = is(30.);
+  float worried=step(.6,fract(r*29.1)), falling=smoothstep(0.,.06,iAct.w), scare=max(max(hurt,falling), worried*run), strain=(1.-scare)*max(max(blow,guard), .7*wind), flee=worried*run*(1.-falling);
+  if(is(25.)||browMan){ float s=p.x>0.?1.:-1., cx=.073*s, cy=uNeck+.343, m=browMan?1.:0., a=(uFeel.x*.62 + .2*strain - m*(.54*worried+.3*scare*(1.-.4*worried)))*s, c=cos(a), q=sin(a); p.xy-=vec2(cx,cy); p.xy=vec2(c*p.x-q*p.y,q*p.x+c*p.y)+vec2(cx,cy+.035*uFeel.y+m*(.014*worried+.026*scare)-.012*strain); }
+  if(is(23.)||is(31.)){ float s=p.x>0.?1.:-1., shut=.252+uNeck, c=abs(fract(uTime*.29+r*7.)-.5)/.29, g=floor(uTime*(.8+1.6*flee)+r*17.), look=fract(sin(g*12.99+r*78.2)*437.5)-.5;
+    if(is(31.)){ p.x+=look*.03; p.y-=.012*flee; }
+    vec2 e=vec2(.071*s,uNeck+.27); p.xy=e+(p.xy-e)*vec2(1.+.16*scare, is(31.) ? 1.-.3*strain : 1.+.32*scare-.45*strain);
+    p.y=iAct.w>.6 ? mix(p.y,shut,.9) : mix(p.y, shut, .9*(1.-smoothstep(.04,.11,c))); }
+  if(is(24.)){ float m=uNeck+.139, talk=.3+.7*abs(sin(uTime*10.)*sin(uTime*6.1+1.)), o=max(max(uPose.x,.75*run*step(uKind,.5))*talk, max(1.15*scare*(.8+.2*talk), max(.9*blow,.35*strain)))*(1.-step(.75,iAct.w)*.7); p.y=m+(p.y-m)*(.2+1.1*o); p.x*=1.-.25*scare+.15*strain; }
   // arms and weapons
   bool man = aBone<8.5||armL||armR||is(22.)||head;
   if(man){
@@ -520,7 +522,7 @@ void animate(inout vec3 p, inout vec3 n){
     // the trunk bends and turns above the hips, against the legs and a little after them: this is where the weight is seen
     float up=clamp((p.y-(uSh-.52))/.4,0.,1.); if(armL||armR||head||is(8.)||is(22.)) up=1.;
     float twist = foot ? .1*idle : .7*((.14+.1*run)*cos(ph-.2)*w + (.55*chop+.8*cut+.45*stab)*wind - (.55*chop+.95*cut+.6*stab)*blow + .25*hurt*sin(r*70.) + .15*idle), bend = foot ? (.09+.16*run)*(lean-.4)*w : .05*w - .1*wind + .22*blow - .25*hurt;
-    if(head){ rx(p,n,uNeck,uZ0, .2*uPose.w - (foot ? 0. : .3*hurt) - (foot ? 0. : .1*run*w) + .1*(lean-.4)*w); ry(p,n,0.,uZ0, (.28*sin(uTime*.6+r*30.)*(1.-w) + .12*ft*sin(tt) + .5*idle*sin(r*99.)) ); }     // the eyes stay where he looks
+    if(head){ rx(p,n,uNeck,uZ0, .2*uPose.w - (foot ? 0. : .3*hurt) - (foot ? 0. : .1*run*w) + .1*(lean-.4)*w); ry(p,n,0.,uZ0, (.28*sin(uTime*.6+r*30.)*(1.-w) + .12*ft*sin(tt) + .5*idle*sin(r*99.) + (foot ? 1.05*flee*pow(max(0.,sin(uTime*1.7+r*61.)),3.)*(fract(r*83.)<.5?-1.:1.) : 0.)) ); }     // the eyes stay where he looks; who flees looks over his shoulder
     if(is(8.)){ float d=clamp((uSh+.06-p.y)/1.05,0.,1.); p.z -= d*(.12+.34*w+.35*run) + d*.07*sin(uTime*5.+d*5.+r*20.) + d*d*.12*w*sin(ph*2.+d*3.); p.x += d*.04*sin(uTime*3.3+r*9.) - d*.1*sin(ph)*w*(uKind<.5?1.:0.); if(uKind>.5){ p.z -= d*.42; p.y += d*d*.34; } }     // a rider's cloak lies over the back of the horse
     if(is(22.)){ float d=clamp((3.45-p.y)/1.15,0.,1.); p.z -= d*(.18+.3*w)+d*.13*sin(uTime*4.2+d*4.+p.x*3.+r*9.); n.z += .5*cos(uTime*4.2+d*4.+p.x*3.); }
     if(foot && !armL && !armR){

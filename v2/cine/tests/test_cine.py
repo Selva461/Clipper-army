@@ -637,3 +637,16 @@ def test_the_ready_made_movements_fit_the_soldiers():
         stands = points[k, low, 1] < points[..., 1].min() + .03
         assert np.abs(np.diff(points[:, 1, 1])).max() < .22, n                 # and no foot jumps from one place to another
         assert stands.sum() >= 2 and abs(np.median(back[stands]) - metres) < .12 * metres, n
+
+
+def test_the_breaking_wall_keeps_to_what_heavy_things_can_do():
+    """web/stage/alesia_fall.js, worked out by physics/alesia_wall.mjs: few pieces, nothing under the ground or flung away, no jump between two pictures, and at the end it lies still."""
+    text = (HERE / "web/stage/alesia_fall.js").read_text(encoding="utf-8")
+    pieces, hits = (json.loads(re.search(rf"{name} = (\[.*?\]);", text)[1]) for name in ("PIECES", "HITS"))
+    raw = np.frombuffer(base64.b64decode(re.search(r"DATA = '([^']+)'", text)[1]), dtype="<i2").reshape(-1, len(pieces), 7) / 32767
+    at, start = raw[:, :, :3] * 16, float(re.search(r"START = (-?[\d.]+)", text)[1])
+    assert len(pieces) <= 50 and len(text) < 160_000
+    assert at[:, :, 1].min() > 0 and np.abs(at).max() < 12
+    assert np.linalg.norm(np.diff(at, axis=0), axis=2).max() < .6, "a piece jumps: faster than 18 m a second"
+    assert np.linalg.norm(at[-1] - at[-6], axis=1).max() < .25, "it still slides about at the end"
+    assert hits == sorted(hits) and all(0 < t < start + len(raw) / 30 + .1 and 0 < hard <= 1 for t, _, _, hard in hits)

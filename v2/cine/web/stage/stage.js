@@ -50,7 +50,7 @@ export class Stage {
   // several shapes that share their places: { parts: [mesh], place(i, x, y, z, ry, s, rx, rz, sy) }
   kit(parts, n) {
     const meshes = parts.map(([geo, color, opt]) => this.many(geo, color, n, opt)), o = this.o;
-    return { meshes, begin() { this.n = 0; }, place(x, y, z, ry = 0, s = 1, rx = 0, rz = 0, sy = s) { o.position.set(x, y, z); o.rotation.set(rx, ry, rz, 'YXZ'); o.scale.set(s, sy, s); o.updateMatrix(); for (const m of meshes) m.setMatrixAt(this.n, o.matrix); this.n++; }, end() { for (const m of meshes) { m.count = this.n; m.visible = this.n > 0; m.instanceMatrix.needsUpdate = true; } } };
+    return { meshes, begin() { this.n = 0; }, place(x, y, z, ry = 0, s = 1, rx = 0, rz = 0, sy = s) { o.position.set(x, y, z); o.rotation.set(rx, ry, rz, 'YXZ'); o.scale.set(s, sy, s); o.updateMatrix(); for (const m of meshes) m.setMatrixAt(this.n, o.matrix); this.n++; }, put(at, q, size) { o.matrix.compose(at, q, size); for (const m of meshes) m.setMatrixAt(this.n, o.matrix); this.n++; }, end() { for (const m of meshes) { m.count = this.n; m.visible = this.n > 0; m.instanceMatrix.needsUpdate = true; } } };
   }
   // ---------------------------------------------------------------- people
   crowd(name, look, n) { this.crowds[name] = new Crowd(this.group, look, n + 8, this.w.shared, look.mount ? undefined : [0, 1, 2, 3]); this.crowds[name].kind = look.mount || 'foot'; return this.crowds[name]; }
