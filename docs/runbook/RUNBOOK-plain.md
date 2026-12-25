@@ -1,6 +1,6 @@
 # Clipper Army: how we do everything (plain version)
 
-Version 1.22, 25 Dec 2026. This is the version for Avles to read and check. Claude follows a more detailed twin
+Version 1.23, 25 Dec 2026. This is the version for Avles to read and check. Claude follows a more detailed twin
 (`RUNBOOK-machine.md`) with the exact commands and file names. Both say the same thing. If you change a step here,
 Claude changes it in both.
 
@@ -80,6 +80,8 @@ record book of every video. The dashboard "My Channels" (Desktop shortcut) shows
   Emperors: 10-15 min per battle, with animated maps and old paintings. ChatClipIt: no long videos.
 - Every long video must be a different kind of story (YouTube stopped paying for "same situation, same outcome").
 - At most 1 long video per channel per day, a full story-style description, and auto-dubbing turned on.
+- **No "made with AI" line:** captions and descriptions never say how the video was made (AI voice, 3D scenes, music). The
+  sources stay, and so does the AI label switch that Instagram and YouTube have in their own settings.
 - **Emperors facts:** every number, name and date must come from a source listed in the description. Where old sources
   disagree, the video says so. No legends presented as fact, no gore, no modern politics. Since 23 Dec it posts without asking you once it passes the checks.
 - **Easy for anyone (your rule, 22 Dec):** a person who knows no history must get it the first time. Everyday words, short
@@ -245,6 +247,7 @@ Done: the Google app is published (23 Dec) and Emperors at War is verified (21 D
 
 | Date | Version | Change |
 |---|---|---|
+| 25 Dec 2026 | 1.23 | Captions and descriptions no longer say how the video was made |
 | 25 Dec 2026 | 1.22 | Emperors Instagram back to 6 Reels a day, most in the US evening and night |
 | 25 Dec 2026 | 1.21 | Emperors Instagram now 3 Reels a day instead of 6 |
 | 24 Dec 2026 | 1.20 | With the laptop off, YouTube and Facebook post up to 10 days ahead and Emperors Instagram posts from a Google script |

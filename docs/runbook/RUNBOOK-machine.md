@@ -1,6 +1,6 @@
 # Clipper Army master runbook: machine version
 
-Version 1.22, 25 Dec 2026. Owner: Avles. Readers: Claude sessions, project threads, any coding agent.
+Version 1.23, 25 Dec 2026. Owner: Avles. Readers: Claude sessions, project threads, any coding agent.
 Plain-English twin: `docs/runbook/RUNBOOK-plain.md` (same steps, same numbers, written for Avles to check).
 
 ---
@@ -255,6 +255,10 @@ R6.3 **Emperors fact rules (CURRENT):**
 4. No per-video OK since 23 Dec (standing posting OK, R1.2): a video that passes the fact rules and R9.3/R9.4 checks posts.
    `python -m factory hold <id> <reason>` still stops one.
 5. Captions/descriptions top quality, facts only (DECIDED 16 Dec).
+   Never write how the video was made (DECIDED, Avles 25 Dec: "no need to show this in the videos that its ai generated"): no
+   "Narration voice is AI-generated (Kokoro). Battle scenes are a 3D reconstruction. Music and sound made for this channel."
+   or similar, in any caption or description. `caption()` in `v2/factory/stages.py` strips it at import. The Sources lines and
+   licence credits stay, and so do the platforms' own AI label settings (R11.3).
 
 R6.4 **Easy for anyone (STANDING, Avles 22 Dec 2026).** His words: "it is very easy to understand", "the storytelling should be
 easy, attractive. Even kids should like it." Applies to every animated video, all channels. It means simple and fun for a general
@@ -712,6 +716,7 @@ long ChatClipIt items going to IG; Related-video links; Test & compare titles/th
 
 | Date | Version | Change | Who |
 |---|---|---|---|
+| 25 Dec 2026 | 1.23 | Captions and descriptions never say how the video was made (AI voice, 3D, music); Sources and platform AI labels stay | Claude, asked by Avles |
 | 25 Dec 2026 | 1.22 | Emperors Instagram back to 6 Reels/day, most in the US evening/night (Avles overruled the 3/day) | Claude, asked by Avles via coordinator |
 | 25 Dec 2026 | 1.21 | Emperors Instagram 3 Reels/day, not 6 (Gemini's decision, Avles: follow it) | Claude, asked via coordinator |
 | 24 Dec 2026 | 1.20 | R3.3 laptop-off posting: YT + FB scheduled up to 10 days ahead, Emperors IG Reels from the Apps Script Drive queue (up to 42), other IG pauses (PR #19) | Claude, from thread "Run posting without the laptop" |
