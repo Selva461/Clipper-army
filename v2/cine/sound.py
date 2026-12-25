@@ -219,6 +219,31 @@ def crack(rng):
     return out / np.abs(out).max()
 
 
+def chant(rng):
+    """One beat of a war cry: thousands of low voices on the same syllable, and their spears on their shields."""
+    n = int(0.9 * SR)
+    t, x = np.arange(n) / SR, rng.standard_normal(n).astype(np.float32)
+    voices = sum(np.sin(2 * np.pi * np.cumsum(f * (1 - 0.18 * t / 0.9)) / SR + rng.random() * 6) for f in rng.uniform(84, 150, 40)).astype(np.float32) / 9
+    cry = band(np.tanh(voices * 1.5) + 0.5 * x, 160, 950) * envelope(n, 0.05, 0.6)
+    shields = np.zeros(n, np.float32)
+    for late in np.abs(rng.normal(0, 0.022, 16)):
+        hit = thud(rng)[: n - int(late * SR)]
+        shields[int(late * SR):int(late * SR) + len(hit)] += hit * 0.2
+    return cry + shields
+
+
+def horde(bus, hits, start, dur, k, rng):
+    """A sea of men on the move: the ground shakes and the war cry comes nearer, from a murmur behind the hills to all around you."""
+    n = min(int((dur + 0.4) * SR), bus.shape[1] - int(start * SR))
+    i, near = int(start * SR), np.linspace(0.25, 1, n, dtype=np.float32) ** 1.6
+    edge = envelope(n, 0.25, 0.5) * near * k
+    for ch in range(2):
+        bus[ch, i:i + n] += (roar(n, rng) * 0.4 + band(rng.standard_normal(n).astype(np.float32), 28, 95) * 1.1) * edge
+    for t in np.arange(0.15, dur - 0.3, 0.92):
+        g = 0.25 + 0.75 * (t / dur) ** 1.4
+        put(hits, band(chant(rng), hi=500 + 5000 * g * g), start + t, 1.15 * k * g, rng.uniform(-0.25, 0.25))
+
+
 def whoosh(dur, rng):
     n = int(dur * SR)
     k = np.linspace(0, 1, n, dtype=np.float32)
@@ -239,6 +264,8 @@ def planned_sound(bus, hits, start, scene, rng):
     for what, a, b, k in heard(scene):
         if what in QUIET:
             battle_sound(bus, hits, start + a, b - a, {**QUIET, what: k}, rng)
+        elif what == "horde":
+            horde(bus, hits, start + a, b - a, k, rng)
         elif what == "hammer":                                       # many mallets, and one close by that keeps time
             for t in start + a + rng.random(int(11 * (b - a))) * (b - a):
                 put(hits, knock(rng), t, 0.22 * k * rng.uniform(0.4, 1), rng.uniform(-0.9, 0.9))
@@ -246,6 +273,7 @@ def planned_sound(bus, hits, start, scene, rng):
                 put(hits, knock(rng), t, 0.55 * k, 0.25)
         elif what == "crack":
             put(hits, crack(rng), start + a + 0.1, 1.1 * k)
+            put(hits, drum(40, 0.9, 0.5), start + a + 0.62, 0.8 * k)            # the ground feels it
         elif what == "horn":
             for note, late in ((50, 0), (57, 0.04), (62, 0.09)):
                 put(hits, horn(note, min(2.6, b - a)), start + a + late, 0.38 * k, 0.2)
@@ -426,7 +454,7 @@ def build(scenes, texts, out, battle):
         act = action(battle, s["phase"]) if s["kind"] == "battle" else dict(QUIET)
         for what, _, _, k in heard(s) if s["kind"] == "board" else ():
             act[what] = max(act.get(what, 0), k)
-        act["heat"] = 0.28 if s["kind"] not in ("battle", "board") else 0.5 + 0.45 * max(act["fight"], 0.8 * act["hooves"], 0.8 * act["elephants"])
+        act["heat"] = 0.28 if s["kind"] not in ("battle", "board") else 0.5 + 0.45 * max(act["fight"], 0.8 * act["hooves"], 0.8 * act["elephants"], 0.8 * act.get("horde", 0))
         acts.append(act)
     speech, spoken = narration(scenes, starts, texts, total)
     fx, hits = np.zeros((2, n), np.float32), np.zeros((2, n), np.float32)

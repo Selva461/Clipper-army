@@ -60,13 +60,14 @@ export class Stage {
     return { meshes, begin() { this.n = 0; }, place(x, y, z, ry = 0, s = 1, rx = 0, rz = 0, sy = s) { o.position.set(x, y, z); o.rotation.set(rx, ry, rz, 'YXZ'); o.scale.set(s, sy, s); o.updateMatrix(); for (const m of meshes) m.setMatrixAt(this.n, o.matrix); this.n++; }, end() { for (const m of meshes) { m.count = this.n; m.visible = this.n > 0; m.instanceMatrix.needsUpdate = true; } } };
   }
   // ---------------------------------------------------------------- people
-  crowd(name, look, n) { this.crowds[name] = new Crowd(this.group, look, n + 8, this.w.shared); this.crowds[name].kind = look.mount || 'foot'; return this.crowds[name]; }
+  crowd(name, look, n) { this.crowds[name] = new Crowd(this.group, look, n + 8, this.w.shared, look.mount ? undefined : [0, 1, 2, 3]); this.crowds[name].kind = look.mount || 'foot'; return this.crowds[name]; }
   // one figure: x, z, h (where he looks), dist (how far he has walked), speed (metres a second), fight 0-1, fall 0-1, up (above the ground), size, low (weapon down), r (who he is)
   man(name, m) {
-    const c = this.crowds[name], cam = this.w.camera.position, y = this.height(m.x, m.z) + (m.up || 0), dx = m.x - cam.x, dy = y - cam.y, dz = m.z - cam.z, size = (m.size || 1) * (1 + .8 * this.high), foot = c.kind === 'foot';
+    const c = this.crowds[name], cam = this.w.camera.position, dx = m.x - cam.x, dz = m.z - cam.z, e = this.eye, side = Math.abs(dx * e.x + dz * e.z), deep = Math.abs(dx * this.dir.x + dz * this.dir.z) + Math.abs(cam.y * this.dir.y) + 40; if (side > deep * e.w + 7) return;     // out of the picture: most of a great army, most of the time
+    const y = this.height(m.x, m.z) + (m.up || 0), dy = y - cam.y, size = (m.size || 1) * (1 + .8 * this.high), foot = c.kind === 'foot';
     const dir = this.dir, along = dx * dir.x + dy * dir.y + dz * dir.z, d = Math.hypot(dx, dy, dz); if (along < -14) return; if (d < (foot ? 1.7 : 2.4) * size && !m.keep) return;     // nobody fills the picture with the back of his head
     const v = m.speed || 0, run = foot ? clamp((v - 2.4) / 2.6) : clamp((v - 4) / 6), far = d * this.fovK / size / (foot ? 1 : 1.5), r = m.r ?? .5;
-    c.put(far < this.q.near ? 0 : far < this.q.mid ? 1 : 2, [m.x, y, m.z, m.h || 0], [(m.dist || 0) / STRIDE[c.kind] * Math.PI * (1 - .35 * run) + r * 6.3, clamp((v - .15) / .6) * (1 + .6 * run), m.fight || 0, m.fall || 0], [r, m.r2 ?? hash(r * 9999, 3), size * (m.same ? 1 : .92 + .16 * hash(r * 9999, 5)), m.low || 0]);
+    c.put(far < this.q.near ? 0 : far < this.q.mid ? 1 : foot && far > this.q.mid * 2.3 ? 3 : 2, [m.x, y, m.z, m.h || 0], [(m.dist || 0) / STRIDE[c.kind] * Math.PI * (1 - .35 * run) + r * 6.3, clamp((v - .15) / .6) * (1 + .6 * run), m.fight || 0, m.fall || 0], [r, m.r2 ?? hash(r * 9999, 3), size * (m.same ? 1 : .92 + .16 * hash(r * 9999, 5)), m.low || 0]);
   }
   // ---------------------------------------------------------------- air
   puff(x, y, z, size, alpha, age, r) { const i = this.dustI; if (i >= this.dustN || alpha <= .004) return; this.dustI++; this.dP.array.set([x, y, z, size], i * 4); this.dQ.array.set([alpha, r, age, this.height(x, z)], i * 4); }
@@ -117,7 +118,7 @@ export class Stage {
     const P = f.from.slice(), T = f.to.slice(); P[0] += n(9.7, 1) * .05; P[1] += n(12.3, 2) * .05; T[0] += n(8.9, 4) * .04; T[1] += n(11.9, 5) * .04; P[1] = Math.max(P[1], H(P[0], P[2]) + .35);
     cam.position.set(...P); cam.fov = f.fov; cam.up.set(f.roll, 1, 0).normalize(); cam.lookAt(...T); const d = Math.hypot(P[0] - T[0], P[1] - T[1], P[2] - T[2]); cam.near = d > 90 ? 2 : .2; cam.far = 9000; cam.updateProjectionMatrix(); cam.updateMatrixWorld();
     this.high = smooth((P[1] - 45) / 70); w.shared.uTac.value = this.high;     // from high above the men are bigger and in the plain colour of their army, or nobody could tell them apart
-    this.dir = cam.getWorldDirection(new THREE.Vector3()); this.fovK = cam.fov / 35; w.focus = f.focus; w.aperture = f.blur * .5; const rad = f.light, kf = Math.min(d, rad * .8);
+    this.dir = cam.getWorldDirection(new THREE.Vector3()); { const x = new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 0); this.eye = { x: x.x, z: x.z, w: Math.tan(cam.fov * Math.PI / 360) * cam.aspect * 1.12 }; } this.fovK = cam.fov / 35; w.focus = f.focus; w.aperture = f.blur * .5; const rad = f.light, kf = Math.min(d, rad * .8);
     w.shadowAround(P[0] + this.dir.x * kf, H(T[0], T[2]) * .5, P[2] + this.dir.z * kf, rad);
     { const L = w.fill, m = w.mood; L.color.setRGB(...m.hor); L.intensity = 1.5; L.position.set(P[0], P[1] + 4, P[2]); L.target.position.set(...T); L.target.updateMatrixWorld(); }
     for (const c of Object.values(this.crowds)) { c.begin(); c.cheer.value = 0; c.pose.set(0, 0, 0, 0); c.feel.set(0, 0, 0); } this.dustI = this.shaftI = 0;

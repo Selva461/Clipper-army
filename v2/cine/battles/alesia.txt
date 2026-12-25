@@ -141,15 +141,15 @@ phase end dusk: town falls 60
 {TWO WALLS} Today there is a giant statue of him, on that hill in France. He lost, and he is a hero there. And Caesar? He won because of a shovel. When everyone expected him to run, or to fight, he did something boring. He built a wall. And then he built another one.
 
 ## Short: chain | One enemy in front, one behind | How Caesar Got Trapped Between Two Armies, and Won
-[board hook | fight 0 .8; whoosh 1]
+[board hook | horde 0 .7; fight 0 .8; whoosh 1]
 You are Julius Caesar, with an army in front of you, and an army behind you. How did you get here? You only wanted one little town.
 [board hill | feet 0 .6; fight 1 .6]
 {RUN UP THAT HILL?} But the town sits on a steep hill. You cannot just run up.
 [board wall | hammer 0-1; whoosh 1 .6; whoosh 2 .5; knock 2; whoosh 3; hammer 5 .5]
 {^SO YOU BUILD A WALL} So you build a wall around it. All the way around. {NOBODY GETS IN} Now no food gets in. {^16 KILOMETRES} But the wall is sixteen kilometres long. {ONE MAN HERE} You have too few Romans for that. {DO NOT STEP HERE} So you hide sharp sticks in the grass, like toy bricks on a dark floor.
-[board army | horn 0; feet 0-1; hammer 1]
+[board army | horn 0; horde 0; feet 0-1; hammer 1]
 {A GIANT ARMY} But then a giant army comes to save the town. {^A SECOND WALL} So you build another wall, behind your back.
-[board trapped | fight 0-2; whoosh 0-1 .6; crack 2]
+[board trapped | horde 0-1 .6; fight 0-2; whoosh 0-1 .6; crack 2]
 {BOTH SIDES AT ONCE} But now you are locked in, too. And they attack from both sides. The wall is breaking.
-[board riders | hooves 0-1; whoosh 1 .6; fight 1; feet 2; horn 4 .8]
+[board riders | hooves 0-1; whoosh 1 .6; fight 1; horde 1 .7; feet 2; horn 4 .8]
 {^THE LONG WAY AROUND} So you send your riders out, the long way around. {LOOK BEHIND YOU} Now the enemy has an army in front, and an army behind. {THEY RUN} They run. {ONE LITTLE TOWN} You wanted one little town. {^ALL OF THIS} Now you have almost all of Gaul.
