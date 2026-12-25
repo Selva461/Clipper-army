@@ -62,9 +62,9 @@ MOODS = ("dawn", "day", "haze", "dusk", "storm", "mist", "night", "thunder")
 
 
 # The eight scenes any battle can use (web/stage/scenes.js): from where they can be seen, and what is heard unless the file says otherwise.
-SCENES = {"march": {"low": ("feet", .8), "side": ("feet", .8), "above": ("feet", .5), "blocked": ("feet", .6), "yoke": ("horde", .4)}, "clash": {"run": ("horde", .8), "close": ("fight", 1.0), "above": ("fight", .7)}, "flank": {"above": ("hooves", .8), "low": ("hooves", 1.0)},
+SCENES = {"march": {"low": ("feet", .8), "side": ("feet", .8), "above": ("feet", .5), "blocked": ("feet", .6), "yoke": ("horde", .4), "guide": ("hush", 1.0)}, "clash": {"run": ("horde", .8), "close": ("fight", 1.0), "above": ("fight", .7)}, "flank": {"above": ("hooves", .8), "low": ("hooves", 1.0)},
           "siege": {"build": ("hammer", 1.0), "wall": ("fight", .8), "breaks": ("crack", 1.0)}, "ambush": {"quiet": ("feet", .4), "rush": ("horde", 1.0)}, "flight": {"faces": ("feet", 1.0), "above": ("feet", .6)},
-          "camp": {"fires": ("hammer", .25), "above": ("hammer", .25)}, "speech": {"leader": ("hush", 1.0), "men": ("horde", .5)}}
+          "camp": {"fires": ("hammer", .25), "above": ("hammer", .25)}, "speech": {"leader": ("hush", 1.0), "men": ("horde", .5), "spy": ("horde", .5)}}
 LANDS = ("plain", "valley", "hill")
 
 

@@ -140,7 +140,7 @@ function human(b, k, l, { dy = 0, mounted = false, z0 = 0 } = {}) {
       b.add(sph(0.031, 1), '#fbf6ea', B.EYE, { at: o(0.044 * s, hy + 0.008, 0.099), scale: [0.95, 1.2, 0.55], rough: 0.3 });
       b.add(sph(0.0165, 1), '#1a1210', B.PUPIL, { at: o(0.040 * s, hy + 0.004, 0.1155), scale: [1, 1.25, 0.5], rough: 0.2 });
       const brow = k.beard || k.hair || '#3a2616';
-      b.add(box(0.062, 0.017, 0.02), brow, star ? B.BROW : B.BROW_MAN, { at: o(0.045 * s, hy + (!star && k.helmet ? 0.022 : 0.052), !star && k.helmet ? 0.12 : 0.112), rot: [0.1, 0.3 * s, (k.queen ? -.1 : .30) * s] });
+      b.add(box(0.062, 0.017, 0.02), brow, star ? B.BROW : B.BROW_MAN, { at: o(0.045 * s, hy + (k.helmet ? star ? 0.034 : 0.022 : 0.052), k.helmet ? 0.12 : 0.112), rot: [0.1, 0.3 * s, (k.queen ? -.1 : .30) * s] });
       if (k.queen) b.add(box(0.022, 0.008, 0.012), '#0f0c10', B.EYE, { at: o(0.072 * s, hy + 0.02, 0.1), rot: [0, 0.75 * s, 0.35 * s] });     // eye paint
       if (cl) b.add(sph(0.0055, 1), '#ffffff', B.PUPIL, { at: o(0.040 * s + 0.006, hy + 0.013, 0.123), rough: 0.2 });
       if (cl) b.add(sph(0.026, 1), skin, H, { tint: SK, at: o(0.116 * s, hy, 0), scale: [0.5, 1.1, 0.8] });
@@ -181,7 +181,7 @@ function human(b, k, l, { dy = 0, mounted = false, z0 = 0 } = {}) {
     if (mid) { b.add(new THREE.ConeGeometry(0.1, 0.2, SEG[l] + 3), hc, H, { at: o(0, hy - 0.03, 0.17), rot: [Math.PI / 2 + .1, 0, 0], ...hm }); b.add(box(0.2, 0.018, 0.05), '#0c0a0a', H, { at: o(0, hy + 0.052, 0.125) }); b.add(cyl(0.14, 0.2, 0.14, l), hc, H, { at: o(0, hy - 0.17, 0), ...hm }); }
     if (k.plume) b.add(new THREE.ConeGeometry(0.045, 0.36, 5), k.plume, H, { at: o(0, hy + 0.4, -0.07), rot: [-.3, 0, 0], opt: pick(5) });
   } else if (k.helmet === 'kettle') {   // an archer's or foot soldier's iron hat with a wide brim
-    b.add(new THREE.SphereGeometry(0.142, SEG[l] + 2, l ? 4 : 8, 0, Math.PI * 2, 0, Math.PI * 0.5), hc, H, { at: o(0, hy + 0.05, 0), scale: [0.96, 1.1, 1.04], ...hm }); b.add(cyl(0.15, 0.225, 0.045, l), hc, H, { at: o(0, hy + 0.045, 0), ...hm });
+    b.add(new THREE.SphereGeometry(0.142, SEG[l] + 2, l ? 4 : 8, 0, Math.PI * 2, 0, Math.PI * 0.5), hc, H, { at: o(0, hy + 0.05, 0), scale: [0.96, 1.1, 1.04], ...(k.straw ? {} : hm) }); b.add(cyl(0.15, 0.225, 0.045, l), hc, H, { at: o(0, hy + 0.045, 0), ...(k.straw ? {} : hm) });
   } else if (k.helmet === 'turban') {   // cloth wound round a pointed steel cap, high enough to leave the eyes and the brows free
     b.add(new THREE.ConeGeometry(0.11, 0.2, SEG[l] + 2), '#c9ccd0', H, { at: o(0, hy + 0.3, 0), ...hm });
     for (const [y, r] of l === 2 ? [[.07, .125]] : [[.045, .122], [.1, .13], [.15, .108]]) b.add(new THREE.TorusGeometry(r, 0.045, l === 2 ? 4 : 7, SEG[l] + 6), hc, H, { at: o(0, hy + 0.06 + y, -0.005), rot: [Math.PI / 2 + (l === 2 ? 0 : (y * 40 % 2 - 1) * .1), 0, 0], tint: star ? 0 : .5 });
@@ -252,6 +252,9 @@ function human(b, k, l, { dy = 0, mounted = false, z0 = 0 } = {}) {
   if (k.weapon === 'axe') {     // a woodcutter's axe with a broad blade, seen from any side
     b.add(cyl(.026, .03, .95, l === 0 ? 1 : 2), wood, AR, { at: o(hx, hyW + .3, hz + .03), rot: [.15, 0, 0] });
     b.add(box(.035, .2, .24), '#d9dde0', AR, { at: o(hx, hyW + .68, hz + .19), ...steel }); b.add(box(.05, .1, .12), '#8d9094', AR, { at: o(hx, hyW + .68, hz + .05), ...steel });
+  }
+  if (k.weapon === 'staff') {      // a shepherd's stick with a bent top
+    b.add(cyl(.02, .024, 1.75, l === 0 ? 1 : 2), wood, B.POLE, { at: o(hx, hyW + .02, hz) }); b.add(new THREE.TorusGeometry(.1, .02, 5, 10, Math.PI * 1.25).rotateZ(-.25), wood, B.POLE, { at: o(hx + .1, hyW + .89, hz) });
   }
   if (k.weapon === 'mallet') {     // to drive posts and stakes in: a short trunk on a handle
     b.add(cyl(.022, .026, .85, l === 0 ? 1 : 2), wood, AR, { at: o(hx, hyW + .27, hz) }); b.add(cyl(.105, .105, .34, l), '#a9743c', AR, { at: o(hx, hyW + .66, hz), rot: [Math.PI / 2, 0, 0] });
@@ -444,6 +447,7 @@ void follow(inout vec3 p, inout vec3 n, int j){     // a point of the standing b
 const ANIM = KIT + /* glsl */`
 attribute vec4 iPos; attribute vec4 iAct; attribute vec4 iVar; attribute float aBone; attribute vec3 aMat;
 uniform float uTime, uHip, uKnee, uSh, uNeck, uKind, uWind, uZ0, uMz;
+uniform float uBrow;                       // how far a main character lifts his brows: less under a helmet
 uniform vec2 uArms;                         // what they carry: a shield, something on a long pole
 uniform float uCheer;                       // shouting and shaking weapons, each man in his own time
 uniform vec3 uFeel;                         // main characters only: brows (0 stern, -1 sad), brows lifted, and how much they move while they stand
@@ -487,7 +491,7 @@ void animate(inout vec3 p, inout vec3 n){
   // faces. Everybody blinks and looks about; what happens to a man shows by itself: scared when he flees, is hit or falls, straining when he strikes or takes a blow; and whoever is being quoted speaks
   bool head = is(1.)||is(23.)||is(24.)||is(25.)||is(30.)||is(31.), browMan = is(30.);
   float worried=step(.6,fract(r*29.1)), falling=smoothstep(0.,.06,iAct.w), scare=max(max(hurt,falling), worried*run), strain=(1.-scare)*max(max(blow,guard), .7*wind), flee=worried*run*(1.-falling);
-  if(is(25.)||browMan){ float s=p.x>0.?1.:-1., cx=.073*s, cy=uNeck+.343, a=((browMan ? clamp(uFeel.x*.62-.54*worried-.3*scare*(1.-.4*worried), -.8, .3) : uFeel.x*.62) + .2*strain)*s, c=cos(a), q=sin(a); p.xy-=vec2(cx,cy); p.xy=vec2(c*p.x-q*p.y,q*p.x+c*p.y)+vec2(cx,cy+(browMan ? min(.016, max(.012*worried+.01*scare, .012*uFeel.y)) : .035*uFeel.y)-.012*strain); }
+  if(is(25.)||browMan){ float s=p.x>0.?1.:-1., cx=.073*s, cy=uNeck+.343, a=((browMan ? clamp(uFeel.x*.62-.54*worried-.3*scare*(1.-.4*worried), -.8, .3) : uFeel.x*.62) + .2*strain)*s, c=cos(a), q=sin(a); p.xy-=vec2(cx,cy); p.xy=vec2(c*p.x-q*p.y,q*p.x+c*p.y)+vec2(cx,cy+(browMan ? min(.016, max(.012*worried+.01*scare, .012*uFeel.y)) : uBrow*uFeel.y)-.012*strain); }
   if(is(23.)||is(31.)){ float s=p.x>0.?1.:-1., shut=.252+uNeck, c=abs(fract(uTime*.29+r*7.)-.5)/.29, g=floor(uTime*(.8+1.6*flee)+r*17.), look=fract(sin(g*12.99+r*78.2)*437.5)-.5;
     if(is(31.)){ p.x+=look*.03; p.y-=.012*flee; }
     vec2 e=vec2(.071*s,uNeck+.27); p.xy=e+(p.xy-e)*vec2(1.+.16*scare, is(31.) ? 1.-.3*strain : 1.+.32*scare-.45*strain);
@@ -511,7 +515,7 @@ void animate(inout vec3 p, inout vec3 n){
       if(handL) rx(p,n,el,ez, -(.1+.35*run)*w - .3*uPose.z*(1.+.4*sin(uTime*3.1)) - .25*ft - .35*guard - .2*idle - .5*work);
       rx(p,n,uSh,uZ0, (.18+.2*run)*cos(late)*w*swing - ft*(.18+.1*sin(tt*.7+1.)) - .5*hurt - .55*guard + .35*blow - .55*uPose.z - cheer*.35); ry(p,n,.2,uZ0, .6*uPose.z - .25*wind + .3*guard); }
     if(foot){     // the ready-made movement; an arm that levels a spear, carries a shield or points at something does that instead
-      float own = armR ? max(low, smoothstep(0.,.5,abs(uPose.y))) : armL ? max(uArms.x*mix(.75,.6,ft)*(1.-uCheer), smoothstep(0.,.5,abs(uPose.z))) : 0.; if(iVar.w<0.) own=.85; own *= 1.-smoothstep(0.,.12,iAct.w);     // who bows lets his arms hang
+      float own = armR ? max(low, smoothstep(0.,.5,abs(uPose.y))) : armL ? max(uArms.x*mix(.75-.4*run,.6,ft)*(1.-uCheer), smoothstep(0.,.5,abs(uPose.z))) : 0.; if(iVar.w<0.) own=.85; own *= 1.-smoothstep(0.,.12,iAct.w);     // who bows lets his arms hang
       if(armL||armR){
         int j = is(26.) ? J_upper_l : is(27.) ? J_upper_r : handL ? J_fore_l : is(28.) ? J_fore_r : J_hand_r;
         if(pole){ vec3 g=JOINT[J_hand_r], m=g, o=n, c=a; follow(m,o,J_hand_r); follow(a,b,j); float up=(1.-ft)*(1.-smoothstep(0.,.3,iAct.w)); a=mix(a,c-g+m,up); b=mix(b,n,up); }     // who only walks holds his spear upright
@@ -586,9 +590,9 @@ void animate(inout vec3 p, inout vec3 n){
   vMat=aMat; vP0=position; vRand=r; vShift=iVar.y;
 }`;
 
-export function crowdMaterial(kind, shared, tag, coats, envIntensity = 1, pose = new THREE.Vector4(), cheer = { value: 0 }, feel = new THREE.Vector3(), arms = new THREE.Vector2()) {
+export function crowdMaterial(kind, shared, tag, coats, envIntensity = 1, pose = new THREE.Vector4(), cheer = { value: 0 }, feel = new THREE.Vector3(), arms = new THREE.Vector2(), brow = .035) {
   const pv = PIVOTS[kind || 'foot'];
-  const uniforms = { uMoves: { value: MOVES }, uTime: shared.uTime, uHip: { value: pv.hip }, uKnee: { value: pv.knee }, uSh: { value: pv.sh }, uNeck: { value: pv.neck }, uKind: { value: pv.kind }, uWind: { value: 1 }, uZ0: { value: pv.z0 }, uMz: { value: pv.mz }, uPose: { value: pose }, uFeel: { value: feel }, uCheer: cheer, uArms: { value: arms }, uTac: shared.uTac, uTag: { value: new THREE.Color(tag) } };
+  const uniforms = { uMoves: { value: MOVES }, uTime: shared.uTime, uHip: { value: pv.hip }, uKnee: { value: pv.knee }, uSh: { value: pv.sh }, uNeck: { value: pv.neck }, uKind: { value: pv.kind }, uWind: { value: 1 }, uZ0: { value: pv.z0 }, uMz: { value: pv.mz }, uPose: { value: pose }, uFeel: { value: feel }, uCheer: cheer, uArms: { value: arms }, uBrow: { value: brow }, uTac: shared.uTac, uTag: { value: new THREE.Color(tag) } };
   const mat = new THREE.MeshStandardMaterial({ vertexColors: true, side: THREE.FrontSide, envMapIntensity: envIntensity });
   mat.onBeforeCompile = s => {
     Object.assign(s.uniforms, uniforms);
@@ -628,7 +632,7 @@ export function crowdMaterial(kind, shared, tag, coats, envIntensity = 1, pose =
 export class Crowd {
   constructor(scene, look, max, shared, levels = [0, 1, 2]) {
     this.pose = new THREE.Vector4(); this.cheer = { value: 0 }; this.feel = new THREE.Vector3();
-    const { mat, depth } = crowdMaterial(look.mount, shared, look.tag || look.tunic, look.mount === 'horse' && !look.oneCoat, 1, this.pose, this.cheer, this.feel, new THREE.Vector2(look.shield ? 1 : 0, ['spear', 'sarissa', 'javelin', 'standard'].includes(look.weapon) ? 1 : 0));
+    const { mat, depth } = crowdMaterial(look.mount, shared, look.tag || look.tunic, look.mount === 'horse' && !look.oneCoat, 1, this.pose, this.cheer, this.feel, new THREE.Vector2(look.shield ? 1 : 0, ['spear', 'sarissa', 'javelin', 'standard'].includes(look.weapon) ? 1 : 0), look.helmet ? .012 : .035);
     this.levels = levels.map(l => {
       const g = figure(look, l), cap = l === 0 ? Math.min(max, 160) : max;
       for (const [name] of [['iPos'], ['iAct'], ['iVar']]) g.setAttribute(name, new THREE.InstancedBufferAttribute(new Float32Array(cap * 4), 4).setUsage(THREE.DynamicDrawUsage));

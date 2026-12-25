@@ -6,7 +6,7 @@ import * as THREE from 'three';
 import { TAU, back, turnTo, beat, clamp, lerp, smooth, hash, glide, ribbon } from './stage.js';
 import { THINGS, HIT, WIDE, box, cyl, afraid, chips, buildThings, fallDust } from './things.js';
 
-const PI = Math.PI, KITS = [...THINGS, 'flagA', 'flagB', 'logs', 'fire', 'trunks', 'stones', 'gate'];
+const PI = Math.PI, KITS = [...THINGS, 'flagA', 'flagB', 'logs', 'fire', 'trunks', 'stones', 'gate', 'sheep'];
 const land = S => S.job.set.land, half = S => land(S) === 'valley' ? 21 : 42;      // how far the armies reach to each side
 const height = S => (x, z) => { const r = Math.hypot(x, z), base = S.land(x, z) * lerp(.2, 1, smooth((r - 90) / 160)), side = Math.abs(x) + 3 * Math.sin(z * .045 + 1) + 2 * Math.sin(z * .11);
   if (land(S) === 'valley') return base + 19 * smooth((side - 25) / 42) * (1 - .8 * smooth((Math.abs(z) - 150) / 160)); if (land(S) === 'hill') return base + 15 * smooth((z - 8) / 62) * (1 - smooth((r - 150) / 120)); return base; };
@@ -25,6 +25,9 @@ function build(S) {
   S.trunks = S.kit([[cyl(.26, .4, 7.5, 8).rotateZ(PI / 2), '#6b4a2c', { vary: .3 }], ...[[-2.2, .5], [-.6, -.7], [1.1, .6], [2.6, -.5]].map(([x, a]) => [cyl(.05, .12, 1.7, 5, .85).rotateX(a).rotateZ(.5).translate(x, .1, 0), '#5b3a1d']), [new THREE.IcosahedronGeometry(.62, 1).scale(1.5, .8, 1).translate(-3.9, .15, 0), '#5f7340', { vary: .3 }]], 40);
   S.stones = S.kit([[new THREE.IcosahedronGeometry(.8, 0).scale(1.2, .85, 1), '#9a958a', { vary: .3 }]], 40);
   S.gate = S.kit([[cyl(.05, .06, 2, 6, 1).translate(-.85, 0, 0), '#6b4726'], [cyl(.05, .06, 2, 6, 1).translate(.85, 0, 0), '#6b4726'], [cyl(.05, .05, 2.3, 6).rotateZ(PI / 2).translate(0, 1.55, 0), '#8a5f33']], 2);
+  const wool = new THREE.IcosahedronGeometry(.42, 1).scale(.85, .82, 1.2).translate(0, .72, 0), hoof = [[.17, .3], [-.17, .3], [.17, -.3], [-.17, -.3]].map(([x, z]) => [cyl(.045, .045, .45, 5, .22).translate(x, 0, z), '#2b2320']);
+  S.sheep = S.kit([[wool, '#f4efe2', { vary: .12 }], [new THREE.IcosahedronGeometry(.18, 1).scale(.8, 1, 1.25).translate(0, .92, .58), '#2b2320'], ...[-1, 1].map(s => [new THREE.IcosahedronGeometry(.035, 1).translate(.1 * s, .99, .72), '#ffffff']), ...hoof], 12);
+  S.crowd('shepherd', { tunic: '#8a6a3f', skin: looks[units[S.team[1].foot[0]]].skin, hair: '#5a3a1e', beard: '#5a3a1e', helmet: 'kettle', straw: true, helmetColor: '#d9b65c', armor: 'none', weapon: 'staff', legs: '#5d4a33' }, 2);
   for (const T of S.team) S.crowd(`bare ${T.n}`, { ...looks[units[T.foot[0]]], mount: undefined, shield: null, weapon: null, armor: undefined, helmet: undefined, plume: undefined, cape: undefined, greaves: undefined }, 200);
   const W = 21, way = Array.from({ length: 40 }, (_, i) => { const q = i / 39, a = lerp(-PI * .82, 0, q); return [Math.sin(a) * W, 4 - Math.cos(PI + a) * lerp(30, 26, q)]; }); S.way = ribbon(way, 6, S.team[0].color, S.height, .9); S.group.add(S.way); S.wayLine = way;
 }
@@ -65,6 +68,18 @@ const act = {
     for (const k of b.foot) { S.crowds[k].cheer.value = .8; S.crowds[k].pose.x = .9; } for (const s of [-1, 1]) ranks(S, b, { cols: 30, rows: 6, dx: 1.25, dz: 1.3, seed: 15 + s, flags: 40 }, m => { const x = 2.7 + m.d, z = m.x - 13; return { x: s * x, z, h: -s * PI / 2 + (m.h(1) - .5) * .5 }; });
     leader(S, b, { x: 4.6, z: 4.6, h: -2.2 }, [.9, 0, .5 + .5 * Math.sin(t * 3), .3], [.5, 1, 1]);
   },
+  // a shepherd stands at the road with his sheep and shows the leader of `a` which way to go
+  guide(S, a, b, t) {
+    const point = smooth((t - .3) * 4), nod = Math.sin(t * 3.1); S.crowds.shepherd.pose.set(1, 0, 1.5 * point + .15 * Math.sin(t * 7) * point, .5 * nod); S.crowds.shepherd.feel.set(-.1, .8 + .4 * nod, 1.3);
+    S.man('shepherd', { x: .8, z: .2, h: -.35 + .12 * nod, r: .5, same: true, keep: true }); flock(S, [[1.75, .7], [2.2, -.6], [2.2, 1.7], [3.0, .5], [2.6, -1.9]], t);
+    const led = leader(S, a, { x: -.8, z: -.1, h: .65 + .3 * smooth((t - .7) * 3) }, [0, 0, 0, .35 * Math.sin(t * 2.2)], [.1, .9, 1.5]); if (!led) S.man(a.foot[0], { x: -1.0, z: -.1, h: .9, r: .3, keep: true });
+    ranks(S, a, { cols: 7, rows: 40, dx: 1.35, dz: 1.8, seed: 17, flags: 40 }, m => ({ x: m.x - 1.4, z: -2.6 - m.d, h: (m.h(1) - .5) * .5 + .25 }));
+  },
+  // the shepherd again: he belongs to `a`. He stands beside their leader, with their army behind him, and waves
+  spy(S, a, b, t) {
+    act.speech(S, a, b, t, { talk: 0 }); const wave = .5 + .5 * Math.sin(t * 9), x = a.hero[0] && S.job.looks[S.job.units[a.hero[0]]].mount ? 1.5 : 1.15; S.crowds.shepherd.pose.set(.5, 0, 1.1 + .5 * wave, .25 * Math.sin(t * 3)); S.crowds.shepherd.feel.set(.25, 1, 1.3);
+    S.man('shepherd', { x, z: 1.1, h: .1 * Math.sin(t * 2), r: .5, same: true, keep: true, size: 1.05 }); flock(S, [[x + 1.2, 1.5], [x + .75, .1]], t);
+  },
   // two armies run at each other, meet at `hit` seconds, and fight; from then on `a` slowly pushes `b` back
   clash(S, a, b, t, { hit = -4, push = .35 } = {}) {
     const u = t - hit, front = push * Math.max(0, u - .8), W = Math.floor(half(S) / 1.4 * 2), V = 6.2;
@@ -86,7 +101,7 @@ const act = {
   },
   // a wall of posts, `a` behind it, `b` in front of it. rise(x): how far a post is out of the ground; breaks: seconds since it gave way
   siege(S, a, b, t, { rise, breaks } = {}) {
-    const W = half(S) + 6; wall(S, W, rise || (() => 1), breaks); if (rise) return; const u = breaks ?? -9;     // while it is being built nobody attacks
+    const W = half(S) + 6; wall(S, W, rise || (() => 1), breaks, 0, !rise); if (rise) return; const u = breaks ?? -9;     // while it is being built nobody attacks
     ranks(S, b, { cols: Math.floor(W / 1.4 * 2), rows: 24, dx: 1.4, dz: 1.8, seed: 5, gap: 17 }, m => { const hole = Math.abs(m.x) < WIDE + .4, z0 = 1.5 + m.d; if (!hole || u < 0) return { x: m.x, z: z0, h: PI + (m.h(6) - .5) * .3, fight: m.row < 1 ? 1 : 0 };
       const go = Math.max(0, u - .5 - m.d * .02) * 9, stop = -5.6 + 5 * m.h(5) ** 1.6 - 2.3 * step(u, 1.35, 2.1) - 1.2 * step(u, 2.1, 5), z = Math.max(stop + m.row * .35, z0 - go), on = go > 0 && z > stop + m.row * .35; return { x: lerp(m.x, m.x * .75, clamp((5 - z) / 5)), z, h: PI + (m.h(6) - .5) * .4, speed: on ? 9 : 0, dist: go, fight: on ? 0 : go > 0 ? 1 : m.row < 1 ? 1 : 0 }; });
     ranks(S, a, { cols: Math.floor(W / 1.7 * 2), rows: 2, dx: 1.7, dz: 1.7, seed: 6, flags: 30 }, m => { const near = Math.abs(m.x) < WIDE + 1, x = m.x, z0 = -1.5 - m.d; if (!near || breaks === undefined) return { x, z: z0, h: (m.h(1) - .5) * .4, fight: m.row ? 0 : .7 };
@@ -100,8 +115,8 @@ const act = {
     const u = t - rush, go = 1.35 * Math.min(t, rush + .25), valley = land(S) === 'valley', far = valley ? 24 : 17;
     ranks(S, a, { cols: 4, rows: 56, dx: 1.25, dz: 1.9, seed: 11, flags: 50 }, m => { const z = 48 - m.d + go - 10, s = m.col < 2 ? -1 : 1, seen = smooth((u - .15 - .5 * m.h(1)) * 4), fear = u > 0, met = u - far / 8.5 - .5 * m.h(2), f = met > 0 && m.h(3) < .45 ? fell(met - 1.5 * m.h(4)) : 0; return { x: m.x + s * .3 * seen, z, h: turnTo((m.h(5) - .5) * .15, s * PI / 2 + (m.h(6) - .5) * .5, seen), speed: u < .25 ? 1.5 : 0, dist: go, r: fear ? afraid(m.r) : m.r, fight: f ? 0 : smooth(met * 3), fall: f }; });
     for (const s of [-1, 1]) ranks(S, b, { cols: 58, rows: 7, dx: 1.7, dz: 1.8, seed: 12 + s, flags: u > 0 ? 60 : 1e6 }, m => { const wake = u + .55 - .5 * m.h(1), up = back(clamp(wake / .35)), start = u - .1 - .45 * m.h(2), v = 8.5, x1 = 2.9 + m.row * 1.15 + .7 * m.h(3), x0 = far + m.d + 2.5 * Math.sin(m.x * .3), run = Math.max(0, start) * v, x = Math.max(x1, x0 - run), on = start > 0 && x > x1, peep = .5 * smooth(Math.sin(t * .9 + m.r * 40) * 3 - 1.6);
-      if (on && m.i % 5 === 0) dust(S, s * (x + 1), m.x, .5, m.i, 1.9, .14); return { x: s * x, z: m.x, up: u < 0 && wake < .35 ? -1.15 * (1 - up) + (wake < 0 ? .3 * peep : 0) : 0, h: -s * PI / 2 + (m.h(4) - .5) * .3, speed: on ? v : 0, dist: run, fight: start > 0 && !on ? 1 : 0 }; });
-    for (let i = 0; i < 640; i++) { const s = i % 2 ? 1 : -1, x = s * (far - 1.2 + 13 * hash(i, 71)), z = (hash(i, 72) - .5) * 104; S.tufts.place(x, S.height(x, z) - .03, z, hash(i, 73) * 6, 1.8 + 1.1 * hash(i, 74), 0, 0, 1.6 + .7 * hash(i, 75)); }     // the tall grass they hide in
+      if (on && m.i % 5 === 0) dust(S, s * (x + 1), m.x, .5, m.i, 1.9, .14); return { x: s * x, z: m.x, up: u < 0 && wake < .35 ? -1.4 * (1 - up) + (wake < 0 ? .3 * peep : 0) : 0, h: -s * PI / 2 + (m.h(4) - .5) * .3, speed: on ? v : 0, dist: run, fight: start > 0 && !on ? 1 : 0 }; });
+    for (let i = 0; i < 860; i++) { const s = i % 2 ? 1 : -1, x = s * (far - 1.2 + 13 * hash(i, 71)), q = 2 * hash(i, 72) - 1, z = 52 * q * Math.abs(q) ** 1.2; S.tufts.place(x, S.height(x, z) - .03, z, hash(i, 73) * 6, 2.2 + 1.2 * hash(i, 74), 0, 0, 1.6 + .7 * hash(i, 75)); }     // the tall grass they hide in
   },
   // everybody of `a` runs, towards +z, and `b` comes after them
   flight(S, a, b, t) {
@@ -113,7 +128,8 @@ const act = {
     const W = Math.min(26, half(S)); for (let i = 0; i < 40; i++) { const x = (i % 8 - 3.5) * W / 4 + (hash(i, 1) - .5), z = -6 - Math.floor(i / 8) * 7.5; if (Math.abs(x) < 2.6) continue; S.tents.place(x, S.height(x, z), z, (hash(i, 2) - .5) * .25, 1.1); }
     for (const [n, [x, z]] of [[-4.6, 1.2], [4.9, .4], [-12, 2.6], [12.5, 3], [0, -9.5]].entries()) { const y = S.height(x, z); S.logs.place(x, y + .1, z, n, 1); const q = 1 + .16 * Math.sin(t * 13 + n * 3) + .1 * Math.sin(t * 23 + n); S.fire.place(x, y + .05, z, t * 2 + n, 1, .06 * Math.sin(t * 9 + n), 0, q); for (let j = 0; j < 5; j++) { const k = (t * .4 + j / 5 + hash(n, j)) % 1; S.puff(x + .5 * k, y + 1.2 + 3.4 * k, z, .5 + 1.5 * k, .13 * (1 - k), k, hash(n, j)); }
       for (let i = 0; i < 7; i++) { const g = i / 7 * TAU + n; if (Math.cos(g) > .75) continue; const d = 1.75 + .25 * hash(i, n), X = x + Math.sin(g) * d, Z = z + Math.cos(g) * d; S.man(a.foot[0], { x: X, z: Z, h: g + PI + .3 * Math.sin(t * .5 + i * 2 + n), r: hash(i, n, 3) }); } }
-    for (const s of [-1, 1]) { const w = (t * 1.3 + 12 + s * 5) % 24, x = s * (w < 12 ? w - 6 : 18 - w), z = 5.6 + s * .8; S.man(a.foot[0], { x, z, h: (w < 12 ? s : -s) * PI / 2, r: .3 + .2 * s, speed: 1.3, dist: t * 1.3 }); }
+    for (const s of [-1, 1]) { const w = (t * 1.3 + 12 + s * 5) % 24, x = s * (w < 12 ? w - 6 : 18 - w), z = -2.6 + s * .8; S.man(a.foot[0], { x, z, h: (w < 12 ? s : -s) * PI / 2, r: .3 + .2 * s, speed: 1.3, dist: t * 1.3 }); }
+    leader(S, a, { x: 2.6 * Math.sign(S.w.camera.position.x || 1), z: 3.0, h: .3 * Math.sin(t * .8) }, [0, 0, 0, .7 * Math.sin(t * 1.3)], [-.5, 1.1, 1.5]);     // the leader looks over his shoulder
     wall(S, W + 14, () => 1, undefined, -46); for (let i = 0; i < 6; i++) { const x = (i - 2.5) * W / 3; flagOf(S, a).place(x, S.height(x, -3), -3, .3 * Math.sin(t * 2 + i), 1); }
   },
   // the leader of `a` in front of his men. cheers: 0-1
@@ -123,13 +139,14 @@ const act = {
     ranks(S, a, { cols: 26, rows: 10, dx: 1.3, dz: 1.6, seed: 32, flags: 60 }, q => ({ x: q.x, z: 8.4 + q.d, h: PI + Math.atan2(-q.x, 9 + q.d) * -1 }));
   },
 };
+const flock = (S, at, t) => at.forEach(([x, z], i) => { const hop = Math.max(0, Math.sin(t * 2.4 + i * 2.1)) ** 8; S.sheep.place(x, S.height(x, z) + .1 * hop, z, 2.2 * hash(i, 1) - 1.1 + .25 * Math.sin(t * .9 + i), .95 + .2 * hash(i, 2), .05 * Math.sin(t * 2 + i)); });
 // a straight wall of posts along x at z = Z, with its broken middle if `breaks` says so
-function wall(S, W, rise, breaks, Z = 0) {
+function wall(S, W, rise, breaks, Z = 0, towers = true) {
   if (breaks !== undefined) S.fall.play(breaks, x => ({ x, z: Z, turn: 0 }), S.height, S); const gone = x => breaks !== undefined && Math.abs(x) < WIDE;
   for (let i = 0, n = Math.floor(W * 4); i < n; i++) { const x = (i + .5) * .5 - W, k = rise(x); if (k <= 0 || gone(x)) continue; S.posts.place(x, S.height(x, Z) + .75 - 4.6 * (1 - back(k)), Z, (hash(i, 6) - .5) * .2, .94 + .1 * hash(i, 8), 0, (hash(i, 3) - .5) * .06, .93 + .16 * hash(i, 2)); }
   for (let i = 0, n = Math.floor(W); i < n; i++) { const x = i * 2 + 1 - W, k = rise(x); if (k < 1 || gone(x)) continue; S.rails.place(x, S.height(x, Z) + .75, Z, 0); }
   for (let i = 0, n = Math.floor(W / 2); i < n; i++) { const x = i * 4 + 2 - W, k = rise(x); if (k > 0) S.banks.place(x, S.height(x, Z) - 1.4 * (1 - smooth(k)), Z, 0, 1); }
-  for (let x = -W + 6; x < W; x += 24) if (rise(x) >= 1 && (breaks === undefined || Math.abs(x) > WIDE + 3)) S.towers.place(x, S.height(x, Z), Z, 0, 1);
+  for (let x = -W + 6; x < W && towers; x += 24) if (rise(x) >= 1 && (breaks === undefined || Math.abs(x) > WIDE + 3)) S.towers.place(x, S.height(x, Z), Z, 0, 1);
 }
 
 // ------------------------------------------------------------------ where the camera stands. m: 1 or -1, so that the same view is not always from the same side
@@ -139,6 +156,7 @@ const VIEWS = {
   march: { low: (S, k, t, m, e, u) => { const z = 6 + 1.55 * u, x = road(S)(z) - road(S)(6); return { from: on(S, x + m * lerp(2.6, 1.7, k), z + lerp(8.4, 6.2, k), lerp(1.0, 1.5, k)), to: [x - m * .3, lerp(1.7, 1.6, k), z - 3], fov: 44, focus: 8 }; },
     side: (S, k, t, m) => ({ from: on(S, m * 9.5, lerp(-9, 1, k), 1.8), to: [0, 1.5, lerp(-7, 3.5, k)], fov: 44 }),
     blocked: (S, k, t, m) => ({ from: on(S, m * lerp(2.6, 1.4, k), lerp(10.6, 9.4, k), lerp(4.1, 3.6, k)), to: [0, 1.1, -1], fov: 48, focus: 9 }),
+    guide: (S, k, t, m) => ({ from: on(S, lerp(.9, .4, k), lerp(7.0, 6.0, k), lerp(1.9, 1.75, k)), to: [.2, 1.35, 0], fov: 46, focus: 6.4 }),
     yoke: (S, k, t, m) => ({ from: on(S, -lerp(2.3, 1.7, k), lerp(8, 6.6, k), lerp(1.5, 1.75, k)), to: [.1, 1.15, -1], fov: 44, focus: 8 }),
     above: (S, k, t, m) => ({ from: [m * lerp(30, 24, k), lerp(32, 21, glide(k)), lerp(28, 14, k)], to: [land(S) === 'valley' ? -2 : -5, 0, lerp(-24, -16, k)], fov: 42 }) },
   clash: { run: (S, k, t, m, e, u) => ({ from: on(S, m * lerp(13, 9.5, k), lerp(-1.6, -2.4, k), lerp(2.2, 6.4, smooth(k * 1.25))), to: [-m * lerp(7, 3, k), lerp(1.6, .6, k), lerp(0, 1, k)], fov: 58, focus: 13, shake: 1 + 9 * hitAt(u, e) }),
@@ -148,7 +166,7 @@ const VIEWS = {
     low: (S, k, t, m, e, u) => ({ from: on(S, m * lerp(5, 3.2, k), lerp(8.5, 7.4, k), lerp(3.4, 3.1, k)), to: [0, 2.0, 24], fov: 52, focus: 12, shake: 1 + 8 * hitAt(u, e) }) },
   siege: { build: (S, k, t, m) => ({ from: on(S, m * lerp(9, 7.5, k), lerp(-10, -9, k), lerp(2.0, 2.4, k)), to: [-m * lerp(4, 1, k), 1.8, -.5], fov: 50, focus: 10 }),
     wall: (S, k, t, m) => ({ from: on(S, m * lerp(8.5, 6.8, k), lerp(-9.5, -8.4, k), lerp(6.0, 7.2, k)), to: [-m * 2, 1.6, 5], fov: 54, focus: 10, shake: .8 }),
-    breaks: (S, k, t, m, e, u) => ({ from: on(S, m * lerp(4, 2.2, k), lerp(-11.5, -15.5, step(k, .15, .75)), lerp(3.4, 2.9, glide(k))), to: [.5, lerp(1.9, 1.3, k), -1.5], fov: 54, focus: 12, blur: .015, shake: 1.2 + 11 * hitAt(u, e + HIT) }) },
+    breaks: (S, k, t, m, e, u) => ({ from: on(S, m * lerp(10.5, 8.6, step(k, .15, .75)), lerp(-7.6, -11.8, step(k, .15, .75)), lerp(3.0, 3.6, k)), to: [m * lerp(.6, -.6, k), lerp(2.2, 1.6, k), -1.6], fov: 54, focus: 13, blur: .012, shake: 1.2 + 11 * hitAt(u, e + HIT) }) },
   ambush: { quiet: (S, k, t, m) => { const f = land(S) === 'valley' ? 30 : 23; return { from: on(S, m * lerp(f, f - 1.6, k), lerp(-7, -3, k), 2.1), to: [0, 0, lerp(3, 6, k)], fov: 50, focus: 12 }; },
     rush: (S, k, t, m, e, u) => ({ from: on(S, m * lerp(2.5, .6, k), lerp(47, 50, k), lerp(6.4, 4.6, glide(k))), to: [0, 1.6, 26], fov: 56, focus: 18, shake: 1 + 4 * hitAt(u, e + (land(S) === 'valley' ? 2.8 : 2)) }) },
   flight: { faces: (S, k, t, m) => ({ from: on(S, m * lerp(1.6, .4, k), lerp(23, 27, k), lerp(2.3, 2.9, k)), to: [0, 1.4, -12], fov: 50, focus: 12, shake: 1 }),
@@ -156,11 +174,12 @@ const VIEWS = {
   camp: { fires: (S, k, t, m) => ({ from: on(S, m * lerp(1.2, 2.4, k), lerp(8.6, 7.2, k), lerp(1.7, 2.1, k)), to: [m * lerp(3.6, 4.2, k), 1.5, 0], fov: 50, focus: 7 }),
     above: (S, k, t, m) => ({ from: [m * lerp(20, 15, k), lerp(25, 21, glide(k)), lerp(24, 20, k)], to: [0, 0, -15], fov: 48 }) },
   speech: { leader: (S, k, t, m, e, u, them) => ({ from: on(S, m * lerp(1.5, .7, k), lerp(5.4, 4.3, glide(k)), lerp(2.0, 2.25, k)), to: [0, S.height(0, 0) + (mounted(S, them) ? 2.55 : 1.6), 0], fov: mounted(S, them) ? 52 : 44, focus: 4.6 }),
-    men: (S, k, t, m, e, u, them) => ({ from: on(S, m * lerp(2.0, 1.5, k), lerp(-5.4, -4.7, k), mounted(S, them) ? 4.3 : 3.0), to: [-m * .5, 1.9, 9], fov: 52, focus: 11 }) },
+    men: (S, k, t, m, e, u, them) => ({ from: on(S, m * lerp(2.0, 1.5, k), lerp(-5.4, -4.7, k), mounted(S, them) ? 4.3 : 3.0), to: [-m * .5, 1.9, 9], fov: 52, focus: 11 }),
+    spy: (S, k, t, m, e, u, them) => ({ from: on(S, lerp(1.6, 1.2, k), lerp(6.6, 5.9, glide(k)), lerp(1.7, 1.8, k)), to: [mounted(S, them) ? .8 : .6, 1.7, .6], fov: 48, focus: 4.3 }) },
 };
 const mounted = (S, them) => { const { looks, units, set, leaders, sides } = S.job, side = sides[(them ? set.them : set.us)[0]], k = Object.keys(leaders).find(k => sides[k] === side); return !!k && !!looks[units[k]].mount; };
 const hitAt = (t, at) => t < at ? 0 : Math.exp(-(t - at) * 6);
-const ALONE = { build: 1, blocked: 1, yoke: 1 };      // views with a story of their own
+const ALONE = { build: 1, blocked: 1, yoke: 1, guide: 1, spy: 1 };      // views with a story of their own
 const PLACE = { march: { blocked: .3 }, clash: { run: .5 }, flank: { low: .45 }, siege: { breaks: .32 }, ambush: { rush: .16 } };      // the great moment: in which view, and how far through it
 const MOOD = { camp: 'dusk', speech: 'dawn', ambush: 'haze', siege: 'haze' };
 const extra = {
@@ -176,14 +195,15 @@ export function compose(spec, S) {
   return list.map((s, i) => {
     let first = i; while (first && !ALONE[s.view] && !ALONE[list[first - 1].view] && list[first - 1].kind === s.kind && list[first - 1].them === s.them) first--; const same = first < i, m = hash(seed, first, 3) < .5 ? -1 : 1;     // one story, more than one picture of it
     const clock = (S, seg) => { const shots = S.shotsOf(seg), t0 = shots[first].t0, j = list.findIndex((q, n) => n >= first && (n === first || !ALONE[s.view] && !ALONE[q.view]) && q.kind === s.kind && q.them === s.them && PLACE[s.kind]?.[q.view]), q = shots[j]; return { t0, e: j < 0 ? undefined : q.t0 + PLACE[s.kind][list[j].view] * (q.t1 - q.t0) - t0 }; };
-    return { say: s.say, at: s.at, ...(same ? { fly: .8 } : { whip: [(i % 2 ? -1 : 1) * .28, 0] }), mood: s.light || MOOD[s.kind] || 'day',
+    return { say: s.say, at: s.at, ...(same && s.kind !== 'ambush' ? { fly: .8 } : { whip: [(i % 2 ? -1 : 1) * .28, 0] }), mood: s.light || MOOD[s.kind] || 'day',
       camera(k, t, S, seg, now) { const { t0, e } = clock(S, seg); return VIEWS[s.kind][s.view](S, k, t, m, e, now - t0, s.them); },
       show(k, t, S, c) { const { t0, e } = clock(S, c.seg), u = c.t - t0, [a, b] = s.them ? [S.team[1], S.team[0]] : S.team; S.now = c.t; act[s.view in act ? s.view : s.kind](S, a, b, u, extra[s.kind](e, s.view, k, u, c.len)); if (s.kind === 'siege' && s.view === 'build') builders(S, a, u); } };
   });
 }
-const built = (x, u) => clamp((u * 4.5 - 7 - x) / 3);      // the posts come out of the ground one after another
+const built = (x, u) => clamp((u * 4.5 - 4 - x) / 3);      // the posts come out of the ground one after another
 function builders(S, a, u) { // they drive the posts in one after another; who is done goes on to the next
   for (let i = 0; i < 16; i++) { const x = -13 + i * 1.75 + .4 * hash(i, 1), r = hash(i, 2), z = -1.15, done = built(x, u); if (done <= 0) { S.man(`worker ${a.n}`, { x, z: z - 1.4, h: -PI / 2, r }); continue; } S.man(`worker ${a.n}`, { x, z, h: 0, r, fight: 2 }); const b = beat(r, S.w.shared.uTime.value), k = (b % 1 - .5) / .3; if (k > 0 && k < 1) S.puff(x, .3 + .3 * k, -.4, .3 + .7 * k, .35 * (1 - k), k, r); }
+  const at = -13 + 1.75 * clamp((u * 4.5 - 4 + 13) / 1.75, 0, 15); leader(S, a, { x: at + 1.3, z: -4.6, h: PI * .75 + .5 * Math.sin(u * 1.7), speed: at < 13 ? 2 : 0, dist: at }, [1, 1.1 + .25 * Math.sin(u * 5), 0, .3], [-.1, .9, 1.3]);     // the leader walks along and shows them where
   ranks(S, a, { cols: 24, rows: 3, dx: 1.5, dz: 1.8, seed: 41, flags: 36 }, m => ({ x: m.x, z: -17 - m.d, h: (m.h(1) - .5) * .4 }));
 }
 
