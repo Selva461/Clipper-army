@@ -2,7 +2,7 @@
 // battle.js moves blocks of men over a field and picks the shots itself. Here a file per battle (web/stage/<battle>.js) says what is seen, sentence by sentence.
 // Like everything else, a picture depends on the scene time alone, so frames can be drawn in any order.
 import * as THREE from 'three';
-import { Crowd } from '../figures.js';
+import { Crowd, pace } from '../figures.js';
 import { Battle } from '../battle.js';
 import { MOODS, clamp, lerp, smooth, hash, ribbon } from '../world.js';
 
@@ -13,14 +13,6 @@ export const back = k => { k = clamp(k); const c = 1.7, q = k - 1; return 1 + (c
 export const turnTo = (a, b, k) => a + Math.atan2(Math.sin(b - a), Math.cos(b - a)) * k;
 export const glide = k => .6 * k + .4 * smooth(k);                         // a camera that is still moving when its shot begins and ends
 const OUT_S = .24, IN_S = .46;                                       // a whip: this long out of the old picture, this long into the new one
-const STRIDE = { foot: .78, horse: 1.35, chariot: 1.35, elephant: 1.5 };
-
-// a man thrown backwards, u seconds ago: he drops like a stone, rolls `turns` times (a quarter more or less, so that he ends on his back) and slows down by himself.
-// For man(): fall, fight, and how many metres he has gone
-export function tumble(u, turns = 2.25) {
-  const drop = .36, v = .5 / drop, T = 2 * (turns - .25) / v, q = T ? clamp((u - drop) / T) : 0, n = u < drop ? .25 * (Math.max(0, u) / drop) ** 2 : .25 + (turns - .25) * (1 - (1 - q) ** 2);
-  return { fall: u > 0 ? 3 + n : 0, fight: turns > .3 ? smooth((n - .1) / .25) * (1 - smooth((n - turns + .4) / .36)) : 0, gone: .8 * Math.sin(Math.min(n, .25) * TAU) + 2.7 * Math.max(0, n - .25), hit: u - drop };
-}
 
 // a smooth way through keys [k, ...numbers]
 export function keys(list, k) {
@@ -61,13 +53,13 @@ export class Stage {
   }
   // ---------------------------------------------------------------- people
   crowd(name, look, n) { this.crowds[name] = new Crowd(this.group, look, n + 8, this.w.shared, look.mount ? undefined : [0, 1, 2, 3]); this.crowds[name].kind = look.mount || 'foot'; return this.crowds[name]; }
-  // one figure: x, z, h (where he looks), dist (how far he has walked), speed (metres a second), fight 0-1, fall 0-1, up (above the ground), size, low (weapon down), r (who he is)
+  // one figure: x, z, h (where he looks), dist (how far he has walked), speed (metres a second), fight 0-1 (2: he hammers on something in front of him), fall 0-1, up (above the ground), size, low (weapon down), r (who he is)
   man(name, m) {
     const c = this.crowds[name], cam = this.w.camera.position, dx = m.x - cam.x, dz = m.z - cam.z, e = this.eye, side = Math.abs(dx * e.x + dz * e.z), deep = Math.abs(dx * this.dir.x + dz * this.dir.z) + Math.abs(cam.y * this.dir.y) + 40; if (side > deep * e.w + 7) return;     // out of the picture: most of a great army, most of the time
     const y = this.height(m.x, m.z) + (m.up || 0), dy = y - cam.y, size = (m.size || 1) * (1 + .8 * this.high), foot = c.kind === 'foot';
     const dir = this.dir, along = dx * dir.x + dy * dir.y + dz * dir.z, d = Math.hypot(dx, dy, dz); if (along < -14) return; if (d < (foot ? 1.7 : 2.4) * size && !m.keep) return;     // nobody fills the picture with the back of his head
     const v = m.speed || 0, run = foot ? clamp((v - 2.4) / 2.6) : clamp((v - 4) / 6), far = d * this.fovK / size / (foot ? 1 : 1.5), r = m.r ?? .5;
-    c.put(far < this.q.near ? 0 : far < this.q.mid ? 1 : foot && far > this.q.mid * 2.3 ? 3 : 2, [m.x, y, m.z, m.h || 0], [(m.dist || 0) / STRIDE[c.kind] * Math.PI * (1 - .35 * run) + r * 6.3, clamp((v - .15) / .6) * (1 + .6 * run), m.fight || 0, m.fall || 0], [r, m.r2 ?? hash(r * 9999, 3), size * (m.same ? 1 : .92 + .16 * hash(r * 9999, 5)), m.low || 0]);
+    c.put(far < this.q.near ? 0 : far < this.q.mid ? 1 : foot && far > this.q.mid * 2.3 ? 3 : 2, [m.x, y, m.z, m.h || 0], [(m.dist || 0) * pace(c.kind, run) + r * 6.3, clamp((v - .15) / .6) * (1 + .6 * run), m.fight || 0, m.fall || 0], [r, m.r2 ?? hash(r * 9999, 3), size * (m.same ? 1 : .92 + .16 * hash(r * 9999, 5)), m.low || 0]);
   }
   // ---------------------------------------------------------------- air
   puff(x, y, z, size, alpha, age, r) { const i = this.dustI; if (i >= this.dustN || alpha <= .004) return; this.dustI++; this.dP.array.set([x, y, z, size], i * 4); this.dQ.array.set([alpha, r, age, this.height(x, z)], i * 4); }

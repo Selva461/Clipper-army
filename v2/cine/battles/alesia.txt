@@ -143,7 +143,7 @@ phase end dusk: town falls 60
 ## Short: chain | One enemy in front, one behind | How Caesar Got Trapped Between Two Armies, and Won
 [board hook | horde 0 .7; fight 0 .8; whoosh 1]
 You are Julius Caesar, with an army in front of you, and an army behind you. How did you get here? You only wanted one little town.
-[board hill | feet 0 .6; fight 1 .6; rocks 1]
+[board hill | feet 0 .6; horde 1 .6; feet 1]
 But the town sits on a steep hill. You cannot just run up.
 [board wall | hammer 0-1; whoosh 1 .6; whoosh 2 .5; knock 2; whoosh 3; hush 4; hammer 5 .5; hush 6; knock 6]
 So you build a wall around it. All the way around. Now no food gets in. But the wall is sixteen kilometres long. You have too few Romans for that. So you hide sharp sticks in the grass. Like toy bricks on a dark floor.
