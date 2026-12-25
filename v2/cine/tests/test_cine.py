@@ -730,3 +730,21 @@ def test_a_breath_between_two_words_makes_no_hole_in_the_noise():
     out = sound.below(noise, speech, [(0.0, 2.0, "A word, and one more.")])
     steps = [20 * np.log10(sound.rms(out[0, i:i + 1764])) for i in range(4410, n - 6000, 1764)]
     assert max(steps) - min(steps) < 1.5, steps
+
+
+def test_the_two_blows_in_the_gap_are_heard_when_they_are_seen():
+    """The picture counts the blows itself (duel() in stage.js), the text says when they are heard: both have to mean the same moment."""
+    stage, alesia = ((HERE / "web" / "stage" / f).read_text(encoding="utf-8") for f in ("stage.js", "alesia.js"))
+    turn, felled = float(re.search(r"\bTURN = ([\d.]+)", stage)[1]), float(re.search(r"\bFELLED = ([\d.]+)", alesia)[1])
+    scene = next(s for s in render.make_job("alesia", size=(1080, 1920), short="alesia_chain")["scenes"] if s.get("board") == "trapped")
+    starts = scene["cues"][3][0] - 0.12
+    heard = sorted(a - starts for what, a, _, _ in sound.heard(scene) if what == "blow" and a > starts)
+    assert heard == pytest.approx([felled - turn, felled], abs=0.02)
+
+
+def test_a_road_on_the_map_comes_when_its_name_is_spoken():
+    layers = [*library._map_items("route Rome > Coast > Town blue plan; route Rome > Forks > Town red; mark Rome | The Romans | red; mark Coast | Long road | blue; mark Forks | Short road | red", "")]
+    cues = [[.15, 2.2, "The long road is safe."], [2.5, 5.9, "The short road runs between the mountains."]]
+    long, short, romans, *_ = atlas_layers.items(layers, cues, 6.1, dict(Rome=(0, 0), Coast=(0, 1), Town=(1, 0), Forks=(1, 1)))
+    assert long["plan"] and not short["plan"]
+    assert long["t0"] < .5 and romans["t0"] < .5 and 2.3 < short["t0"] < 2.8

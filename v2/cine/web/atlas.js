@@ -79,14 +79,16 @@ export class Atlas {
     const w = this.w, p = clamp(t / seg.dur), e = smooth(p), cam = w.camera, tall = w.h > w.w; w.shared.uTime.value = t + seg.clock;
     // camera: a slow crane push that leans toward whatever the scene is about
     let fx = 0, fz = 0, n = 0; for (const i of seg.items) { if (i.k === 'route') { const q = i.pts[i.pts.length - 1]; fx += q[0]; fz += q[1]; n++; } if (i.at) { fx += i.at[0]; fz += i.at[1]; n++; } } if (n) { fx /= n; fz /= n; } fx = clamp(fx, -24, 24); fz = clamp(fz, -13, 13);
-    const title = seg.items.some(i => i.k === 'title'), lead = tall ? .95 : lerp(.22, .55, e), cx = fx * lead, cz = fz * lead + (title ? 5 : 0), fov = 27, width = tall ? 62 - 8 * e : 97 - 17 * e, dist = width / 2 / Math.tan(fov * Math.PI / 360) / (w.w / w.h) * (tall ? .62 : 1), tilt = lerp(1.08, .86, e), az = lerp(-.07, .09, p) * (hash(seg.index, 2) > .5 ? 1 : -1);
+    const all = seg.items.flatMap(i => i.k === 'route' ? i.pts : i.at ? [i.at] : []), side = j => [Math.min(...all.map(p => p[j])), Math.max(...all.map(p => p[j]))]; let need = 0;
+    if (tall && all.length) { const [a, b] = side(0), [c, d] = side(1); fx = clamp((a + b) / 2, -24, 24); fz = clamp((c + d) / 2 + 9, -13, 16); need = Math.min(92, (b - a + 9) / .62); }     // upright there is little room: everything named stays in the picture, and above the spoken words
+    const title = seg.items.some(i => i.k === 'title'), lead = tall ? .95 : lerp(.22, .55, e), cx = fx * lead, cz = fz * lead + (title ? 5 : 0), fov = 27, width = tall ? Math.max(62 - 8 * e, need) : 97 - 17 * e, dist = width / 2 / Math.tan(fov * Math.PI / 360) / (w.w / w.h) * (tall ? .62 : 1), tilt = lerp(1.08, .86, e), az = lerp(-.07, .09, p) * (hash(seg.index, 2) > .5 ? 1 : -1);
     cam.fov = fov; cam.near = 1; cam.far = 900; cam.position.set(cx + Math.sin(az) * Math.cos(tilt) * dist, Math.sin(tilt) * dist, cz + Math.cos(az) * Math.cos(tilt) * dist); cam.lookAt(cx, 0, cz); cam.updateProjectionMatrix(); cam.updateMatrixWorld();
     w.focus = dist; w.aperture = .9; w.shadowAround(cx, 0, cz, 74, 160); w.sun.shadow.normalBias = .05; w.fill.intensity = 0;
     this.tints.forEach((i, k) => { this.u.aR.value[k] = clamp((t - i.t0) / 2.4); }); for (let k = this.tints.length; k < 4; k++) this.u.aR.value[k] = 0;
     for (const { i, t: m } of this.towns) { const k = clamp((t - i.t0) / .55), s = k <= 0 ? 0 : 1 + 2.2 * Math.pow(k - 1, 3) + 1.2 * Math.pow(k - 1, 2); m.visible = s > .01; m.scale.setScalar(Math.max(.001, s) * 1.15); }
     for (const { i, m } of this.rings) { const q = ((t - i.t0) % 1.8) / 1.8; m.visible = t > i.t0; m.scale.setScalar(.8 + 3.0 * Math.sqrt(Math.max(0, q))); m.material.opacity = Math.pow(1 - q, 1.3); }
     for (const c of Object.values(this.crowds)) { c[0].begin(); c[1]?.begin(); } this.ship.visible = false;
-    for (const r of this.routes) { const k = smooth((t - r.i.t0) / (r.i.t1 - r.i.t0)); r.m.visible = t > r.i.t0; r.m.userData.u.uHead.value = k; r.m.userData.u.uTime.value = t; if (t > r.i.t0 - .4) this.march(r, k, t); }
+    for (const r of this.routes) { const k = smooth((t - r.i.t0) / (r.i.t1 - r.i.t0)); r.m.visible = t > r.i.t0; r.m.userData.u.uHead.value = k; r.m.userData.u.uTime.value = t; if (t > r.i.t0 - .4 && !r.i.plan) this.march(r, k, t); }
     for (const c of Object.values(this.crowds)) { c[0].end(); c[1]?.end(); }
   }
   march(r, k, t) { // the army itself, walking (or sailing) at the head of its arrow

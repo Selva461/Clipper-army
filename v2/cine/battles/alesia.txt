@@ -149,7 +149,7 @@ But the town sits on a steep hill. You cannot just run up.
 So you build a wall around it. All the way around. Now no food gets in. But the wall is sixteen kilometres long. You have too few Romans for that. So you hide sharp sticks in the grass. Like toy bricks on a dark floor.
 [board army | horn 0; horde 0; feet 0-1; hammer 1]
 Then a giant army comes to save the town. So you build another wall, behind your back.
-[board trapped | fight 0-2; fight 3; horde 0-1 .6; whoosh 0-1 .6; crack 2; blow 2.98; blow 3.265 .6; blow 3.8]
+[board trapped | fight 0-2; fight 3; horde 0-1 .6; whoosh 0-1 .6; crack 2; blow 2.98; blow 3+.3 .6; blow 3+1.5]
 Now you are locked in, too. And they attack from both sides. The wall is breaking. Man against man.
 [board riders | hooves 0-1; whoosh 1 .6; fight 1; horde 1 .7; feet 2; blow 1.74 .7; blow 1.87 .8; horn 4 .8]
 So your riders go the long way around. Now the enemy has an army in front, and an army behind. They run. You wanted one little town. Now you have almost all of Gaul.

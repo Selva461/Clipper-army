@@ -336,6 +336,8 @@ def heard(scene):
     cues = scene["cues"]
 
     def start(first):
+        if isinstance(first, list):                                  # [sentence, seconds after its picture appears]
+            return (cues[first[0]][0] - 0.12 if first[0] else 0.0) + first[1]
         i, late = int(first), first % 1
         return cues[i][0] - 0.12 + late * (cues[i][1] - cues[i][0]) if late else 0.0 if i == 0 else cues[i][0] - 0.1          # the same sum as in stage.js, so that sound and picture meet
 

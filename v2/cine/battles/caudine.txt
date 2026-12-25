@@ -53,12 +53,12 @@ A whole Roman army is stuck in a valley. And there is an enemy on every hill.
 How did a whole army get stuck in here? They believed a shepherd.
 [scene march.low, march.guide 1, march.side 2 | feet 0-2 .8]
 {THE UNLUCKY SOLDIER} We made up this unlucky soldier, but his army was real. A shepherd tells him, your friends are in trouble. Hurry!
-[map 14.75 41.5 345: route Calatia > 14.1,41.5 > Coast > 15.05,41.83 > Luceria blue; route Calatia > Caudium > 15.0,41.28 > Luceria red; mark Calatia | The Romans | red; mark Luceria | Their friends | red; mark Coast | Long road | blue; mark Caudium | Short road | red; pulse Caudium]
+[map 14.75 41.5 345: route Calatia > 14.1,41.5 > Coast > 15.05,41.83 > Luceria blue plan; route Calatia > Caudium > 15.0,41.28 > Luceria red; mark Calatia | The Romans | red; mark Luceria | Their friends | red; mark Coast | Long road | blue; mark Caudium | Short road | red; pulse Caudium]
 The long road is safe. The short road runs between the mountains.
 [scene march.side, march.blocked | feet 0-2 .6; knock 1; hush 1]
 {THE ROAD IS CLOSED} Rome takes the short road. But the road is closed, with a wall of trees. So they turn around.
-[scene march.shut, ambush.rush 1.4, speech.spy them 2 | feet 0 .4; horde 1; hush 2]
-{LOOK UP} But the way back is closed, too. And on the hills stand the Samnites. The shepherd was one of them.
+[scene march.shut, march.slopes 1, speech.spy them 2 | feet 0 .4; horde 1; hush 2]
+But the way back is closed, too. {LOOK UP} And on the hills stand the Samnites. The shepherd was one of them.
 [scene siege.build, camp.fires, camp.above 2 | hammer 0 .8; hammer 1-2 .2]
 {HE BUILDS A CAMP} So the unlucky soldier builds a wall. And behind it, a camp. That is like locking your door, when the thief is already inside.
 [scene speech.men them, march.yoke, speech.laugh them 1.75, march.home 2 | horde 0 .5; hush 1; laugh 1.75; feet 1-2 .5]

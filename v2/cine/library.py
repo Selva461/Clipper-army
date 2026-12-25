@@ -14,7 +14,7 @@ import voice
 BATTLES = Path(__file__).resolve().parent / "battles"
 STAGES = Path(__file__).resolve().parent / "web" / "stage"
 SOUNDS = ("fight", "feet", "hooves", "hammer", "crack", "horn", "whoosh", "knock", "horde", "rocks", "crunch", "blow", "laugh", "water", "fire", "elephants")          # what a planned scene can ask for, by sentence
-MOMENTS = ("crunch", "blow", "laugh")          # over at once, so they may say when: `blow 2.9` is heard when nine tenths of the third sentence are spoken
+MOMENTS = ("crunch", "blow", "laugh")          # over at once, so they may say when: `blow 2.9` is heard when nine tenths of the third sentence are spoken, `blow 3+1.5` one and a half seconds after the picture of the fourth sentence appears
 CREAM, GOLD, IRON = "#f0e2ba", "#ffd05a", "#d8dde2"
 TEAM = {"red": "#e02b24", "blue": "#2f6fe8", "green": "#1c9a52", "purple": "#9a35d6", "orange": "#e8791c", "teal": "#159a9a"}
 SIDE_COLOR = {"red": "rome", "blue": "carthage", "purple": "macedon", "green": "persia", "orange": "gold", "teal": "persia"}       # colour words a map line may use
@@ -63,7 +63,7 @@ MOODS = ("dawn", "day", "haze", "dusk", "storm", "mist", "night", "thunder")
 
 
 # The eight scenes any battle can use (web/stage/scenes.js): from where they can be seen, and what is heard unless the file says otherwise.
-SCENES = {"march": {"low": ("feet", .8), "side": ("feet", .8), "above": ("feet", .5), "blocked": ("feet", .6), "shut": ("horde", .8), "yoke": ("horde", .4), "home": ("feet", .8), "guide": ("hush", 1.0), "elephants": ("elephants", .6)}, "clash": {"run": ("horde", .8), "close": ("fight", 1.0), "above": ("fight", .7), "falls": ("fight", 1.0), "deep": ("feet", .5), "thin": ("feet", .6), "hammer": ("horde", 1.0)}, "flank": {"above": ("hooves", .8), "low": ("hooves", 1.0)},
+SCENES = {"march": {"low": ("feet", .8), "side": ("feet", .8), "above": ("feet", .5), "blocked": ("feet", .6), "shut": ("horde", .8), "slopes": ("horde", .8), "yoke": ("horde", .4), "home": ("feet", .8), "guide": ("hush", 1.0), "elephants": ("elephants", .6)}, "clash": {"run": ("horde", .8), "close": ("fight", 1.0), "above": ("fight", .7), "falls": ("fight", 1.0), "deep": ("feet", .5), "thin": ("feet", .6), "hammer": ("horde", 1.0)}, "flank": {"above": ("hooves", .8), "low": ("hooves", 1.0)},
           "siege": {"above": ("horde", .5), "build": ("hammer", 1.0), "wall": ("fight", .8), "breaks": ("crack", 1.0)}, "ambush": {"quiet": ("feet", .4), "rush": ("horde", 1.0)}, "flight": {"faces": ("feet", 1.0), "panic": ("feet", .9), "above": ("feet", .6)},
           "camp": {"fires": ("hammer", .25), "above": ("hammer", .25)}, "speech": {"leader": ("hush", 1.0), "pair": ("hush", 1.0), "laugh": ("laugh", 1.0), "men": ("horde", .5), "spy": ("horde", .5)},
           "river": {"cross": ("water", 1.0), "above": ("water", .8), "trapped": ("water", .6)}, "city": {"wall": ("hooves", .8), "bank": ("hammer", .7), "burst": ("water", 1.0), "envoy": ("hush", 1.0), "water": ("water", .8), "flood": ("water", 1.0)},
@@ -105,12 +105,13 @@ def _board(battle, rest, line):
 def _sounds(sounds):
     heard = []
     for part in filter(None, (s.strip() for s in sounds.split(";"))):
-        m = re.fullmatch(r"(\w+) (\d+)(\.\d+)?(?:-(\d+))?(?: (\d*\.\d+|1))?", part)
+        m = re.fullmatch(r"(\w+) (\d+)(\+?\d*\.\d+)?(?:-(\d+))?(?: (\d*\.\d+|1))?", part)
         if not m or m[1] not in (*SOUNDS, "hush"):          # a hush takes sound away
             raise Mistake(f"a sound is one of {', '.join(SOUNDS)}, hush, then its sentences and how strong (0 to 1), like `fight 0-1 .8`: {part!r}")
         if m[3] and (m[1] not in MOMENTS or m[4]):
             raise Mistake(f"only {' and '.join(MOMENTS)} can be heard in the middle of a sentence: {part!r}")
-        heard.append([m[1], float(m[2] + m[3]) if m[3] else int(m[2]), int(m[4] or m[2]), float(m[5] or 1)])
+        first = int(m[2]) if not m[3] else [int(m[2]), float(m[3])] if m[3][0] == "+" else float(m[2] + m[3])
+        heard.append([m[1], first, int(m[4] or m[2]), float(m[5] or 1)])
     return heard
 
 
@@ -214,9 +215,9 @@ def _map_items(text, line):
         if kind == "title":
             out.append(("title", *_parts(rest, 2, line)))
         elif kind == "route":
-            m = re.fullmatch(r"(.+) (\w+)", rest)
+            m = re.fullmatch(r"(.+?) (\w+)( plan)?", rest)                   # `plan`: only the road, nobody walks it
             stops = [tuple(map(float, s.split(","))) if re.match(r"-?[\d.]+,", s) else s for s in (x.strip() for x in m[1].split(">"))]
-            out.append(("route", stops, SIDE_COLOR.get(m[2], m[2])))
+            out.append(("route", stops, SIDE_COLOR.get(m[2], m[2]), *(["plan"] if m[3] else [])))
         elif kind in ("mark", "swords", "pulse"):
             p = [x.strip() for x in rest.split("|")]
             out.append((kind, p[0], *(p[1:2] or ([] if kind == "pulse" else [p[0]])), *([SIDE_COLOR.get(p[2], p[2])] if len(p) > 2 else [])))
