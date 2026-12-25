@@ -140,7 +140,7 @@ function human(b, k, l, { dy = 0, mounted = false, z0 = 0 } = {}) {
       b.add(sph(0.031, 1), '#fbf6ea', B.EYE, { at: o(0.044 * s, hy + 0.008, 0.099), scale: [0.95, 1.2, 0.55], rough: 0.3 });
       b.add(sph(0.0165, 1), '#1a1210', B.PUPIL, { at: o(0.040 * s, hy + 0.004, 0.1155), scale: [1, 1.25, 0.5], rough: 0.2 });
       const brow = k.beard || k.hair || '#3a2616';
-      b.add(box(0.062, 0.017, 0.02), brow, star ? B.BROW : B.BROW_MAN, { at: o(0.045 * s, hy + 0.052, 0.112), rot: [0.1, 0.3 * s, (k.queen ? -.1 : .30) * s] });
+      b.add(box(0.062, 0.017, 0.02), brow, star ? B.BROW : B.BROW_MAN, { at: o(0.045 * s, hy + (!star && k.helmet ? 0.022 : 0.052), !star && k.helmet ? 0.12 : 0.112), rot: [0.1, 0.3 * s, (k.queen ? -.1 : .30) * s] });
       if (k.queen) b.add(box(0.022, 0.008, 0.012), '#0f0c10', B.EYE, { at: o(0.072 * s, hy + 0.02, 0.1), rot: [0, 0.75 * s, 0.35 * s] });     // eye paint
       if (cl) b.add(sph(0.0055, 1), '#ffffff', B.PUPIL, { at: o(0.040 * s + 0.006, hy + 0.013, 0.123), rough: 0.2 });
       if (cl) b.add(sph(0.026, 1), skin, H, { tint: SK, at: o(0.116 * s, hy, 0), scale: [0.5, 1.1, 0.8] });
@@ -487,7 +487,7 @@ void animate(inout vec3 p, inout vec3 n){
   // faces. Everybody blinks and looks about; what happens to a man shows by itself: scared when he flees, is hit or falls, straining when he strikes or takes a blow; and whoever is being quoted speaks
   bool head = is(1.)||is(23.)||is(24.)||is(25.)||is(30.)||is(31.), browMan = is(30.);
   float worried=step(.6,fract(r*29.1)), falling=smoothstep(0.,.06,iAct.w), scare=max(max(hurt,falling), worried*run), strain=(1.-scare)*max(max(blow,guard), .7*wind), flee=worried*run*(1.-falling);
-  if(is(25.)||browMan){ float s=p.x>0.?1.:-1., cx=.073*s, cy=uNeck+.343, m=browMan?1.:0., a=(uFeel.x*.62 + .2*strain - m*(.54*worried+.3*scare*(1.-.4*worried)))*s, c=cos(a), q=sin(a); p.xy-=vec2(cx,cy); p.xy=vec2(c*p.x-q*p.y,q*p.x+c*p.y)+vec2(cx,cy+.035*uFeel.y+m*(.014*worried+.026*scare)-.012*strain); }
+  if(is(25.)||browMan){ float s=p.x>0.?1.:-1., cx=.073*s, cy=uNeck+.343, a=((browMan ? clamp(uFeel.x*.62-.54*worried-.3*scare*(1.-.4*worried), -.8, .3) : uFeel.x*.62) + .2*strain)*s, c=cos(a), q=sin(a); p.xy-=vec2(cx,cy); p.xy=vec2(c*p.x-q*p.y,q*p.x+c*p.y)+vec2(cx,cy+(browMan ? min(.016, max(.012*worried+.01*scare, .012*uFeel.y)) : .035*uFeel.y)-.012*strain); }
   if(is(23.)||is(31.)){ float s=p.x>0.?1.:-1., shut=.252+uNeck, c=abs(fract(uTime*.29+r*7.)-.5)/.29, g=floor(uTime*(.8+1.6*flee)+r*17.), look=fract(sin(g*12.99+r*78.2)*437.5)-.5;
     if(is(31.)){ p.x+=look*.03; p.y-=.012*flee; }
     vec2 e=vec2(.071*s,uNeck+.27); p.xy=e+(p.xy-e)*vec2(1.+.16*scare, is(31.) ? 1.-.3*strain : 1.+.32*scare-.45*strain);
