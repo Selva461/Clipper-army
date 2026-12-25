@@ -1,0 +1,87 @@
+--- a/v2/factory/stages.py	2026-12-25 13:50:58.802357375 +0000
++++ b/v2/factory/stages.py	2026-12-25 13:50:58.805234902 +0000
+@@ -60,10 +60,25 @@
+ 
+ 
+ # ---------------------------------------------------------------------------------------------- import
++# Avles, 25 Dec: captions don't say how a video was made. Instagram's and Facebook's own AI label is a separate setting.
++MADE_WITH = re.compile(r" *(?:Narration voice is AI-generated \(Kokoro\)\.(?: Battle scenes are a 3D reconstruction\.)?"
++                       r"(?: Music (?:and sound made|composed) for this channel\.)?"
++                       r"|Narrated with an AI voice; visuals are [^.\n]*\.)")
++
++
++def caption(text: str) -> str:
++    """meta.json's description as viewers get it: without the note on how the video was made."""
++    kept = MADE_WITH.sub("", text)
++    return text if kept == text else re.sub(r"\n{3,}", "\n\n", kept)
++
++
+ def import_videos(l: Ledger, cfg: dict, d: Deps) -> int:
+     """New rendered folders -> ledger rows. meta.json is only read. Posts the old flow already made are recorded
+     as posts, so they are never posted again."""
+     added = 0
++    for v in l.q("SELECT id, description FROM videos"):  # rows from before the note was dropped, handed over or not
++        if (kept := caption(v["description"])) != v["description"]:
++            l.db.execute("UPDATE videos SET description=?, updated_at=? WHERE id=?", (kept, iso(now()), v["id"]))
+     for key, ch in cfg["channels"].items():
+         for lane, pattern in enumerate(ch["folders"]):
+             for meta_f in sorted(d.work.glob(f"{pattern}/meta.json")):
+@@ -80,7 +95,7 @@
+     if v["state"] == "retired":
+         return
+     m = json.loads(meta_f.read_text(encoding="utf-8"))
+-    title, desc = (m.get("title") or "").strip(), m.get("description", "")
++    title, desc = (m.get("title") or "").strip(), caption(m.get("description", ""))
+     if not title or (title, desc) == (v["title"], v["description"]):
+         return
+     try:
+@@ -101,7 +116,7 @@
+         state, reason = "held", "a writer's label (Title:, Description:, **) is in the title or description: fix meta.json and the card"
+     elif m.get("youtube") or m.get("instagram"):
+         state = "ready"
+-    row = dict(id=vid, channel=channel, folder=str(meta_f.parent), title=title, description=m.get("description", ""),
++    row = dict(id=vid, channel=channel, folder=str(meta_f.parent), title=title, description=caption(m.get("description", "")),
+                kind=m.get("kind", ""), lane=lane, seconds=m.get("seconds"), genes=genes)
+     with l.tx():
+         try:
+--- a/v2/tests/test_factory.py	2026-12-25 13:50:58.809455753 +0000
++++ b/v2/tests/test_factory.py	2026-12-25 13:50:58.810885393 +0000
+@@ -43,7 +43,7 @@
+     f = work / rel
+     f.mkdir(parents=True)
+     (f / "final.mp4").write_bytes(clip.read_bytes())
+-    (f / "meta.json").write_text(json.dumps({"title": meta.pop("title", rel), "description": "d", "status": "ready",
++    (f / "meta.json").write_text(json.dumps({"title": meta.pop("title", rel), "description": meta.pop("description", "d"), "status": "ready",
+                                              **meta}), encoding="utf-8")
+     return f
+ 
+@@ -972,3 +972,29 @@
+     import core
+     assert core.unlabel("**Title:** Midnight Bass and the Cactus Clause") == "Midnight Bass and the Cactus Clause"
+     assert core.unlabel("Why Did Alexander Oversleep? Gaugamela, 331 BC") == "Why Did Alexander Oversleep? Gaugamela, 331 BC"
++
++
++NOTE = "Narration voice is AI-generated (Kokoro). Battle scenes are a 3D reconstruction. Music and sound made for this channel."
++
++
++@pytest.mark.parametrize("written, seen", [
++    (f"Story.\n\nSources\nLivy, book 22\n\n{NOTE}\n\n#history\n", "Story.\n\nSources\nLivy, book 22\n\n#history\n"),
++    ("Story.\n\nMaps drawn from Natural Earth (public domain). Narration voice is AI-generated (Kokoro). Music composed "
++     "for this channel.\n#history", "Story.\n\nMaps drawn from Natural Earth (public domain).\n#history"),
++    ("Story.\n\nNarrated with an AI voice; visuals are maps and illustrations made with code.\n\n#rome", "Story.\n\n#rome"),
++    ("An AI voice fooled a bank.\n\n\nMusic made in 1920.", "An AI voice fooled a bank.\n\n\nMusic made in 1920."),
++])
++def test_captions_do_not_say_how_the_video_was_made(written, seen):
++    assert stages.caption(written) == seen
++
++
++def test_the_note_is_dropped_from_new_videos_and_from_rows_already_waiting(env, clip):
++    l, d, yt, work = env
++    make_folder(work, "t_v3/001", clip, title="A", description=f"Story.\n\n{NOTE}\n\n#rome")
++    stages.import_videos(l, cfg(), d)
++    assert l.video("t_v3/001")["description"] == "Story.\n\n#rome"
++    l.db.execute("UPDATE videos SET description=?", (f"Story.\n\n{NOTE}\n\n#rome",))  # as rows were before
++    l.claim("t_v3/001", "instagram", "cloud")
++    stages.import_videos(l, cfg(), d)
++    assert l.video("t_v3/001")["description"] == "Story.\n\n#rome"
++    assert not l.q("SELECT 1 FROM events WHERE kind='video:retitled'")
