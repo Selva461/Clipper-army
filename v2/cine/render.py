@@ -234,6 +234,9 @@ def make_job(ep_name, quality="film", size=(1920, 1080), short=None, extra=None)
         for k, s in enumerate(scenes):
             s.update(words=words_of(s["cues"]), hook=hook if k == 0 else "", hookEnd=3.2, fadeIn=False, fadeOut=False, first=k == 0)
             t += s["dur"]
+        for a, b in zip(scenes, scenes[1:]):
+            if a["kind"] == b["kind"] == "board":                     # a planned set moves on from one scene into the next, so each knows its neighbour
+                b["before"], a["after"] = {n: a[n] for n in ("board", "dur", "cues")}, b["board"]
         whole = getattr(episode, "LONG", True) or getattr(episode, "BRIEF", None)
         if short in getattr(episode, "MOVING", ()):
             for s in scenes:

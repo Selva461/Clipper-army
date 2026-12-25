@@ -520,6 +520,16 @@ def test_a_planned_scene_has_a_picture_for_every_sentence_in_order():
         assert all(i - 1 not in gaps for i in gaps), s["board"]                   # one moving picture may carry two sentences, never three
 
 
+@pytest.mark.skipif(not shutil.which("node"), reason="needs node to run the camera")
+def test_a_planned_film_flows_from_picture_to_picture(tmp_path):
+    jobs = [render.make_job("alesia", size=(1080, 1920), short="alesia_chain")]
+    shots = [s for scene in shot_lists(tmp_path, jobs)[0] for s in scene]
+    assert all(s["joined"] for s in shots[1:])                                         # the camera flies there or turns there, it never just jumps
+    for a, b in zip(shots, shots[1:]):
+        assert abs(a["last"] - b["first"]) < 5, (a["key"], b["key"])                   # and it is as fast after the cut as before it, near enough
+    assert all(s["slowest"] > 0.02 for s in shots), [s["key"] for s in shots if s["slowest"] <= 0.02]     # and it never stands still
+
+
 def test_a_planned_scene_is_heard_sentence_by_sentence():
     s = next(s for s, _ in board_scenes() if any(what == "crack" for what, *_ in s["sounds"]))
     spans = sound.heard(s)
