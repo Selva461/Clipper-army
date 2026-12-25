@@ -135,7 +135,7 @@ const act = {
   },
   // the leader of `a` in front of his men. cheers: 0-1
   speech(S, a, b, t, { cheers = 0, talk = 1, laughs } = {}) {
-    const who = a.hero[0], m = Math.sin(t * 1.9), g = .5 + .5 * Math.sin(t * 2.6); if (laughs) leader(S, a, { x: 0, z: 0, h: .12 * Math.sin(t * 2), up: .05 * Math.abs(Math.sin(t * 11)) }, [2.1, .5 + .12 * Math.sin(t * 22), .7, .25 * Math.sin(t * 2.4)], [-.6, .1, 1.3]);     // his shoulders shake
+    const who = a.hero[0], m = Math.sin(t * 1.9), g = .5 + .5 * Math.sin(t * 2.6); if (laughs) leader(S, a, { x: 0, z: 0, h: .12 * Math.sin(t * 2), up: .05 * Math.abs(Math.sin(t * 11)) }, [2.1, .5 + .12 * Math.sin(t * 22), .7, .25 * Math.sin(t * 2.4)], [-.9, .6, 1.3]);     // his shoulders shake
     else leader(S, a, { x: 0, z: 0, h: .25 * Math.sin(t * .9) }, [talk, talk * (.25 + .5 * g), talk * .5 * (1 - g), .5 * m * talk], [.3, .5 + .3 * m, 1.3]); if (!who) S.man(a.foot[0], { x: 0, z: 0, h: 0, r: .3, keep: true });
     for (const k of a.foot) S.crowds[k].cheer.value = cheers; ranks(S, a, { cols: 30, rows: 16, dx: 1.3, dz: 1.6, seed: 31, flags: 48 }, q => ({ x: q.x + Math.sign(q.x || 1) * 1.5 * Math.exp(-q.row * .5), z: -7.5 - q.d, h: Math.atan2(-q.x * .4, 6 + q.d) }));
     ranks(S, a, { cols: 26, rows: 10, dx: 1.3, dz: 1.6, seed: 32, flags: 60 }, q => ({ x: q.x, z: 8.4 + q.d, h: PI + Math.atan2(-q.x, 9 + q.d) * -1 }));

@@ -448,7 +448,7 @@ void follow(inout vec3 p, inout vec3 n, int j){     // a point of the standing b
 const ANIM = KIT + /* glsl */`
 attribute vec4 iPos; attribute vec4 iAct; attribute vec4 iVar; attribute float aBone; attribute vec3 aMat;
 uniform float uTime, uHip, uKnee, uSh, uNeck, uKind, uWind, uZ0, uMz;
-uniform vec2 uBrow;                        // how far a main character lifts his brows, and how high they get at most: the rim of his helmet covers the rest
+uniform vec2 uBrow;                        // how far a main character lifts his brows, and how high they get at most: what goes higher slips under the rim of his helmet
 uniform vec2 uArms;                         // what they carry: a shield, something on a long pole
 uniform float uCheer;                       // shouting and shaking weapons, each man in his own time
 uniform vec3 uFeel;                         // main characters only: brows (0 stern, -1 sad), brows lifted, and how much they move while they stand
@@ -492,7 +492,7 @@ void animate(inout vec3 p, inout vec3 n){
   // faces. Everybody blinks and looks about; what happens to a man shows by itself: scared when he flees, is hit or falls, straining when he strikes or takes a blow; and whoever is being quoted speaks
   bool head = is(1.)||is(23.)||is(24.)||is(25.)||is(30.)||is(31.), browMan = is(30.);
   float worried=step(.6,fract(r*29.1)), falling=smoothstep(0.,.06,iAct.w), scare=max(max(hurt,falling), worried*run), strain=(1.-scare)*max(max(blow,guard), .7*wind), flee=worried*run*(1.-falling);
-  if(is(25.)||browMan){ float s=p.x>0.?1.:-1., cx=.073*s, cy=uNeck+.343, a=((browMan ? clamp(uFeel.x*.62-.54*worried-.3*scare*(1.-.4*worried), -.8, .3) : uFeel.x*.62) + .2*strain)*s, c=cos(a), q=sin(a); p.xy-=vec2(cx,cy); p.xy=vec2(c*p.x-q*p.y,q*p.x+c*p.y)+vec2(cx,cy+(browMan ? min(.016, max(.012*worried+.01*scare, .012*uFeel.y)) : uBrow.x*uFeel.y)-.012*strain); if(!browMan) p.y=min(p.y,uNeck+uBrow.y); }
+  if(is(25.)||browMan){ float s=p.x>0.?1.:-1., cx=.073*s, cy=uNeck+.343, a=((browMan ? clamp(uFeel.x*.62-.54*worried-.3*scare*(1.-.4*worried), -.8, .3) : uFeel.x*.62) + .2*strain)*s, c=cos(a), q=sin(a); p.xy-=vec2(cx,cy); p.xy=vec2(c*p.x-q*p.y,q*p.x+c*p.y)+vec2(cx,cy+(browMan ? min(.016, max(.012*worried+.01*scare, .012*uFeel.y)) : uBrow.x*uFeel.y)-.012*strain); if(!browMan && p.y>uNeck+uBrow.y){ p.y=uNeck+uBrow.y; p.z-=.07; } }
   if(is(23.)||is(31.)){ float s=p.x>0.?1.:-1., shut=.252+uNeck, c=abs(fract(uTime*.29+r*7.)-.5)/.29, g=floor(uTime*(.8+1.6*flee)+r*17.), look=fract(sin(g*12.99+r*78.2)*437.5)-.5;
     if(is(31.)){ p.x+=look*.03; p.y-=.012*flee; }
     vec2 e=vec2(.071*s,uNeck+.27); p.xy=e+(p.xy-e)*vec2(1.+.16*scare, is(31.) ? 1.-.3*strain : 1.+.32*scare-.45*strain);

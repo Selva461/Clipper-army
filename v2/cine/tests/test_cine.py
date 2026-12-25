@@ -713,3 +713,13 @@ def test_a_loud_blow_never_covers_a_word():
     said, silent = slice(sound.SR // 4, sound.SR * 3 // 4), slice(sound.SR * 5 // 4, n - 2000)
     assert abs(20 * np.log10(sound.rms(out[0, said]) / sound.rms(speech[said])) - sound.UNDER) < 0.5
     assert np.allclose(out[:, silent], noise[:, silent])
+
+
+def test_a_breath_between_two_words_makes_no_hole_in_the_noise():
+    n = sound.SR * 2
+    t = np.arange(n) / sound.SR
+    speech = (0.1 * np.sin(2 * np.pi * 300 * t)).astype(np.float32) * ((t < 0.8) | (t > 1.15))
+    noise = np.stack([0.06 * np.sin(2 * np.pi * 90 * t)] * 2).astype(np.float32)
+    out = sound.below(noise, speech, [(0.0, 2.0, "A word, and one more.")])
+    steps = [20 * np.log10(sound.rms(out[0, i:i + 1764])) for i in range(4410, n - 6000, 1764)]
+    assert max(steps) - min(steps) < 1.5, steps
