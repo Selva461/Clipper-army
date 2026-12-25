@@ -56,10 +56,14 @@ In the laptop's built-in browser, signed in as teamchatclipit:
 3. Run `python -m factory tick cloud` twice, 10 minutes apart: the first hands over the key and the queue, the second deletes
    `key.json` from Drive. The health row must say "Reels waiting in the cloud".
 
+Posting times: `"slots_utc": ["23:00", "01:00", ...]` under the channel's `instagram` gives one Reel per time (the script starts
+within 10 minutes; Instagram's processing comes on top). Without it, `per_day` and `min_gap_h` set the pace. Emperors since 25 Dec:
+23:00, 01:00, 03:00, 05:00 (6 PM to midnight New York), 13:00 and 18:00. After a change to `Code.gs`, paste it into the script project.
+
 To stop: set `cloud` to false. Reels the script hasn't started come back to the laptop. To remove the key, delete the script project.
 
 ## Checked and not checked
 
 `tests/test_cloud.py` runs the real `Code.gs` in Node against a pretend Drive and Instagram: hand-over, pace, crash halfway, lost
-answer, outage, refusal, dropped upload, dead key, pulled Reel, numbers. **Not checked:** the real Drive, the real Instagram and
-Google's permission page. The first real Reel is that test.
+answer, outage, refusal, dropped upload, dead key, pulled Reel, numbers. On 24 Dec 2026 the script
+posted its first real Reel (emperors/012) while the laptop was off.

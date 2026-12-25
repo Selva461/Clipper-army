@@ -3,7 +3,8 @@
 
 One owner per Reel: handing it over is a ledger row (instagram, state 'cloud'), and the laptop never posts a video that
 has a row. YouTube and Facebook need no cloud: both hold uploads until their publish time (youtube.buffer_days).
-Switched on per channel in channels.json: "instagram": {..., "cloud": true, "ahead": 60}, plus "cloud_drive":
+Switched on per channel in channels.json: "instagram": {..., "cloud": true, "ahead": 60}, plus "slots_utc":
+["23:00", ...] for fixed posting times, one Reel each (else per_day and min_gap_h set the pace), plus "cloud_drive":
 "<channel>" to use that channel's Google Drive instead of its own: one script then posts for every channel. The laptop keeps posting until
 the script has run once, so nothing stops while the one-time setup is still open.
 """
@@ -170,7 +171,7 @@ def _channel(l: Ledger, d, key: str, ch: dict, conf: dict, sent: int, drive_toke
     if on:
         _key(box, files, state, d.instagram.client(conf))
     order = {"api": env("IG_GRAPH_VERSION", "v25.0"), "per_day": conf.get("per_day", 0),
-             "min_gap_h": conf.get("min_gap_h", 0), "ai_label": bool(conf.get("ai_label")), "queue": queue,
+             "min_gap_h": conf.get("min_gap_h", 0), "slots_utc": conf.get("slots_utc", []), "ai_label": bool(conf.get("ai_label")), "queue": queue,
              "youtube": [{"id": r["remote_id"], "at": r["publish_at"]} for r in l.q(
                  "SELECT remote_id, publish_at FROM posts WHERE platform='youtube' AND remote_id!='' AND publish_at>? "
                  "ORDER BY publish_at", iso(now() - timedelta(days=COUNT_DAYS)))]}

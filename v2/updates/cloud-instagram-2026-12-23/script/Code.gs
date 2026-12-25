@@ -80,14 +80,31 @@ function post_(folder, plan, state, ig, save) {
   advance_(folder, plan, next, s, ig, save);
 }
 
-/** Our own pace, then what Meta itself counted in 24 h (so posts made by the laptop or by hand count too). */
+/**
+ * With posting times (slots_utc): one Reel per time, within Meta's own 24 h limit. A time missed because nothing could
+ * run is not made up for later. Without: our own pace, then what Meta itself counted in 24 h (so posts made by the
+ * laptop or by hand count too).
+ */
 function due_(plan, state, ig) {
   const starts = Object.values(state.items).filter(s => s.state !== 'failed').map(s => Date.parse(s.started_at));
   if (state.last_post_at) starts.push(Date.parse(state.last_post_at));
-  if (starts.some(t => Date.now() - t < plan.min_gap_h * 3600e3)) return false;
-  if (starts.filter(t => Date.now() - t < 24 * 3600e3).length >= plan.per_day) return false;
+  const slots = plan.slots_utc || [];
+  if (slots.length) {
+    const latest = Math.max(...slots.map(lastTime_));
+    if (starts.some(t => t >= latest)) return false;
+  } else {
+    if (starts.some(t => Date.now() - t < plan.min_gap_h * 3600e3)) return false;
+    if (starts.filter(t => Date.now() - t < 24 * 3600e3).length >= plan.per_day) return false;
+  }
   const q = (ig.get(`${ig.user}/content_publishing_limit`, {fields: 'quota_usage,config'}).data || [{}])[0];
-  return (q.quota_usage || 0) < Math.min(plan.per_day, (q.config || {}).quota_total || plan.per_day);
+  const meta = (q.config || {}).quota_total || plan.per_day;
+  return (q.quota_usage || 0) < (slots.length ? meta : Math.min(plan.per_day, meta));
+}
+
+/** The last moment it was this time of day ('23:00', UTC). */
+function lastTime_(hhmm) {
+  const today = Date.parse(`${new Date().toISOString().slice(0, 10)}T${hhmm}:00Z`);
+  return today <= Date.now() ? today : today - 24 * 3600e3;
 }
 
 /** start -> processing -> publishing -> published. Each result is saved before the next step. */

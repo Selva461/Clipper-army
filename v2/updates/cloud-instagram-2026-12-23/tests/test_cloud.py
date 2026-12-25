@@ -170,6 +170,34 @@ def test_pace_counts_the_gap_the_day_and_posts_made_elsewhere(world):
     assert len(world.state["items"]) == 3
 
 
+def test_posting_times_get_one_reel_each_however_long_instagram_takes(world):
+    slots = ["01:00", "03:00", "05:00", "13:00", "18:00", "23:00"]
+    world.conf["channels"]["t"]["instagram"].update(per_day=6, min_gap_h=2, slots_utc=slots)
+    world.add(*(f"t_v3/00{i}" for i in range(9)))
+    world.on()
+    for _ in range(26 * 4):  # 26 hours; Meta counts six posts in 24 h all along, its own limit is 50
+        world.script(15, used=6)
+    begun = sorted(parse(i["started_at"]) for i in world.state["items"].values())[1:]  # the first came at hand-over
+    assert len(begun) in (6, 7)
+    for t in begun:
+        assert min((t - t.replace(hour=int(s[:2]), minute=0, second=0, microsecond=0)) % timedelta(days=1)
+                   for s in slots) < timedelta(minutes=15)
+    assert len({t.strftime("%d %H") for t in begun}) == len(begun)
+
+
+def test_posting_times_still_stop_at_metas_own_limit_and_missed_ones_are_not_made_up(world):
+    world.conf["channels"]["t"]["instagram"].update(slots_utc=["01:00", "13:00"])
+    world.add(*(f"t_v3/00{i}" for i in range(5)))
+    world.on()
+    world.script(used=50)
+    n = len(world.state["items"])
+    world.script(24 * 60)
+    assert len(world.state["items"]) == n
+    world.script(3 * 24 * 60, used=0)  # three days without a run: one Reel now, not six
+    world.script(1)
+    assert len(world.state["items"]) == n + 1
+
+
 @pytest.mark.parametrize("runs_before, saved", [(0, '"state":"start"'), (1, '"state":"publishing"')])
 def test_a_run_that_dies_halfway_never_posts_twice(world, runs_before, saved):
     world.add("t_v3/001")
