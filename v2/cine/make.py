@@ -25,7 +25,6 @@ import render  # noqa: E402
 import sound  # noqa: E402
 
 WORK = Path(os.environ.get("CINE_WORK", HERE.parent / "work"))
-VOICE_NOTE = "Narration voice is AI-generated (Kokoro). Battle scenes are a 3D reconstruction. Music and sound made for this channel."
 
 
 def stamp(t):
@@ -41,13 +40,13 @@ def chapters(episode, scenes):
 
 
 def long_text(episode, scenes):
-    return "\n\n".join([episode.BLURB, chapters(episode, scenes), "Sources\n" + episode.SOURCES, atlas_layers.CREDIT, VOICE_NOTE, episode.TAGS]) + "\n"
+    return "\n\n".join([episode.BLURB, chapters(episode, scenes), "Sources\n" + episode.SOURCES, atlas_layers.CREDIT, episode.TAGS]) + "\n"
 
 
 def short_text(episode, short):
     said = " ".join(episode.SEGMENTS[i][1] for i in short["scenes"])
     lead = said if len(said) <= 420 else said[: said.rfind(".", 0, 420) + 1]
-    return "\n\n".join([lead, "The full battle is on the channel.", "Sources\n" + episode.SOURCES, VOICE_NOTE, "#shorts " + episode.TAGS]) + "\n"
+    return "\n\n".join([lead, "The full battle is on the channel.", "Sources\n" + episode.SOURCES, "#shorts " + episode.TAGS]) + "\n"
 
 
 def join(files, wav, seconds, out):
@@ -126,7 +125,7 @@ def make_brief(ep_name, episode, quality):
     job, root = render.brief_of(full, picks), render.BUILD / ep_name
     files = render.render(full, root / "scenes", set(picks[:-1]))
     last = render.render(job, root / "brief", {len(picks) - 1})[-1]
-    text = "\n\n".join([episode.BLURB.split("\n\n")[0], "Sources\n" + episode.SOURCES, VOICE_NOTE, episode.TAGS]) + "\n"
+    text = "\n\n".join([episode.BLURB.split("\n\n")[0], "Sources\n" + episode.SOURCES, episode.TAGS]) + "\n"
     meta = dict(title=title, description=text, kind="battle", format="film3d", episode=ep_name)
     first, rest = text.split("\n\n", 1)
     was = {**meta, "description": f"{first}\n\nThe full story is on the channel.\n\n{rest}"}       # until 24 Dec 2026 it promised a long film that may not be there yet

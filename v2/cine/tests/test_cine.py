@@ -79,7 +79,7 @@ def test_long_film_is_the_length_the_runbook_asks_for(name):
     assert all(abs(s["dur"] * 30 - round(s["dur"] * 30)) < 1e-6 for s in job["scenes"])
     assert len(job["scenes"]) == len(ep(name).SEGMENTS)
     text = make.long_text(ep(name), job["scenes"])
-    assert "0:00 " in text and "Natural Earth" in text and "Terrain Tiles" in text and "AI-generated" in text and len(text) < 5000
+    assert "0:00 " in text and "Natural Earth" in text and "Terrain Tiles" in text and "AI-generated" not in text and len(text) < 5000
 
 
 def test_an_undressed_battle_still_renders(monkeypatch):
