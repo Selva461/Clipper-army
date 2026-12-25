@@ -1,0 +1,107 @@
+// Facts: Arrian, Anabasis of Alexander 5.8-19 (Chinnock translation, Gutenberg and Wikisource): the noise every night, Porus and his elephants marching along, then staying in camp, boats cut in pieces and hidden in a wood,
+// the storm whose thunder covered the noise, the landing on an island by mistake, water above the men's chests and only the horses' heads out of it, Porus' son, the elephants in front, the attack on the left wing, Coenus from behind,
+// elephants that trample friend and foe, Porus the last to leave, "in a kingly way", his kingdom back with more land, the city for Bucephalas. Plutarch, Alexander 60-61 (LacusCurtius): the elephant that kneels and pulls out the spears ("they say").
+// Curtius 8.13: Attalus dressed as the king in front of the royal tent. Numbers: Arrian 5.14-15 and Diodorus 17.87 do not agree on the elephants (200, 130), so the story says "up to two hundred". Checked 24 Dec 2026.
+title: He Made Noise Every Night, Until the Enemy Stopped Listening
+opening: The noise
+about: The river Hydaspes, now the Jhelum in Pakistan, 326 BC. Alexander stands on one side, King Porus and his elephants on the other. Nobody can cross. So Alexander starts to make noise, every single night. How many elephants? Arrian says 200, Diodorus says 130.
+source: Arrian, The Anabasis of Alexander, book 5 (5.8 to 5.19); Plutarch, Life of Alexander 60 to 61; Curtius Rufus, History of Alexander 8.13
+tags: #history #alexanderthegreat #elephants #india #battle
+brief: Alexander vs 200 Elephants: The Trick That Won at Hydaspes | 0 1 3 4 5 7 8 9 11 12 13 15 16 18 19
+thumb: SHOUT / EVERY / NIGHT
+thumb scene: squeezed 4
+poster: porus | squeezed | NO ROOM
+poster: alexander | storm | IN THE STORM
+speed: 1.08
+moving: part3
+long: no
+ground: green
+hills: 1.2
+stream: 450-630 in noise, back, asleep, storm
+tent: 1330 960 #8a2fc0 in noise, back, asleep
+
+north: The army of Porus | orange
+south: Alexander's army | purple
+place: Greece, 22.52, 40.76
+place: Babylon, 44.42, 32.54
+place: Hydaspes, 73.64, 32.83
+
+unit: el | north | elephant | The elephants | middle row 1 640x60 | elephants, elephant
+unit: pi | north | archer | The men of Porus | middle row 2 640x70 | his men, his own men, indian army
+unit: pa | north | chariot | | left row 1 200x40
+unit: pb | north | light_rider | Riders of Porus | right row 1 200x60 | his riders
+unit: ca | south | rider | Alexander's riders | right row 1 260x70 | alexander's riders, alexander's horses
+unit: co | south | rider | The hidden riders | left row 1 170x60 | other half, other riders
+unit: ph | south | pikeman | The long spears | middle row 1 420x110 | long spears, his foot soldiers
+unit: gd | south | guard | The king's guard | mid-right row 2 90x40 | king's guard
+hero: Alexander | ca | He has never lost a battle | same
+hero: Porus | el | The king on the biggest elephant | mount=elephant helmet=none crown=tiara gem=#ff3b2f armor=scale armorColor=#f2a21c cape=#d8186a hair=#120d0a beard=#120d0a skin=#8a5a3c legs=trousers legColor=#f4efe6 coat=#8d8782 cloth=#d8186a clothTrim=#ffd05a
+hero: Attalus | gd | He looks a bit like Alexander | helmet=none crown=band curls=yes gem=#8a2fc0 armor=plate armorColor=#d8dde2 cape=#5fd0ff hair=#c9862e coat=#c9b08a mane=#5a3a20
+
+phase camp night: el back 20
+phase noise night: ca+co left 620; el left 560; pi gone; pa gone; pb gone; ph back 130
+phase back night: ca+co right 620; el right 560; pi gone; pa gone; pb gone
+phase asleep night: ca+co left 620; pi gone; pa gone; pb gone; el back 40
+phase storm thunder: el gone; pi gone; pa gone; pb gone; ca home; co home; ph gone; gd gone; ca+co forward 190
+phase line day from camp: ph forward 20; gd gone
+phase wing day: ca forward 60; ca right 60; pb meets ca; pa right 200; pa forward 20
+phase behind haze: co behind pb; pb falls 55; ca forward 40; pa falls 40
+phase push haze: el meets ph; ph falls 88; pb gone; pa gone
+phase squeezed haze: el back 60; ca right-of el 80x220; co left-of el 80x220; ph forward 30; pi forward 60; pi falls 50; el falls 75
+phase alone dusk: pi flees; el falls 8; ca+co home; ph home
+
+# Opening | He shouts every night | Alexander Made Noise Every Night. It Was a Trick | Why would you scream at a river, every single night?
+[battle noise]
+{EVERY SINGLE NIGHT} It is dark, and Alexander's riders gallop along a river, and scream. They do it every night. On the other side stand up to two hundred elephants. And every night, the elephants follow them, to stop them.
+[battle asleep]
+{NOBODY GETS UP} And then one night, the elephants just stay where they are. That is what Alexander was waiting for.
+
+## The whole battle in one minute
+[battle noise]
+{HERE HE COMES} On the other side, there are elephants, and they follow Alexander's riders, left and right.
+[battle asleep]
+{JUST NOISE} But he never comes. It is like a car alarm, that goes off every night. After a week, the elephants stay in bed.
+[battle storm]
+{THE NIGHT OF THE STORM} And then there is a storm. Thunder, rain, nobody hears a thing. And Alexander crosses the river.
+[hero porus line]
+{TOO LATE} In the morning, King Porus has him on his own side.
+[battle squeezed]
+{^NO ROOM} The long spears push from the front, the horses push from the sides. The elephants have no room, and they step on their own men.
+[battle alone]
+{THE LAST ONE} Porus fights until he is almost alone. So why scream at a river? Because one night, you want nobody to listen.
+
+# The river | Nobody can cross | The One Thing Alexander's Horses Were Afraid Of | What was Alexander the Great's army afraid of?
+[map 52 32 4200: mark Greece | Home | purple | l; route Greece > 36,34 > Babylon > 66,34 > Hydaspes purple; swords Hydaspes | Here]
+{EIGHT YEARS FROM HOME} It is three hundred twenty six, before Christ. Alexander has walked from Greece all the way to India. Eight years, and he has never lost a battle. And now there is a river. It is deep, it is fast, and somebody is standing on the other side.
+[hero porus line]
+{THE KING ON THE ELEPHANT} This is King Porus. The Greeks say that he is a giant, more than two metres tall. He does not ride a horse. He rides the biggest elephant of all.
+[battle back]
+{HORSES HATE ELEPHANTS} And that is the problem. Horses are afraid of elephants. They hate how they look, and they hate how they sound. In the water, they would just jump off the rafts. So as long as the elephants stand there, nobody gets across.
+
+# The trick | He looks just like the king | Two Alexanders on the Same Night | How can one king be in two places at once?
+[battle asleep]
+{LET THEM SLEEP} So he makes noise, night after night, until Porus does not send his elephants any more. Would you? It is always nothing. And the elephants need their sleep, too.
+[hero attalus asleep]
+{THE OTHER ALEXANDER} Then he needs a second Alexander. This is Attalus. He is just as old, and from far away, he looks like the king. One Roman writer says that he gets the king's clothes, and he stands in front of the king's tent. So everybody can see him. Alexander is still here, right?
+[battle storm]
+{WRONG} Wrong. The real one is far up the river, with boats that he has hidden in a wood. And that night, there is a terrible storm. The thunder is so loud, that nobody hears his army. {STILL NOT ACROSS} They climb out, and they think that they have done it. But it is only an island. There is more water. It goes up to their chests, and only the heads of the horses look out.
+
+# The elephants | They step on their own men | The Biggest Animals on the Field Had Nowhere to Go | How do you stop an elephant with a long stick? It is three hundred twenty six, before Christ, in India.
+[battle line]
+{A WALL OF ELEPHANTS} Porus puts his elephants in front, like the towers of a castle, and his men behind them. Nobody can ride into that. So Alexander does not even try.
+[battle wing]
+{GO AROUND} Alexander goes for the side, with his horses. Porus sends all his riders there to help. And that is a mistake.
+[battle behind]
+{^FROM BEHIND} Because the other half of Alexander's horses has gone the long way around. And now they come from behind.
+
+# No room | Then the elephants turn around | When 200 Elephants Panic | What happens, when an elephant gets scared? It is three hundred twenty six, before Christ, and Alexander fights a king from India.
+[battle push]
+{HERE THEY COME} Now the elephants attack. They walk right into the long spears, and they crush everything. Alexander's men have beaten the whole world, but they have never seen this.
+[battle squeezed]
+{^THE RING GETS SMALLER} But they open up, and let the elephants come, and throw spears at them from all sides. Then they close in again. The ring gets smaller, and smaller. The elephants are hurt, and they are scared. And they step on everybody, on their own men most of all.
+
+# The king | What he asked for | He Lost Everything, and Asked for One Thing | What would you say to the man who has just beaten you?
+[battle alone]
+{HE DOES NOT RUN} The army of Porus is gone. But Porus is still there, with a spear in his shoulder. They say that his elephant felt how weak he was. So it went down on its knees, slowly, and pulled the spears out of him with its trunk.
+[hero porus alone]
+{LIKE A KING} Alexander asks him, what should I do with you? And Porus says, treat me like a king. Is that all? That is all, he says. {HE GETS IT ALL BACK} And Alexander likes that so much, that he gives him his whole country back. And then he gives him some more. All that noise, and in the end, he made a friend. Do you want to see how he stopped two hundred chariots? That battle is called Gaugamela.

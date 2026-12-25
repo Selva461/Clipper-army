@@ -1,0 +1,92 @@
+// Facts: English Heritage (1066 pages and Battlefield Report), Historical Association 2009 on Harold's death, William of Poitiers, the Song of the Battle of Hastings, the Bayeux Tapestry.
+// The long march: no writer of the time describes it, and the University of East Anglia (March 2026) argues that Harold sailed. The story says that nobody is sure. Checked 23 Dec 2026.
+title: Nobody Could Break Their Wall — So the Normans Ran Away
+opening: The wall on the hill
+about: England, 14 October 1066. King Harold's men stand on a hill, shield next to shield, and nothing can break them. Then their enemy runs away, and that is when it goes wrong.
+source: William of Poitiers; Guy of Amiens, Song of the Battle of Hastings; the Bayeux Tapestry; English Heritage, 1066 and the Battle of Hastings; University of East Anglia, 2026, on Harold's journey
+tags: #history #hastings #1066 #england #battle
+brief: Hastings 1066: They Ran Away to Win England | 0 1 3 4 5 7 8 10 11 13 14 15
+thumb: THEY RAN / AWAY / TO WIN
+thumb scene: trick 5
+poster: william | trick | THEY RUN
+poster: harold | climb | NOBODY GETS IN
+long: no
+ground: green
+hills: 1.4
+ridge: 390 660 9
+forest: 60-420 40-200
+forest: 1480-1880 40-200
+
+north: The English | blue
+south: The Normans | red
+place: York, -1.08, 53.96
+place: London, -0.12, 51.51
+place: Hastings, 0.49, 50.91
+place: Normandy, -0.37, 49.18
+
+unit: hc | north | noble | Harold's best men | middle row 1 420x90 | best men, english, wall
+unit: f1 | north | tribesman | | left row 1 300x80 | farmers
+unit: f2 | north | tribesman | Farmers and villagers | right row 1 300x80 |
+unit: ar | south | archer | The archers | middle row 1 420x50 | archers, arrows
+unit: ft | south | footman | The foot soldiers | middle row 2 460x70 | foot soldiers, normans
+unit: k1 | south | noble_rider | The horsemen | left row 1 280x70 | horsemen, riders
+unit: k2 | south | noble_rider | | right row 1 280x70 |
+hero: Harold | hc | King of England | helmet=none crown=yes gem=#3fa7ff armor=mail armorColor=#c9a23a cape=#1f5fd0 fur=#e8e2d6 beard=#c9822e hair=#c9822e legs=trousers legColor=#3a4a6a sleeves=yes coat=#c9b08a mane=#6a4a2a
+hero: William | k2 | Duke of Normandy | helmet=conic helmetColor=#e8edf2 gem=#ffd23f armor=scale armorColor=#3b3f46 cape=#ff7a1a hair=#1a1210 legs=trousers legColor=#6a1a16 sleeves=yes coat=#2a2422 mane=#120e0c
+
+phase wall dawn: hc back 60; f1 back 60; f2 back 60; k1 back 40; k2 back 40; ft back 40; ar back 40
+phase climb day: ar behind ft; ft forward 170; k1 forward 200; k2 forward 200; ft falls 90; hc falls 95
+phase panic haze: ar back 120; k1 back 170; k2 back 120; ft back 100; f1 forward 190; k1 falls 85; f1 falls 85
+phase helmet day: k1 forward 60; k2 forward 60; f1 falls 25; ft forward 40
+phase trick day: k2 back 170; k1 back 60; f2 forward 220; hc falls 85; ft back 40
+phase turn haze: k2 forward 60; f2 falls 20; k1 forward 80; ft forward 90
+phase last dusk: ar forward 140; ft forward 60; k1 forward 80; k2 forward 80; hc falls 45; f1 falls 10; f2 falls 10; k1 falls 70; k2 falls 70; ft falls 70
+phase end dusk: hc flees; f1+f2 gone; ft forward 60
+
+# Opening | The wall nobody could break | The Wall That Beat an Army All Day | Why would an army run away on purpose?
+[battle climb]
+{WOULD YOU RUN UP THIS HILL?} Would you run up this hill? At the top stands a wall, and it is made of people. Shield next to shield, so close that there is no way in.
+[battle trick]
+{THEN THEY RUN AWAY} All day long, nobody can break it. And then the men in red turn around, and run away. Are they afraid? Or is this the best idea of the day?
+
+## The whole battle in one minute
+[battle climb]
+{A WALL MADE OF PEOPLE} You run up a hill, at a wall made of people. Shield next to shield. And you cannot get in.
+[battle panic]
+{HE IS DEAD!} But then somebody shouts, William is dead! So your whole army runs.
+[battle helmet]
+{LOOK AT ME} But William is alive. He lifts his helmet, so that you can see his face. And he sees something. Some of the English have left their wall, to run after you.
+[battle trick]
+{DO IT AGAIN} So you run away again. But this time, on purpose. It is like pulling a string in front of a cat.
+[battle turn]
+{NOW TURN AROUND} They come down the hill. So the horsemen turn around. And the wall gets thinner, and thinner.
+[battle last]
+{THE LAST ATTACK} But King Harold still stands. So you go up one last time, and in the evening, he falls. Nobody could break the wall. So William made it run.
+
+# Three men, one crown | Everybody wants the same crown | Three Men Wanted One Crown | Who becomes king, if three men want the same crown? It is ten sixty six. The old king of England has died.
+[hero harold wall]
+{KING FOR NINE MONTHS} This is Harold. He has been king of England for nine months. And they are not good ones, because two other men say, that crown is mine.
+[map 0.6 52.6 700: mark York | York | blue | l; mark London | London | blue | l; route Normandy > Hastings red; route York > London > Hastings blue; mark Normandy | The Normans | red | l]
+{TWO ENEMIES, TWO ENDS} The first one is the king of Norway. He lands in the north. Harold goes up there, and beats him. And three days later, the second one lands, all the way down in the south. {HOW DID HE GET THERE?} So Harold has to hurry back. For a long time, people said that he marched more than three hundred kilometres. New research says that he may have taken ships. Nobody wrote it down.
+[hero william wall]
+{THE OTHER MAN} This is William, the duke of Normandy. He says that Harold promised him the crown, years ago. Did he? We only have the story from the people who won.
+
+# The rumour | They shout that he is dead | They Thought He Was Dead, So He Showed His Face | Why would you take off your helmet, when everybody is trying to kill you? It is ten sixty six. The Normans are attacking the English on a hill.
+[battle panic]
+{HE IS DEAD!} It goes badly for the Normans. The arrows get stuck in the shields. The horses do not like the hill. And then somebody shouts, William is dead! In a minute, everybody hears it. They turn around, and they run. It is almost over.
+[battle helmet]
+{LOOK AT ME} William rides in front of them, and he lifts up his helmet, so that everybody can see his face. Look at me, he says. I am alive. So they stop. And then they see something interesting. {THE WALL HAS A HOLE} Some of the English have run after them, down the hill. They have left the wall. And down here, on the grass, the horsemen catch them easily.
+
+# The trick | They run away on purpose | They Ran Away on Purpose, and It Worked | How do you break a wall that is too strong for you? It is ten sixty six. The English stand on a hill, shield next to shield, and the Normans cannot get in.
+[battle trick]
+{WHAT IF WE DO IT AGAIN?} So now William has an idea. What if we run away again? But this time, we only pretend. His horsemen ride up, they fight a little, and they run. And the English think that they have won. Would you stay in the wall? {^AND THEY COME OUT} Many of them do not. They run down the hill.
+[battle turn]
+{NOW TURN AROUND} And then the horses turn around. Writers of that time say that they did this twice. Some historians think that at least once they were really running, and called it a trick later. But every time, the wall gets a bit thinner.
+
+# The arrow | Was there really an arrow? | Did an Arrow Really Kill King Harold? | Did King Harold really die from an arrow in his eye? It is ten sixty six. The battle of Hastings has lasted all day.
+[battle last]
+{THE LAST ATTACK} The sun is going down. Most battles are over in an hour or two, and this one has lasted all day. William sends everybody up the hill, one more time. And there, King Harold falls.
+[hero harold last]
+{THE FAMOUS ARROW} You may have heard that an arrow hit him in the eye. There is a famous old picture, sewn on cloth, where you can see it. But people repaired that cloth much later, and maybe they moved the arrow. The oldest story says that four knights got to him with their swords. We do not know.
+[battle end]
+{ONE DAY, ONE COUNTRY} Without a king, the wall falls apart. And on Christmas Day, William becomes king of England. He could not break that wall. Nobody could. He just had to wait until it came down the hill by itself.

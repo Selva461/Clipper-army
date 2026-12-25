@@ -1,0 +1,142 @@
+// Facts: Cassius Dio 56.18-24; Velleius Paterculus 2.117-120; Tacitus, Annals 1.55-62 and 2.88; Suetonius, Augustus 23 (checked 22 Dec 2026).
+// Dio tells of a march of several days with two storms. The place is debated: Kalkriese is the best match so far, and the story says so.
+title: He Ate at Their Table — Then He Wiped Out Three Roman Legions
+opening: The friend who was not a friend
+about: Germany, AD 9. Three Roman legions follow a man they trust into a forest. He is the one who planned the ambush.
+about: This episode follows Cassius Dio, with details from Velleius, Tacitus and Suetonius: the dinners, the warning, the fake revolt, the storm, the days of fighting, and what Rome found six years later.
+source: Cassius Dio, Roman History 56.18-24; Velleius Paterculus 2.117-120; Tacitus, Annals 1.55-62 and 2.88; Suetonius, Life of Augustus 23
+tags: #history #rome #teutoburg #arminius #battle
+brief: Teutoburg 9 AD: One Friend Destroyed Three Roman Legions | 0 3 4 7 12 14 15 20 21 26 30
+thumb: HE WAS / THEIR FRIEND / IT WAS A TRAP
+thumb scene: ambush 5
+poster: arminius | ambush | IT'S A TRAP
+poster: varus | storm | LOST
+ground: green
+hills: .5
+forest: 20-1900 60-420
+forest: 20-1900 700-1030
+north: Germans | green
+south: Romans | red
+place: Rome, 12.48, 41.90
+place: Rhine camp, 6.45, 51.66
+place: Kalkriese, 8.13, 52.41
+place: Weser, 8.95, 52.25
+
+unit: guides | north | noble_rider | Arminius and his riders | right row 1 150x34 | his riders, german helpers
+unit: wl | north | tribesman | | left row 2 330x80
+unit: wm | north | tribesman | Germans in the trees | middle row 2 330x80 | german, germans, germany, tribes, warriors
+unit: wr | north | tribesman | | right row 2 330x80
+unit: back | north | tribesman | More Germans | middle row 1 600x60 | more tribes, more and more
+unit: van | south | legionary | Front of the army | left row 1 300x34 | front of the army
+unit: mid | south | legionary | Three legions | middle row 1 340x34 | roman, romans, rome, legions, soldiers
+unit: rear | south | legionary | | right row 1 300x34
+unit: horse | south | rider | Roman riders | far-left row 1 90x34 | horsemen
+hero: Arminius | guides | He knows Rome from the inside | helmet=none hair=#d9a04a beard=#c98a34 crown=band gem=#2fae4a armor=scale armorColor=#7f8f5a fur=#7a6450 cape=#3f7d2a legs=trousers legColor=#5b4a34 coat=#1f1a18 mane=#0c0a0a
+hero: Varus | mid | He leads three Roman legions | helmet=monte helmetColor=#ffd05a crest=side plume=#ffffff armorColor=#ffe08a cape=#8e0f4a coat=#d8cdbb mane=#ffffff
+
+phase road day: van+mid+rear+horse forward 120; wl+wm+wr+back gone; guides right-of rear
+phase march day: van+mid+rear+horse forward 25; guides back 25
+phase leave haze: guides flees
+phase storm storm: van left 60 380x26; mid becomes 340x26; rear right 60 380x26
+phase ambush storm: wl+wm+wr enters; wl meets van 360x60; wm meets mid 360x60; wr meets rear 360x60; van+mid+rear falls 80
+phase camp dusk: wl+wm+wr back 150; van left-of mid 230x60; rear right-of mid 230x60; mid becomes 260x60; horse left 0
+phase open day: wl+wm+wr gone; van left 60; rear right 60
+phase again haze: wl+wm+wr enters; wl meets van 300x60; wm meets mid 300x60; wr meets rear 300x60; van+rear falls 50
+phase last storm: guides enters; guides left-of wl 120x40; back enters; back behind mid 620x70; van+rear+mid falls 25; horse flees
+phase silent dusk: guides home; wl+wm+wr back 120; back gone; van+mid+rear+horse gone
+
+# Opening | They trusted the wrong man | He Was Their Friend, and He Planned the Ambush | How do fifteen thousand soldiers walk into a trap?
+[battle ambush]
+{WHO BROUGHT THEM HERE?} Spears fly out of the trees, from every side. Who brought three Roman legions into this forest?
+{A FRIEND DID} A friend did. He speaks their language. He has fought beside them. He eats dinner with their general. And he planned all of this.
+[battle march]
+{THEY FELT SAFE} A few days before, they are still marching, and they feel safe. This is one of the strongest armies in the world. And soon, the most powerful man on earth will be shouting at a door.
+
+## The whole battle in one minute
+[battle march]
+{THREE ROMAN LEGIONS} Red is Rome, one of the best armies in the world. They walk through a forest in Germany. And they feel safe, because a friend shows them the way.
+[hero arminius march]
+{THE FRIEND} This is Arminius. He eats dinner with their general, Varus. Somebody even warns Varus. He does not believe it.
+[battle leave]
+{I WILL BRING HELP} I will ride ahead, says Arminius, and bring you help. And he rides away.
+[battle storm]
+{^A LONG, THIN LINE} Then comes the storm. The path is so small that the army is one long, thin line.
+[battle ambush]
+{OUT OF THE TREES} And out of the trees come the Germans. Arminius is back. But not to help.
+[battle last]
+{THEY TRUSTED HIM} It goes on for days, and almost nobody gets out. That is how fifteen thousand soldiers walk into a trap. A friend holds the door open.
+
+# The two men | A Roman knight with a secret | The Roman Knight Who Was Secretly Rome's Worst Enemy | How did a Roman knight become Rome's worst enemy?
+[hero arminius march]
+This is Arminius. He is the son of a German chief. {ROME TRAINED HIM} But he fought for Rome, and Rome made him a citizen, and even a knight. He is about twenty five years old.
+So he knows how Romans march. He knows how they fight. {HE KNOWS THEIR WEAK SPOT} And he knows the one place where they cannot fight at all. We will get to that.
+[hero varus march]
+And this is Varus. He runs this part of Germany for Rome. {HE THINKS THE WAR IS OVER} He thinks the hard part is done. So he acts like a judge, not like a general. He gives orders. He asks the tribes for money. He listens to their arguments all day.
+[map 9.4 47.6 1400: mark Rome | Rome | red; mark Rhine camp | The Rhine | red | l; pulse Weser]
+{ROME WANTS IT ALL} Look at the map. It is the year nine, two thousand years ago. Rome already owns everything up to the river Rhine. Now it wants the land on the other side too. The tribes there smile, and say yes. But they hate it.
+
+# The warning | He was warned at dinner | He Was Warned the Night Before, and He Laughed | Why did a Roman general laugh, when somebody told him the truth? His name is Varus. He rules Germany for Rome. And his friend Arminius is planning a trap.
+[battle march]
+{SHARING HIS TABLE} All summer long, Arminius sits at the table of Varus. They eat together. They talk. Varus likes him. Would you suspect a man like that?
+[hero varus march]
+{ONE MAN TELLS THE TRUTH} One person does. He is a German chief too, and he hates Arminius, because Arminius ran away with his daughter. At the last big dinner, he tells Varus everything.
+{ARREST US ALL} He says, there is a plot. Arrest Arminius tonight. Arrest me too, and all the other chiefs. Then you can find out who is lying.
+{HE DOES NOT BELIEVE IT} And Varus does nothing. He thinks it is just an angry father telling stories. That is the biggest mistake of his life.
+
+# The fake revolt | One lie moves a whole army | How One Lie Moved Fifteen Thousand Soldiers | How can one lie move fifteen thousand soldiers? Varus is the Roman general in Germany. He trusts Arminius. And Arminius is planning an ambush.
+[map 8.0 52.1 330: mark Rhine camp | Roman base | red | l; route Weser > Kalkriese red; mark Weser | Summer camp | red; pulse Kalkriese]
+{TIME TO GO HOME} Autumn comes. Varus wants to take his army back to the Rhine, to spend the winter there. The safe road is long and open.
+{THEN COMES THE NEWS} But then a message arrives. A tribe far away has risen up against Rome. It sounds serious. Somebody has to go and stop them. It is on the way home, more or less.
+[battle march]
+{IT IS A LIE} It is a trick. The trouble was started on purpose, to pull the Romans off the safe road, and into the deep forest.
+{THIS IS NOT A WAR MARCH} And look how they travel. This is not an army ready for a fight. They have wagons. They have servants, and women, and children. Everybody is mixed up together, in one long line.
+[battle leave]
+{WE WILL BRING HELP} Then Arminius says, my friend, let me ride ahead. I will fetch my warriors, and I will come back to help you. And Varus lets him go.
+He does fetch his warriors. He does come back. Just not to help.
+
+# The storm | Three legions, no room to fight | Why the Best Army in the World Could Not Fight Here | Why could the best army in the world not fight here? Three Roman legions are walking through a forest in Germany. And the Germans are waiting for them.
+[battle storm]
+{THE SKY OPENS} Now the weather turns. Rain. Wind. The ground gets so slippery that men fall over the roots. The tops of trees break off and crash down on the path.
+{^A LONG, THIN LINE} Look from above. A Roman army is strong when it stands in a wide block, shoulder to shoulder. But here there is no space. It is stretched into a thin line, for miles, between the trees.
+This is the one place where Romans cannot fight. And who knows that better than anyone? Arminius. {HE CHOSE THIS PLACE} He learned it from them.
+[battle ambush]
+{OUT OF THE TREES} And then the forest comes alive. Spears fly out of the trees, from every side. The Romans cannot see who is throwing them.
+{NO ORDERS, NO LINE} The Germans know every small path. They come close, they strike, and they are gone again. The Romans cannot make a line. They cannot even hear their orders. Everyone fights alone.
+
+# Four days | It did not end in one day | The Ambush That Went On for Days | How do you kill an army that is too strong for you? Three Roman legions are stuck in a forest in Germany. The Germans attack from the trees.
+[battle camp]
+{NIGHT ONE} You would think it is over quickly. It is not. These are tough men. In the evening they find a dry spot, and they build a camp, right there, in the middle of it all.
+{BURN THE WAGONS} They burn most of their wagons. They leave behind everything they do not need. Now they are lighter, and angry, and ready.
+[battle open]
+{THEY BREAK OUT} The next day goes better. They march in good order, and they even reach open land. For a moment, it looks like they might make it.
+[battle again]
+{BACK INTO THE TREES} But the road home goes through more forest. And there it starts again. The path is so narrow that Roman horsemen and Roman soldiers bump into each other. This is where they lose the most men.
+[battle last]
+{THE RAIN RETURNS} Then, on the last day, the storm comes back. The big Roman shields soak up the water, and become too heavy to lift. The Germans carry small, light ones. They do not mind the rain at all.
+{EVERYONE WANTS A SHARE} And there are more and more Germans now. At first, many tribes waited to see who would win. Now they know. So they all come running, to take what they can.
+[hero varus last]
+{NO WAY OUT} Varus is hurt. He sees that it is over. He never leaves the forest alive. And when the soldiers hear that their general is dead, many of them just stop fighting.
+
+# The trumpet trick | A trumpet saved their lives | They Escaped the Forest Because of a Trumpet | How can a trumpet save your life? The Germans have destroyed three Roman legions in the forest.
+[battle last]
+{A FEW GET AWAY} But a small group does escape. It is a dark, cold night, and they try to slip past the German guards, with women and children among them.
+{THEY ARE SPOTTED} The guards see them. It should be the end. But there are two things that save them. First, the Germans are busy grabbing treasure.
+{THE TRUMPET} And second, a Roman trumpet starts to play. It plays the signal for a fast march. The Germans hear it and think, a new Roman army is coming! So they stop the chase. And the small group gets home.
+
+# Give them back | The emperor hit his head on the door | Why Rome's Emperor Banged His Head on a Door | Why did the most powerful man in the world bang his head on a door? The Germans have just destroyed three of his legions in a forest.
+[map 9.4 47.6 1400: route Kalkriese > Rhine camp > Rome red; mark Rome | Rome | red; swords Kalkriese | Three legions lost]
+{THE NEWS REACHES ROME} When the news gets to Rome, the emperor Augustus is an old man. He has ruled for forty years. He tears his clothes. For months he does not cut his hair or his beard.
+{GIVE ME BACK MY LEGIONS} And sometimes, a Roman writer says, he bangs his head against a door, and he shouts. Varus, give me back my legions!
+[battle silent]
+{SIX YEARS LATER} Six years later, a Roman army finds the place. The bones are still lying there. Some in piles, where men stood together. Some alone, where men ran. The soldiers bury them, and nobody knows if he is burying a stranger, or his own brother.
+{THE NUMBERS ARE NEVER USED AGAIN} The three legions had numbers. Seventeen, eighteen and nineteen. As far as we know, Rome never used those numbers again.
+
+# What we found | A man with a metal detector | A Man With a Metal Detector Found the Lost Battle | How do you lose a battle for almost two thousand years? Three Roman legions died in a forest in Germany. And then the place was forgotten.
+[map 8.13 52.41 60: pulse Kalkriese; swords Kalkriese | Kalkriese | red]
+{WHERE DID IT HAPPEN?} For hundreds of years, nobody knew where this forest was. Then, in 1987, a British soldier called Tony Clunn went looking with a metal detector. He found Roman coins. Then he found Roman weapons.
+{THOUSANDS OF PIECES} After him came the scientists. They found thousands of pieces, and even a face mask, covered in silver, that a Roman wore. Most historians think this is the place. Some still argue about it.
+[hero arminius silent]
+{WHAT HAPPENED TO HIM?} And Arminius? He became a hero. But twelve years later, his own family killed him. They were afraid that he wanted to be a king.
+[battle silent]
+{THE BORDER STAYS HERE} Rome came back a few times, and won some fights. But it never owned this land. The border went back to the Rhine, and there it stayed, for hundreds of years.
+{WHO DO YOU TRUST?} Varus had the best army in the world. He had walls, and weapons, and gold. And somebody even told him the truth. He just did not want to hear it, because the liar was so nice at dinner.

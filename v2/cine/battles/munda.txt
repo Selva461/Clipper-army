@@ -1,0 +1,98 @@
+// Facts: The Spanish War 27-31 (hill, 13 legions against 8, about 30,000 fallen, 1,000 lost by Caesar), Appian, Civil Wars 2.104-105 (the shield, 200 missiles, ten feet from the enemy), Plutarch, Caesar 56 (handed over to boys, first time for his life),
+// Suetonius, Caesar 37-38 and Appian 2.102 (the feasts, the elephants with torches), Cassius Dio 43.36-38 (Bogud goes for the camp, Labienus leaves his place, his army thinks he runs). Dates: 17 March 45 BC and 15 March 44 BC. Checked 23 Dec 2026.
+title: The Day Caesar Fought for His Life
+opening: Caesar runs out alone
+about: Spain, 45 BC. Caesar has beaten everybody. Now his own men are too scared to go on, so he takes a shield and runs at the enemy alone.
+source: The Spanish War; Appian, Civil Wars, book 2; Plutarch, Life of Caesar; Cassius Dio, book 43
+tags: #history #caesar #munda #rome #battle
+brief: Munda 45 BC: The Day Caesar Fought for His Life | 0 1 3 4 6 7 9 10 12 13 14 16 17
+thumb: HE RAN / IN ALONE / CAESAR
+thumb scene: alone 6
+poster: caesar | alone | ALL ALONE
+poster: labienus | leaves | ONE MISTAKE
+long: no
+ground: dry
+hills: 1.2
+ridge: 340 640 9
+
+north: Pompey's sons | blue
+south: Caesar's army | red
+place: Rome, 12.48, 41.89
+place: Munda, -4.75, 37.40
+
+unit: pa | north | legionary | | left row 1 400x100 |
+unit: pb | north | legionary | Thirteen legions | middle row 1 440x110 | thirteen legions, men on the hill
+unit: pl | north | light | | middle row 1 420x30 |
+unit: pc | north | rider | The men of Labienus | right row 1 300x80 |
+unit: ca | south | legionary | | left row 1 380x80 |
+unit: cb | south | legionary | Caesar's men | middle row 1 420x80 | caesar's men, his men, his own men, the whole army
+unit: cz | south | legionary | | middle row 1 10x8 |
+unit: bo | south | light_rider | Riders from Africa | right row 1 280x70 | riders from africa
+hero: Caesar | cz | He has won everything | crown=laurel armorColor=#f4d27a cape=#ff2e3a coat=#f2efe8 mane=#ffffff | on foot
+hero: Gnaeus | pb | The son of Pompey | helmet=thracian helmetColor=#6fa8ff crest=side plume=#1c4fc0 armor=plate armorColor=#9fb6d8 cape=#123a9c beard=no hair=#5a3a20 coat=#6a4a30 mane=#2a1a10
+hero: Labienus | pc | He used to be Caesar's best man | helmet=monte helmetColor=#2c3036 crest=side plume=#ffd05a armor=scale armorColor=#4a525c cape=#ff8c42 beard=#3a2114 coat=#9a5a2a
+hero: Bogud | bo | A king from Africa | helmet=none crown=feathers curls=yes armor=scale armorColor=#e08a2e cape=#e8a020 skin=#7a5238 hair=#120d0a beard=#120d0a coat=#d8c4a0 mane=#ffffff
+
+phase stand dawn: pa back 60; pb back 60; pc back 60; pl gone; ca back 40; cb back 40; bo back 40; cz back 0
+phase climb day: ca forward 130; cb forward 130; bo forward 40; cz forward 130
+phase stop haze: ca back 60; cb back 50; cz back 50; ca falls 92; cb falls 92
+phase alone haze: pl enters; pl forward 10; cz forward 150
+phase rush day: pl gone; cb meets pb; ca meets pa; cb falls 80; ca falls 80; pb falls 82; pa falls 82; cz back 60
+phase bogud haze: bo right 60; bo forward 430; pb falls 62; cb falls 64
+phase leaves dusk: pc back 160; pc left 120; bo back 60
+phase break dusk: pa flees; pc gone; pb falls 40; pb back 60; cb forward 70; ca forward 120; cz forward 70
+phase end dusk: pa gone; pb gone; pc gone; pl gone; cb forward 40; cz forward 60
+
+# Opening | Caesar runs out alone | Caesar Took a Shield and Ran In Alone | Why would the boss of an army run at the enemy alone?
+[battle alone]
+{WHERE ARE HIS FRIENDS?} This man is running at a whole army, and everybody up there is throwing spears at him. Where are his friends? He is fifty four years old, and his name is Julius Caesar.
+[battle stop]
+{HIS MEN DO NOT MOVE} His own men stand behind him, and watch. They have won with him for years. And today, they are too scared to take one more step.
+
+## The whole battle in one minute
+[battle alone]
+{ALL ALONE} You are Julius Caesar. Two hundred spears are flying at you, and you are all alone.
+[battle climb]
+{UP THE HILL} The enemy stands on a hill. So your men run up.
+[battle stop]
+{THEY STOP} But halfway, they stop. They are too scared. So you take off your helmet, and shout at them. But nobody moves.
+[battle alone]
+{SOMEBODY HAS TO GO FIRST} So you, Caesar, take a shield, and run in alone. It is like jumping into cold water. Somebody has to go first.
+[battle rush]
+{THEY CANNOT WATCH THIS} And now they come, all of them.
+[battle leaves]
+{HE ONLY WANTS TO HELP} But nobody wins. Then one man on the other side turns around, to save his camp. His friends think that he is running away. So they run, too.
+[battle end]
+{FOR HIS LIFE} I have often fought to win, said Caesar. Today, I fought for my life.
+
+# The last battle | One more, and it is over | He Had Beaten Everybody. Then Came the Sons | What happens, when you win, and the sons come back? It is forty five, before Christ. Julius Caesar has won the civil war. Almost.
+[hero caesar stand]
+{HE HAS WON EVERYTHING} Caesar rules Rome. He has beaten Pompey, the other great general. In Rome, they had parties for days, with free food for everybody, and even elephants with torches.
+[map 3.5 40.2 1900: mark Rome | Rome | red | r; route Rome > Munda red; pulse Munda; mark Munda | The sons of Pompey | blue | r]
+{THE SONS ARE NOT DONE} But Pompey had two sons. They are in Spain, and they have made a new army. So Caesar goes there, for one last battle. How hard can it be, against two boys?
+
+# The old friend | He knows all the tricks | Caesar's Best Officer Was Now on the Other Side | What if your best teammate plays for the other side? It is forty five, before Christ. Caesar is in Spain, for the last battle of the civil war.
+[hero labienus stand]
+{HE KNOWS EVERY TRICK} And one man over there knows him very well. Labienus. For years, he was Caesar's best officer. They won a whole country together. Then the war came, and he went to the other side.
+[battle climb]
+{UP THE HILL} Thirteen legions are standing on a hill. Caesar has eight. The enemy will not come down. So his men have to go up. Have you ever run up a hill, with someone throwing things at you?
+
+# Two hundred spears | He runs in alone | They Threw 200 Spears at Caesar | What do you do, when your whole team is too scared to move? It is forty five, before Christ. Caesar's men are halfway up a hill, and they have stopped.
+[battle stop]
+{THEY STOP} Halfway up, they stop. Caesar runs up and down the line. He takes off his helmet, so that everybody can see him. Are you going to hand me over to boys, he shouts? Nobody moves.
+[battle alone]
+{THIS IS THE END OF MY LIFE} So he takes a shield from one of his soldiers. This will be the end of my life, he says, and of your time as soldiers. And he runs. Ten steps later, he is standing right in front of the enemy. {^TWO HUNDRED SPEARS} One writer says that they threw two hundred spears at him. Some he dodged, and the rest got stuck in his shield.
+
+# The mistake | They thought he was running away | One Man Turned Around, and a Whole Army Ran | Can one man lose a battle by turning around? It is forty five, before Christ. Two Roman armies have been fighting on a hill all day.
+[battle rush]
+{THEY CANNOT WATCH THIS} First, his officers run to him. And then the whole army. Nobody wants to go home and say, I just stood there and let Caesar die. And now they fight until the evening, and nobody wins.
+[battle bogud]
+{SOMEBODY SEES A CHANCE} And then a king from Africa has an idea. His name is Bogud, and he fights for Caesar. He rides around everybody, straight to the enemy's camp. All their things are in there. Their food, their money, everything.
+[battle leaves]
+{HE ONLY WANTS TO HELP} Labienus sees it. He turns around, to save the camp. That is a good idea. Anybody would do that. But his friends on the hill only see one thing. Labienus is leaving.
+
+# For his life | What he said afterwards | He Won the War, and Had One Year Left | What did Caesar say, after the hardest day of his life? It is forty five, before Christ. Caesar's last battle is almost over.
+[battle break]
+{^THEY THINK HE RUNS} He is running away, they think. We have lost. And so they run too. It was not true. He was coming back. But when a whole army is running, nobody stops to ask. About thirty thousand of them never came home.
+[battle end]
+{ONE MORE YEAR} That evening, Caesar told his friends, I have often fought to win. Today, for the first time, I fought for my life. It was his last battle, and now there was no army left that could stop him. And one year later, almost to the day, his own friends killed him, in Rome.

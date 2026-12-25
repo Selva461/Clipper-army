@@ -1,0 +1,58 @@
+// Facts: Polybius, Histories 3.71-74; Livy, Ab Urbe Condita 21.54-56.
+// Polybius gives Rome about 36,000 on foot and 4,000 riders (3.72.11-13), and Hannibal about 28,000 on foot and 10,000 riders (3.72.7-8), so the story never says that the Roman army was much bigger.
+// The middle was an even fight until Mago came (3.73.8). About 10,000 Romans broke out; most of the others died by the river (3.74.6-7). The picture has rain, so the voice says cold and not snow.
+title: How One Breakfast Destroyed a Roman Army
+opening: The freezing river trap
+about: Trebia, Northern Italy, 218 BC. Hannibal faces a tough Roman army in freezing cold, and uses hunger, ice, and a hidden ambush to break them.
+source: Polybius, Histories, book 3 (3.71-74); Livy, History of Rome, book 21 (21.54-56)
+tags: #history #hannibal #rome #trebia #battle
+thumb: NO / BREAKFAST / ICY TRAP
+thumb scene: dawn 3
+long: no
+ground: dry
+hills: 0.8
+stream: 400-520
+forest: 1560-1910 800-1060
+
+north: Romans | red
+south: Carthage | blue
+place: Trebia, 9.60, 45.00
+
+unit: ro_m | north | legionary | Roman middle | middle row 1 460x70 | romans, roman army, roman soldiers, their middle
+unit: ro_l | north | rider | | left row 1 220x50
+unit: ro_r | north | rider | | right row 1 220x50
+unit: ca_m | south | spearman | Hannibal's army | middle row 1 420x65 | your men, front line
+unit: ca_c | south | light_rider | Fast riders | left row 1 220x50 | fast riders
+unit: mago | south | rider | Mago's hidden men | far-right row 2 180x50 | mago, hidden men
+hero: Hannibal | ca_m | He leads Carthage, the blue army | same
+hero: Sempronius | ro_m | Roman general, the red army | helmet=monte helmetColor=#dfe4ea crest=side plume=#ff3b2f armor=scale armorColor=#b06a4a cape=#c92a2a beard=#4a3525 coat=#efe9de mane=#ffffff
+hero: Mago | mago | Hannibal's brother in hiding | helmet=thracian helmetColor=#c98a4a armor=mail armorColor=#5a4a7a cape=#c9d24a beard=#1a120c hair=#1a120c coat=#2a2422 mane=#3a2416
+set: ca_m ca_c mago | ro_m ro_l ro_r | river
+
+phase dawn storm: ro_m+ro_l+ro_r back 60; ca_m back 40; ca_c forward 340; mago gone
+phase river storm: ro_m+ro_l+ro_r forward 160; ca_c home; ro_m falls 85
+phase clash haze: ro_m meets ca_m; ro_l meets ca_c
+phase ambush haze: mago enters; mago behind ro_m; ro_l flees; ro_r flees
+phase win dusk: ro_m falls 40; ro_m flees
+
+# Opening
+[battle dawn]
+A tough Roman army marches out in the freezing cold. It wants a fight.
+
+## Short: chain | Freezing and hungry | How One Breakfast Destroyed a Roman Army
+[scene river.cross them, speech.leader hannibal 1]
+How can one breakfast beat a Roman army? If you are Hannibal, a tough Roman army is right across the river.
+[scene charge.low dawn, camp.above them dawn 1]
+{WAKE THEM UP EARLY} So at dawn, you send fast riders to wake them up. Before breakfast.
+[scene speech.leader sempronius, march.low them 1]
+{SENT OUT HUNGRY} The Roman general wants a fight. He rushes his men out without eating.
+[scene river.above them]
+{THROUGH THE ICY RIVER} But to reach you, they have to wade chest-deep through an icy river.
+[scene river.cross them, camp.fires 1, bread.eat 2]
+{WARM AND FED} So they climb out wet, and shaking like leaves. But your men sat by the fire. They are warm, and full of food.
+[scene clash.run, clash.close 1]
+{NOBODY GIVES WAY} But Roman soldiers are tough. In the middle, nobody gives way.
+[scene ambush.rush them, clash.close 0.62]
+{FROM BEHIND} So your brother Mago springs out of the bushes behind them, with two thousand hidden men.
+[scene flight.above them, river.trapped them 1, bread.eat 2]
+{NO WAY BACK} Ten thousand Romans fight their way out. Most of the others die by the river. So let your men eat breakfast.

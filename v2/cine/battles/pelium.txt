@@ -1,0 +1,55 @@
+// Facts: Arrian, Anabasis of Alexander 1.5-1.6 (Chinnock translation on Wikisource, checked 24 Dec 2026): Clitus in the town, Glaucias with a large army on the hills, a way out too narrow for four men side by side,
+// the order to be silent, spears up, down, right and left, the enemy amazed, the wedge, the first ridges left without a fight, then the shout and the spears on the shields, the enemy running back to the town.
+// It was not the end of the war: he fought his way over a river after this, and surprised their camp three nights later. So the story never says that he won the war without a fight.
+title: Alexander Told His Whole Army to Be Quiet. Then the Enemy Ran.
+opening: The quiet army
+about: Pelium, in the mountains of the Balkans, 335 BC. Young Alexander is caught between a town full of enemies and an army on the hills. So he gives a very strange order.
+source: Arrian, The Anabasis of Alexander, book 1 (1.5-1.6)
+tags: #history #alexanderthegreat #macedon #ancienthistory #battle
+thumb: NOT / ONE / WORD
+thumb scene: trapped 3
+long: no
+ground: green
+hills: 1.5
+ridge: 330 560 11
+forest: 60-420 40-200
+forest: 1500-1860 40-200
+
+north: The hill tribes | blue
+south: Alexander's army | purple
+place: Pelium, 20.75, 40.65
+
+unit: ha | north | tribesman | The army on the hills | middle row 1 460x80 | hill tribes, enemy, enemies, the men on the hills
+unit: hb | north | light | | left row 1 340x70
+unit: hc | north | light_rider | | right row 1 320x70
+unit: pa | south | pikeman | Alexander's men | middle row 1 340x150 | his men, whole army, his army, soldiers, spears
+unit: pb | south | pikeman | | mid-left row 1 200x150
+unit: pc | south | pikeman | | mid-right row 1 200x150
+unit: ra | south | rider | | left row 1 150x60
+unit: rb | south | rider | | right row 1 150x60
+hero: Alexander | pa | He is the young king of Macedon | same
+hero: Glaucias | ha | He is king of one of the hill tribes | helmet=conic helmetColor=#b87a3a crest=wings armor=scale armorColor=#7f95a8 cape=#1c6f8f fur=#6a4a2c beard=#5a2f16 hair=#5a2f16 legs=trousers legColor=#51442f sleeves=yes coat=#d8d2c4 mane=#5a4a3a
+
+phase trapped haze: ha back 60; hb back 60; hc back 60
+phase drill haze: pa+pb+pc right 130; ra+rb right 60
+phase turn haze: pa+pb+pc left 260; ra+rb left 120
+phase walk day: pa becomes 240x200; pa+pb+pc forward 170; ra+rb forward 110
+phase shout day: pa+pb+pc forward 60; ha flees; hb flees; hc flees
+
+# Opening
+[battle trapped]
+Alexander is caught. In front of him there is an army on the hills, and behind him there is a town full of enemies.
+
+## Short: silence | His whole army goes quiet | Alexander Told His Army to Be Quiet. Then the Enemy Ran.
+[battle trapped]
+Can Alexander scare an army away, without a word? {AN ARMY ON THE HILLS} Alexander is trapped. Enemies on the hills, and in the town behind him.
+[hero alexander trapped]
+{THE WAY OUT IS TINY} And the way out is so narrow, that not even four men can walk side by side.
+[battle drill]
+{NOT ONE WORD} So he gives a strange order. Nobody talks. Then his army starts to move. Spears up. Spears down. {^ALL TOGETHER} To the right.
+[battle turn]
+{^AND BACK AGAIN} To the left. Like a marching band, only without the music. {THE ENEMY JUST STARES} And the men on the hills just stare.
+[battle walk]
+{STRAIGHT AT THEM} Then his army walks straight at them, still quiet. The first men leave their hill.
+[battle shout]
+{NOW MAKE SOME NOISE} And now, the whole army shouts, and bangs spears on shields. The enemy runs, back to the town. So, without a word? Almost. Alexander needed one big shout.
