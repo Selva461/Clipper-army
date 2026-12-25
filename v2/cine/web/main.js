@@ -50,9 +50,9 @@ function overlay(seg, t, v) {
     if (v.wide > 0) for (const f of battle.fights()) ui.clash([f[0], battle.height(...f) + 1, f[1]], world.camera, v.wide, t);
     if (!beats.length && !B.teams.length && !seg.words) for (const [text, p0] of seg.caps || []) if (v.wide) ui.caption(text, v.wide * smooth((p - Math.min(p0, .02)) * 9));
   }
-  if (beat && !hooked) ui.headline(beat.text, seg.end && seg.kind === 'board' ? beatA * (1 - smooth((t - seg.dur + 2.4) / .3)) : beatA);     // the end card stands alone
+  if (beat && !hooked) ui.headline(beat.text, seg.end && seg.kind === 'board' ? beatA * (1 - smooth((t - seg.dur + 1.7) / .3)) : beatA);     // the end card stands alone
   if (seg.words) ui.spoken(seg.words, t, seg.hook || '', seg.hook ? smooth(((seg.hookEnd ?? 1e9) - t) / .4) : 0); else if (!seg.clean) ui.mark();
-  if (seg.end) { const a = smooth((t - seg.dur + 2.2) / .5); if (a > 0) { ui.x.fillStyle = `rgba(6,5,8,${.55 * a})`; ui.x.fillRect(0, 0, W, H); ui.title(seg.end[0], seg.end[1], a, .46); } }
+  if (seg.end) { const a = smooth((t - seg.dur + (seg.kind === 'board' ? 1.5 : 2.2)) / .5); if (a > 0) { ui.x.fillStyle = `rgba(6,5,8,${(seg.kind === 'board' ? .4 : .55) * a})`; ui.x.fillRect(0, 0, W, H); ui.title(seg.end[0], seg.end[1], a, .46); } }
 }
 
 // a fast camera needs more exposures, or its blur falls apart into separate ghost pictures

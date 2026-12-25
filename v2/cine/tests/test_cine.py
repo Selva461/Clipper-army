@@ -1,4 +1,5 @@
 """Checks that need no graphics card: every battle maps cleanly onto the engine, and the text and sound pieces add up."""
+import base64
 import json
 import re
 import shutil
@@ -605,3 +606,24 @@ def test_a_film_opens_on_somebody_who_moves(tmp_path):
     caesar, *others = [s[0][0] for s in shot_lists(tmp_path, [render.make_job(n) for n in names])]
     assert (caesar["type"], caesar["key"]) == ("star", "_caesar")      # "This man is running at a whole army"
     assert [s["type"] for s in others] == ["chase", "chase"]
+
+
+def test_the_ready_made_movements_fit_the_soldiers():
+    """moves.js and the shader that reads it: every movement the shader asks for is there, feet stand on the ground, and a blow lands in the middle, where the knock of a mallet is counted."""
+    web = Path(render.__file__).parent / "web"
+    text, shader = (web / "moves.js").read_text(encoding="utf-8"), (web / "figures.js").read_text(encoding="utf-8")
+    joints, clips = (json.loads(re.search(rf"export const {n} = (.*);\n", text)[1]) for n in ("JOINTS", "CLIPS"))
+    table = np.frombuffer(base64.b64decode(re.search(r"DATA = '(.*)'", text)[1]), "<i2").reshape(-1, len(joints), 2, 4) / 8191
+    assert set(re.findall(r"\bM_([a-z_]+)", shader)) == set(clips) and set(re.findall(r"\bJ_([a-z_]+)", shader)) <= set(joints)
+    assert len(table) == sum(c["frames"] for c in clips.values())
+    assert abs(np.linalg.norm(table[:, :, 0], axis=-1) - 1).max() < .002
+    at = {n: table[c["first"]:c["first"] + c["frames"], :, 1, :3] for n, c in clips.items()}
+    foot = [list(joints).index(f) for f in ("foot_l", "foot_r")]
+    for n in ("idle", "walk", "ready"):
+        lowest = at[n][:, foot, 1].min(1)
+        assert lowest.max() < .16, n                                        # an ankle is .09 above the ground, more when he is on his toes
+    q, place = (table[clips["knock"]["first"]:, list(joints).index("hand_r"), k][:clips["knock"]["frames"]] for k in (0, 1))
+    v = np.broadcast_to([0, .66, .17], (len(q), 3))
+    t = 2 * np.cross(q[:, :3], v)
+    head = (place[:, :3] + v + q[:, 3:] * t + np.cross(q[:, :3], t))[:, 1]
+    assert abs(head[24] - .92) < .06 and head[18] > 1.9
