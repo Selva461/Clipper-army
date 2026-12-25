@@ -13,7 +13,8 @@ import voice
 
 BATTLES = Path(__file__).resolve().parent / "battles"
 STAGES = Path(__file__).resolve().parent / "web" / "stage"
-SOUNDS = ("fight", "feet", "hooves", "hammer", "crack", "horn", "whoosh", "knock", "horde", "rocks")          # what a planned scene can ask for, by sentence
+SOUNDS = ("fight", "feet", "hooves", "hammer", "crack", "horn", "whoosh", "knock", "horde", "rocks", "crunch", "blow")          # what a planned scene can ask for, by sentence
+MOMENTS = ("crunch", "blow")          # over at once, so they may say when: `blow 2.9` is heard when nine tenths of the third sentence are spoken
 CREAM, GOLD, IRON = "#f0e2ba", "#ffd05a", "#d8dde2"
 TEAM = {"red": "#e02b24", "blue": "#2f6fe8", "green": "#1c9a52", "purple": "#9a35d6", "orange": "#e8791c", "teal": "#159a9a"}
 SIDE_COLOR = {"red": "rome", "blue": "carthage", "purple": "macedon", "green": "persia", "orange": "gold", "teal": "persia"}       # colour words a map line may use
@@ -99,10 +100,12 @@ def _board(battle, rest, line):
 def _sounds(sounds):
     heard = []
     for part in filter(None, (s.strip() for s in sounds.split(";"))):
-        m = re.fullmatch(r"(\w+) (\d+)(?:-(\d+))?(?: (\d*\.\d+|1))?", part)
+        m = re.fullmatch(r"(\w+) (\d+)(\.\d+)?(?:-(\d+))?(?: (\d*\.\d+|1))?", part)
         if not m or m[1] not in (*SOUNDS, "hush"):          # a hush takes sound away
             raise Mistake(f"a sound is one of {', '.join(SOUNDS)}, hush, then its sentences and how strong (0 to 1), like `fight 0-1 .8`: {part!r}")
-        heard.append([m[1], int(m[2]), int(m[3] or m[2]), float(m[4] or 1)])
+        if m[3] and (m[1] not in MOMENTS or m[4]):
+            raise Mistake(f"only {' and '.join(MOMENTS)} can be heard in the middle of a sentence: {part!r}")
+        heard.append([m[1], float(m[2] + m[3]) if m[3] else int(m[2]), int(m[4] or m[2]), float(m[5] or 1)])
     return heard
 
 

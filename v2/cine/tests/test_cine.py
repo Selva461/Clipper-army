@@ -591,6 +591,14 @@ def test_a_planned_scene_is_heard_sentence_by_sentence():
     assert min(loud.values()) > 0.05, loud
 
 
+def test_a_single_blow_is_heard_in_the_middle_of_its_sentence():
+    assert library._sounds("feet 0-1 .5; blow 1.5 .8") == [["feet", 0, 1, .5], ["blow", 1.5, 1, .8]]
+    scene = dict(cues=[[.15, 1.15, "One."], [2.0, 4.0, "Two."]], dur=5.0, sounds=[["blow", 1.5, 1, 1.0], ["blow", 1, 1, 1.0]])
+    assert [round(a, 2) for _, a, _, _ in sound.heard(scene)] == [2.88, 1.9]
+    with pytest.raises(library.Mistake):
+        library._sounds("feet 1.5")
+
+
 def test_a_planned_scene_is_drawn_again_only_when_its_own_set_changes(monkeypatch):
     job = render.make_job("alesia", size=(1080, 1920), short="alesia_chain")
     before = render.fingerprint(job, 0, "engine")

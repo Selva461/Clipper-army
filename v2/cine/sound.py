@@ -200,6 +200,19 @@ def knock(rng):
     return (wood + band(rng.standard_normal(n).astype(np.float32), 700, 3500) * np.exp(-t * 170) * 1.2).astype(np.float32) * 0.6
 
 
+def crunch(rng):
+    """A foot comes down on something sharp: a few dry splinters at once, and the weight behind them."""
+    n = int(0.45 * SR)
+    out = np.zeros(n, np.float32)
+    for at, g in ((0, 1.0), (0.012, 0.8), (0.03, 0.9), (0.052, 0.6), (0.085, 0.45), (0.13, 0.25)):
+        m = int(rng.uniform(0.02, 0.06) * SR)
+        i = int(at * SR)
+        out[i:i + m] += band(rng.standard_normal(m).astype(np.float32), rng.uniform(500, 900), rng.uniform(3500, 6500)) * np.exp(-np.arange(m) / SR * rng.uniform(70, 120)) * g
+    x = thud(rng)[:n]
+    out[:len(x)] += x * 0.9
+    return out / np.abs(out).max()
+
+
 def crack(rng):
     """Thick posts bend, split and come down: a run of snaps that gets faster, then the weight of it."""
     n = int(2.2 * SR)
@@ -271,7 +284,12 @@ QUIET = dict(fight=0, feet=0, hooves=0, elephants=0)
 def heard(scene):
     """A planned scene says itself what is heard, by sentence: (what, from, to, how strong) in seconds of the scene."""
     cues = scene["cues"]
-    return [(what, 0.0 if first == 0 else cues[first][0] - 0.1, scene["dur"] if last == len(cues) - 1 else cues[last][1] + 0.15, k) for what, first, last, k in scene["sounds"]]
+
+    def start(first):
+        i, late = int(first), first % 1
+        return cues[i][0] - 0.12 + late * (cues[i][1] - cues[i][0]) if late else 0.0 if i == 0 else cues[i][0] - 0.1          # the same sum as in stage.js, so that sound and picture meet
+
+    return [(what, start(first), scene["dur"] if last == len(cues) - 1 else cues[last][1] + 0.15, k) for what, first, last, k in scene["sounds"]]
 
 
 def planned_sound(bus, hits, start, scene, rng):
@@ -295,6 +313,11 @@ def planned_sound(bus, hits, start, scene, rng):
                 put(hits, horn(note, min(2.6, b - a)), start + a + late, 0.38 * k, 0.2)
         elif what == "whoosh":
             put(hits, whoosh(min(1.6, b - a), rng), start + a, 0.5 * k)
+        elif what == "crunch":
+            put(hits, crunch(rng), start + a, 0.9 * k)
+        elif what == "blow":                                         # one blow close by: iron on a shield, and the ground under it
+            put(hits, clash(rng), start + a, 1.1 * k)
+            put(hits, drum(52, 0.35, 0.5), start + a, 0.8 * k)
         elif what == "knock":
             put(hits, thud(rng), start + a + 0.95, 0.9 * k)
             put(hits, knock(rng), start + a + 0.95, 0.9 * k)
