@@ -16,7 +16,7 @@ export function buildPlaces(S) {
   S.wagons = S.kit([[box(1.7, .7, 3.4, 0, 1.15, 0), '#8a5a2f', { vary: .35 }], ...[-1, 0, 1].map(i => [new THREE.TorusGeometry(.95, .09, 6, 12, PI).translate(0, 1.4, i * 1.3), '#6b4726']), [new THREE.CylinderGeometry(.93, .93, 3.1, 14, 1, false, PI / 2, PI).rotateX(PI / 2).rotateZ(PI).scale(1, 1, 1).translate(0, 1.42, 0), '#e9dbb8', { vary: .25 }], ...[-.95, .95].flatMap(x => [-1.15, 1.15].flatMap(z => [wheel(x, z), hub(x, z)]))], 60);
   S.loaves = S.kit([[new THREE.SphereGeometry(.2, 12, 9).scale(1.35, .75, .95), '#dc9a3f', { vary: .3, flat: false }], ...[-.11, 0, .11].map(x => [box(.025, .03, .2, x, .14, 0), '#f4d79a'])], 200);
   S.wells = S.kit([[new THREE.CylinderGeometry(1.15, 1.25, .95, 14, 1, true).translate(0, .47, 0), rock, { vary: .1 }], [new THREE.TorusGeometry(1.12, .15, 6, 16).rotateX(PI / 2).translate(0, .95, 0), '#cdbd9c'], [disc(1.05, .72), sea, { rough: .15, vary: 0 }], [box(.13, 2.5, .13, 1.15, 1.25, 0), '#6b4726'], [box(.13, 2.5, .13, -1.15, 1.25, 0), '#6b4726'], [cyl(.09, .09, 2.6, 8).rotateZ(PI / 2).translate(0, 2.45, 0), '#8a5f33'], [cyl(.02, .02, .7, 4, 2.1), '#d8c59a'], [cyl(.24, .18, .36, 10, 1.6), '#8a5a2f']], 3);
-  S.pits = S.kit([[disc(1.15, 0), dark, { vary: 0, shadow: false }], [new THREE.TorusGeometry(1.4, .34, 6, 16).rotateX(PI / 2).scale(1, .8, 1), '#c9a262', { vary: .2 }]], 12); S.pools = S.kit([[disc(1.12, 0), '#4cc4e0', { rough: .08, vary: 0, shadow: false }]], 12);
+  S.pits = S.kit([[disc(1.15, 0), dark, { vary: 0, shadow: false }], [new THREE.TorusGeometry(1.4, .34, 6, 16).rotateX(PI / 2).scale(1, .8, 1), '#c9a262', { vary: .2 }]], 12); S.pools = S.kit([[disc(1.12, 0), '#4cc4e0', { rough: .08, vary: 0, shadow: false }]], 120);
   S.blaze = S.kit(flame(1.4), 90); for (const m of S.blaze.meshes) { m.material.emissive.set(m.material.color); m.material.emissiveIntensity = 1; m.castShadow = false; }
   S.blocks = S.kit([[box(4.02, 8, 2.2, 0, 4, 0), '#c8a873', { vary: .12 }], [box(4.02, .5, 2.5, 0, 6.2, 0), '#a98853'], ...[-1.35, 0, 1.35].map(x => [box(.8, .9, .5, x, 8.4, -.85), '#d6b885'])], 60);
   S.houses = S.kit([[box(3.4, 3, 3.4, 0, 1.5, 0), '#e2cfa2', { vary: .25 }], [new THREE.ConeGeometry(3, 1.7, 4).rotateY(PI / 4).translate(0, 3.8, 0), '#b5522e', { vary: .3 }], [box(.8, 1.4, .1, 0, .7, -1.72), '#5b3a1d']], 90);
@@ -38,7 +38,9 @@ const splash = (S, x, y, z, u, n, r) => { for (let j = 0; j < n; j++) { const T 
 const flames = (S, x, z, t, s, i) => { const y = S.height(x, z); for (let j = 0; j < 3; j++) { const q = 1 + .22 * Math.sin(t * 12 + i * 3 + j * 2) + .12 * Math.sin(t * 21 + i + j); S.blaze.place(x + (j - 1) * .5 * s, y, z + .25 * (j % 2) * s, t * 2 + i + j, s * (.7 + .3 * hash(i, j)), .1 * Math.sin(t * 8 + i + j), 0, s * q * (.75 + .4 * hash(i, j, 2))); } };
 const smoke = (S, x, z, t, s, i, n = 5) => { const y = S.height(x, z); for (let j = 0; j < n; j++) { const k = (t * .33 + j / n + hash(i, j)) % 1; S.puff(x + 2.4 * k * s, y + (1.4 + 6 * k) * s, z + .6 * k, (.8 + 3 * k) * s, .3 * Math.min(1, k * 5) * (1 - k), k, hash(i, j)); } };
 const carts = (S, n, R, [X, Z], shape = 1) => { for (let i = 0; i < n; i++) { const g = (i + .5) / n * TAU, x = X + Math.sin(g) * R, z = Z + Math.cos(g) * R * shape; S.wagons.place(x, S.height(x, z), z, g + PI / 2 + .12 * (hash(i, 3) - .5), 1.12); } };
-const eat = (S, name, x, z, h, r, t, { bite = 1, size = 1, loaf = .95 } = {}) => { const chew = smooth(Math.sin(t * 1.7 + r * 30) * 2) * bite, up = lerp(1.12, 1.42, chew) * size, d = .34 * size; S.man(name, { x, z, h, r, size, same: true, keep: true }); S.loaves.place(x + Math.sin(h) * d, S.height(x, z) + up, z + Math.cos(h) * d, h, loaf, -.4 * chew); };
+// where the hands of a man are who holds something (movement 8 in figures.js): how high, how far in front of him
+const inHands = u => { const s = 1.2 * u, a = s + .25 * u; return [1.4 - .27 * Math.cos(s) + .255 * Math.sin(a), .045 + .27 * Math.sin(s) + .255 * Math.cos(a)]; };
+const eat = (S, name, x, z, h, r, t, { bite = 1, size = 1, loaf = .95 } = {}) => { const chew = smooth(Math.sin(t * 1.7 + r * 30) * 2) * bite, part = .82 * chew, hand = inHands(part), up = (hand[0] + .1 * loaf) * size, d = (hand[1] + .04) * size; S.man(name, { x, z, h, r, size, same: true, keep: true, fight: 19 + part }); S.loaves.place(x + Math.sin(h) * d, S.height(x, z) + up, z + Math.cos(h) * d, h, loaf, -.4 * chew); };
 
 export const PLACE_ACTS = {
   // `a` wades through a river that reaches up to the men's chests, and climbs out dripping and shaking with cold
@@ -68,7 +70,7 @@ export const PLACE_ACTS = {
   'city.burst'(S, a, b, t) {
     city(S, b, t); const u = t - .5, gone = x => Math.abs(x) < 7 * smooth(u / .5); tide(S, .95 - .3 * smooth(u / 3), 1 - 100);
     for (let i = 0; i < 46; i++) { const x = (i - 23) * 1.5; if (!gone(x)) S.earth.place(x, S.height(x, 1) + .15 + .05 * Math.sin(t * 34 + i) * smooth(1 - Math.abs(x) / 12) * (u < .6 ? 1 : 0), 1 + .5 * hash(i, 1), hash(i, 2) * 6, .8 + .25 * hash(i, 3)); else { const w = Math.max(0, u - .5 * Math.abs(x) / 7), v = 5 + 3 * hash(i, 6), z = 1.4 + v * w, y = Math.max(-.5, .5 + 3 * w - 4.9 * w * w); S.earth.place(x * (1 + .3 * w), S.height(x, z) + y, z, i, .62, w * 4, w * 3); } }
-    for (let i = 0; i < 420; i++) { const q = (t * (.9 + .4 * hash(i, 1)) + hash(i, 2)) % 1, w = u - q * 1.1; if (w < 0) continue; const s = hash(i, 3) - .5, z = 1 + 15 * q, x = s * (9 + 15 * q), r = hash(i, 4); S.foam.place(x, S.height(x, z) + .95 * (1 - q) ** 2 + .15 + .3 * r * Math.sin(q * 20 + i), z, r * 6 + t * 3, .8 + 1.5 * r); if (i % 5 === 0) splash(S, x, .7 * (1 - q), z, t, 2, i); }
+    for (let i = 0; i < 420; i++) { const q = (t * (.9 + .4 * hash(i, 1)) + hash(i, 2)) % 1, w = u - q * 1.1; if (w < 0) continue; const s = hash(i, 3) - .5, z = 1 + 15 * q, x = s * (9 + 15 * q), r = hash(i, 4); S.foam.place(x, S.height(x, z) + .95 * (1 - q) ** 2 + .15 + .3 * r * Math.sin(q * 20 + i), z, r * 6 + t * 3, .2 + .3 * r); if (i % 4 === 0) S.pools.place(x * .9, S.height(x, z) + .1 + .55 * (1 - q) ** 2, z, r * 6, .9 + 1.5 * q); if (i % 5 === 0) splash(S, x, .7 * (1 - q), z, t, 2, i); }
     ranks(S, { ...a, foot: [`bare ${a.n}`] }, { cols: 16, rows: 3, dx: 1.7, dz: 2, seed: 74, flags: 1e6 }, m => { const run = Math.max(0, u + .1 - .3 * m.h(1)) * (4.5 + m.h(2)), out = Math.sign(m.x || 1) * .5 * run; return { x: m.x + out, z: 6 + m.d + run, h: turnTo(PI, Math.sign(m.x || 1) * .45, smooth(run * 1.5)), r: afraid(m.r), speed: run ? 5 : 0, dist: run }; });
   },
   // one man of `a` rides alone up to the gate of the city, only to talk
@@ -77,7 +79,7 @@ export const PLACE_ACTS = {
   'city.water'(S, a, b, t) { city(S, b, t, true); tide(S, lerp(.1, 2.1, smooth(t / 7)), 0, 1); for (let i = 0; i < 26; i++) { const x = (hash(i, 1) - .5) * 60, z = -14 + 60 * hash(i, 2); if (Math.abs(z - CITY) > 3) S.crates.place(x + t * .7, S.tide.position.y - .3 + .08 * Math.sin(t * 2 + i), z, i + t * .2, .9, .12 * Math.sin(t * 1.7 + i), .12 * Math.sin(t * 1.3 + i)); } },
   // a wave comes into the camp of `a`: tents float, everybody runs
   'city.flood'(S, a, b, t) {
-    const front = 26 - 6.5 * Math.max(0, t), deep = .95; S.tide.visible = true; S.tide.position.set(0, deep - .06, front + 100);
+    const front = 9 - 6.5 * Math.max(0, t), deep = .95; S.tide.visible = true; S.tide.position.set(0, deep - .06, front + 100);
     for (let i = 0; i < 150; i++) { const x = (i - 75) * .62, r = hash(i, 1), z = front - .4 + .9 * Math.sin(x * .35 + t * 2) + .5 * r; S.foam.place(x, .25 + .75 * r, z, r * 6 + t * 3, 1.1 + 1.3 * hash(i, 2)); if (i % 3 === 0) splash(S, x, .9, z - .4, t * .9, 3, i); }
     for (let i = 0; i < 40; i++) { const x = (i % 8 - 3.5) * 6.4 + 2 * (hash(i, 1) - .5), z0 = 16 - Math.floor(i / 8) * 9; if (Math.abs(x) < 4) continue; const u = Math.max(0, (z0 - front) / 6.5), f = smooth(u * 1.3), z = z0 - 1.5 * u; S.tents.place(x, S.height(x, z) + f * (deep - .55 + .1 * Math.sin(t * 2 + i)), z, hash(i, 2) + .25 * u, 1.1, f * .3 * Math.sin(t * 1.4 + i), f * .3 * Math.cos(t * 1.1 + i)); }
     for (let i = 0; i < 14; i++) { const x = (hash(i, 3) - .5) * 24, z0 = 12 - 26 * hash(i, 4), u = Math.max(0, (z0 - front) / 6.5); S.crates.place(x, u > 0 ? deep - .45 + .08 * Math.sin(t * 2 + i) : S.height(x, z0), z0 - 1.6 * u, i, .9, u > 0 ? .3 * Math.sin(t * 1.6 + i) : 0); }
@@ -132,7 +134,7 @@ export const PLACE_ACTS = {
   },
   // the men of `a` stand round their fires and eat; `sad`: one crumb is left for each
   bread(S, a, b, t, { sad = 0 } = {}) {
-    act.camp(S, { ...a, hero: [], foot: a.foot }, b, t); const name = `eater ${a.n}`; S.crowds[name].pose.set(sad ? 0 : .5, 1.7, 1.7, .3); S.crowds[name].feel.set(sad ? -.8 : -.2, .8, 0);
+    act.camp(S, { ...a, hero: [], foot: a.foot }, b, t); const name = `eater ${a.n}`; S.crowds[name].pose.set(sad ? 0 : .5, 0, 0, .3); S.crowds[name].feel.set(sad ? -.8 : -.2, .8, 0);
     for (const [i, [x, z, h]] of [[-1.3, 3.5, .45], [-.1, 3.1, .05], [1.2, 3.5, -.4]].entries()) eat(S, name, x, z, h, sad ? afraid(.2 + .3 * i) : .2 + .3 * i, t + i, { size: 1.06, loaf: sad ? .38 : .95 }); for (let i = 0; i < (sad ? 0 : 9); i++) S.loaves.place(-.5 + .33 * (i % 4) + .1 * hash(i, 1), S.height(0, 4.4) + .1 + .17 * Math.floor(i / 4), 4.5 + .25 * hash(i, 2), hash(i, 3) * 6);
   },
   // `a` digs roots out of the ground, because there is nothing left to eat
@@ -148,7 +150,7 @@ export const PLACE_ACTS = {
   // the leader of `a` holds a loaf in his hand, and at `hidden` seconds he puts it out of sight
   'bread.hide'(S, a, b, t, { hidden = 1e6 } = {}) {
     const hide = step(t, hidden, hidden + .6), look = Math.sin(t * 5) * hide, up = leaderSeat(S, a); leader(S, a, { x: 0, z: 0, h: .1 + .15 * look }, [1, 1.5 * (1 - hide), 1.5, .5 * look], [-.9, 1.2, 1.4]);
-    if (hide < .95) S.loaves.place(lerp(.5, .3, hide), S.height(0, 0) + lerp(1.12, .9, hide) + up, lerp(.6, .1, hide), .4, 1.1, -.3);
+    if (hide < .95) S.loaves.place(lerp(.56, .3, hide), S.height(0, 0) + lerp(1.3, .9, hide) + up, lerp(.5, .1, hide), .4, 1.1, -.3);
     for (const [i, x] of [-1.75, 1.75].entries()) S.man(a.foot[0], { x, z: -1.1, h: -.5 * Math.sign(x), r: [.62, .3][i], keep: true }); ranks(S, a, { cols: 30, rows: 12, dx: 1.4, dz: 1.7, seed: 66, flags: 40 }, m => ({ x: m.x + Math.sign(m.x || 1) * 1.4, z: -5 - m.d, h: (m.h(1) - .5) * .5 }));
   },
   // the enemy's wheel lifts sea water and sends it down a channel to the drinking water of `b`
@@ -202,9 +204,9 @@ export const PLACE_VIEWS = {
     low: (S, k, t, m) => ({ from: on(S, m * lerp(4.5, 2.5, k), lerp(9, 7.2, k), lerp(1.7, 2.1, k)), to: [0, 1.7, RING + 10], fov: 48, focus: 11 }),
     fire: (S, k, t, m) => ({ from: on(S, m * lerp(5.5, 3.6, k), lerp(12.4, 11.2, k), lerp(2.3, 2.6, k)), to: [-m * 1.2, 1.5, 1], fov: 50, focus: 9 }) },
   pikes: { front: (S, k, t, m) => ({ from: on(S, m * lerp(3.4, 2.2, k), lerp(11.4, 10.4, k), lerp(2.9, 2.5, k)), to: [-m * .4, 1.5, 0], fov: 50, focus: 8 }),
-    side: (S, k, t, m) => ({ from: on(S, m * lerp(29.5, 28.6, k), lerp(5.4, 4.6, k), lerp(1.35, 1.5, k)), to: [m * 18, 1.3, 2.6], fov: 54, focus: 7 }),
+    side: (S, k, t, m) => ({ from: on(S, m * lerp(29.5, 28.6, k), lerp(5.4, 4.6, k), lerp(1.6, 1.8, k)), to: [m * 18, 1.2, 4.6], fov: 60, focus: 8 }),
     gaps: (S, k, t, m) => ({ from: [m * lerp(15, 11, k), lerp(13, 9, glide(k)), lerp(23, 18, k)], to: [0, 0, lerp(1, -1, k)], fov: 50 }) },
-  charge: { low: (S, k, t, m, e, u) => ({ from: on(S, m * lerp(4.4, 3, k), lerp(9.4, 8, k), lerp(3.2, 2.9, k)), to: [0, 2, -8], fov: 52, focus: 12, shake: 1 + 9 * hitAt(u, e) }),
+  charge: { low: (S, k, t, m, e, u) => ({ from: on(S, m * lerp(4.4, 3, k), lerp(9.4, 8, k), lerp(4.5, 4, k)), to: [0, 1.7, -7], fov: 52, focus: 12, shake: 1 + 9 * hitAt(u, e) }),
     elephants: (S, k, t, m, e, u) => ({ from: on(S, m * lerp(6.4, 5.2, k), lerp(15, 13.2, k), lerp(4.1, 3.7, k)), to: [0, 1.9, lerp(-2, 2, k)], fov: 52, focus: 12, shake: 1.6 + 10 * hitAt(u, e) }),
     lines: (S, k, t, m) => ({ from: [m * lerp(30, 20, k), lerp(44, 54, glide(k)), lerp(42, 38, k)], to: [0, 0, -9], fov: 56 }),
     wait: (S, k, t, m) => ({ from: [m * lerp(8, 13, k), lerp(4.4, 15, smooth(k)), lerp(17, 25, k)], to: [0, lerp(2.6, 0, k), -6], fov: 54, focus: 18 }),
