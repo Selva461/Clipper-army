@@ -13,7 +13,7 @@ import voice
 
 BATTLES = Path(__file__).resolve().parent / "battles"
 STAGES = Path(__file__).resolve().parent / "web" / "stage"
-SOUNDS = ("fight", "feet", "hooves", "hammer", "crack", "horn", "whoosh", "knock", "horde")          # what a planned scene can ask for, by sentence
+SOUNDS = ("fight", "feet", "hooves", "hammer", "crack", "horn", "whoosh", "knock", "horde", "rocks")          # what a planned scene can ask for, by sentence
 CREAM, GOLD, IRON = "#f0e2ba", "#ffd05a", "#d8dde2"
 TEAM = {"red": "#e02b24", "blue": "#2f6fe8", "green": "#1c9a52", "purple": "#9a35d6", "orange": "#e8791c", "teal": "#159a9a"}
 SIDE_COLOR = {"red": "rome", "blue": "carthage", "purple": "macedon", "green": "persia", "orange": "gold", "teal": "persia"}       # colour words a map line may use
