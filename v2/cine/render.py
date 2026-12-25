@@ -121,7 +121,7 @@ def battle_job(ep_name, battle):
     looks.update({f"{h} portrait": {k: v for k, v in casting.LOOKS[h].items() if k != "mount"} | {"portrait": True} for h in casting.HEROES})
     return dict(fps=FPS, phases=phases, units=units, looks=looks, labels=labels, tags=tags, teams=teams, alias=cast["alias"], leaders={k: who["name"] for k, who in characters.items()},
                 sides=side, ground=cast.get("ground", "dry"), hills=cast.get("hills", 1), seed=cast.get("seed", 1),
-                river=battle.get("river"), **{k: cast[k] for k in ("props", "ridge", "lake") if k in cast})
+                river=battle.get("river"), **{k: cast[k] for k in ("props", "ridge", "lake", "set") if k in cast})
 
 
 def words_of(cues, per=3):
@@ -370,7 +370,7 @@ def encoder(out, nvenc):
 # already drawn by the older one stay good. (new print, old print, the new things)
 # A change that alters how every man looks or where the camera stands, like the 23 Dec acting and phone cutting, gets no line here: its films are drawn again.
 BETTER = {"redraw"}       # no battle has this, so nothing finished is drawn again: 24 Dec, turning on a curve, a heavier gallop, men out of step
-SAME_PICTURE = [("e9c65da9940262d1724092f8b8f3a8a01df96c70", "98bb58aae570473bb8c65296700acfbf930c79ae", BETTER | {"queen"}),       # 25 Dec: men who roll down a slope, and less blur in planned sets
+SAME_PICTURE = [("cd6224ee8c3d5bc4c1e152bcf1e3a28793ed8958", "98bb58aae570473bb8c65296700acfbf930c79ae", BETTER | {"queen"}),       # 25 Dec: men who roll down a slope, and less blur in planned sets
                 ("98bb58aae570473bb8c65296700acfbf930c79ae", "c87b2ea879e18137193a25d9183f91cb8e35bba8", BETTER | {"queen"}),       # 24 Dec: planned sets (web/stage) and a finer ground for them; every other picture is unchanged
                 ("c87b2ea879e18137193a25d9183f91cb8e35bba8", "f7ba4a2120e0e448bf1d260073d9a937e7a68b4b", BETTER | {"queen"}),       # 24 Dec: in a Short, charging riders come at the camera
                 ("f7ba4a2120e0e448bf1d260073d9a937e7a68b4b", "694e00b40bbc6d3ba38adc19cda24028ee4b60bf", BETTER | {"queen"}),       # 24 Dec: an upright spear or flag stays upright whatever the arm does
@@ -403,7 +403,7 @@ def engine_print():
 
 def stage_print(name):
     """A planned scene is drawn again when its own set changes; no other battle notices."""
-    return hashlib.sha1(b"".join((HERE / "web" / "stage" / f).read_bytes() for f in ("stage.js", f"{name}.js"))).hexdigest()
+    return hashlib.sha1(b"".join((HERE / "web" / "stage" / f).read_bytes() for f in ("stage.js", "things.js", "ruin.js", "alesia_fall.js", f"{name}.js"))).hexdigest()
 
 
 def fingerprint(job, k, engine):

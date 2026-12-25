@@ -33,7 +33,7 @@ def no_models_or_downloads(monkeypatch, tmp_path):
     """Sentence times by length instead of the voice model, and no map downloads."""
     def spans(text):
         out, t = [], 0.0
-        for s in text.split(". "):
+        for s in voice.sentences(text):
             out.append([t, t + len(s) / 15, s])
             t += len(s) / 15 + 0.3
         return out
@@ -506,6 +506,10 @@ def board_scenes():
         for short in render.shorts_of(name, ep(name)):
             for s in render.make_job(name, size=(1080, 1920), short=short["name"])["scenes"]:
                 if s["kind"] == "board":
+                    if s["stage"] == "scenes":                                       # put together from what the battle file asks for
+                        at = [next((w for w in part.split() if w[0].isdigit()), str(i)) for i, part in enumerate(s["board"].split(","))]
+                        yield s, [(int(float(w)), round(float(w) % 1, 3)) for w in at]
+                        continue
                     script = (library.STAGES / f"{s['stage']}.js").read_text(encoding="utf-8")
                     shots = re.search(rf"^  {s['board']}: \[$(.*?)^  \],$", script, re.M | re.S)[1]
                     yield s, [(int(a), float(b or 0)) for a, b in re.findall(r"^    \{ say: (\d+),(?: at: ([.\d]+),)?", shots, re.M)]
@@ -529,6 +533,47 @@ def test_a_planned_film_flows_from_picture_to_picture(tmp_path):
     for a, b in zip(shots, shots[1:]):
         assert abs(a["last"] - b["first"]) < 5, (a["key"], b["key"])                   # and it is as fast after the cut as before it, near enough
     assert all(s["slowest"] > 0.02 for s in shots), [s["key"] for s in shots if s["slowest"] <= 0.02]     # and it never stands still
+
+
+def test_the_eight_scenes_are_the_same_in_the_battle_file_and_on_the_stage():
+    script = (library.STAGES / "scenes.js").read_text(encoding="utf-8")
+    views = re.search(r"^const VIEWS = \{$(.*?)^\};$", script, re.M | re.S)[1]
+    drawn = {kind: set(re.findall(r"(?:^|\{ |^    )(\w+): \(S, k", body, re.M)) for kind, body in re.findall(r"^  (\w+): (\{.*?\}),$(?=\n  \w|\Z|\n$)", views, re.M | re.S)}
+    assert drawn == {k: set(v) for k, v in library.SCENES.items()}
+    assert {what for vs in library.SCENES.values() for what, _ in vs.values()} <= {*library.SOUNDS, "hush"}
+
+
+def test_a_battle_file_can_only_ask_for_scenes_that_are_there():
+    text = (library.BATTLES / "caudine.txt").read_text(encoding="utf-8")
+    ask = lambda views: library.build("x", f"{text}\n\n## Short: probe | A hook | A title\n[scene {views}]\nOne. Two. Three.\n")
+    episode, cast = ask("march.low, clash.run them storm 2")[:2]
+    (kind, stage, views, sounds), _ = episode.TOLD[-1][1][0]
+    assert (kind, stage, views) == ("board", "scenes", "march.low, clash.run them storm 2")
+    assert sounds == [["feet", 0, 1, .8], ["horde", 2, 2, .8]]                         # what belongs to a scene is heard without asking
+    assert cast["set"] == {"us": ["ra", "rb", "rc"], "them": ["sa", "sb", "sc"], "land": "valley"}
+    for wrong in ("march.under", "dance.low", "march.low loudly", "march.low 1", "march.low, march.above 0"):
+        with pytest.raises(library.Mistake):
+            ask(wrong)
+    with pytest.raises(library.Mistake):
+        library.build("x", text.replace("| valley", "| moon"))
+
+
+@pytest.mark.skipif(not shutil.which("node"), reason="needs node to run the camera")
+@pytest.mark.parametrize("land", library.LANDS)
+def test_the_camera_flows_through_every_view_of_the_eight_scenes(tmp_path, land):
+    text = (library.BATTLES / "caudine.txt").read_text(encoding="utf-8").replace("| valley", f"| {land}")
+    views = [f"{k}.{v}{who}" for who in ("", " them") for k, vs in library.SCENES.items() for v in vs]
+    episode, cast, looks = library.build("x", f"{text}\n\n## Short: probe | A hook | A title\n[scene {', '.join(views)}]\n{'The men are here and something happens to them. ' * len(views)}\n")[:3]
+    job = render.make_job("caudine", size=(1080, 1920), short="caudine_shepherd")
+    vis, spoken = episode.TOLD[-1][1][0]
+    seg = {**next(s for s in job["scenes"] if s["kind"] == "board"), "board": vis[2], "cues": [[i * 3.0, i * 3.0 + 2.8, ""] for i in range(len(views))], "dur": len(views) * 3.0}
+    seg.pop("before", None), seg.pop("after", None)
+    job["battle"]["set"], job["scenes"] = cast["set"], [seg]
+    shots = shot_lists(tmp_path, [job])[0][0]
+    assert len(shots) == len(views) and all(s["joined"] for s in shots)
+    for a, b in zip(shots, shots[1:]):
+        assert abs(a["last"] - b["first"]) < 7, (a["key"], b["key"], a["last"], b["first"])
+    assert all(s["slowest"] > .02 for s in shots), [s["key"] for s in shots if s["slowest"] <= .02]
 
 
 def test_a_planned_scene_is_heard_sentence_by_sentence():

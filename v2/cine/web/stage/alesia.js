@@ -2,15 +2,12 @@
 // Angles: 0 is south, where the giant army comes from. Rings in metres from the middle of the town. (Caesar 7.69, 7.72-74, 7.87-88)
 import * as THREE from 'three';
 import { TAU, polar, back, turnTo, beat, keys, glide, clamp, lerp, smooth, hash, ribbon } from './stage.js';
-import { Ruin } from './ruin.js';
-import * as FALL from './alesia_fall.js';
+import { THINGS, HIT, WIDE, box, cyl, afraid, chips, buildThings, fallDust } from './things.js';
 
 const TOP = 21, FOOT = 45, RISE = 22, IN = 62, OUT = 88;            // the hill, the wall round the town, the wall against the giant army
 const GATE = 1.75, HOLE = .035;                                      // where the riders leave; where the outer wall breaks
 const rideR = k => lerp(OUT + 6, 190, smooth(k * 2.4)) - 26 * smooth((k - .84) / .16), LENGTH = 300;      // the long way round, outside everybody
 const near = (a, b) => Math.abs(Math.atan2(Math.sin(a - b), Math.cos(a - b)));
-const afraid = h => (Math.floor(h * 29) + .62 + .36 * ((h * 29) % 1)) / 29.1;     // figures.js: the men with worried brows
-const G = 9.8, box = (w, h, d, x = 0, y = 0, z = 0) => new THREE.BoxGeometry(w, h, d).translate(x, y, z), cyl = (a, b, h, n, y = 0) => new THREE.CylinderGeometry(a, b, h, n).translate(0, y, 0);
 
 const NIGHT = { az: 28, el: 40, sun: [.95, 1.25, 1.9], sky: [.02, .04, .10], hor: [.07, .11, .19], amb: .95, fog: .0018, cloud: .4, expo: 1.9 };
 const GOLD = { az: 236, el: 21, sun: [5.3, 4.0, 2.6], sky: [.14, .29, .62], hor: [1.0, .74, .50], amb: 1.25, fog: .0009, cloud: .5, expo: 1.18 };
@@ -22,21 +19,10 @@ const HEAT = { az: 62, el: 26, sun: [5.0, 3.9, 2.7], sky: [.15, .33, .68], hor: 
 
 // ------------------------------------------------------------------ what stands there
 function build(S) {
+  buildThings(S);
   const wood = '#8a5f33', L = S.job.looks, red = '#e02b24';
-  S.posts = S.kit([[cyl(.21, .23, 3.5, 7, 1.75), wood, { vary: .4 }], [new THREE.ConeGeometry(.21, .6, 7).translate(0, 3.8, 0), '#d2a566', { vary: .3 }]], 2300);
-  S.rails = S.kit([[box(2.1, .16, .12, 0, 2.6, -.26), '#6b4726', { vary: .3 }], [box(2.1, .16, .12, 0, 1.1, -.26), '#6b4726', { vary: .3 }]], 520);
-  // the pieces of the wall that breaks: their middle in the middle, one metre long
-  const post = [cyl(.21, .23, .86, 7, -.07), wood, { vary: .4 }], tip = [new THREE.ConeGeometry(.21, .14, 7).translate(0, .43, 0), '#d2a566', { vary: .3 }], torn = y => [new THREE.ConeGeometry(.2, .3, 5).translate(.03, y, .02), '#e8c48a', { vary: .3 }];
-  S.post = S.kit([post, tip], 40); S.stump = S.kit([[cyl(.21, .23, 1, 7), wood, { vary: .4 }], torn(.55)], 20); S.top = S.kit([post, tip, torn(-.5)], 20); S.rail = S.kit([[box(2.1, .16, .12), '#6b4726', { vary: .3 }]], 40); S.fall = new Ruin(FALL);
-  S.banks = S.kit([[new THREE.CylinderGeometry(.75, 1.9, 1.2, 4, 1).rotateY(Math.PI / 4).scale(3.1, 1, 1).translate(0, .3, 0), '#8c6d3f', { vary: .15 }]], 300);
-  const legs = [[1, 1], [1, -1], [-1, 1], [-1, -1]].map(([x, z]) => [box(.32, 7, .32, 1.5 * x, 3.5, 1.5 * z), '#6d4a28', { vary: .2 }]);
-  S.towers = S.kit([...legs, [box(3.8, .28, 3.8, 0, 5.2, 0), wood], [box(3.8, .95, .16, 0, 5.8, 1.85), '#a0733f'], [box(3.8, .95, .16, 0, 5.8, -1.85), '#a0733f'], [box(.16, .95, 3.8, 1.85, 5.8, 0), '#a0733f'], [box(.16, .95, 3.8, -1.85, 5.8, 0), '#a0733f'], [new THREE.ConeGeometry(3.1, 1.9, 4).rotateY(Math.PI / 4).translate(0, 8.6, 0), '#b8281f', { vary: .1 }]], 40);
-  S.tents = S.kit([[new THREE.ConeGeometry(2.3, 2.2, 4).rotateY(Math.PI / 4).translate(0, 1.1, 0), '#ecdcb6', { vary: .2 }], [box(.9, 1.3, .1, 0, .6, 1.25).rotateX(-.42), '#6b4a2a'], [new THREE.SphereGeometry(.14, 6, 5).translate(0, 2.25, 0), red]], 160);
   S.banners = S.kit([[cyl(.10, .14, 9, 6, 4.5), '#6b4726'], [box(2.6, 3.4, .08, 1.4, 6.9, 0), red], [box(2.0, .3, .12, 1.4, 6.9, 0), '#ffcf5a'], [new THREE.SphereGeometry(.3, 8, 6).translate(0, 9.1, 0), '#ffcf5a']], 420);
   S.standards = S.kit([[cyl(.05, .07, 6.4, 6, 3.2), '#5b3a1d'], [box(1.5, 2.1, .06, .8, 5.1, 0), '#2f6fe8', { vary: .25 }], [box(1.1, .22, .1, .8, 5.1, 0), '#f0e2ba']], 160);
-  S.pegs = S.kit([[cyl(.075, .05, 1.5, 7, -.75), '#d9ab66', { vary: .3 }]], 40);     // stakes that are being driven in: `place` says where their top is
-  S.stakes = S.kit([[new THREE.ConeGeometry(.085, 1.15, 6).translate(0, .45, 0), '#e0b876', { vary: .3 }]], 900);
-  S.tufts = S.kit([[(() => { const g = [], add = (a, l) => { const c = new THREE.ConeGeometry(.018, l, 3).translate(0, l / 2, 0).rotateZ(.28 * Math.cos(a)).rotateX(.28 * Math.sin(a)).translate(.09 * Math.cos(a), 0, .09 * Math.sin(a)); g.push(c.toNonIndexed()); }; for (let k = 0; k < 9; k++) add(k * 2.4, .42 + .3 * hash(k, 4)); const n = g.reduce((m, q) => m + q.attributes.position.count, 0), p = new Float32Array(n * 3), q = new Float32Array(n * 3); let o = 0; for (const c of g) { p.set(c.attributes.position.array, o * 3); q.set(c.attributes.normal.array, o * 3); o += c.attributes.position.count; } const out = new THREE.BufferGeometry(); out.setAttribute('position', new THREE.BufferAttribute(p, 3)); out.setAttribute('normal', new THREE.BufferAttribute(q, 3)); return out; })(), '#7f9434', { vary: .5, shadow: false }]], 2600);
   // the town: round huts under straw, a wall of pale stone, one tall blue flag
   const huts = S.kit([[cyl(1.75, 1.8, 1.7, 12, .85), '#d9c39a', { vary: .15 }], [new THREE.ConeGeometry(2.6, 2.7, 12).translate(0, 2.95, 0), '#c9973f', { vary: .25 }], [box(.8, 1.25, .2, 0, .62, 1.75), '#3b2616']], 40);
   huts.begin(); huts.place(0, S.height(0, 0), 0, 0, 1.7); for (const [n, r] of [[6, 7.4], [11, 13.6]]) for (let i = 0; i < n; i++) { const a = (i + .5 * hash(i, r)) / n * TAU, [x, z] = polar(a, r); huts.place(x, S.height(x, z), z, a, .88 + .22 * hash(i, 7)); } huts.end();
@@ -50,7 +36,6 @@ function build(S) {
   const wheel = (x, z) => [new THREE.CylinderGeometry(.62, .62, .14, 14).rotateZ(Math.PI / 2).translate(x, .62, z), '#4a2f18'];
   S.cart = S.kit([[box(1.7, .16, 2.9, 0, .95, 0), wood], [box(.12, .62, 2.9, .85, 1.3, 0), '#a3763f'], [box(.12, .62, 2.9, -.85, 1.3, 0), '#a3763f'], [box(1.7, .62, .12, 0, 1.3, -1.42), '#a3763f'], [box(.1, .1, 2.2, .5, .95, 2.3), '#6b4726'], [box(.1, .1, 2.2, -.5, .95, 2.3), '#6b4726'], wheel(.98, .55), wheel(-.98, .55), wheel(.98, -.8), wheel(-.98, -.8)], 6);
   S.bread = S.kit([[new THREE.SphereGeometry(.3, 10, 8).scale(1.25, .72, .9), '#dc9a3f', { vary: .35 }]], 160);
-  S.bits = S.kit([[box(.09, .09, 1.0), '#c4965a', { vary: .4 }]], 260);
   // a leather shoe, drawn large and put down small
   const leather = '#8a5a30', part = (g, color, rough = .8) => [g, color, { flat: false, vary: 0, rough }];
   S.foot = S.kit([part(new THREE.SphereGeometry(1, 26, 18).scale(.98, .62, 1.6).translate(0, .62, 1.75), leather), part(new THREE.SphereGeometry(1, 26, 18).scale(.78, .85, 2.2).translate(0, .85, .1), leather), part(new THREE.SphereGeometry(.85, 22, 16).scale(1, 1.1, 1.05).translate(0, .85, -1.5), leather), part(new THREE.SphereGeometry(1, 24, 14).scale(1.02, .2, 2.95).translate(0, .16, .4), '#4a2f18'), part(new THREE.CylinderGeometry(.98, .86, 1.3, 20).translate(0, 2.1, -1.3), leather), part(new THREE.TorusGeometry(.93, .13, 10, 24).rotateX(Math.PI / 2).translate(0, 1.9, -1.3), '#4a2f18'), part(new THREE.CylinderGeometry(1.35, 1.0, 9, 22).translate(0, 7, -1.3), '#5b4a34'), ...[1.0, 1.7, 2.4].map(z => part(new THREE.TorusGeometry(.72, .07, 8, 18, Math.PI).translate(0, .62 - .12 * (z - 1), z), '#4a2f18'))], 1);
@@ -68,7 +53,7 @@ const bare = (x, z) => Math.hypot(x, z) < 245 && !(z < -100 && Math.hypot(x, z) 
 const height = S => { const wave = (x, z) => (hash(Math.round(x * 3), Math.round(z * 3), 5) - .5) * .02;
   return (x, z) => { const r = Math.hypot(x, z), base = S.land(x, z) * lerp(.22, 1, smooth((r - 110) / 160)), k = 1 - smooth((r - TOP) / (FOOT - TOP)), a = Math.atan2(x, z), crag = k > 0 && k < 1 ? (.5 - Math.abs(k - .5)) * 1.6 * Math.sin(a * 13 + r * .5) : 0; return lerp(base, RISE, k) + 15 * smooth((r - OUT - 4) / 120) + crag + wave(x, z) * (k > .99 ? 0 : 1); }; };
 
-const KITS = ['posts', 'rails', 'post', 'stump', 'top', 'rail', 'banks', 'towers', 'tents', 'stakes', 'pegs', 'tufts', 'cart', 'bread', 'bits', 'banners', 'standards', 'foot'];
+const KITS = [...THINGS, 'cart', 'bread', 'banners', 'standards', 'foot'];
 function reset(S) { for (const k of KITS) S[k].begin(); S.ride.visible = false; S.flag.material.color.set('#2f6fe8'); S.flag.position.y = S.height(0, 0) + 13.8; }
 function finish(S, t) { for (const k of KITS) S[k].end(); S.flagU.value = t; S.ride.material.uniforms.uTime.value = t; for (let i = 0; i < 3; i++) { const [x, z] = polar(i * 2.1 + .4, 8); S.cloud(9, 6, t, () => [x, z, S.height(x, z) + 4.4], 3.2, .16, 60 + i); } }
 
@@ -76,7 +61,7 @@ function finish(S, t) { for (const k of KITS) S[k].end(); S.flagU.value = t; S.r
 // a ring of posts. rise(a): how far out of the ground (0-1). breaks: seconds since the part at the hole gave way (it is pushed before that). gate: open there
 function wall(S, R, rise, { breaks, gate, shake = 0, t = 0 } = {}) {
   const n = Math.round(TAU * R / .5), inward = R === OUT, m = Math.round(TAU * R / 2.05), b = Math.round(TAU * R / 4), w = Math.round(TAU * R / (inward ? 26 : 24.5));
-  const open = a => gate !== undefined && near(a, gate) * R < 4.5 || breaks !== undefined && near(a, HOLE) * R < FALL.WIDE;
+  const open = a => gate !== undefined && near(a, gate) * R < 4.5 || breaks !== undefined && near(a, HOLE) * R < WIDE;
   if (breaks !== undefined) S.fall.play(breaks, d => { const a = HOLE + d / R, [x, z] = polar(a, R); return { x, z, turn: a }; }, (x, z) => S.height(x, z), S);
   for (let i = 0; i < n; i++) { const a = i / n * TAU, k = rise(a); if (k <= 0 || open(a)) continue; const [x, z] = polar(a, R), s = shake * smooth(1 - near(a, HOLE) * R / 9) * Math.sin(t * 31 + i) * .06; S.posts.place(x, S.height(x, z) + .75 - 4.6 * (1 - back(k)), z, a + (hash(i, 6) - .5) * .2, .94 + .1 * hash(i, 8), -s, (hash(i, 3) - .5) * .06, .93 + .16 * hash(i, 2)); }
   for (let i = 0; i < m; i++) { const a = (i + .5) / m * TAU, k = rise(a); if (k < .98 || open(a)) continue; const [x, z] = polar(a, R); S.rails.place(x, S.height(x, z) + .75, z, a + (inward ? 0 : Math.PI)); }
@@ -98,9 +83,6 @@ function townsmen(S, k, { a0 = -1.5, a1 = 1.5, n = 420, speed = 0, dist = 0, fig
 }
 function rampart(S, { a0 = 0, a1 = TAU, n = 70, throwAt = 0, t = 0 } = {}) { for (let i = 0; i < n; i++) { const a = a0 + (i + .5) / n * (a1 - a0), [x, z] = polar(a, TOP - 1.5); S.man(i % 2 ? 'gaulA' : 'gaulB', { x, z, up: 1.75, h: a, r: hash(i, 51), fight: throwAt * (hash(i, 52) < .6 ? 1 : 0) }); } }
 function caesar(S, x, z, h, { speed = 0, dist = 0, pose = [0, 0, 0, 0], feel = [.25, .5, 1], size = 1.08, low = 0 } = {}) { const c = S.crowds.caesar; c.pose.set(...pose); c.feel.set(...feel); S.man('caesar', { x, z, h, speed, dist, size, low, r: .5, same: true, keep: true }); }
-const chips = (S, u, n, x0, z0, spread, seed = 0) => { if (u <= 0) return; for (let i = 0; i < n; i++) { // splinters: up, down, one small bounce, and still
-  const a = -Math.PI + (hash(i, seed, 1) - .5) * 2.2, up = 1 + 2.6 * hash(i, seed, 3), y0 = .5 + 1.4 * hash(i, seed, 7), land = (up + Math.sqrt(up * up + 2 * G * y0)) / G, hop = .22 * up, end = land + 2 * hop / G, T = Math.min(u, end), v = (2 + 4.5 * hash(i, seed, 2)) * (T < land ? T : land + (T - land) * .5), x = x0 + (hash(i, seed, 4) - .5) * spread + Math.sin(a) * v, z = z0 + Math.cos(a) * v;
-  const y = T < land ? y0 + up * T - G * T * T / 2 : hop * (T - land) - G * (T - land) ** 2 / 2, spin = 1 - T / end; S.bits.place(x, S.height(x, z) + .07 + Math.max(0, y), z, a + 3 * T, .3 + .8 * hash(i, seed, 5) ** 2, 9 * spin * hash(i, seed, 6)); } };
 const behind = (S, seg) => S.cue(seg, 1, .69) - S.cue(seg, 1) + .12;      // when "and an army behind" is said, in seconds of its shot
 const impact = (at, t) => t < at ? 0 : Math.exp(-(t - at) * 6);      // twelve frames of shaking
 const s0 = (S, seg) => S.shotsOf(seg)[2].t0;                        // when the picture of the breaking wall starts
@@ -264,7 +246,7 @@ function cart(S, t, c) {
   const stop = .86, u = t - stop, z = IN + 5.0 + 5.6 * (1 - Math.min(1, t / stop)) ** 1.7, rock = u < -.3 ? 0 : u < 0 ? .085 * smooth((u + .3) / .3) : .085 * Math.cos(u * 13) * Math.exp(-u * 5.5), y = S.height(0, z);      // the load wants to go on: nose down, back, and still
   S.cart.place(0, y, z - .05 * Math.sin(Math.min(1, Math.max(0, u) * 5) * Math.PI), Math.PI, 1, rock);
   for (let i = 0; i < 44; i++) { const x = (hash(i, 1) - .5) * 1.2, back = (hash(i, 2) - .5) * 2.2, layer = Math.floor(i / 15), slip = .16 * (.4 + layer * .5) * smooth((u + .2) / .25); S.bread.place(x, y + 1.18 + .24 * layer + (back - slip) * Math.sin(rock), z + back - slip, i, 1); }
-  { const w = u - .05; if (w > 0) { const land = .5, T = Math.min(w, land), roll = Math.max(0, w - land), out = 1.15 * T + .75 * (1 - Math.exp(-roll * 2.6)), hop = roll > 0 && roll < .16 ? .10 * Math.sin(Math.PI * roll / .16) : 0, X = .72 + out, Z = z - .5 - .4 * out; S.bread.place(X, S.height(X, Z) + .2 + Math.max(0, 1.25 - G * T * T / 2) + hop, Z, .4, 1, 0, -out / .22); } }      // one loaf falls off
+  { const w = u - .05; if (w > 0) { const land = .5, T = Math.min(w, land), roll = Math.max(0, w - land), out = 1.15 * T + .75 * (1 - Math.exp(-roll * 2.6)), hop = roll > 0 && roll < .16 ? .10 * Math.sin(Math.PI * roll / .16) : 0, X = .72 + out, Z = z - .5 - .4 * out; S.bread.place(X, S.height(X, Z) + .2 + Math.max(0, 1.25 - 9.8 * T * T / 2) + hop, Z, .4, 1, 0, -out / .22); } }      // one loaf falls off
   for (let j = 0; j < 12; j++) { const k = (t - stop + .32 - .05 * (j % 4) - .05 * hash(j, 1)) / .8; if (k > 0 && k < 1) S.puff((j % 2 ? .85 : -.85) + .5 * (hash(j, 2) - .5), y + .12 + .4 * k, z + .2 - .8 * k * hash(j, 3), .4 + 1.3 * Math.sqrt(k), .38 * (1 - k) ** 1.5, k, hash(j, 4)); }      // from under the wheels
   const no = smooth((t - 1.0) / .45), off = Math.max(0, t - 1.25), walk = .5 * off * smooth(off * 3); S.crowds.farmer.feel.set(0, .9 * no, .6 * no); S.crowds.farmer.pose.set(0, .55 * no, .9 * no, .5 * no);
   for (const q of [-1, 1]) { const h = turnTo(Math.PI, q < 0 ? .9 : 1.25, smooth((t - 1.02 - (q < 0 ? .12 : 0)) / .42)), X = q * .55 + .4 * no * q, Z = z + 2.1 + .12 * smooth(u * 5) - .08; S.man('farmer', { x: X + Math.sin(h) * walk, z: Z + Math.cos(h) * walk, h, r: afraid(q < 0 ? .31 : .77), speed: t < stop ? 5.2 * (1 - (t / stop) ** 3) : walk > 0 ? .5 : 0, dist: t < 1.1 ? -z * 1.2 : walk, low: t < 1.02 ? 1 : 0 }); }
@@ -287,7 +269,6 @@ function shoe(S, q) { // q: its way down, 0-1; it lands on the stick when the pi
   const u = .095, k = clamp(q), [x, z] = [X6, Z6 + .06]; S.foot.place(x, S.height(x, z) + u * (7.4 * (1 - k ** 2.2) + 4.6), z, .12, u, -.3 * (1 - k ** 3));
 }
 function wake(S, t, off) { S.cloud(110, 4, t, (j, c) => polar((hash(j, c, 1) - .5) * 2.5, 112 + off + 60 * hash(j, c, 2)), 7, .13, 3); }
-const HIT = FALL.HITS[FALL.HITS.length >> 1][0];      // when most of it lies down
 function breach(S, t, u, c) { // u: 0 when the posts give way. Before that the crowd behind them pushes, three times, harder and harder
   const slam = Math.max(0, u - HIT);
   const push = k => k > 0 && k < 1 ? Math.sin(Math.PI * k) ** 1.5 : 0, heave = .13 * push((u + 1.35) / .5) + .22 * push((u + .75) / .5) + .3 * smooth((u + .2) / .2) * (u < .8 ? 1 : 0);
@@ -301,9 +282,7 @@ function breach(S, t, u, c) { // u: 0 when the posts give way. Before that the c
   }
   for (let j = 0; j < 24; j++) { const k = (slam - .55 - .25 * hash(j, 21)) / (.7 + .4 * hash(j, 22)); if (k > 0 && k < 1) S.puff(-6 + 13 * hash(j, 23), .2 + .5 * k, OUT - 7.5 - 3 * hash(j, 24), .5 + 1.6 * Math.sqrt(k), .4 * (1 - k) ** 1.5, k, hash(j, 25)); }      // from under their heels
   chips(S, u - .3, 26, HOLE * OUT, OUT - .5, 11, 1);
-  for (const [n, [at, x, z, hard]] of FALL.HITS.entries()) { // where a post really hits the ground, the dust jumps out from under it, and a little of it stands there for a while
-    for (let j = 0; j < (hard < 1 ? 2 : 6); j++) { const slow = j > 3, k = (u - at - .03 * hash(n, j, 1)) / (slow ? 1.3 + .9 * hash(n, j, 7) : .55 + .4 * hash(n, j, 7)); if (k <= 0 || k >= 1) continue; const go = 1 - (1 - k) ** (slow ? 2.4 : 3), b = hash(n, j, 5) * TAU, far = (slow ? .8 : 1.7) * go; S.puff(HOLE * OUT + x + Math.sin(b) * far, .15 + (slow ? 1.2 : .7) * hash(n, j, 6) * go, OUT + z + .9 * hash(n, j, 3) + Math.cos(b) * far, (.45 + (slow ? 2 : 1.5) * go) * (.6 + .4 * hard), (slow ? .2 : .4) * (1 - k) ** 1.5 * smooth(k * 10), k, hash(n, j, 4)); }
-  }
+  fallDust(S, u, [HOLE * OUT, OUT]);
   for (let i = 0; i < 16; i++) { const T = 2.0, v = (t + hash(i, 65) * T) % T, x = (hash(i, 66) - .5) * 26; S.shot([x, 2.4, OUT + 16], [x * .8, .2, 80 + 5 * hash(i, 67)], v / 1.2, .2, 1.2); }
 }
 const path = s => { const k = clamp(s / LENGTH), a = lerp(GATE, .16, k), r = rideR(k); return s < 0 ? polar(GATE, OUT + 6 + s) : polar(a, r); };

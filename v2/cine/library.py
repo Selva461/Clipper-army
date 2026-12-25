@@ -61,19 +61,49 @@ PROPS = {"forest": r"(\d+-\d+ \d+-\d+)", "wall": r"(\d+-\d+ \d+)", "stakes": r"(
 MOODS = ("dawn", "day", "haze", "dusk", "storm", "mist", "night", "thunder")
 
 
+# The eight scenes any battle can use (web/stage/scenes.js): from where they can be seen, and what is heard unless the file says otherwise.
+SCENES = {"march": {"low": ("feet", .8), "side": ("feet", .8), "above": ("feet", .5), "blocked": ("feet", .6), "yoke": ("horde", .4)}, "clash": {"run": ("horde", .8), "close": ("fight", 1.0), "above": ("fight", .7)}, "flank": {"above": ("hooves", .8), "low": ("hooves", 1.0)},
+          "siege": {"build": ("hammer", 1.0), "wall": ("fight", .8), "breaks": ("crack", 1.0)}, "ambush": {"quiet": ("feet", .4), "rush": ("horde", 1.0)}, "flight": {"faces": ("feet", 1.0), "above": ("feet", .6)},
+          "camp": {"fires": ("hammer", .25), "above": ("hammer", .25)}, "speech": {"leader": ("hush", 1.0), "men": ("horde", .5)}}
+LANDS = ("plain", "valley", "hill")
+
+
+def _scene(rest, line):
+    """`march.low, clash.run them storm 2 | sound 0-1 .8`: one picture after another, each from its sentence on: whose picture it is (ours if not said), the light, and the sentence, if it is not simply the next one."""
+    views, sounds = (_parts(rest, 1, line) + [""])[:2]
+    seen = []
+    for i, part in enumerate(views.split(",")):
+        name, *words = part.split()
+        kind, _, view = name.partition(".")
+        if view not in SCENES.get(kind, {}):
+            raise Mistake(f"scenes are {', '.join(f'{k}.{v}' for k, vs in SCENES.items() for v in vs)}: {part.strip()!r}")
+        for w in words:
+            if w != "them" and w not in MOODS and not re.fullmatch(r"\d+(\.\d+)?", w):
+                raise Mistake(f"after a scene comes 'them', the light ({', '.join(MOODS)}) or the number of its sentence: {part.strip()!r}")
+        seen.append((float(next((w for w in words if w[0].isdigit()), i)), kind, view))
+    if [s for s, *_ in seen] != sorted({s for s, *_ in seen}) or seen[0][0] != 0:
+        raise Mistake(f"the first picture starts with sentence 0, and each later one after the one before it: {line!r}")
+    heard = _sounds(sounds) if sounds else [[*SCENES[k][v][:1], int(s), int(max(s, (seen[i + 1][0] - .01) if i + 1 < len(seen) else s)), SCENES[k][v][1]] for i, (s, k, v) in enumerate(seen)]
+    return ("board", "scenes", re.sub(r"\s+", " ", views.strip()), heard)
+
+
 def _board(battle, rest, line):
     """`name | sound 0-1 .8; sound 2`: a scene of the planned set in web/stage/<battle>.js, and what is heard from which sentence to which."""
     name, sounds = (_parts(rest, 1, line) + [""])[:2]
     script = STAGES / f"{battle}.js"
     if not script.exists() or not re.search(rf"^  {re.escape(name)}: \[$", script.read_text(encoding="utf-8"), re.M):
         raise Mistake(f"web/stage/{battle}.js has no scene called {name!r}: {line!r}")
+    return ("board", battle, name, _sounds(sounds))
+
+
+def _sounds(sounds):
     heard = []
     for part in filter(None, (s.strip() for s in sounds.split(";"))):
         m = re.fullmatch(r"(\w+) (\d+)(?:-(\d+))?(?: (\d*\.\d+|1))?", part)
         if not m or m[1] not in (*SOUNDS, "hush"):          # a hush takes sound away
             raise Mistake(f"a sound is one of {', '.join(SOUNDS)}, hush, then its sentences and how strong (0 to 1), like `fight 0-1 .8`: {part!r}")
         heard.append([m[1], int(m[2]), int(m[3] or m[2]), float(m[4] or 1)])
-    return ("board", battle, name, heard)
+    return heard
 
 
 def dress(kind, color):
@@ -352,8 +382,10 @@ def build(name, text):
                 vis = ("map", tuple(float(v) for v in view.split()), _map_items(items_, line))
             elif kind == "board":
                 vis = _board(name, rest, line)
+            elif kind == "scene":
+                vis = _scene(rest, line)
             else:
-                raise Mistake(f"scenes are battle, board, hero, quote and map: {line!r}")
+                raise Mistake(f"scenes are battle, scene, board, hero, quote and map: {line!r}")
             if kind in ("hero", "quote") and f"_{k}" not in heroes:
                 raise Mistake(f"no hero called {k!r}: {line!r}")
             if kind in ("battle", "hero") and vis[-1] not in phases:
@@ -370,6 +402,12 @@ def build(name, text):
     if wet:
         props["rain"] = wet
     cast.update({k: head[k] for k in ("ridge", "lake") if k in head})
+    us, them, land = (_parts(head.get("set", " | | plain"), 3, "set: " + head.get("set", "")))[:3]      # `set: ra ca | sa | valley`: who fights in the eight scenes, ours first, and where
+    sets = dict(us=us.split() or [k for k in units if k not in north], them=them.split() or [k for k in units if k in north], land=land)
+    if any(v[:2] == ("board", "scenes") for v, _ in [*segments, *(chapters[0].get("tale") or []), *(s for *_, story_ in own.values() for s in story_)]):
+        cast["set"] = sets                                      # only films with such scenes know about it, so no other film is drawn again
+    if land not in LANDS or not set(sets["us"]) <= set(units) - north or not set(sets["them"]) <= north:
+        raise Mistake(f"set: units of the south | units of the north | {', '.join(LANDS)}: {head.get('set')!r}")
     if props or any(looks[n].get("weapon") == "bow" for n in units.values()):
         cast["props"] = props
     whole = chapters[0].get("tale")

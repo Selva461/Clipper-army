@@ -31,7 +31,7 @@ export class Stage {
     this.pal = { ...Battle.palettes[job.ground || 'green'] }; this.crowds = {}; this.o = new THREE.Object3D(); 
     this.land = (x, z) => Battle.prototype.height.call(this, x, z); this.height = plan.height(this);     // the wild country, and what the plan makes of it
     for (const f of ['buildGround', 'buildPlants', 'buildDust']) Battle.prototype[f].call(this);
-    this.clearGround(plan.bare);
+    this.clearGround(plan.bareFor?.(this) ?? plan.bare);
     this.shafts = this.many(new THREE.CylinderGeometry(.022, .022, 1.7, 5).rotateX(Math.PI / 2), '#4a3018', 400);
     plan.build(this);
   }
@@ -72,9 +72,10 @@ export class Stage {
   }
   // ---------------------------------------------------------------- the frame
   mood(mood) { const key = JSON.stringify(mood); if (this.moodNow === key) return; this.moodNow = key; this.w.setMood(mood); }
+  scene(name) { return this.plan.scenes[name] ??= this.plan.compose?.(name, this); }     // written in the plan, or put together from what the battle file asks for
   // the shots of a scene with their times: each starts with a sentence (`say`), or part of the way through it (`at`)
   shotsOf(seg) {
-    this.timed ??= new Map(); if (this.timed.has(seg)) return this.timed.get(seg); const plan = this.plan.scenes[seg.board]; if (!plan) throw new Error(`no scene called ${seg.board} on this stage`);
+    this.timed ??= new Map(); if (this.timed.has(seg)) return this.timed.get(seg); const plan = this.scene(seg.board); if (!plan) throw new Error(`no scene called ${seg.board} on this stage`);
     const start = s => { const c = seg.cues[s.say]; if (!c) throw new Error(`${seg.board}: sentence ${s.say} is not spoken`); return s.say === 0 && !s.at ? 0 : c[0] - .12 + (s.at || 0) * (c[1] - c[0]); };
     const list = plan.map(s => ({ ...s, t0: start(s) })); list.forEach((s, i) => { s.t1 = list[i + 1]?.t0 ?? seg.dur; });
     this.timed.set(seg, list); return list;
@@ -89,7 +90,7 @@ export class Stage {
   camera(seg, t) {
     const list = this.shotsOf(seg), i = Math.max(0, list.findLastIndex(q => t >= q.t0)), s = list[i], local = t - s.t0, f = this.view(seg, s, t), old = list[i - 1] ? [seg, list[i - 1], t] : seg.before ? [seg.before, this.shotsOf(seg.before).at(-1), t + seg.before.dur] : null;
     if (s.fly && old && local < s.fly) this.between(this.view(...old), f, local / s.fly);
-    const next = list[i + 1] || (seg.after && this.plan.scenes[seg.after][0]), left = s.t1 - t;
+    const next = list[i + 1] || (seg.after && this.scene(seg.after)[0]), left = s.t1 - t;
     if (s.whip && old && local < IN_S) this.turn(f, s.whip, -(IN_S / OUT_S) * Math.pow(1 - local / IN_S, 3));
     if (next?.whip && left < OUT_S) this.turn(f, next.whip, Math.pow(1 - left / OUT_S, 3));
     return [s, f];
