@@ -491,19 +491,24 @@ def duck(spoken, n, amount=5.0):
 
 
 def below(noise, speech, spoken):
-    """Holds the noise down for as long as it would cover a word: it stays `UNDER` the loudest sound of the last and the next syllable. Where nobody speaks it is as loud as it likes."""
+    """Holds the noise down for as long as it would cover a word: it stays `UNDER` the loudest sound of the last and the next syllable.
+    In a breath between two words it goes on as it was, without a hole. Where nobody speaks it is as loud as it likes."""
     step = SR // 100
     m = noise.shape[1] // step
     power = lambda x: np.sqrt(np.mean(x[: m * step].reshape(m, step) ** 2, 1) + 1e-12)  # noqa: E731
     widest = lambda x, w: np.lib.stride_tricks.sliding_window_view(np.pad(x, w, "edge"), 2 * w + 1)  # noqa: E731
-    words = widest(power(speech), 14).max(1)
+    voiced, level = power(speech), rms(speech)
+    words = np.maximum(widest(voiced, 20).max(1), level * db(-5))             # a word said softly does not silence a battle
     held = np.minimum(1, words * db(UNDER) / np.maximum(power(noise[0]), power(noise[1])))
     says = np.zeros(m, bool)
     for b, e, _ in spoken:
         says[max(0, int(b * 100)):int(e * 100) + 1] = True
+    now, at = np.arange(m), np.flatnonzero(says & (voiced > level * db(-18)))
+    if len(at):
+        held = np.where(says, np.interp(now, at, held[at]), 1)
     k = np.hanning(9)
     gain = np.convolve(np.pad(widest(np.where(says, held, 1), 3).min(1), 4, "edge"), k / k.sum(), "valid")
-    return noise * np.interp(np.arange(noise.shape[1]), np.arange(m) * step + step / 2, gain).astype(np.float32)
+    return noise * np.interp(np.arange(noise.shape[1]), now * step + step / 2, gain).astype(np.float32)
 
 
 def hushed(scenes, starts, n):
