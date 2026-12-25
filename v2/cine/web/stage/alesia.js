@@ -173,7 +173,7 @@ const scenes = {
       show(k, t, S, c) { trapped(S, c.t, { gate: GATE, depth: 165 }); riders(S, lerp(38, LENGTH - 8, k), 13, c.t, 1.25); S.ride.visible = true; S.ride.material.uniforms.uHead.value = clamp((lerp(38, LENGTH - 8, k) + 14) / LENGTH); S.ride.material.uniforms.uA.value = smooth(t * 4) * smooth((c.len - t) * 4); } },
     { say: 1, fly: .7, mood: BURST, // in the middle of the giant army: the wall in front ... and a quick turn of the head: hooves
       camera(k, t, S, seg) { const w = smooth((t - behind(S, seg) + .45) / .5), a = lerp(Math.PI + .12, .02, w) + .2 * (k - .5), x = lerp(1.5, 8, k), z = lerp(130, 121, w) - 4 * k * (1 - w), y = S.height(x, z) + lerp(lerp(5.2, 4.0, k), lerp(3.2, 4.2, k), w); return { from: [x, y, z], to: [x + Math.sin(a) * 28, lerp(3.4, S.height(x, 150) + 2.6, w), z + Math.cos(a) * 28], fov: 54, focus: 26, blur: .004, shake: 1.2, light: 60 }; },
-      show(k, t, S, c) { charge(S, c.t, t - behind(S, c.seg) + 1.45); } },
+      show(k, t, S, c) { charge(S, c.t, t - behind(S, c.seg) + 1.7); } },
     { say: 2, whip: [.28, 0], mood: GOLD, // and the whole army runs, right over us
       camera(k, t, S) { return { from: [lerp(-14, -11, k), S.height(-14, 160) + lerp(2.7, 3.3, k), lerp(157, 160, k)], to: [-3, 1.2, 118], fov: 50, focus: 14, blur: .02, shake: 2, light: 45 }; },
       show(k, t, S, c) { flight(S, c.t, t); } },
@@ -271,7 +271,7 @@ function ouch(S, t) { // a whole line comes running through the dark. One after 
 const DOWN = .56;      // when the shoe is on the stick
 function shoe(S, q) { // q: 0-1 through the picture: it comes down, stands on the stick, trembles, and jumps up again
   const u = .095, k = clamp(q / DOWN), ow = clamp((q - DOWN - .2) / (.94 - DOWN - .2)), on = Math.max(0, q - DOWN), [x, z] = [X6, Z6 + .06], up = 7.4 * (1 - k ** 6) + 9 * ow ** 1.4, shake = on > 0 && !ow ? Math.sin(on * 190) * Math.exp(-on * 9) : 0;
-  S.foot.place(x + .012 * shake, S.height(x, z) + u * (up + 4.6 - .4 * smooth(on / .04) * (1 - ow)), z + .10 * ow, .12 + .05 * shake, u, -.3 * (1 - k ** 6) - .55 * smooth(ow * 1.6), .09 * shake);
+  S.foot.place(x + .012 * shake, S.height(x, z) + u * (up + 5.5 - .3 * smooth(on / .04) * (1 - ow)), z + .10 * ow, .12 + .05 * shake, u, -.3 * (1 - k ** 6) - .55 * smooth(ow * 1.6), .09 * shake);
   for (let i = 0; i < 9; i++) { const p = (on - .01 * i) / .3, a = i * 2.4; if (p > 0 && p < 1) S.puff(x + Math.sin(a) * .32 * p, S.height(x, z) + .04 + .12 * p, z + Math.cos(a) * .32 * p, .05 + .16 * p, .4 * (1 - p), p, hash(i, 14)); }
 }
 function wake(S, t, off) { S.cloud(110, 4, t, (j, c) => polar((hash(j, c, 1) - .5) * 2.5, 112 + off + 60 * hash(j, c, 2)), 7, .13, 3); }
@@ -279,7 +279,7 @@ function wake(S, t, off) { S.cloud(110, 4, t, (j, c) => polar((hash(j, c, 1) - .
 const striker = at => { const T = Math.round(at * 100) / 100; for (let r = .2; r < .4; r += .0005) if (Math.abs(beat(r, T) % 1 - .5) < .02) return r; return .3; };
 const BLOW = 1.62, FIRST = 9;      // the first Gaul through the hole jumps at this Roman, and his blow lands now
 function duel(S, u, x) { // u: seconds since the wall gave way
-  const from = OUT + .5, to = OUT - 5.55, k = clamp((u - BLOW + .95) / .95), z = lerp(from, to, k), leap = clamp((u - BLOW + .42) / .42), w = u - BLOW; if (u < BLOW - .95) return;
+  const from = OUT + .5, to = OUT - 5.2, k = clamp((u - BLOW + .95) / .95), z = lerp(from, to, k), leap = clamp((u - BLOW + .42) / .42), w = u - BLOW; if (u < BLOW - .95) return;
   S.crowds.jumper.feel.set(-1, 1.2, .8); S.crowds.jumper.pose.set(1, 0, 0, 0); S.man('jumper', { x: x + .12, z: z - .5 * smooth(w * 3), h: Math.PI, r: striker(S.w.shared.uTime.value - w), up: 1.05 * Math.sin(Math.PI * leap) * (leap < 1 ? 1 : 0), speed: leap > 0 ? 0 : 6.4, dist: 6.4 * k, fight: u > BLOW - .6 ? 2 : 0, size: 1.2, keep: true });
   for (let j = 0; j < 12; j++) { const p = (w - .012 * (j % 4)) / (.35 + .25 * hash(j, 26)), a = j * 2.4; if (p > 0 && p < 1) S.puff(x + Math.sin(a) * .9 * p, 1.25 + (.7 * Math.cos(a) + .2) * p, to - .75 - .5 * p, .18 + .7 * p, .5 * (1 - p), p, hash(j, 27)); }
   chips(S, w, 9, x, to - .8, 1, 1);

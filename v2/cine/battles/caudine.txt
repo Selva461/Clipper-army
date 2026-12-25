@@ -56,5 +56,5 @@ How did a whole army get stuck in here? They believed a shepherd.
 {LOOK UP} But the way back is closed, too. And on the hills stand the Samnites. The shepherd was one of them.
 [scene siege.build, camp.fires, camp.above 2 | hammer 0 .8; hammer 1-2 .2]
 {HE BUILDS A CAMP} So the unlucky soldier builds a wall. And behind it, a camp. That is like locking your door, when the thief is already inside.
-[scene speech.men them, march.yoke, speech.leader them 1.75, march.yoke 2 | horde 0 .5; hush 1; horde 1 .35; feet 1-2 .5]
+[scene speech.men them, march.yoke, speech.laugh them 1.75, march.yoke 2 | horde 0 .5; hush 1; laugh 1.75; feet 1-2 .5]
 {THE WHOLE ARMY GIVES UP} In the end, they all give up. They must bend, and walk under a low gate, while the Samnites laugh. It was a short road, and a very long walk.
