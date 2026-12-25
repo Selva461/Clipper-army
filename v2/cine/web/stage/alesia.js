@@ -2,6 +2,8 @@
 // Angles: 0 is south, where the giant army comes from. Rings in metres from the middle of the town. (Caesar 7.69, 7.72-74, 7.87-88)
 import * as THREE from 'three';
 import { TAU, polar, back, turnTo, beat, keys, glide, clamp, lerp, smooth, hash, ribbon } from './stage.js';
+import { Ruin } from './ruin.js';
+import * as FALL from './alesia_fall.js';
 
 const TOP = 21, FOOT = 45, RISE = 22, IN = 62, OUT = 88;            // the hill, the wall round the town, the wall against the giant army
 const GATE = 1.75, HOLE = .035;                                      // where the riders leave; where the outer wall breaks
@@ -23,6 +25,9 @@ function build(S) {
   const wood = '#8a5f33', L = S.job.looks, red = '#e02b24';
   S.posts = S.kit([[cyl(.21, .23, 3.5, 7, 1.75), wood, { vary: .4 }], [new THREE.ConeGeometry(.21, .6, 7).translate(0, 3.8, 0), '#d2a566', { vary: .3 }]], 2300);
   S.rails = S.kit([[box(2.1, .16, .12, 0, 2.6, -.26), '#6b4726', { vary: .3 }], [box(2.1, .16, .12, 0, 1.1, -.26), '#6b4726', { vary: .3 }]], 520);
+  // the pieces of the wall that breaks: their middle in the middle, one metre long
+  const post = [cyl(.21, .23, .86, 7, -.07), wood, { vary: .4 }], tip = [new THREE.ConeGeometry(.21, .14, 7).translate(0, .43, 0), '#d2a566', { vary: .3 }], torn = y => [new THREE.ConeGeometry(.2, .3, 5).translate(.03, y, .02), '#e8c48a', { vary: .3 }];
+  S.post = S.kit([post, tip], 40); S.stump = S.kit([[cyl(.21, .23, 1, 7), wood, { vary: .4 }], torn(.55)], 20); S.top = S.kit([post, tip, torn(-.5)], 20); S.rail = S.kit([[box(2.1, .16, .12), '#6b4726', { vary: .3 }]], 40); S.fall = new Ruin(FALL);
   S.banks = S.kit([[new THREE.CylinderGeometry(.75, 1.9, 1.2, 4, 1).rotateY(Math.PI / 4).scale(3.1, 1, 1).translate(0, .3, 0), '#8c6d3f', { vary: .15 }]], 300);
   const legs = [[1, 1], [1, -1], [-1, 1], [-1, -1]].map(([x, z]) => [box(.32, 7, .32, 1.5 * x, 3.5, 1.5 * z), '#6d4a28', { vary: .2 }]);
   S.towers = S.kit([...legs, [box(3.8, .28, 3.8, 0, 5.2, 0), wood], [box(3.8, .95, .16, 0, 5.8, 1.85), '#a0733f'], [box(3.8, .95, .16, 0, 5.8, -1.85), '#a0733f'], [box(.16, .95, 3.8, 1.85, 5.8, 0), '#a0733f'], [box(.16, .95, 3.8, -1.85, 5.8, 0), '#a0733f'], [new THREE.ConeGeometry(3.1, 1.9, 4).rotateY(Math.PI / 4).translate(0, 8.6, 0), '#b8281f', { vary: .1 }]], 40);
@@ -63,18 +68,19 @@ const bare = (x, z) => Math.hypot(x, z) < 245 && !(z < -100 && Math.hypot(x, z) 
 const height = S => { const wave = (x, z) => (hash(Math.round(x * 3), Math.round(z * 3), 5) - .5) * .02;
   return (x, z) => { const r = Math.hypot(x, z), base = S.land(x, z) * lerp(.22, 1, smooth((r - 110) / 160)), k = 1 - smooth((r - TOP) / (FOOT - TOP)), a = Math.atan2(x, z), crag = k > 0 && k < 1 ? (.5 - Math.abs(k - .5)) * 1.6 * Math.sin(a * 13 + r * .5) : 0; return lerp(base, RISE, k) + 15 * smooth((r - OUT - 4) / 120) + crag + wave(x, z) * (k > .99 ? 0 : 1); }; };
 
-const KITS = ['posts', 'rails', 'banks', 'towers', 'tents', 'stakes', 'pegs', 'tufts', 'cart', 'bread', 'bits', 'banners', 'standards', 'foot'];
+const KITS = ['posts', 'rails', 'post', 'stump', 'top', 'rail', 'banks', 'towers', 'tents', 'stakes', 'pegs', 'tufts', 'cart', 'bread', 'bits', 'banners', 'standards', 'foot'];
 function reset(S) { for (const k of KITS) S[k].begin(); S.ride.visible = false; S.flag.material.color.set('#2f6fe8'); S.flag.position.y = S.height(0, 0) + 13.8; }
 function finish(S, t) { for (const k of KITS) S[k].end(); S.flagU.value = t; S.ride.material.uniforms.uTime.value = t; for (let i = 0; i < 3; i++) { const [x, z] = polar(i * 2.1 + .4, 8); S.cloud(9, 6, t, () => [x, z, S.height(x, z) + 4.4], 3.2, .16, 60 + i); } }
 
 // ------------------------------------------------------------------ pieces of picture
-// a ring of posts. rise(a): how far out of the ground (0-1). crash(d): how far the part `d` metres from the hole has fallen (0-1). heave: how far it is pushed over. gate: open there
-function wall(S, R, rise, { crash, gate, shake = 0, heave = 0, t = 0 } = {}) {
+// a ring of posts. rise(a): how far out of the ground (0-1). breaks: seconds since the part at the hole gave way (it is pushed before that). gate: open there
+function wall(S, R, rise, { breaks, gate, shake = 0, t = 0 } = {}) {
   const n = Math.round(TAU * R / .5), inward = R === OUT, m = Math.round(TAU * R / 2.05), b = Math.round(TAU * R / 4), w = Math.round(TAU * R / (inward ? 26 : 24.5));
-  const open = a => gate !== undefined && near(a, gate) * R < 4.5, bent = f => f < .8 ? (f / .8) ** 2.4 : 1 - .07 * Math.sin(Math.PI * (f - .8) / .2), down = a => crash ? crash(Math.sin(a - HOLE) * R * (Math.cos(a - HOLE) > 0 ? 1 : 99)) : 0;
-  for (let i = 0; i < n; i++) { const a = i / n * TAU, k = rise(a); if (k <= 0 || open(a)) continue; const [x, z] = polar(a, R), f = down(a), e = bent(f), s = heave ? heave * (1 - e) * smooth(1.15 - near(a, HOLE) * R / 9) * (.8 + .4 * hash(i, 4)) : shake * smooth(1 - near(a, HOLE) * R / 9) * Math.sin(t * 31 + i) * .06; S.posts.place(x, S.height(x, z) + .75 - 4.6 * (1 - back(k)) - .6 * e, z, a + (hash(i, 6) - .5) * (.2 + .35 * e), .94 + .1 * hash(i, 8), -e * (1.45 + .18 * hash(i, 9)) - s, (hash(i, 3) - .5) * (.06 + .22 * e), .93 + .16 * hash(i, 2)); }
-  for (let i = 0; i < m; i++) { const a = (i + .5) / m * TAU, k = rise(a); if (k < .98 || open(a)) continue; const [x, z] = polar(a, R), e = bent(down(a)); S.rails.place(x, S.height(x, z) + .75 - .6 * e, z, a + (inward ? 0 : Math.PI) + (hash(i, 7) - .5) * .5 * e, 1, -1.5 * e - heave * smooth(1.15 - near(a, HOLE) * R / 9), (hash(i, 8) - .5) * .4 * e); }
-  for (let i = 0; i < b; i++) { const a = (i + .5) / b * TAU, k = rise(a); if (k <= 0 || open(a)) continue; const [x, z] = polar(a, R); S.banks.place(x, S.height(x, z) - 1.4 * (1 - smooth(k)), z, a, 1); }
+  const open = a => gate !== undefined && near(a, gate) * R < 4.5 || breaks !== undefined && near(a, HOLE) * R < FALL.WIDE;
+  if (breaks !== undefined) S.fall.play(breaks, d => { const a = HOLE + d / R, [x, z] = polar(a, R); return { x, z, turn: a }; }, (x, z) => S.height(x, z), S);
+  for (let i = 0; i < n; i++) { const a = i / n * TAU, k = rise(a); if (k <= 0 || open(a)) continue; const [x, z] = polar(a, R), s = shake * smooth(1 - near(a, HOLE) * R / 9) * Math.sin(t * 31 + i) * .06; S.posts.place(x, S.height(x, z) + .75 - 4.6 * (1 - back(k)), z, a + (hash(i, 6) - .5) * .2, .94 + .1 * hash(i, 8), -s, (hash(i, 3) - .5) * .06, .93 + .16 * hash(i, 2)); }
+  for (let i = 0; i < m; i++) { const a = (i + .5) / m * TAU, k = rise(a); if (k < .98 || open(a)) continue; const [x, z] = polar(a, R); S.rails.place(x, S.height(x, z) + .75, z, a + (inward ? 0 : Math.PI)); }
+  for (let i = 0; i < b; i++) { const a = (i + .5) / b * TAU, k = rise(a); if (k <= 0 || gate !== undefined && near(a, gate) * R < 4.5) continue; const [x, z] = polar(a, R); S.banks.place(x, S.height(x, z) - 1.4 * (1 - smooth(k)), z, a, 1); }
   for (let i = 0; i < w; i++) { const a = (i + .5) / w * TAU, k = rise(a); if (k <= 0 || near(a, HOLE) * R < 12 && inward) continue; const [x, z] = polar(a, R);     // it stands astride the wall
     const q = clamp((k - .72) / .28), sit = k < 1 ? 1 - .2 * Math.sin(Math.PI * Math.min(1, q * 1.5)) * (1 - q) : 1; S.towers.place(x, S.height(x, z) - 10 * (1 - back(k)), z, a, 1, 0, 0, sit); if (q > 0 && q < 1) for (let j = 0; j < 8; j++) { const b = j / 8 * TAU; S.puff(x + Math.sin(b) * (1.8 + 2.6 * q), S.height(x, z) + .4 + q, z + Math.cos(b) * (1.8 + 2.6 * q), 1 + 2.4 * q, .5 * (1 - q), q, hash(i, j)); } }
 }
@@ -141,7 +147,7 @@ const scenes = {
         for (let i = 0; i < 9; i++) { const a = .95 + i * .33, [x, z] = polar(a, IN + 2.2 + 1.2 * hash(i, 3)); if (i % 3 === 0) for (let j = 0; j < 3; j++) { const [X, Z] = polar(a + j * .026, IN + 1.8); knock(S, X, Z, a + Math.PI, hash(i, j)); } else if (i % 3 === 1) { const A = a + t * 5.4 / (IN + 2.8), [X, Z] = polar(A, IN + 2.8); S.man('roman', { x: X, z: Z, h: A + Math.PI / 2, r: hash(i, 5), speed: 5.4, dist: t * 5.4 }); } else carry(S, a - t * .02, IN + 3.6, -1, t * 1.3, i); } } },
     { say: 4, fly: .7, mood: NOON, // and then one man, for all of that
       camera(k, t, S) { const a = LONELY, [d, y, ty, f] = keys([[0, 3.6, 1.75, 1.45, 44], [.34, 4.2, 2.0, 1.45, 44], [.62, 17, 9, 1.2, 46], [1, 58, 31, 1.5, 48]], k), [x, z] = polar(a - Math.min(.16, d * .004), IN + 3.1 + d * .9), [X, Z] = polar(a, IN + 3.1); return { from: [x, S.height(x, z) + y, z], to: [X, ty, Z], fov: f, focus: Math.hypot(d, y), blur: .02 * (1 - k), light: 30 + d * 1.6 }; },
-      show(k, t, S, c) { wall(S, IN, UP); rampart(S); S.crowds.roman.feel.set(.9, 1.1, 1.5); S.crowds.roman.pose.set(.35, 0, 0, 0); // he looks left, he looks right, and he starts to run, this way, no, that way
+      show(k, t, S, c) { wall(S, IN, UP); rampart(S); S.crowds.roman.feel.set(-.5, 1.1, 1.5); S.crowds.roman.pose.set(.35, 0, 0, 0); // he looks left, he looks right, and he starts to run, this way, no, that way
         for (let i = -4; i <= 4; i++) { // and so do the few others, each with far too much wall to himself
           const own = LONELY + i * .135, u = Math.max(0, t - .85 + .5 * hash(i, 5) * (i ? 1 : 0)), p = (u / .75) % 2, one = p < 1, q = one ? p : 2 - p, run = u > 0 ? smooth(q * 5) * smooth((1 - q) * 5) : 0, way = u > 0 ? 2.6 * smooth(q) : 0, a = own + way / (IN + 3.1), [x, z] = polar(a, IN + 3.1), look = Math.sin(t * 5.2 + i) * smooth(t * 4) * (1 - smooth(u * 6)); S.man('roman', { x, z, h: a + look + (one ? 1 : -1) * Math.PI / 2 * run, r: afraid(.4 + .1 * i), r2: .3 + .07 * i, speed: 5 * run, dist: 5.2 * smooth(q), size: 1.12 + .9 * smooth((k - .55) * 3) }); } } },
     { say: 5, whip: [0, -.22], mood: HEAT, // sharp sticks go into the grass
@@ -281,11 +287,11 @@ function shoe(S, q) { // q: its way down, 0-1; it lands on the stick when the pi
   const u = .095, k = clamp(q), [x, z] = [X6, Z6 + .06]; S.foot.place(x, S.height(x, z) + u * (7.4 * (1 - k ** 2.2) + 4.6), z, .12, u, -.3 * (1 - k ** 3));
 }
 function wake(S, t, off) { S.cloud(110, 4, t, (j, c) => polar((hash(j, c, 1) - .5) * 2.5, 112 + off + 60 * hash(j, c, 2)), 7, .13, 3); }
-const HIT = .86;
+const HIT = FALL.HITS[FALL.HITS.length >> 1][0];      // when most of it lies down
 function breach(S, t, u, c) { // u: 0 when the posts give way. Before that the crowd behind them pushes, three times, harder and harder
   const slam = Math.max(0, u - HIT);
-  const late = d => Math.abs(d) * .045 + .13 * hash(Math.round(d * 2), 9), crash = d => Math.abs(d) < 6.2 ? clamp((u - late(d)) / 1.05) : 0, push = k => k > 0 && k < 1 ? Math.sin(Math.PI * k) ** 1.5 : 0, heave = .13 * push((u + 1.35) / .5) + .22 * push((u + .75) / .5) + .3 * smooth((u + .2) / .2) * (u < .8 ? 1 : 0);
-  wall(S, IN, UP); wall(S, OUT, UP, { crash, heave }); tents(S);
+  const push = k => k > 0 && k < 1 ? Math.sin(Math.PI * k) ** 1.5 : 0, heave = .13 * push((u + 1.35) / .5) + .22 * push((u + .75) / .5) + .3 * smooth((u + .2) / .2) * (u < .8 ? 1 : 0);
+  wall(S, IN, UP); wall(S, OUT, UP, { breaks: u }); tents(S);
   host(S, { fight: m => m.r < OUT + 10 ? 1 : 0, move: (m, o, i) => { const x = Math.sin(m.a) * m.r; if (Math.abs(x) > 7.5 || m.r > 135) return o; const start = .44 + (m.r - OUT - 5) * .02, v = 9.5, go = Math.max(0, u - start) * v, r = m.r - go; const hole = clamp((OUT + 7 - r) / 5), px = lerp(x, x * .72, hole) + (r < OUT - 6 ? Math.sign(x || 1) * (OUT - 6 - r) * .22 * hash(i, 3) : 0); const stop = OUT - 5.9 + 5.5 * hash(i, 5) ** 1.6 - 2.3 * smooth((u - 1.35) / .7), z = Math.max(stop, r); return { ...o, x: px, z, h: Math.PI + (hash(i, 6) - .5) * .4, speed: go > 0 && z > stop ? v : 0, dist: go, fight: z <= stop ? 1 : go > 0 ? 0 : o.fight }; } });
   guards(S, OUT - 2.8, 400, 1, { fight: 1, seed: 2, keep: a => near(a, HOLE) * OUT > 7.5 });
   for (let i = 0; i < 20; i++) { // they hold it with their shoulders; it gives, they run from under it, turn round, close up, and take the blow
@@ -295,8 +301,9 @@ function breach(S, t, u, c) { // u: 0 when the posts give way. Before that the c
   }
   for (let j = 0; j < 24; j++) { const k = (slam - .55 - .25 * hash(j, 21)) / (.7 + .4 * hash(j, 22)); if (k > 0 && k < 1) S.puff(-6 + 13 * hash(j, 23), .2 + .5 * k, OUT - 7.5 - 3 * hash(j, 24), .5 + 1.6 * Math.sqrt(k), .4 * (1 - k) ** 1.5, k, hash(j, 25)); }      // from under their heels
   chips(S, u - .3, 26, HOLE * OUT, OUT - .5, 11, 1);
-  for (let j = 0; j < 150; j++) { const d = (hash(j, 2) - .5) * 13, foot = j % 3, k = (u - late(d) - (foot ? .5 : .05) - .12 * hash(j, 1)) / (.7 + .45 * hash(j, 7)); if (k <= 0 || k >= 1) continue; const go = 1 - (1 - k) ** 3, x = HOLE * OUT + d + (hash(j, 5) - .5) * 2.4 * go, z = OUT - (foot ? 1 + 3.2 * hash(j, 3) + 2.6 * go : 0); S.puff(x, .25 + (foot ? 1.1 : 2.4) * hash(j, 6) * (.3 + go), z, .6 + 2.3 * go, .38 * (1 - k) ** 1.6 * smooth(k * 10), k, hash(j, 4)); }     // the posts hit the ground, and the dust jumps out from under them
-  for (let j = 0; j < 14; j++) { const d = (hash(j, 12) - .5) * 12, k = (u - late(d) - .55 - .2 * hash(j, 11)) / (1.3 + .9 * hash(j, 17)); if (k <= 0 || k >= 1) continue; const go = 1 - (1 - k) ** 2.4; S.puff(HOLE * OUT + d * (1 + .15 * go), .5 + 1.5 * hash(j, 16) ** 2 * go, OUT - 1 - 5 * hash(j, 13) * go, 1 + (1.2 + 1.4 * hash(j, 14)) * go, .22 * (1 - k) ** 1.3 * smooth(k * 8), k, hash(j, 15)); }     // and stands there in heaps
+  for (const [n, [at, x, z, hard]] of FALL.HITS.entries()) { // where a post really hits the ground, the dust jumps out from under it, and a little of it stands there for a while
+    for (let j = 0; j < (hard < 1 ? 2 : 6); j++) { const slow = j > 3, k = (u - at - .03 * hash(n, j, 1)) / (slow ? 1.3 + .9 * hash(n, j, 7) : .55 + .4 * hash(n, j, 7)); if (k <= 0 || k >= 1) continue; const go = 1 - (1 - k) ** (slow ? 2.4 : 3), b = hash(n, j, 5) * TAU, far = (slow ? .8 : 1.7) * go; S.puff(HOLE * OUT + x + Math.sin(b) * far, .15 + (slow ? 1.2 : .7) * hash(n, j, 6) * go, OUT + z + .9 * hash(n, j, 3) + Math.cos(b) * far, (.45 + (slow ? 2 : 1.5) * go) * (.6 + .4 * hard), (slow ? .2 : .4) * (1 - k) ** 1.5 * smooth(k * 10), k, hash(n, j, 4)); }
+  }
   for (let i = 0; i < 16; i++) { const T = 2.0, v = (t + hash(i, 65) * T) % T, x = (hash(i, 66) - .5) * 26; S.shot([x, 2.4, OUT + 16], [x * .8, .2, 80 + 5 * hash(i, 67)], v / 1.2, .2, 1.2); }
 }
 const path = s => { const k = clamp(s / LENGTH), a = lerp(GATE, .16, k), r = rideR(k); return s < 0 ? polar(GATE, OUT + 6 + s) : polar(a, r); };
