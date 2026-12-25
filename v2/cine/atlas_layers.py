@@ -133,7 +133,7 @@ def items(layers, cues, dur, places):
             out.append(dict(k="pulse", at=at(item[1]), t0=0.3))
         elif kind == "route":
             t0 = min(t0, dur * 0.45)
-            out.append(dict(k="route", pts=[at(p) for p in item[1]], color=COLORS[item[2]], token=TOKENS[item[2]], t0=t0, t1=min(dur - 1.0, t0 + max(4.0, dur * 0.5))))
+            out.append(dict(k="route", pts=[at(p) for p in item[1]], color=COLORS[item[2]], token=TOKENS[item[2]], t0=t0, t1=min(dur - 1.0, t0 + max(min(4.0, dur * 0.42), dur * 0.5) if dur < 8 else max(4.0, dur * 0.5))))
         elif kind == "box":
             out.append(dict(k="box", lines=list(item[1]), t0=max(t0, 1.6)))
         elif kind == "title":

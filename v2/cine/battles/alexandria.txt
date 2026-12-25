@@ -61,5 +61,5 @@ Who would trap Cleopatra in her own city? Her little sister.
 {SWEET WATER} And they find it, in one single night.
 [scene clash.run]
 {MONTHS LATER} Months later, Caesar wins.
-[scene speech.men cleopatra, march.low arsinoe 1, well.salt them 2, well.found cleopatra night 3]
+[scene speech.leader cleopatra, march.low arsinoe 1, well.salt them 2, well.found cleopatra night 3]
 {CLEOPATRA GETS HER THRONE} Cleopatra gets her throne. Her sister is sent away. The sister had the whole sea. Cleopatra had one good night of digging.

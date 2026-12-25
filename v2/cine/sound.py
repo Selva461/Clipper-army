@@ -1,14 +1,16 @@
-"""The soundtrack: narration, an original score that follows the scenes, and battle sound. Everything is synthesised here,
-so there is nothing to license and nothing for Content ID to match.
+"""The soundtrack: narration, an original score that follows the scenes, and battle sound. Almost everything is synthesised here;
+blades, steps and breaking wood have real recordings on top (sounds/, all CC0), so nothing has to be licensed.
 
 `build(scenes, texts, out, battle)` writes one mastered WAV (-14 LUFS, -1 dBTP) for any list of scenes, long film or Short.
 """
 import json
 import math
 import subprocess
+from functools import lru_cache
 from pathlib import Path
 
 import numpy as np
+from scipy.io import wavfile
 from scipy.signal import butter, fftconvolve, sosfilt
 
 import voice
@@ -128,6 +130,26 @@ def room(bus, seconds=2.6, wet=0.3, seed=5):
 
 
 # ------------------------------------------------------------------ battle sounds
+@lru_cache(maxsize=None)
+def recordings(kind):
+    return [wavfile.read(f)[1].astype(np.float32) / 32768 for f in sorted((Path(__file__).parent / "sounds").glob(f"{kind}_*.wav"))]
+
+
+def recorded(rng, kind, slow=1.0):
+    """One of our recordings, each time at another speed (so another pitch), or the ear hears the same sound twice. slow: over 1 makes it deeper and heavier."""
+    x = recordings(kind)[int(rng.integers(len(recordings(kind))))]
+    return np.interp(np.arange(0, len(x) - 1, rng.uniform(0.86, 1.16) / slow), np.arange(len(x)), x).astype(np.float32)
+
+
+def layered(n, *layers):
+    """Sounds on top of each other in n samples: (second it begins, the sound, how loud), the loudest point at 1."""
+    out = np.zeros(n, np.float32)
+    for at, x, g in layers:
+        i = int(at * SR)
+        out[i:i + len(x)] += x[: n - i] * g
+    return out / np.abs(out).max()
+
+
 def blade(rng):
     n = int(rng.uniform(0.25, 0.7) * SR)
     t, f = np.arange(n) / SR, rng.uniform(1300, 3000)
@@ -169,13 +191,13 @@ def roar(n, rng):
 
 def clash(rng):
     """One blow close to the camera: two blades, the shield behind them and the weight of the man."""
-    n = int(0.8 * SR)
-    out = np.zeros(n, np.float32)
-    for at, x, g in ((0, blade(rng), 0.6), (0.012, blade(rng), 0.45), (0.02, thud(rng), 1.0), (0.05, drum(74, 0.12, 0.6, int(rng.integers(99))), 0.55)):
-        i = int(at * SR)
-        x = x[: n - i]
-        out[i:i + len(x)] += x * g
-    return out / np.abs(out).max()
+    return layered(int(0.8 * SR), (0, recorded(rng, "clash", 1.35), 0.85), (0.004, recorded(rng, "metal", 0.8), 0.35), (0.012, blade(rng), 0.22), (0.01, recorded(rng, "wood", 1.3), 0.5),
+                   (0.02, thud(rng), 1.0), (0.05, drum(74, 0.12, 0.6, int(rng.integers(99))), 0.55), (0.12, recorded(rng, "leather"), 0.15))
+
+
+def step(rng):
+    """One man's foot on dry ground."""
+    return recorded(rng, "step", 1.1)
 
 
 def shout(rng, dur=0.7, men=14):
@@ -209,7 +231,7 @@ def knock(rng):
     n = int(0.3 * SR)
     t, f = np.arange(n) / SR, rng.uniform(210, 330)
     wood = sum(np.sin(2 * np.pi * f * m * t) * np.exp(-t * d) * g for m, d, g in ((1, 26, 1.0), (2.76, 40, 0.5), (5.4, 70, 0.25)))
-    return (wood + band(rng.standard_normal(n).astype(np.float32), 700, 3500) * np.exp(-t * 170) * 1.2).astype(np.float32) * 0.6
+    return (wood + band(rng.standard_normal(n).astype(np.float32), 700, 3500) * np.exp(-t * 170) * 1.2).astype(np.float32) * 0.6 + layered(n, (0, recorded(rng, "wood", 1.1), 1.0)) * 0.55
 
 
 def crunch(rng):
@@ -220,9 +242,7 @@ def crunch(rng):
         m = int(rng.uniform(0.02, 0.06) * SR)
         i = int(at * SR)
         out[i:i + m] += band(rng.standard_normal(m).astype(np.float32), rng.uniform(500, 900), rng.uniform(3500, 6500)) * np.exp(-np.arange(m) / SR * rng.uniform(70, 120)) * g
-    x = thud(rng)[:n]
-    out[:len(x)] += x * 0.9
-    return out / np.abs(out).max()
+    return layered(n, (0, out, 1.0), (0, recorded(rng, "twigs", 1.2), 0.7), (0, thud(rng), 0.9))
 
 
 def crack(rng):
@@ -241,7 +261,7 @@ def crack(rng):
         i = int(at * SR)
         x = x[: n - i]
         out[i:i + len(x)] += x * 0.8
-    return out / np.abs(out).max()
+    return layered(n, (0, out, 1.0), (0, recorded(rng, "creak", 1.7), 1.1), (0.25, recorded(rng, "twigs", 1.8), 1.2), (0.42, recorded(rng, "wood", 1.8), 1.3), (0.6, recorded(rng, "wood", 2.0), 1.1), (0.9, recorded(rng, "creak", 1.9), 0.6))
 
 
 def chant(rng):
@@ -402,7 +422,7 @@ def battle_sound(bus, hits, start, dur, act, rng):
     when = lambda m: start + rng.random(m) * dur  # noqa: E731
     if act["fight"]:
         for t in when(count(9 * act["fight"])):
-            put(hits, blade(rng), t, 0.05 + 0.20 * rng.random() ** 3, rng.uniform(-0.9, 0.9))
+            put(hits, blade(rng) if rng.random() < 0.4 else recorded(rng, "metal" if rng.random() < 0.3 else "clash", 1.25), t, 0.05 + 0.20 * rng.random() ** 3, rng.uniform(-0.9, 0.9))
         for t in when(count(14 * act["fight"])):
             put(hits, thud(rng), t, 0.10 + 0.35 * rng.random() ** 2, rng.uniform(-0.8, 0.8))
         for i, t in enumerate(np.arange(start + 0.1, start + dur - 0.3, 0.62)):          # single blows near the camera stand out of the noise; the first is the lines meeting
@@ -410,9 +430,10 @@ def battle_sound(bus, hits, start, dur, act, rng):
         for t in np.arange(start + 0.15, start + dur - 0.8, 2.9):
             put(hits, shout(rng), t + rng.uniform(0, 0.8), 0.6 * act["fight"], rng.uniform(-0.6, 0.6))
     if act["feet"] and not act["fight"]:
-        for step in np.arange(start + 0.2, start + dur, 0.54):
+        for beat in np.arange(start + 0.2, start + dur, 0.54):
             for _ in range(9):
-                put(hits, thud(rng), step + rng.normal(0, 0.028), 0.13 * act["feet"], rng.uniform(-0.8, 0.8))
+                put(hits, thud(rng), beat + rng.normal(0, 0.028), 0.08 * act["feet"], rng.uniform(-0.8, 0.8))
+                put(hits, step(rng), beat + rng.normal(0, 0.035), 0.12 * act["feet"], rng.uniform(-0.8, 0.8))
     if act["hooves"]:
         for _ in range(int(3 + 9 * act["hooves"])):
             t, pan = start + rng.random() * 0.5, rng.uniform(-0.9, 0.9)

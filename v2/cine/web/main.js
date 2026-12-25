@@ -59,7 +59,7 @@ function overlay(seg, t, v) {
 // and its shutter closes sooner, so that a wild ride stays readable
 let shutter = .5;
 function exposures(seg, t) {
-  shutter = .5; if (seg.kind === 'board') { if (q.sub < 2) return q.sub; const px = stage.speed(seg, t, FPS); shutter = clamp(.5 * 8 / Math.max(px, 1), .1, .5); return Math.round(clamp(px * shutter / 2.5, q.sub, q.sub * 3)); }
+  shutter = .5; if (seg.kind === 'board') { if (q.sub < 2) return q.sub; const px = stage.speed(seg, t, FPS); shutter = clamp(.5 * 8 / Math.max(px, 1), .1, .5); return Math.round(clamp(px * shutter / 3, q.sub, q.sub * 2.5)); }
   if (q.sub < 2 || seg.kind === 'map' || battle.hero) return q.sub;
   const cam = world.camera; battle.shoot(t, seg.dur); const x = cam.position.x, z = cam.position.z; const v = battle.shoot(Math.min(seg.dur, t + .5 / FPS), seg.dur); if (v.shot.type === 'tactic') return q.sub;
   const px = Math.hypot(cam.position.x - x, cam.position.z - z) / world.focus * H / (2 * Math.tan(cam.fov * Math.PI / 360)); shutter = clamp(.5 * 14 / Math.max(px, 1), .16, .5); return Math.round(clamp(px * shutter / 2.5, q.sub, q.sub * 3));
