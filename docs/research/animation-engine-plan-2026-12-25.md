@@ -37,3 +37,17 @@ Gaps at shoulders and hips when recorded movement turns stiff toy parts, and sli
 - Quaternius: its licence of 28 August 2026 forbids passing the files on, and our repository is public. Dropped.
 
 Sources: kaylousberg.itch.io/kaykit-character-animations, github.com/Mesh2Motion, quaternius.com/license.html, rapier.rs/docs (licence, determinism), mocap.cs.cmu.edu (home page and FAQ), blender.org/about/license.
+
+## What the engine still lacks (evening of 25 December)
+Gemini Pro (Neon, high) was asked for gaps and free resources; Claude judged the answers and read the pages named below. Weak parts in the ratings: animation 4 to 4.5 and sound 5 to 7 (strict model).
+
+| Gap | Decision | Why |
+|---|---|---|
+| Sound is all computed, no recording | **Add recorded blows, wood and steps**: Kenney Impact Sounds (130 files) and RPG Audio (50 files), kenney.nl; Tinysized SFX on OpenGameArt (96 files, 13.2 MB). All three pages say CC0 | Fixes the second lowest score, costs no drawing time |
+| Blows without weight | Own code: hold 2 to 3 frames at contact, the hit man recoils in the same frame | No download does this; costs no drawing time |
+| Camera without punch | Own code: a short shake that fades after each big impact | Same |
+| Faces | Already there (brows, mouths); widen, don't replace | A picture atlas would change our style |
+| Crowd in step | Not `@three.ez/instanced-mesh` | We already read baked movement per man from a table on the graphics card |
+| Dust and sparks | Not three.quarks | It simulates live; our frames are computed from time, in any order |
+| Props | Not Kenney Mini Arena or Castle Kit for now | Another style, and medieval castles are wrong for ancient battles |
+| More sound packs | Not SpritePilot, SFXMint, Soundza | Kenney and OpenGameArt cover the need; who recorded the others is less clear or already the same sources |
