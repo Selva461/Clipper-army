@@ -464,15 +464,19 @@ bool is(float b){ return abs(aBone-b)<.5; }
 bool has(float o, float r){ float a=fract(r*13.37), b=fract(r*29.1), c=fract(r*51.7); return o<1.5 ? a<.30 : o<2.5 ? a>.30&&a<.46 : o<3.5 ? b<.6 : o<4.5 ? b>=.6 : o<5.5 ? c<.74 : a>.46&&a<.60; }
 void animate(inout vec3 p, inout vec3 n){
   float ph=iAct.x, w=min(iAct.y,1.), run=clamp(iAct.y-1.,0.,.6)/.6, ft=iAct.z, r=iVar.x, tt=uTime*(3.2+r*1.6)+r*40.;
+  // a duel (fight 3 and more, see duel() in stage.js): 3 + 2 x which movement + how far through it: 0 ready, 1-5 a blow, 6 his shield takes one, 7 he is hit himself
+  bool duel=ft>2.5; float part=0.; int what=0; if(duel){ what=int(floor((ft-3.)*.5)); part=ft-3.-2.*float(what); ft=1.; }
   float cheer = iAct.w>0. ? 0. : uCheer*(1.-ft)*pow(max(0., sin(uTime*(5.+r*1.5)+r*40.)), 2.);
   float breathe = sin(uTime*1.7+r*20.)*.006*(1.-w);
   bool handL = is(6.), pole = is(29.)||is(22.), handR = is(7.)||is(28.)||pole, armL = handL||is(26.), armR = handR||is(27.);
   bool rider = uKind>.5 && (aBone<8.5||armL||armR);
   // a blow: he winds up slowly and waits, strikes in three frames, goes a little too far, stands in it and comes back. Each time another one: a chop, a cut from the side or a thrust. Work (fight above 1): always the same chop, on a post
-  float work=step(1.01,ft), turn=uTime*(.5+.22*r)*(1.+.5*work)+r*9., cy=fract(turn), way=mix(fract(sin(floor(turn)*12.99+r*78.2)*437.5),0.,work); ft=min(ft,1.);     // stage.js knows this clock too: beat()
+  float work=step(1.01,ft), turn=uTime*(.5+.22*r)*(1.+.5*work)+r*9., cy=duel ? (what>0 && what<6 ? part : 0.) : fract(turn), way=mix(fract(sin(floor(turn)*12.99+r*78.2)*437.5),0.,work); ft=min(ft,1.);     // stage.js knows this clock too: beat()
   float after=max(cy-.535,0.), wind=ft*smoothstep(.02,.4,cy)*(1.-smoothstep(.47,.52,cy)), blow=ft*(smoothstep(.485,.535,cy)*(1.-smoothstep(.62,.97,cy))+.16*sin(after*46.)*exp(-after*13.));
+  if(duel) way=what==2 ? .5 : what==4 ? .9 : what==3 ? .65 : .1;
   float chop=step(way,.42), cut=step(.42,way)*step(way,.74), stab=1.-chop-cut;
   float cyB=fract(cy+.35+.3*fract(r*43.)), hurt=ft*(1.-work)*smoothstep(0.,.045,cyB)*(1.-smoothstep(.07,.4,cyB))*step(.35,fract(r*17.7+floor(turn)*.37)), guard=ft*(1.-work)*smoothstep(0.,.06,cyB)*(1.-smoothstep(.12,.3,cyB))-hurt;     // some of the time he takes one, otherwise his shield does
+  if(duel){ float now=smoothstep(0.,.08,part)*(1.-smoothstep(.55,1.,part)); hurt=what==7 ? now : 0.; guard=what==6 ? now : 0.; }
   float lean=fract(r*7.31), swing=.65+.75*fract(r*23.17), late=ph-.45;     // who he is: some lean, some swing their arms
   // men on foot: which ready-made movements he is in, how far, and how much of each
   bool foot = uKind<.5;
@@ -481,11 +485,14 @@ void animate(inout vec3 p, inout vec3 n){
     if(f<=0. || f>1. || f<.12){
       take(M_idle, fract(uTime*(.75+.3*lean)+r*7.), 1.-w); take(swing>1.02 ? M_walk : M_walk_b, fract(ph/6.2831853), w*(1.-run)); take(fract(r*51.3)<.5 ? M_run : M_run_b, fract(ph/6.2831853), w*run);     // not everybody walks and runs alike
       if(loud>0.){ fade(1.-loud); take(M_cheer, fract(uTime*(.55+.25*lean)+r*11.), loud); }
-      if(ft>0.){
+      if(duel){
+        fade(0.); parts=0; float b=what==0 ? 0. : what<6 ? smoothstep(0.,.16,part)*(1.-smoothstep(.78,1.,part)) : smoothstep(0.,.1,part)*(1.-smoothstep(.6,1.,part));
+        take(M_ready, fract(uTime*.8+r*5.), 1.-b); take(what==1 ? M_chop : what==2 ? M_slice : what==3 ? M_sweep : what==4 ? M_stab : what==5 ? M_heave : what==6 ? M_blocked : M_hit, part, b);
+      } else if(ft>0.){
         fade(1.-ft); float b=ft*(work>.5 ? 1. : smoothstep(0.,.15,cy)*(1.-smoothstep(.72,.95,cy)));     // between two blows he stands ready behind his shield
         take(M_ready, fract(uTime*.8+r*5.), ft-b); take(work>.5 ? M_knock : uArms.y>.5 || way>.72 ? M_stab : way<.24 ? M_chop : way<.4 ? M_heave : way<.58 ? M_slice : M_sweep, cy, b);
       }
-      if(hit>0.){ fade(1.-hit); take(M_hit, cyB/.42, hit); } else if(block>0.){ fade(1.-block); take(M_blocked, cyB/.36, block); }
+      if(duel){} else if(hit>0.){ fade(1.-hit); take(M_hit, cyB/.42, hit); } else if(block>0.){ fade(1.-block); take(M_blocked, cyB/.36, block); }
     }
     if(f>0. && f<=1.){ float k=min(f/.12,1.); fade(1.-k); take(fract(r*91.7)<.5 ? M_fall : M_fall_b, f, k); }
   }
