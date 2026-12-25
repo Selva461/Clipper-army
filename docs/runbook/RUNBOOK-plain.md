@@ -1,6 +1,6 @@
 # Clipper Army: how we do everything (plain version)
 
-Version 1.20, 24 Dec 2026. This is the version for Avles to read and check. Claude follows a more detailed twin
+Version 1.21, 25 Dec 2026. This is the version for Avles to read and check. Claude follows a more detailed twin
 (`RUNBOOK-machine.md`) with the exact commands and file names. Both say the same thing. If you change a step here,
 Claude changes it in both.
 
@@ -21,7 +21,7 @@ Claude changes it in both.
 
 | Channel | What it posts | Status |
 |---|---|---|
-| Emperors at War | **The money channel.** History battles, facts only. One wide whole-battle video a day when ready (3-5 min first, the 8-13 min film 3+ days later), 2 Shorts and 6 Reels a day | Posts without asking once checks pass |
+| Emperors at War | **The money channel.** History battles, facts only. One wide whole-battle video a day when ready (3-5 min first, the 8-13 min film 3+ days later), 2 Shorts and 3 Reels a day (Instagram cut from 6 on 25 Dec, Gemini's call that you said to follow) | Posts without asking once checks pass |
 | Peak Stream | Stories stopped. Next: English "how machines work" films made the same way as the Tamil invention films | Starts after you approve the first Tamil films; no separate pilot |
 | Plot Twist Daily | Stories stopped. The channel rests | Gets a new format after the Peak Stream machines films are judged |
 | ChatClipIt | Rests on every platform (125 views on 46 YouTube videos, nothing left to post) | No new posts until a new format is chosen |
@@ -245,6 +245,7 @@ Done: the Google app is published (23 Dec) and Emperors at War is verified (21 D
 
 | Date | Version | Change |
 |---|---|---|
+| 25 Dec 2026 | 1.21 | Emperors Instagram now 3 Reels a day instead of 6 |
 | 24 Dec 2026 | 1.20 | With the laptop off, YouTube and Facebook post up to 10 days ahead and Emperors Instagram posts from a Google script |
 | 24 Dec 2026 | 1.19 | Reposts always get a new opening, cover and title; Shorts judged on engaged views; pick moments that work muted and without English |
 | 24 Dec 2026 | 1.18 | Plot Twist Daily vs Peak Stream test closed with no winner; Peak Stream's machines films come after the Tamil ones |

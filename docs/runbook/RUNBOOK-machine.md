@@ -1,6 +1,6 @@
 # Clipper Army master runbook: machine version
 
-Version 1.20, 24 Dec 2026. Owner: Avles. Readers: Claude sessions, project threads, any coding agent.
+Version 1.21, 25 Dec 2026. Owner: Avles. Readers: Claude sessions, project threads, any coding agent.
 Plain-English twin: `docs/runbook/RUNBOOK-plain.md` (same steps, same numbers, written for Avles to check).
 
 ---
@@ -116,7 +116,7 @@ R0.6 **Before you change more than 2 files**: re-read `AGENTS.md` / `CLAUDE.md` 
 | `story` | Plot Twist Daily (PTD) | plottwistdaily16 | Stories STOPPED 23 Dec; channel RESTS (already-scheduled videos still go out). PTD vs Peak Stream test CLOSED 24 Dec: no winner (PTD 21 public videos, 5 views; Peak 19, 3 views). Gets a format only after the Peak Stream machines films are judged | YT, IG, FB |
 | `story_b` | Peak Stream | peakstream27 | Stories STOPPED 23 Dec. Next: English "how machines work" films on the v2/invent engine (R8.3B), started only after Avles approves the first Tamil films. No separate pilot. Stop: after 5, none >500 views or <30% watched → next idea | YT, IG, FB |
 | `chatclipit` | ChatClipIt | main account | RESTS on every platform since 23 Dec (125 views on 46 YT videos, nothing left to post). No new posts until a new format is chosen | YT, IG, FB |
-| `emperors` | Emperors at War (@EmperorsAtWarHQ, UC1VfaeGRTQf-yOWHpTO3V2g) | Worldhistory0007 | THE MONEY CHANNEL. History battles, facts only. One wide whole-battle video/day when ready (3-5 min version first, the 8-13 min film 3+ days later), 2 Shorts + 6 Reels/day. Stop rule: 5 wide videos <100 views each at 72 h → change title, thumbnail, opening before changing subject | YT, IG, FB |
+| `emperors` | Emperors at War (@EmperorsAtWarHQ, UC1VfaeGRTQf-yOWHpTO3V2g) | Worldhistory0007 | THE MONEY CHANNEL. History battles, facts only. One wide whole-battle video/day when ready (3-5 min version first, the 8-13 min film 3+ days later), 2 Shorts + 3 Reels/day (IG cut from 6 on 25 Dec: Gemini's decision, Avles said to follow it; 21 Reels left, lasts to about 1 Jan). Stop rule: 5 wide videos <100 views each at 72 h → change title, thumbnail, opening before changing subject | YT, IG, FB |
 
 ### R2.4 Pipeline states (ledger)
 `idea → scripted → gated → voiced → rendered → checked → queued → scheduled/posted → live → measured(24h/72h/7d) → scored`.
@@ -712,6 +712,7 @@ long ChatClipIt items going to IG; Related-video links; Test & compare titles/th
 
 | Date | Version | Change | Who |
 |---|---|---|---|
+| 25 Dec 2026 | 1.21 | Emperors Instagram 3 Reels/day, not 6 (Gemini's decision, Avles: follow it) | Claude, asked via coordinator |
 | 24 Dec 2026 | 1.20 | R3.3 laptop-off posting: YT + FB scheduled up to 10 days ahead, Emperors IG Reels from the Apps Script Drive queue (up to 42), other IG pauses (PR #19) | Claude, from thread "Run posting without the laptop" |
 | 24 Dec 2026 | 1.19 | From the MrBeast-leaderboard dossier: re-runs always change opening, cover and title (R14A.4); Shorts judged on engaged views, % watched, subs gained (R13.2a); prefer moments that work muted and without English (R8.1a); 25/day identical uploads rejected | Claude, asked by Avles via coordinator |
 | 24 Dec 2026 | 1.18 | PTD vs Peak Stream test closed (no winner, both stopped); Peak Stream machines = English v2/invent films after Avles approves the first Tamil films, no separate pilot | Claude, from channel plan thread |
