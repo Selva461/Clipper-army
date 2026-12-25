@@ -70,8 +70,8 @@ def _board(battle, rest, line):
     heard = []
     for part in filter(None, (s.strip() for s in sounds.split(";"))):
         m = re.fullmatch(r"(\w+) (\d+)(?:-(\d+))?(?: (\d*\.\d+|1))?", part)
-        if not m or m[1] not in SOUNDS:
-            raise Mistake(f"a sound is one of {', '.join(SOUNDS)}, then its sentences and how strong (0 to 1), like `fight 0-1 .8`: {part!r}")
+        if not m or m[1] not in (*SOUNDS, "hush"):          # a hush takes sound away
+            raise Mistake(f"a sound is one of {', '.join(SOUNDS)}, hush, then its sentences and how strong (0 to 1), like `fight 0-1 .8`: {part!r}")
         heard.append([m[1], int(m[2]), int(m[3] or m[2]), float(m[4] or 1)])
     return ("board", battle, name, heard)
 

@@ -66,7 +66,7 @@ that names the wrong line if there is a mistake.
   Scenes: `[battle phase]`, `[hero name phase]`, `[quote name | words | source]`, `[map lon lat km: mark Place | Label | blue; route A > B red; swords Place; pulse Place]`.
   `[board name | fight 0-1 .8; crack 2]` shows a scene of a planned set, for the one Short that has to be as good as we can make it: `web/stage/<battle>.js` builds the
   place and says what is seen, sentence by sentence (`say: 2` starts a shot with the third sentence, `at: .5` half way through it). After the bar: what is heard, from
-  which sentence to which (counted from 0), and how strong. Sounds: fight, feet, hooves, hammer, crack, horn, whoosh, knock, horde (a huge army coming nearer: war cry and shaking ground). `web/stage/alesia.js` is the example.
+  which sentence to which (counted from 0), and how strong. Sounds: fight, feet, hooves, hammer, crack, horn, whoosh, knock, horde (a huge army coming nearer: war cry and shaking ground), hush (music and noise fall away, single sounds stay). `web/stage/alesia.js` is the example.
   From one picture to the next the camera flies (`fly: .7`, seconds, when both show the same place) or turns its head (`whip: [.28, 0]`, sideways and up, when they do not), so the film never stops or jumps.
   `{BIG WORDS}` appear on screen with the sentence after them, `{^BIG WORDS}` also show that moment from above, `{*BIG WORDS}` the wall or the stakes that stand there, from near.
 - `poster: saladin | sting | NO WATER | .6` is the YouTube cover: a shouting face in front, that phase seen from above behind it, up to three words in

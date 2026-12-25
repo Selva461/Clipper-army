@@ -437,6 +437,17 @@ def duck(spoken, n, amount=5.0):
     return np.interp(np.arange(n), np.arange(len(lift)) * step, 10 ** (lift * amount / 20)).astype(np.float32)
 
 
+def hushed(scenes, starts, n):
+    """Where a planned scene asks for a `hush`, music and noise fall away, so that one small thing is alone in the world."""
+    gain = np.ones(n, np.float32)
+    for s, t0 in zip(scenes, starts):
+        for what, a, b, k in heard(s) if s["kind"] == "board" else ():
+            if what == "hush":
+                x = np.arange(n) / SR - t0
+                gain *= 1 - 0.97 * k * (np.clip((x - a) / 0.2, 0, 1) * np.clip((b - x) / 0.12, 0, 1)).astype(np.float32)
+    return gain
+
+
 def timeline(scenes):
     starts, t = [], 0.0
     for s in scenes:
@@ -466,9 +477,9 @@ def build(scenes, texts, out, battle):
         elif s["kind"] == "board":
             planned_sound(fx, hits, t0, s, rng)
     fx, hits, music = room(fx, 1.1, 0.22), room(hits, 1.1, 0.22), score(scenes, starts, total, acts)
-    level, gain = rms(speech), duck(spoken, n)
+    level, gain, quiet = rms(speech), duck(spoken, n), hushed(scenes, starts, n)
     mix = np.stack([speech, speech])
-    mix += (music / rms(music) * level * db(MUSIC_DB) + fx / rms(fx) * level * db(SFX_DB)) * gain + hits * level * db(HIT_DB) * np.sqrt(gain)     # single blows are loud already, so a pause lifts them half as much
+    mix += (music / rms(music) * level * db(MUSIC_DB) + fx / rms(fx) * level * db(SFX_DB)) * gain * quiet + hits * level * db(HIT_DB) * np.sqrt(gain)     # single blows are loud already, so a pause lifts them half as much
     out = Path(out)
     raw = out.with_suffix(".raw.wav")
     sf.write(raw, (mix[:, : int(total * SR)] / max(1.0, float(np.abs(mix).max()))).T, SR, subtype="PCM_24")

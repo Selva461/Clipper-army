@@ -49,8 +49,8 @@ export class Stage {
     for (const o of this.group.children) if (o.isInstancedMesh) { for (let i = 0; i < o.count; i++) { o.getMatrixAt(i, m); if (bare(m.elements[12], m.elements[14])) o.setMatrixAt(i, none); } o.instanceMatrix.needsUpdate = true; }
   }
   // ---------------------------------------------------------------- things
-  many(geo, color, n, { rough = 1, metal = 0, vary = .3, shadow = true } = {}) {
-    const m = new THREE.InstancedMesh(geo, new THREE.MeshStandardMaterial({ color, roughness: rough, metalness: metal, envMapIntensity: .7, flatShading: true }), n), c = new THREE.Color();
+  many(geo, color, n, { rough = 1, metal = 0, vary = .3, shadow = true, flat = true } = {}) {
+    const m = new THREE.InstancedMesh(geo, new THREE.MeshStandardMaterial({ color, roughness: rough, metalness: metal, envMapIntensity: .7, flatShading: flat }), n), c = new THREE.Color();
     for (let i = 0; i < n; i++) m.setColorAt(i, c.setScalar(1 - vary / 2 + vary * hash(i, 91)));
     m.castShadow = shadow; m.receiveShadow = true; m.frustumCulled = false; m.count = 0; this.group.add(m); return m;
   }
@@ -122,10 +122,10 @@ export class Stage {
     w.shadowAround(P[0] + this.dir.x * kf, H(T[0], T[2]) * .5, P[2] + this.dir.z * kf, rad);
     { const L = w.fill, m = w.mood; L.color.setRGB(...m.hor); L.intensity = 1.5; L.position.set(P[0], P[1] + 4, P[2]); L.target.position.set(...T); L.target.updateMatrixWorld(); }
     for (const c of Object.values(this.crowds)) { c.begin(); c.cheer.value = 0; c.pose.set(0, 0, 0, 0); c.feel.set(0, 0, 0); } this.dustI = this.shaftI = 0;
-    const tags = []; this.plan.reset(this); s.show(k, local, this, { seg, t, tags, len: s.t1 - s.t0 }); this.plan.finish(this, t);
-    for (const c of Object.values(this.crowds)) c.end(); this.dG.instanceCount = this.dustI; this.dP.needsUpdate = this.dQ.needsUpdate = true; this.shafts.count = this.shaftI; this.shafts.instanceMatrix.needsUpdate = true;
+    const tags = [], c = { seg, t, tags, len: s.t1 - s.t0 }; this.plan.reset(this); s.show(k, local, this, c); this.plan.finish(this, t);
+    for (const n of Object.values(this.crowds)) n.end(); this.dG.instanceCount = this.dustI; this.dP.needsUpdate = this.dQ.needsUpdate = true; this.shafts.count = this.shaftI; this.shafts.instanceMatrix.needsUpdate = true;
     this.grassU.uC.value.set(P[0] + this.dir.x * 34, P[2] + this.dir.z * 34);
-    return { shot: s, tags, local, len: s.t1 - s.t0 };
+    return { shot: s, tags, count: c.count, local, len: s.t1 - s.t0 };
   }
   // how far the picture moves in one frame: fast cameras need more exposures
   speed(seg, t, fps) { const c = this.w.camera.position; this.pose(seg, t); const a = c.clone(), d = this.dir.clone(); this.pose(seg, Math.min(seg.dur, t + .5 / fps)); return (a.distanceTo(c) / Math.max(4, this.w.focus) + (d.angleTo(this.dir) > .004 ? d.angleTo(this.dir) : 0)) * this.w.h / (2 * Math.tan(this.w.camera.fov * Math.PI / 360)); }
