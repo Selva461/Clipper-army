@@ -27,6 +27,7 @@ unit: ro_r | south | rider | | right row 1 180x50
 hero: Our man | ro_m | Made up, but the battle is real | helmet=conic helmetColor=#9aa1a8 crest=side plume=#35b6c9 armor=mail armorColor=#7c848c cape=#c9a26a beard=#1f1a17 hair=#1f1a17 | on foot
 hero: Valens | ro_r | Roman emperor, the red army | helmet=conic helmetColor=#f0b429 crest=lion armor=plate armorColor=#e3b84e cape=#5e1a6e beard=#3a2416 coat=#efe9de mane=#ffffff
 hero: Fritigern | go_m | Leader of the Goths, the green army | helmet=thracian helmetColor=#7f95a8 crest=wings armor=mail armorColor=#5c5f66 cape=#4e6b2c beard=#8a5a2b hair=#8a5a2b coat=#2a2422 mane=#0f0c0b
+set: ro_m ro_l ro_r | go_m go_l go_r go_c | plain
 
 phase heat day: go_m+go_l+go_r back 60; ro_m+ro_l+ro_r back 60; go_c gone
 phase march day: ro_m+ro_l+ro_r forward 60; go_c gone
@@ -39,15 +40,15 @@ phase win dusk: ro_m falls 35; ro_m flees; ro_r flees
 The Roman soldiers are hungry and thirsty. And a ring of wagons stands in their way.
 
 ## Short: wagons | Hungry, hot and late | How Hungry Soldiers Walked Into a Gothic Trap
-[battle heat]
+[scene wagons.fire them, speech.leader our_man 1, clash.close 3]
 Can a tired army win a fight in burning heat? Ask our man in the front row. {HE IS MADE UP} He is made up, but the battle is real. Adrianople, in the year three seventy eight.
-[battle march]
+[scene march.low valens, bread.hungry 1, wagons.ring them 2, wagons.low them 3]
 {NO FOOD, HOT SUN} Emperor Valens marches him for hours in the August sun. Our man is hungry, and his throat is dry. {A RING OF WAGONS} Ahead sits a ring of Gothic wagons. Their riders are away.
-[hero fritigern march]
+[scene speech.leader fritigern, wagons.fire them 2]
 {STALLING FOR TIME} The Gothic leader, Fritigern, sends men to talk about peace. He only wants time. And his Goths light fires, to make it even hotter.
-[battle fire]
+[scene clash.run]
 {BEFORE THE TALKS END} Some Romans attack before the talks end.
-[battle ambush]
+[scene flank.low them, charge.low them 1, clash.close our_man 2]
 {LIKE LIGHTNING} Suddenly, the Gothic riders are back, like lightning. They smash the Roman horses. Our man is packed so tight, he cannot lift his sword.
-[battle win]
+[scene flight.faces, clash.falls valens 1, flight.above 2, bread.eat 3]
 {THE LINE BREAKS} The Roman line breaks. And Emperor Valens is gone. Nobody ever finds his body. So feed your army first.

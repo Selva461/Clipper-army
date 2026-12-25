@@ -13,7 +13,7 @@ import voice
 
 BATTLES = Path(__file__).resolve().parent / "battles"
 STAGES = Path(__file__).resolve().parent / "web" / "stage"
-SOUNDS = ("fight", "feet", "hooves", "hammer", "crack", "horn", "whoosh", "knock", "horde", "rocks", "crunch", "blow", "laugh")          # what a planned scene can ask for, by sentence
+SOUNDS = ("fight", "feet", "hooves", "hammer", "crack", "horn", "whoosh", "knock", "horde", "rocks", "crunch", "blow", "laugh", "water", "fire", "elephants")          # what a planned scene can ask for, by sentence
 MOMENTS = ("crunch", "blow", "laugh")          # over at once, so they may say when: `blow 2.9` is heard when nine tenths of the third sentence are spoken
 CREAM, GOLD, IRON = "#f0e2ba", "#ffd05a", "#d8dde2"
 TEAM = {"red": "#e02b24", "blue": "#2f6fe8", "green": "#1c9a52", "purple": "#9a35d6", "orange": "#e8791c", "teal": "#159a9a"}
@@ -63,13 +63,18 @@ MOODS = ("dawn", "day", "haze", "dusk", "storm", "mist", "night", "thunder")
 
 
 # The eight scenes any battle can use (web/stage/scenes.js): from where they can be seen, and what is heard unless the file says otherwise.
-SCENES = {"march": {"low": ("feet", .8), "side": ("feet", .8), "above": ("feet", .5), "blocked": ("feet", .6), "yoke": ("horde", .4), "guide": ("hush", 1.0)}, "clash": {"run": ("horde", .8), "close": ("fight", 1.0), "above": ("fight", .7)}, "flank": {"above": ("hooves", .8), "low": ("hooves", 1.0)},
-          "siege": {"build": ("hammer", 1.0), "wall": ("fight", .8), "breaks": ("crack", 1.0)}, "ambush": {"quiet": ("feet", .4), "rush": ("horde", 1.0)}, "flight": {"faces": ("feet", 1.0), "above": ("feet", .6)},
-          "camp": {"fires": ("hammer", .25), "above": ("hammer", .25)}, "speech": {"leader": ("hush", 1.0), "laugh": ("laugh", 1.0), "men": ("horde", .5), "spy": ("horde", .5)}}
-LANDS = ("plain", "valley", "hill")
+SCENES = {"march": {"low": ("feet", .8), "side": ("feet", .8), "above": ("feet", .5), "blocked": ("feet", .6), "yoke": ("horde", .4), "guide": ("hush", 1.0), "elephants": ("elephants", .6)}, "clash": {"run": ("horde", .8), "close": ("fight", 1.0), "above": ("fight", .7), "falls": ("fight", 1.0), "deep": ("feet", .5), "thin": ("feet", .6), "hammer": ("horde", 1.0)}, "flank": {"above": ("hooves", .8), "low": ("hooves", 1.0)},
+          "siege": {"above": ("horde", .5), "build": ("hammer", 1.0), "wall": ("fight", .8), "breaks": ("crack", 1.0)}, "ambush": {"quiet": ("feet", .4), "rush": ("horde", 1.0)}, "flight": {"faces": ("feet", 1.0), "panic": ("feet", .9), "above": ("feet", .6)},
+          "camp": {"fires": ("hammer", .25), "above": ("hammer", .25)}, "speech": {"leader": ("hush", 1.0), "pair": ("hush", 1.0), "laugh": ("laugh", 1.0), "men": ("horde", .5), "spy": ("horde", .5)},
+          "river": {"cross": ("water", 1.0), "above": ("water", .8), "trapped": ("water", .6)}, "city": {"wall": ("hooves", .8), "bank": ("hammer", .7), "burst": ("water", 1.0), "envoy": ("hush", 1.0), "water": ("water", .8), "flood": ("water", 1.0)},
+          "wagons": {"ring": ("feet", .4), "low": ("feet", .5), "fire": ("fire", 1.0)}, "pikes": {"front": ("fight", .6), "side": ("fight", .7), "gaps": ("horde", .8)},
+          "charge": {"low": ("hooves", 1.0), "elephants": ("elephants", 1.0), "side": ("hooves", .9), "wait": ("elephants", .5), "lines": ("elephants", .4)}, "hill": {"wait": ("hush", 1.0), "down": ("feet", 1.0)}, "signal": {"horns": ("horn", 1.0)},
+          "bread": {"eat": ("fire", .4), "hungry": ("hush", 1.0), "roots": ("hammer", .4), "throw": ("horde", .5), "look": ("hush", 1.0), "hide": ("hush", 1.0)},
+          "well": {"salt": ("water", .8), "bad": ("horde", .3), "dig": ("hammer", .8), "found": ("water", .8)}}
+LANDS = ("plain", "valley", "hill", "river", "coast")
 
 
-def _scene(rest, line):
+def _scene(rest, line, heroes=()):
     """`march.low, clash.run them storm 2 | sound 0-1 .8`: one picture after another, each from its sentence on: whose picture it is (ours if not said), the light, and the sentence, if it is not simply the next one."""
     views, sounds = (_parts(rest, 1, line) + [""])[:2]
     seen = []
@@ -79,8 +84,8 @@ def _scene(rest, line):
         if view not in SCENES.get(kind, {}):
             raise Mistake(f"scenes are {', '.join(f'{k}.{v}' for k, vs in SCENES.items() for v in vs)}: {part.strip()!r}")
         for w in words:
-            if w != "them" and w not in MOODS and not re.fullmatch(r"\d+(\.\d+)?", w):
-                raise Mistake(f"after a scene comes 'them', the light ({', '.join(MOODS)}) or the number of its sentence: {part.strip()!r}")
+            if w != "them" and w not in MOODS and w not in heroes and not re.fullmatch(r"\d+(\.\d+)?", w):
+                raise Mistake(f"after a scene comes 'them' or a main character's name, the light ({', '.join(MOODS)}) or the number of its sentence: {part.strip()!r}")
         seen.append((float(next((w for w in words if w[0].isdigit()), i)), kind, view))
     if [s for s, *_ in seen] != sorted({s for s, *_ in seen}) or seen[0][0] != 0:
         raise Mistake(f"the first picture starts with sentence 0, and each later one after the one before it: {line!r}")
@@ -386,7 +391,7 @@ def build(name, text):
             elif kind == "board":
                 vis = _board(name, rest, line)
             elif kind == "scene":
-                vis = _scene(rest, line)
+                vis = _scene(rest, line, [k[1:] for k in heroes])
             else:
                 raise Mistake(f"scenes are battle, scene, board, hero, quote and map: {line!r}")
             if kind in ("hero", "quote") and f"_{k}" not in heroes:
