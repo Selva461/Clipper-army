@@ -1,6 +1,7 @@
 // Soldiers, horses and elephants: geometry built in code, animated in the vertex shader, drawn by the thousand.
 // Units are metres. Every figure stands on y=0 and faces +z; its left side (the shield side) is +x.
 import * as THREE from 'three';
+import { JOINTS, CLIPS, DATA } from './moves.js';
 
 // ---------------------------------------------------------------- bones (one id per vertex)
 const B = { BODY: 0, HEAD: 1, THIGH_L: 2, THIGH_R: 3, SHIN_L: 4, SHIN_R: 5, ARM_L: 6, ARM_R: 7, CLOTH: 8,
@@ -254,6 +255,10 @@ function human(b, k, l, { dy = 0, mounted = false, z0 = 0 } = {}) {
     b.add(cyl(.026, .03, .95, l === 0 ? 1 : 2), wood, AR, { at: o(hx, hyW + .3, hz + .03), rot: [.15, 0, 0] });
     b.add(box(.035, .2, .24), '#d9dde0', AR, { at: o(hx, hyW + .68, hz + .19), ...steel }); b.add(box(.05, .1, .12), '#8d9094', AR, { at: o(hx, hyW + .68, hz + .05), ...steel });
   }
+  if (k.weapon === 'mallet') {     // to drive posts and stakes in: a short trunk on a handle
+    b.add(cyl(.022, .026, .85, l === 0 ? 1 : 2), wood, AR, { at: o(hx, hyW + .27, hz) }); b.add(cyl(.105, .105, .34, l), '#a9743c', AR, { at: o(hx, hyW + .66, hz), rot: [Math.PI / 2, 0, 0] });
+    if (mid) for (const e of [-.13, .13]) b.add(cyl(.11, .11, .04, l), '#6d6a66', AR, { at: o(hx, hyW + .66, hz + e), rot: [Math.PI / 2, 0, 0], ...steel });
+  }
   if (k.weapon === 'standard') {        // standard bearer: tall pole with a cloth flag
     b.add(cyl(0.024, 0.026, 3.7, 1), wood, B.POLE, { at: o(hx, 1.95, hz) });
     b.add(box(1.0, 0.05, 0.05), '#c9a04a', B.POLE, { at: o(hx, 3.45, hz), ...steel });
@@ -408,18 +413,40 @@ export function figure(look, level) {
 // iPos: x, y, z, heading · iAct: gait phase, gait amount 0..1.6 (1 = march, above = run), fight 0..1, fall 0..1. Fall 3 and more: head over heels downhill, 3 + turns; then z says how curled up he is, and `weapon lowered` how steep the ground is
 // iVar: random, colour shift, scale, weapon lowered 0..1
 // z0: how far behind the middle of the mount its rider sits; mz: how far its animals stand ahead of it (both as built in figure())
-// how far the legs turn (radians) for every metre: a whole step pattern is 2 pi. The shader's tread() counts on the numbers for men on foot
-const STRIDE = { foot: .66, horse: 1.35, chariot: 1.35, elephant: 1.5 };
-export const pace = (kind, run) => Math.PI / STRIDE[kind] * (1 - (kind === 'foot' ? .45 : .35) * run);
+// how far the legs turn (radians) for every metre: a whole step pattern is 2 pi. For men on foot the ready-made walk and run say how long their steps are, so nobody slides
+const STRIDE = { horse: 1.35, chariot: 1.35, elephant: 1.5 };
+export const pace = (kind, run) => kind === 'foot' ? Math.PI * 2 / (CLIPS.walk.metres * (1 - run) + CLIPS.run.metres * run) : Math.PI / STRIDE[kind] * (1 - .35 * run);
 const PIVOTS = {
   foot: { hip: 0.92, knee: 0.5, sh: 1.4, neck: 1.52, dy: 0, kind: 0, z0: 0, mz: 0 },
   horse: { hip: 1.05, knee: 0.56, sh: 1.4 + 0.62, neck: 1.52 + 0.62, dy: 0.62, kind: 1, z0: -0.04, mz: 0 },
   elephant: { hip: 1.5, knee: 0.72, sh: 1.4 + 2.0, neck: 1.52 + 2.0, dy: 2.0, kind: 2, z0: 0.72, mz: 0 },
   chariot: { hip: 1.05, knee: 0.56, sh: 1.4 + 0.76, neck: 1.52 + 0.76, dy: 0.76, kind: 3, z0: -2.1, mz: 0.35 },
 };
-const ANIM = /* glsl */`
+const MOVES = (() => {     // the ready-made movements as a picture: a row for every frame, two dots for every joint
+  const raw = Uint8Array.from(atob(DATA), c => c.charCodeAt(0)), whole = new Int16Array(raw.buffer), w = Object.keys(JOINTS).length * 2, t = new THREE.DataTexture(Float32Array.from(whole, v => v / 8191), w, whole.length / 4 / w, THREE.RGBAFormat, THREE.FloatType);
+  t.needsUpdate = true; return t;
+})();
+const vec = a => `vec${a.length}(${a.map(v => v.toFixed(4))})`;
+const KIT = /* glsl */`
+uniform highp sampler2D uMoves;
+const vec3 JOINT[${Object.keys(JOINTS).length}] = vec3[](${Object.values(JOINTS).map(vec)});
+${Object.keys(JOINTS).map((n, i) => `#define J_${n} ${i}`).join('\n')}
+${Object.entries(CLIPS).map(([n, c]) => `const vec2 M_${n} = ${vec([c.first, c.frames])};`).join('\n')}
+vec3 mix_[8]; int parts = 0;     // the movements a man is in the middle of: where in the table, and how much of each
+void take(vec2 clip, float u, float much){ if(much>.004 && parts<8){ mix_[parts++] = vec3(clip.x + clamp(u,0.,1.)*(clip.y-1.), clip.x+clip.y-1., much); } }
+void fade(float k){ for(int i=0;i<parts;i++) mix_[i].z *= k; }     // makes room for the next movement
+void follow(inout vec3 p, inout vec3 n, int j){     // a point of the standing body goes where its joint goes
+  vec4 q=vec4(0.); vec3 at=vec3(0.); float all=0.;
+  for(int i=0;i<parts;i++){ float a=floor(mix_[i].x), k=mix_[i].x-a; int y=int(a+.5), y2=int(min(a+1.,mix_[i].y)+.5);
+    vec4 A=texelFetch(uMoves,ivec2(j*2,y),0), B=texelFetch(uMoves,ivec2(j*2,y2),0); B*=dot(A,B)<0.?-1.:1.; A=mix(A,B,k); A*=dot(A,q)<0.?-1.:1.; q+=A*mix_[i].z;
+    at+=mix(texelFetch(uMoves,ivec2(j*2+1,y),0).xyz, texelFetch(uMoves,ivec2(j*2+1,y2),0).xyz, k)*mix_[i].z; all+=mix_[i].z; }
+  q=normalize(q); p-=JOINT[j]; p+=2.*cross(q.xyz,cross(q.xyz,p)+q.w*p); p+=at/all; n+=2.*cross(q.xyz,cross(q.xyz,n)+q.w*n);
+}
+`;
+const ANIM = KIT + /* glsl */`
 attribute vec4 iPos; attribute vec4 iAct; attribute vec4 iVar; attribute float aBone; attribute vec3 aMat;
 uniform float uTime, uHip, uKnee, uSh, uNeck, uKind, uWind, uZ0, uMz;
+uniform vec2 uArms;                         // what they carry: a shield, something on a long pole
 uniform float uCheer;                       // shouting and shaking weapons, each man in his own time
 uniform vec3 uFeel;                         // main characters only: brows (0 stern, -1 sad), brows lifted, and how much they move while they stand
 uniform vec4 uPose;                         // acting, close-ups only: speaking, weapon arm, open hand, nod (each about 0..1)
@@ -432,42 +459,32 @@ void rz(inout vec3 p, inout vec3 n, float py, float a){ float c=cos(a), s=sin(a)
   p.y -= py; p.xy = vec2(c*p.x - s*p.y, s*p.x + c*p.y); p.y += py; n.xy = vec2(c*n.x - s*n.y, s*n.x + c*n.y); }
 bool is(float b){ return abs(aBone-b)<.5; }
 bool has(float o, float r){ float a=fract(r*13.37), b=fract(r*29.1), c=fract(r*51.7); return o<1.5 ? a<.30 : o<2.5 ? a>.30&&a<.46 : o<3.5 ? b<.6 : o<4.5 ? b>=.6 : o<5.5 ? c<.74 : a>.46&&a<.60; }
-// the leg that reaches from the hip to an ankle at q (z, y): how far the thigh and the knee turn
-vec2 reach(vec2 q){ float d=clamp(length(q),.3,.8285), a=atan(q.x/q.y); return vec2(a-acos(clamp((d*d+.0083)/(.84*d),-1.,1.)), acos(clamp((d*d-.3445)/.3444,-1.,1.))); }
-// one foot through a whole double step of D metres, u 0-1, down on its heel at 0: the ankle (z, y) and how far the toes point down. On the ground it goes back exactly as fast as the man goes forward, so it never slides
-vec3 tread(float u, float run, float D, float high){
-  float down=mix(.6,.32,run), f=mix(.33,.27,run), up=mix(.08,.115,run), toe=mix(.52,.78,run), heel=-.36*(1.-.7*run);
-  if(u<down){ float q=u/down, e=smoothstep(.45,1.,q), h=heel*(1.-smoothstep(0.,.2,q)); return vec3(f-D*u, up*e*e-.09*h, h+toe*e*e); }
-  float s=(u-down)/(1.-down), s2=s*s, s3=s2*s, m=-D*(1.-down)*mix(.5,.35,run);
-  return vec3((2.*s3-3.*s2+1.)*(f-D*down)+(s3-2.*s2+s)*m+(3.*s2-2.*s3)*f+(s3-s2)*m, mix(up,-.09*heel,s)+high*sin(3.1416*pow(s,mix(.72,.8,run))), mix(toe,heel,smoothstep(0.,.75,s)));
-}
 void animate(inout vec3 p, inout vec3 n){
-  float ph=iAct.x, w=min(iAct.y,1.), run=clamp(iAct.y-1.,0.,.6)/.6, ft=iAct.w>2.9?0.:iAct.z, r=iVar.x, tt=uTime*(3.2+r*1.6)+r*40.;
+  float ph=iAct.x, w=min(iAct.y,1.), run=clamp(iAct.y-1.,0.,.6)/.6, ft=iAct.z, r=iVar.x, tt=uTime*(3.2+r*1.6)+r*40.;
   float cheer = iAct.w>0. ? 0. : uCheer*(1.-ft)*pow(max(0., sin(uTime*(5.+r*1.5)+r*40.)), 2.);
   float breathe = sin(uTime*1.7+r*20.)*.006*(1.-w);
   bool handL = is(6.), pole = is(29.)||is(22.), handR = is(7.)||is(28.)||pole, armL = handL||is(26.), armR = handR||is(27.);
   bool rider = uKind>.5 && (aBone<8.5||armL||armR);
   // a blow: he winds up slowly and waits, strikes in three frames, goes a little too far, stands in it and comes back. Each time another one: a chop, a cut from the side or a thrust. Work (fight above 1): always the same chop, on a post
-  float work=step(1.01,ft), turn=uTime*(.5+.22*r)+r*9., cy=fract(turn), way=mix(fract(sin(floor(turn)*12.99+r*78.2)*437.5),0.,work); ft=min(ft,1.);
+  float work=step(1.01,ft), turn=uTime*(.5+.22*r)*(1.+.5*work)+r*9., cy=fract(turn), way=mix(fract(sin(floor(turn)*12.99+r*78.2)*437.5),0.,work); ft=min(ft,1.);     // stage.js knows this clock too: beat()
   float after=max(cy-.535,0.), wind=ft*smoothstep(.02,.4,cy)*(1.-smoothstep(.47,.52,cy)), blow=ft*(smoothstep(.485,.535,cy)*(1.-smoothstep(.62,.97,cy))+.16*sin(after*46.)*exp(-after*13.));
   float chop=step(way,.42), cut=step(.42,way)*step(way,.74), stab=1.-chop-cut;
   float cyB=fract(cy+.35+.3*fract(r*43.)), hurt=ft*(1.-work)*smoothstep(0.,.045,cyB)*(1.-smoothstep(.07,.4,cyB))*step(.35,fract(r*17.7+floor(turn)*.37)), guard=ft*(1.-work)*smoothstep(0.,.06,cyB)*(1.-smoothstep(.12,.3,cyB))-hurt;     // some of the time he takes one, otherwise his shield does
-  // who he is: some lean, some swing their arms, some lift their feet, some hang their heads
-  float lean=fract(r*7.31), swing=.65+.75*fract(r*23.17), spring=.75+.55*fract(r*51.93), u1=ph/6.2831853, late=ph-.45;
-  float sway=(.24*blow-.13*wind-.22*hurt)*(1.-.5*work), drop=0.;     // how far the hips go forward, and how high they are
-  if(uKind<.5 || uKind>2.5){
-    if(uKind<.5 || rider){
-      if(uKind<.5){
-        float D=1.32/(1.-.45*run)/clamp(iVar.z,.85,1.2), high=mix(.055,.27,run)*spring, lo=mix(.05,.16,run), still=(1.-w)*(1.-ft);
-        vec3 L=tread(fract(u1),run,D,high)*w, R=tread(fract(u1+.5),run,D,high)*w;
-        drop=w*(mix(-.068,-.055,run)-mix(.02,.045,run)*spring*cos(4.*3.1416*(u1-lo))) - ft*(1.-w)*(.055+.05*wind+.06*blow+.05*hurt) - .006*still;
-        float st=ft*(1.-w), go=smoothstep(.47,.54,cy)*(1.-smoothstep(.72,.97,cy))*st*(1.-work); L+=st*vec3(.2+.2*go,.28*go*(1.-go),0.); R-=st*vec3(.2,-.02,-.12-.3*blow); L.x-=sway*(1.-.6*w); R.x-=sway*(1.-.6*w);     // he fights in a low stance and steps into the blow; the feet stay where they stand
-        vec2 l=reach(vec2(L.x,L.y+.09-uHip-drop)), q=reach(vec2(R.x,R.y+.09-uHip-drop));
-        if((is(4.)||is(5.)) && p.y<.14) rx(p,n,.09,0., is(4.) ? L.z-l.x-l.y : R.z-q.x-q.y);
-        if(is(4.)) rx(p,n,uKnee,0.,l.y); if(is(5.)) rx(p,n,uKnee,0.,q.y);
-        if(is(2.)||is(4.)) rx(p,n,uHip,0.,l.x); if(is(3.)||is(5.)) rx(p,n,uHip,0.,q.x);
+  float lean=fract(r*7.31), swing=.65+.75*fract(r*23.17), late=ph-.45;     // who he is: some lean, some swing their arms
+  // men on foot: which ready-made movements he is in, how far, and how much of each
+  bool foot = uKind<.5;
+  if(foot){
+    float hit=ft*(1.-work)*step(.35,fract(r*17.7+floor(turn)*.37))*smoothstep(0.,.05,cyB)*(1.-smoothstep(.3,.42,cyB)), block=ft*(1.-work)*smoothstep(0.,.06,cyB)*(1.-smoothstep(.25,.36,cyB))-hit, loud=uCheer*(1.-ft)*step(iAct.w,0.), f=iAct.w;
+    if(f<=0. || f>1. || f<.12){
+      take(M_idle, fract(uTime*(.75+.3*lean)+r*7.), 1.-w); take(M_walk, fract(ph/6.2831853), w*(1.-run)); take(M_run, fract(ph/6.2831853), w*run);
+      if(loud>0.){ fade(1.-loud); take(M_cheer, fract(uTime*(.55+.25*lean)+r*11.), loud); }
+      if(ft>0.){
+        fade(1.-ft); float b=ft*(work>.5 ? 1. : smoothstep(0.,.15,cy)*(1.-smoothstep(.72,.95,cy)));     // between two blows he stands ready behind his shield
+        take(M_ready, fract(uTime*.8+r*5.), ft-b); take(work>.5 ? M_knock : uArms.y>.5 || way>.72 ? M_stab : way<.24 ? M_chop : way<.4 ? M_heave : way<.58 ? M_slice : M_sweep, cy, b);
       }
+      if(hit>0.){ fade(1.-hit); take(M_hit, cyB/.42, hit); } else if(block>0.){ fade(1.-block); take(M_blocked, cyB/.36, block); }
     }
+    if(f>0. && f<=1.){ float k=min(f/.12,1.); fade(1.-k); take(fract(r*91.7)<.5 ? M_fall : M_fall_b, f, k); }
   }
   // faces: everybody blinks, and whoever is being quoted speaks
   bool head = is(1.)||is(23.)||is(24.)||is(25.);
@@ -477,7 +494,8 @@ void animate(inout vec3 p, inout vec3 n){
   // arms and weapons
   bool man = aBone<8.5||armL||armR||is(22.)||head;
   if(man){
-    float low = iAct.w>2.9?0.:iVar.w, el=1.13+uSh-1.4, ez=uZ0+.045;                       // low: spear levelled
+    vec3 a=p, b=n;
+    float low = iVar.w, el=1.13+uSh-1.4, ez=uZ0+.045;                       // low: spear levelled
     float idle = (1.-w)*(1.-ft)*pow(max(0.,sin(uTime*.55+r*47.)),10.);       // now and then somebody moves his shoulders and settles again
     float sw = -cos(late)*w*(1.-low)*swing;     // minus: forward, together with the left leg, and a little behind it
     if(armR){
@@ -490,22 +508,30 @@ void animate(inout vec3 p, inout vec3 n){
     if(armL){
       if(handL) rx(p,n,el,ez, -(.1+.35*run)*w - .3*uPose.z*(1.+.4*sin(uTime*3.1)) - .25*ft - .35*guard - .2*idle - .5*work);
       rx(p,n,uSh,uZ0, (.18+.2*run)*cos(late)*w*swing - ft*(.18+.1*sin(tt*.7+1.)) - .5*hurt - .55*guard + .35*blow - .55*uPose.z - cheer*.35); ry(p,n,.2,uZ0, .6*uPose.z - .25*wind + .3*guard); }
+    if(foot){     // the ready-made movement; an arm that levels a spear, carries a shield or points at something does that instead
+      float own = armR ? max(low, smoothstep(0.,.5,abs(uPose.y))) : armL ? max(uArms.x*mix(.75,.6,ft)*(1.-uCheer), smoothstep(0.,.5,abs(uPose.z))) : 0.; own *= 1.-smoothstep(0.,.12,iAct.w);
+      if(armL||armR){
+        int j = is(26.) ? J_upper_l : is(27.) ? J_upper_r : handL ? J_fore_l : is(28.) ? J_fore_r : J_hand_r;
+        if(pole){ vec3 g=JOINT[J_hand_r], m=g, o=n, c=a; follow(m,o,J_hand_r); follow(a,b,j); float up=(1.-ft)*(1.-smoothstep(0.,.3,iAct.w)); a=mix(a,c-g+m,up); b=mix(b,n,up); }     // who only walks holds his spear upright
+        else follow(a,b,j);
+        if(own>0.){ follow(p,n,J_chest); p=mix(a,p,own); n=normalize(mix(b,n,own)); } else { p=a; n=b; }
+      }
+    }
     // the trunk bends and turns above the hips, against the legs and a little after them: this is where the weight is seen
     float up=clamp((p.y-(uSh-.52))/.4,0.,1.); if(armL||armR||head||is(8.)||is(22.)) up=1.;
-    float nod = w*(.035+.05*run)*cos(2.*ph-1.9-1.1*run);     // he folds a little when he lands
-    float twist = (.14+.1*run)*cos(ph-.2)*w + (.55*chop+.8*cut+.45*stab)*wind - (.55*chop+.95*cut+.6*stab)*blow + .25*hurt*sin(r*70.) + .15*idle, bend = (.02+.09*lean)*w+(.2+.12*lean)*run + .14*ft - (.18-.1*stab)*wind + (.34+.1*work)*blow - .42*hurt + .1*guard + nod;
-    if(uKind>.5){ twist*=.7; bend=.05*w - .1*wind + .22*blow - .25*hurt; }
-    if(head){ rx(p,n,uNeck,uZ0, .2*uPose.w - .15*blow*step(uKind,.5) - .3*hurt - (uKind<.5 ? .75*(bend-.14*ft)*step(.01,w) : .1*run*w) + .1*(lean-.4)*w); ry(p,n,0.,uZ0, (.28*sin(uTime*.6+r*30.)*(1.-w) + .12*ft*sin(tt) + .5*idle*sin(r*99.)) - .75*twist*step(uKind,.5)); }     // the eyes stay where he looks
+    float twist = foot ? .1*idle : .7*((.14+.1*run)*cos(ph-.2)*w + (.55*chop+.8*cut+.45*stab)*wind - (.55*chop+.95*cut+.6*stab)*blow + .25*hurt*sin(r*70.) + .15*idle), bend = foot ? .09*(lean-.4)*w : .05*w - .1*wind + .22*blow - .25*hurt;
+    if(head){ rx(p,n,uNeck,uZ0, .2*uPose.w - (foot ? 0. : .3*hurt) - (foot ? 0. : .1*run*w) + .1*(lean-.4)*w); ry(p,n,0.,uZ0, (.28*sin(uTime*.6+r*30.)*(1.-w) + .12*ft*sin(tt) + .5*idle*sin(r*99.)) ); }     // the eyes stay where he looks
     if(is(8.)){ float d=clamp((uSh+.06-p.y)/1.05,0.,1.); p.z -= d*(.12+.34*w+.35*run) + d*.07*sin(uTime*5.+d*5.+r*20.) + d*d*.12*w*sin(ph*2.+d*3.); p.x += d*.04*sin(uTime*3.3+r*9.) - d*.1*sin(ph)*w*(uKind<.5?1.:0.); if(uKind>.5){ p.z -= d*.42; p.y += d*d*.34; } }     // a rider's cloak lies over the back of the horse
     if(is(22.)){ float d=clamp((3.45-p.y)/1.15,0.,1.); p.z -= d*(.18+.3*w)+d*.13*sin(uTime*4.2+d*4.+p.x*3.+r*9.); n.z += .5*cos(uTime*4.2+d*4.+p.x*3.); }
+    if(foot && !armL && !armR){
+      vec3 a=p, b=n; follow(p,n, head ? J_head : is(2.) ? J_thigh_l : is(3.) ? J_thigh_r : is(4.) ? (p.y<.14 ? J_foot_l : J_shin_l) : is(5.) ? (p.y<.14 ? J_foot_r : J_shin_r) : J_chest);
+      if(is(0.)){ float k=clamp((a.y-.88)/.35,0.,1.); if(k<1.){ follow(a,b,J_pelvis); p=mix(a,p,k); n=normalize(mix(b,n,k)); } }     // the waist bends, it does not break
+    }
     ry(p,n,0.,uZ0, up*twist); rx(p,n,uSh-.5,uZ0, up*bend);
-    if(uKind<.5 && !(aBone>1.5&&aBone<5.5)) ry(p,n,0.,0.,-(1.-up)*(.12+.08*run)*cos(ph)*w);     // the hips turn with the leg that goes forward
-    if(uKind<.5) rz(p,n,.9, up*(.045*sin(ph-.5)*w + .045*(1.-w)*(1.-ft)*sin(uTime*(.7+r*.5)+r*30.)));     // nobody stands like a statue
     if(uFeel.z>0.){ float k=uFeel.z*(1.-w), u2=clamp((p.y-uSh+.5)/.5,0.,1.); ry(p,n,0.,uZ0, u2*k*(.13*sin(uTime*.9)+.1*(uPose.y-uPose.z))); rx(p,n,uSh-.5,uZ0, k*(.05*sin(uTime*.7+1.)+.13*max(uPose.y,uPose.z))); p.z += k*u2*.012*sin(uTime*1.9); }
   }
   // a main character who stands: weight on one leg, then on the other, with the feet where they are
   if(uKind<.5 && uFeel.z>0.){ float k=uFeel.z*(1.-w), s=sin(uTime*.8), h=clamp(p.y/.9,0.,1.); if(is(3.)||is(5.)) { rx(p,n,uHip,0.,-.2*k); if(is(5.)) rx(p,n,uKnee,0.,.26*k); } p.x += k*.05*s*h; p.y -= k*.012*s*s*h; }
-  if(uKind<.5){ float h=clamp(p.y/.9,0.,1.); p.z += sway*(1.-.6*w); p.y += drop; p.x += h*(.03*sin(ph-.3)*w + .06*hurt*sin(r*50.)); }     // the hips go forward with a blow, down when the weight lands, and over the leg he stands on
   // mounts
   if(uKind>.5){
     float big = uKind>1.5&&uKind<2.5 ? 1. : 0.;
@@ -529,44 +555,23 @@ void animate(inout vec3 p, inout vec3 n){
   if(aMat.y>1.05 && !has((aMat.y-1.)*10., r)) p=vec3(0.,uNeck,0.);     // this man has no beard, or no plume
   // casualties: topple about the feet, then settle
   float f=iAct.w;
-  if(f>2.9){ // thrown on his back, and over and over down the slope, curled up; in the end he lies there, loose
-    float th=(f-3.)*6.2832, k=iAct.z, down=smoothstep(0.,1.4,th), limp=(1.-k)*down, q=min(th,1.571); bool leg=is(2.)||is(3.)||is(4.)||is(5.), left=is(2.)||is(4.);
-    if(handL||handR) rx(p,n,1.13,.045,-1.1*k-.35*limp);
-    if(armL||armR){ float s=armR?-1.:1.; rx(p,n,uSh,0.,-1.1*k-(.5+.3*s)*limp+.5*k*sin(th+s*1.5)); rz(p,n,uSh,s*(.3*k+(1.+.3*s)*limp)); }
-    if(head) rx(p,n,uNeck,0.,.55*k-.15*limp);
-    if(!leg) rx(p,n,uSh-.5,0.,.75*k);
-    if(is(4.)||is(5.)) rx(p,n,uKnee,0.,1.8*k+(left?1.1:.2)*limp);
-    if(leg) rx(p,n,uHip,0.,-1.45*k-(left?.8:.1)*limp);
-    p.y-=.8; rx(p,n,0.,0.,-th); p.y+=.8*cos(q)+mix(.1,.4,k)*sin(q); rx(p,n,0.,0.,-iVar.w*down);
-  } else if(f>1.){ // a main character is thrown from the saddle: the animal rears, he slides off and hits the ground, and it stays beside him
+  if(f>1.){ // a main character is thrown from the saddle: the animal rears, he slides off and hits the ground, and it stays beside him
     float e=f-1., up=sin(3.1416*clamp(e/.75,0.,1.)), g=clamp((e-.16)/.42,0.,1.), hit=e>.58 ? .07*abs(sin((e-.58)*15.))*(1.-smoothstep(.58,.95,e)) : 0.;
     if(uKind<.5) { rx(p,n,0.,0.,-g*g*1.5); p.y=max(p.y,.0)*mix(1.,.8,g)+hit+.07*g; }
     else if(!man){ if(is(11.)||is(12.)||is(15.)||is(16.)) rx(p,n,uHip,.45+uMz,-.9*up); if(uKind<1.5) rx(p,n,.1,-.6+uMz,-.5*up); }
     else { float seat=uSh-.55, fly=sin(3.1416*clamp(e/.6,0.,1.)); if(armL||armR) rx(p,n,uSh,uZ0,-1.9*fly-(armR?.9:.2)*g); if(head) rx(p,n,uNeck,uZ0,.5*fly-.25*g); if(p.y>seat+.1) rx(p,n,seat+.1,uZ0,-.45*fly+.3*g); float to=uPose.x<0. ? -1. : 1.; if(uKind<1.5) rx(p,n,.1,-.6+uMz,-.5*up*(1.-g)); rz(p,n,seat, -1.62*g*to); p.y += (.24-seat)*g*g + hit; p.x += 1.8*g*to;     // on the side where the camera is
       if(armL||armR){ float fl=sin(3.1416*clamp(e/.6,0.,1.)); p.y += .2*fl; p.z += .1*g; } if(is(8.)) p.y=max(p.y,.03); }
-  } else if(f>0.){     // four ways to go down: over the knees on to the face, sitting down on his heels first, thrown on the back, or round and on to the side. The blow folds him, his knees give, and then he drops like any other weight: slowly at first and fast at the end, with no bounce to speak of
-    float how=fract(r*91.7), late0=uKind<.5&&how<.16?.3:0., land=.58+late0, q=clamp((f-.16-late0)/(land-.16-late0),0.,1.), e=q*q*(.55+.45*q), knee=clamp(f/.3,0.,1.), buckle=knee*knee*(1.-smoothstep(land-.12,land+.06,f)), snap=smoothstep(0.,.07,f)*(1.-smoothstep(.12,.36,f)),
-      flop=max(f-land,0.), thump=.045*exp(-flop*16.)*abs(sin(flop*26.)), limp=smoothstep(land-.06,land+.16,f)+.35*exp(-flop*12.)*sin(flop*30.), side=r>.5?1.:-1., fly=smoothstep(0.,.2,f)*(1.-smoothstep(land,land+.12,f));
-    if(how>.4 && how<.7) buckle*=.4;
-    if(uKind<.5){
-      bool leg=is(2.)||is(3.)||is(4.)||is(5.), left=is(2.)||is(4.); float back=how>.4&&how<.7 ? 1. : 0.;
-      if(handL||handR) rx(p,n,1.13,.045, (.9-.6*back)*fly+(handR?.75:.2)*limp);
-      if(armL||armR){ rx(p,n,uSh,0., -(1.+1.3*back)*fly-(armR?1.9:.35)*limp); rz(p,n,uSh, (armR?-1.:1.)*(.5*fly+.25*limp)); }
-      if(head){ rx(p,n,uNeck,0., mix(.55,-.5,back)*fly); ry(p,n,0.,0., .8*side*limp); }
-      if(!leg) rx(p,n,.95,0., mix(.5*buckle-.2*fly+.4*snap, -.3*fly-.35*snap, back)+.12*limp*side);
-      if(is(4.)||is(5.)) rx(p,n,uKnee,0., 1.5*buckle+.5*fly*back+(left?1.1:.15)*limp);
-      if(leg) rx(p,n,uHip,0., -.15*buckle-(left?.95:.5)*fly*back-(left?.8:.05)*limp*(1.-back));
-      p.y -= .43*buckle;
-      if(how>=.7){ ry(p,n,0.,0., 2.2*side*e); rz(p,n,0., side*e*1.52); } else rx(p,n,0.,0., (back>.5?-1.:1.)*e*1.54);
-      p.z += (back>.5?-.45:.2)*e; p.y=max(p.y,-.02)*mix(1.,.82,e)+.07*e+thump;
-    } else {     // the horse goes down in front, rolls over, and the rider is thrown clear
-      float dive=sin(3.1416*clamp(f/.75,0.,1.));
-      if(is(11.)||is(12.)||is(15.)||is(16.)) { if(aBone>14.5) rx(p,n,uKnee,.45+uMz,1.5*dive+.7*limp); rx(p,n,uHip,.45+uMz,-.8*dive-.3*limp); }
-      if(is(13.)||is(14.)||is(17.)||is(18.)) rx(p,n,uHip,-.6+uMz,.5*dive);
-      if(is(10.)||is(20.)||is(21.)) rx(p,n,1.4,.6+uMz,.5*dive+.25*limp);
-      if(man){ if(armL||armR) rx(p,n,uSh,uZ0,-2.2*fly-(armR?.8:.1)*limp); rx(p,n,uSh-.5,uZ0,.9*e); p.z += 1.5*e*(1.-.3*step(1.5,uKind)); p.y -= (uSh-1.35)*e*.55; }
-      else { rx(p,n,.1,-.6+uMz,.34*dive); p.y -= .3*dive*clamp((p.z-uMz+.6)/1.2,0.,1.); }
-      rz(p,n,0., side*e*1.5); p.y=max(p.y+e*.12+thump,.0); } }
+  } else if(f>0. && foot) ry(p,n,0.,0., (fract(r*37.3)-.5)*2.4*smoothstep(.1,.6,f));     // no two of them end up lying the same way
+  else if(f>0.){     // the horse goes down in front, rolls over, and the rider is thrown clear
+    float q=clamp((f-.16)/.42,0.,1.), e=q*q*(.55+.45*q), flop=max(f-.58,0.), thump=.045*exp(-flop*16.)*abs(sin(flop*26.)), limp=smoothstep(.52,.74,f)+.35*exp(-flop*12.)*sin(flop*30.), side=r>.5?1.:-1., fly=smoothstep(0.,.2,f)*(1.-smoothstep(.58,.7,f));
+    float dive=sin(3.1416*clamp(f/.75,0.,1.));
+    if(is(11.)||is(12.)||is(15.)||is(16.)) { if(aBone>14.5) rx(p,n,uKnee,.45+uMz,1.5*dive+.7*limp); rx(p,n,uHip,.45+uMz,-.8*dive-.3*limp); }
+    if(is(13.)||is(14.)||is(17.)||is(18.)) rx(p,n,uHip,-.6+uMz,.5*dive);
+    if(is(10.)||is(20.)||is(21.)) rx(p,n,1.4,.6+uMz,.5*dive+.25*limp);
+    if(man){ if(armL||armR) rx(p,n,uSh,uZ0,-2.2*fly-(armR?.8:.1)*limp); rx(p,n,uSh-.5,uZ0,.9*e); p.z += 1.5*e*(1.-.3*step(1.5,uKind)); p.y -= (uSh-1.35)*e*.55; }
+    else { rx(p,n,.1,-.6+uMz,.34*dive); p.y -= .3*dive*clamp((p.z-uMz+.6)/1.2,0.,1.); }
+    rz(p,n,0., side*e*1.5); p.y=max(p.y+e*.12+thump,.0);
+  }
   p *= iVar.z;
   float c=cos(iPos.w), s=sin(iPos.w);
   p.xz = vec2(c*p.x + s*p.z, -s*p.x + c*p.z); n.xz = vec2(c*n.x + s*n.z, -s*n.x + c*n.z);
@@ -574,9 +579,9 @@ void animate(inout vec3 p, inout vec3 n){
   vMat=aMat; vP0=position; vRand=r; vShift=iVar.y;
 }`;
 
-export function crowdMaterial(kind, shared, tag, coats, envIntensity = 1, pose = new THREE.Vector4(), cheer = { value: 0 }, feel = new THREE.Vector3()) {
+export function crowdMaterial(kind, shared, tag, coats, envIntensity = 1, pose = new THREE.Vector4(), cheer = { value: 0 }, feel = new THREE.Vector3(), arms = new THREE.Vector2()) {
   const pv = PIVOTS[kind || 'foot'];
-  const uniforms = { uTime: shared.uTime, uHip: { value: pv.hip }, uKnee: { value: pv.knee }, uSh: { value: pv.sh }, uNeck: { value: pv.neck }, uKind: { value: pv.kind }, uWind: { value: 1 }, uZ0: { value: pv.z0 }, uMz: { value: pv.mz }, uPose: { value: pose }, uFeel: { value: feel }, uCheer: cheer, uTac: shared.uTac, uTag: { value: new THREE.Color(tag) } };
+  const uniforms = { uMoves: { value: MOVES }, uTime: shared.uTime, uHip: { value: pv.hip }, uKnee: { value: pv.knee }, uSh: { value: pv.sh }, uNeck: { value: pv.neck }, uKind: { value: pv.kind }, uWind: { value: 1 }, uZ0: { value: pv.z0 }, uMz: { value: pv.mz }, uPose: { value: pose }, uFeel: { value: feel }, uCheer: cheer, uArms: { value: arms }, uTac: shared.uTac, uTag: { value: new THREE.Color(tag) } };
   const mat = new THREE.MeshStandardMaterial({ vertexColors: true, side: THREE.FrontSide, envMapIntensity: envIntensity });
   mat.onBeforeCompile = s => {
     Object.assign(s.uniforms, uniforms);
@@ -616,7 +621,7 @@ export function crowdMaterial(kind, shared, tag, coats, envIntensity = 1, pose =
 export class Crowd {
   constructor(scene, look, max, shared, levels = [0, 1, 2]) {
     this.pose = new THREE.Vector4(); this.cheer = { value: 0 }; this.feel = new THREE.Vector3();
-    const { mat, depth } = crowdMaterial(look.mount, shared, look.tag || look.tunic, look.mount === 'horse' && !look.oneCoat, 1, this.pose, this.cheer, this.feel);
+    const { mat, depth } = crowdMaterial(look.mount, shared, look.tag || look.tunic, look.mount === 'horse' && !look.oneCoat, 1, this.pose, this.cheer, this.feel, new THREE.Vector2(look.shield ? 1 : 0, ['spear', 'sarissa', 'javelin', 'standard'].includes(look.weapon) ? 1 : 0));
     this.levels = levels.map(l => {
       const g = figure(look, l), cap = l === 0 ? Math.min(max, 160) : max;
       for (const [name] of [['iPos'], ['iAct'], ['iVar']]) g.setAttribute(name, new THREE.InstancedBufferAttribute(new Float32Array(cap * 4), 4).setUsage(THREE.DynamicDrawUsage));

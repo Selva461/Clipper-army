@@ -12,6 +12,7 @@ export const polar = (a, r) => [Math.sin(a) * r, Math.cos(a) * r];       // angl
 export const back = k => { k = clamp(k); const c = 1.7, q = k - 1; return 1 + (c + 1) * q * q * q + c * q * q; };      // comes up, a little too far, and settles
 export const turnTo = (a, b, k) => a + Math.atan2(Math.sin(b - a), Math.cos(b - a)) * k;
 export const glide = k => .6 * k + .4 * smooth(k);                         // a camera that is still moving when its shot begins and ends
+export const beat = (r, time) => time * (.5 + .22 * r) * 1.5 + r * 9;       // how many knocks (each lands at .5) a man with fight 2 has made: the same clock as in figures.js
 const OUT_S = .24, IN_S = .46;                                       // a whip: this long out of the old picture, this long into the new one
 
 // a smooth way through keys [k, ...numbers]
@@ -106,7 +107,7 @@ export class Stage {
   cue(seg, i, at = 0) { const c = seg.cues[i]; return c[0] + at * (c[1] - c[0]); }
   pose(seg, t) {
     const [s, f] = this.camera(seg, t), local = t - s.t0, k = clamp(local / (s.t1 - s.t0)), cam = this.w.camera, w = this.w;
-    this.mood(f.mood); w.shared.uTime.value = t + seg.clock; const H = (x, z) => this.height(x, z), sh = f.shake, n = (a, b) => (Math.sin(t * a + b) + .5 * Math.sin(t * a * 2.3 + b * 2)) * sh;
+    this.seg = seg; this.mood(f.mood); w.shared.uTime.value = t + seg.clock; const H = (x, z) => this.height(x, z), sh = f.shake, n = (a, b) => (Math.sin(t * a + b) + .5 * Math.sin(t * a * 2.3 + b * 2)) * sh;
     const P = f.from.slice(), T = f.to.slice(); P[0] += n(9.7, 1) * .05; P[1] += n(12.3, 2) * .05; T[0] += n(8.9, 4) * .04; T[1] += n(11.9, 5) * .04; P[1] = Math.max(P[1], H(P[0], P[2]) + .35);
     cam.position.set(...P); cam.fov = f.fov; cam.up.set(f.roll, 1, 0).normalize(); cam.lookAt(...T); const d = Math.hypot(P[0] - T[0], P[1] - T[1], P[2] - T[2]); cam.near = d > 90 ? 2 : .2; cam.far = 9000; cam.updateProjectionMatrix(); cam.updateMatrixWorld();
     this.high = smooth((P[1] - 45) / 70); w.shared.uTac.value = this.high;     // from high above the men are bigger and in the plain colour of their army, or nobody could tell them apart

@@ -14,7 +14,7 @@ Decided by Claude (architect) after asking Gemini Pro to attack the plan. Avles 
 | Step | What | Free tool and licence | It worked if | Stop at |
 |---|---|---|---|---|
 | 1 | Own movement, second version (built 25 Dec) | none | movement 7.5 or more in both ratings | two drawings |
-| 2 | Recorded human movement for about 12 actions, stored in a table the engine reads for every man | Quaternius Universal Animation Library (CC0); CMU motion capture (free for commercial use, may not be resold as data); Blender to convert (GPL, output is ours) | movement 8.5 or more; drawing time not above 5 minutes | 12 actions |
+| 2 | Ready-made movement for about 12 actions, stored in a table the engine reads for every man | KayKit Character Animations (CC0, 161 movements for toy figures), proposed 25 Dec, not tested; second choice Mesh2Motion (CC0, without the clips tagged quaternius); CMU motion capture (free for commercial use, may not be resold as data); Blender to convert (GPL, output is ours) | movement 8.5 or more; drawing time not above 5 minutes | 12 actions |
 | 3 | Eight reusable scenes: march, clash, flank, siege, ambush, flight, camp, speech | none | a new Short from text to finished file with no new scene code | 8 scenes |
 | 4 | Real physics, worked out once and stored, for heavy things only: walls, carts, gates | Rapier, deterministic build (Apache 2.0) | no rater calls a thing weightless | 50 things per scene |
 | 5 | Acting for the few people near the camera: where they look, what they hold | none | no rater says "stiff" about a close picture | 10 people per film |
@@ -34,4 +34,6 @@ Gaps at shoulders and hips when recorded movement turns stiff toy parts, and sli
 - Repairing a disliked moment did not raise the score (PR 34, 7.5 and 7.5). Telling the sentence with another action is the new rule.
 - Do not use: LAFAN1, Bandai-Namco motion data (non-commercial). Mixamo is allowed in videos, but the files may not be passed on, and our repository is public.
 
-Sources: rapier.rs/docs (licence, determinism), quaternius.com/packs/universalanimationlibrary, mocap.cs.cmu.edu (home page and FAQ), blender.org/about/license.
+- Quaternius: its licence of 28 August 2026 forbids passing the files on, and our repository is public. Dropped.
+
+Sources: kaylousberg.itch.io/kaykit-character-animations, github.com/Mesh2Motion, quaternius.com/license.html, rapier.rs/docs (licence, determinism), mocap.cs.cmu.edu (home page and FAQ), blender.org/about/license.

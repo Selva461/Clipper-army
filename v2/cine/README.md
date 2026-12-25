@@ -102,11 +102,13 @@ to them when the voice names them, and no two people may look alike (`test_main_
 Settings: `CINE_BROWSER` (browser path), `CINE_BUILD` (cache folder), `CINE_WORK` (output folder), `KOKORO_DIR` (voice models),
 `CINE_SOFTWARE=1` (no graphics card, very slow, for tests).
 
-three.js is MIT licensed (`web/vendor/LICENSE`). Cinzel and EB Garamond are under the SIL Open Font License.
+three.js is MIT licensed (`web/vendor/LICENSE`). Cinzel and EB Garamond are under the SIL Open Font License. The movements of the men on foot are made from KayKit Character Animations by Kay Lousberg (www.kaylousberg.com), CC0 1.0.
 
 ## How bodies move
 
-`animate()` in `web/figures.js` moves every man, horse, elephant and cart on the graphics card: hips, knees, ankles, elbows, a trunk that bends and turns over the hips, a blow in four steps (draw back, strike, stand in it, recover), a jolt when he is hit, three ways to fall, and a gallop with a bending back. `iAct` holds the gait, the fight and the fall of each one. Elbow and shoulder have parts of their own (`UPPER_*`, `FORE_R`), so a levelled spear stays level.
+`animate()` in `web/figures.js` moves every man, horse, elephant and cart on the graphics card. `iAct` holds the gait, the fight and the fall of each one.
+
+Men on foot use ready-made movements: `moves.py` turns the KayKit files into `web/moves.js` (a place and a turn for 14 joints, frame by frame), and the shader blends what a man is in the middle of: idle, walk, run, five blows with a guard between them, a parry, a hit, cheering, two ways to fall, and `fight: 2` for work with a mallet. What we add ourselves: the timing of a blow (slow wind-up, strike in four frames, a stop when it lands), steps as long as the ground he covers, shields that stay in front, levelled spears, faces, and arms that point. A new movement: one line in `CLIPS` in `moves.py`, run it, and `take(M_name, ...)` in the shader. Riders and animals keep movements of their own: a trunk that bends and turns, and a gallop with a bending back.
 `apart()` in `web/battle.js` keeps bodies from standing in each other.
 
 ## Rating a finished video
