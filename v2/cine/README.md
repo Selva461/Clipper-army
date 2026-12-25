@@ -70,8 +70,8 @@ that names the wrong line if there is a mistake.
   `[scene march.low, march.above 2 | feet 0-1 .8]` is the same without writing any code: ready scenes (`web/stage/scenes.js`), one picture after another, each with its own movement.
   Behind a name stands the sentence it starts with, counted from 0 (`1.4` = 0.4 of the way through the second one; left out, the pictures take one sentence each), `them` if the other army does it, and a light if it is not the usual one.
   Left without sounds, every scene brings its own. The scenes:
-  march (low, side, above, blocked: the road is closed and they turn back, yoke: beaten men walk under a low gate) · clash (run, close, above) · flank (above, low) · siege (build, wall, breaks) ·
-  ambush (quiet, rush) · flight (faces, above) · camp (fires, above) · speech (leader, men).
+  march (low, side, above, blocked: the road is closed and they turn back, yoke: beaten men walk under a low gate, guide: a shepherd shows the leader the way) · clash (run, close, above) · flank (above, low) · siege (build, wall, breaks) ·
+  ambush (quiet, rush) · flight (faces, above) · camp (fires, above) · speech (leader, men, spy: the shepherd stands beside their leader).
   Who is in them stands once at the top of the file: `set: ra rb | sa sb sc | valley`, our units, their units (as in `units:`; the first on foot fills the ranks), and plain, valley or hill.
   `battles/caudine.txt` is the example. The heavy things in them (posts, tents, towers) come from `web/stage/things.js`, the breaking wall from `web/stage/ruin.js`.
   From one picture to the next the camera flies (`fly: .7`, seconds, when both show the same place) or turns its head (`whip: [.28, 0]`, sideways and up, when they do not), so the film never stops or jumps.
