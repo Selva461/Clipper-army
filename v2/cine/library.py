@@ -13,8 +13,8 @@ import voice
 
 BATTLES = Path(__file__).resolve().parent / "battles"
 STAGES = Path(__file__).resolve().parent / "web" / "stage"
-SOUNDS = ("fight", "feet", "hooves", "hammer", "crack", "horn", "whoosh", "knock", "horde", "rocks", "crunch", "blow")          # what a planned scene can ask for, by sentence
-MOMENTS = ("crunch", "blow")          # over at once, so they may say when: `blow 2.9` is heard when nine tenths of the third sentence are spoken
+SOUNDS = ("fight", "feet", "hooves", "hammer", "crack", "horn", "whoosh", "knock", "horde", "rocks", "crunch", "blow", "laugh")          # what a planned scene can ask for, by sentence
+MOMENTS = ("crunch", "blow", "laugh")          # over at once, so they may say when: `blow 2.9` is heard when nine tenths of the third sentence are spoken
 CREAM, GOLD, IRON = "#f0e2ba", "#ffd05a", "#d8dde2"
 TEAM = {"red": "#e02b24", "blue": "#2f6fe8", "green": "#1c9a52", "purple": "#9a35d6", "orange": "#e8791c", "teal": "#159a9a"}
 SIDE_COLOR = {"red": "rome", "blue": "carthage", "purple": "macedon", "green": "persia", "orange": "gold", "teal": "persia"}       # colour words a map line may use
@@ -65,7 +65,7 @@ MOODS = ("dawn", "day", "haze", "dusk", "storm", "mist", "night", "thunder")
 # The eight scenes any battle can use (web/stage/scenes.js): from where they can be seen, and what is heard unless the file says otherwise.
 SCENES = {"march": {"low": ("feet", .8), "side": ("feet", .8), "above": ("feet", .5), "blocked": ("feet", .6), "yoke": ("horde", .4), "guide": ("hush", 1.0)}, "clash": {"run": ("horde", .8), "close": ("fight", 1.0), "above": ("fight", .7)}, "flank": {"above": ("hooves", .8), "low": ("hooves", 1.0)},
           "siege": {"build": ("hammer", 1.0), "wall": ("fight", .8), "breaks": ("crack", 1.0)}, "ambush": {"quiet": ("feet", .4), "rush": ("horde", 1.0)}, "flight": {"faces": ("feet", 1.0), "above": ("feet", .6)},
-          "camp": {"fires": ("hammer", .25), "above": ("hammer", .25)}, "speech": {"leader": ("hush", 1.0), "men": ("horde", .5), "spy": ("horde", .5)}}
+          "camp": {"fires": ("hammer", .25), "above": ("hammer", .25)}, "speech": {"leader": ("hush", 1.0), "laugh": ("laugh", 1.0), "men": ("horde", .5), "spy": ("horde", .5)}}
 LANDS = ("plain", "valley", "hill")
 
 

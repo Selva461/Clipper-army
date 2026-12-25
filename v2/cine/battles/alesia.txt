@@ -151,5 +151,5 @@ So you build a wall around it. All the way around. Now no food gets in. But the 
 But then a giant army comes to save the town. So you build another wall, behind your back.
 [board trapped | fight 0-2; horde 0-1 .6; whoosh 0-1 .6; crack 2; blow 2.98]
 But now you are locked in, too. And they attack from both sides. The wall is breaking.
-[board riders | hooves 0-1; whoosh 1 .6; fight 1; horde 1 .7; feet 2; blow 1.8 .7; blow 1.92 .8; horn 4 .8]
+[board riders | hooves 0-1; whoosh 1 .6; fight 1; horde 1 .7; feet 2; blow 1.74 .7; blow 1.87 .8; horn 4 .8]
 So you send your riders out, the long way around. Now the enemy has an army in front, and an army behind. They run. You wanted one little town. Now you have almost all of Gaul.

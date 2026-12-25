@@ -15,6 +15,7 @@ import voice
 
 SR, LEAD = 48000, 0.15
 METRES = 0.22                       # one diagram pixel, as in web/battle.js
+UNDER = -8         # the noise, however loud, stays this far under a word
 MUSIC_DB, SFX_DB, HIT_DB = -20, -19, 4         # under the voice (runbook: music 18 to 24 dB under); HIT_DB: the top of a blow, 8 dB under the tops of the voice
 MOUNTED = ("horse", "elephant", "chariot")
 CHORDS = [(38, 45, 50, 53), (34, 41, 50, 53), (31, 43, 50, 58), (33, 45, 52, 57),          # Dm  Bb  Gm  Am
@@ -192,6 +193,17 @@ def shout(rng, dur=0.7, men=14):
     return vowel / (np.abs(vowel).max() + 1e-9)
 
 
+def laugh(rng):
+    """Hundreds of men laughing: ha, ha, ha, ha, each a little lower and softer, and nobody quite together."""
+    out = np.zeros(int(2.2 * SR), np.float32)
+    for late, g in ((0, 1.0), (0.11, 0.7), (0.27, 0.5)):
+        for k in range(6):
+            x = shout(rng, 0.13, 9) * g * 0.86 ** k
+            i = int((late + k * 0.215 + rng.uniform(0, 0.03)) * SR)
+            out[i:i + len(x)] += x[: len(out) - i]
+    return out / np.abs(out).max()
+
+
 def knock(rng):
     """A mallet on a wooden post."""
     n = int(0.3 * SR)
@@ -313,8 +325,10 @@ def planned_sound(bus, hits, start, scene, rng):
                 put(hits, horn(note, min(2.6, b - a)), start + a + late, 0.38 * k, 0.2)
         elif what == "whoosh":
             put(hits, whoosh(min(1.6, b - a), rng), start + a, 0.5 * k)
+        elif what == "laugh":
+            put(hits, laugh(rng), start + a, 2.0 * k)
         elif what == "crunch":
-            put(hits, crunch(rng), start + a, 0.9 * k)
+            put(hits, crunch(rng), start + a, 2.2 * k)
         elif what == "blow":                                         # one blow close by: iron on a shield, and the ground under it
             put(hits, clash(rng), start + a, 1.1 * k)
             put(hits, drum(52, 0.35, 0.5), start + a, 0.8 * k)
@@ -476,6 +490,22 @@ def duck(spoken, n, amount=5.0):
     return np.interp(np.arange(n), np.arange(len(lift)) * step, 10 ** (lift * amount / 20)).astype(np.float32)
 
 
+def below(noise, speech, spoken):
+    """Holds the noise down for as long as it would cover a word: it stays `UNDER` the loudest sound of the last and the next syllable. Where nobody speaks it is as loud as it likes."""
+    step = SR // 100
+    m = noise.shape[1] // step
+    power = lambda x: np.sqrt(np.mean(x[: m * step].reshape(m, step) ** 2, 1) + 1e-12)  # noqa: E731
+    widest = lambda x, w: np.lib.stride_tricks.sliding_window_view(np.pad(x, w, "edge"), 2 * w + 1)  # noqa: E731
+    words = widest(power(speech), 14).max(1)
+    held = np.minimum(1, words * db(UNDER) / np.maximum(power(noise[0]), power(noise[1])))
+    says = np.zeros(m, bool)
+    for b, e, _ in spoken:
+        says[max(0, int(b * 100)):int(e * 100) + 1] = True
+    k = np.hanning(9)
+    gain = np.convolve(np.pad(widest(np.where(says, held, 1), 3).min(1), 4, "edge"), k / k.sum(), "valid")
+    return noise * np.interp(np.arange(noise.shape[1]), np.arange(m) * step + step / 2, gain).astype(np.float32)
+
+
 def hushed(scenes, starts, n):
     """Where a planned scene asks for a `hush`, music and noise fall away, so that one small thing is alone in the world."""
     gain = np.ones(n, np.float32)
@@ -518,7 +548,7 @@ def build(scenes, texts, out, battle):
     fx, hits, music = room(fx, 1.1, 0.22), room(hits, 1.1, 0.22), score(scenes, starts, total, acts)
     level, gain, quiet = rms(speech), duck(spoken, n), hushed(scenes, starts, n)
     mix = np.stack([speech, speech])
-    mix += (music / rms(music) * level * db(MUSIC_DB) + fx / rms(fx) * level * db(SFX_DB)) * gain * quiet + hits * level * db(HIT_DB) * np.sqrt(gain)     # single blows are loud already, so a pause lifts them half as much
+    mix += below((music / rms(music) * level * db(MUSIC_DB) + fx / rms(fx) * level * db(SFX_DB)) * gain * quiet + hits * level * db(HIT_DB) * np.sqrt(gain), speech, spoken)     # single blows are loud already, so a pause lifts them half as much
     out = Path(out)
     raw = out.with_suffix(".raw.wav")
     sf.write(raw, (mix[:, : int(total * SR)] / max(1.0, float(np.abs(mix).max()))).T, SR, subtype="PCM_24")

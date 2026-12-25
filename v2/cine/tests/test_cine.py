@@ -703,3 +703,13 @@ def test_the_breaking_wall_keeps_to_what_heavy_things_can_do():
     assert np.linalg.norm(np.diff(at, axis=0), axis=2).max() < .6, "a piece jumps: faster than 18 m a second"
     assert np.linalg.norm(at[-1] - at[-6], axis=1).max() < .25, "it still slides about at the end"
     assert hits == sorted(hits) and all(0 < t < start + len(raw) / 30 + .1 and 0 < hard <= 1 for t, _, _, hard in hits)
+
+
+def test_a_loud_blow_never_covers_a_word():
+    n = sound.SR * 2
+    t = np.arange(n) / sound.SR
+    speech, noise = (0.1 * np.sin(2 * np.pi * 300 * t)).astype(np.float32) * (t < 1), np.stack([0.5 * np.sin(2 * np.pi * 90 * t)] * 2).astype(np.float32)
+    out = sound.below(noise, speech, [(0.0, 1.0, "A word.")])
+    said, silent = slice(sound.SR // 4, sound.SR * 3 // 4), slice(sound.SR * 5 // 4, n - 2000)
+    assert abs(20 * np.log10(sound.rms(out[0, said]) / sound.rms(speech[said])) - sound.UNDER) < 0.5
+    assert np.allclose(out[:, silent], noise[:, silent])
