@@ -25,7 +25,7 @@ function build(S) {
   const flag = color => S.kit([[cyl(.05, .07, 6.4, 6, 3.2), '#5b3a1d'], [box(1.5, 2.1, .06, .8, 5.1, 0), color, { vary: .2 }], [box(1.1, .22, .1, .8, 5.1, 0), '#f0e2ba']], 160); S.flagA = flag(S.team[0].color); S.flagB = flag(S.team[1].color);
   S.logs = S.kit([[cyl(.09, .1, 1.3, 7).rotateZ(PI / 2), '#4a2f18'], [cyl(.09, .1, 1.3, 7).rotateX(PI / 2).translate(0, .14, 0), '#5b3a1d']], 30);
   S.fire = S.kit(flame(), 30); for (const m of S.fire.meshes) { m.material.emissive.set(m.material.color); m.material.emissiveIntensity = 1; m.castShadow = false; }
-  S.trunks = S.kit([[cyl(.26, .4, 7.5, 8).rotateZ(PI / 2), '#6b4a2c', { vary: .3 }], ...[[-2.2, .5], [-.6, -.7], [1.1, .6], [2.6, -.5]].map(([x, a]) => [cyl(.05, .12, 1.7, 5, .85).rotateX(a).rotateZ(.5).translate(x, .1, 0), '#5b3a1d']), [new THREE.IcosahedronGeometry(.62, 1).scale(1.5, .8, 1).translate(-3.9, .15, 0), '#5f7340', { vary: .3 }]], 60);
+  S.trunks = S.kit([[cyl(.26, .4, 7.5, 8).rotateZ(PI / 2), '#6b4a2c', { vary: .3 }], ...[[-2.2, .5], [-.6, -.7], [1.1, .6], [2.6, -.5]].map(([x, a]) => [cyl(.05, .12, 1.7, 5, .85).rotateX(a).rotateZ(.5).translate(x, .1, 0), '#5b3a1d']), [new THREE.IcosahedronGeometry(.62, 1).scale(1.5, .8, 1).translate(-3.9, .15, 0), '#5f7340', { vary: .3 }]], 100);
   S.stones = S.kit([[new THREE.IcosahedronGeometry(.8, 0).scale(1.2, .85, 1), '#9a958a', { vary: .3 }]], 60);
   S.gate = S.kit([[cyl(.05, .06, 2, 6, 1).translate(-.85, 0, 0), '#6b4726'], [cyl(.05, .06, 2, 6, 1).translate(.85, 0, 0), '#6b4726'], [cyl(.05, .05, 2.3, 6).rotateZ(PI / 2).translate(0, 1.55, 0), '#8a5f33']], 2);
   const wool = new THREE.IcosahedronGeometry(.42, 1).scale(.85, .82, 1.2).translate(0, .72, 0), hoof = [[.17, .3], [-.17, .3], [.17, -.3], [-.17, -.3]].map(([x, z]) => [cyl(.045, .045, .45, 5, .22).translate(x, 0, z), '#2b2320']);
@@ -51,7 +51,7 @@ export function ranks(S, T, { cols, rows, dx = 1.35, dz = 1.75, horse, seed = 0,
 }
 // the men of `a` and `b` who fight each other in front of the lines, two by two
 // a heap of trees and great stones right across the road at z; side: where the stones lie
-const barrier = (S, z0, side) => { const W = land(S) === 'valley' ? 24 : 15; for (let i = 0; i < 26; i++) { const x = (hash(i, 51) - .5) * 2 * W, y = .35 + .75 * Math.floor(i / 10), z = z0 + 1.5 * hash(i, 52) + .3 * (i % 3), Z = z0 + 1.2 * side + 1.2 * hash(i, 57); S.trunks.place(x, S.height(x, z) + y, z, (hash(i, 53) - .5) * .7, .85 + .3 * hash(i, 54), 6 * hash(i, 55), (hash(i, 56) - .5) * .22); if (i < 22) S.stones.place(x * .93 + 1, S.height(x, Z) + .35, Z, 6 * hash(i, 58), .6 + .9 * hash(i, 59)); } };
+const barrier = (S, z0, side) => { const W = land(S) === 'valley' ? 24 : 15; for (let i = 0; i < 44; i++) { const x = (hash(i, 51) - .5) * 2 * W, y = .35 + .6 * Math.floor(i / 9), z = z0 + 1.5 * hash(i, 52) + .3 * (i % 3), Z = z0 + 1.2 * side + 1.2 * hash(i, 57); S.trunks.place(x, S.height(x, z) + y, z, (hash(i, 53) - .5) * .7, .85 + .3 * hash(i, 54), 6 * hash(i, 55), (hash(i, 56) - .5) * .22); if (i < 22) S.stones.place(x * .93 + 1, S.height(x, Z) + .35, Z, 6 * hash(i, 58), .6 + .9 * hash(i, 59)); } };
 const poles = (S, k) => S.job.looks[S.job.units[k]].weapon === 'spear', reachOf = (S, p, q) => { const [P, Q] = [poles(S, p), poles(S, q)]; return { gap: P && Q ? 2.1 : P || Q ? 1.85 : 1.6, pole: P && Q ? 1 : 0 }; };
 export function duels(S, a, b, t, { front = 0, wide = 13, seed = 7, free = () => false } = {}) {
   const A = a.foot, B = b.foot; for (let i = 0; i < Math.floor(wide / 1.15) + 1; i++) { const x = -wide + 2.3 * i + (hash(i, seed) - .5) * .7, r = hash(i, seed, 1), turn = hash(i, seed, 2) < .5, m = turn ? [B, A] : [A, B], [p, q] = m.map((list, n) => list[Math.floor(hash(i, seed, 3 + n) * list.length)]), z = front + (hash(i, seed, 5) - .5) * 1.3; if (free(x, z)) continue;
@@ -83,6 +83,7 @@ export const act = {
     for (const k of b.foot) S.crowds[k].cheer.value = .7; ranks(S, b, { cols: 26, rows: 2, dx: 1.7, dz: 1.6, seed: 91, flags: 24 }, m => ({ x: m.x, z: -91 - m.d, h: (m.h(1) - .5) * .4 }));
     for (const s of [-1, 1]) ranks(S, b, { cols: 46, rows: 3, dx: 1.7, dz: 2, seed: 93 + s, flags: 34 }, m => ({ x: s * (W + 3 + m.d), z: m.x - 34, h: -s * PI / 2 + (m.h(1) - .5) * .4 }));
   },
+  slopes(S, a, b, t) { act.shut(S, a, b, t); },
   home(S, a, b, t) { act.yoke(S, a, b, t, { walked: 34 }); },      // the gate is behind them, and the way home is long
   // `a` has lost: without weapons they bow and walk under a low gate of spears, and `b` stands on both sides and laughs
   yoke(S, a, b, t, { walked = 0 } = {}) {
@@ -190,7 +191,7 @@ const flock = (S, at, t) => at.forEach(([x, z], i) => { const hop = Math.max(0, 
 // a straight wall of posts along x at z = Z, with its broken middle if `breaks` says so
 export function wall(S, W, rise, breaks, Z = 0, towers = true) {
   if (breaks !== undefined) S.fall.play(breaks, x => ({ x, z: Z, turn: 0 }), S.height, S); const gone = x => breaks !== undefined && Math.abs(x) < WIDE;
-  for (let i = 0, n = Math.floor(W * 4); i < n; i++) { const x = (i + .5) * .5 - W, k = rise(x); if (k <= 0 || gone(x)) continue; S.posts.place(x, S.height(x, Z) + .75 - 4.6 * (1 - back(k)), Z, (hash(i, 6) - .5) * .2, .94 + .1 * hash(i, 8), 0, (hash(i, 3) - .5) * .06, .93 + .16 * hash(i, 2)); }
+  for (let i = 0, n = Math.floor(W * 4); i < n; i++) { const x = (i + .5) * .5 - W, k = rise(x); if (k <= 0 || gone(x)) continue; S.posts.place(x, S.height(x, Z) + .75, Z, (hash(i, 6) - .5) * .2, .94 + .1 * hash(i, 8), 1.8 * (1 - back(k)), (hash(i, 3) - .5) * .06, .93 + .16 * hash(i, 2)); }
   for (let i = 0, n = Math.floor(W); i < n; i++) { const x = i * 2 + 1 - W, k = rise(x); if (k < 1 || gone(x)) continue; S.rails.place(x, S.height(x, Z) + .75, Z, 0); }
   for (let i = 0, n = Math.floor(W / 2); i < n; i++) { const x = i * 4 + 2 - W, k = rise(x); if (k > 0) S.banks.place(x, S.height(x, Z) - 1.4 * (1 - smooth(k)), Z, 0, 1); }
   for (let x = -W + 6; x < W && towers; x += 24) if (rise(x) >= 1 && (breaks === undefined || Math.abs(x) > WIDE + 3)) S.towers.place(x, S.height(x, Z), Z, 0, 1);
@@ -203,9 +204,10 @@ const VIEWS = {
   march: { low: (S, k, t, m, e, u) => { const z = 6 + 1.55 * u, x = road(S)(z) - road(S)(6); return { from: on(S, x + m * lerp(2.6, 1.7, k), z + lerp(8.4, 6.2, k), lerp(1.0, 1.5, k)), to: [x - m * .3, lerp(1.7, 1.6, k), z - 3], fov: 44, focus: 8 }; },
     elephants: (S, k, t, m) => ({ from: on(S, m * lerp(9.5, 7.5, k), lerp(13, 11, k), lerp(1.7, 2.1, k)), to: [0, 2.4, lerp(-3, -1, k)], fov: 52, focus: 13 }),
     side: (S, k, t, m) => ({ from: on(S, m * 9.5, lerp(-9, 1, k), 1.8), to: [0, 1.5, lerp(-7, 3.5, k)], fov: 44 }),
-    blocked: (S, k, t, m) => ({ from: on(S, m * lerp(2.6, 1.4, k), lerp(10.6, 9.4, k), lerp(4.1, 3.6, k)), to: [0, 1.1, -1], fov: 48, focus: 9 }),
+    blocked: (S, k, t, m) => ({ from: on(S, m * lerp(2.6, 1.4, k), lerp(10.6, 9.4, k), lerp(5.1, 4.6, k)), to: [0, 1.3, -1], fov: 48, focus: 9 }),
     guide: (S, k, t, m) => ({ from: on(S, lerp(.9, .4, k), lerp(7.0, 6.0, k), lerp(1.9, 1.75, k)), to: [.2, 1.35, 0], fov: 46, focus: 6.4 }),
     shut: (S, k, t, m) => ({ from: on(S, m * lerp(9, 7, k), lerp(-100, -98, k), lerp(5, 10, glide(k))), to: [0, lerp(1, 0, k), lerp(-84, -68, glide(k))], fov: 54, focus: 20 }),
+    slopes: (S, k, t, m) => ({ from: on(S, -m * lerp(4.5, 2.5, k), lerp(-27, -29, k), lerp(2.7, 3.1, k)), to: on(S, m * (half(S) + 4), -36, 1.4), fov: 46, focus: 24 }),
     home: (S, k, t, m) => ({ from: [m * lerp(7, 10, k), lerp(3, 8.5, glide(k)), lerp(46, 52, k)], to: [0, .8, lerp(34, 18, glide(k))], fov: 46, focus: 14 }),
     yoke: (S, k, t, m) => ({ from: on(S, -lerp(2.3, 1.7, k), lerp(8, 6.6, k), lerp(1.5, 1.75, k)), to: [.1, 1.15, -1], fov: 44, focus: 8 }),
     above: (S, k, t, m) => ({ from: [m * lerp(30, 24, k), lerp(32, 21, glide(k)), lerp(28, 14, k)], to: [land(S) === 'valley' ? -2 : -5, 0, lerp(-24, -16, k)], fov: 42 }) },
@@ -238,7 +240,7 @@ const VIEWS = {
 export const mounted = (S, a) => !!a.hero[0] && !!S.job.looks[S.job.units[a.hero[0]]].mount;
 export const hitAt = (t, at) => t < at ? 0 : Math.exp(-(t - at) * 6);
 Object.assign(VIEWS, PLACE_VIEWS);
-const ALONE = { build: 1, close: 1, blocked: 1, shut: 1, yoke: 1, home: 1, guide: 1, spy: 1, deep: 1, thin: 1, hammer: 1, falls: 1, pair: 1, elephants: 1 }, alone = s => ALONE[s.view] || PLACE_ALONE.has(`${s.kind}.${s.view}`);      // views with a story of their own
+const ALONE = { build: 1, close: 1, blocked: 1, shut: 1, slopes: 1, yoke: 1, home: 1, guide: 1, spy: 1, deep: 1, thin: 1, hammer: 1, falls: 1, pair: 1, elephants: 1 }, alone = s => ALONE[s.view] || PLACE_ALONE.has(`${s.kind}.${s.view}`);      // views with a story of their own
 const PLACE = { ...PLACE_MOMENT, march: { blocked: .3 }, clash: { run: .5, close: .6, hammer: .42, falls: .35 }, flank: { low: .45 }, siege: { breaks: .32 }, ambush: { rush: .16 } };      // the great moment: in which view, and how far through it
 const MOOD = { ...PLACE_MOOD, camp: 'dusk', speech: 'dawn', ambush: 'haze', siege: 'haze' };
 const extra = {
@@ -261,7 +263,7 @@ export function compose(spec, S) { // a main character's name instead of `them`:
       show(k, t, S, c) { const { t0, e } = clock(S, c.seg), u = c.t - t0, [a, b] = sidesOf(S, s); S.now = c.t; (act[`${s.kind}.${s.view}`] ?? act[s.view in act && ALONE[s.view] ? s.view : s.kind])(S, a, b, u, extra[s.kind]?.(e, s.view, k, u, c.len, S, a) ?? {}); if (s.kind === 'siege' && s.view === 'build') builders(S, a, u, m); } };
   });
 }
-export const reach = (x, u) => u * 4.5 - 4 - x, built = (x, u) => clamp(reach(x, u) / 3);      // the posts come out of the ground one after another
+export const reach = (x, u) => u * 4.5 - 4 - x, built = (x, u) => clamp(reach(x, u) / 3);      // the posts are pulled upright from behind the bank, one after another
 function builders(S, a, u, m = 1) { // they drive the posts in one after another; who is not on yet comes with the next one. The main character, if he is on foot, does the same work in the middle of the picture; if he rides, he shows them where
   const me = a.hero[0], digs = me && S.crowds[`digger ${a.n}`], mine = .4 * m, work = (name, x, r, o = {}) => { const z = -1.15, near = reach(x, u), k = clamp((near + 2.6) / 2.6), z0 = z - 3.2 * (1 - k); S.man(name, { x, z: z0, h: 0, r, speed: k > 0 && k < 1 ? 2.4 : 0, dist: 3.2 * k, fight: near > 1.1 ? 2 : 0, ...o }); if (near <= 1.1) return; const b = beat(r, S.w.shared.uTime.value), q = (b % 1 - .5) / .3; if (q > 0 && q < 1) S.puff(x, .3 + .3 * q, -.4, .3 + .7 * q, .35 * (1 - q), q, r); };
   for (let i = 0; i < 16; i++) { const x = -13 + i * 1.75 + .4 * hash(i, 1); if (!digs || Math.abs(x - mine) > 1.5) work(`worker ${a.n}`, x, hash(i, 2)); }

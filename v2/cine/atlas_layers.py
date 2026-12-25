@@ -110,7 +110,9 @@ def said_at(name, cues):
 def items(layers, cues, dur, places):
     """Layer tuples -> timed items for the 3D map. Named things appear as they are spoken, others in reading order."""
     out, slot = [], 0
+    named = {x[1]: re.split(r"[,(]", x[2])[0].strip() for x in layers if x[0] == "mark"}                  # what the plate on a place says
     at = lambda p: list(places[p] if isinstance(p, str) else p)  # noqa: E731
+    starts = [x[1][0] for x in layers if x[0] == "route"]
     for item in expand(layers):
         kind, t0 = item[0], min(0.45 * dur, 0.4 + slot * 1.3)
         color = lambda i: item[i] if len(item) > i else "ink"  # noqa: E731
@@ -121,10 +123,13 @@ def items(layers, cues, dur, places):
         if kind in ("mark", "swords"):
             spoken = said_at(re.split(r"[,(]", item[2])[0].strip(), cues)
         elif kind == "route":
-            named = [p for p in item[1] if isinstance(p, str)]
-            spoken = next((s for s in (said_at(p, cues) for p in named[:1]) if s is not None), None)
+            stops = [p for p in item[1] if isinstance(p, str)]
+            told = [said_at(p, cues) for p in stops[:1]] + [said_at(named[p], cues) for p in stops[1:-1] if p in named]      # a road with a name on it comes when that name is spoken
+            spoken = next((s for s in told if s is not None), None)
         if spoken is not None:
             t0 = max(0.3, min(spoken - 0.25, dur * 0.72))
+        elif kind == "mark" and item[1] in starts:                             # who sets out is there before he goes
+            t0 = 0.3
         if kind == "mark":
             out.append(dict(k="mark", at=at(item[1]), label=item[2], color=COLORS[color(3)], t0=t0))
         elif kind == "swords":
@@ -133,7 +138,7 @@ def items(layers, cues, dur, places):
             out.append(dict(k="pulse", at=at(item[1]), t0=0.3))
         elif kind == "route":
             t0 = min(t0, dur * 0.45)
-            out.append(dict(k="route", pts=[at(p) for p in item[1]], color=COLORS[item[2]], token=TOKENS[item[2]], t0=t0, t1=min(dur - 1.0, t0 + max(min(4.0, dur * 0.42), dur * 0.5) if dur < 8 else max(4.0, dur * 0.5))))
+            out.append(dict(k="route", pts=[at(p) for p in item[1]], color=COLORS[item[2]], token=TOKENS[item[2]], plan="plan" in item[3:], t0=t0, t1=min(dur - 1.0, t0 + max(min(4.0, dur * 0.42), dur * 0.5) if dur < 8 else max(4.0, dur * 0.5))))
         elif kind == "box":
             out.append(dict(k="box", lines=list(item[1]), t0=max(t0, 1.6)))
         elif kind == "title":
