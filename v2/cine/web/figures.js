@@ -497,7 +497,7 @@ void animate(inout vec3 p, inout vec3 n){
   bool man = aBone<8.5||armL||armR||is(22.)||head;
   if(man){
     vec3 a=p, b=n;
-    float low = iVar.w, el=1.13+uSh-1.4, ez=uZ0+.045;                       // low: spear levelled
+    float low = max(iVar.w,0.), el=1.13+uSh-1.4, ez=uZ0+.045;                       // low: spear levelled
     float idle = (1.-w)*(1.-ft)*pow(max(0.,sin(uTime*.55+r*47.)),10.);       // now and then somebody moves his shoulders and settles again
     float sw = -cos(late)*w*(1.-low)*swing;     // minus: forward, together with the left leg, and a little behind it
     if(armR){
@@ -525,6 +525,7 @@ void animate(inout vec3 p, inout vec3 n){
     if(head){ rx(p,n,uNeck,uZ0, .2*uPose.w - (foot ? 0. : .3*hurt) - (foot ? 0. : .1*run*w) + .1*(lean-.4)*w); ry(p,n,0.,uZ0, (.28*sin(uTime*.6+r*30.)*(1.-w) + .12*ft*sin(tt) + .5*idle*sin(r*99.) + (foot ? 1.05*flee*pow(max(0.,sin(uTime*1.7+r*61.)),3.)*(fract(r*83.)<.5?-1.:1.) : 0.)) ); }     // the eyes stay where he looks; who flees looks over his shoulder
     if(is(8.)){ float d=clamp((uSh+.06-p.y)/1.05,0.,1.); p.z -= d*(.12+.34*w+.35*run) + d*.07*sin(uTime*5.+d*5.+r*20.) + d*d*.12*w*sin(ph*2.+d*3.); p.x += d*.04*sin(uTime*3.3+r*9.) - d*.1*sin(ph)*w*(uKind<.5?1.:0.); if(uKind>.5){ p.z -= d*.42; p.y += d*d*.34; } }     // a rider's cloak lies over the back of the horse
     if(is(22.)){ float d=clamp((3.45-p.y)/1.15,0.,1.); p.z -= d*(.18+.3*w)+d*.13*sin(uTime*4.2+d*4.+p.x*3.+r*9.); n.z += .5*cos(uTime*4.2+d*4.+p.x*3.); }
+    if(foot && iVar.w<0.) rx(p,n,.95,uZ0, -iVar.w*(armL||armR||head ? 1. : smoothstep(.82,1.15,p.y)));     // low below 0: he bows, that many radians
     if(foot && !armL && !armR){
       if(is(2.)||is(3.)) p.xz=mix(p.xz, vec2(p.x>0.?.08:-.08,0.), .45*smoothstep(.66,.84,p.y));     // the hip stays under the cloth
       vec3 a=p, b=n; follow(p,n, head ? J_head : is(2.) ? J_thigh_l : is(3.) ? J_thigh_r : is(4.) ? (p.y<.14 ? J_foot_l : J_shin_l) : is(5.) ? (p.y<.14 ? J_foot_r : J_shin_r) : J_chest);

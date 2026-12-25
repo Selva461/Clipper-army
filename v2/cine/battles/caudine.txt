@@ -20,6 +20,7 @@ tent: 860 990 in digging
 tent: 1160 960 in digging
 fire: 900-1020 930 in digging
 
+set: ra rb rc | sa sb sc | valley
 north: The Samnites | orange
 south: The Romans | red
 place: Caudium, 14.60, 41.13
@@ -45,17 +46,15 @@ phase yoke dawn: sa+sb+sc forward 60; ra+rb+rc back 60
 A whole Roman army is stuck in a valley. And there is an enemy on every hill.
 
 ## Short: shepherd | He trusted a shepherd | How a Few Fake Shepherds Trapped a Whole Roman Army
-[battle stuck]
+[scene ambush.rush | horde 0 .9; feet 0 .6; whoosh 1 .5; hush 1]
 How did a whole army get stuck in here? They believed a shepherd.
-[hero the_unlucky_soldier walk]
-{THE UNLUCKY SOLDIER} We made up this unlucky soldier, but his army was real. A shepherd tells him, your friends are in trouble. Hurry!
-[battle walk]
-{TAKE THE SHORT ROAD} One road is long and safe. One is short, between the mountains. Guess which one Rome takes.
-[battle blocked]
-{*THE ROAD IS CLOSED} But the road is closed, with a wall of trees. So they turn around.
-[battle back]
-{^LOOK UP} But now the way back is closed, too. And on the hills stand the Samnites. The shepherd was one of them.
-[battle digging]
-{HE BUILDS A CAMP} So the unlucky soldier builds a camp. That is like locking your door, when the thief is already inside.
-[battle yoke]
-{THE WHOLE ARMY GIVES UP} In the end, they all give up. They must bend down, and walk under a low gate, while the Samnites laugh. It was a short road, and a very long walk.
+[scene march.low, march.side 1, march.above 3, march.low 4 | feet 0-3 .8]
+{THE UNLUCKY SOLDIER} We made up this unlucky soldier, but his army was real. A shepherd tells him, your friends are in trouble. Hurry! The long road is safe. The short road runs between the mountains.
+[scene march.side, march.blocked | feet 0-2 .6; knock 1; hush 1]
+{THE ROAD IS CLOSED} Rome takes the short road. But the road is closed, with a wall of trees. So they turn around.
+[scene ambush.quiet, ambush.rush 1.4, speech.leader them 2 | feet 0 .4; horde 1; hush 2]
+{LOOK UP} But the way back is closed, too. And on the hills stand the Samnites. The shepherd was one of them.
+[scene siege.build, camp.fires, camp.above 2 | hammer 0 .8; hammer 1-2 .2]
+{HE BUILDS A CAMP} So the unlucky soldier builds a wall. And behind it, a camp. That is like locking your door, when the thief is already inside.
+[scene speech.men them, march.yoke, speech.leader them 1.75, march.yoke 2 | horde 0 .5; hush 1; horde 1 .35; feet 1-2 .5]
+{THE WHOLE ARMY GIVES UP} In the end, they all give up. They must bend, and walk under a low gate, while the Samnites laugh. It was a short road, and a very long walk.

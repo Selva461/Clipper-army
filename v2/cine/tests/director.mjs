@@ -15,7 +15,7 @@ const out = jobs.map(job => {
   return job.scenes.map(seg => {
     if (seg.kind === 'map' || seg.kind === 'chapter') return null;
     if (seg.kind === 'board') {
-      const S = Object.assign(Object.create(Stage.prototype), { plan: plans[seg.stage], land: () => 0 }); S.height = S.plan.height(S);
+      const S = Object.assign(Object.create(Stage.prototype), { plan: plans[seg.stage], job: job.battle, land: () => 0 }); S.height = S.plan.height(S);
       const at = t => { const { from, to, focus } = S.camera(seg, t)[1], d = to.map((v, j) => v - from[j]), D = Math.hypot(...d); return { from, focus, look: d.map(v => v / D) }; };     // degrees the picture moves in one frame, by turning and by travelling
       const speed = t => { const a = at(t), b = at(t + 1 / 60); return (Math.hypot(...a.look.map((v, j) => v - b.look[j])) + Math.hypot(...a.from.map((v, j) => v - b.from[j])) / Math.max(4, a.focus)) * 2 * 180 / Math.PI; };
       return S.shotsOf(seg).map(({ t0, t1, fly, whip }, i) => ({ t0, t1, type: 'planned', key: `${seg.board} ${i}`, joined: !!(fly || whip), first: speed(t0 + .001), last: speed(t1 - 1 / 60 - .001), slowest: Math.min(...Array.from({ length: 20 }, (_, n) => speed(t0 + (t1 - t0 - .02) * (n + .5) / 20))) }));
