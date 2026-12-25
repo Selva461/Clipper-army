@@ -52,7 +52,7 @@ export function ranks(S, T, { cols, rows, dx = 1.35, dz = 1.75, horse, seed = 0,
 // the men of `a` and `b` who fight each other in front of the lines, two by two
 // a heap of trees and great stones right across the road at z; side: where the stones lie
 const barrier = (S, z0, side) => { const W = land(S) === 'valley' ? 24 : 15; for (let i = 0; i < 26; i++) { const x = (hash(i, 51) - .5) * 2 * W, y = .35 + .75 * Math.floor(i / 10), z = z0 + 1.5 * hash(i, 52) + .3 * (i % 3), Z = z0 + 1.2 * side + 1.2 * hash(i, 57); S.trunks.place(x, S.height(x, z) + y, z, (hash(i, 53) - .5) * .7, .85 + .3 * hash(i, 54), 6 * hash(i, 55), (hash(i, 56) - .5) * .22); if (i < 22) S.stones.place(x * .93 + 1, S.height(x, Z) + .35, Z, 6 * hash(i, 58), .6 + .9 * hash(i, 59)); } };
-const poles = (S, k) => S.job.looks[S.job.units[k]].weapon === 'spear', reachOf = (S, p, q) => { const [P, Q] = [poles(S, p), poles(S, q)]; return { gap: P && Q ? 1.9 : P || Q ? 1.6 : 1.3, pole: P && Q ? 1 : 0 }; };
+const poles = (S, k) => S.job.looks[S.job.units[k]].weapon === 'spear', reachOf = (S, p, q) => { const [P, Q] = [poles(S, p), poles(S, q)]; return { gap: P && Q ? 2.1 : P || Q ? 1.85 : 1.6, pole: P && Q ? 1 : 0 }; };
 export function duels(S, a, b, t, { front = 0, wide = 13, seed = 7, free = () => false } = {}) {
   const A = a.foot, B = b.foot; for (let i = 0; i < Math.floor(wide / 1.15) + 1; i++) { const x = -wide + 2.3 * i + (hash(i, seed) - .5) * .7, r = hash(i, seed, 1), turn = hash(i, seed, 2) < .5, m = turn ? [B, A] : [A, B], [p, q] = m.map((list, n) => list[Math.floor(hash(i, seed, 3 + n) * list.length)]), z = front + (hash(i, seed, 5) - .5) * 1.3; if (free(x, z)) continue;
     duel(S, p, q, { x, z, h: (turn ? PI : 0) + (hash(i, seed, 6) - .5) * 1.5, t, r, rb: hash(i, seed, 8), ...reachOf(S, p, q), end: hash(i, seed, 9) < .55 ? .5 + 5 * hash(i, seed, 10) : 1e6 }); }
@@ -210,7 +210,7 @@ const VIEWS = {
     yoke: (S, k, t, m) => ({ from: on(S, -lerp(2.3, 1.7, k), lerp(8, 6.6, k), lerp(1.5, 1.75, k)), to: [.1, 1.15, -1], fov: 44, focus: 8 }),
     above: (S, k, t, m) => ({ from: [m * lerp(30, 24, k), lerp(32, 21, glide(k)), lerp(28, 14, k)], to: [land(S) === 'valley' ? -2 : -5, 0, lerp(-24, -16, k)], fov: 42 }) },
   clash: { run: (S, k, t, m, e, u) => ({ from: on(S, m * lerp(13, 9.5, k), lerp(-1.6, -2.4, k), lerp(2.2, 6.4, smooth(k * 1.25))), to: [-m * lerp(7, 3, k), lerp(1.6, .6, k), lerp(0, 1, k)], fov: 58, focus: 13, shake: 1 + 9 * hitAt(u, e) }),
-    close: (S, k, t, m, e, u) => ({ from: on(S, lerp(6.5, 5.7, k), m * lerp(-1.5, .5, k), lerp(1.75, 1.5, k)), to: [0, 1.15, .1], fov: 48, focus: 5.4, shake: 1.2 + 6 * hitAt(u, e) }),
+    close: (S, k, t, m, e, u) => ({ from: on(S, lerp(7.3, 6.5, k), m * lerp(-1.5, .5, k), lerp(1.75, 1.5, k)), to: [0, 1.15, .1], fov: 48, focus: 6.2, shake: 1.2 + 6 * hitAt(u, e) }),
     above: (S, k, t, m) => ({ from: [m * lerp(26, 20, k), lerp(36, 30, glide(k)), lerp(-30, -34, k)], to: [0, 0, 1], fov: 44 }),
     deep: (S, k, t, m) => m > 0 ? { from: [lerp(30, 24, k), lerp(74, 64, glide(k)), lerp(-64, -58, k)], to: [0, 0, lerp(-20, -16, k)], fov: 52 } : { from: [lerp(-24, -20, k), lerp(74, 64, glide(k)), lerp(40, 34, k)], to: [-3, 0, lerp(-16, -19, k)], fov: 52 },
     thin: (S, k, t, m) => ({ from: [lerp(12, 15, k), lerp(5.5, 7.5, k), lerp(-15, -17, k)], to: [30, 1.2, lerp(-26, -30, k)], fov: 52, focus: 20 }),

@@ -1,7 +1,7 @@
 // Alesia, 52 BC: a town on a steep hill, a wall round it, a second wall behind the builders' backs, and a giant army outside that.
 // Angles: 0 is south, where the giant army comes from. Rings in metres from the middle of the town. (Caesar 7.69, 7.72-74, 7.87-88)
 import * as THREE from 'three';
-import { TAU, polar, back, turnTo, beat, duel, keys, glide, clamp, lerp, smooth, hash, ribbon } from './stage.js';
+import { TAU, polar, back, turnTo, beat, duel, jolt, keys, glide, clamp, lerp, smooth, hash, ribbon } from './stage.js';
 import { THINGS, HIT, WIDE, box, cyl, afraid, chips, buildThings, fallDust } from './things.js';
 
 const TOP = 21, FOOT = 45, RISE = 22, IN = 62, OUT = 88;            // the hill, the wall round the town, the wall against the giant army
@@ -158,7 +158,7 @@ const scenes = {
       camera(k, t, S, seg) { const u = t + s0(S, seg) - seg.cues[2][0], q = .4 * k + .6 * smooth((k - .15) / .6); return { from: [lerp(10.5, 8.6, q), lerp(3.0, 3.6, q), lerp(OUT - 7.6, OUT - 11.8, q)], to: [lerp(.6, .5, q), lerp(2.2, 1.5, q), OUT - 1.6], fov: 54, focus: 13, blur: .012, shake: 1.2 + 11 * impact(HIT, u) + 4 * impact(-1.1, u) + 5 * impact(-.5, u), light: 40 }; },
       show(k, t, S, c) { breach(S, c.t, c.t - S.cue(c.seg, 2), c); } },
     { say: 3, whip: [-.28, 0], mood: STORM, // in the hole itself, from the side: the wall on the right, the camp on the left, and between them two by two
-      camera(k, t, S) { return { from: [lerp(9.2, 8.2, k), lerp(1.9, 1.6, k), MELEE + lerp(-1.9, .1, k)], to: [2, 1.2, MELEE - .2], fov: 50, focus: 6.6, blur: .012, shake: 1.6 + 7 * impact(FELLED, t), light: 40 }; },
+      camera(k, t, S) { return { from: [lerp(9.0, 8.5, k), lerp(1.7, 1.45, k), MELEE + lerp(-1.5, -.9, k)], to: [2, lerp(1.3, 1.05, k), MELEE + lerp(-.15, -1.0, smooth(k * 1.1))], fov: 48, focus: 6.6, blur: .012, shake: 1.2 + 3.5 * jolt(t, .37, FELLED) + 7 * impact(FELLED, t), light: 40 }; },
       show(k, t, S, c) { melee(S, c.t, t, c.t - S.cue(c.seg, 2)); } },
   ],
   // So your riders go the long way around. | Now the enemy has an army in front, and an army behind. | They run. | You wanted one little town. | Now you have almost all of Gaul.
@@ -238,7 +238,7 @@ function builders(S, t, edge) { // a row of men knock the new posts in, and behi
 }
 function bread(S, t, c) { // a farmer's cart comes to the wall. Two Romans step into its way, shield to shield; it stops, and they shove it back
   cart(S, t, c); guards(S, IN + 3, 150, -1, { keep: a => near(a, 0) > .07 });
-  for (const q of [-1, 1]) { const go = smooth(t / .62), x = q * lerp(2.9, .62, go), push = smooth((t - SHOVE + .1) / .16), z = IN + lerp(1.5, 2.0, go) - .10 * Math.exp(-(((t - .92) / .07) ** 2)) - .22 * smooth((t - .92) / .14) * (1 - push) + 1.25 * push; S.man('roman', { x, z, h: turnTo(-q * Math.PI / 2, -q * .08, smooth((t - .4) / .22)), r: q < 0 ? .2 : .7, size: 1.1, speed: 4.4 * (1 - smooth((t - .45) / .2)), dist: 2.3 * go, fight: t > SHOVE - .1 ? 15 + clamp((t - SHOVE + .1) / .75, 0, .98) : .55 * smooth((t - .5) * 5) }); }
+  for (const q of [-1, 1]) { const go = smooth(t / .62), x = q * lerp(2.9, .62, go), push = smooth((t - SHOVE + .06) / .3), z = IN + lerp(1.5, 2.0, go) - .10 * Math.exp(-(((t - .92) / .07) ** 2)) - .22 * smooth((t - .92) / .14) * (1 - push) + 1.25 * push; S.man('roman', { x, z, h: turnTo(-q * Math.PI / 2, -q * .08, smooth((t - .4) / .22)), r: q < 0 ? .2 : .7, size: 1.1, speed: Math.max(4.4 * (1 - smooth((t - .45) / .2)), 1.9 * push * (1 - smooth((t - SHOVE - .15) / .3))), dist: 2.3 * go + 1.25 * push, low: -.42 * smooth((t - .62) / .2) * (1 - smooth((t - SHOVE - .75) / .4)) }); }
 }
 const SHOVE = 1.12;      // the two Romans put their shoulders behind their shields and send the cart back where it came from
 function cart(S, t, c) {
@@ -260,11 +260,11 @@ function garden(S, k, men = false, tall = 1) { // the ground between the wall an
 function planters(S, t) { for (let i = 0; i < 7; i++) { const [x, z] = PLANT[i]; knock(S, x, z, .2 + .6 * (hash(i, 2) - .5), .1 + i * .13); } }
 const LINE = Array.from({ length: 15 }, (_, i) => ({ x: (i - 7) * .82 + .3 * (hash(i, 31) - .5) + .4 * Math.sign(i - 8), back: 1.5 * hash(i, 32) + .12 * Math.abs(i - 7), r: afraid([.02, .16, .26, .54, .61, .78][i % 6]), when: .16 + .11 * Math.abs(i - 6) + .1 * hash(i, 33) }));
 const LEFT = 8, SEES = .62;      // who is still standing at the end, and when he notices
-function ouch(S, t) { // a whole line comes running through the dark. One after the other finds a stick and is gone in the pit it stands in, until only one is left. He looks left, he looks right, and he goes home
+function ouch(S, t) { // a whole line comes running through the dark. One after the other finds a stick and is gone in the pit it stands in, until only one is left. Then he steps on one himself, hops with pain, and limps home
   for (const n of ['gaulA', 'gaulB']) S.crowds[n].feel.set(0, 1.1, 0);
   LINE.forEach(({ x, back, r, when }, i) => {
-    const v = 3.6, last = i === LEFT, stop = last ? SEES : when, go = v * (Math.min(t, stop) + (t > stop ? .16 * (1 - Math.exp(-(t - stop) / .16)) : 0)), f = last ? 0 : clamp((t - when) / .95), drop = last ? 0 : Math.max(0, t - when - .14), home = last ? Math.max(0, t - SEES - .75) : 0, away = 4.8 * Math.max(0, home - .15 * (1 - Math.exp(-home / .15))), look = last ? 1.1 * Math.sin((t - SEES) * 8.4) * smooth((t - SEES) * 6) * (1 - smooth(home * 6)) : 0, z = 47.0 - back + go - away;
-    S.man(i % 2 && !last ? 'gaulA' : 'gaulB', { x, z, h: last ? look + Math.PI * smooth(home * 4) : .25 * (hash(i, 34) - .5), r, speed: t < stop ? v : away > .1 ? 4.8 : 0, dist: go + away, fall: f, up: last ? 0 : -.5 * smooth((t - when) / .2) - Math.min(2.1, 5.5 * drop * drop), size: last ? 1.06 : 1 });
+    const v = 3.6, last = i === LEFT, stop = last ? SEES : when, go = v * (Math.min(t, stop) + (t > stop ? .16 * (1 - Math.exp(-(t - stop) / .16)) : 0)), f = last ? 0 : clamp((t - when) / .95), drop = last ? 0 : Math.max(0, t - when - .14), home = last ? Math.max(0, t - SEES - .62) : 0, away = 4.8 * Math.max(0, home - .15 * (1 - Math.exp(-home / .15))), ow = last ? t - SEES : -1, hop = ow > 0 ? .5 * Math.abs(Math.sin(ow * 9.5)) * Math.exp(-ow * 1.2) : 0, look = ow > 0 ? .35 * Math.sin(ow * 19) * Math.exp(-ow * 3) : 0, z = 47.0 - back + go - away;
+    S.man(i % 2 && !last ? 'gaulA' : 'gaulB', { x, z, h: last ? look + Math.PI * smooth(home * 4) : .25 * (hash(i, 34) - .5), r, speed: t < stop ? v : away > .1 ? 4.8 : 0, dist: go + away, fall: f, fight: ow > 0 && home <= 0 ? 17 + clamp(.1 + ow / .7, 0, .98) : 0, up: last ? hop : -.5 * smooth((t - when) / .2) - Math.min(2.1, 5.5 * drop * drop), size: last ? 1.06 : 1 });
     for (let j = 0; j < 7 && !last; j++) { const k = (t - when - .46 - .02 * j) / (.45 + .3 * hash(i, j, 6)), a = hash(i, j, 4) * TAU, out = .9 * (1 - (1 - k) ** 2.2); if (k > 0 && k < 1) S.puff(x + Math.sin(a) * out, S.height(x, z) + .15 + .5 * hash(i, j, 5) * k, z + .5 + Math.cos(a) * out, .25 + .9 * Math.sqrt(k), .4 * (1 - k) ** 1.4, k, hash(i, j)); }      // where he lands
   });
 }
@@ -285,7 +285,7 @@ function melee(S, clock, t, u) { // the wall is open: man against man in the gap
   host(S, { move: (m, o, i) => { const x = Math.sin(m.a) * m.r; if (Math.abs(x) > 7.5 || m.r > 135) return o; const z = Math.max(MELEE + 2.6 + 5 * hash(i, 5), m.r - 14); return clear(x * .85, z, 4) ? { ...o, x: x * .85, z, h: Math.PI + (hash(i, 6) - .5) * .5, fight: z < MELEE + 4.5 ? 1 : 0 } : null; } });
   for (let i = 0; i < 120; i++) { const x = -26 + (i % 30) * 1.3 + .5 * hash(i, 31), z = MELEE - 2.9 - Math.floor(i / 30) * 1.6 - .8 * hash(i, 32) + .25 * Math.sin(clock * 1.3 + i); if (clear(x, z, 3.6)) S.man('roman', { x, z, h: (hash(i, 33) - .5) * .5, r: hash(i, 34) < .5 ? afraid(hash(i, 35)) : hash(i, 35), fight: i < 30 ? .7 : 0 }); }
   duel(S, 'gaulA', 'roman', { x: 2, z: MELEE, h: Math.PI, t, r: .37, ra: .23, rb: afraid(.7), end: FELLED, size: 1.12 });
-  for (let i = 0; i < 22; i++) { const x = .4 - i * 1.15 + .5 * hash(i, 41), z = MELEE + (hash(i, 42) - .5) * 2.4; if (Math.abs(x - 2) < 1.9) continue; const us = hash(i, 43) < .5; duel(S, us ? 'roman' : i % 2 ? 'gaulA' : 'gaulB', us ? i % 2 ? 'gaulB' : 'gaulA' : 'roman', { x, z, h: (us ? 0 : Math.PI) + (hash(i, 44) - .5) * 1.2, t: clock, r: hash(i, 45), rb: hash(i, 46), end: i % 3 ? 1e6 : clock - t + .3 + 1.6 * hash(i, 47) }); }
+  for (let i = 0; i < 18; i++) { const x = .2 - i * 1.5 + .4 * hash(i, 41), z = MELEE + (hash(i, 42) - .5) * 2.4; if (Math.abs(x - 2) < 2.4) continue; const us = hash(i, 43) < .5; duel(S, us ? 'roman' : i % 2 ? 'gaulA' : 'gaulB', us ? i % 2 ? 'gaulB' : 'gaulA' : 'roman', { x, z, h: (us ? 0 : Math.PI) + (hash(i, 44) - .5) * 1.2, t: clock, r: hash(i, 45), rb: hash(i, 46), end: i % 3 ? 1e6 : clock - t + .3 + 1.6 * hash(i, 47) }); }
   chips(S, u - .5, 34, HOLE * OUT, OUT - .8, 12, 1); S.cloud(26, 2.4, clock, (j, n) => [6 - 26 * hash(j, n, 1), MELEE + (hash(j, n, 2) - .4) * 6], 2.2, .13, 8);
   for (let i = 0; i < 12; i++) { const T = 2.0, v = (clock + hash(i, 65) * T) % T, x = (hash(i, 66) - .5) * 26; S.shot([x, 2.4, OUT + 16], [x * .8, .2, 80 + 5 * hash(i, 67)], v / 1.2, .2, 1.2); }
 }
@@ -328,12 +328,12 @@ function flight(S, t, u) { // everybody runs away, past the camera, screaming
   for (let i = 0; i < 70; i++) { const x = -34 + 62 * hash(i, 11), z = 99 + 14 * hash(i, 12) + u * 11.5; S.man('rider', { x, z, h: 0, r: hash(i, 13), speed: 12, dist: u * 12 + i }); S.puff(x, S.height(x, z) + .5, z - 2, 2.8, .2, hash(i, 14), hash(i, 15)); }
   S.cloud(60, 2.4, t, (j, c) => [-34 + 62 * hash(j, c, 1), 112 + 50 * hash(j, c, 2)], 3.4, .14, 7);
 }
-const THROWS = .95;
+const THROWS = .85, LANDS = .75;      // he throws it high, so that everybody sees it fly
 function surrender(S, t) { // t: seconds of the picture. He walks up to Caesar, throws his sword into the grass and bows
-  const go = 2.2 * (1 - (1 - clamp(t / .9)) ** 1.6), x = .95, z = 64.1 + go, w = t - THROWS, gone = w > .08, name = gone ? 'beaten' : 'chief', c = S.crowds[name], bow = smooth((w - .45) / .5); c.pose.set(0, gone ? 1.1 * (1 - smooth((w - .3) / .4)) : 1.5 * smooth((t - .6) / .3), gone ? .5 * bow : 0, .5); c.feel.set(-1, .5, .3);
+  const go = 2.2 * (1 - (1 - clamp(t / .9)) ** 1.6), x = .95, z = 64.1 + go, w = t - THROWS, gone = w > .08, name = gone ? 'beaten' : 'chief', c = S.crowds[name], bow = smooth((w - .7) / .5); c.pose.set(0, gone ? 1.1 * (1 - smooth((w - .3) / .4)) : 1.5 * smooth((t - .6) / .3), gone ? .5 * bow : 0, .5); c.feel.set(-1, .5, .3);
   S.man(name, { x, z, h: -.1, r: .5, same: true, keep: true, size: 1.12, speed: t < .8 ? 2.2 : 0, dist: go, low: gone && bow > 0 ? -.6 * bow : 0 });
-  const k = clamp((w - .08) / .42), X = x + lerp(-.3, -.45, k), Z = z + lerp(.45, 1.5, k), y = S.height(X, Z); if (gone) S.sword.place(X, y + lerp(1.3, .07, k) + .9 * k * (1 - k), Z, .6, 1.05, lerp(-.4, 4.71, k));
-  for (let j = 0; j < 5; j++) { const p = (w - .5) / .4, g = j * 1.26; if (p > 0 && p < 1) S.puff(X + Math.sin(g) * .4 * p, y + .1 + .15 * p, Z + Math.cos(g) * .4 * p, .12 + .4 * p, .4 * (1 - p), p, hash(j, 9)); }
+  const k = clamp((w - .08) / LANDS), X = x + lerp(-.3, -.5, k), Z = z + lerp(.45, 1.7, k), y = S.height(X, Z); if (gone) S.sword.place(X, y + lerp(1.3, .07, k) + 3.4 * k * (1 - k), Z, .6, 1.25, lerp(-.4, 4.71 + 2 * Math.PI, k));
+  for (let j = 0; j < 5; j++) { const p = (w - .08 - LANDS) / .4, g = j * 1.26; if (p > 0 && p < 1) S.puff(X + Math.sin(g) * .4 * p, y + .1 + .15 * p, Z + Math.cos(g) * .4 * p, .12 + .4 * p, .4 * (1 - p), p, hash(j, 9)); }
 }
 function after(S, t) { // the field is his
   wall(S, IN, UP); wall(S, OUT, UP); tents(S); S.crowds.roman.cheer.value = 1; guards(S, IN + 3, 230, -1, { seed: 1, keep: a => near(a, 0) > .05 }); guards(S, OUT - 3, 280, 1, { seed: 2 });

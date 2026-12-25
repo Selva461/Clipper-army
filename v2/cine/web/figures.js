@@ -467,7 +467,9 @@ void animate(inout vec3 p, inout vec3 n){
   // a duel (fight 3 and more, see duel() in stage.js): 3 + 2 x which movement + how far through it: 0 ready, 1-5 a blow, 6 his shield takes one, 7 he is hit himself, 8 he fights nobody and holds something in both hands: part 0 at his belt, 1 at his mouth (the same sums as inHands() in places.js)
   bool duel=ft>2.5; float part=0.; int what=0; if(duel){ what=int(floor((ft-3.)*.5)); part=ft-3.-2.*float(what); ft=1.; }
   bool holds=what==8; if(holds){ duel=false; ft=0.; }
-  float cheer = iAct.w>0. ? 0. : uCheer*(1.-ft)*pow(max(0., sin(uTime*(5.+r*1.5)+r*40.)), 2.);
+  // a crowd that shouts: a few throw up both arms, some shake their weapon over their heads, the others stand there and look, so that no two neighbours do the same
+  float way0=fract(r*83.7), jubel=step(way0,.17), shake0=step(.17,way0)*step(way0,.55)*uCheer*(1.-ft)*step(iAct.w,0.)*step(uKind,.5);
+  float cheer = iAct.w>0. ? 0. : uCheer*(uKind<.5 ? step(way0,.55) : 1.)*(1.-ft)*pow(max(0., sin(uTime*(5.+r*1.5)+r*40.)), 2.);
   float breathe = sin(uTime*1.7+r*20.)*.006*(1.-w);
   bool handL = is(6.), pole = is(29.)||is(22.), handR = is(7.)||is(28.)||pole, armL = handL||is(26.), armR = handR||is(27.);
   bool rider = uKind>.5 && (aBone<8.5||armL||armR);
@@ -482,7 +484,7 @@ void animate(inout vec3 p, inout vec3 n){
   // men on foot: which ready-made movements he is in, how far, and how much of each
   bool foot = uKind<.5;
   if(foot){
-    float hit=ft*(1.-work)*step(.35,fract(r*17.7+floor(turn)*.37))*smoothstep(0.,.05,cyB)*(1.-smoothstep(.3,.42,cyB)), block=ft*(1.-work)*smoothstep(0.,.06,cyB)*(1.-smoothstep(.25,.36,cyB))-hit, loud=uCheer*(1.-ft)*step(iAct.w,0.), f=iAct.w;
+    float hit=ft*(1.-work)*step(.35,fract(r*17.7+floor(turn)*.37))*smoothstep(0.,.05,cyB)*(1.-smoothstep(.3,.42,cyB)), block=ft*(1.-work)*smoothstep(0.,.06,cyB)*(1.-smoothstep(.25,.36,cyB))-hit, loud=jubel*uCheer*(1.-ft)*step(iAct.w,0.), f=iAct.w;
     if(f<=0. || f>1. || f<.12){
       take(M_idle, fract(uTime*(.75+.3*lean)+r*7.), 1.-w); take(swing>1.02 ? M_walk : M_walk_b, fract(ph/6.2831853), w*(1.-run)); take(fract(r*51.3)<.5 ? M_run : M_run_b, fract(ph/6.2831853), w*run);     // not everybody walks and runs alike
       if(loud>0.){ fade(1.-loud); take(M_cheer, fract(uTime*(.55+.25*lean)+r*11.), loud); }
@@ -516,7 +518,7 @@ void animate(inout vec3 p, inout vec3 n){
     if(armR){
       float hit = mix(chop*(-.55*wind+1.5*blow) + cut*(.75*wind+1.25*blow) + stab*(1.05*wind+1.5*blow), .5*wind-.35*blow, low);
       float eb = -.12-(.2+.7*run)*w*(1.-low) + .25*run*sw + hit - .35*uPose.y*(1.+.35*sin(uTime*2.7)) - cheer*.5 + .25*idle;
-      float sb = (.3+.45*run)*sw + mix(chop*(-1.8*wind-.85*blow) + cut*(-.35*wind-.95*blow) + stab*(.6*wind-1.3*blow), .45*wind-.5*blow, low) + ft*.1*sin(tt*.5) - .6*uPose.y - cheer*1.1 + .3*hurt - .15*guard;
+      float sb = (.3+.45*run)*sw + mix(chop*(-1.8*wind-.85*blow) + cut*(-.35*wind-.95*blow) + stab*(.6*wind-1.3*blow), .45*wind-.5*blow, low) + ft*.1*sin(tt*.5) - .6*uPose.y - cheer*.7 - shake0*1.75 + .3*hurt - .15*guard;
       if(handR){ if(pole) rx(p,n,uSh-.31,.3+uZ0, mix(-.92*(eb+sb), 1.45-eb-sb-.34*blow+.16*wind-.14*ft, low));     // an upright spear stays upright and a levelled one level, whatever the arm does
         rx(p,n,el,ez,eb); }
       rx(p,n,uSh,uZ0,sb); ry(p,n,-.2,uZ0,(1.-low)*cut*(-1.*wind+.75*blow)); p.y += cheer*.1; p.z += low*(.34*blow-.22*wind); }
@@ -525,7 +527,7 @@ void animate(inout vec3 p, inout vec3 n){
       rx(p,n,uSh,uZ0, (.18+.2*run)*cos(late)*w*swing - ft*(.18+.1*sin(tt*.7+1.)) - .5*hurt - .55*guard + .35*blow - .55*uPose.z - cheer*.35); ry(p,n,.2,uZ0, .6*uPose.z - .25*wind + .3*guard); }
     if(holds){ float s=p.x>0. ? 1. : -1.; p=a; n=b; if(handL||handR){ ry(p,n,.265*s,uZ0+.045,-.5*s); rx(p,n,el,ez,-.25*part); } if(armL||armR) rx(p,n,uSh,uZ0,-1.2*part); }
     if(foot){     // the ready-made movement; an arm that levels a spear, carries a shield or points at something does that instead
-      float own = armR ? max(low, smoothstep(0.,.5,abs(uPose.y))) : armL ? max(uArms.x*mix(.75-.4*run,.6,ft)*(1.-uCheer), smoothstep(0.,.5,abs(uPose.z))) : 0.; if(iVar.w<0.) own=.85; if(holds) own=1.; own *= 1.-smoothstep(0.,.12,iAct.w);     // who bows lets his arms hang
+      float own = armR ? max(max(low, smoothstep(0.,.3,shake0)), smoothstep(0.,.5,abs(uPose.y))) : armL ? max(uArms.x*mix(.75-.4*run,.6,ft)*(1.-jubel*uCheer), smoothstep(0.,.5,abs(uPose.z))) : 0.; if(iVar.w<0.) own=.85; if(holds) own=1.; own *= 1.-smoothstep(0.,.12,iAct.w);     // who bows lets his arms hang
       if(armL||armR){
         int j = is(26.) ? J_upper_l : is(27.) ? J_upper_r : handL ? J_fore_l : is(28.) ? J_fore_r : J_hand_r;
         if(pole){ vec3 g=JOINT[J_hand_r], m=g, o=n, c=a; follow(m,o,J_hand_r); follow(a,b,j); float up=(1.-ft)*(1.-smoothstep(0.,.3,iAct.w)); a=mix(a,c-g+m,up); b=mix(b,n,up); }     // who only walks holds his spear upright
