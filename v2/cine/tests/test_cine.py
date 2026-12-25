@@ -413,7 +413,7 @@ def shot_lists(tmp_path, jobs):
     web = tmp_path / "web"
     shutil.copytree(HERE / "web", web)
     (web / "package.json").write_text('{"type": "module"}')
-    (web / "figures.js").write_text("export class Crowd {}")                             # the figures play no part in choosing a shot
+    (web / "figures.js").write_text("export class Crowd {}; export const pace = () => 1")                             # the figures play no part in choosing a shot
     three = web / "node_modules" / "three"
     three.mkdir(parents=True)
     for f in ("three.module.js", "three.core.js"):

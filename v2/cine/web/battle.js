@@ -1,7 +1,7 @@
 // A battle in 3D, driven by the episode's own block states (the same data the old 2D diagram used).
 // Every position is a pure function of the scene time, so frames can be rendered in any order or in parallel.
 import * as THREE from 'three';
-import { Crowd } from './figures.js';
+import { Crowd, pace } from './figures.js';
 import { clamp, lerp, smooth, hash, ribbon } from './world.js';
 import { Props } from './props.js';
 
@@ -248,8 +248,8 @@ export class Battle {
         }
         const mv = clamp((o.sp - .25) / .7); let h = head + this.turned(o, head) * (fight ? .3 : 1); h += (s.r - .5) * .16;
         // whoever covers much ground in a short scene takes longer steps, not a blur of quick ones
-        const stride = u.kind === 'foot' ? .78 : u.kind === 'elephant' ? 1.5 : 1.35, run = u.kind === 'foot' ? clamp((o.sp - 2.6) / 3) : clamp((o.sp - 4) / 6), gait = mv * (1 + .6 * run);
-        ps[0] = x; ps[1] = this.height(x, z) - this.wade(z) * WADE[u.kind]; ps[2] = z; ps[3] = h; act[0] = o.dist / stride / Math.max(1, o.quick / { foot: 6, horse: 10, chariot: 10, elephant: 5 }[u.kind]) * Math.PI * (1 - .35 * run) + s.r * (u.kind === 'foot' ? 3.6 : 6.3); act[1] = gait; act[2] = u.kind === 'elephant' ? (A.gap < 40 && s.r > .4 ? .7 : 0) : fight; act[3] = o.fall;
+        const run = u.kind === 'foot' ? clamp((o.sp - 2.6) / 3) : clamp((o.sp - 4) / 6), gait = mv * (1 + .6 * run);
+        ps[0] = x; ps[1] = this.height(x, z) - this.wade(z) * WADE[u.kind]; ps[2] = z; ps[3] = h; act[0] = o.dist * pace(u.kind, run) / Math.max(1, o.quick / { foot: 6, horse: 10, chariot: 10, elephant: 5 }[u.kind]) + s.r * (u.kind === 'foot' ? 3.6 : 6.3); act[1] = gait; act[2] = u.kind === 'elephant' ? (A.gap < 40 && s.r > .4 ? .7 : 0) : fight; act[3] = o.fall;
         if ((x - cx) ** 2 + (z - cz) ** 2 < near2 * CLEAR[u.kind] && cy - ps[1] < 3 + (u.kind === 'foot' ? 0 : 1)) continue;     // nobody stands on the camera
         vr[0] = s.r; vr[1] = s.r2; vr[2] = u.leader ? (this.wideNow ? 4.2 : 1.3) : this.toys ? { foot: 3.1, horse: 3.0, elephant: 2.6, chariot: 2.2 }[u.kind] : (.9 + .19 * s.r2) * (this.wideNow ? { foot: 1.2, horse: 1.35, elephant: 2.1, chariot: 1.6 }[u.kind] : 1);     // from high above, the important things are drawn larger, as on any good map
          vr[3] = u.look.weapon === 'sarissa' ? (s.row < 5 && A.gap < 30 ? 1 : 0) : u.look.weapon === 'spear' ? Math.max(fight, s.row < 2 && A.gap < 22 ? .8 : 0) : u.look.weapon === 'javelin' ? fight * .6 : 0;
