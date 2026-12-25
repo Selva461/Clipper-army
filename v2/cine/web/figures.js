@@ -476,7 +476,7 @@ void animate(inout vec3 p, inout vec3 n){
   if(foot){
     float hit=ft*(1.-work)*step(.35,fract(r*17.7+floor(turn)*.37))*smoothstep(0.,.05,cyB)*(1.-smoothstep(.3,.42,cyB)), block=ft*(1.-work)*smoothstep(0.,.06,cyB)*(1.-smoothstep(.25,.36,cyB))-hit, loud=uCheer*(1.-ft)*step(iAct.w,0.), f=iAct.w;
     if(f<=0. || f>1. || f<.12){
-      take(M_idle, fract(uTime*(.75+.3*lean)+r*7.), 1.-w); take(M_walk, fract(ph/6.2831853), w*(1.-run)); take(M_run, fract(ph/6.2831853), w*run);
+      take(M_idle, fract(uTime*(.75+.3*lean)+r*7.), 1.-w); take(swing>1.02 ? M_walk : M_walk_b, fract(ph/6.2831853), w*(1.-run)); take(fract(r*51.3)<.5 ? M_run : M_run_b, fract(ph/6.2831853), w*run);     // not everybody walks and runs alike
       if(loud>0.){ fade(1.-loud); take(M_cheer, fract(uTime*(.55+.25*lean)+r*11.), loud); }
       if(ft>0.){
         fade(1.-ft); float b=ft*(work>.5 ? 1. : smoothstep(0.,.15,cy)*(1.-smoothstep(.72,.95,cy)));     // between two blows he stands ready behind his shield
@@ -490,7 +490,7 @@ void animate(inout vec3 p, inout vec3 n){
   bool head = is(1.)||is(23.)||is(24.)||is(25.);
   if(is(25.)){ float s=p.x>0.?1.:-1., cx=.073*s, cy=uNeck+.343, a=uFeel.x*.62*s, c=cos(a), q=sin(a); p.xy-=vec2(cx,cy); p.xy=vec2(c*p.x-q*p.y,q*p.x+c*p.y)+vec2(cx,cy+.035*uFeel.y); }
   if(is(23.) && iAct.w>.6) p.y=mix(p.y, uNeck+.252, .9); else if(is(23.)){ float c=abs(fract(uTime*.29+r*7.)-.5)/.29; p.y=mix(p.y, uNeck+.252, .9*(1.-smoothstep(.04,.11,c))); }
-  if(is(24.)){ float m=uNeck+.139, o=uPose.x*(.3+.7*abs(sin(uTime*10.)*sin(uTime*6.1+1.))); p.y=m+(p.y-m)*(.2+1.1*o); }
+  if(is(24.)){ float m=uNeck+.139, o=max(uPose.x, .75*run*step(uKind,.5))*(.3+.7*abs(sin(uTime*10.)*sin(uTime*6.1+1.))); p.y=m+(p.y-m)*(.2+1.1*o); }
   // arms and weapons
   bool man = aBone<8.5||armL||armR||is(22.)||head;
   if(man){
@@ -519,13 +519,17 @@ void animate(inout vec3 p, inout vec3 n){
     }
     // the trunk bends and turns above the hips, against the legs and a little after them: this is where the weight is seen
     float up=clamp((p.y-(uSh-.52))/.4,0.,1.); if(armL||armR||head||is(8.)||is(22.)) up=1.;
-    float twist = foot ? .1*idle : .7*((.14+.1*run)*cos(ph-.2)*w + (.55*chop+.8*cut+.45*stab)*wind - (.55*chop+.95*cut+.6*stab)*blow + .25*hurt*sin(r*70.) + .15*idle), bend = foot ? .09*(lean-.4)*w : .05*w - .1*wind + .22*blow - .25*hurt;
+    float twist = foot ? .1*idle : .7*((.14+.1*run)*cos(ph-.2)*w + (.55*chop+.8*cut+.45*stab)*wind - (.55*chop+.95*cut+.6*stab)*blow + .25*hurt*sin(r*70.) + .15*idle), bend = foot ? (.09+.16*run)*(lean-.4)*w : .05*w - .1*wind + .22*blow - .25*hurt;
     if(head){ rx(p,n,uNeck,uZ0, .2*uPose.w - (foot ? 0. : .3*hurt) - (foot ? 0. : .1*run*w) + .1*(lean-.4)*w); ry(p,n,0.,uZ0, (.28*sin(uTime*.6+r*30.)*(1.-w) + .12*ft*sin(tt) + .5*idle*sin(r*99.)) ); }     // the eyes stay where he looks
     if(is(8.)){ float d=clamp((uSh+.06-p.y)/1.05,0.,1.); p.z -= d*(.12+.34*w+.35*run) + d*.07*sin(uTime*5.+d*5.+r*20.) + d*d*.12*w*sin(ph*2.+d*3.); p.x += d*.04*sin(uTime*3.3+r*9.) - d*.1*sin(ph)*w*(uKind<.5?1.:0.); if(uKind>.5){ p.z -= d*.42; p.y += d*d*.34; } }     // a rider's cloak lies over the back of the horse
     if(is(22.)){ float d=clamp((3.45-p.y)/1.15,0.,1.); p.z -= d*(.18+.3*w)+d*.13*sin(uTime*4.2+d*4.+p.x*3.+r*9.); n.z += .5*cos(uTime*4.2+d*4.+p.x*3.); }
     if(foot && !armL && !armR){
+      if(is(2.)||is(3.)) p.xz=mix(p.xz, vec2(p.x>0.?.08:-.08,0.), .45*smoothstep(.66,.84,p.y));     // the hip stays under the cloth
       vec3 a=p, b=n; follow(p,n, head ? J_head : is(2.) ? J_thigh_l : is(3.) ? J_thigh_r : is(4.) ? (p.y<.14 ? J_foot_l : J_shin_l) : is(5.) ? (p.y<.14 ? J_foot_r : J_shin_r) : J_chest);
-      if(is(0.)){ float k=clamp((a.y-.88)/.35,0.,1.); if(k<1.){ follow(a,b,J_pelvis); p=mix(a,p,k); n=normalize(mix(b,n,k)); } }     // the waist bends, it does not break
+      if(is(0.)){ float k=clamp((a.y-.88)/.35,0.,1.); if(k<1.){
+        float skirt=.85*smoothstep(.92,.66,a.y); vec3 l=a, r2=a, m=b, o=b; follow(a,b,J_pelvis);
+        if(skirt>0.){ float s=smoothstep(-.1,.1,l.x); follow(l,m,J_thigh_l); follow(r2,o,J_thigh_r); a=mix(a,mix(r2,l,s),skirt); b=normalize(mix(b,mix(o,m,s),skirt)); }     // a tunic goes with the knees under it
+        p=mix(a,p,k); n=normalize(mix(b,n,k)); } }     // the waist bends, it does not break
     }
     ry(p,n,0.,uZ0, up*twist); rx(p,n,uSh-.5,uZ0, up*bend);
     if(uFeel.z>0.){ float k=uFeel.z*(1.-w), u2=clamp((p.y-uSh+.5)/.5,0.,1.); ry(p,n,0.,uZ0, u2*k*(.13*sin(uTime*.9)+.1*(uPose.y-uPose.z))); rx(p,n,uSh-.5,uZ0, k*(.05*sin(uTime*.7+1.)+.13*max(uPose.y,uPose.z))); p.z += k*u2*.012*sin(uTime*1.9); }

@@ -22,10 +22,12 @@ STRETCH = {"upper_r": [(0, -1, 0), (1, 0, 0), (0, 0, 1)], "upper_l": [(0, 1, 0),
            "fore_r": [(0, -1, 0), (0, 0, 1), (-1, 0, 0)], "fore_l": [(0, 1, 0), (0, 0, 1), (1, 0, 0)]}
 STRETCH["hand_r"] = STRETCH["fore_r"]
 # name: file, clip, kind. loop: a circle; step: a circle that begins on the left foot; blow: our timing, the strike lands in the middle; knock: the same for work, one knock out of the two in the clip; once: from beginning to end
-CLIPS = {"idle": ("General", "Idle_A", "loop"), "walk": ("MovementBasic", "Walking_A", "step"), "run": ("MovementBasic", "Running_A", "step"), "ready": ("CombatMelee", "Melee_Blocking", "loop"),
+CLIPS = {"idle": ("General", "Idle_A", "loop"), "walk": ("MovementBasic", "Walking_A", "step"), "walk_b": ("MovementBasic", "Walking_B", "step"), "run": ("MovementBasic", "Running_A", "step"), "run_b": ("MovementBasic", "Running_B", "step"), "ready": ("CombatMelee", "Melee_Blocking", "loop"),
          "chop": ("CombatMelee", "Melee_1H_Attack_Chop", "blow"), "slice": ("CombatMelee", "Melee_1H_Attack_Slice_Diagonal", "blow"), "sweep": ("CombatMelee", "Melee_1H_Attack_Slice_Horizontal", "blow"),
          "stab": ("CombatMelee", "Melee_1H_Attack_Stab", "blow"), "heave": ("CombatMelee", "Melee_2H_Attack_Chop", "blow"), "blocked": ("CombatMelee", "Melee_Block_Hit", "once"), "hit": ("General", "Hit_A", "once"),
          "fall": ("General", "Death_A", "once"), "fall_b": ("General", "Death_B", "once"), "knock": ("Tools", "Pickaxing", "knock"), "cheer": ("Simulation", "Cheering", "loop")}
+
+STEP = {"wal": 1.5, "run": 3.9}                                             # metres in a whole double step
 
 
 def mul(a, b):
@@ -107,6 +109,28 @@ def flesh(q, at):
     return np.stack([at[j] + turn(q[j], np.subtract(p, piv[j])) for j, p in pts], 1)
 
 
+def align(a, b):
+    """The shortest turn from direction a to direction b."""
+    a, b = (v / np.linalg.norm(v, axis=-1, keepdims=True) for v in (a, b)); q = np.concatenate([np.cross(a, b), 1 + (a * b).sum(-1, keepdims=True)], -1); return q / np.linalg.norm(q, axis=-1, keepdims=True)
+
+
+def plant(q, at, metres):
+    """Feet that stand do not slide: while a foot is on the ground it goes back exactly as fast as the man goes forward, `metres` in a whole double step. The leg reaches for it; in the air the foot comes back to its own way."""
+    n = len(q["pelvis"]) - 1; u = np.arange(n + 1) / n; ground = soles(q, at)
+    for k, side in enumerate("lr"):
+        y = ground[:, k, :, 1].min(1); on = np.flatnonzero(y[:-1] < y.min() + .05); gap = np.diff(np.append(on, on[0] + n)); start = on[(np.argmax(gap) + 1) % len(on)]; long = (on[np.argmax(gap)] - start) % n      # the longest time in the air says where the step begins
+        thigh, shin, foot = (f"{b}_{side}" for b in ("thigh", "shin", "foot")); ankle, hip, knee = at[foot], at[thigh], at[shin]
+        since = (np.arange(n + 1) - start) % n; middle = (start + long // 2) % n
+        rel, low = ground[:, k, :, 2] - ankle[:, 2:], ground[:, k, :, 1].argmin(1); i = np.arange(n)                     # he rolls from the heel to the toes: the point that touches the ground stands, not the ankle
+        step = np.roll(-metres / n - (rel[i + 1, low[:-1]] - rel[i, low[:-1]]), -start); way = np.concatenate([[0], np.cumsum(step)]); way = way - way[long // 2]
+        want = ankle[middle, 2] + way[np.minimum(since, n)]; off = np.stack([-y, want - ankle[:, 2]], 1); a, b = off[(start + long) % n], off[start]
+        back = np.clip((since - long) / (n - long), 0, 1)[:, None]; back = back * back * (3 - 2 * back); off = np.where((since <= long)[:, None], off, a * (1 - back) + b * back)
+        goal = ankle + np.concatenate([off[:, :1] * 0, off], 1); d = goal - hip; far = np.linalg.norm(d, axis=1, keepdims=True); l1, l2 = np.linalg.norm(knee - hip, axis=1, keepdims=True), np.linalg.norm(ankle - knee, axis=1, keepdims=True)
+        reach = np.clip(far, abs(l1 - l2) + .01, l1 + l2 - .002); d = d / far; goal = hip + d * reach; out = knee - hip; out = out - (out * d).sum(1, keepdims=True) * d + [0, 0, .02]; out /= np.linalg.norm(out, axis=1, keepdims=True)
+        along = (l1 ** 2 + reach ** 2 - l2 ** 2) / (2 * reach); bend = hip + d * along + out * np.sqrt(np.maximum(l1 ** 2 - along ** 2, 0))
+        q[thigh], q[shin] = mul(align(knee - hip, bend - hip), q[thigh]), mul(align(ankle - knee, goal - bend), q[shin]); at[shin], at[foot] = bend, goal
+
+
 def strike(q, at):
     """The frame in which the blow lands: just after the hand moves fastest."""
     hand = at["hand_r"] + turn(q["hand_r"], (0, .6, 0)); v = np.linalg.norm(np.diff(hand, axis=0), axis=-1); return min(len(v), int(np.argmax(v)) + 2)
@@ -131,15 +155,16 @@ def convert(folder):
             hit, n = strike(q, at) + 2 * (kind == "knock"), len(q["pelvis"]) - 1; up = max(1, hit - 5)
             q, at = retime(q, at, np.interp(np.arange(49), [0, 16, 20, 24, 27, 48], [0, up, up + .6, hit, min(hit + .5, n), n]))
         low = soles(q, at)[..., 1].min((1, 2))
-        if kind == "step":                                                  # the ground is where the foot is at its lowest; a step is as long as the foot goes back while it stands
-            s = soles(q, at); lift = -low if name == "walk" else -np.full_like(low, low.min())
-            heel = s[:, :, :, 2].mean(2); y = s[..., 1].min(2) + lift[:, None]; back = -(np.roll(heel[:-1], -1, 0) - heel[:-1]); down = (y[:-1] < .03) & (np.roll(y[:-1], -1, 0) < .03) & (back > 0)
-            info["metres"] = round(float(np.median(back[down]) * (len(low) - 1)), 3)
+        if kind == "step": lift = -low if name.startswith("walk") else -np.full_like(low, low.min())      # a run has both feet in the air now and then
         elif name.startswith("fall"):                               # in the air he stays in the air; who lies there lies on the ground, with his heels a little in the grass
             skin = flesh(q, at)[..., 1].min(1); lies = np.clip((.75 - at["pelvis"][:, 1]) / .3, 0, 1) * (np.arange(len(low)) > len(low) / 2); lift = -np.minimum(np.minimum(low, skin), 0) * (1 - lies) - np.minimum(low + .12, skin) * lies
         else: lift = -low
         for j in at: at[j] = at[j] + np.stack([lift * 0, lift, lift * 0], -1)
         if kind == "step":                                                  # it begins when the left foot is furthest ahead
+            for d in (q, at):                                               # the source jumps from pose to pose here and there: round it off over three frames
+                for j, v in d.items():
+                    c = v[:-1].copy(); c = sum(w * np.where((np.roll(c, k, 0) * c).sum(1, keepdims=True) < 0, -1, 1) ** (c.shape[1] == 4) * np.roll(c, k, 0) for k, w in ((-2, .08), (-1, .24), (0, .36), (1, .24), (2, .08))); c = np.concatenate([c, c[:1]]); d[j] = c / np.linalg.norm(c, axis=1, keepdims=True) if c.shape[1] == 4 else c
+            info["metres"] = STEP[name[:3]]; plant(q, at, info["metres"])
             k = int(np.argmax(at["foot_l"][:-1, 2])); q, at = ({j: np.concatenate([v[k:-1], v[:k + 1]]) for j, v in d.items()} for d in (q, at))
         n = len(low); clips[name] = {"first": len(rows), "frames": n, **info}
         for i in range(n): rows.append([[*q[j][i], *at[j][i], 0] for j, *_ in JOINTS])
