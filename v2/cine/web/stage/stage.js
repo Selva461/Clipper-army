@@ -15,6 +15,13 @@ export const glide = k => .6 * k + .4 * smooth(k);                         // a 
 const OUT_S = .24, IN_S = .46;                                       // a whip: this long out of the old picture, this long into the new one
 const STRIDE = { foot: .78, horse: 1.35, chariot: 1.35, elephant: 1.5 };
 
+// a man thrown backwards, u seconds ago: he drops like a stone, rolls `turns` times (a quarter more or less, so that he ends on his back) and slows down by himself.
+// For man(): fall, fight, and how many metres he has gone
+export function tumble(u, turns = 2.25) {
+  const drop = .36, v = .5 / drop, T = 2 * (turns - .25) / v, q = T ? clamp((u - drop) / T) : 0, n = u < drop ? .25 * (Math.max(0, u) / drop) ** 2 : .25 + (turns - .25) * (1 - (1 - q) ** 2);
+  return { fall: u > 0 ? 3 + n : 0, fight: turns > .3 ? smooth((n - .1) / .25) * (1 - smooth((n - turns + .4) / .36)) : 0, gone: .8 * Math.sin(Math.min(n, .25) * TAU) + 2.7 * Math.max(0, n - .25), hit: u - drop };
+}
+
 // a smooth way through keys [k, ...numbers]
 export function keys(list, k) {
   if (k <= list[0][0]) return list[0].slice(1);
