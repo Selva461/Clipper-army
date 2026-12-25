@@ -619,11 +619,21 @@ def test_the_ready_made_movements_fit_the_soldiers():
     assert abs(np.linalg.norm(table[:, :, 0], axis=-1) - 1).max() < .002
     at = {n: table[c["first"]:c["first"] + c["frames"], :, 1, :3] for n, c in clips.items()}
     foot = [list(joints).index(f) for f in ("foot_l", "foot_r")]
-    for n in ("idle", "walk", "ready"):
-        lowest = at[n][:, foot, 1].min(1)
-        assert lowest.max() < .16, n                                        # an ankle is .09 above the ground, more when he is on his toes
+    for n in ("idle", "ready"):
+        assert at[n][:, foot, 1].min(1).max() < .16, n                       # an ankle is .09 above the ground, more when he is on his toes
     q, place = (table[clips["knock"]["first"]:, list(joints).index("hand_r"), k][:clips["knock"]["frames"]] for k in (0, 1))
     v = np.broadcast_to([0, .66, .17], (len(q), 3))
     t = 2 * np.cross(q[:, :3], v)
     head = (place[:, :3] + v + q[:, 3:] * t + np.cross(q[:, :3], t))[:, 1]
     assert abs(head[24] - .92) < .06 and head[18] > 1.9
+    for n in ("walk", "walk_b", "run", "run_b"):                                # a foot that stands goes back as fast as the man goes forward, or he slides
+        i, frames, metres = foot[0], clips[n]["frames"], clips[n]["metres"]
+        q = table[clips[n]["first"]:clips[n]["first"] + frames, i, 0]
+        points = np.stack([at[n][:, i] + v + q[:, 3:] * t + np.cross(q[:, :3], t) for v in np.array([(0, -.09, -.07), (0, -.09, .05), (0, -.09, .17)])
+                           for t in [2 * np.cross(q[:, :3], np.broadcast_to(v, (frames, 3)))]], 1)
+        low = points[:-1, :, 1].argmin(1)
+        k = np.arange(frames - 1)
+        back = (points[k, low, 2] - points[k + 1, low, 2]) * (frames - 1)
+        stands = points[k, low, 1] < points[..., 1].min() + .03
+        assert np.abs(np.diff(points[:, 1, 1])).max() < .22, n                 # and no foot jumps from one place to another
+        assert stands.sum() >= 2 and abs(np.median(back[stands]) - metres) < .12 * metres, n
