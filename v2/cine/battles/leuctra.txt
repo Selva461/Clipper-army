@@ -1,0 +1,53 @@
+// Facts: Xenophon, Hellenica 6.4.3-14; Diodorus Siculus 15.53-56; Plutarch, Life of Pelopidas 20-23.
+// Left and right are as seen on screen: the king stood on the Spartan right, across from the deep Theban left (Hellenica 6.4.12-14).
+// Twelve and fifty deep: Hellenica 6.4.12. The rest told to avoid battle and draw back slowly: Diodorus 15.55.2. The aim, to beat the part around the king: Hellenica 6.4.12.
+// Sparta had lost before (Lechaeum 390 BC, Tegyra 375 BC), so the story never says undefeated.
+title: Why Epaminondas Stacked His Army Fifty Men Deep
+opening: The hammer that broke Sparta
+about: Leuctra, Greece, 371 BC. Sparta has the most feared army in Greece. Epaminondas has fewer men, so he breaks every rule.
+source: Xenophon, Hellenica, book 6 (6.4.3-14); Diodorus Siculus, book 15 (15.53-56); Plutarch, Life of Pelopidas (20-23)
+tags: #history #sparta #leuctra #ancientgreece #battle
+thumb: FIFTY / MEN / DEEP
+thumb scene: stand 3
+long: no
+ground: green
+hills: 1.0
+
+north: Spartans | red
+south: Thebans | blue
+place: Leuctra, 23.18, 38.25
+
+unit: sp_r | north | hoplite | Spartan king's men | left row 1 320x45 | spartans, spartan king, king's men
+unit: sp_m | north | hoplite | Spartan allies | middle row 1 420x45 | allies, spartan line
+unit: sp_l | north | hoplite | | right row 1 320x45
+unit: sp_c | north | rider | Spartan horses | left row 1 160x35 | spartan horses
+unit: th_l | south | hoplite | Fifty men deep | left row 1 200x160 | fifty men, giant hammer, left side
+unit: th_m | south | hoplite | | middle row 1 360x40 | rest of his army
+unit: th_r | south | hoplite | | right row 1 300x40
+unit: th_c | south | rider | Theban riders | left row 1 180x45 | his riders, riders
+hero: Epaminondas | th_l | He leads Thebes, the blue army | helmet=thracian helmetColor=#4a7fd8 crest=side plume=#ffffff armorColor=#4a7fd8 cape=#1a3f8f beard=#2a1e16 coat=#e6dfd3 mane=#ffffff
+hero: Cleombrotus | sp_r | King of Sparta, the red army | helmet=monte helmetColor=#d9a04a crest=lion armorColor=#c94a3a cape=#b8251e beard=#5a2f16 hair=#5a2f16 coat=#e0c8a8 mane=#2a1a10
+set: th_l th_m th_r th_c | sp_r sp_m sp_l sp_c | plain
+
+phase stand day: sp_r+sp_m+sp_l back 40; th_l+th_m+th_r back 40; th_c forward 30; sp_c forward 30
+phase cavalry haze: th_c meets sp_c; sp_c back 90; sp_c falls 50
+phase hammer day: th_l meets sp_r; th_m back 60; th_r back 90; sp_r falls 45; cleombrotus falls
+phase win dusk: sp_r flees; sp_m flees; sp_l flees
+
+# Opening
+[battle stand]
+The most feared army in Greece is coming. And you have fewer men.
+
+## Short: hammer | Fifty rows deep | Why Epaminondas Stacked His Army Fifty Men Deep
+[scene march.low them, clash.deep 1, speech.men them 2]
+The Spartans are marching at you, and you have fewer men. So why stand fifty men deep? {TWELVE MEN DEEP} The Spartans stand in a long wall, about twelve men deep.
+[scene speech.leader epaminondas, clash.deep 1, speech.leader cleombrotus 2.6]
+{BREAK THE RULES} This is Epaminondas. He breaks the rules. He stacks his left side fifty men deep, like a giant hammer, right across from the Spartan king.
+[scene clash.deep, clash.thin 1]
+{HOLD THE REST BACK} And the rest of his army? He tells them to step back slowly, and stay out of the fight.
+[scene charge.low]
+{HORSES FIRST} First, his riders smash the Spartan horses back into their own men.
+[scene clash.hammer, clash.falls cleombrotus 1]
+{THE HAMMER HITS} Then the giant hammer slams into the king's men. {THE KING FALLS} And King Cleombrotus falls.
+[scene flight.faces them, clash.deep 1, speech.men 2, clash.hammer 3]
+{THE SPARTANS RUN} The Spartans run. So why stand fifty deep on one side? Epaminondas did not have to beat the whole army. He just had to break its strongest part.
