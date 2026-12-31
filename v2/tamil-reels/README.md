@@ -34,6 +34,9 @@ A line is sped up at most 1.4 times to fit between `start` and `end`; beyond tha
 and music step back; mouths (and the laundry's red eyes) follow the loudness. Stock voices only: never copy a real person's voice or
 take sound from somebody's video. Why the lines are as they are: `docs/research/tamil-comic-voices-2026-12-31.md`.
 
+Before a new episode: read `FAMILY.md`. Only the family, their relatives and friends appear; every action needs a written reason and a joke;
+one small hint at somebody's secret.
+
 New episode: one cue file and one scene file of the same name. Poses are lists of points in metres, see the top of `people.js`.
 
 Where it differs from the pack: captions are drawn with the picture, not burned in by FFmpeg, so the check pictures show

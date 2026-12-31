@@ -10,6 +10,20 @@ Every episode is about one family; relatives and friends join when a story needs
 - Every eighth to tenth episode, one secret comes out. It ends in a warm moment, then one last joke.
 - People stay themselves. Appa never becomes soft in words, only in what he does when nobody looks.
 
+## Every action has a reason
+
+Avles, 31 Dec 2026: no meaningless acting, and funny at the same time. Before an episode is drawn, write one line for each action: who, why,
+what makes it funny. The reason is the person's want, fear or secret. An action without a reason is changed or cut.
+
+| Action in the first three Reels | Reason | Why it is funny |
+|---|---|---|
+| Bala crouches like an Olympic runner | he has to beat the dark to his bed | far too serious for a light switch |
+| the hoodie calls after him, then takes the phone | Bala left it on the sofa, and the hoodie wants it | a ghost who says thank you |
+| Appa turns the fan back to 2 | the current bill | he says two words and wins |
+| Appa cuts the main switch while Bala flies | the only way to stop the meter | he finishes his coffee first |
+| Bala sleeps with a chappal under his pillow | he is afraid at 3 AM, and Amma's chappal never misses | he treats it like a film weapon |
+| the laundry puts on the chappal and walks out | Bala said "tomorrow" for a month, so it goes to wash itself | it salutes like a soldier |
+
 ## At home
 
 ### Bala, 19, the son
