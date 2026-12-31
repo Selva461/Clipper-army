@@ -186,7 +186,27 @@
           "01:30",
           "03:00",
           "05:00"
-        ]
+        ],
+        "songs": {
+          "volume": 5,
+          "reels": {
+            "emperors/film_golconda_gate": "774667642107625",
+            "emperors/film_kalinga_sorry": "1269497901643904",
+            "emperors/film_koppam_crowned": "4489870934582584",
+            "emperors/film_panipat_arrow": "315821023972649",
+            "emperors/film_pavankhind_signal": "1918782858501947",
+            "emperors/film_raichur_turn": "774667642107625",
+            "emperors/film_sinhagad_lion": "1269497901643904",
+            "emperors/film_talikota_empty": "4489870934582584",
+            "emperors/film_tarain2_plan": "315821023972649",
+            "emperors/film_agincourt_chain": "1918782858501947",
+            "emperors/film_caudine_shepherd": "774667642107625",
+            "emperors/film_hattin_part2": "1269497901643904",
+            "emperors/film_hattin_part4": "4489870934582584",
+            "emperors/film_heraclea_swap": "315821023972649",
+            "emperors/film_zama_chain": "1918782858501947"
+          }
+        }
       },
       "facebook": {
         "account": "EMPERORS",

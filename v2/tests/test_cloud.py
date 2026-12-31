@@ -400,3 +400,38 @@ def test_a_cut_off_recall_file_does_not_stop_the_hand_over(world):
     world.laptop_cloud_only()
     assert "JSONDecodeError" not in (world.ledger.health("cloud:t")["detail"] or "")
     assert json.loads((world.deps.data / "cloud_t.json").read_text(encoding="utf-8")) == {}
+
+
+def with_song(world):
+    world.conf["channels"]["t"]["instagram"]["songs"] = {"volume": 5, "reels": {"t_v3/001": "77"}}
+    world.add("t_v3/001")
+    world.on()
+
+
+def test_a_reel_with_a_song_goes_by_link_and_the_link_is_closed_again(world):
+    with_song(world)
+    for _ in range(3):
+        world.script()
+    world.laptop()
+    c = world.meta["containers"]["c1"]
+    assert json.loads(c["audio_configuration"]) == {"audio_id": "77", "audio_volume": 5, "video_volume": 100}
+    assert "id=t_v3_001.mp4" in c["video_url"] and "upload_type" not in c
+    assert len(world.meta["posts"]) == 1 and world.meta["shared"] == {"t_v3_001.mp4": "private"}
+    assert [e["detail"] for e in world.ledger.q("SELECT detail FROM events WHERE kind='instagram:song'")] == ["77"]
+
+
+@pytest.mark.parametrize("trouble", ["refused", "error", "stuck"])
+def test_a_song_that_fails_is_left_out_and_the_reel_still_posts_once(world, trouble):
+    if trouble == "refused":
+        world.script(script=[{"url": "/media", "code": 400, "body": {"error": {"code": 100, "message": "no such song"}}}])
+    else:
+        world.script(next_status="ERROR" if trouble == "error" else "IN_PROGRESS")
+    with_song(world)
+    world.script()
+    world.script(next_status="FINISHED")
+    for _ in range(4):
+        world.script()
+    sent = list(world.meta["containers"].values())
+    assert len(world.meta["posts"]) == 1 and world.meta["shared"] == {"t_v3_001.mp4": "private"}
+    assert "audio_configuration" not in sent[-1] and sent[-1]["upload_type"] == "resumable"
+    assert world.state["items"]["t_v3/001"]["no_song"]

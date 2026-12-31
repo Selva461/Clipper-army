@@ -9,6 +9,7 @@ class FakeDate extends Date { constructor(...a) { super(...(a.length ? a : [NOW]
 const list = a => { let i = 0; return {hasNext: () => i < a.length, next: () => a[i++]}; };
 const file = f => ({
   isTrashed: () => !fs.existsSync(f), getSize: () => fs.statSync(f).size, setTrashed: () => fs.unlinkSync(f),
+  getId: () => path.basename(f), setSharing: a => { world.shared = {...world.shared, [path.basename(f)]: a}; },
   setContent: t => { fs.writeFileSync(f, t); if (world.die_after && t.includes(world.die_after)) { finish(); process.exit(3); } },
   getBlob: () => ({getBytes: () => fs.readFileSync(f), getDataAsString: () => fs.readFileSync(f, 'utf8')})});
 const folder = d => ({getName: () => path.basename(d), getId: () => 'F1', isTrashed: () => false,
@@ -39,7 +40,7 @@ const finish = () => fs.writeFileSync(worldFile, JSON.stringify(world));
 const ctx = {
   Date: FakeDate, console,
   LockService: {getScriptLock: () => ({tryLock: () => true, releaseLock: () => {}})},
-  DriveApp: {getFolders: () => list(fs.readdirSync(drive).map(n => folder(path.join(drive, n))))},
+  DriveApp: {Access: {ANYONE_WITH_LINK: 'anyone', PRIVATE: 'private'}, Permission: {VIEW: 'view'}, getFolders: () => list(fs.readdirSync(drive).map(n => folder(path.join(drive, n))))},
   PropertiesService: {getScriptProperties: () => ({
     setProperty: (k, v) => { world.props[k] = v; }, getProperty: k => world.props[k] || null})},
   Utilities: {DigestAlgorithm: {SHA_256: 'sha256'},

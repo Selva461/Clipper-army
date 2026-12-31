@@ -167,6 +167,8 @@ def _channel(l: Ledger, d, key: str, ch: dict, conf: dict, sent: int, drive_toke
         if s.get("state") == "published":
             l.move_post(v["id"], v["row"], "cloud", "published", remote_id=s.get("media_id", ""),
                         url=s.get("url", ""), publish_at=s["published_at"])
+            if s.get("song") or s.get("no_song"):  # for comparing Reels with and without one
+                l.event("instagram:song", s.get("song") or f"left out: {s['no_song']}", v["id"], v["row"])
             mirror(v, v["row"], media_id=s.get("media_id", ""), permalink=s.get("url", ""))
         elif s.get("state") == "failed":
             l.move_post(v["id"], v["row"], "cloud", "failed", last_error=s.get("error", ""))
@@ -224,6 +226,9 @@ def _channel(l: Ledger, d, key: str, ch: dict, conf: dict, sent: int, drive_toke
         k, n = parts.split(v["row"])[1], parts.total(l, v["id"], "instagram")
         queue.append({"id": item, "caption": tidy_punct(five_tags(parts.caption(v["description"], k, n))), "video": name,
                       "bytes": size})
+        songs = conf.get("songs") or {}  # Instagram's own songs, per Reel: {"volume": 5, "reels": {item: audio_id}}
+        if item in songs.get("reels", {}):
+            queue[-1]["song"] = {"audio_id": songs["reels"][item], "audio_volume": songs["volume"], "video_volume": 100}
 
     if on:
         _key(box, files, state, d.instagram.client(conf))

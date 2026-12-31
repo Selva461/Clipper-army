@@ -14,6 +14,7 @@ const FOLDER_ENDS = ' cloud posting';
 const NEW_UPLOADS = 3;          // uploads per Reel when Meta answers ERROR or EXPIRED (nothing was posted)
 const DROPPED_UPLOADS = 8;      // the same when Meta silently drops an upload (its known processing timeout)
 const DROPPED_AFTER_MIN = 40;
+const SONG_AFTER_MIN = 15;     // a Reel with a song that Meta hasn't finished by then goes without it
 const REFUSALS = 4;             // refusals of one Reel before it is given up
 const AGES = [['24h', 24], ['72h', 72], ['7d', 168]];
 
@@ -116,12 +117,31 @@ function advance_(folder, plan, it, s, ig, save) {
       if (!video || video.getSize() !== it.bytes) return to('failed', {error: `${it.video} is missing or incomplete in Drive`});
       const params = {media_type: 'REELS', upload_type: 'resumable', caption: it.caption, share_to_feed: 'true'};
       if (plan.ai_label) params.is_ai_generated = 'true';
+      if (it.song && !s.no_song) {  // Instagram adds a song only to a Reel it fetches from a link itself
+        delete params.upload_type;
+        params.audio_configuration = JSON.stringify(it.song);
+        try {
+          video.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
+          params.video_url = `https://drive.usercontent.google.com/download?id=${video.getId()}&export=download&confirm=t`;
+          return to('processing', {container: ig.post(`${ig.user}/media`, params).id, dropped: false, song: it.song.audio_id});
+        } catch (e) {
+          if (e.signin) throw e;
+          private_(video);
+          return to('start', {no_song: String(e.message || e).slice(0, 300)});  // the next run sends it without the song
+        }
+      }
       const container = ig.post(`${ig.user}/media`, params).id;
       const dropped = ig.send(container, video);
       return to('processing', {container, dropped, uploads: s.uploads + 1});  // the next run looks at the result
     }
     if (s.state === 'processing') {
       const st = ig.get(s.container, {fields: 'status_code,status'});
+      const waiting = !['FINISHED', 'PUBLISHED'].includes(st.status_code);
+      if (s.song && waiting && (st.status_code !== 'IN_PROGRESS' || Date.now() - Date.parse(s.changed_at) > SONG_AFTER_MIN * 60e3)) {
+        const video = only_(folder, it.video);
+        if (video) private_(video);
+        return to('start', {song: '', no_song: `Meta status ${st.status_code}: ${st.status || ''}`});
+      }
       if (st.status_code === 'ERROR' || st.status_code === 'EXPIRED') {
         return to(s.uploads >= NEW_UPLOADS ? 'failed' : 'start', {error: `Meta status ${st.status_code}: ${st.status || ''}`});
       }
@@ -141,7 +161,10 @@ function advance_(folder, plan, it, s, ig, save) {
       to('published', {media_id: id, published_at: iso_(), error: ''});
       if (id) s.url = ig.get(id, {fields: 'permalink'}).permalink || '';
       const video = only_(folder, it.video);
-      if (video) video.setTrashed(true);
+      if (video) {
+        if (s.song) private_(video);
+        video.setTrashed(true);
+      }
     }
   } catch (e) {
     if (e.signin) throw e;
@@ -150,6 +173,11 @@ function advance_(folder, plan, it, s, ig, save) {
     if (e.refused && s.state !== 'published' && ++s.refusals >= REFUSALS) s.state = 'failed';
     save();
   }
+}
+
+/** Takes back the link a Reel with a song was fetched from. */
+function private_(file) {
+  try { file.setSharing(DriveApp.Access.PRIVATE, DriveApp.Permission.VIEW); } catch (e) { console.log(`link stays: ${e.message}`); }
 }
 
 function findPost_(ig, it, s) {
