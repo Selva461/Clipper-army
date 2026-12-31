@@ -22,3 +22,10 @@ Not made yet:
 | Cake cutting on the road, neighbours complain, the loudest one gets the biggest piece | dtnext.in, 1 Jan 2021 (a real quarrel; keep ours harmless) |
 
 The New Year ideas are good for a day or two. The police check, the queue and the 9:30 PM party can be told on any weekend or festival.
+
+## Added on 1 January 2027 (IST): facts behind the second batch
+
+- Barricade: in Chennai in 2018 young men who dragged a police barricade behind a bike were found through their own bragging video, and an apology video went round afterwards (dtnext.in). That is the whole plot of the Reel.
+- Wheelie: a father in Bengaluru was fined Rs 25,000 for his child's wheelie (logicalindian, with awareness videos as a bail condition). So the parents carry the consequence in ours.
+- Water: all 38 districts of Tamil Nadu were declared drought-hit on 29 December 2026; Chennai's reservoirs stood near 30% (Business Standard, 30 December). A request to IT firms to let people work from home was reported by one source only (Oneindia Tamil, through News Minimalist), so the Reels name no government and no company.
+- Unused: punishment by pushing a wheelbarrow, "ONE WHEEL. AS REQUESTED"; "even the bike knows the way home".
