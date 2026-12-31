@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import re
 import sqlite3
+import time
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta
 from pathlib import Path
@@ -21,6 +22,7 @@ YT_TAGS = ["storytime", "shorts"]
 RECONCILE_AFTER = timedelta(minutes=20)  # an upload older than this with no answer was cut off by a crash
 IG_RETRIES = 2                           # fresh containers after Meta's own ERROR status (nothing was posted)
 IG_STUCK = timedelta(minutes=40)         # after ProcessingFailedError: still IN_PROGRESS this long = Meta dropped it
+IG_FETCH_S = 180                         # how long Meta gets to fetch a Reel sent by link
 IG_STUCK_RETRIES = 8                     # fresh uploads for that Meta-side timeout (it passes on a later try)
 YT_REFUSALS = 3                          # refused uploads before the video is held for a person to look at
 CHECK_TRIES = 3                          # unreadable file / failed encode: tries before the video is held
@@ -566,6 +568,7 @@ def reels(platform: str, l: Ledger, cfg: dict, d: Deps) -> int:
         conf = ch.get(platform)
         if not conf:
             continue
+        conf = {**conf, "drive_token": f"drive_{ch['yt_token']}", "drive_folder": f"{ch['name']} archive"}
         ig = getattr(d, platform).client(conf)  # this channel's own account
         try:
             for p in l.q("SELECT p.*, v.folder, v.description FROM posts p JOIN videos v ON v.id=p.video_id WHERE "
@@ -694,6 +697,8 @@ def _advance(platform: str, l: Ledger, d: Deps, p, conf: dict) -> int:
     if p["next_try_at"] and parse(p["next_try_at"]) > now():
         return 0
     try:
+        if st == "retry" and platform == "instagram" and _by_link(l, d, p, conf, ig):
+            return 0  # Meta has the file; the next tick publishes it
         if st == "retry":
             cid = ig.create(_caption(l, p), ai_label=conf["ai_label"], trial=False)
             l.move_post(vid, row, "retry", "container", container_id=cid)
@@ -767,6 +772,25 @@ def _advance(platform: str, l: Ledger, d: Deps, p, conf: dict) -> int:
         # an outage doesn't use up the Reel's tries; its own problems (and account blocks) do
         l.fail_step(vid, row, str(e), retry_in_s=30 * 60, max_attempts=4, counts=blame(str(e)) != "outage")
     return 0
+
+
+def _by_link(l: Ledger, d: Deps, p, conf: dict, ig) -> bool:
+    """A Reel whose direct upload Meta dropped goes again as a link Meta fetches itself (31 Dec: the same files that hung
+    for hours were ready in under a minute). False: not such a Reel, or no Drive here, so it is uploaded as before."""
+    token = d.data / conf.get("drive_token", "")
+    if d.drive is None or not token.is_file() or not re.search("Meta dropped|EXPIRED", p["last_error"] or ""):
+        return False
+    f, left = _reel_file("instagram", l, p, "")
+    if left:
+        return False
+    with d.drive(token).public_link(f, conf["drive_folder"]) as link:
+        cid = ig.create(_caption(l, p), ai_label=conf["ai_label"], trial=False, link=link)
+        l.move_post(p["video_id"], p["platform"], "retry", "container", container_id=cid)
+        l.move_post(p["video_id"], p["platform"], "container", "processing", last_error="")
+        end = time.time() + IG_FETCH_S
+        while ig.state(cid)[0] == "IN_PROGRESS" and time.time() < end:
+            time.sleep(6)
+    return True
 
 
 def _fb_recut(l: Ledger, p, why: str) -> bool:

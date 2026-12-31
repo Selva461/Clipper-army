@@ -54,13 +54,16 @@ class Client:
         q = ig.quota(self.account(), self.token())
         return int(q.get("quota_usage", 0)), (q.get("config") or {}).get("quota_total")
 
-    def create(self, caption: str, *, ai_label: bool, trial: bool) -> str:
+    def create(self, caption: str, *, ai_label: bool, trial: bool, link: str = "") -> str:
         """A resumable Reels container. ai_label: Instagram's 'AI info' label (required since 2 Dec 2026 on realistic
         AI voices; is_ai_generated is in the publishing API since 22 Jun 2026). thumb_offset: the title card, shown
-        from the first frame, is the cover (Avles 17 Dec)."""
+        from the first frame, is the cover (Avles 17 Dec). link: Meta fetches the file from there, no send() needed."""
         from clipper.styles import tidy_punct
         params = {"media_type": "REELS", "upload_type": "resumable", "caption": tidy_punct(five_tags(caption)),
                   "share_to_feed": "true", "thumb_offset": "300", "access_token": self.token()}
+        if link:
+            del params["upload_type"]
+            params["video_url"] = link
         if ai_label:
             params["is_ai_generated"] = "true"
         if trial:

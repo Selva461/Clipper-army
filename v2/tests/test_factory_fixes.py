@@ -294,3 +294,38 @@ def test_a_chatty_voice_process_cannot_block_the_render(monkeypatch, tmp_path):
     p = core.tts_start([{"voice": "x", "speed": 1, "out": tmp_path / "a.wav", "lines": []}])
     rc = p.wait(timeout=20)                     # with stderr on a pipe this never returned (300 KB > the pipe)
     assert rc == 3 and len(p.stderr.read()) == 300000
+
+
+def test_a_reel_meta_dropped_goes_again_by_link(env, clip):
+    from contextlib import contextmanager
+
+    from test_factory import FakeDrive, FakeIG
+
+    class ByLink(FakeIG):
+        links = []
+
+        def create(self, caption, *, ai_label, trial, link=""):
+            self.links.append(link)
+            return super().create(caption, ai_label=ai_label, trial=trial)
+
+    class Shares(FakeDrive):
+        open = 0
+
+        @contextmanager
+        def public_link(self, path, folder):
+            Shares.open += 1
+            yield "https://link/" + path.name
+            Shares.open -= 1
+    l, d, yt, work = env
+    c = cfg(instagram={"per_day": 2, "min_gap_h": 4, "trial": False, "ai_label": True})
+    make_folder(work, "t_v3/001", clip)
+    stages.import_videos(l, c, d)
+    d.instagram, d.drive = ByLink([]), lambda token: Shares()
+    (d.data / f"drive_{c['channels']['t']['yt_token']}").write_text("{}")
+    l.claim("t_v3/001", "instagram", "retry")
+    l.db.execute("UPDATE posts SET last_error='Meta dropped the upload; sending it again'")
+    stages.instagram(l, c, d)
+    assert d.instagram.links == ["https://link/deliver_reels.mp4"] and Shares.open == 0
+    assert l.post("t_v3/001", "instagram")["state"] == "processing" and not d.instagram.published
+    stages.instagram(l, c, d)
+    assert l.post("t_v3/001", "instagram")["state"] == "published" and d.instagram.published == ["c1"]

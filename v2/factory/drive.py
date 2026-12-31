@@ -9,6 +9,7 @@ from __future__ import annotations
 import json
 import secrets
 import time
+from contextlib import contextmanager
 from pathlib import Path
 
 from clipper.common import ClipperError
@@ -97,6 +98,20 @@ class Drive:
             raise ClipperError(f"Drive download incomplete: {got} of {want} bytes")
         tmp.replace(dest)
         return want
+
+    @contextmanager
+    def public_link(self, path: Path, folder: str):
+        """A direct link anyone can fetch, for a Reel about to go public: a temporary copy, deleted again at the end."""
+        import requests
+        fid = self.upload(path, "reel-link.mp4", self.folder(folder))["id"]
+        try:
+            self._ok(requests.post(f"{API}/{fid}/permissions", json={"role": "reader", "type": "anyone"},
+                                   headers=self._h(), timeout=60), "share")
+            yield f"https://drive.usercontent.google.com/download?id={fid}&export=download&confirm=t"
+        finally:
+            r = requests.delete(f"{API}/{fid}", headers=self._h(), timeout=60)
+            if r.status_code >= 400 and r.status_code != 404:
+                raise ClipperError(f"Drive delete failed: HTTP {r.status_code} {r.text[:200]}")
 
     def put_text(self, name: str, parent: str, text: str) -> None:
         """Create or replace a small text file (the index) in a folder."""
