@@ -87,6 +87,30 @@
    "tag": "fogger",
    "volume": 0.5,
    "fallback_synth": "helicopter_roar"
+  },
+  {
+   "time": 6.75,
+   "tag": "joke_crickets",
+   "volume": 0.35,
+   "fallback_synth": "crickets"
+  },
+  {
+   "time": 8.9,
+   "tag": "joke_dun_dun_dun",
+   "volume": 0.6,
+   "fallback_synth": "dun_dun_dun"
+  },
+  {
+   "time": 13.05,
+   "tag": "joke_record_scratch",
+   "volume": 0.6,
+   "fallback_synth": "record_scratch"
+  },
+  {
+   "time": 17.7,
+   "tag": "joke_rimshot",
+   "volume": 0.6,
+   "fallback_synth": "rimshot"
   }
  ],
  "beds": [
@@ -94,42 +118,42 @@
    "start": 0,
    "end": 6.2,
    "kind": "kuthu",
-   "volume": 1,
+   "volume": 0.72,
    "tune": 2
   },
   {
    "start": 6.9,
    "end": 8.8,
    "kind": "sad",
-   "volume": 0.6,
+   "volume": 0.43,
    "tune": 0
   },
   {
    "start": 9.2,
    "end": 11.3,
    "kind": "mass",
-   "volume": 0.9,
+   "volume": 0.65,
    "tune": 0
   },
   {
    "start": 11.4,
    "end": 13.0,
    "kind": "sly",
-   "volume": 0.7,
+   "volume": 0.5,
    "tune": 0
   },
   {
    "start": 13.3,
    "end": 15.7,
    "kind": "mass",
-   "volume": 0.85,
+   "volume": 0.61,
    "tune": 0
   },
   {
    "start": 15.9,
    "end": 19,
    "kind": "kuthu",
-   "volume": 0.95,
+   "volume": 0.68,
    "tune": 2
   }
  ],

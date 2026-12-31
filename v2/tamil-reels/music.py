@@ -74,6 +74,19 @@ def parai(low):
     return np.tanh(1.6 * (skin + noise(.22, 1400, 7500, 3) * np.exp(-t * (120 if low else 85)) * 1.1))
 
 
+@lru_cache(None)
+def block():
+    t = clock(.09)
+    return np.sin(2 * np.pi * 1150 * t) * np.exp(-t * 70) + .5 * np.sin(2 * np.pi * 1730 * t) * np.exp(-t * 90)
+
+
+def tuba(f, dur):
+    """The instrument that walks behind every fool."""
+    t = clock(dur)
+    p = 2 * np.pi * np.cumsum(f * (1 - .12 * np.exp(-t * 45))) / SR
+    return waves(p, (1, .8, .55, .4, .22, .12)) * np.minimum(1, t / .015) * np.exp(-t * 3.5) * np.minimum(1, (dur - t) / .05) * .4
+
+
 def sub(f, dur, slide=1.0):
     """The long 808 bass; `slide` bends it toward another note."""
     t = clock(dur)
@@ -198,17 +211,14 @@ def mass(dur, which=0):
 
 
 def sly(dur, which=0):
-    """Somebody is up to something: plucks, finger snaps and a bass on tiptoe."""
+    """Somebody is up to something: a fat tuba on tiptoe, plucks between its steps and a wood block."""
     step = 60 / 104 / 4
     out = np.zeros(int(dur * SR))
-    play(out, "X.....X...X.....", step, kick(), .6)
-    play(out, "....X.......X...", step, clap(), .38)
-    play(out, "..x...xx..x..x.x", step, parai(False), .3)
-    play(out, "x.x.x.xxx.x.x.x.", step, hat(), .2)
-    for b in range(int(dur / step / 16) + 1):
-        for k, s in ((0, 0), (6, 2), (10, 4), (14, 3)):
-            sound.put(out, sub(pitch(s, -1), step * 2.6), (b * 16 + k) * step, .55)
-    return finish(roll(out + bell(SLY[which % len(SLY)], step, dur, 2) * .5 + bell(SLY[which % len(SLY)], step, dur) * .3, step))
+    walk = (0, 4, 1, 4, 2, 4, 3, 1) if which % 2 == 0 else (4, 0, 3, 0, 2, 0, 1, 0)
+    for i in range(int(dur / step / 4) + 1):
+        sound.put(out, tuba(pitch(walk[i % 8], -1), step * 2.2), i * 4 * step, .9)
+    play(out, "..x...x...x..xx.", step, block(), .3)
+    return finish(out + bell(SLY[which % len(SLY)], step, dur, 2) * .45)
 
 
 def news(dur, which=0):

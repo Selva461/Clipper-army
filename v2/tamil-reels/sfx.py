@@ -155,8 +155,80 @@ def plate_spin(rng):
     return out
 
 
+# ---- the joke sounds everybody knows by type; these are our own, not the famous recordings
+def record_scratch(rng):
+    """The music stops because somebody said something stupid."""
+    t = clock(0.55)
+    hand = np.interp(t, (0, 0.09, 0.16, 0.27, 0.36, 0.55), (1, 3.4, 0.6, 3.0, 1.2, 0.15))
+    groove = np.interp(np.cumsum(hand) % len(t), np.arange(len(t)), hiss(0.55, rng, 300, 5000))
+    return (groove + 0.5 * np.sin(2 * np.pi * np.cumsum(260 * hand) / SR)) * np.abs(np.interp(t, (0, 0.13, 0.15, 0.31, 0.33, 0.55), (1, 0.8, 0.1, 1, 0.3, 0)))
+
+
+def brass(f, dur, wobble=0.0):
+    t = clock(dur)
+    p = 2 * np.pi * np.cumsum(f * (1 + wobble * np.sin(2 * np.pi * 6 * t))) / SR
+    return np.tanh(sum(np.sin(h * p) * (1 - np.exp(-t * 60 / h)) / h ** 0.8 for h in range(1, 10))) * np.minimum(1, t / 0.02) * np.minimum(1, (dur - t) / 0.04)
+
+
+def sad_trombone(rng):
+    """Four notes down the stairs, the last one lies there."""
+    out = np.zeros(int(2.0 * SR))
+    for i, f in enumerate((311, 293.7, 277.2)):
+        sound.put(out, brass(np.full(int(0.27 * SR), f), 0.27), i * 0.3, 0.8)
+    n = int(1.05 * SR)
+    sound.put(out, brass(np.linspace(261.6, 236, n), 1.05, 0.035) * np.linspace(1, 0.35, n), 0.9)
+    return out
+
+
+def dun_dun_dun(rng):
+    """The terrible truth, in three notes."""
+    out = np.zeros(int(2.2 * SR))
+    for at, dur, notes in ((0, 0.22, (73.4, 146.8, 220)), (0.27, 0.22, (69.3, 138.6, 207.7)), (0.54, 1.6, (61.7, 123.5, 174.6, 246.9))):
+        x = sum(brass(np.full(int(dur * SR), f), dur) for f in notes)
+        sound.put(out, x * np.exp(-clock(dur) * (1.6 if dur > 1 else 0)), at)
+        sound.put(out, heavy_thud(rng), at, 1.2)
+    return out
+
+
+def crickets(rng):
+    """Nobody laughs."""
+    t = clock(1.7)
+    chirp = np.clip(np.sin(2 * np.pi * 31 * t), 0, 1) * (np.sin(2 * np.pi * 1.75 * t) > -0.1)
+    return np.sin(2 * np.pi * 4350 * t) * chirp * np.minimum(1, (1.7 - t) / 0.2) + 0.4 * np.sin(2 * np.pi * 3700 * t) * np.roll(chirp, SR // 5)
+
+
+def rimshot(rng):
+    """Ba-dum-tss."""
+    out, t = np.zeros(int(1.3 * SR)), clock(0.9)
+    for at, f in ((0, 210), (0.13, 150)):
+        sound.put(out, sweep(f * 1.3, f, 0.2) * np.exp(-clock(0.2) * 22) + hiss(0.2, rng, 800, 6000) * np.exp(-clock(0.2) * 60) * 0.5, at)
+    sound.put(out, hiss(0.9, rng, lo=4500) * np.exp(-t * 5) * 0.9 + sweep(120, 50, 0.9, 0.4) * np.exp(-t * 14), 0.36)
+    return out
+
+
+def air_horn(rng):
+    """Three proud blasts for something not worth one."""
+    out = np.zeros(int(1.25 * SR))
+    for at, dur in ((0, 0.13), (0.17, 0.13), (0.34, 0.8)):
+        n = int(dur * SR)
+        bend = np.interp(clock(dur)[:n], (0, 0.04, dur * 0.7, dur), (0.93, 1, 1, 0.9))
+        sound.put(out, sum(brass(f * bend, dur) for f in (466, 554, 698)), at)
+    return out
+
+
+def slide_up(rng):
+    t = clock(0.75)
+    return sweep(420, 1500, 0.75, 1.2) * np.minimum(1, t / 0.03) * np.minimum(1, (0.75 - t) / 0.04) * (1 + 0.1 * np.sin(2 * np.pi * 9 * t))
+
+
+def slide_down(rng):
+    t = clock(0.95)
+    return np.sin(2 * np.pi * np.cumsum(1500 * (300 / 1500) ** (t / 0.95) * (1 + 0.02 * np.sin(2 * np.pi * 8 * t))) / SR) * np.minimum(1, t / 0.03) * np.minimum(1, (0.95 - t) / 0.06)
+
+
+MEMES = (record_scratch, sad_trombone, dun_dun_dun, crickets, rimshot, air_horn, slide_up, slide_down)
 SYNTHS = {f.__name__: f for f in (sharp_click, heavy_thud, horror_sting, sonic_boom, cartoon_sprint, magic_shield, electric_spark, phone_ping, radar_ping, helicopter_roar, lightsaber_hum, power_down,
-                                  power_up, whoosh, boing, cloth_snap, creak, glide, slurp, plate_spin)}
+                                  power_up, whoosh, boing, cloth_snap, creak, glide, slurp, plate_spin, *MEMES)}
 
 
 # ---- music beds, all ours

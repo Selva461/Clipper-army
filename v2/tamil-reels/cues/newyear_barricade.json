@@ -124,6 +124,24 @@
    "tag": "clap",
    "volume": 0.9,
    "fallback_synth": "heavy_thud"
+  },
+  {
+   "time": 4.5,
+   "tag": "joke_record_scratch",
+   "volume": 0.7,
+   "fallback_synth": "record_scratch"
+  },
+  {
+   "time": 9.4,
+   "tag": "joke_dun_dun_dun",
+   "volume": 0.5,
+   "fallback_synth": "dun_dun_dun"
+  },
+  {
+   "time": 12.3,
+   "tag": "joke_record_scratch",
+   "volume": 0.6,
+   "fallback_synth": "record_scratch"
   }
  ],
  "beds": [
@@ -131,42 +149,42 @@
    "start": 0,
    "end": 4.5,
    "kind": "kuthu",
-   "volume": 0.95,
+   "volume": 0.68,
    "tune": 0
   },
   {
    "start": 4.9,
    "end": 6.85,
    "kind": "mass",
-   "volume": 0.7,
+   "volume": 0.5,
    "tune": 1
   },
   {
    "start": 6.95,
    "end": 9.4,
    "kind": "sly",
-   "volume": 0.8,
+   "volume": 0.58,
    "tune": 0
   },
   {
    "start": 9.5,
    "end": 12.2,
    "kind": "sad",
-   "volume": 0.75,
+   "volume": 0.54,
    "tune": 0
   },
   {
    "start": 12.45,
    "end": 16.2,
    "kind": "mass",
-   "volume": 0.85,
+   "volume": 0.61,
    "tune": 0
   },
   {
    "start": 16.35,
    "end": 19,
    "kind": "kuthu",
-   "volume": 1,
+   "volume": 0.72,
    "tune": 0
   }
  ],

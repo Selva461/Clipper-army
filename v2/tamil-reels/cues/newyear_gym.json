@@ -111,6 +111,36 @@
    "tag": "cylinder",
    "volume": 0.9,
    "fallback_synth": "heavy_thud"
+  },
+  {
+   "time": 6.3,
+   "tag": "joke_slide_up",
+   "volume": 0.45,
+   "fallback_synth": "slide_up"
+  },
+  {
+   "time": 8.5,
+   "tag": "joke_boing",
+   "volume": 0.6,
+   "fallback_synth": "boing"
+  },
+  {
+   "time": 12.9,
+   "tag": "joke_record_scratch",
+   "volume": 0.7,
+   "fallback_synth": "record_scratch"
+  },
+  {
+   "time": 16.5,
+   "tag": "joke_dun_dun_dun",
+   "volume": 0.4,
+   "fallback_synth": "dun_dun_dun"
+  },
+  {
+   "time": 18.4,
+   "tag": "joke_rimshot",
+   "volume": 0.5,
+   "fallback_synth": "rimshot"
   }
  ],
  "beds": [
@@ -118,42 +148,42 @@
    "start": 0,
    "end": 6.2,
    "kind": "mass",
-   "volume": 0.95,
+   "volume": 0.68,
    "tune": 1
   },
   {
    "start": 6.6,
    "end": 8.4,
    "kind": "sly",
-   "volume": 0.7,
+   "volume": 0.5,
    "tune": 0
   },
   {
    "start": 8.75,
    "end": 12.7,
    "kind": "kuthu",
-   "volume": 0.95,
+   "volume": 0.68,
    "tune": 2
   },
   {
    "start": 13.0,
    "end": 15.0,
    "kind": "mass",
-   "volume": 0.8,
+   "volume": 0.58,
    "tune": 0
   },
   {
    "start": 15.1,
    "end": 16.6,
    "kind": "sly",
-   "volume": 0.7,
+   "volume": 0.5,
    "tune": 0
   },
   {
    "start": 16.8,
    "end": 19,
    "kind": "kuthu",
-   "volume": 1,
+   "volume": 0.72,
    "tune": 2
   }
  ],

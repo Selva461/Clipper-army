@@ -107,6 +107,30 @@
    "tag": "laptop_shuts",
    "volume": 0.8,
    "fallback_synth": "heavy_thud"
+  },
+  {
+   "time": 2.5,
+   "tag": "joke_air_horn",
+   "volume": 0.5,
+   "fallback_synth": "air_horn"
+  },
+  {
+   "time": 8.5,
+   "tag": "joke_record_scratch",
+   "volume": 0.6,
+   "fallback_synth": "record_scratch"
+  },
+  {
+   "time": 12.95,
+   "tag": "joke_slide_down",
+   "volume": 0.5,
+   "fallback_synth": "slide_down"
+  },
+  {
+   "time": 18.3,
+   "tag": "joke_rimshot",
+   "volume": 0.6,
+   "fallback_synth": "rimshot"
   }
  ],
  "beds": [
@@ -114,35 +138,35 @@
    "start": 0,
    "end": 2.5,
    "kind": "news",
-   "volume": 0.8,
+   "volume": 0.58,
    "tune": 1
   },
   {
    "start": 2.65,
    "end": 8.4,
    "kind": "kuthu",
-   "volume": 0.95,
+   "volume": 0.68,
    "tune": 3
   },
   {
    "start": 8.6,
    "end": 12.9,
    "kind": "sly",
-   "volume": 0.8,
+   "volume": 0.58,
    "tune": 0
   },
   {
    "start": 13.1,
    "end": 15.7,
    "kind": "news",
-   "volume": 0.8,
+   "volume": 0.58,
    "tune": 1
   },
   {
    "start": 16.0,
    "end": 19.5,
    "kind": "kuthu",
-   "volume": 1,
+   "volume": 0.72,
    "tune": 3
   }
  ],

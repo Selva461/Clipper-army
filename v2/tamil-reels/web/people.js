@@ -7,7 +7,7 @@ import { clamp, mix, lerp3 } from './moves.js';
 import { Life, blink, dart } from './life.js';
 import { skinOf, clothOf } from './cloth.js';
 
-const SPEAKS = { hero: 'hero', appa: 'appa', laundry: 'monster', friend: 'friend', amma: 'amma', police: 'police' };        // the names in cues/<episode>.json
+const SPEAKS = { hero: 'hero', appa: 'appa', laundry: 'monster', friend: 'friend', amma: 'amma', police: 'police', manager: 'manager', speaker: 'hero' };        // the names in cues/<episode>.json
 export const cast = [];                // everybody on this set
 
 const canvas = (w, h, draw) => { const c = Object.assign(document.createElement('canvas'), { width: w, height: h }); draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; return t; };
@@ -21,6 +21,8 @@ export const LOOKS = {
   friend: { skin: 0x7d4a2a, shirt: 0x1f9e96, sleeve: 0x1f9e96, bare: true, leg: 'lungi', hair: 'mop', slippers: 0xd8a12a, wide: 1.12 },
   amma: { skin: 0xa3663b, shirt: 0x8e1f4f, sleeve: 0x8e1f4f, bare: true, leg: 'veshti', drape: 0x1f8a5b, hair: 'bun', slippers: 0x7a2f1d, wide: 1.08, pallu: true },
   police: { skin: 0x8f5734, shirt: 0xb08d57, sleeve: 0xb08d57, bare: true, leg: 'jeans', trousers: 0x8a6d42, hair: 'bald', slippers: 0x2a1c14, wide: 1.2, belly: true, moustache: true, cap: true },
+  speaker: { skin: 0xa8683c, shirt: 0x23376e, sleeve: 0x23376e, bare: true, leg: 'lungi', hair: 'mop', slippers: 0x2f7de0, tie: 0xd8221e },        // Bala dressed for the camera, from the waist up
+  manager: { skin: 0xb07a4e, shirt: 0xbfd6ee, sleeve: 0xbfd6ee, bare: true, leg: 'jeans', trousers: 0x2a2f3a, hair: 'mop', slippers: 0x1c1613, wide: 1.1, glasses: true, tie: 0x7a1f3a },
   laundry: { skin: null, shirt: 0x4b4f63, sleeve: 0x4b4f63, bare: false, leg: 'jeans', hair: 'hood' },
 };
 export const FACES = {                 // eye size, pupil size, lids 0 open to 1 shut, brow height and tilt (+ is angry), mouth: width, opening, smile
@@ -89,6 +91,7 @@ export function person(kind) {
   root.add(body); body.add(hips, chest); chest.add(neck); neck.position.y = .5; H.g.position.y = .27; if (!empty) chest.add(rod(.072, .14, skin, [0, .5, 0]));
   const torso = lathe([[.001, -.1], [.15, -.1], [.178, -.05], [.172, .12], [.186, .3], [.17, .41], [.1, .48], [.001, .5]].map(([x, y]) => [x * wide * (look.belly && y > -.05 && y < .25 ? 1.12 : 1), y]), shirt); torso.scale.z = look.belly ? 1.02 : .8; chest.add(torso);
   if (look.pallu) { const m = clothOf(look.drape, { side: THREE.DoubleSide }), over = new THREE.CatmullRomCurve3([V(-.2, -.08, .1), V(-.08, .1, .185), V(.08, .3, .185), V(.17, .45, .08), V(.17, .47, -.06), V(.17, .3, -.2), V(.17, 0, -.24), V(.16, -.35, -.27)]), n = 40, geo = new THREE.PlaneGeometry(1, 1, 6, n), q = geo.attributes.position; for (let i = 0; i < q.count; i++) { const u = .5 - q.getY(i), c = over.getPoint(clamp(u)), d = over.getTangent(clamp(u)), side = V(1, 0, 0).addScaledVector(d, -d.x).normalize(), w = q.getX(i) * mix(.26, .2, u); q.setXYZ(i, c.x + side.x * w, c.y + side.y * w, c.z + side.z * w + .012 * Math.sin(q.getX(i) * 20)); } geo.computeVertexNormals(); chest.add(mesh(geo, m)); }
+  if (look.tie) { const silk = tone(look.tie, .45), white = tone(0xf7f5ee, .8); chest.add(slab(.1, .17, .03, white, [0, .37, .128], [-.16, 0, 0], .02), slab(.05, .05, .04, silk, [0, .42, .14], [-.16, 0, 0], .015), slab(.062, .32, .022, silk, [0, .24, .152], [-.02, 0, 0], .012)); }
   if (look.belly) for (const x of [-1, 1]) chest.add(ball(.1, skin, [x * .2, .4, 0]));
   if (empty) { const pocket = slab(.24, .13, .03, tone(0x3c4052, .9), [0, .06, .145], [-.05, 0, 0], .03); chest.add(pocket); chest.add(ring(.158, .026, shirt, [0, -.09, 0], [Math.PI / 2, 0, 0])); torso.scale.z = .82; }
   else if (kind === 'hero') chest.add(ring(.088, .014, tone(0xf2d14a, .7), [0, .475, 0], [Math.PI / 2 - .1, 0, 0]));

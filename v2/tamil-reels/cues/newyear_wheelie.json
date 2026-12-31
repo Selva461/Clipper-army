@@ -112,6 +112,30 @@
    "tag": "chappal_hits",
    "volume": 1,
    "fallback_synth": "heavy_thud"
+  },
+  {
+   "time": 8.55,
+   "tag": "joke_dun_dun_dun",
+   "volume": 0.7,
+   "fallback_synth": "dun_dun_dun"
+  },
+  {
+   "time": 12.75,
+   "tag": "joke_boing",
+   "volume": 0.8,
+   "fallback_synth": "boing"
+  },
+  {
+   "time": 13.0,
+   "tag": "joke_sad_trombone",
+   "volume": 0.35,
+   "fallback_synth": "sad_trombone"
+  },
+  {
+   "time": 19.3,
+   "tag": "joke_rimshot",
+   "volume": 0.7,
+   "fallback_synth": "rimshot"
   }
  ],
  "beds": [
@@ -119,56 +143,56 @@
    "start": 0,
    "end": 3.8,
    "kind": "kuthu",
-   "volume": 0.95,
+   "volume": 0.68,
    "tune": 1
   },
   {
    "start": 3.85,
    "end": 6.4,
    "kind": "news",
-   "volume": 0.75,
+   "volume": 0.54,
    "tune": 0
   },
   {
    "start": 6.5,
    "end": 8.5,
    "kind": "sly",
-   "volume": 0.75,
+   "volume": 0.54,
    "tune": 1
   },
   {
    "start": 9.0,
    "end": 10.2,
    "kind": "mass",
-   "volume": 0.8,
+   "volume": 0.58,
    "tune": 1
   },
   {
    "start": 10.95,
    "end": 12.7,
    "kind": "kuthu",
-   "volume": 1,
+   "volume": 0.72,
    "tune": 1
   },
   {
    "start": 13.3,
    "end": 16.1,
    "kind": "mass",
-   "volume": 0.85,
+   "volume": 0.61,
    "tune": 1
   },
   {
    "start": 16.25,
    "end": 18.6,
    "kind": "sly",
-   "volume": 0.85,
+   "volume": 0.61,
    "tune": 1
   },
   {
    "start": 19.25,
    "end": 20,
    "kind": "news",
-   "volume": 0.9,
+   "volume": 0.65,
    "tune": 0
   }
  ],
