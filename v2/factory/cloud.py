@@ -19,6 +19,7 @@ from pathlib import Path
 from clipper.common import ClipperError, env, http_json
 
 from . import media, parts, plan
+from .instagram import five_tags
 from .ledger import Ledger, iso, now, parse
 from .youtube import Channel  # its token refresh works for any Google sign-in file
 
@@ -221,7 +222,7 @@ def _channel(l: Ledger, d, key: str, ch: dict, conf: dict, sent: int, drive_toke
             if files.get(name, {}).get("size") != size:
                 box.write(name, f.read_bytes(), files.get(name, {}).get("id", ""), "video/mp4")
         k, n = parts.split(v["row"])[1], parts.total(l, v["id"], "instagram")
-        queue.append({"id": item, "caption": tidy_punct(parts.caption(v["description"], k, n)), "video": name,
+        queue.append({"id": item, "caption": tidy_punct(five_tags(parts.caption(v["description"], k, n))), "video": name,
                       "bytes": size})
 
     if on:

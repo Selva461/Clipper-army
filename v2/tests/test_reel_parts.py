@@ -303,3 +303,12 @@ def test_drive_download_is_checked_by_size_and_never_leaves_a_half_file(tmp_path
     assert not dest.exists() and not (tmp_path / "final.mp4.part").exists()
     monkeypatch.setattr(requests, "get", lambda *a, **k: R(b"x" * 10))
     assert dv.download("f1", dest) == 10 and dest.read_bytes() == b"x" * 10
+
+
+def test_instagram_gets_five_hashtags_the_others_get_all():
+    from factory.instagram import five_tags
+    text = "Story #1 of 2.\n\nSources\nLivy\n\n"
+    tags = " ".join(f"#t{i}" for i in range(12))
+    assert five_tags("Sources\nLivy\n\n" + tags + "\n") == "Sources\nLivy\n\n#t0 #t1 #t2 #t3 #t4\n"
+    assert five_tags("no tags, C#sharp") == "no tags, C#sharp"
+    assert five_tags(text + "#a #b").endswith("#a #b")

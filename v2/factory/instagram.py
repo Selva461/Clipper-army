@@ -9,12 +9,26 @@ allows a fresh container.
 """
 from __future__ import annotations
 
+import re
 from pathlib import Path
 
 from clipper import publish_instagram as ig
 from clipper.common import ClipperError, env, require_env
 
 from .blame import blame
+
+MAX_TAGS = 5  # Instagram's own limit per post; YouTube and Facebook get the whole list
+
+
+def five_tags(caption: str) -> str:
+    """The caption with only its first five hashtags: descriptions put the most specific ones first."""
+    seen = 0
+
+    def keep(m):
+        nonlocal seen
+        seen += 1
+        return m[0] if seen <= MAX_TAGS else ""
+    return re.sub(r"[ \t]*(?<!\w)#\w+", keep, caption)
 
 
 class Client:
@@ -45,7 +59,7 @@ class Client:
         AI voices; is_ai_generated is in the publishing API since 22 Jun 2026). thumb_offset: the title card, shown
         from the first frame, is the cover (Avles 17 Dec)."""
         from clipper.styles import tidy_punct
-        params = {"media_type": "REELS", "upload_type": "resumable", "caption": tidy_punct(caption),
+        params = {"media_type": "REELS", "upload_type": "resumable", "caption": tidy_punct(five_tags(caption)),
                   "share_to_feed": "true", "thumb_offset": "300", "access_token": self.token()}
         if ai_label:
             params["is_ai_generated"] = "true"
