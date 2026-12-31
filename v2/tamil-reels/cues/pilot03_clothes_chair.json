@@ -44,15 +44,15 @@
     {"start": 22.6, "end": 23.7, "kind": "sneak", "volume": 0.5}
   ],
   "voices": [
-    {"start": 0.9, "end": 3.6, "who": "hero", "text": "யாரோ... என்னையே பாக்குற மாதிரி இருக்கே...", "style": "sleepy, uneasy whisper"},
-    {"start": 5.0, "end": 7.0, "who": "hero", "text": "யாருடா அது... மூலைல நிக்கிறது?", "style": "trembling whisper, teeth chattering"},
-    {"start": 7.35, "end": 8.5, "who": "hero", "text": "எனக்கு பயமே இல்ல!", "style": "pretending to be brave, but the voice shakes and cracks"},
-    {"start": 9.6, "end": 11.4, "who": "hero", "text": "இது அம்மாவோட செருப்பு டா!", "style": "over-dramatic film hero announcing his legendary weapon"},
-    {"start": 11.7, "end": 13.25, "who": "hero", "text": "வாடா! வந்து பாரு டா!", "style": "loud shaky challenge"},
-    {"start": 14.7, "end": 16.4, "who": "hero", "text": "ச்சே... என் துணிதானா?", "style": "flat, embarrassed, let down"},
-    {"start": 16.75, "end": 18.0, "who": "hero", "text": "நாளைக்கு துவைக்கிறேன்...", "style": "lazy, yawning, falling asleep"},
-    {"start": 20.1, "end": 21.6, "who": "monster", "text": "ஒரு மாசமா... நாளைக்கா?", "style": "deep, deeply hurt and fed up, like a disappointed relative"},
-    {"start": 22.1, "end": 23.25, "who": "monster", "text": "நானே துவைச்சுக்கறேன்!", "style": "dignified, offended soldier reporting for duty"},
-    {"start": 23.4, "end": 24.0, "who": "hero", "text": "அம்மாஆ!", "style": "high-pitched scream"}
+    {"start": 0.9, "end": 3.7, "who": "hero", "text": "யாரோ... என்னையே பாக்குற மாதிரி இருக்கே...", "style": "sleepy, uneasy whisper", "take": [[0, 0.61], [0.92, 1.55], [1.82, 2.98]]},
+    {"start": 4.95, "end": 7.15, "who": "hero", "text": "யாருடா அது... மூலைல நிக்கிறது?", "style": "trembling whisper, teeth chattering", "take": [[4.62, 5.89], [6.34, 7.21]]},
+    {"start": 7.3, "end": 8.65, "who": "hero", "text": "எனக்கு பயமே இல்ல!", "style": "pretending to be brave, but the voice shakes and cracks", "take": [[8.3, 8.76], [8.96, 9.13], [9.28, 9.96]]},
+    {"start": 9.5, "end": 11.35, "who": "hero", "text": "இது அம்மாவோட செருப்பு டா!", "style": "over-dramatic film hero announcing his legendary weapon", "take": [[10.41, 10.8], [11.12, 12.43]]},
+    {"start": 11.55, "end": 13.3, "who": "hero", "text": "வாடா! வந்து பாரு டா!", "style": "loud shaky challenge", "take": [[13.27, 13.97], [14.21, 15.15]]},
+    {"start": 14.7, "end": 16.4, "who": "hero", "text": "ச்சே... என் துணிதானா?", "style": "flat, embarrassed, let down", "take": [[16.19, 16.67], [17.2, 18.18]]},
+    {"start": 16.5, "end": 18.25, "who": "hero", "text": "நாளைக்கு துவைக்கிறேன்...", "style": "lazy, yawning, falling asleep", "take": [[19.36, 20.74], [21.1, 21.71]]},
+    {"start": 19.9, "end": 21.9, "who": "monster", "text": "ஒரு மாசமா... நாளைக்கா?", "style": "deep, deeply hurt and fed up, like a disappointed relative", "take": [[0, 1.61], [2.58, 3.62]]},
+    {"start": 21.93, "end": 23.2, "who": "monster", "text": "நானே துவைச்சுக்கறேன்!", "style": "dignified, offended soldier reporting for duty", "take": [[4.53, 6.14]]},
+    {"start": 23.22, "end": 24.0, "who": "hero", "text": "அம்மாஆ!", "style": "high-pitched scream", "take": [[22.69, 23.6]]}
   ]
 }

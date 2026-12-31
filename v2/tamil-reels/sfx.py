@@ -250,9 +250,9 @@ def mix(ep, folder):
     t = clock(0.5)
     room = rng.normal(0, 1, (len(t), 2)) * np.exp(-t * 11)[:, None]          # a small tiled hall
     said, talking = speech(ep)
-    others = hits * (1 - 0.6 * talking) + music * (1 - 0.7 * talking)
-    dry = others + said * 1.9
-    wet = np.stack([fftconvolve(others + said * 0.7, room[:, c])[: len(dry)] for c in (0, 1)], axis=1)
+    others = hits * (1 - 0.45 * talking) + music * (1 - 0.6 * talking)
+    dry = others + said * 1.4
+    wet = np.stack([fftconvolve(others + said * 0.5, room[:, c])[: len(dry)] for c in (0, 1)], axis=1)
     out = np.tanh((dry[:, None] + wet / np.abs(wet).max() * 0.16) * 1.1)
     out *= np.minimum(1, np.arange(len(out))[::-1] / (0.03 * SR))[:, None]
     premix = Path(folder) / "premix.wav"

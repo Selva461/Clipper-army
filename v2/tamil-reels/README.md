@@ -1,6 +1,6 @@
 # Tamil comedy Reels
 
-Short 3D comedies set in a Tamil home: 24 s, 1080x1920, 30 frames a second, no spoken words, big captions, our own sounds.
+Short 3D comedies set in a Tamil home: 24 s, 1080x1920, 30 frames a second, comic Tamil voices, big captions, our own sounds.
 They come from the handoff pack in the Gemini chat "Tamil 3D Reel Prompts" (31 Dec 2026). Nothing here posts.
 
     python reel.py pilot01_hall_sprint --preview-frames     six check pictures on one sheet
@@ -11,7 +11,7 @@ Without a graphics card set `INVENT_SOFTWARE=1` (10 to 15 minutes a Reel with fo
 
 | File | What it holds |
 |---|---|
-| `cues/<episode>.json` | captions, check times and sounds. `sfx` is the pack's list; `extra_sfx` and `beds` (music) are ours |
+| `cues/<episode>.json` | captions, check times and sounds. `sfx` is the pack's list; `extra_sfx`, `beds` (music) and `voices` are ours |
 | `web/<episode>.js` | the scenes: one function that draws any moment from its time alone |
 | `web/set.js` | hall, doorway, bedroom, props, bedsheet, dome, the endless hall |
 | `web/people.js` | hero, Appa, the laundry; faces and poses |
@@ -20,12 +20,19 @@ Without a graphics card set `INVENT_SOFTWARE=1` (10 to 15 minutes a Reel with fo
 | `web/film.js` | motion blur, shade in corners, film tones |
 | `web/cloth.js` | skin, cloth and plaster |
 | `sfx.py` | makes every sound; a file `assets/sfx/<tag>.wav` or `.ogg` replaces the made one |
+| `voices.py` | the three characters: which stock voice reads them, how it becomes a cartoon, how it fits its place, how far mouths open |
 
 The engine underneath (browser farm, encoder, shapes, font, drum and string) is `../invent`. Its `draw` and `encode` take a
 list of web folders since this module exists; nothing else there changed.
 
 Springs need a past, so for each picture `web/main.js` plays the last third of a second again without drawing it. A frame still depends on
 its number alone. An episode must therefore list its shot changes in `CUTS`, or movement would smear across a cut.
+
+Voices: `python voices.py <episode>` reads the missing lines, one request for each character (it needs the Gemini key, so it runs on the
+laptop), saves `assets/voices/<episode>-<who>.wav` and prints the pieces of sound in it. Write the pieces of every line into its `take`.
+A line is sped up at most 1.4 times to fit between `start` and `end`; beyond that the mix stops with an error. While somebody speaks, sounds
+and music step back; mouths (and the laundry's red eyes) follow the loudness. Stock voices only: never copy a real person's voice or
+take sound from somebody's video. Why the lines are as they are: `docs/research/tamil-comic-voices-2026-12-31.md`.
 
 New episode: one cue file and one scene file of the same name. Poses are lists of points in metres, see the top of `people.js`.
 

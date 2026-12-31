@@ -52,15 +52,16 @@
     {"start": 18.8, "end": 20.6, "kind": "sneak", "volume": 0.45}
   ],
   "voices": [
-    {"start": 0.15, "end": 3.95, "who": "hero", "text": "ஹால் லைட்ட ஆஃப் பண்ணணும்... உயிரோட திரும்பி வரணும்!", "style": "tense secret whisper to himself, scared but treating it like a deadly mission"},
-    {"start": 4.95, "end": 6.5, "who": "monster", "text": "எங்கடா போற... தம்பி?", "style": "slow, creepy, teasing ghost, stretching the last word"},
-    {"start": 6.65, "end": 7.85, "who": "hero", "text": "ஐயோ... அம்மா!", "style": "voice cracks from a frozen whimper into a high panicked yelp"},
-    {"start": 8.35, "end": 12.1, "who": "hero", "text": "அம்மா அம்மா அம்மா! வந்துட்டேன் வந்துட்டேன்! கால புடிச்சிடாத!", "style": "running for his life, breathless, very fast, high-pitched panic"},
-    {"start": 12.35, "end": 13.95, "who": "hero", "text": "பெட்ட்டுடா சாமி!", "style": "long heroic battle cry while diving through the air"},
-    {"start": 16.35, "end": 17.2, "who": "monster", "text": "ச்சே! பெட்ஷீட்டா?", "style": "a scary ghost suddenly annoyed and disappointed, like someone who missed the bus"},
-    {"start": 17.35, "end": 18.75, "who": "hero", "text": "பெட்ஷீட் போட்டா பேய் தொடாது!", "style": "smug, proud, know-it-all"},
-    {"start": 18.95, "end": 20.55, "who": "hero", "text": "அட... துவைச்ச துணி டா இது!", "style": "flat, embarrassed, let down"},
-    {"start": 21.3, "end": 22.6, "who": "hero", "text": "ஐயய்யோ... ஃபோன் ஹால்ல இருக்கு!", "style": "slow horrified realisation, whispered"},
-    {"start": 23.05, "end": 23.95, "who": "monster", "text": "தேங்க்ஸ் தம்பி!", "style": "cheerful, polite and very pleased with himself"}
+    {"start": 0.1, "end": 3.95, "who": "hero", "text": "ஹால் லைட்ட ஆஃப் பண்ணணும்... உயிரோட திரும்பி வரணும்!", "style": "tense secret whisper to himself, scared but treating it like a deadly mission", "take": [[0, 1.44], [1.75, 2.55], [2.72, 3.71]]},
+    {"start": 4.7, "end": 6.55, "who": "monster", "text": "எங்கடா போற...", "style": "slow, creepy, teasing ghost, stretching the last word", "take": [[0, 2.49]]},
+    {"start": 6.6, "end": 7.85, "who": "hero", "text": "ஐயோ... அம்மா!", "style": "voice cracks from a frozen whimper into a high panicked yelp", "take": [[4.43, 5.86]]},
+    {"start": 8.35, "end": 10.45, "who": "hero", "text": "அம்மா அம்மா அம்மா! வந்துட்டேன் வந்துட்டேன்! கால புடிச்சிடாத!", "style": "running for his life, breathless, very fast, high-pitched panic", "take": [[6.63, 8.09], [8.24, 8.84]]},
+    {"start": 10.6, "end": 12.0, "who": "monster", "text": "தம்பி...!", "style": "slow, creepy, teasing ghost, stretching the last word", "take": [[3.08, 4.47]]},
+    {"start": 12.35, "end": 13.95, "who": "hero", "text": "பெட்ட்டுடா சாமி!", "style": "long heroic battle cry while diving through the air", "take": [[10.19, 11.71]]},
+    {"start": 16.25, "end": 17.35, "who": "monster", "text": "ச்சே! பெட்ஷீட்டா?", "style": "a scary ghost suddenly annoyed and disappointed, like someone who missed the bus", "take": [[5.74, 6.04], [6.79, 7.87]]},
+    {"start": 17.4, "end": 19.1, "who": "hero", "text": "பெட்ஷீட் போட்டா பேய் தொடாது!", "style": "smug, proud, know-it-all", "take": [[12.38, 13.49], [13.7, 14.01], [14.19, 15.0]]},
+    {"start": 19.15, "end": 20.6, "who": "hero", "text": "அட... துவைச்ச துணி டா இது!", "style": "flat, embarrassed, let down", "take": [[15.69, 15.89], [16.12, 17.25]]},
+    {"start": 21.15, "end": 22.6, "who": "hero", "text": "ஐயய்யோ... ஃபோன் ஹால்ல இருக்கு!", "style": "slow horrified realisation, whispered", "take": [[18.0, 19.68]]},
+    {"start": 23.0, "end": 24.0, "who": "monster", "text": "தேங்க்ஸ் தம்பி!", "style": "cheerful, polite and very pleased with himself", "take": [[9.31, 10.5]]}
   ]
 }

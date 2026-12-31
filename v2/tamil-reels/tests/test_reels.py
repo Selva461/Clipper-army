@@ -70,13 +70,15 @@ def test_nobody_speaks_over_anybody_and_every_line_has_a_place(name):
         assert a["end"] <= b["start"], f"two voices at {b['start']}"
 
 
-def test_a_reading_is_cut_at_its_long_pauses_and_not_inside_a_line():
+def test_a_line_is_put_together_from_its_pieces_of_the_reading():
     sr, rng = voices.gemini_voice.SR, np.random.default_rng(1)
     say, hush = (lambda s: rng.uniform(-0.3, 0.3, int(s * sr))), (lambda s: np.zeros(int(s * sr)))
-    wav = np.concatenate([hush(0.3), say(0.5), hush(0.3), say(0.6), hush(0.9), say(0.4), hush(0.8), say(1.0), hush(0.2)])
-    assert [len(x) / sr for x in voices.cut(wav, 3)] == pytest.approx([1.4, 0.4, 1.0], abs=0.06)
+    wav = np.concatenate([say(0.5), hush(0.6), say(0.4), hush(0.9), say(1.0)]).astype(np.float32)
+    got = voices.pieces(wav)
+    assert np.array(got) == pytest.approx(np.array([(0, 0.5), (1.1, 1.5), (2.4, 3.4)]), abs=0.03)
+    assert len(voices.taken(wav, got[:2])) / sr == pytest.approx(0.9 + voices.BREATH, abs=0.05)
     with pytest.raises(RuntimeError):
-        voices.cut(wav, 9)
+        voices.taken(wav, [(3.0, 5.0)])
 
 
 def test_a_line_is_hurried_into_its_place_but_never_beyond_a_human_pace():

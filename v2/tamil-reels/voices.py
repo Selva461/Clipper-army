@@ -1,6 +1,7 @@
 """The comic voices of a Reel. The lines are in cues/<episode>.json under `voices`; they are read by Gemini's stock voices, never by a copy of a real person.
 
-    python voices.py pilot01_hall_sprint        asks for the readings that are missing: one request for each character in the episode
+    python voices.py pilot01_hall_sprint        asks for the readings that are missing: one request for each character in the episode,
+                                                then prints the pieces of each reading, from which every line's `take` is written down
 
 Each reading is kept as assets/voices/<episode>-<who>.wav. Needs the Gemini key (see ../invent/gemini_voice.py); mixing a Reel does not.
 """
@@ -33,6 +34,7 @@ COMIC = {                                        # what makes a stock voice a ca
     "appa": (-1.0, "highpass=f=80,acompressor=threshold=-20dB:ratio=3:attack=5:release=120"),
     "monster": (-3.5, "bass=g=5:f=140,aecho=0.8:0.6:55|110:0.32|0.18,acompressor=threshold=-20dB:ratio=3"),
 }
+BREATH = 0.07
 FASTEST = 1.4                                    # beyond this a line sounds like a tape, not like a person in a hurry
 
 
@@ -49,25 +51,36 @@ def record(name):
     READINGS.mkdir(parents=True, exist_ok=True)
     for who, (voice, person) in CAST.items():
         said, f = lines(episode, who), reading(name, who)
-        if not said or f.is_file():
+        if not said:
+            continue
+        if f.is_file():
+            print(f.name, pieces(sf.read(f, dtype="float32")[0]))
             continue
         parts = [(v["text"] + (f" {PAUSE}" if v is not said[-1] else ""), f"{person}. Now: {v['style']}.") for v in said]
         sound, model = gemini_voice.ask(parts, voice)
         f.write_bytes(sound)
-        print(f"{f.name}: {voice}, {model}", flush=True)
+        print(f"{f.name}: {voice}, {model}", pieces(sf.read(f, dtype="float32")[0]), flush=True)
 
 
-def cut(wav, n, sr=gemini_voice.SR):
-    """The n lines of one reading: the asked-for long pauses are its n-1 longest silences."""
-    gaps = sorted(sorted(gemini_voice.silences(wav), key=lambda g: g[0] - g[1])[: n - 1])
-    if len(gaps) < n - 1:
-        raise RuntimeError(f"{n} lines but only {len(gaps)} pauses in the reading")
-    edges = [0, *(e for g in gaps for e in g), len(wav)]
+def pieces(wav, sr=gemini_voice.SR):
+    """The stretches of sound between the silences of a reading, in seconds: what a line's `take` is put together from."""
+    quiet = [e / sr for gap in gemini_voice.silences(wav) for e in gap]
+    edges = [0.0, *quiet, len(wav) / sr]
+    return [(round(a, 2), round(b, 2)) for a, b in zip(edges[::2], edges[1::2]) if b - a > 0.09]
+
+
+def taken(wav, take, sr=gemini_voice.SR):
+    """One line: its pieces of the reading, joined with a short breath instead of the reader's long pauses."""
     out = []
-    for a, b in zip(edges[::2], edges[1::2]):
-        loud = np.flatnonzero(np.abs(wav[a:b]) > 0.012)
-        out.append(wav[a + max(0, loud[0] - sr // 100): a + loud[-1] + sr // 25])
-    return out
+    for a, b in take:
+        x = wav[int(a * sr):int(b * sr)].copy()
+        if not len(x) or b * sr > len(wav) + sr / 50:
+            raise RuntimeError(f"no sound at {a} to {b} s in a reading of {len(wav) / sr:.2f} s")
+        edge = min(len(x) // 2, sr // 200)
+        x[:edge] *= np.linspace(0, 1, edge)
+        x[-edge:] *= np.linspace(1, 0, edge)
+        out += [x, np.zeros(int(BREATH * sr), np.float32)]
+    return np.concatenate(out[:-1])
 
 
 def played(wav, who, room):
@@ -95,7 +108,7 @@ def spoken(name):
             wav, sr = sf.read(f, dtype="float32")
             if sr != gemini_voice.SR:
                 raise RuntimeError(f"{f.name} is at {sr} Hz, not {gemini_voice.SR}")
-            out += [(v, played(w, who, v["end"] - v["start"])) for v, w in zip(said, cut(wav, len(said)))]
+            out += [(v, played(taken(wav, v["take"]), who, v["end"] - v["start"])) for v in said]
     return sorted(out, key=lambda q: q[0]["start"])
 
 
