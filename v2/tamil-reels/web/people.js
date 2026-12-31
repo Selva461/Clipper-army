@@ -7,6 +7,7 @@ import { clamp, mix, lerp3 } from './moves.js';
 import { Life, blink, dart } from './life.js';
 import { skinOf, clothOf } from './cloth.js';
 
+const SPEAKS = { hero: 'hero', appa: 'appa', laundry: 'monster' };        // the names in cues/<episode>.json
 export const cast = [];                // everybody on this set
 
 const canvas = (w, h, draw) => { const c = Object.assign(document.createElement('canvas'), { width: w, height: h }); draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; return t; };
@@ -99,8 +100,9 @@ export function person(kind) {
   if (look.leg === 'jeans') hips.add(lathe([[.001, .1], [.17, .09], [.18, 0], [.15, -.1], [.001, -.14]], clothOf(0x2f4e7e)));
   const depth = torso.scale.z, seed = cast.length * .37 + .15;
   const self = {
-    root, body, chest, neck, hips, cloth: drape, belly: look.belly ? torso : null, clock: 0, head: H, legs, arms, slip, flap,
+    root, body, chest, neck, hips, cloth: drape, belly: look.belly ? torso : null, clock: 0, talk: null, voice: SPEAKS[kind], head: H, legs, arms, slip, flap,
     at(x, y, z, turn = 0) { root.position.set(x, y, z); root.rotation.set(0, turn, 0); return self; },
+    glow(k) { H.glow(k * (self.talk === null ? 1 : .8 + .45 * self.talk)); return self; },          // the washing has no mouth: its eyes speak
     squash(sy) { body.scale.set(1 / Math.sqrt(sy), sy, 1 / Math.sqrt(sy)); return self; },
     show(part = 'all') { for (const o of body.children) o.visible = part === 'all'; chest.visible = true; for (const o of chest.children) o.visible = part === 'all' || o === neck; return self; },
     // `more` can turn hands and feet: {lhR, rhR, lfR, rfR}; a hand target given as a Vector3 is a point of the room.
@@ -110,7 +112,7 @@ export function person(kind) {
       for (const [s, x] of [['l', 1], ['r', -1]]) { const sh = V(x * .19 * wide, .39, 0).applyEuler(chest.rotation).add(chest.position), hp = V(x * .095, -.05, 0).applyEuler(hips.rotation).add(hips.position); arms[s].set(sh, place(more[`${s}h`] ?? q[`${s}h`]), V(...q[`${s}e`]), more[`${s}hR`]); const foot = V(...q[`${s}f`]); legs[s].set(hp, foot.clone().add(V(0, .06, 0)), V(...q[`${s}k`]), more[`${s}fR`] ?? [0, 0, 0]); legs[s].end.position.copy(foot); }
       return self;
     },
-    face(f, look2 = [0, 0]) { const t = self.clock, q = [...(typeof f === 'string' ? FACES[f] : f)], [dx, dy] = dart(t, seed); if (q[2] < .9 && q[0] < 1.4) q[2] = Math.max(q[2], blink(t, seed)); if (q[0] > 1.4) q[1] *= 1 + .09 * Math.sin(t * 61); if (q[6] > .15) q[6] *= 1 + .12 * Math.sin(t * 27); H.face(q); H.eyes(look2[0] + dx, look2[1] + dy); const wind = q[0] > 1.4 ? .022 * Math.sin(t * 15) : .012 * Math.sin(t * 3.1 + seed); torso.scale.x = 1 + wind; torso.scale.z = depth * (1 + wind * 1.4); return self; },
+    face(f, look2 = [0, 0]) { const t = self.clock, q = [...(typeof f === 'string' ? FACES[f] : f)], [dx, dy] = dart(t, seed); if (q[2] < .9 && q[0] < 1.4) q[2] = Math.max(q[2], blink(t, seed)); if (q[0] > 1.4) q[1] *= 1 + .09 * Math.sin(t * 61); if (self.talk !== null) { q[6] = .05 + .58 * self.talk; q[5] = mix(q[5], .72, .5); q[7] *= .6; } else if (q[6] > .15) q[6] *= 1 + .12 * Math.sin(t * 27); H.face(q); H.eyes(look2[0] + dx, look2[1] + dy); const wind = q[0] > 1.4 ? .022 * Math.sin(t * 15) : .012 * Math.sin(t * 3.1 + seed); torso.scale.x = 1 + wind; torso.scale.z = depth * (1 + wind * 1.4); return self; },
     limp(k) { H.g.scale.set(1 - .1 * k, 1 - .42 * k, 1 - .3 * k); H.g.position.y = .27 - .13 * k; chest.scale.set(1 + .08 * k, 1 - .16 * k, 1 - .3 * k); return self; },       // washing, with nobody in it
     point(side, k = 1) { const h = arms[side].end; h.fingers?.forEach((q, i) => { q.rotation.x = i === 1 ? 0 : -1.9 * k; }); return self; },
   };

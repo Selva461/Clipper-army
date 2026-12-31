@@ -1,0 +1,119 @@
+"""The comic voices of a Reel. The lines are in cues/<episode>.json under `voices`; they are read by Gemini's stock voices, never by a copy of a real person.
+
+    python voices.py pilot01_hall_sprint        asks for the readings that are missing: one request for each character in the episode
+
+Each reading is kept as assets/voices/<episode>-<who>.wav. Needs the Gemini key (see ../invent/gemini_voice.py); mixing a Reel does not.
+"""
+import argparse
+import json
+import subprocess
+import sys
+from functools import lru_cache
+from pathlib import Path
+
+import numpy as np
+import soundfile as sf
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent / "invent"))
+import gemini_voice  # noqa: E402
+import sound  # noqa: E402
+
+SR = sound.SR
+
+READINGS = HERE / "assets" / "voices"
+CAST = {                                         # stock voice, and who is speaking
+    "hero": ("Fenrir", "A skinny 19-year-old Chennai boy in a comedy sketch, everyday spoken Tamil, big cartoon reactions"),
+    "appa": ("Algenib", "A stern 55-year-old Tamil father in a comedy sketch, everyday spoken Tamil, dry as dust and never in a hurry"),
+    "monster": ("Charon", "A huge ghost in a Tamil comedy sketch, everyday spoken Tamil, deep and hollow, but with very ordinary household worries"),
+}
+PAUSE = "<long pause>"
+COMIC = {                                        # what makes a stock voice a cartoon: pitch in semitones, then a room or a cave
+    "hero": (2.0, "highpass=f=130,acompressor=threshold=-20dB:ratio=4:attack=4:release=90"),
+    "appa": (-1.0, "highpass=f=80,acompressor=threshold=-20dB:ratio=3:attack=5:release=120"),
+    "monster": (-3.5, "bass=g=5:f=140,aecho=0.8:0.6:55|110:0.32|0.18,acompressor=threshold=-20dB:ratio=3"),
+}
+FASTEST = 1.4                                    # beyond this a line sounds like a tape, not like a person in a hurry
+
+
+def lines(episode, who):
+    return [v for v in episode["voices"] if v["who"] == who]
+
+
+def reading(name, who):
+    return READINGS / f"{name}-{who}.wav"
+
+
+def record(name):
+    episode = json.loads((HERE / "cues" / f"{name}.json").read_text(encoding="utf-8"))
+    READINGS.mkdir(parents=True, exist_ok=True)
+    for who, (voice, person) in CAST.items():
+        said, f = lines(episode, who), reading(name, who)
+        if not said or f.is_file():
+            continue
+        parts = [(v["text"] + (f" {PAUSE}" if v is not said[-1] else ""), f"{person}. Now: {v['style']}.") for v in said]
+        sound, model = gemini_voice.ask(parts, voice)
+        f.write_bytes(sound)
+        print(f"{f.name}: {voice}, {model}", flush=True)
+
+
+def cut(wav, n, sr=gemini_voice.SR):
+    """The n lines of one reading: the asked-for long pauses are its n-1 longest silences."""
+    gaps = sorted(sorted(gemini_voice.silences(wav), key=lambda g: g[0] - g[1])[: n - 1])
+    if len(gaps) < n - 1:
+        raise RuntimeError(f"{n} lines but only {len(gaps)} pauses in the reading")
+    edges = [0, *(e for g in gaps for e in g), len(wav)]
+    out = []
+    for a, b in zip(edges[::2], edges[1::2]):
+        loud = np.flatnonzero(np.abs(wav[a:b]) > 0.012)
+        out.append(wav[a + max(0, loud[0] - sr // 100): a + loud[-1] + sr // 25])
+    return out
+
+
+def played(wav, who, room):
+    """One line in its cartoon voice, sped up only as far as its place in the film needs."""
+    speed = max(1.0, len(wav) / gemini_voice.SR / room)
+    if speed > FASTEST:
+        raise RuntimeError(f"{who}: a line of {len(wav) / gemini_voice.SR:.2f} s does not fit into {room:.2f} s")
+    pitch, room_sound = COMIC[who]
+    chain = f"rubberband=tempo={speed:.4f}:pitch={2 ** (pitch / 12):.4f}:formant=shifted,{room_sound},aresample={SR}"
+    raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-f", "f32le", "-ar", str(gemini_voice.SR), "-ac", "1", "-i", "-", "-af", chain, "-f", "f32le", "-"],
+                         input=wav.astype(np.float32).tobytes(), stdout=subprocess.PIPE, check=True).stdout
+    x = np.frombuffer(raw, np.float32).astype(float)
+    loud = np.abs(x) > 0.1 * np.abs(x).max()
+    return x / np.sqrt(np.mean(x[loud] ** 2)) * 0.2
+
+
+@lru_cache(None)
+def spoken(name):
+    """Every line of an episode that has a reading: (line, sound at SR). Cartoon voices that have no reading yet stay silent."""
+    episode = json.loads((HERE / "cues" / f"{name}.json").read_text(encoding="utf-8"))
+    out = []
+    for who in CAST:
+        said, f = lines(episode, who), reading(name, who)
+        if said and f.is_file():
+            wav, sr = sf.read(f, dtype="float32")
+            if sr != gemini_voice.SR:
+                raise RuntimeError(f"{f.name} is at {sr} Hz, not {gemini_voice.SR}")
+            out += [(v, played(w, who, v["end"] - v["start"])) for v, w in zip(said, cut(wav, len(said)))]
+    return sorted(out, key=lambda q: q[0]["start"])
+
+
+def mouths(name, fps=60):
+    """How far each mouth is open, 0 to 1, for every sixtieth of a second; None where that person is silent."""
+    episode = json.loads((HERE / "cues" / f"{name}.json").read_text(encoding="utf-8"))
+    out = {who: [None] * round(episode["duration_sec"] * fps) for who in CAST}
+    for v, x in spoken(name):
+        step, first = SR // fps, round(v["start"] * fps)
+        level = np.array([np.sqrt(np.mean(x[i:i + 2 * step] ** 2)) for i in range(0, len(x) - step, step)])
+        for i, k in enumerate(np.clip(level / np.percentile(level, 92), 0, 1)):
+            if first + i < len(out[v["who"]]):
+                out[v["who"]][first + i] = round(float(k), 2)
+    return out
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("episode", nargs="+")
+    for each in ap.parse_args().episode:
+        record(each)

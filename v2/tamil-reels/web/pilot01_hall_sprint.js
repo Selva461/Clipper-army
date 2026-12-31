@@ -15,7 +15,7 @@ export default function (S, ui) {
   // The laundry on its chair by the sofa. `alive` 0 is washing, 1 is a monster.
   const laundry = (alive, t, more = {}) => {
     const risen = { ...LIMP, hip: [0, .56, .02], chest: [.05, 0, 0], head: [-.05, .1 * Math.sin(t * 2), 0], lh: [.75, 1.45 + .06 * Math.sin(t * 9), .25], rh: [-.75, 1.45 + .06 * Math.sin(t * 8 + 1), .25] };
-    pile.at(-1.95, 0, 4.85, 2.5).squash(1).pose({ ...blend(LIMP, risen, alive), ...more }); pile.limp(1 - alive); pile.head.glow(alive);
+    pile.at(-1.95, 0, 4.85, 2.5).squash(1).pose({ ...blend(LIMP, risen, alive), ...more }); pile.limp(1 - alive); pile.glow(alive);
   };
   const crouch = (t, arm, wag = 0) => { const b = Math.sin(t * 9) * .02, s = Math.sin(t * 17) * wag; return hero.at(...START, Math.PI).squash(1 + b * .6 - .06 * wag).pose({ ...CROUCH, hip: [.09 * s, .6 + b + .05 * wag * Math.abs(Math.cos(t * 17)), -.12 - .05 * wag], hipR: [.75, .28 * s, .22 * s], chest: [.25 + .12 * wag, -.2 * s, 0], head: [-.8 - .12 * wag, -.05 * s, 0], ...arm }, { lfR: [-.1, 0, 0], rfR: [.9, 0, 0] }); };
 
@@ -76,7 +76,7 @@ export default function (S, ui) {
     } else {                                                    // the hoodie picks it up
       const u = t - 22.75, grab = ease(u, 0, .22), lift = ease(u, .2, .5), ok = u > .72, phoneAt = lerp3([-1.98, .73, 4.24], [-1.62, 1.12, 4.42], lift); S.mood('HORROR_DARK', [-1.6, 0, 4.4], .9); home.lights(0); hero.root.visible = false;
       const mode = u < .5 ? 'ping' : ok ? 'ok' : 'lock'; home.phone.set(mode, 1.7, 0); home.phone.g.position.set(...phoneAt); home.phone.g.rotation.set(mix(-Math.PI / 2, -.12, lift), mix(0, -.42, lift), mix(2.3, .06, lift)); const thumb = V(phoneAt[0] + .0, phoneAt[1] - .1 * lift, phoneAt[2] + .02);
-      laundry(0, t, { hip: [0, .55 + .03 * pulse(u, .1, .2), .02], chest: [mix(.5, .16, lift), 0, 0], head: [mix(.5, .12, lift), mix(.1, -.35, lift), ok ? .12 * outBack(ramp(u, .72, .9)) : 0], lh: grab ? thumb.clone().lerp(V(-1.75, .5, 4.75), 1 - grab) : LIMP.lh, rh: [-.24, .56, .3] }); pile.limp(1 - lift); if (ok) pile.head.glow(outBack(ramp(u, .74, .86)));
+      laundry(0, t, { hip: [0, .55 + .03 * pulse(u, .1, .2), .02], chest: [mix(.5, .16, lift), 0, 0], head: [mix(.5, .12, lift), mix(.1, -.35, lift), ok ? .12 * outBack(ramp(u, .72, .9)) : 0], lh: grab ? thumb.clone().lerp(V(-1.75, .5, 4.75), 1 - grab) : LIMP.lh, rh: [-.24, .56, .3] }); pile.limp(1 - lift); if (ok) pile.glow(outBack(ramp(u, .74, .86)));
       S.cam([mix(-1.0, -1.05, lift), mix(1.4, 1.28, lift), 2.95], [-1.8, mix(.88, 1.08, lift), 4.75], 42 - 4 * ramp(u, .5, 1.2), .05); ui.tick([330, 700], pop(u, .72, .2)); ui.flash('#28e06a', decay(u, .72, .2) * .35);
     }
 

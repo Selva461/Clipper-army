@@ -9,6 +9,7 @@ import soundfile as sf
 from scipy.signal import fftconvolve, resample_poly
 
 import sound                                    # v2/invent: filters, plucked string and hand drum
+import voices
 
 HERE = Path(__file__).resolve().parent
 SR = sound.SR
@@ -230,14 +231,28 @@ def tracks(ep):
     return hits, music, used
 
 
+def speech(ep):
+    """All spoken lines on one track, and how far everything else steps back for them (0 not at all, 1 fully)."""
+    n = int(ep["duration_sec"] * SR)
+    said, talking = np.zeros(n), np.zeros(n)
+    for v, x in voices.spoken(ep["episode_id"]):
+        at = int(v["start"] * SR)
+        sound.put(said, x, v["start"], v.get("gain", 1.0))
+        talking[at:at + len(x)] = 1
+    soft = np.hanning(int(0.16 * SR))
+    return said, np.clip(fftconvolve(talking, soft / soft.sum(), mode="same"), 0, 1)
+
+
 def mix(ep, folder):
     """build/<episode>/mix.wav at -14 LUFS, and sounds.json: which cue used a recording and which was made here."""
     hits, music, used = tracks(ep)
     rng = np.random.default_rng(3)
     t = clock(0.5)
     room = rng.normal(0, 1, (len(t), 2)) * np.exp(-t * 11)[:, None]          # a small tiled hall
-    dry = hits + music
-    wet = np.stack([fftconvolve(dry, room[:, c])[: len(dry)] for c in (0, 1)], axis=1)
+    said, talking = speech(ep)
+    others = hits * (1 - 0.6 * talking) + music * (1 - 0.7 * talking)
+    dry = others + said * 1.9
+    wet = np.stack([fftconvolve(others + said * 0.7, room[:, c])[: len(dry)] for c in (0, 1)], axis=1)
     out = np.tanh((dry[:, None] + wet / np.abs(wet).max() * 0.16) * 1.1)
     out *= np.minimum(1, np.arange(len(out))[::-1] / (0.03 * SR))[:, None]
     premix = Path(folder) / "premix.wav"

@@ -18,12 +18,13 @@ sys.path.insert(0, str(INVENT))
 import render  # noqa: E402
 
 import sfx  # noqa: E402
+import voices  # noqa: E402
 
 WEB = (HERE / "web", INVENT / "web")
 
 
 def episode(name):
-    return json.loads((HERE / "cues" / f"{name}.json").read_text(encoding="utf-8"))
+    return dict(json.loads((HERE / "cues" / f"{name}.json").read_text(encoding="utf-8")), talk=voices.mouths(name))
 
 
 def pictures(name, seconds, workers=1):

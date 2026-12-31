@@ -11,7 +11,7 @@ const { default: episode, CUTS = [], HITS = [] } = await import(`./${T.episode_i
 
 
 const SHUTTER = .5 / FPS, PAST = 20, shotAt = raw => { const t = stop(raw, HITS); return CUTS.filter(c => t >= c).length; };
-const scene = raw => { stage.reset(); ui.reset(); cast.forEach(p => { p.clock = raw; }); draw(raw); };
+const scene = raw => { stage.reset(); ui.reset(); cast.forEach(p => { p.clock = raw; p.talk = T.talk[p.voice]?.[Math.round(raw * 60)] ?? null; }); draw(raw); };
 const act = raw => { scene(raw); cast.forEach(p => p.life.watch(raw, stop(raw, HITS))); };
 // One picture: play the shot's last third of a second for the springs, then expose as many moments of the open shutter as the movement needs.
 window.draw = raw => {

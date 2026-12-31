@@ -40,8 +40,9 @@ def key():
     raise RuntimeError("no GEMINI_API_KEY in the environment or in a .env file above this folder")
 
 
-def ask(text, lang, voice, tries=3):
-    body = json.dumps({"contents": [{"role": "user", "parts": [{"text": text, "speech_metadata": {"style": STYLE[lang]}}]}],
+def ask(parts, voice, tries=3):
+    """One reading of all parts, each a text and the way to say it."""
+    body = json.dumps({"contents": [{"role": "user", "parts": [{"text": text, "speech_metadata": {"style": style}} for text, style in parts]}],
                        "generationConfig": {"responseModalities": ["AUDIO"], "speechConfig": {"voiceConfig": {"voice": voice}}}}).encode()
     why = ""
     for model in MODELS:
@@ -124,7 +125,7 @@ def read(lines, lang, voice):
     text = "\n\n".join(lines)
     f = HERE / "build" / "voice" / ("gemini-" + hashlib.sha1(f"{voice}|{STYLE[lang]}|{text}".encode()).hexdigest()[:16] + ".wav")
     if not f.exists():
-        sound, model = ask(text, lang, voice)
+        sound, model = ask([(text, STYLE[lang])], voice)
         f.parent.mkdir(parents=True, exist_ok=True)
         f.write_bytes(sound)
         print(f"  {voice}: read by {model}", flush=True)

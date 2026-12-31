@@ -9,6 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 import reel  # noqa: E402  (puts v2/invent on the path)
 import sfx  # noqa: E402
+import voices  # noqa: E402
 
 EPISODES = sorted(f.stem for f in (ROOT / "cues").glob("*.json"))
 ANCHORS = {"top_hook", "lower_mid", "center_impact"}
@@ -60,11 +61,47 @@ def test_a_recording_replaces_the_made_sound_and_a_missing_one_does_not_stop_the
     assert not real and np.abs(x).max() == pytest.approx(1)
 
 
+@pytest.mark.parametrize("name", EPISODES)
+def test_nobody_speaks_over_anybody_and_every_line_has_a_place(name):
+    said = reel.episode(name)["voices"]
+    for v in said:
+        assert v["who"] in voices.CAST and v["text"].strip() and v["style"].strip() and 0 <= v["start"] < v["end"] <= 24
+    for a, b in zip(said, said[1:]):
+        assert a["end"] <= b["start"], f"two voices at {b['start']}"
+
+
+def test_a_reading_is_cut_at_its_long_pauses_and_not_inside_a_line():
+    sr, rng = voices.gemini_voice.SR, np.random.default_rng(1)
+    say, hush = (lambda s: rng.uniform(-0.3, 0.3, int(s * sr))), (lambda s: np.zeros(int(s * sr)))
+    wav = np.concatenate([hush(0.3), say(0.5), hush(0.3), say(0.6), hush(0.9), say(0.4), hush(0.8), say(1.0), hush(0.2)])
+    assert [len(x) / sr for x in voices.cut(wav, 3)] == pytest.approx([1.4, 0.4, 1.0], abs=0.06)
+    with pytest.raises(RuntimeError):
+        voices.cut(wav, 9)
+
+
+def test_a_line_is_hurried_into_its_place_but_never_beyond_a_human_pace():
+    wav = 0.3 * np.sin(np.arange(voices.gemini_voice.SR * 2) / 20)
+    assert len(voices.played(wav, "appa", 1.6)) / voices.SR == pytest.approx(1.6, abs=0.08)
+    with pytest.raises(RuntimeError):
+        voices.played(wav, "hero", 1.0)
+
+
+@pytest.mark.parametrize("name", EPISODES)
+def test_everything_else_steps_back_while_somebody_speaks(name):
+    ep = reel.episode(name)
+    assert {v["text"] for v, _ in voices.spoken(name)} == {v["text"] for v in ep["voices"]}, "a line has no reading"
+    said, talking = sfx.speech(ep)
+    for v, x in voices.spoken(name):
+        assert talking[int((v["start"] + 0.15) * sfx.SR)] > 0.9 and v["start"] + len(x) / sfx.SR < v["end"] + 0.25
+    assert any(k and k > 0.7 for k in ep["talk"][ep["voices"][0]["who"]])
+
+
 @pytest.mark.parametrize("name, punchline", [("pilot01_hall_sprint", 22.9), ("pilot03_clothes_chair", 19.6)])
 def test_it_goes_quiet_before_the_twist(name, punchline):
     hits, music, _ = sfx.tracks(reel.episode(name))
     out = hits + music
     at = int(punchline * sfx.SR)
+    assert not np.abs(sfx.speech(reel.episode(name))[0][at - int(0.2 * sfx.SR):at]).any()
     before, after = out[at - int(0.3 * sfx.SR):at - 48], out[at:at + int(0.3 * sfx.SR)]
     assert np.sqrt(np.mean(before ** 2)) < 0.1 * np.sqrt(np.mean(after ** 2))
 

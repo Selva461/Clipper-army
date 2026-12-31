@@ -55,5 +55,21 @@
     {"start": 5.3, "end": 7.0, "kind": "sneak", "volume": 0.45},
     {"start": 7.6, "end": 12.8, "kind": "chase", "volume": 0.7},
     {"start": 15.5, "end": 19.8, "kind": "chase", "volume": 0.6}
+  ],
+  "voices": [
+    {"start": 0.1, "end": 1.15, "who": "hero", "text": "ஐயோ... உருகிட்டேன்!", "style": "weak, melting in the heat, whining"},
+    {"start": 1.95, "end": 3.5, "who": "hero", "text": "ஆஹா... இதுதான்டா சொர்க்கம்!", "style": "blissful, melting with pleasure, long relieved sigh"},
+    {"start": 3.75, "end": 5.15, "who": "appa", "text": "ஃபேன்... அஞ்சுல ஓடுதா?", "style": "slow, suspicious, dangerously calm father who heard a crime"},
+    {"start": 6.3, "end": 7.4, "who": "appa", "text": "ரெண்டு போதும்.", "style": "completely deadpan, final, no emotion"},
+    {"start": 7.65, "end": 8.2, "who": "hero", "text": "அஞ்சு!", "style": "defiant shout"},
+    {"start": 8.25, "end": 8.85, "who": "appa", "text": "ரெண்டு.", "style": "deadpan and firm"},
+    {"start": 8.9, "end": 9.45, "who": "hero", "text": "அஞ்சு பா!", "style": "louder, whining, desperate"},
+    {"start": 9.5, "end": 10.05, "who": "appa", "text": "ரெண்டு!", "style": "firm, slightly louder"},
+    {"start": 10.1, "end": 11.7, "who": "appa", "text": "கரண்ட் பில்ல உங்க தாத்தாவா கட்டுவாரு?", "style": "sarcastic angry Tamil father, fast, voice rising at the end"},
+    {"start": 11.75, "end": 13.1, "who": "hero", "text": "வெந்துடுவேன் பா! வெந்துடுவேன்!", "style": "high-pitched begging, fast"},
+    {"start": 14.0, "end": 15.4, "who": "appa", "text": "உடைச்சிட்டியா... சந்தோஷமா?", "style": "calm, bitter sarcasm, very slow"},
+    {"start": 15.7, "end": 19.6, "who": "hero", "text": "அப்பாஆஆ! பறக்குறேன் பா! நிறுத்துங்க! பல்லி எல்லாம் பறக்குது!", "style": "screaming while spinning through the air on a ceiling fan, terrified, very high"},
+    {"start": 19.85, "end": 20.65, "who": "appa", "text": "பறந்தது போதும்.", "style": "bored, deadpan, unbothered"},
+    {"start": 22.35, "end": 23.9, "who": "appa", "text": "இப்போ பில்லு... ஜீரோ.", "style": "quiet, deeply satisfied, proud"}
   ]
 }
