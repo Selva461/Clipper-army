@@ -7,7 +7,7 @@ import { clamp, mix, lerp3 } from './moves.js';
 import { Life, blink, dart } from './life.js';
 import { skinOf, clothOf } from './cloth.js';
 
-const SPEAKS = { hero: 'hero', appa: 'appa', laundry: 'monster', friend: 'friend', amma: 'amma' };        // the names in cues/<episode>.json
+const SPEAKS = { hero: 'hero', appa: 'appa', laundry: 'monster', friend: 'friend', amma: 'amma', police: 'police' };        // the names in cues/<episode>.json
 export const cast = [];                // everybody on this set
 
 const canvas = (w, h, draw) => { const c = Object.assign(document.createElement('canvas'), { width: w, height: h }); draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; return t; };
@@ -20,6 +20,7 @@ export const LOOKS = {
   appa: { skin: 0x9a5e36, shirt: 0xdedacd, sleeve: null, bare: true, leg: 'veshti', hair: 'bald', slippers: 0x6b4a2c, wide: 1.28, belly: true, moustache: true, glasses: true },
   friend: { skin: 0x7d4a2a, shirt: 0x1f9e96, sleeve: 0x1f9e96, bare: true, leg: 'lungi', hair: 'mop', slippers: 0xd8a12a, wide: 1.12 },
   amma: { skin: 0xa3663b, shirt: 0x8e1f4f, sleeve: 0x8e1f4f, bare: true, leg: 'veshti', drape: 0x1f8a5b, hair: 'bun', slippers: 0x7a2f1d, wide: 1.08, pallu: true },
+  police: { skin: 0x8f5734, shirt: 0xb08d57, sleeve: 0xb08d57, bare: true, leg: 'jeans', trousers: 0x8a6d42, hair: 'bald', slippers: 0x2a1c14, wide: 1.2, belly: true, moustache: true, cap: true },
   laundry: { skin: null, shirt: 0x4b4f63, sleeve: 0x4b4f63, bare: false, leg: 'jeans', hair: 'hood' },
 };
 export const FACES = {                 // eye size, pupil size, lids 0 open to 1 shut, brow height and tilt (+ is angry), mouth: width, opening, smile
@@ -69,6 +70,7 @@ function head(look) {
   const specs = [];
   if (look.moustache) { for (const x of [-1, 1]) { const m = mesh(new THREE.CapsuleGeometry(.032, .09, 6, 14), dark, [x * .062, -.115, .258], [0, x * .35, x * 1.32]); g.add(m); } }
   if (look.glasses) { const wire = tone(0x1b1b20, .4, .5); for (const x of [-1, 1]) { const lens = mesh(new THREE.CircleGeometry(.1, 32), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0 }), [x * .115, .03, .298]); lens.castShadow = false; specs.push(lens); g.add(ring(.104, .011, wire, [x * .115, .03, .295]), lens, rod(.007, .24, wire, [x * .235, .04, .18], [Math.PI / 2, 0, 0], 8)); } g.add(rod(.008, .05, wire, [0, .04, .3], [0, 0, Math.PI / 2], 8)); }
+  if (look.cap) { const khaki = tone(0x9c7a48, .85), peak = mesh(new THREE.CylinderGeometry(.2, .22, .022, 32, 1, false, -Math.PI / 2, Math.PI), tone(0x1b1613, .3), [0, .2, .13], [.28, 0, 0]); g.add(mesh(new THREE.CylinderGeometry(.268, .272, .1, 40), tone(0x4a2a1a, .5), [0, .235, -.02]), mesh(new THREE.CylinderGeometry(.35, .275, .12, 40), khaki, [0, .335, -.02]), mesh(new THREE.SphereGeometry(.35, 36, 12, 0, TAU, 0, Math.PI / 2), khaki, [0, .39, -.02]), peak, ball(.03, tone(0xe6c04a, .25, .8), [0, .3, .3])); g.children.at(-3).scale.y = .18; }
   const now = { f: FACES.calm };
   return { g, now,
     sway(x, z, y = 0) { for (const m of tufts) m.quaternion.copy(m.userData.turn).premultiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(x, 0, z))); for (const m of tufts) m.scale.y = 1 + y * .5; },
@@ -95,16 +97,16 @@ export function person(kind) {
     const armR = empty ? .072 : .05, cloth = look.sleeve === null ? skin : clothOf(look.sleeve), up = group(sleeve(armR * 1.02, armR * .92, .27, look.bare ? skin : cloth)), low = group(empty ? hollow(armR * .97, armR * .86, .3, look.sleeve) : sleeve(armR * .95, look.bare ? armR * .8 : armR * 1.02, .26, look.bare ? skin : cloth)); if (look.bare && look.sleeve !== null) up.add(sleeve(.078, .083, .15, cloth, .015));
     let end; if (empty) end = group(); else end = hand(look.skin); if (x < 0 && !empty) end.scale.x = -1;
     arms[side] = new Limb(body, .27, .27, { up, low, end });
-    const denim = clothOf(0x2f4e7e), lm = look.leg === 'jeans' ? denim : skin, lu = group(sleeve(look.leg === 'jeans' ? .1 : .078, look.leg === 'jeans' ? .085 : .06, .37, lm)), ll = group(empty ? hollow(.088, .1, .37, 0x2f4e7e) : sleeve(.06, .044, .35, lm)), foot = group(); foot.end = true;
+    const denim = clothOf(look.trousers ?? 0x2f4e7e), lm = look.leg === 'jeans' ? denim : skin, lu = group(sleeve(look.leg === 'jeans' ? .1 : .078, look.leg === 'jeans' ? .085 : .06, .37, lm)), ll = group(empty ? hollow(.088, .1, .37, 0x2f4e7e) : sleeve(.06, .044, .35, lm)), foot = group(); foot.end = true;
     if (look.leg === 'lungi') { const m = new THREE.MeshStandardMaterial({ map: checks('#2456b8', '#16357e', '#f4f1e6'), roughness: .85, side: THREE.DoubleSide }); m.map.repeat.set(3, 1.4); lu.add(lathe([[.001, .05], [.09, .045], [.118, 0], [.128, -.12], [.142, -.25], [.13, -.252]], m)); }
     if (look.leg === 'veshti') for (const m of [...lu.children, ...ll.children]) m.visible = false;          // knees must not poke through the cloth
-    if (!empty) { const f = mesh(new THREE.SphereGeometry(.062, 18, 12), skin, [0, .055, .05]); f.scale.set(.88, .6, 1.75); foot.add(f); slip[side] = chappal(look.slippers); foot.add(slip[side]); }
+    if (!empty) { const f = mesh(new THREE.SphereGeometry(.062, 18, 12), skin, [0, .055, .05]); f.scale.set(.88, .6, 1.75); foot.add(f); slip[side] = chappal(look.slippers); foot.add(slip[side]); if (look.cap) { const boot = mesh(new THREE.SphereGeometry(.075, 22, 16), tone(0x2a1710, .3), [0, .05, .05]), shaft = rod(.062, .16, tone(0x2a1710, .35), [0, .11, -.01]); boot.scale.set(.95, .72, 1.75); slip[side].visible = f.visible = false; foot.add(boot, shaft); } }
     legs[side] = new Limb(body, .38, .36, { up: lu, low: ll, end: foot });
   }
   const flap = group(), drape = group(); hips.add(drape);
   if (look.leg === 'lungi') { const m = new THREE.MeshStandardMaterial({ map: checks('#2456b8', '#16357e', '#f4f1e6'), roughness: .85, side: THREE.DoubleSide }); m.map.repeat.set(4, 1); hips.add(lathe([[.17, .09], [.182, .05], [.19, -.02], [.17, -.09], [.09, -.14], [.001, -.15]], m), mesh(new THREE.TorusGeometry(.178, .026, 10, 36), m, [0, .085, 0], [Math.PI / 2, 0, 0])); const p = slab(.17, .27, .016, m, [0, -.13, 0], undefined, .02); flap.add(p); flap.position.set(.03, .06, .185); hips.add(flap); hips.scale.z = .9; }
   let cloth = null; if (look.leg === 'veshti') { cloth = lathe([[.001, .1], [.215, .1], [.25, 0], [.262, -.2], [.27, -.45], [.285, -.72], [.27, -.73]], clothOf(look.drape ?? 0xdcd6c4, { side: THREE.DoubleSide })); drape.add(cloth, mesh(new THREE.TorusGeometry(.222, .022, 10, 36), tone(look.drape ?? 0xdcd6c4, .9), [0, .09, 0], [Math.PI / 2, 0, 0]), ring(.284, .014, tone(0xc89a2a, .5, .3), [0, -.7, 0], [Math.PI / 2, 0, 0]), slab(.03, .74, .012, tone(0xc89a2a, .5, .3), [.09, -.33, .27], [-.03, 0, 0], .005)); }
-  if (look.leg === 'jeans') hips.add(lathe([[.001, .1], [.17, .09], [.18, 0], [.15, -.1], [.001, -.14]], clothOf(0x2f4e7e)));
+  if (look.leg === 'jeans') hips.add(lathe([[.001, .1], [.17, .09], [.18, 0], [.15, -.1], [.001, -.14]], clothOf(look.trousers ?? 0x2f4e7e)));
   const depth = torso.scale.z, seed = cast.length * .37 + .15;
   const self = {
     root, body, chest, neck, hips, cloth: drape, belly: look.belly ? torso : null, clock: 0, talk: null, voice: SPEAKS[kind], head: H, legs, arms, slip, flap,
