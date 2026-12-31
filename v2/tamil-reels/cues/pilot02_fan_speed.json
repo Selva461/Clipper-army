@@ -1,0 +1,59 @@
+{
+  "episode_id": "pilot02_fan_speed",
+  "title": "Fan Speed 5: Orbital Takeoff (The EB Bill War)",
+  "fps": 30,
+  "duration_sec": 24.0,
+  "preview_timestamps": [1.2, 5.0, 12.5, 16.8, 19.5, 23.0],
+  "captions": [
+    {"start": 0, "end": 2.4, "text": "FAN SPEED 5 IN A TAMIL HOUSE = CRIME", "anchor": "top_hook", "style": "wtf_yellow"},
+    {"start": 2.5, "end": 3.5, "text": "CHENNAI 42°C. SURVIVAL MODE.", "anchor": "lower_mid", "style": "normal"},
+    {"start": 3.7, "end": 7.3, "text": "APPA'S EB BILL RADAR: LOCKED ON.", "anchor": "center_impact", "style": "boss_red"},
+    {"start": 7.6, "end": 12.8, "text": "EB BILL VS. HUMAN SURVIVAL", "anchor": "lower_mid", "style": "normal"},
+    {"start": 13.2, "end": 15.2, "text": "REGULATOR BROKEN: SPEED 99", "anchor": "center_impact", "style": "boss_red"},
+    {"start": 15.5, "end": 19.6, "text": "PHYSICS LEFT THE CHAT.", "anchor": "lower_mid", "style": "wtf_yellow"},
+    {"start": 20.0, "end": 21.3, "text": "APPA: NOT ON MY ELECTRICITY BILL.", "anchor": "lower_mid", "style": "normal"},
+    {"start": 21.5, "end": 24.0, "text": "PROBLEM SOLVED.", "anchor": "lower_mid", "style": "wtf_yellow"}
+  ],
+  "sfx": [
+    {"time": 1.2, "tag": "regulator_click_5", "volume": 1, "fallback_synth": "sharp_click"},
+    {"time": 3.8, "tag": "appa_eb_radar", "volume": 0.95, "fallback_synth": "radar_ping"},
+    {"time": 6.2, "tag": "regulator_click_2", "volume": 0.9, "fallback_synth": "sharp_click"},
+    {"time": 8.0, "tag": "anime_click_duel_1", "volume": 0.95, "fallback_synth": "electric_spark"},
+    {"time": 10.5, "tag": "anime_click_duel_2", "volume": 1, "fallback_synth": "electric_spark"},
+    {"time": 13.2, "tag": "dial_snap_99", "volume": 1, "fallback_synth": "sonic_boom"},
+    {"time": 14.5, "tag": "apache_fan_takeoff", "volume": 0.95, "fallback_synth": "helicopter_roar"},
+    {"time": 21.2, "tag": "main_breaker_off", "volume": 1, "fallback_synth": "power_down"},
+    {"time": 21.8, "tag": "sofa_crash_dark", "volume": 1, "fallback_synth": "heavy_thud"}
+  ],
+  "extra_sfx": [
+    {"time": 0.7, "tag": "hero_leap", "volume": 0.6, "fallback_synth": "whoosh"},
+    {"time": 2.0, "tag": "sofa_flop", "volume": 0.6, "fallback_synth": "heavy_thud"},
+    {"time": 4.5, "tag": "appa_eb_radar", "volume": 0.8, "fallback_synth": "radar_ping"},
+    {"time": 5.35, "tag": "appa_glide", "volume": 0.5, "fallback_synth": "glide"},
+    {"time": 7.95, "tag": "duel_click", "volume": 0.85, "fallback_synth": "sharp_click"},
+    {"time": 8.6, "tag": "duel_click", "volume": 0.85, "fallback_synth": "sharp_click"},
+    {"time": 9.2, "tag": "duel_click", "volume": 0.85, "fallback_synth": "sharp_click"},
+    {"time": 9.75, "tag": "duel_click", "volume": 0.85, "fallback_synth": "sharp_click"},
+    {"time": 10.25, "tag": "duel_click", "volume": 0.85, "fallback_synth": "sharp_click"},
+    {"time": 10.7, "tag": "duel_click", "volume": 0.85, "fallback_synth": "sharp_click"},
+    {"time": 11.1, "tag": "duel_click", "volume": 0.85, "fallback_synth": "sharp_click"},
+    {"time": 11.45, "tag": "duel_click", "volume": 0.85, "fallback_synth": "sharp_click"},
+    {"time": 11.75, "tag": "duel_click", "volume": 0.85, "fallback_synth": "sharp_click"},
+    {"time": 12.0, "tag": "duel_click", "volume": 0.85, "fallback_synth": "sharp_click"},
+    {"time": 12.22, "tag": "duel_click", "volume": 0.85, "fallback_synth": "sharp_click"},
+    {"time": 12.42, "tag": "duel_click", "volume": 0.85, "fallback_synth": "sharp_click"},
+    {"time": 12.6, "tag": "duel_click", "volume": 0.85, "fallback_synth": "sharp_click"},
+    {"time": 12.85, "tag": "dial_strain", "volume": 0.6, "fallback_synth": "power_up"},
+    {"time": 15.5, "tag": "bolts_pop", "volume": 0.9, "fallback_synth": "electric_spark"},
+    {"time": 20.55, "tag": "coffee_sip", "volume": 0.8, "fallback_synth": "slurp"},
+    {"time": 21.95, "tag": "steel_plate_spin", "volume": 0.8, "fallback_synth": "plate_spin"},
+    {"time": 23.1, "tag": "dizzy_birds", "volume": 0.5, "fallback_synth": "boing"}
+  ],
+  "beds": [
+    {"start": 0, "end": 3.5, "kind": "sneak", "volume": 0.45},
+    {"start": 3.7, "end": 5.1, "kind": "drone", "volume": 0.6},
+    {"start": 5.3, "end": 7.0, "kind": "sneak", "volume": 0.45},
+    {"start": 7.6, "end": 12.8, "kind": "chase", "volume": 0.7},
+    {"start": 15.5, "end": 19.8, "kind": "chase", "volume": 0.6}
+  ]
+}

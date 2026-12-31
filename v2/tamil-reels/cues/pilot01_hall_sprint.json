@@ -1,0 +1,54 @@
+{
+  "episode_id": "pilot01_hall_sprint",
+  "title": "Hall Light Switch-Off Sprint (Unhinged Cut)",
+  "fps": 30,
+  "duration_sec": 24.0,
+  "preview_timestamps": [1.0, 4.5, 10.5, 15.8, 20.2, 23.3],
+  "captions": [
+    {"start": 0, "end": 2.3, "text": "SWITCHING OFF THE HALL LIGHT AT 12:30 AM", "anchor": "top_hook", "style": "wtf_yellow"},
+    {"start": 2.4, "end": 4.1, "text": "EVERY TAMIL KID'S OLYMPIC SPORT.", "anchor": "lower_mid", "style": "normal"},
+    {"start": 4.3, "end": 7.6, "text": "LIGHT OFF = DEMONS SPAWNED.", "anchor": "center_impact", "style": "boss_red"},
+    {"start": 8.0, "end": 12.1, "text": "SPEED: 99 KM/H", "anchor": "lower_mid", "style": "wtf_yellow"},
+    {"start": 12.3, "end": 14.0, "text": "FULL DIVE ACTIVATED", "anchor": "lower_mid", "style": "normal"},
+    {"start": 15.1, "end": 18.6, "text": "BEDSHEET ARMOR: 100% INVINCIBLE.", "anchor": "lower_mid", "style": "wtf_yellow"},
+    {"start": 18.9, "end": 20.7, "text": "OH... JUST FOLDED LAUNDRY.", "anchor": "lower_mid", "style": "normal"},
+    {"start": 21.1, "end": 22.7, "text": "WAIT... MY PHONE IS IN THE HALL.", "anchor": "lower_mid", "style": "boss_red"},
+    {"start": 22.9, "end": 24.0, "text": "BRO DID MY HOODIE JUST USE FACE ID?!", "anchor": "lower_mid", "style": "wtf_yellow"}
+  ],
+  "sfx": [
+    {"time": 0.2, "tag": "heartbeat_tense", "volume": 0.65, "fallback_synth": "heavy_thud"},
+    {"time": 4.2, "tag": "switch_click", "volume": 1, "fallback_synth": "sharp_click"},
+    {"time": 4.35, "tag": "horror_demon_sting", "volume": 0.95, "fallback_synth": "horror_sting"},
+    {"time": 8.05, "tag": "sonic_boom_launch", "volume": 1, "fallback_synth": "sonic_boom"},
+    {"time": 8.3, "tag": "cartoon_sprint_loop", "volume": 0.85, "fallback_synth": "cartoon_sprint"},
+    {"time": 12.3, "tag": "slowmo_whoosh", "volume": 0.8, "fallback_synth": "power_down"},
+    {"time": 14.0, "tag": "mattress_thud", "volume": 1, "fallback_synth": "heavy_thud"},
+    {"time": 15.1, "tag": "golden_shield_chime", "volume": 0.9, "fallback_synth": "magic_shield"},
+    {"time": 16.2, "tag": "shield_deflect_zap", "volume": 0.95, "fallback_synth": "electric_spark"},
+    {"time": 21.1, "tag": "phone_notif_ping", "volume": 1, "fallback_synth": "phone_ping"},
+    {"time": 22.9, "tag": "face_id_unlock_wtf", "volume": 1, "fallback_synth": "horror_sting"}
+  ],
+  "extra_sfx": [
+    {"time": 0.75, "tag": "heartbeat_tense", "volume": 0.65, "fallback_synth": "heavy_thud"},
+    {"time": 1.35, "tag": "camera_whip", "volume": 0.6, "fallback_synth": "whoosh"},
+    {"time": 1.9, "tag": "heartbeat_tense", "volume": 0.7, "fallback_synth": "heavy_thud"},
+    {"time": 2.45, "tag": "heartbeat_tense", "volume": 0.75, "fallback_synth": "heavy_thud"},
+    {"time": 3.0, "tag": "heartbeat_tense", "volume": 0.8, "fallback_synth": "heavy_thud"},
+    {"time": 3.5, "tag": "heartbeat_tense", "volume": 0.85, "fallback_synth": "heavy_thud"},
+    {"time": 5.0, "tag": "demon_rise", "volume": 0.6, "fallback_synth": "power_up"},
+    {"time": 6.55, "tag": "camera_whip", "volume": 0.7, "fallback_synth": "whoosh"},
+    {"time": 7.8, "tag": "squash_creak", "volume": 0.6, "fallback_synth": "boing"},
+    {"time": 14.3, "tag": "bedsheet_snap", "volume": 0.9, "fallback_synth": "cloth_snap"},
+    {"time": 20.6, "tag": "camera_whip", "volume": 0.5, "fallback_synth": "whoosh"},
+    {"time": 21.85, "tag": "eyes_pop", "volume": 0.8, "fallback_synth": "boing"},
+    {"time": 23.5, "tag": "unlock_tick", "volume": 0.8, "fallback_synth": "phone_ping"}
+  ],
+  "beds": [
+    {"start": 0, "end": 4.2, "kind": "sneak", "volume": 0.5},
+    {"start": 4.5, "end": 7.8, "kind": "drone", "volume": 0.6},
+    {"start": 8.05, "end": 12.2, "kind": "chase", "volume": 0.75},
+    {"start": 12.3, "end": 13.9, "kind": "drone", "volume": 0.35},
+    {"start": 15.1, "end": 18.7, "kind": "glow", "volume": 0.45},
+    {"start": 18.8, "end": 20.6, "kind": "sneak", "volume": 0.45}
+  ]
+}

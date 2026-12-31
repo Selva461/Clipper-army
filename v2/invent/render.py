@@ -31,8 +31,8 @@ def browser_path():
     return found
 
 
-def draw(timeline, frames, keep, workers=1):
-    """Give every frame number to a pool of browser windows; keep(frame, jpeg) receives them in order."""
+def draw(timeline, frames, keep, workers=1, web=(HERE / "web",)):
+    """Give every frame number to a pool of browser windows; keep(frame, jpeg) receives them in order. The page's files come from the first folder in `web` that has them."""
     todo, done, wanted = queue.Queue(), {}, threading.Condition()
     ahead = threading.Semaphore(workers * 12)                 # so finished pictures never pile up in memory
     failed = []
@@ -60,8 +60,8 @@ def draw(timeline, frames, keep, workers=1):
                     return self.reply(json.dumps(todo.get(timeout=20)).encode(), "application/json")
                 except queue.Empty:
                     return self.reply(b"-1", "application/json")
-            f = (HERE / "web" / (path.lstrip("/") or "index.html")).resolve()
-            if HERE / "web" not in f.parents or not f.is_file():
+            f = next((q for q, root in ((root / (path.lstrip("/") or "index.html"), root) for root in web) if root in q.resolve().parents and q.is_file()), None)
+            if not f:
                 return self.reply(b"not found", code=404)
             self.reply(f.read_bytes(), TYPES.get(f.suffix, "application/octet-stream"))
 
@@ -125,7 +125,10 @@ def film(name, workers=1):
     import sound
     folder = HERE / "build" / name
     timeline = json.loads((folder / "timeline.json").read_text(encoding="utf-8"))
-    audio, n = sound.mix(folder, timeline), round(timeline["dur"] * FPS)
+    return encode(timeline, sound.mix(folder, timeline), round(timeline["dur"] * FPS), folder, name, workers)
+
+
+def encode(timeline, audio, n, folder, name, workers=1, web=(HERE / "web",)):
     out, part, started = folder / f"{name}.mp4", folder / f"{name}.part.mp4", time.time()
     enc = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "image2pipe", "-c:v", "mjpeg", "-framerate", str(FPS), "-i", "-", "-i", str(audio), "-map", "0:v", "-map", "1:a",
                             "-vf", "scale=in_range=pc:out_range=tv:out_color_matrix=bt709,format=yuv420p", "-c:v", "libx264", "-profile:v", "high", "-preset", "medium", "-crf", "21", "-maxrate", "6M", "-bufsize", "12M",
@@ -135,7 +138,7 @@ def film(name, workers=1):
         enc.stdin.write(body)
         if f % 300 == 0:
             print(f"  frame {f}/{n}, {time.time() - started:.0f} s", flush=True)
-    draw(timeline, range(n), keep, workers)
+    draw(timeline, range(n), keep, workers, web)
     enc.stdin.close()
     if enc.wait():
         raise RuntimeError("ffmpeg failed")

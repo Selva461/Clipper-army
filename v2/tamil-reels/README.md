@@ -1,0 +1,31 @@
+# Tamil comedy Reels
+
+Short 3D comedies set in a Tamil home: 24 s, 1080x1920, 30 frames a second, no spoken words, big captions, our own sounds.
+They come from the handoff pack in the Gemini chat "Tamil 3D Reel Prompts" (31 Dec 2026). Nothing here posts.
+
+    python reel.py pilot01_hall_sprint --preview-frames     six check pictures on one sheet
+    python reel.py pilot01_hall_sprint --stills 1,4.5       pictures at those seconds
+    python reel.py pilot01_hall_sprint --workers 4          the finished video in build/<episode>/
+
+Without a graphics card set `INVENT_SOFTWARE=1` (about 3 minutes a Reel with four workers).
+
+| File | What it holds |
+|---|---|
+| `cues/<episode>.json` | captions, check times and sounds. `sfx` is the pack's list; `extra_sfx` and `beds` (music) are ours |
+| `web/<episode>.js` | the scenes: one function that draws any moment from its time alone |
+| `web/set.js` | hall, doorway, bedroom, props, bedsheet, dome, the endless hall |
+| `web/people.js` | hero, Appa, the laundry; faces and poses |
+| `web/stage.js`, `web/fx.js`, `web/overlay.js` | light moods and camera; boom, sparks, sweat, wind; glow, speed lines, captions |
+| `sfx.py` | makes every sound; a file `assets/sfx/<tag>.wav` or `.ogg` replaces the made one |
+
+The engine underneath (browser farm, encoder, shapes, font, drum and string) is `../invent`. Its `draw` and `encode` take a
+list of web folders since this module exists; nothing else there changed.
+
+New episode: one cue file and one scene file of the same name. Poses are lists of points in metres, see the top of `people.js`.
+
+Where it differs from the pack: captions are drawn with the picture, not burned in by FFmpeg, so the check pictures show
+exactly what the video shows and no font has to be installed. They are at most 680 px wide, because 820 px centred would
+reach under the like and share buttons at x = 880.
+
+Recordings in `assets/sfx` are CC0: `bolts_pop`, `bedsheet_snap`, `pillow_flop`, `chappal_slip_on`, `chappal_drop` and
+`head_creak`, all from "RPG sounds" by Kenney, https://opengameart.org/content/50-rpg-sound-effects.
