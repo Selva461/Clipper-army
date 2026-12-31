@@ -1,0 +1,199 @@
+{
+ "episode_id": "newyear_usa_dream",
+ "title": "The USA Dream",
+ "fps": 30,
+ "duration_sec": 20,
+ "preview_timestamps": [
+  1,
+  3.4,
+  6.4,
+  9.4,
+  12.6,
+  15.8,
+  18.4
+ ],
+ "captions": [
+  {
+   "start": 0,
+   "end": 2.3,
+   "text": "ATTENTION, IT GUYS",
+   "anchor": "top_hook",
+   "style": "wtf_yellow"
+  },
+  {
+   "start": 2.5,
+   "end": 4.3,
+   "text": "STILL WAITING FOR A VISA?",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 4.6,
+   "end": 8.3,
+   "text": "USA LIFE. IN INDIA. FREE.",
+   "anchor": "lower_mid",
+   "style": "wtf_yellow"
+  },
+  {
+   "start": 8.6,
+   "end": 10.6,
+   "text": "2027: NO WATER",
+   "anchor": "lower_mid",
+   "style": "boss_red"
+  },
+  {
+   "start": 11.0,
+   "end": 14.2,
+   "text": "WELCOME TO THE USA",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 14.7,
+   "end": 17.0,
+   "text": "ONE PERSON. ONE SHEET.",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 17.4,
+   "end": 20,
+   "text": "HE JUST WANTS WATER",
+   "anchor": "lower_mid",
+   "style": "normal"
+  }
+ ],
+ "sfx": [
+  {
+   "time": 4.55,
+   "tag": "america",
+   "volume": 0.8,
+   "fallback_synth": "power_up"
+  },
+  {
+   "time": 9.75,
+   "tag": "tap_coughs",
+   "volume": 0.8,
+   "fallback_synth": "creak"
+  }
+ ],
+ "extra_sfx": [
+  {
+   "time": 0.05,
+   "tag": "mic_tap",
+   "volume": 0.5,
+   "fallback_synth": "boing"
+  },
+  {
+   "time": 10.2,
+   "tag": "tap_coughs",
+   "volume": 0.5,
+   "fallback_synth": "creak"
+  },
+  {
+   "time": 12.3,
+   "tag": "roll",
+   "volume": 0.7,
+   "fallback_synth": "whoosh"
+  },
+  {
+   "time": 15.6,
+   "tag": "one_sheet",
+   "volume": 0.7,
+   "fallback_synth": "whoosh"
+  },
+  {
+   "time": 19.45,
+   "tag": "one_drop",
+   "volume": 0.8,
+   "fallback_synth": "boing"
+  }
+ ],
+ "beds": [
+  {
+   "start": 0,
+   "end": 4.35,
+   "kind": "news",
+   "volume": 0.75,
+   "tune": 0
+  },
+  {
+   "start": 4.5,
+   "end": 8.5,
+   "kind": "dream",
+   "volume": 0.95,
+   "tune": 0
+  },
+  {
+   "start": 10.85,
+   "end": 14.4,
+   "kind": "kuthu",
+   "volume": 0.9,
+   "tune": 3
+  },
+  {
+   "start": 14.6,
+   "end": 17.1,
+   "kind": "mass",
+   "volume": 0.85,
+   "tune": 1
+  },
+  {
+   "start": 17.35,
+   "end": 19.35,
+   "kind": "sad",
+   "volume": 0.9,
+   "tune": 0
+  }
+ ],
+ "voices": [
+  {
+   "start": 0.15,
+   "end": 4.3,
+   "who": "hero",
+   "text": "ஐடி கைஸ்! யூரோப்லயும் அமெரிக்காவிலயும் போய், ஐடில வேலை பார்க்கணும்னு நினச்சிட்டு இருக்கிறவங்க எல்லாம்... நல்லா கேட்டுக்கோங்க!",
+   "style": "grand press conference, a fast and proud salesman of dreams",
+   "take": []
+  },
+  {
+   "start": 4.5,
+   "end": 8.3,
+   "who": "hero",
+   "text": "உங்களுக்கு இந்தியாவிலேயே அமெரிக்கா வெஸ்டர்ன் வாழ்க்கை வாழ ஒரு சந்தர்ப்பம் கிடச்சிருக்கு!",
+   "style": "announcing the best news of the year, voice rising",
+   "take": []
+  },
+  {
+   "start": 8.6,
+   "end": 10.6,
+   "who": "hero",
+   "text": "ரெண்டாயிரத்து இருபத்தேழுல... தண்ணி கிடையாது!",
+   "style": "same proud smile, as if no water were the first prize",
+   "take": []
+  },
+  {
+   "start": 10.9,
+   "end": 14.2,
+   "who": "hero",
+   "text": "ஸோ... எல்லாரும் ரெடியா இருங்க... வித் டிஷ்யூ பேப்பர், இன் த டாய்லெட்!",
+   "style": "heroic slogan, last words in proud English",
+   "take": []
+  },
+  {
+   "start": 14.7,
+   "end": 17.0,
+   "who": "appa",
+   "text": "டேய்! ஒரு ஆளுக்கு... ஒரே ஒரு ஷீட் தான்!",
+   "style": "strict, rationing tissue like current bill",
+   "take": []
+  },
+  {
+   "start": 17.4,
+   "end": 19.4,
+   "who": "hero",
+   "text": "அமெரிக்கா வேணாம்... தண்ணி போதும்!",
+   "style": "sobbing, honest",
+   "take": []
+  }
+ ]
+}

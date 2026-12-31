@@ -8,6 +8,7 @@ import numpy as np
 import soundfile as sf
 from scipy.signal import fftconvolve, resample_poly
 
+import music                                    # modern kuthu, trap and club beds
 import sound                                    # v2/invent: filters, plucked string and hand drum
 import voices
 
@@ -218,17 +219,17 @@ def cue_sound(cue, rng):
 def tracks(ep):
     """All cues on one track, all beds on another, before mastering."""
     rng, n = np.random.default_rng(7), int(ep["duration_sec"] * SR)
-    hits, music, used = np.zeros(n), np.zeros(n), []
+    hits, beds, used = np.zeros(n), np.zeros(n), []
     for cue in sorted(ep["sfx"] + ep["extra_sfx"], key=lambda c: c["time"]):
         x, real = cue_sound(cue, rng)
         sound.put(hits, x, cue["time"], cue["volume"] * 0.8)
         used.append(dict(time=cue["time"], tag=cue["tag"], source="recording" if real else cue["fallback_synth"]))
     for bed in ep["beds"]:
         dur = bed["end"] - bed["start"]
-        x = BEDS[bed["kind"]](dur, rng)
+        x = music.BEDS[bed["kind"]](dur, bed.get("tune", 0)) if bed["kind"] in music.BEDS else BEDS[bed["kind"]](dur, rng)
         fade = np.minimum(1, np.minimum(np.arange(len(x)), np.arange(len(x))[::-1]) / (0.06 * SR))
-        sound.put(music, x / np.abs(x).max() * fade, bed["start"], bed["volume"] * 0.42)
-    return hits, music, used
+        sound.put(beds, x / np.abs(x).max() * fade, bed["start"], bed["volume"] * 0.42)
+    return hits, beds, used
 
 
 def speech(ep):
@@ -245,12 +246,12 @@ def speech(ep):
 
 def mix(ep, folder):
     """build/<episode>/mix.wav at -14 LUFS, and sounds.json: which cue used a recording and which was made here."""
-    hits, music, used = tracks(ep)
+    hits, beds, used = tracks(ep)
     rng = np.random.default_rng(3)
     t = clock(0.5)
     room = rng.normal(0, 1, (len(t), 2)) * np.exp(-t * 11)[:, None]          # a small tiled hall
     said, talking = speech(ep)
-    others = hits * (1 - 0.45 * talking) + music * (1 - 0.6 * talking)
+    others = hits * (1 - 0.45 * talking) + beds * (1 - 0.5 * talking)
     dry = others + said * 1.4
     wet = np.stack([fftconvolve(others + said * 0.5, room[:, c])[: len(dry)] for c in (0, 1)], axis=1)
     out = np.tanh((dry[:, None] + wet / np.abs(wet).max() * 0.16) * 1.1)

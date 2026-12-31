@@ -28,7 +28,7 @@ def test_cues_fit_the_video_and_name_real_things(name):
     for s in ep["sfx"] + ep["extra_sfx"]:
         assert 0 <= s["time"] < ep["duration_sec"] and s["fallback_synth"] in sfx.SYNTHS
     for b in ep["beds"]:
-        assert 0 <= b["start"] < b["end"] <= ep["duration_sec"] and b["kind"] in sfx.BEDS
+        assert 0 <= b["start"] < b["end"] <= ep["duration_sec"] and b["kind"] in {**sfx.BEDS, **sfx.music.BEDS}
 
 
 def test_scenes_depend_on_time_alone():

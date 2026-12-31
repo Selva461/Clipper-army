@@ -30,6 +30,8 @@ CAST = {                                         # stock voice, and who is speak
     "friend": ("Puck", "A loud 19-year-old Chennai boy, the hero's best friend, in a comedy sketch, everyday spoken Tamil, always too excited"),
     "amma": ("Kore", "A sharp 45-year-old Tamil mother in a comedy sketch, everyday spoken Tamil, sees everything, calm until she is not"),
     "police": ("Rasalgethi", "A tired middle-aged Tamil traffic policeman in a comedy sketch, everyday spoken Tamil, stern at first but soft-hearted"),
+    "news": ("Erinome", "A Tamil late-night television newsreader in a comedy sketch, everyday spoken Tamil, far too dramatic about small things"),
+    "manager": ("Sadaltager", "A cheerful Chennai office manager in a comedy sketch, everyday spoken Tamil with office English, his smile never stops, whatever he says"),
 }
 PAUSE = "<long pause>"
 COMIC = {                                        # what makes a stock voice a cartoon: pitch in semitones, then a room or a cave
@@ -38,6 +40,8 @@ COMIC = {                                        # what makes a stock voice a ca
     "amma": (0.5, "highpass=f=120,acompressor=threshold=-20dB:ratio=3:attack=5:release=120"),
     "appa": (-1.0, "highpass=f=80,acompressor=threshold=-20dB:ratio=3:attack=5:release=120"),
     "police": (-0.5, "highpass=f=100,acompressor=threshold=-20dB:ratio=3:attack=5:release=120"),
+    "news": (0.0, "highpass=f=320,lowpass=f=3600,acompressor=threshold=-22dB:ratio=5:attack=3:release=80"),        # out of a small TV
+    "manager": (1.0, "highpass=f=240,lowpass=f=5200,acompressor=threshold=-22dB:ratio=5:attack=3:release=80"),     # over a video call
     "monster": (-3.5, "bass=g=5:f=140,aecho=0.8:0.6:55|110:0.32|0.18,acompressor=threshold=-20dB:ratio=3"),
 }
 BREATH = 0.07

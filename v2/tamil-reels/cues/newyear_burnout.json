@@ -1,0 +1,194 @@
+{
+ "episode_id": "newyear_burnout",
+ "title": "The Burnout",
+ "fps": 30,
+ "duration_sec": 19.0,
+ "preview_timestamps": [
+  1,
+  4.8,
+  7.3,
+  10,
+  13.8,
+  17.5
+ ],
+ "captions": [
+  {
+   "start": 0,
+   "end": 2.1,
+   "text": "NEW YEAR BURNOUT",
+   "anchor": "top_hook",
+   "style": "wtf_yellow"
+  },
+  {
+   "start": 2.3,
+   "end": 4.0,
+   "text": "'THE CITY WILL VANISH'",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 6.8,
+   "end": 8.4,
+   "text": "RIP TYRE",
+   "anchor": "lower_mid",
+   "style": "boss_red"
+  },
+  {
+   "start": 9.1,
+   "end": 11.1,
+   "text": "NEW TYRE. BOUGHT YESTERDAY.",
+   "anchor": "lower_mid",
+   "style": "boss_red"
+  },
+  {
+   "start": 13.3,
+   "end": 15.5,
+   "text": "APPA HAS A JOB FOR THEM",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 15.9,
+   "end": 19,
+   "text": "BURNOUT. FOR THE WHOLE STREET.",
+   "anchor": "lower_mid",
+   "style": "wtf_yellow"
+  }
+ ],
+ "sfx": [
+  {
+   "time": 3.9,
+   "tag": "tyre_spins",
+   "volume": 0.9,
+   "fallback_synth": "helicopter_roar"
+  },
+  {
+   "time": 6.3,
+   "tag": "tyre_bursts",
+   "volume": 1,
+   "fallback_synth": "heavy_thud"
+  }
+ ],
+ "extra_sfx": [
+  {
+   "time": 0.1,
+   "tag": "rev",
+   "volume": 0.4,
+   "fallback_synth": "helicopter_roar"
+  },
+  {
+   "time": 8.9,
+   "tag": "appa_in_smoke",
+   "volume": 0.8,
+   "fallback_synth": "horror_sting"
+  },
+  {
+   "time": 15.8,
+   "tag": "fogger",
+   "volume": 0.5,
+   "fallback_synth": "helicopter_roar"
+  }
+ ],
+ "beds": [
+  {
+   "start": 0,
+   "end": 6.2,
+   "kind": "kuthu",
+   "volume": 1,
+   "tune": 2
+  },
+  {
+   "start": 6.9,
+   "end": 8.8,
+   "kind": "sad",
+   "volume": 0.6,
+   "tune": 0
+  },
+  {
+   "start": 9.2,
+   "end": 11.3,
+   "kind": "mass",
+   "volume": 0.9,
+   "tune": 0
+  },
+  {
+   "start": 11.4,
+   "end": 13.0,
+   "kind": "sly",
+   "volume": 0.7,
+   "tune": 0
+  },
+  {
+   "start": 13.3,
+   "end": 15.7,
+   "kind": "mass",
+   "volume": 0.85,
+   "tune": 0
+  },
+  {
+   "start": 15.9,
+   "end": 19,
+   "kind": "kuthu",
+   "volume": 0.95,
+   "tune": 2
+  }
+ ],
+ "voices": [
+  {
+   "start": 0.2,
+   "end": 2.0,
+   "who": "friend",
+   "text": "மச்சான்! பர்ன் அவுட் பண்ணு டா!",
+   "style": "screaming with excitement",
+   "take": []
+  },
+  {
+   "start": 2.3,
+   "end": 4.0,
+   "who": "hero",
+   "text": "புகைல ஊரே மறையும்!",
+   "style": "boasting like a film hero",
+   "take": []
+  },
+  {
+   "start": 6.9,
+   "end": 8.4,
+   "who": "friend",
+   "text": "டயர் வெடிச்சிருச்சு டா!",
+   "style": "panicked, coughing",
+   "take": []
+  },
+  {
+   "start": 9.2,
+   "end": 11.1,
+   "who": "appa",
+   "text": "நேத்து தான் புது டயர் போட்டேன்.",
+   "style": "quiet voice out of the smoke, deadly calm",
+   "take": []
+  },
+  {
+   "start": 11.5,
+   "end": 13.0,
+   "who": "hero",
+   "text": "அப்பா... எப்ப வந்தீங்க?",
+   "style": "tiny frightened squeak",
+   "take": []
+  },
+  {
+   "start": 13.4,
+   "end": 15.5,
+   "who": "appa",
+   "text": "புகை தானே வேணும்? கொசு மருந்து அடி!",
+   "style": "generous offer that is really a sentence",
+   "take": []
+  },
+  {
+   "start": 16.2,
+   "end": 18.4,
+   "who": "friend",
+   "text": "மச்சான்... இருமல் வருது டா!",
+   "style": "coughing, miserable",
+   "take": []
+  }
+ ]
+}

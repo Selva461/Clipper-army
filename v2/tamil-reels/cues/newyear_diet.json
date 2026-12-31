@@ -1,0 +1,221 @@
+{
+ "episode_id": "newyear_diet",
+ "title": "Appa's Diet",
+ "fps": 30,
+ "duration_sec": 19.0,
+ "preview_timestamps": [
+  1,
+  3.5,
+  7,
+  9,
+  13,
+  17.5
+ ],
+ "captions": [
+  {
+   "start": 0,
+   "end": 2.4,
+   "text": "APPA'S NEW YEAR DIET",
+   "anchor": "top_hook",
+   "style": "wtf_yellow"
+  },
+  {
+   "start": 2.6,
+   "end": 4.2,
+   "text": "AMMA HAS HEARD THIS BEFORE",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 4.6,
+   "end": 6.3,
+   "text": "2 AM. CRUNCH.",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 8.3,
+   "end": 9.5,
+   "text": "THAT IS A BIG RAT",
+   "anchor": "lower_mid",
+   "style": "boss_red"
+  },
+  {
+   "start": 9.8,
+   "end": 11.7,
+   "text": "'QUALITY CHECK'",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 14.0,
+   "end": 16.1,
+   "text": "BUSINESS OFFER",
+   "anchor": "lower_mid",
+   "style": "wtf_yellow"
+  },
+  {
+   "start": 16.4,
+   "end": 19,
+   "text": "NO DEAL.",
+   "anchor": "lower_mid",
+   "style": "boss_red"
+  }
+ ],
+ "sfx": [
+  {
+   "time": 4.35,
+   "tag": "crunch",
+   "volume": 0.8,
+   "fallback_synth": "cloth_snap"
+  },
+  {
+   "time": 8.25,
+   "tag": "light_on",
+   "volume": 0.9,
+   "fallback_synth": "horror_sting"
+  }
+ ],
+ "extra_sfx": [
+  {
+   "time": 5.6,
+   "tag": "crunch",
+   "volume": 0.6,
+   "fallback_synth": "cloth_snap"
+  },
+  {
+   "time": 6.9,
+   "tag": "crunch",
+   "volume": 0.6,
+   "fallback_synth": "cloth_snap"
+  },
+  {
+   "time": 7.6,
+   "tag": "crunch",
+   "volume": 0.6,
+   "fallback_synth": "cloth_snap"
+  },
+  {
+   "time": 8.2,
+   "tag": "switch",
+   "volume": 0.8,
+   "fallback_synth": "sharp_click"
+  },
+  {
+   "time": 16.3,
+   "tag": "amma",
+   "volume": 0.8,
+   "fallback_synth": "horror_sting"
+  }
+ ],
+ "beds": [
+  {
+   "start": 0,
+   "end": 2.4,
+   "kind": "mass",
+   "volume": 0.9,
+   "tune": 0
+  },
+  {
+   "start": 2.5,
+   "end": 4.2,
+   "kind": "sly",
+   "volume": 0.8,
+   "tune": 0
+  },
+  {
+   "start": 4.5,
+   "end": 8.1,
+   "kind": "sly",
+   "volume": 0.55,
+   "tune": 1
+  },
+  {
+   "start": 9.7,
+   "end": 11.8,
+   "kind": "mass",
+   "volume": 0.8,
+   "tune": 1
+  },
+  {
+   "start": 11.9,
+   "end": 16.0,
+   "kind": "sly",
+   "volume": 0.8,
+   "tune": 1
+  },
+  {
+   "start": 16.5,
+   "end": 19,
+   "kind": "kuthu",
+   "volume": 0.95,
+   "tune": 1
+  }
+ ],
+ "voices": [
+  {
+   "start": 0.2,
+   "end": 2.4,
+   "who": "appa",
+   "text": "இந்த வருஷம் எண்ணெய் பலகாரம் கிடையாது!",
+   "style": "solemn public vow, hand on his belly",
+   "take": []
+  },
+  {
+   "start": 2.6,
+   "end": 4.1,
+   "who": "amma",
+   "text": "பாக்கலாம்... பாக்கலாம்.",
+   "style": "does not believe one word, sing-song",
+   "take": []
+  },
+  {
+   "start": 4.7,
+   "end": 6.3,
+   "who": "hero",
+   "text": "அம்மா! வீட்ல எலி!",
+   "style": "frightened whisper in the dark",
+   "take": []
+  },
+  {
+   "start": 8.5,
+   "end": 9.4,
+   "who": "hero",
+   "text": "அப்பா?!",
+   "style": "total disbelief",
+   "take": []
+  },
+  {
+   "start": 9.8,
+   "end": 11.7,
+   "who": "appa",
+   "text": "வடை கெட்டு போச்சான்னு பாத்தேன்.",
+   "style": "mouth full, very dignified",
+   "take": []
+  },
+  {
+   "start": 12.0,
+   "end": 13.6,
+   "who": "hero",
+   "text": "பத்து வடையுமா?",
+   "style": "deeply suspicious",
+   "take": []
+  },
+  {
+   "start": 14.0,
+   "end": 16.1,
+   "who": "appa",
+   "text": "நூறு ரூபா தரேன்... அம்மா கிட்ட சொல்லாத!",
+   "style": "secret deal, whispering fast",
+   "take": []
+  },
+  {
+   "start": 16.5,
+   "end": 18.5,
+   "who": "amma",
+   "text": "ரெண்டு பேருக்கும் நாளைக்கு கஞ்சி!",
+   "style": "voice of a judge out of the dark",
+   "take": []
+  }
+ ]
+}
