@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Channels</title>
+<style>
+  :root { --bg:#0b0d12; --card:#151924; --card2:#1c2130; --line:#2a3142; --ink:#eef1f7; --dim:#9aa3b5;
+          --green:#22c55e; --amber:#f59e0b; --red:#ef4444; --grey:#6b7280; --blue:#60a5fa; --violet:#a78bfa; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Segoe UI", system-ui, sans-serif; background:var(--bg); color:var(--ink); font-size:17px; }
+  a { color:var(--blue); }
+  header { position:sticky; top:0; z-index:5; display:flex; flex-wrap:wrap; gap:14px; align-items:center; justify-content:space-between;
+           padding:12px 24px; background:rgba(11,13,18,.94); backdrop-filter:blur(6px); border-bottom:1px solid var(--line); }
+  header h1 { margin:0; font-size:26px; letter-spacing:.01em; }
+  header nav { display:flex; flex-wrap:wrap; gap:6px; }
+  header nav a { text-decoration:none; color:var(--ink); background:var(--card); border:1px solid var(--line); padding:6px 12px; border-radius:999px; font-size:15px; display:flex; gap:7px; align-items:center; }
+  .dot { width:11px; height:11px; border-radius:50%; display:inline-block; flex:none; }
+  .green{background:var(--green)} .amber{background:var(--amber)} .red{background:var(--red)} .grey{background:var(--grey)}
+  #at { color:var(--dim); font-size:14px; }
+  main { padding:18px 24px 80px; max-width:1500px; margin:0 auto; }
+  .banner { border-radius:14px; padding:12px 18px; margin-bottom:10px; font-size:17px; font-weight:600; }
+  .banner.red { background:#3b1418; border:1px solid var(--red); } .banner.amber { background:#3a2a0c; border:1px solid var(--amber); }
+  .hero { display:grid; grid-template-columns:1.2fr 1fr; gap:14px; margin-bottom:14px; }
+  @media (max-width:1000px) { .hero { grid-template-columns:1fr; } }
+  .panel { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px 18px; }
+  .panel h2 { margin:0 0 10px; font-size:20px; }
+  .big { font-size:34px; font-weight:800; line-height:1.1; }
+  .dim { color:var(--dim); font-size:14px; }
+  .ab { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .arm { background:var(--card2); border-radius:12px; padding:12px; }
+  .arm b { font-size:18px; } .arm .n { font-size:26px; font-weight:800; }
+  .kill { color:var(--red); font-weight:700; } .safe { color:var(--green); font-weight:700; }
+  .cal { display:grid; grid-template-columns:repeat(7,1fr); gap:6px; }
+  .day { background:var(--card2); border-radius:10px; padding:8px; min-height:92px; font-size:13px; }
+  .day.today { outline:2px solid var(--amber); }
+  .day h4 { margin:0 0 6px; font-size:13px; color:var(--dim); font-weight:600; }
+  .pill { display:block; border-radius:6px; padding:2px 6px; margin-bottom:3px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; color:#0b0d12; font-weight:600; }
+  .pill.posted { opacity:.55; } .pill.planned { background:transparent !important; border:1px dashed currentColor; }
+  section.ch { margin-top:22px; }
+  .chhead { display:flex; flex-wrap:wrap; align-items:baseline; gap:12px; border-left:6px solid; padding-left:12px; margin-bottom:10px; }
+  .chhead h2 { margin:0; font-size:26px; } .chhead .head { font-size:17px; }
+  .todo { background:#3a2a0c; border-radius:10px; padding:8px 12px; margin:6px 0 10px; font-weight:600; }
+  .rail { display:flex; gap:12px; overflow-x:auto; padding-bottom:8px; scroll-snap-type:x proximity; }
+  .vid { flex:0 0 300px; scroll-snap-align:start; background:var(--card); border:1px solid var(--line); border-radius:14px; overflow:hidden; display:flex; flex-direction:column; }
+  .vid.pulled { opacity:.55; }
+  .vid video { width:100%; aspect-ratio:9/16; max-height:500px; background:#000; display:block; }
+  .vid .body { padding:10px 12px; display:flex; flex-direction:column; gap:6px; }
+  .when { font-weight:700; color:var(--blue); }
+  .when.wait { color:var(--amber); }
+  .ttl { font-weight:700; font-size:16px; }
+  .hook { font-size:14px; color:var(--dim); } .hook b { color:var(--ink); font-weight:600; }
+  .badge { display:inline-block; font-size:12px; font-weight:700; border-radius:999px; padding:2px 8px; margin-right:4px; }
+  .badge.warn { background:#3a2a0c; color:var(--amber); } .badge.bad { background:#3b1418; color:#fca5a5; } .badge.info { background:#1e293b; color:var(--blue); }
+  button { font:inherit; font-size:14px; font-weight:600; border-radius:10px; border:1px solid var(--line); background:var(--card2); color:var(--ink); padding:7px 11px; cursor:pointer; }
+  button:hover { border-color:var(--dim); } button.go { background:#14532d; border-color:var(--green); } button.stop { background:#3b1418; border-color:var(--red); }
+  button:disabled { opacity:.5; cursor:wait; }
+  .row { display:flex; flex-wrap:wrap; gap:6px; }
+  .chips button { font-size:13px; padding:5px 9px; border-radius:999px; }
+  textarea { width:100%; font:inherit; font-size:15px; background:#0b0d12; color:var(--ink); border:1px solid var(--line); border-radius:8px; padding:6px; resize:vertical; }
+  details summary { cursor:pointer; color:var(--dim); font-size:14px; }
+  .grid2 { display:grid; grid-template-columns:1.4fr 1fr; gap:12px; margin-top:12px; }
+  @media (max-width:1000px) { .grid2 { grid-template-columns:1fr; } }
+  table { border-collapse:collapse; width:100%; font-size:15px; }
+  td, th { text-align:left; padding:6px 8px; border-top:1px solid var(--line); vertical-align:top; }
+  th { color:var(--dim); font-weight:600; font-size:13px; border-top:none; }
+  .missing { color:var(--amber); font-size:13px; }
+  .fail li { margin-bottom:8px; }
+  .empty { color:var(--dim); padding:14px; background:var(--card); border:1px dashed var(--line); border-radius:12px; }
+  #toast { position:fixed; bottom:20px; left:50%; transform:translateX(-50%); background:var(--card2); border:1px solid var(--line); padding:12px 18px; border-radius:12px; font-weight:600; display:none; z-index:9; max-width:80vw; }
+  #toast.bad { border-color:var(--red); }
+</style>
+</head>
+<body>
+<header><h1>My Channels</h1><nav id="nav"></nav><span id="at">Loading…</span></header>
+<main id="main"><p>Loading…</p></main>
+<div id="toast"></div>
+<script>
+const TOKEN = "__TOKEN__";
+const COL = ["#60a5fa","#f59e0b","#a78bfa","#2dd4bf","#f472b6","#a3e635"];
+let S = null, sig = "", pending = false;
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const media = (p, v) => `/media?p=${encodeURIComponent(p)}${v ? "&v=" + v : ""}`;
+const REASONS = ["Boring hook","Bad title","Weak story","Wrong voice","Bad background","Too long","Other"];
+
+function channels() {  // one section per channel: its YouTube tab, plus its Instagram tab if it has one
+  const by = {};
+  for (const t of S.tabs) (by[t.channel] ??= {}).channel = t.channel, by[t.channel][t.platform] = t;
+  return Object.values(by).map((c, i) => ({...c, color: COL[i % COL.length], name: c.youtube.name.replace(/ YouTube$/, "")}));
+}
+
+function hero() {
+  const o = S.overview, ab = S.ab;
+  const banners = [];
+  if (S.error) banners.push(`<div class="banner red">${esc(S.error)}</div>`);
+  if (S.storage) banners.push(`<div class="banner amber">💾 Clipper Army is using ${esc(S.storage.gb)} GB. Time to plan a cleanup (nothing is deleted on its own).</div>`);
+  for (const t of S.tabs) if (t.todo.length && t.todo[0].startsWith("Sign in")) banners.push(`<div class="banner red">🔑 ${esc(t.name)}: ${esc(t.headline)} <button class="go" onclick="act('login','',{channel:'${esc(t.channel)}'})">Sign in ${esc(t.name.replace(/ (YouTube|Instagram)$/, ""))}</button></div>`);
+  if (S.fb_login) banners.push(`<div class="banner amber">📊 Facebook views can't be read yet: the Pages need one more permission. <button class="go" onclick="act('fb_login','',{})">Sign in to Facebook</button> then allow everything for all your Pages.</div>`);
+  if (S.drive_api) banners.push(`<div class="banner amber">💾 Google Drive backup is switched off in your Google project, so posted videos stay on the laptop. <button class="go" onclick="window.open('${esc(S.drive_api)}')">Turn on Drive backup</button> then press the blue Enable button on Google's page.</div>`);
+  for (const t of S.tabs) if (t.renew) banners.push(`<div class="banner amber">🔑 ${esc(t.name.replace(/ YouTube$/, ""))}: the YouTube sign-in is about 7 days old, and Google may end it today. Renew it now so nothing stops. <button class="go" onclick="act('login','',{channel:'${esc(t.channel)}'})">Renew sign-in</button></div>`);
+  for (const t of S.tabs) if (t.permanent) banners.push(`<div class="banner amber">🔑 ${esc(t.name.replace(/ YouTube$/, ""))}: one last sign-in makes YouTube and Drive permanent. Posting keeps running until then. <button class="go" onclick="act('login','',{channel:'${esc(t.channel)}'})">Sign in ${esc(t.name.replace(/ YouTube$/, ""))}</button> and pick this channel's Google account.</div>`);
+  for (const t of S.tabs) if (t.drive_off) banners.push(`<div class="banner amber">💾 ${esc(t.name.replace(/ YouTube$/, ""))}: posted videos can't be backed up to Google Drive yet, so they stay on the laptop. <button class="go" onclick="act('login','',{channel:'${esc(t.channel)}',what:'drive'})">Sign in to Drive</button></div>`);
+  const arm = a => `<div class="arm"><div class="dim">${esc(a.role)}</div><b>${esc(a.name)}</b>
+      <div class="row" style="gap:18px;margin-top:6px"><div><div class="n">${a.posts}</div><div class="dim">Posts</div></div>
+      <div><div class="n">${a.views ?? "–"}</div><div class="dim">Views per post</div></div>
+      <div><div class="n">${a.kept == null ? "–" : a.kept + "%"}</div><div class="dim">Watched</div></div></div>
+      <div style="margin-top:6px">${a.kept == null ? `<span class="missing">% watched is missing: YouTube Analytics refuses this login (403). Sign in again with the Analytics permission.</span>`
+        : a.kill ? `<span class="kill">Under the ${ab.kill_line}% kill line</span>` : `<span class="safe">Above the ${ab.kill_line}% kill line</span>`}</div></div>`;
+  return banners.join("") + `
+  <div class="hero">
+    <div class="panel"><h2>Tonight</h2>
+      <div class="big">${S.next_run ? "Next auto-post run: " + esc(S.next_run) : "No daily posting task found"}</div>
+      <p style="margin:8px 0 0">Everything in a queue below posts by itself at its time. <b>Your veto:</b> watch it, then <b>Pull</b> it or <b>Edit</b> its title before its slot. Nothing waits for an Approve click.</p>
+      <p class="dim" style="margin:8px 0 0">Do this next: ${esc(o.next)}</p></div>
+    <div class="panel"><h2>A/B test: Plot Twist Daily vs Peak Stream · judged 24 Dec (${ab.days_left} days left)</h2>
+      ${ab.approved ? "" : `<div class="todo">Plot Twist Daily posts nothing until you OK its first new-format video (the card marked Sample below).</div>`}
+      <div class="ab">${ab.arms.map(arm).join("")}</div>
+      <p class="dim" style="margin:8px 0 0">The test wins if it beats Peak Stream on views and % watched. It is killed if its average % watched is under ${ab.kill_line}%.</p></div>
+  </div>
+  <div class="panel"><h2>Posting queue: every video on every platform</h2>${queueAll()}</div>
+  <div class="panel"><h2>Calendar</h2>${calendar()}</div>`;
+}
+
+function queueAll() {  // fed from the factory ledger: the same records the posting runs use
+  const P = S.pipeline;
+  if (!P) return `<p class="dim">Not loaded yet.</p>`;
+  if (P.error) return `<div class="banner red">${esc(P.error)}</div>`;
+  const NAME = {youtube: "YouTube", instagram: "Instagram", facebook: "Facebook"};
+  const ICON = {live: "🟢", scheduled: "🕒", queued: "⏳", uploading: "⬆️", failed: "🔴", blocked: "🟠", held: "⏸️"};
+  return P.map(c => `<h3 style="margin:14px 0 6px">${esc(c.name)} <span class="dim">· ${c.rows.length} videos</span></h3>
+    ${c.rows.length ? `<table style="width:100%;border-collapse:collapse;font-size:13px"><tr><th style="text-align:left">Video</th>${c.platforms.map(p => `<th style="text-align:left">${NAME[p]}${c.links[p] ? ` <a href="${esc(c.links[p])}" target="_blank" title="Open the account (log in there if asked)">↗ open / log in</a>` : ""}</th>`).join("")}</tr>
+    ${c.rows.map(r => `<tr style="border-top:1px solid #333"><td style="padding:4px 6px">${esc(r.title)} <span class="dim">${r.seconds}s</span></td>
+      ${c.platforms.map(p => { const x = r.cells[p] || {}; const t = `${ICON[x.status] || ""} ${esc(x.text)}`;
+        return `<td style="padding:4px 6px">${x.link ? `<a href="${esc(x.link)}" target="_blank">${t}</a>` : t}</td>`; }).join("")}</tr>`).join("")}</table>`
+      : `<p class="dim">Nothing waiting.</p>`}`).join("");
+}
+
+function calendar() {  // the last 3 days and the next 4: what went live, what is scheduled, what the queue will post
+  const chs = channels(), days = [];
+  const today = new Date(); today.setHours(0,0,0,0);
+  for (let d = -2; d <= 4; d++) days.push(new Date(today.getTime() + d * 864e5));
+  const key = d => d.toDateString(), cells = Object.fromEntries(days.map(d => [key(d), []]));
+  chs.forEach(c => {
+    const add = (at, title, kind) => { if (!at) return; const t = new Date(at); const k = key(new Date(t.getFullYear(), t.getMonth(), t.getDate()));
+      if (cells[k]) cells[k].push({t, title, kind, color: c.color, ch: c.name}); };
+    c.youtube.posted.forEach(r => add(r.at, r.title, "posted"));
+    c.youtube.scheduled.forEach(r => add(r.at, r.title, "scheduled"));
+    c.youtube.queue.forEach(r => add(r.slot, r.title, "planned"));
+  });
+  return `<div class="cal">${days.map(d => `<div class="day ${d.getTime() === today.getTime() ? "today" : ""}">
+    <h4>${d.getTime() === today.getTime() ? "Today" : d.toLocaleDateString("en-GB", {weekday:"short", day:"numeric", month:"short"})}</h4>
+    ${cells[key(d)].sort((a, b) => a.t - b.t).map(x => `<span class="pill ${x.kind}" style="background:${x.color};color:${x.kind === "planned" ? x.color : ""}"
+      title="${esc(x.ch)}: ${esc(x.title)} (${x.kind === "posted" ? "Live" : x.kind === "scheduled" ? "Scheduled on YouTube" : "Will upload from the queue"})">${x.t.toLocaleTimeString("en-GB", {hour:"2-digit", minute:"2-digit"})} ${esc(x.ch)}</span>`).join("") || `<span class="dim">Nothing</span>`}</div>`).join("")}</div>
+  <p class="dim" style="margin:8px 0 0">Solid = live or scheduled on YouTube · faded = already live · dashed = will upload from the queue at the next daily run.</p>`;
+}
+
+function card(c, r, sched) {  // one video in the queue: inline preview with its title card as the cover, and the veto
+  const badges = [
+    r.sample ? `<span class="badge info">Sample</span>` : "",
+    r.redraw ? `<span class="badge ${r.redraw_error ? "bad" : "warn"}">${r.redraw_error ? "Needs re-render" : "Re-rendering…"}</span>` : "",
+    sched ? `<span class="badge info">On YouTube, private until its time</span>` : "",
+    ...(r.lint || []).map(w => `<span class="badge warn">${esc(w)}</span>`)].join("");
+  const f = esc(r.folder);
+  return `<div class="vid" id="v-${f}">
+    ${r.video ? `<video controls preload="none" playsinline ${r.poster ? `poster="${media(r.poster, r.v)}"` : ""} src="${media(r.video, r.v)}"></video>` : ""}
+    <div class="body">
+      <div class="when ${r.slot ? "" : "wait"}">${sched ? "Goes live " + esc(r.when) : r.slot ? "Uploads " + esc(r.when) : esc(r.when)}</div>
+      <div>${badges}</div>
+      <div class="ttl">${esc(r.title)}</div>
+      ${r.hook ? `<div class="hook"><b>Hook:</b> ${esc(r.hook)}</div>` : ""}
+      ${r.redraw_error ? `<div class="hook" style="color:#fca5a5">${esc(r.redraw_error)} <button onclick="act('redraw','${f}')">Try again</button></div>` : ""}
+      ${r.seconds ? `<div class="dim">${Math.floor(r.seconds / 60)}:${String(r.seconds % 60).padStart(2, "0")} · ${esc({v3:"New story format", long:"Full story (long)", single:"Single story"}[r.kind] || "Video")}</div>` : ""}
+      ${r.description ? `<details><summary>Caption and pinned comment</summary><div class="hook" style="white-space:pre-wrap">${esc(r.description)}</div>${r.pinned ? `<div class="hook"><b>Pinned:</b> ${esc(r.pinned)}</div>` : ""}</details>` : ""}
+      <details><summary>Edit title</summary><textarea rows="3" id="t-${f}">${esc(r.title)}</textarea>
+        <div class="row" style="margin-top:4px"><button class="go" onclick="act('edit','${f}',{title:document.getElementById('t-${f}').value})">Save${sched ? " on YouTube" : " and redraw the card"}</button></div></details>
+      <div class="row">
+        ${r.sample ? `<button class="go" onclick="act('ok','${f}')">OK: let it post</button>` : ""}
+        <button class="stop" onclick="this.nextElementSibling.style.display='flex';this.style.display='none'">Pull</button>
+        <div class="row chips" style="display:none"><span class="dim" style="width:100%">Why? (it never posts)</span>
+          ${REASONS.map(x => `<button onclick="act('pull','${f}',{reason:'${x}'})">${x}</button>`).join("")}</div>
+      </div>
+    </div></div>`;
+}
+
+function section(c) {
+  const y = c.youtube, ig = c.instagram, stockTxt = y.stock.count === 0 ? "Nothing ready." :
+    y.stock.days == null ? `${y.stock.count} ready, but nothing posts this channel by itself.` : `${y.stock.count} ready: about ${y.stock.days} days at ${y.stock.per_day} a day.`;
+  const nextPost = y.scheduled[0] || y.queue.find(r => r.slot);
+  const rail = [...y.scheduled.map(r => card(c, {...r, poster: r.title_card}, true)), ...y.queue.map(r => card(c, r, false)),
+    ...y.pulled.map(r => `<div class="vid pulled"><div class="body"><span class="badge bad">Pulled</span><div class="ttl">${esc(r.title)}</div>
+      <button onclick="act('restore','${esc(r.folder)}')">Undo pull</button></div></div>`)];
+  const posted = y.posted.slice(0, 8), fails = y.failed.concat(ig ? ig.failed : []);
+  return `<section class="ch" id="${esc(c.channel)}">
+    <div class="chhead" style="border-color:${c.color}"><span class="dot ${y.color}"></span><h2>${esc(c.name)}</h2>
+      <span class="head">${esc(y.headline)}</span></div>
+    <div class="row" style="gap:22px;margin-bottom:8px"><div><div class="dim">Next post</div><b>${nextPost ? esc(nextPost.when) : "None planned"}</b></div>
+      <div><div class="dim">Queue</div><b>${esc(stockTxt)}</b></div>
+      ${ig ? `<div><div class="dim">Instagram</div><b>${esc(ig.headline)}</b> <span class="dim">(1 Reel a run, with the AI label, goes live at once)</span></div>` : ""}</div>
+    ${y.todo.length ? `<div class="todo">${y.todo.map(esc).join("<br>")}</div>` : ""}
+    ${rail.length ? `<div class="rail">${rail.join("")}</div>` : `<div class="empty">Nothing in the queue. New videos are made by the 9 AM task.</div>`}
+    <div class="grid2">
+      <div class="panel"><h2>Last posts</h2>${posted.length ? `<table><tr><th>Video</th><th>Live</th><th>Views</th><th>% Watched</th></tr>${posted.map(r =>
+        `<tr><td>${r.link ? `<a href="${esc(r.link)}" target="_blank">${esc(r.title)}</a>` : esc(r.title)}</td><td>${esc(r.when)}</td>
+         <td>${r.views == null ? `<span class="missing">Not checked</span>` : r.views}</td>
+         <td>${r.kept == null ? `<span class="missing">Missing</span>` : Math.round(r.kept) + "%"}</td></tr>`).join("")}</table>
+         ${posted.some(r => r.kept == null) ? `<p class="missing">% watched needs the YouTube Analytics sign-in (it answers 403 now).</p>` : ""}` : `<p class="dim">Nothing posted yet.</p>`}</div>
+      <div class="panel fail"><h2>Went wrong ${fails.length ? `(${fails.length})` : ""}</h2>${fails.length ? `<ul style="margin:0;padding-left:18px">${fails.slice(0, 8).map(r =>
+        `<li><b>${esc(r.what)}</b><br>${esc(r.why)}<div class="dim">Fixing itself? ${esc(r.fixing)}</div></li>`).join("")}</ul>` : `<p class="dim">Nothing.</p>`}</div>
+    </div></section>`;
+}
+
+function draw() {
+  if (!S || S.loading) return;
+  const chs = channels();
+  document.getElementById("nav").innerHTML = chs.map(c => `<a href="#${esc(c.channel)}"><span class="dot ${c.youtube.color}"></span>${esc(c.name)}</a>`).join("");
+  document.getElementById("at").textContent = "Updated " + S.at + " · updates by itself";
+  const y = scrollY, rails = [...document.querySelectorAll(".rail")].map(r => r.scrollLeft);
+  document.getElementById("main").innerHTML = hero() + chs.map(section).join("");
+  document.querySelectorAll(".rail").forEach((r, i) => r.scrollLeft = rails[i] || 0);
+  scrollTo(0, y);
+}
+
+function busy() {  // never redraw under a playing video, an open editor or an open reason picker
+  return [...document.querySelectorAll("video")].some(v => !v.paused) || document.activeElement?.tagName === "TEXTAREA"
+    || [...document.querySelectorAll(".chips")].some(c => c.style.display === "flex");
+}
+
+function toast(msg, bad) {
+  const t = document.getElementById("toast"); t.textContent = msg; t.className = bad ? "bad" : ""; t.style.display = "block";
+  clearTimeout(toast.h); toast.h = setTimeout(() => t.style.display = "none", 5000);
+}
+
+async function act(what, folder, extra = {}) {
+  document.querySelectorAll("button").forEach(b => b.disabled = true);
+  try {
+    const r = await fetch("/api/act", {method: "POST", headers: {"Content-Type": "application/json", "X-Token": TOKEN},
+                                       body: JSON.stringify({do: what, folder, ...extra})});
+    const j = await r.json();
+    toast(j.msg, !j.ok);
+    if (j.state) { S = j.state; sig = JSON.stringify(S); }
+    pending = false; draw();
+  } catch (e) { toast("The screen's program is not running. Double-click \"My Channels\" on the Desktop.", true); }
+  document.querySelectorAll("button").forEach(b => b.disabled = false);
+}
+
+async function load() {
+  try {
+    const r = await fetch("/api/state", {cache: "no-store"}), txt = await r.text();
+    const j = JSON.parse(txt);
+    if (j.loading) { document.getElementById("main").innerHTML = "<p>Checking YouTube… this takes a few seconds the first time.</p>"; return setTimeout(load, 3000); }
+    if (txt !== sig) { S = j; sig = txt; pending = true; }
+    if (pending && !busy()) { pending = false; draw(); }
+  } catch (e) { toast("The screen's program is not running. Double-click \"My Channels\" on the Desktop.", true); }
+}
+load();
+setInterval(load, 10000);
+</script>
+<a href="/make" id="make-videos-link" style="position:fixed;right:18px;bottom:18px;z-index:99;background:#8a1a12;color:#fff;font:700 16px system-ui,sans-serif;padding:12px 18px;border-radius:10px;text-decoration:none;box-shadow:0 4px 14px #0004">Make videos</a>
+</body>
+</html>

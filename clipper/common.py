@@ -5,6 +5,7 @@ import json
 import os
 import re
 import statistics
+import sys
 import time
 from datetime import datetime, timezone
 from pathlib import Path
@@ -174,7 +175,7 @@ def http_json(method: str, url: str, *, params: dict | None = None, headers: dic
             time.sleep(min(float(wait) if wait and wait.isdigit() else 2 ** attempt, 60))
             continue
         if r.status_code >= 400:
-            raise ClipperError(f"HTTP {r.status_code} from {redact(r.url)}: {redact(r.text[:600])}")
+            raise ClipperError(f"HTTP {r.status_code} from {redact(r.url)}: {redact(r.text[:2000])}")  # 2000: quota type sits deep in 429 bodies
         return r.json() if r.content else {}
     raise ClipperError(f"Network error calling {redact(url)}: {redact(last_err)}")
 
@@ -249,6 +250,11 @@ def median(xs: Iterable[float]) -> float | None:
 def mean(xs: Iterable[float]) -> float | None:
     xs = [x for x in xs if x is not None]
     return statistics.fmean(xs) if xs else None
+
+
+def hidden_task(bat: Path) -> tuple[str, str]:
+    """(program, arguments) for a Windows scheduled task that runs a .bat without opening a window."""
+    return str(Path(sys.executable).with_name("pythonw.exe")), f'"{ROOT / "tools" / "hidden.py"}" "{bat}"'
 
 
 def slug(text: str, max_len: int = 48) -> str:

@@ -1,0 +1,47 @@
+// Facts (the Mandsaur pillar inscriptions of Yashodharman at Sondani, about 532; not re-checked against the text on 25 Dec 2026): Yashodharman of Malwa beat the Alchon Hun king Mihirakula, about 528.
+// The inscription boasts that Mihirakula, who had never bowed his head to anyone but the god Shiva, had to honour Yashodharman's feet. The details of the battle are not known.
+title: The Hun King Who Had Never Bowed, Until He Met One Indian King
+opening: The Hun king
+about: Malwa, central India, about 528. The Hun king Mihirakula has bowed to nobody. A local king named Yashodharman decides to change that.
+source: Mandsaur (Sondani) pillar inscriptions of Yashodharman
+tags: #history #india #huns #ancientindia #madhyapradesh
+thumb: HE / HAD TO / BOW
+thumb scene: huns 3
+long: no
+ground: dry
+hills: 1.0
+
+north: The Huns | green | skin=#c8a080
+south: Yashodharman's army | orange | skin=#8a5a3c
+place: Mandsaur, 75.07, 24.07
+
+unit: hu_a | north | steppe_rider | The Huns | middle row 1 420x80 | huns, hun riders, the riders
+unit: hu_b | north | steppe_rider | | left row 1 240x60
+unit: ya_el | south | elephant | | left row 1 220x60
+unit: ya_m | south | spearman | Yashodharman's army | middle row 1 460x80 | his army, yashodharman's army, malwa
+unit: ya_r | south | light_rider | | right row 1 240x60
+hero: Yashodharman | ya_m | Yashodharman, king of Malwa | helmet=none crown=band gem=#ff3b2f armor=plate armorColor=#e86a3a cape=#2fd0a0 beard=#120d0a hair=#120d0a skin=#8a5a3c legs=trousers legColor=#f2e8d0 sleeves=yes coat=#efe6d2 mane=#ffffff
+hero: Mihirakula | hu_a | Mihirakula, king of the Huns in India | helmet=conic helmetColor=#d8d8d8 gem=#1fae5a armor=scale armorColor=#2a3a2a cape=#8a0f1a fur=#3a2416 beard=#3a2416 hair=#3a2416 skin=#c8a080 legs=trousers legColor=#3a2c22 sleeves=yes coat=#2a2018 mane=#0c0a08
+set: ya_el ya_m ya_r | hu_a hu_b | plain
+
+phase huns day: hu_a+hu_b forward 60
+phase clash haze: ya_m meets hu_a; ya_r left-of hu_b; ya_el meets hu_b
+phase bow dusk: hu_a falls 40; hu_a+hu_b flees
+
+# Opening
+[battle huns]
+The Huns have ridden deep into India. Their king, Mihirakula, has bowed to nobody.
+
+## Short: bow | The king who never bowed | The Hun King Who Had Never Bowed, Until He Met One Indian King
+[scene charge.low them, speech.leader mihirakula, speech.men mihirakula 3]
+What does it take to make a proud king bow? About 1,500 years ago, the Huns rode into India. Their king, Mihirakula, was famous for one thing: he bowed his head to nobody.
+[scene speech.leader yashodharman, speech.men yashodharman 1]
+{ONE LOCAL KING} But in Malwa, in the middle of India, there is a king named Yashodharman. He gathers an army.
+[battle clash]
+{THE ARMIES MEET} Nobody wrote down how the battle went. We only know who won.
+[battle bow]
+{THE HUNS LOSE} The Huns are beaten, and Mihirakula is brought before him.
+[scene speech.leader yashodharman dusk, speech.laugh yashodharman dusk 1]
+{HE HAD TO BOW} Yashodharman had it carved on two tall stone pillars: the king who bowed to nobody, bowed at my feet.
+[scene speech.men yashodharman dawn, speech.leader yashodharman dawn 2]
+{STILL STANDING} One of those pillars still stands. So what does it take to make a proud king bow? One battle, and a good stone carver.

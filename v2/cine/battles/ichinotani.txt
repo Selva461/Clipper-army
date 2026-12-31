@@ -1,0 +1,47 @@
+// Facts (The Tale of the Heike, book 9; Azuma Kagami; the Tale is a war story and adds colour; not re-checked against the text on 25 Dec 2026): 1184, Ichi-no-Tani near today's Kobe. The Taira held a fort between
+// the steep hills and the sea. Minamoto no Yoshitsune led a small band of riders down a cliff so steep that, the Tale says, local men told him only deer went down it; he said if deer could, horses could. They attacked the fort from behind.
+title: "Only Deer Go Down This Cliff." So He Rode Down It.
+opening: The fort by the sea
+about: Ichi-no-Tani, Japan, 1184. The Taira clan feel safe in a fort with the sea in front and steep cliffs behind.
+source: The Tale of the Heike; Azuma Kagami
+tags: #history #japan #samurai #yoshitsune #genpei
+thumb: DOWN / THE / CLIFF
+thumb scene: fort 3
+long: no
+ground: green
+hills: 1.9
+ridge: 300 620 15
+wall: 420-1500 760 in fort, cliff, behind
+
+north: Yoshitsune's riders | teal | skin=#e6c29c
+south: The Taira | red | skin=#e6c29c
+place: Ichi-no-Tani, 135.10, 34.65
+
+unit: yo_m | north | horse_knight | Yoshitsune's riders | middle row 1 200x60 | yoshitsune's riders, riders, minamoto
+unit: ta_m | south | knight | The Taira | middle row 3 460x80 | taira, the taira, the fort
+unit: ta_a | south | archer | | left row 3 200x60
+hero: Yoshitsune | yo_m | Minamoto no Yoshitsune, a young commander | helmet=kettle helmetColor=#e8e8f0 crest=wings armor=scale armorColor=#1a8a9a cape=#e0fff8 beard=no hair=#120d0a skin=#e6c29c legs=trousers legColor=#2a3a4a sleeves=yes coat=#efe6d2 mane=#ffffff
+hero: Tadanori | ta_m | Taira no Tadanori, a Taira commander | helmet=kettle helmetColor=#c82a2a crest=lion armor=scale armorColor=#7a1a1a cape=#ffb02a beard=#120d0a hair=#120d0a skin=#e6c29c legs=trousers legColor=#3a2a2a sleeves=yes | on foot
+set: ta_m ta_a | yo_m | hill
+
+phase fort day: yo_m back 20
+phase cliff day: yo_m forward 400
+phase behind haze: yo_m meets ta_m; ta_m flees; ta_a flees
+
+# Opening
+[battle fort]
+The Taira clan sit in a fort with the sea in front of them, and cliffs behind them. Nobody can reach them.
+
+## Short: deer | Only deer go down | "Only Deer Go Down This Cliff." So He Rode Down It.
+[scene hill.wait, siege.above 1]
+Where would you never expect an attack? It is 1184, in Japan. The Taira clan hide in a fort, with the sea in front and steep cliffs behind.
+[scene speech.leader yoshitsune them, hill.wait them 1]
+{ON TOP OF THE CLIFF} High above them, the young commander Yoshitsune looks down. A local hunter tells him: only deer can go down there.
+[scene speech.men yoshitsune them, speech.leader yoshitsune them 2]
+{IF DEER CAN} The story says Yoshitsune laughs. A deer has four legs. So has a horse.
+[battle cliff]
+{DOWN THE CLIFF} And he rides down the cliff, with a small band of riders, sliding and stumbling, straight towards the fort.
+[battle behind]
+{FROM BEHIND} They burst into the fort from behind, where nobody is watching. The Taira run to their boats.
+[scene flight.panic, flight.faces 1]
+{THE FORT FALLS} So where would you never expect an attack? From the one place only deer can go.

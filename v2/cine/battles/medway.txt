@@ -1,0 +1,48 @@
+// Facts (Cassius Dio, Roman History 60.20; the river is usually thought to be the Medway in Kent; not re-checked against the text on 25 Dec 2026): 43, the Roman invasion of Britain under Aulus Plautius. The Britons under Caratacus and Togodumnus
+// camped beyond a river, thinking the Romans could not cross without a bridge. Plautius sent Celtic (Batavian) soldiers trained to swim the river in their armour; they attacked the Britons' chariot horses. The battle lasted two days.
+title: The Romans Swam the River in Their Armour
+opening: The river
+about: The river Medway, Britain, 43. The Britons camp behind a river with no bridge. They feel safe.
+source: Cassius Dio, Roman History 60.20
+tags: #history #rome #britain #ancientrome #england
+thumb: THEY / SWAM
+thumb scene: river 3
+long: no
+ground: green
+hills: .8
+stream: 520-680
+
+north: The Britons | blue
+south: The Roman army | red
+place: Medway, 0.50, 51.35
+
+unit: br_m | north | tribesman | The Britons | middle row 1 460x80 | britons, the britons, caratacus' army
+unit: br_c | north | chariot | Chariots | right row 1 260x50 | chariots, chariot horses
+unit: ba_m | south | light | The swimmers | right row 2 220x60 | swimmers, batavians
+unit: ro_m | south | legionary | The Roman army | middle row 2 420x80 | romans, roman army, legions
+hero: Caratacus | br_m | Caratacus, a prince of the Britons | helmet=none crown=band gem=#3fa7ff armor=mail armorColor=#3a6ab0 cape=#ffa8d8 beard=#d08a3a hair=#d08a3a legs=trousers legColor=#4d5a78 sleeves=yes coat=#7a5232 mane=#2a1a10
+hero: Plautius | ro_m | Aulus Plautius, the Roman general | helmet=monte helmetColor=#d8d8d8 crest=wings armor=plate armorColor=#d86a6a cape=#2affa8 beard=no hair=#5a4a3a coat=#5a3820 mane=#2a1a10
+set: ba_m ro_m | br_m br_c | river
+
+phase river day: br_m+br_c back 30
+phase swim dawn: ba_m forward 300
+phase horses haze: ba_m meets br_c; br_c flees
+phase cross day: ro_m forward 300; br_m flees
+
+# Opening
+[battle river]
+The Britons camp on the far side of a river. There is no bridge. They think they are safe.
+
+## Short: swim | They swam in armour | The Romans Swam the River in Their Armour
+[scene camp.above them, speech.leader caratacus them 1]
+Is a river without a bridge a good wall? It is the year 43. Rome invades Britain, and the Britons, led by Caratacus, camp behind a river.
+[scene speech.leader plautius, river.above 1]
+{NO BRIDGE} There is no bridge. The Britons think the Romans will have to stop, and build one.
+[scene river.cross dawn, march.low dawn 1]
+{THEY SWIM} But the Roman general has special soldiers, from the far north of Europe. They can swim rivers in full armour.
+[battle horses]
+{THE HORSES} They come out of the water, and go straight for the Britons' chariot horses.
+[scene river.cross, flight.panic them 1]
+{THE ARMY CROSSES} With the chariots out of action, the main Roman army crosses too. After two days, the Britons give way.
+[scene flight.above them, march.side 1]
+{ROME IN BRITAIN} Rome stayed in Britain for almost four hundred years. So is a river a good wall? Not against soldiers who can swim.

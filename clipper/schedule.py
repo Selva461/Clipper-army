@@ -29,7 +29,7 @@ import sys
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
-from .common import CONFIG_DIR, DATA_DIR, ROOT, ClipperError, read_json, write_json, write_text
+from .common import CONFIG_DIR, DATA_DIR, ROOT, ClipperError, hidden_task, read_json, write_json, write_text
 
 STATE = DATA_DIR / "schedule_state.json"
 YT_SLOTS = ["04:30", "04:50", "05:10", "05:30", "05:50", "06:10", "06:30", "06:50", "07:10", "07:30"]  # IST
@@ -425,6 +425,7 @@ def task_xml(bat: Path, start: datetime) -> str:
     """Every 30 min all day + 2 min after logon. StartWhenAvailable = a run missed while the laptop was off
     starts as soon as it is on. Never wakes the laptop; runs on battery too."""
     s = start.strftime("%Y-%m-%dT00:05:00")
+    cmd, args = hidden_task(bat)
     return f"""<?xml version="1.0" encoding="UTF-16"?>
 <Task version="1.2" xmlns="http://schemas.microsoft.com/windows/2004/02/mit/task">
   <RegistrationInfo><Description>Clipper Army: make clips, post due slots, weekly reviews (python -m clipper today)</Description></RegistrationInfo>
@@ -444,7 +445,7 @@ def task_xml(bat: Path, start: datetime) -> str:
     <ExecutionTimeLimit>PT6H</ExecutionTimeLimit>
     <Enabled>true</Enabled>
   </Settings>
-  <Actions Context="Author"><Exec><Command>"{bat}"</Command></Exec></Actions>
+  <Actions Context="Author"><Exec><Command>{cmd}</Command><Arguments>{args}</Arguments></Exec></Actions>
 </Task>
 """
 

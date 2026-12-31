@@ -19,12 +19,14 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
-from core import FONTS, H, W, WORK, dur, line_words, llm, load, run, safety, save, tts_start
-from story import CH, KINDS, card, render
+from core import FONTS, H, W, WORK, dur, line_words, llm, load, run, safety, save, tts_start, unlabel
+from story import CH, GOSSIP_STYLE, KINDS, audio_track, card, render, speed_of
 from bgsat import montage
 
 V2 = Path(__file__).parent
 TEMPO = 1.5           # Kokoro is clean at 1.1x; ffmpeg's atempo then speeds it up without changing the pitch
+TEMPO_MIN = 1.15      # slowest speed-up for short stories: ~225 wpm (1.5 measured 291 wpm on 20 Dec)
+TARGET_MIN_S = 155    # storycraft's target starts at 155 s (rules.TARGET_SECONDS)
 MIN_S, MAX_S = 140, 178.5  # YouTube Shorts end at 3:00; Instagram shows Reels over 3 min only to followers
 BANNED = ["delve", "furthermore", "moreover", "in conclusion", "unlock", "game-changer", "game changer",
           "revolutionize", "elevate", "embark", "tapestry", "landscape", "crucial", "pivotal",
@@ -33,9 +35,13 @@ HOOKS = ["first-person conflict with one shocking, specific detail (may stop mid
          "AskReddit-style question, then one person's answer told as their story",
          "a clever rule loophole someone used fairly", "a scary or rude person who turns out kind"]
 # one named host per channel: tells the story and gives a short verdict in their own voice and opinion
-HOSTS = {"a": {"name": "Maya", "sex": "f", "voice": "af_heart", "take": "warm, fair, a little sarcastic"},
-         "b": {"name": "Rex", "sex": "m", "voice": "am_michael", "take": "blunt, loves a clever comeback"},
-         "c": {"name": "Jules", "sex": "f", "voice": "af_nicole", "take": "playful, calls out drama queens"}}
+# 27-28 Dec: Rex was am_michael and Jules af_nicole (Kokoro's whispery headphone voice); every channel now speaks
+# story.CH[ch]["voice_style"] ("clean"), see tts.py
+# 28 Dec: each host speaks in the channel's one voice (story.CH[ch]["voice"]); Peak Stream's host was Rex (male) and
+# is now Roxy, because the channel's voice is Bella (female) and the host tells the story in first person
+HOSTS = {"a": {"name": "Maya", "sex": "f", "voice": CH["a"].get("voice", "af_heart"), "take": "warm, fair, a little sarcastic"},
+         "b": {"name": "Roxy", "sex": "f", "voice": CH["b"].get("voice", "am_fenrir"), "take": "blunt, loves a clever comeback"},
+         "c": {"name": "Jules", "sex": "f", "voice": CH["c"].get("voice", "af_bella"), "take": "playful, calls out drama queens"}}
 TOPICS = {"a": KINDS + ["a family that always favoured the golden child", "a relative who demanded something huge",
                         "a wedding or in-law blowup", "a money fight between siblings"],
           "b": ["a petty revenge on a rude neighbour", "malicious compliance at work", "a school rule loophole",
@@ -44,8 +50,10 @@ TOPICS = {"a": KINDS + ["a family that always favoured the golden child", "a rel
           "c": ["a family group chat where a secret slips out", "roommates arguing over a bill", "a friend group "
                 "planning a trip that falls apart", "a wedding group chat meltdown", "coworkers covering a shift",
                 "siblings planning a surprise party that goes wrong"]}
-VOICES = {"f": ["af_bella", "af_sarah", "af_sky", "af_nova", "af_river"],
-          "m": ["am_adam", "am_echo", "am_eric", "am_liam", "am_onyx"]}
+# chat cast voices, best-graded first (27 Dec: am_adam F+, af_river D and af_sky C- out; was
+# f: af_bella af_sarah af_sky af_nova af_river, m: am_adam am_echo am_eric am_liam am_onyx)
+VOICES = {"f": ["af_bella", "af_sarah", "af_kore", "af_aoede", "af_nova"],
+          "m": ["am_puck", "am_michael", "am_fenrir", "am_eric", "am_liam"]}
 
 RULES = """Writing rules (stage 2, the human rewrite):
 - Contractions, short spoken sentences (most under 15 words; dialogue can run longer), present-tense dialogue.
@@ -59,7 +67,7 @@ RULES = """Writing rules (stage 2, the human rewrite):
 - Original fiction only: invented first names, no real people, brands or viral posts. No slurs, no sex, no
   self-harm, no child abuse, violence stays off-screen.
 - Proper sentence casing. Each sentence gets a mood: calm, excited, shocked, sad, angry, suspense, funny, curious.
-- Never use stock lines like "you won't believe", "wait for it", "plot twist", "stay tuned", "like and subscribe"."""
+- Never use stock lines like "you won't believe", "wait for it", "plot twist", "stay tuned", "like and subscribe".""" + "\n- " + GOSSIP_STYLE.replace("\n", " ")
 
 STORY = """You write one complete original story for a short-video story channel.
 Stage 1 (plan): pick an angle and the hook pattern you were given, then write 3 beats: setup conflict, turn, payoff.
@@ -113,6 +121,46 @@ def mood_of(t: str) -> str:
     return "suspense" if t.endswith("...") else "excited" if t.endswith("!") else "curious" if t.endswith("?") else "calm"
 
 
+SC_WORDS = (630, 700)  # 155-171 s at 245 wpm: inside storycraft's 155-180 s target with room for the verdict
+
+
+def keep_title(script: str, title: str) -> str:
+    """Line 1 must be the plan's title word for word; free models reword it on every rewrite (17 Dec: 9 of 12 FIX)."""
+    rows = script.strip().splitlines()
+    if rows and rows[0].strip() != title:
+        rows = rows[1:] if (rows[0].strip() and len(rows[0].split()) <= 22 and not rows[0].rstrip().endswith(".")) else rows
+        rows = [title] + rows
+    return "\n".join(rows)
+
+
+def polish(plan, script, report, ask, tries: int = 4):
+    """storycraft's own rewrite loop, plus the mechanical guards free models need (17 Dec diagnosis): the title stays
+    line 1 and never names the final twist, the length stays in SC_WORDS, and banned words are asked out."""
+    from storycraft import writer
+    from storycraft.rules import BANNED_PHRASES
+    lo, hi = SC_WORDS
+    twist = [w.lower() for w in plan.get("final_twist_words", [])]
+    if any(w in plan["title"].lower() for w in twist):  # pick a planned hook that hides the twist, if there is one
+        plan["title"] = next((h for h in plan.get("alt_hooks", []) if not any(w in h.lower() for w in twist)),
+                             plan["title"])
+    title = plan["title"]
+    for i in range(tries + 1):
+        script = keep_title(script, title)
+        n = len(script.split())
+        if not lo <= n <= hi:  # fix length first: an over-long script is an automatic FIX
+            script = keep_title(ask(f"{'Cut' if n > hi else 'Expand'} this story script to {lo}-{hi} words "
+                                    f"(it is {n}). Keep line 1 exactly, the plot, every twist and the last line. "
+                                    f"Reply with the full script only.\n\n{script}"), title)
+        report = writer.check(script, ask, plan)
+        if report.verdict == "PASS" or i == tries:  # the last rewrite is always checked before returning
+            break
+        script = ask(writer.REWRITE_PROMPT.format(problems=writer._problems(report) +
+                                                  f"\n- Keep it {lo}-{hi} words and keep line 1 exactly: {title}"
+                                                  f"\n- Never use these words: {', '.join(BANNED_PHRASES)}",
+                                                  script=script))
+    return plan, script, report
+
+
 def write_storycraft(ch: str, done: list[str]) -> dict | None:
     """Plot Twist Daily / Peak Stream: the storycraft playbook writer (Avles approved 16 Dec). It plans, writes,
     checks and rewrites; only a PASS story is used. The host's verdict is added after the story's last line."""
@@ -123,9 +171,15 @@ def write_storycraft(ch: str, done: list[str]) -> dict | None:
     name = {"a": "Plot Twist Daily (everyday drama)", "b": "Peak Stream (revenge and rule loopholes)"}[ch]
     try:
         plan, script, report = storycraft.write_story(f"{name}. Narrator is {'female' if host['sex'] == 'f' else 'male'}. "
-                                                      f"Don't repeat: {'; '.join(done[-15:]) or 'none'}", topic, ask)
-    except ValueError as e:  # no valid plan after the retry: skip this story
+                                                      f"Don't repeat: {'; '.join(done[-15:]) or 'none'}", topic, ask,
+                                                      max_rewrites=0)
+    except (ValueError, RuntimeError) as e:  # no valid plan after the retry: skip this story
         print(f"  storycraft: {e}")
+        return None
+    try:
+        plan, script, report = polish(plan, script, report, ask)
+    except RuntimeError as e:  # every free model busy (Gemini 503 + Groq limit): skip, the next run tries again
+        print(f"  storycraft: {e}"[:200])
         return None
     if report.verdict != "PASS":
         print(f"  storycraft held a story ({report.verdict}, {report.total}/24): {plan.get('title')}")
@@ -136,7 +190,7 @@ def write_storycraft(ch: str, done: list[str]) -> dict | None:
     v = llm(f"You are {host['name']}, a story-channel host: {host['take']}.",
             'Give your verdict on this story in 1 or 2 sentences, under 25 words, starting "Verdict:". '
             'Reply with JSON only: {"verdict": "..."}\n\n' + script, max_tokens=300)
-    return {"title": plan["title"].replace("\u2011", "-").replace("\u2013", "-"), "alt_titles": plan.get("alt_hooks", []), "beats": plan.get("beats"),
+    return {"title": unlabel(plan["title"]).replace("\u2011", "-").replace("\u2013", "-"), "alt_titles": plan.get("alt_hooks", []), "beats": plan.get("beats"),
             "lines": [{"text": t, "mood": mood_of(t)} for t in body], "verdict": v["verdict"],
             "topic": topic, "hook": "storycraft", "format": "story",
             "storycraft": {"plan": plan, "script": script, "report": report.text(), "score": report.total}}
@@ -144,11 +198,12 @@ def write_storycraft(ch: str, done: list[str]) -> dict | None:
 
 def write(ch: str, done: list[str]) -> dict | None:
     if ch in ("a", "b"):
-        for _ in range(3):  # the checker holds many drafts (free models drift on title/length): try fresh ones
-            s = write_storycraft(ch, done)
-            if s:
-                return s
-        return None
+        import fastcraft  # 17 Dec: stories banked by the daily batch writer (2-4 AI calls per 3), oldest first
+        s = fastcraft.take(ch)
+        if s:
+            return s
+        # one slow-path try only: it can spend ~20-57 AI calls and Groq's free plan allows 100 requests a day (17 Dec)
+        return write_storycraft(ch, done)
     host = HOSTS[ch]
     topic, hook = random.choice(TOPICS[ch]), random.choice(HOOKS)
     two = ch == "a" and random.random() < 0.25
@@ -208,6 +263,14 @@ def lines_for(ch: str, s: dict) -> list[dict]:
         voice[name] = pool.get(sx, pool["f"]).pop(0) if pool.get(sx, pool["f"]) else random.choice(VOICES["m"])
     return first + [{"text": m["text"], "mood": m.get("mood", "calm"), "voice": voice.get(m["from"], VOICES["m"][0]),
                      "who": m["from"]} for m in s["messages"]] + last
+
+
+def tempo_for(raw: float) -> float:
+    """The atempo that lands a voice-over of `raw` seconds in the Shorts window: TEMPO when that already fits,
+    slower (down to TEMPO_MIN) when a short story would end under TARGET_MIN_S, faster when it would pass 176 s.
+    20 Dec: a fixed floor of 1.5 turned ~600-word stories into 125-131 s videos, under MIN_S, and they were skipped."""
+    target = min(max(raw / TEMPO, TARGET_MIN_S), 176.0)  # 176: never over 3:00 with the outro pad
+    return max(raw / target, TEMPO_MIN)
 
 
 def speed_up(folder: Path, tempo: float) -> float:
@@ -307,19 +370,24 @@ def render_chat(ch: str, folder: Path, s: dict, spoken: list[dict]) -> Path:
     from core import ass
     ass([{"kind": "slam", "text": "VERDICT", "start": vs["start"], "end": d + 0.6, "y": 900}], folder / "subs.ass")
     fonts = Path(__import__("os").path.relpath(V2 / "fonts", folder)).as_posix()
-    run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", "frames.txt", "-i", "vo.wav",
+    audio = audio_track(CH[ch], folder, {"title": s["title"], "lines": [{"text": x["text"], "mood": x["mood"]}
+                                                                    for x in spoken]})
+    run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", "frames.txt", "-i", audio,
          "-filter_complex", f"[0:v]fps=30,ass=subs.ass:fontsdir={fonts},format=yuv420p[v];"
          "[1:a]aresample=48000,aformat=channel_layouts=stereo,apad,volume=4.8dB,alimiter=limit=0.89[a]",
          "-map", "[v]", "-map", "[a]", "-t", f"{d + 0.6:.2f}", "-c:v", "h264_nvenc", "-preset", "p1", "-b:v", "6M",
          "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "final.mp4"], cwd=folder)
     for p in folder.glob("f*.png"):
         p.unlink()
+    if audio != "vo.wav":
+        (folder / audio).unlink(missing_ok=True)
     return folder / "final.mp4"
 
 
 def meta(folder: Path, ch: str, s: dict, secs: float) -> None:
     c = CH[ch]
-    bg = "" if ch == "c" else ("\nBackground: Pixabay clips." if ch == "a" else f"\nBackground: {c['credit']}.")
+    bg = "" if ch == "c" else ("\nBackground: Pixabay clips." if ch == "a" and c.get("bg_mode") != "one"
+                               else f"\nBackground: {c['credit']}.")
     desc = (f"{s['title']}\n\nAn original story written for this channel (fiction). Voices are AI-generated."
             f"{bg}\n\n#shorts {c['tag']}")
     m = {"title": s["title"][:100], "alt_titles": s.get("alt_titles", []), "kind": "v3", "format": s["format"],
@@ -336,18 +404,32 @@ def meta(folder: Path, ch: str, s: dict, secs: float) -> None:
 
 
 def make(ch: str, n: int = 1) -> list[Path]:
+    done = load(f"v3_{ch}.json", [])
+    return render_stories(ch, [s for s in (write(ch, [d["title"] for d in done]) for _ in range(n)) if s])
+
+
+def render_stories(ch: str, stories: list[dict]) -> list[Path]:
+    """Voice and render already-written stories (from write() or the fastcraft bank) into new numbered folders.
+    No AI call happens here, so rendering never waits on a model's rate limit."""
+    if not stories:
+        return []
     t0, c = time.perf_counter(), CH[ch]
     log = f"v3_{ch}.json"
     done = load(log, [])
     base = WORK / f"{c['dir']}_v3"
-    stories = [s for s in (write(ch, [d["title"] for d in done]) for _ in range(n)) if s]
     jobs, plan = [], []
+    # number after the highest folder on disk, never reuse one: counting the log reused 004 and overwrote a
+    # finished video on 20 Dec (skipped stories leave folders the log doesn't count)
+    top = max([int(p.name) for p in base.glob("[0-9][0-9][0-9]")] + [0])
     for i, s in enumerate(stories):
-        f = base / f"{len(done) + i + 1:03d}"
-        f.mkdir(parents=True, exist_ok=True)
+        f = base / f"{top + i + 1:03d}"
+        f.mkdir(parents=True, exist_ok=False)
         (f / "vo.json").unlink(missing_ok=True)
         spoken = lines_for(ch, s)
-        jobs.append({"voice": HOSTS[ch]["voice"], "speed": 1.1, "out": f / "vo.wav", "pause": 0.5,
+        clean = c.get("voice_style") == "clean"
+        jobs.append({"voice": HOSTS[ch]["voice"], "speed": speed_of(HOSTS[ch]["voice"]) if clean else 1.1,
+                     "out": f / "vo.wav", "pause": 0.5,
+                     "style": c.get("voice_style", "old"),
                      "lines": [{"text": x["text"], "mood": x["mood"], "voice": x["voice"]} for x in spoken]})
         plan.append((f, s, spoken))
     proc = tts_start(jobs)
@@ -356,7 +438,7 @@ def make(ch: str, n: int = 1) -> list[Path]:
     outs = []
     for f, s, spoken in plan:
         raw = dur(f / "vo.wav")
-        secs = speed_up(f, max(TEMPO, raw / 176.0))  # never over 3:00 with the outro pad
+        secs = speed_up(f, tempo_for(raw))
         if secs < MIN_S:
             print(f"  skip {f.name}: {secs:.0f} s is under {MIN_S} s")
             continue
@@ -365,7 +447,8 @@ def make(ch: str, n: int = 1) -> list[Path]:
         else:
             lines = [{"text": x["text"], "mood": x["mood"]} for x in spoken]
             # Plot Twist Daily tests the satisfying-clip montage; Peak Stream keeps its gameplay (A/B, research change 10)
-            bg = montage(secs + 1, f / "bg.mp4") if ch == "a" else None
+            # 27 Dec: Plot Twist Daily's montage only while its bg_mode isn't "one" (render makes the one background)
+            bg = montage(secs + 1, f / "bg.mp4") if ch == "a" and c.get("bg_mode") != "one" else None
             out = render(c, f, {"title": s["title"], "lines": lines}, per_cap=1, bg=bg)
             if bg:
                 bg.unlink()

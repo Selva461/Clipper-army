@@ -1,0 +1,81 @@
+# Only these until the test of the new bodies is judged (24 Dec). The whole order waits below: take away the "#~ " to bring it back.
+alesia:alesia_chain
+zama:zama_chain
+pelium:pelium_silence
+heraclea:heraclea_swap
+agincourt:agincourt_chain
+caudine:caudine_shepherd
+dyrrachium:dyrrachium_bread
+alexandria:alexandria_water
+zhongxing:zhongxing_flood
+adrianople:adrianople_wagons
+pydna:pydna_spears
+leuctra:leuctra_hammer
+trebia:trebia_chain
+metaurus:metaurus_chain
+tunis:tunis_plain
+#~ # What make_all.py makes, in this order, when it is started without names. Finished videos are skipped.
+#~ # short wide versions
+#~ # attila:brief is left out: its file here is the one that was handed over and uploaded; the new version is made elsewhere
+#~ # hattin:brief is left out too, it is uploaded already
+#~ # one Short again with the better movement
+# left out, posted or handed over: gaugamela:gaugamela_one_step
+#~ zama:zama_chain
+#~ alesia:alesia_chain
+#~ agincourt:agincourt_chain
+#~ pelium:pelium_silence
+#~ heraclea:heraclea_swap
+#~ caudine:caudine_shepherd
+#~ dyrrachium:dyrrachium_bread
+#~ alexandria:alexandria_water
+#~ zhongxing:zhongxing_flood
+#~ agincourt:brief
+#~ hydaspes:brief
+#~ hydaspes:hydaspes_part3
+#~ alesia:brief
+#~ teutoburg:brief
+#~ ainjalut:brief
+#~ hastings:brief
+#~ carrhae:brief
+#~ trasimene:brief
+#~ munda:brief
+#~ grunwald:brief
+#~ pharsalus:brief
+#~ hydaspes:shorts
+#~ thermopylae:brief
+#~ boudica:brief
+#~ # Shorts that tell the whole battle
+#~ zama:zama_full_stop
+#~ cannae:cannae_lose_the_middle
+#~ hattin:hattin_part0
+#~ agincourt:agincourt_part0
+#~ pharsalus:pharsalus_part0
+#~ thermopylae:thermopylae_part0
+#~ alesia:alesia_part0
+#~ attila:attila_part0
+#~ teutoburg:teutoburg_part0
+#~ boudica:boudica_part0
+#~ ainjalut:ainjalut_part0
+#~ hastings:hastings_part0
+#~ carrhae:carrhae_part0
+#~ trasimene:trasimene_part0
+#~ munda:munda_part0
+#~ grunwald:grunwald_part0
+#~ # long film, then its Shorts
+#~ hattin:long hattin:shorts
+#~ agincourt:long agincourt:shorts
+#~ pharsalus:long pharsalus:shorts
+#~ thermopylae:long thermopylae:shorts
+#~ alesia:long alesia:shorts
+#~ attila:shorts
+#~ teutoburg:long teutoburg:shorts
+#~ boudica:long boudica:shorts
+#~ ainjalut:long ainjalut:shorts
+#~ hastings:shorts carrhae:shorts trasimene:shorts munda:shorts grunwald:shorts
+#~ # Gaugamela last; its wide version (gaugamela:brief) is left out, because it was handed over for posting and must not be drawn again
+# left out, posted or handed over: gaugamela:gaugamela_sideways
+# left out, posted or handed over: gaugamela:gaugamela_plain
+# left out, posted or handed over: gaugamela:gaugamela_rescue
+# left out, posted or handed over: gaugamela:gaugamela_chase
+# left out, posted or handed over: gaugamela:gaugamela_chariots
+# left out, posted or handed over: gaugamela:long

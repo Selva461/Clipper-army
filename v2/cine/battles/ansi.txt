@@ -1,0 +1,46 @@
+// Facts (Kim Bu-sik, Samguk Sagi; Old Book of Tang; Sima Guang, Zizhi Tongjian; the name of the fort's commander, Yang Manchun, comes from much later books; not re-checked on 25 Dec 2026): 645. Emperor Taizong of Tang
+// besieged the Goguryeo fort of Ansi for about two months. His men built a huge earth mound next to the wall; part of it collapsed onto the wall, and the defenders rushed out and took the mound. Winter came, and Taizong went home.
+title: The Emperor Built a Hill to Beat a Fort. The Fort Took the Hill.
+opening: The little fort
+about: Ansi fort, Goguryeo, 645. The mighty Tang emperor Taizong cannot break one small fort on his way into Korea.
+source: Kim Bu-sik, Samguk Sagi; Old Book of Tang; Zizhi Tongjian
+tags: #history #korea #goguryeo #tangdynasty #koreanhistory
+thumb: THEY / TOOK / THE HILL
+thumb scene: walls 3
+long: no
+ground: dry
+hills: 1.3
+wall: 520-1400 400
+
+north: The fort of Ansi | red | skin=#e4c098
+south: The Tang army | purple | skin=#e0bc94
+place: Ansi, 122.9, 40.5
+
+unit: an_m | north | spearman | Ansi's defenders | middle row 1 460x60 | defenders, the fort, goguryeo
+unit: tg_m | south | spearman | The Tang army | middle row 2 520x110 | tang, the tang army, his army
+hero: Taizong | tg_m | Taizong, emperor of Tang | helmet=none crown=tiara gem=#25e0c8 armor=plate armorColor=#7a3ad8 cape=#ffd8a0 beard=#2a2a2a hair=#2a2a2a skin=#e0bc94 legs=trousers legColor=#2a2a3a sleeves=yes coat=#efe6d2 mane=#ffffff
+hero: Yang Manchun | an_m | the fort's commander, as later books name him | helmet=kettle helmetColor=#ff4a2a crest=side plume=#ffffff armor=scale armorColor=#8a1a3a cape=#7aff2a beard=#2a2a2a hair=#2a2a2a skin=#e4c098 legs=trousers legColor=#3a2a2a sleeves=yes | on foot
+set: tg_m | an_m | plain
+
+phase walls day: tg_m forward 40
+phase mound haze: tg_m forward 120
+phase taken haze: an_m forward 200; tg_m back 160
+phase home dusk: tg_m flees
+
+# Opening
+[battle walls]
+The Tang emperor has a huge army. In front of him stands one small fort that will not open its gates.
+
+## Short: mound | They took the hill | The Emperor Built a Hill to Beat a Fort. The Fort Took the Hill.
+[scene siege.above, speech.leader taizong 1]
+What do you do when you cannot get over a wall? It is 645. Taizong, the mighty emperor of Tang China, attacks the small Korean fort of Ansi.
+[scene siege.wall them, siege.above 1]
+{THEY HOLD} His men attack again and again. The defenders always throw them back.
+[scene siege.build, camp.above 1]
+{BUILD A HILL} So Taizong orders a hill. For two months his men pile up earth beside the wall, higher and higher.
+[scene siege.breaks]
+{IT COLLAPSES} Then part of the hill slides, and crashes down onto the wall.
+[battle taken]
+{THE FORT TAKES IT} Before the Tang soldiers can move, the defenders rush out, and take the hill for themselves.
+[scene march.home dusk, speech.leader yang_manchun them dusk 1]
+{WINTER} Winter comes, and the emperor marches home. So what do you do when you cannot get over a wall? Don't build a hill your enemy can steal.

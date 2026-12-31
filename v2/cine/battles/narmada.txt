@@ -1,0 +1,47 @@
+// Facts (the Aihole inscription of Pulakeshin II, written by the poet Ravikirti in 634; Xuanzang, Records of the Western Regions; the date, about 618-619 or a little later, is not certain; not re-checked against the text on 25 Dec 2026):
+// Harsha, who ruled most of north India, tried to march south and was stopped at the Narmada by the Chalukya king Pulakeshin II. The inscription makes a play on Harsha's name, saying his joy (harsha) melted away when his elephants fell.
+title: The Only King Who Stopped Harsha
+opening: The river border
+about: The river Narmada, early 600s. Harsha rules the whole north of India. Pulakeshin II is waiting for him on the other side of the river.
+source: Aihole inscription of Pulakeshin II; Xuanzang
+tags: #history #india #harsha #chalukya #ancientindia
+thumb: STOP / AT THE / RIVER
+thumb scene: river 3
+long: no
+ground: green
+hills: 1.1
+stream: 500-700
+
+north: Harsha's army | purple | skin=#8a5a3c
+south: Pulakeshin's army | red | skin=#8a5a3c
+place: Narmada, 76.0, 22.2
+
+unit: ha_el | north | elephant | Harsha's elephants | middle row 1 440x70 | elephants, war elephants, harsha's elephants
+unit: ha_m | north | spearman | Harsha's army | middle row 2 460x80 | harsha's army, the north
+unit: pu_m | south | spearman | Pulakeshin's army | middle row 2 420x80 | pulakeshin's army, chalukyas, his army
+unit: pu_a | south | archer | Chalukya archers | middle row 1 420x50 | archers
+hero: Pulakeshin | pu_m | Pulakeshin II, Chalukya king of the south | helmet=none crown=tiara gem=#3fd06a armor=scale armorColor=#b02a1e cape=#3a1f8f beard=#120d0a hair=#120d0a skin=#8a5a3c legs=trousers legColor=#f2e8d0 sleeves=yes coat=#efe6d2 mane=#ffffff
+hero: Harsha | ha_el | Harsha, king of the north | mount=elephant helmet=none crown=laurel gem=#ffd23f armor=scale armorColor=#8a2fd0 cape=#ff6a3a hair=#120d0a beard=#120d0a skin=#8a5a3c legs=trousers legColor=#f2e8d0
+set: pu_a pu_m | ha_el ha_m | river
+
+phase river day: ha_el+ha_m forward 40
+phase cross haze: ha_el+ha_m forward 160
+phase stop haze: pu_a meets ha_el; ha_el falls 40; ha_el+ha_m back 200
+
+# Opening
+[battle river]
+Harsha rules all of north India. To the south, across the river Narmada, waits a king who will not bow.
+
+## Short: joy | His joy melted away | The Only King Who Stopped Harsha
+[scene march.elephants them, speech.leader harsha 1]
+Who could stop the greatest king of the north? About 1,400 years ago, Harsha ruled almost all of north India. Now he marches south, with his war elephants.
+[scene river.above, speech.leader pulakeshin 1]
+{THE RIVER} At the river Narmada, a southern king waits for him. His name is Pulakeshin.
+[battle cross]
+{ACROSS THE RIVER} Harsha's elephants push into the water, and up the far bank.
+[battle stop]
+{THE ELEPHANTS FALL} Pulakeshin's archers and spearmen meet them. Elephant after elephant falls.
+[scene flight.above them, river.cross them 1]
+{BACK HOME} Harsha turns his army round, and goes back north. He never crosses that river again.
+[scene speech.men pulakeshin, speech.leader pulakeshin 2, speech.leader pulakeshin 4]
+{A JOKE IN STONE} Pulakeshin had a poet write it on stone. Harsha's name means joy, and the poem says his joy melted away. So who could stop Harsha? Only one king. And he made sure we would know.

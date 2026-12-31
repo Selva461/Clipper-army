@@ -1,0 +1,50 @@
+// Facts (Caesar, The Gallic War 2.16-28; Caesar's own account; not re-checked against the text on 25 Dec 2026): 57 BC, the river Sabis (probably the Sambre), in today's Belgium. The Nervii hid in the woods and attacked while Caesar's legions were still building camp.
+// The Twelfth legion was crowded together, most of its centurions dead. Caesar says he took a shield from a soldier at the back, went to the front line, called the centurions by name, and told the men to open out; the Tenth legion came back to help, and the Nervii were beaten.
+title: Caesar Grabbed a Shield and Ran to the Front Line
+opening: The ambush
+about: The river Sabis, Belgium, 57 BC. Caesar's legions are building their camp when the Nervii burst out of the woods.
+source: Caesar, The Gallic War 2.16-28
+tags: #history #rome #juliuscaesar #gaul #belgium
+thumb: TO THE / FRONT
+thumb scene: camp 3
+long: no
+ground: green
+hills: 1.2
+forest: 40-1880 40-260
+stream: 520-640
+
+north: The Nervii | green
+south: Caesar's legions | red
+place: Sabis, 4.0, 50.3
+
+unit: ne_m | north | tribesman | The Nervii | middle row 1 500x90 | nervii, the nervii, the enemy
+unit: ca_m | south | legionary | The Twelfth legion | middle row 2 360x80 | twelfth legion, legions, caesar's legions, the men
+unit: ca_x | south | legionary | The Tenth legion | far-left row 2 220x80 | tenth legion
+hero: Caesar | ca_m | Julius Caesar | crown=laurel armorColor=#f4d27a cape=#ff2e3a coat=#f2efe8 mane=#ffffff
+hero: Boduognatus | ne_m | Boduognatus, leader of the Nervii | helmet=monte helmetColor=#8a8a8a crest=wings armor=mail armorColor=#3a5a2a cape=#ff2aaa beard=#d08a3a hair=#d08a3a legs=trousers legColor=#4d5a78 sleeves=yes | on foot
+set: ca_m ca_x | ne_m | river
+
+phase camp day: ne_m back 20
+phase rush day: ne_m forward 300; ne_m meets ca_m
+phase front haze: ca_m becomes 420x60
+phase help haze: ca_x forward 200; ca_x left-of ne_m; ne_m falls 40; ne_m flees
+
+# Opening
+[battle camp]
+Caesar's legions are building their camp beside a river. In the woods across it, an army is hiding.
+
+## Short: shield | Caesar ran to the front | Caesar Grabbed a Shield and Ran to the Front Line
+[scene siege.build, ambush.rush them, clash.run them 3]
+What does a general do when everything goes wrong at once? It is 57 BC, in Belgium. Caesar's legions are busy building their camp. Then thousands of Nervii warriors burst out of the woods.
+[battle rush]
+{NO TIME} They cross the river so fast, some Romans don't even have time to put on their helmets.
+[scene clash.deep, clash.close 1]
+{TOO CROWDED} One legion is packed so tight, the men can hardly swing their swords. Most of its officers are dead.
+[scene speech.leader caesar, speech.men caesar 1]
+{A SHIELD} So Caesar grabs a shield from a soldier at the back. He pushes his way to the front, and calls the officers by name.
+[battle front]
+{SPREAD OUT} He tells the men to spread out, so they can fight. Seeing their general beside them, they hold.
+[scene march.side]
+{HELP ARRIVES} Then another legion comes back to help, and the Nervii are beaten.
+[scene speech.leader caesar, speech.men caesar 1]
+So what does a general do when everything goes wrong? He goes to the front.

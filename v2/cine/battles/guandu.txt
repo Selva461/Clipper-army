@@ -1,0 +1,48 @@
+// Facts (Chen Shou, Records of the Three Kingdoms, the annals of Cao Cao and the biography of Xu You; not re-checked against the text on 25 Dec 2026): 200, Guandu. Yuan Shao's much larger army against Cao Cao, who was short of food.
+// Xu You left Yuan Shao and told Cao Cao where Yuan's grain was stored, at Wuchao. Cao Cao led about 5,000 men there at night, disguised with Yuan's flags, and burned the grain. Yuan Shao's army fell apart.
+title: He Didn't Attack the Army. He Burned Its Dinner.
+opening: Two armies, one river
+about: Guandu, China, 200. Cao Cao is outnumbered and nearly out of food. Then a friend of his enemy walks into his camp at night.
+source: Chen Shou, Records of the Three Kingdoms
+tags: #history #china #threekingdoms #caocao #chinesehistory
+thumb: BURN / THE / FOOD
+thumb scene: wait 3
+long: no
+ground: dry
+hills: .8
+fire: 1300-1700 220 in burn, end
+
+north: Yuan Shao's army | green | skin=#e0bc94
+south: Cao Cao's army | blue | skin=#e0bc94
+place: Guandu, 114.0, 34.7
+
+unit: ys_m | north | spearman | Yuan Shao's army | middle row 1 520x110 | yuan shao's army, the big army, his army
+unit: ys_c | north | spearman | The grain guards | far-right row 2 140x50 | grain guards, wuchao
+unit: cc_m | south | spearman | Cao Cao's army | middle row 2 380x80 | cao cao's army, his men
+unit: cc_r | south | rider | 5,000 riders | right row 2 220x60 | riders, five thousand men
+hero: Cao Cao | cc_r | Cao Cao, the warlord of the north | helmet=kettle helmetColor=#2a2a2a crest=lion armor=plate armorColor=#2a4a9a cape=#ff2a6a beard=#2a2a2a hair=#2a2a2a skin=#e0bc94 legs=trousers legColor=#2a2a3a sleeves=yes coat=#1a1410 mane=#0c0a08
+hero: Xu You | cc_m | Xu You, an old friend of Yuan Shao | helmet=none crown=band gem=#3fd06a armor=no armorColor=#4a8a4a cape=#e8d8b0 beard=#d8d8d8 hair=#d8d8d8 skin=#e0bc94 legs=trousers legColor=#3a3a3a sleeves=yes | on foot
+set: cc_r cc_m | ys_m ys_c | plain
+
+phase wait day: ys_m forward 20
+phase ride night: cc_r right 300; cc_r forward 300
+phase burn night: cc_r meets ys_c; ys_c flees
+phase end dawn: ys_m flees; cc_m forward 140
+
+# Opening
+[battle wait]
+Yuan Shao has the bigger army. Cao Cao has almost no food left.
+
+## Short: grain | He burned the enemy's dinner | He Didn't Attack the Army. He Burned Its Dinner.
+[scene camp.above them, bread.hungry 1]
+How do you beat an army twice your size? It is the year 200, in China. Cao Cao faces the huge army of Yuan Shao, and his own food is running out.
+[scene speech.spy night, speech.leader xu_you night 1]
+{A VISITOR AT NIGHT} Then, one night, a man walks into his camp. He is Xu You, an old friend of Yuan Shao, and he is angry with him.
+[scene speech.pair night]
+{WHERE THE FOOD IS} He tells Cao Cao a secret. All of Yuan Shao's grain is kept in one place, called Wuchao.
+[battle ride]
+{FAKE FLAGS} That same night, Cao Cao rides there with five thousand men, carrying Yuan Shao's own flags.
+[scene wagons.fire night]
+{FIRE} They reach the grain stores, and set them all on fire.
+[scene flight.panic them dawn, flight.above them dawn, flight.faces them dawn 3]
+{NO FOOD} Now it is Yuan Shao's army that has no food, and it falls apart. So how do you beat a bigger army? You don't. You beat its dinner.

@@ -1,0 +1,50 @@
+// Facts (Tacitus, Agricola 29-38; Tacitus was Agricola's son-in-law; the place is not known for sure; not re-checked against the text on 25 Dec 2026): 83 or 84, Mons Graupius, in today's Scotland.
+// Agricola put his auxiliaries, not the legions, in front, and kept the legions back by the camp. The Caledonians under Calgacus, who Tacitus says gave a famous speech ("they make a desert and call it peace"), held the hill;
+// their chariots were beaten, and when they tried to come round, Agricola's reserve riders hit them from behind.
+title: "They Make a Desert and Call It Peace"
+opening: The far north
+about: Mons Graupius, Scotland, 83. Rome's army reaches the far north of Britain. Thirty thousand Caledonians wait on a hill.
+source: Tacitus, Agricola 29-38
+tags: #history #rome #scotland #ancientrome #britain
+thumb: A / DESERT
+thumb scene: hill 3
+long: no
+ground: green
+hills: 1.6
+ridge: 300 560 12
+
+north: The Caledonians | blue
+south: Agricola's army | red
+place: Mons Graupius, -2.9, 57.0
+
+unit: ca_m | north | tribesman | The Caledonians | middle row 1 500x110 | caledonians, the tribes, thirty thousand
+unit: ca_c | north | chariot | | middle row 2 300x50
+unit: ag_a | south | spearman | The auxiliaries | middle row 2 420x80 | auxiliaries, the front line
+unit: ag_l | south | legionary | The legions | middle row 3 360x70 | legions, legionaries
+unit: ag_r | south | rider | Reserve riders | far-right row 3 200x60 | reserve riders, riders
+hero: Agricola | ag_a | Agricola, governor of Britain | helmet=monte helmetColor=#e8d8a0 crest=lion armor=plate armorColor=#ffa0a0 cape=#2a2aff beard=no hair=#5a4a3a coat=#5a3820 mane=#2a1a10
+hero: Calgacus | ca_m | Calgacus, leader of the Caledonians | helmet=none crown=band gem=#ffd23f armor=mail armorColor=#2a5ab0 cape=#c8ff2a fur=#6a4526 beard=#c8862e hair=#c8862e legs=trousers legColor=#4d5a78 sleeves=yes coat=#7a5232 mane=#2a1a10 | on foot
+set: ag_a ag_l ag_r | ca_m ca_c | hill
+
+phase hill day: ca_m+ca_c back 20
+phase chariots day: ca_c forward 160; ca_c flees
+phase round haze: ca_m forward 160; ag_a meets ca_m
+phase reserve dusk: ag_r behind ca_m; ca_m flees
+
+# Opening
+[battle hill]
+Rome's army has reached the far north of Britain. On a hill wait the tribes of Caledonia.
+
+## Short: desert | A desert called peace | "They Make a Desert and Call It Peace"
+[scene hill.wait them, speech.leader calgacus them, speech.men calgacus them 3]
+What does the losing side say about the winners? It is the year 83, in the far north of Britain. Thousands of Caledonians wait on a hill. Their leader, Calgacus, speaks to them.
+[scene speech.men calgacus them]
+{A DESERT} The Roman historian Tacitus writes his words: they make a desert, and call it peace.
+[scene speech.leader agricola, march.low 1]
+{NOT THE LEGIONS} The Roman general, Agricola, does something odd. He puts his allied soldiers in front, and keeps the legions back.
+[battle chariots]
+{THE CHARIOTS} The Caledonian chariots charge, and are beaten off.
+[battle reserve]
+{FROM BEHIND} The tribes come down the hill, to get round the Romans. But Agricola's reserve riders hit them from behind.
+[scene flight.above them dusk, speech.men agricola dusk, speech.leader agricola dusk 3]
+{THE WORDS LIVE ON} Rome won the battle. But the most famous words of that day were the loser's. So what does the losing side say? Sometimes, the thing everyone remembers.

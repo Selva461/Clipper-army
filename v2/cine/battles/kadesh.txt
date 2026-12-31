@@ -1,0 +1,51 @@
+// Facts (Ramesses II's own accounts, the Poem and the Bulletin, on temple walls at Abu Simbel, Luxor, Karnak and the Ramesseum; a king's own boast; not re-checked against the text on 25 Dec 2026): about 1274 BC, Kadesh.
+// Two Bedouin, sent by the Hittites, told Ramesses the Hittite army was far away. He camped near Kadesh with only the first of his four divisions; the Hittite chariots, hidden behind the city, smashed the second division and hit his camp.
+// Ramesses fought back, and help arrived. Neither side won; years later the two kingdoms made one of the first peace treaties we know.
+title: Two Spies Lied to the Pharaoh, and Nearly Got Him Killed
+opening: The two messengers
+about: Kadesh, in today's Syria, about 1274 BC. Ramesses II is told the Hittite army is far away. It is not.
+source: Ramesses II, the Poem and the Bulletin (temple walls)
+tags: #history #egypt #ramesses #hittites #ancientegypt
+thumb: THEY / LIED
+thumb scene: camp 3
+long: no
+ground: dry
+hills: .9
+stream: 300-420
+tent: 960 820
+
+north: The Hittites | green | skin=#c09a78
+south: Ramesses' army | orange | skin=#9a6a48
+place: Kadesh, 36.52, 34.56
+
+unit: ht_c | north | chariot | Hittite chariots | middle row 1 480x80 | hittites, hittite chariots, chariots, the enemy
+unit: eg_a | south | chariot | Ramesses' division | middle row 3 300x70 | his division, ramesses' army, the camp, egypt
+unit: eg_b | south | spearman | The second division | left row 2 300x60 | second division
+hero: Ramesses | eg_a | Ramesses II, pharaoh of Egypt | mount=chariot helmet=none crown=tiara gem=#ff3b2f armor=scale armorColor=#2a9aff cape=#ffe8c0 hair=#120d0a beard=no skin=#9a6a48 legs=trousers legColor=#f2e8d0
+hero: Muwatalli | ht_c | Muwatalli II, king of the Hittites | mount=chariot helmet=conic helmetColor=#e0b050 crest=wings armor=scale armorColor=#2a7a3a cape=#e82a8a hair=#2a1e16 beard=no skin=#c09a78 legs=trousers legColor=#e8dcc0
+set: eg_a eg_b | ht_c | river
+
+phase camp day: ht_c back 40
+phase strike haze: ht_c meets eg_b; eg_b flees
+phase camp2 haze: ht_c meets eg_a
+phase back dusk: ht_c back 200
+
+# Opening
+[battle camp]
+Ramesses has marched north with four divisions. He thinks the Hittite army is far away.
+
+## Short: spies | Two spies lied | Two Spies Lied to the Pharaoh, and Nearly Got Him Killed
+[scene march.low, speech.leader ramesses 1]
+What if the people you trust are lying to you? About 1274 BC, Pharaoh Ramesses II marches north to the city of Kadesh, with four divisions.
+[scene speech.spy, camp.above, camp.fires 3]
+{GOOD NEWS} Two men come into his camp. They say: the Hittite army is far away, and afraid of you. So Ramesses hurries ahead, with only one division.
+[battle strike]
+{IT WAS A LIE} But the Hittite chariots are hiding just behind the city. They smash into his second division.
+[battle camp2]
+{THE CAMP} Then they turn, and crash into Ramesses' own camp.
+[scene charge.low, speech.leader ramesses 1]
+{HE FIGHTS BACK} His own carvings say Ramesses jumped on his chariot. He charged again and again, until help arrived.
+[battle back]
+{A DRAW} In the end, nobody really won.
+[scene speech.leader muwatalli them, speech.leader ramesses 1, speech.men ramesses 2]
+Years later, the two kings signed one of the first peace treaties in history. So what if the people you trust are lying? Ramesses learned: check.

@@ -1,0 +1,46 @@
+// Facts (Itinerarium Peregrinorum et Gesta Regis Ricardi; Baha ad-Din ibn Shaddad, who was with Saladin; not re-checked against the text on 25 Dec 2026): 7 September 1191, Arsuf. Richard I marched his army south along the coast in a tight column,
+// harassed all day by Saladin's horse archers, and ordered nobody to charge until a signal of six trumpets. The Hospitallers at the rear could not bear it and charged before the signal; Richard turned the mistake into a full charge, and Saladin's army was beaten.
+title: He Told His Knights to Wait for Six Trumpets. They Didn't.
+opening: The march
+about: Arsuf, on the coast of today's Israel, 1191. King Richard's army marches south while Saladin's archers shoot at it all day.
+source: Itinerarium Regis Ricardi; Baha ad-Din ibn Shaddad
+tags: #history #crusades #richardthelionheart #saladin #medievalhistory
+thumb: WAIT / FOR IT
+thumb scene: march 3
+long: no
+ground: dry
+hills: .7
+
+north: Saladin's army | green | skin=#b8906c
+south: Richard's army | red
+place: Arsuf, 34.81, 32.20
+
+unit: sa_m | north | horse_archer | Saladin's riders | middle row 1 500x70 | saladin's riders, archers, saladin's army
+unit: ri_m | south | footman | Richard's army | middle row 2 460x60 | richard's army, crusaders, the column
+unit: ri_k | south | horse_knight | The knights | middle row 3 400x50 | knights, hospitallers
+hero: Richard | ri_k | Richard I, king of England | helmet=visor helmetColor=#ffd23f crest=lion armor=mail armorColor=#c82a2a cape=#ffd800 beard=#c86a2a hair=#c86a2a legs=trousers legColor=#c9ced4 sleeves=yes coat=#7a5232 mane=#2a1a10
+hero: Saladin | sa_m | Saladin, sultan of Egypt and Syria | helmet=turban helmetColor=#ffffff gem=#1fae5a armor=scale armorColor=#e3b84e cape=#f7c531 beard=#1a120c hair=#1a120c legs=trousers legColor=#e8dcc0 sleeves=yes coat=#ece4d6 mane=#ffffff
+set: ri_m ri_k | sa_m | coast
+
+phase march day: ri_m+ri_k left 200
+phase arrows day: sa_m forward 140
+phase charge haze: ri_k forward 320; ri_k meets sa_m
+phase won dusk: sa_m flees
+
+# Opening
+[battle march]
+King Richard marches his army south along the sea. Saladin's riders shoot at it from every side.
+
+## Short: trumpets | Wait for six trumpets | He Told His Knights to Wait for Six Trumpets. They Didn't.
+[scene march.side, speech.leader richard, speech.men richard 3]
+Can a mistake win a battle? It is 1191, at Arsuf. King Richard marches his army along the coast. Saladin's horse archers shoot at it all day long.
+[battle arrows]
+{DON'T CHARGE} Richard's order is strict: nobody charges until six trumpets sound. The knights must just take it.
+[scene speech.men richard, flight.faces them 1]
+{THEY CAN'T WAIT} Hour after hour, horses fall. At the back, the knights can't stand it any more. And before the signal, they charge.
+[battle charge]
+{CHARGE!} Richard sees it. Instead of stopping them, he sends in every knight he has, all at once.
+[scene charge.low, flight.panic them 1]
+{SALADIN'S ARMY BREAKS} The charge smashes into Saladin's army. It scatters in every direction.
+[scene speech.leader saladin them dusk]
+{A LUCKY MISTAKE} So can a mistake win a battle? Yes, if your king is quick enough to make it his plan.

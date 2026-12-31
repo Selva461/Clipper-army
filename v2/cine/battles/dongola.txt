@@ -1,0 +1,48 @@
+// Facts (al-Baladhuri, Futuh al-Buldan; al-Maqrizi, quoting older writers; not re-checked against the text on 25 Dec 2026): 642 and again about 652, Dongola, in today's Sudan. The Arab armies from Egypt met the Nubian kingdom of Makuria.
+// The Nubian archers were so accurate that the Arabs called them "pupil smiters"; al-Baladhuri says many Arabs lost an eye. After the siege of Dongola, both sides agreed the Baqt, a treaty that kept the peace and the trade for about 600 years.
+title: The Archers Who Aimed for the Eyes
+opening: The Nubian archers
+about: Dongola, in today's Sudan, about 652. An army that has just conquered Egypt marches south. In Nubia, it meets the best archers it has ever faced.
+source: al-Baladhuri, Futuh al-Buldan; al-Maqrizi
+tags: #history #africa #nubia #sudan #africanhistory
+thumb: PUPIL / SMITERS
+thumb scene: archers 3
+long: no
+ground: dry
+hills: .9
+wall: 560-1360 300 in siege, peace
+
+north: The Arab army | green | skin=#b8906c
+south: The Nubians | orange | skin=#4a3020
+place: Dongola, 30.47, 18.22
+
+unit: nu_a | south | archer | The Nubian archers | middle row 1 460x70 | nubians, nubian archers, archers
+unit: nu_r | south | light_rider | | right row 1 220x60
+unit: ar_m | north | light | The Arab army | middle row 2 420x80 | arabs, the arab army, his army
+unit: ar_r | north | light_rider | | left row 2 220x60
+hero: Qalidurut | nu_a | Qalidurut, king of Makuria | helmet=none crown=tiara gem=#ff3b2f armor=scale armorColor=#e86a00 cape=#ffffe0 beard=#120d0a hair=#120d0a skin=#4a3020 legs=trousers legColor=#f2e8d0 sleeves=yes | on foot
+hero: Abdallah | ar_m | Abdallah ibn Sa'd, governor of Egypt | helmet=turban helmetColor=#d8f0d8 gem=#1fae5a armor=mail armorColor=#5a7a5a cape=#aa6a2a beard=#17100a hair=#17100a skin=#b8906c legs=trousers legColor=#e8dcc0 sleeves=yes coat=#2a2018 mane=#0c0a08
+set: nu_a nu_r | ar_m ar_r | plain
+
+phase archers day: ar_m+ar_r forward 80
+phase eyes haze: ar_m back 120
+phase siege day: ar_m forward 120
+phase peace dusk: ar_m back 260
+
+# Opening
+[battle archers]
+The army that has just conquered Egypt marches south, into Nubia.
+
+## Short: eyes | The archers who aimed for the eyes | The Archers Who Aimed for the Eyes
+[scene march.low them, speech.leader abdallah them 1]
+What do you do when you meet the best archers in the world? Around 650, an Arab army that has just conquered Egypt marches south, into Nubia.
+[scene speech.leader qalidurut, charge.lines 1]
+{THE NUBIANS} There, the kingdom of Makuria is waiting. Its archers are famous.
+[battle eyes]
+{FOR THE EYES} An old history says they aimed for the eyes. So many men were hit that the Arabs called them pupil smiters.
+[battle siege]
+{DONGOLA} The Arab army reaches the capital, Dongola, and attacks its walls. But it cannot win.
+[scene speech.pair, speech.men qalidurut 1]
+{A DEAL} So both sides make a deal instead, called the Baqt. They trade, and leave each other alone.
+[battle peace]
+{600 YEARS} That peace lasted about six hundred years. So what do you do when you meet the best archers in the world? You make friends with them.

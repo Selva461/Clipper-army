@@ -1,0 +1,47 @@
+// Facts (Ashoka's Rock Edict 13, his own words cut in stone; the battle itself is not described anywhere; not re-checked against the text on 25 Dec 2026): about 261 BC, the Mauryan emperor Ashoka conquered Kalinga.
+// The edict says 150,000 people were carried away, 100,000 killed, and many times that number died; Ashoka says he felt deep sorrow, and that conquest by dhamma is the best conquest.
+title: The Emperor Who Won a War and Wrote That He Was Sorry
+opening: Kalinga
+about: Kalinga, on the east coast of India, about 261 BC. The emperor Ashoka wins the biggest war of his life, and then he regrets it, in writing, on stone.
+source: Ashoka, Rock Edict 13
+tags: #history #india #ashoka #maurya #ancientindia
+thumb: HE WAS / SORRY
+thumb scene: war 3
+long: no
+ground: green
+hills: .9
+
+north: Kalinga | teal | skin=#7a4e34
+south: Ashoka's army | purple | skin=#8a5a3c
+place: Kalinga, 85.83, 20.30
+
+unit: ka_m | north | spearman | Kalinga | middle row 1 460x80 | kalinga, the people of kalinga
+unit: ka_l | north | archer | | left row 1 220x60
+unit: as_el | south | elephant | Ashoka's elephants | middle row 1 420x60 | elephants
+unit: as_m | south | light | Ashoka's army | middle row 2 460x80 | ashoka's army, his army, mauryan army
+unit: as_r | south | chariot | | right row 1 220x60
+hero: Ashoka | as_m | Ashoka, emperor of almost all of India | helmet=none crown=tiara gem=#ff3b2f armor=scale armorColor=#7a3fb0 cape=#f2c94c capeTrim=#ffffff beard=no hair=#120d0a skin=#8a5a3c legs=trousers legColor=#f2e8d0 sleeves=yes coat=#efe6d2 mane=#ffffff
+hero: Kalinga King | ka_m | We do not know the name of Kalinga's leader | helmet=none crown=band gem=#25e0c8 armor=scale armorColor=#1f8a8a cape=#f8f8e8 beard=#120d0a hair=#120d0a skin=#7a4e34 legs=trousers legColor=#e8dcc0 sleeves=yes coat=#2a2018 mane=#0c0a08
+set: as_el as_m as_r | ka_m ka_l | plain
+
+phase war day: ka_m+ka_l back 20
+phase crush haze: as_el meets ka_m; as_r right-of ka_m; ka_m falls 30
+phase after dusk: ka_m flees; as_m forward 60
+
+# Opening
+[battle war]
+Ashoka rules almost all of India. Only Kalinga, on the east coast, is still free.
+
+## Short: sorry | He won, and he was sorry | The Emperor Who Won a War and Wrote That He Was Sorry
+[scene charge.lines, march.elephants 1, speech.leader ashoka 2]
+Have you ever heard of a king who said sorry for winning? About 2,300 years ago, Ashoka ruled almost all of India. Only Kalinga, on the east coast, was still free.
+[battle crush]
+{HE TAKES KALINGA} So Ashoka's army marches in, with elephants and chariots, and Kalinga falls.
+[scene flight.above them dusk, camp.fires them dusk, camp.above them dusk 3]
+{THE COST} His own words say it. One hundred thousand people killed. One hundred and fifty thousand taken away. And many more died after.
+[scene speech.leader ashoka dusk]
+{HE IS SORRY} And then Ashoka did something no conqueror does. He said he felt deep sorrow.
+[scene speech.men ashoka dawn, march.home dawn 1]
+{STONE THAT SPEAKS} He had it cut into stone, for everyone to read: the best victory is not won by war.
+[scene camp.fires dawn, speech.men ashoka dawn 1, speech.leader ashoka dawn 3]
+{STILL THERE} That stone still stands. So have you heard of a king who said sorry for winning? Now you have. His name was Ashoka.

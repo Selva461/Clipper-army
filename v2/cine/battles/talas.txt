@@ -1,0 +1,49 @@
+// Facts (Du Huan, who was taken prisoner there, in Du You's Tongdian; Ibn al-Athir, al-Kamil fi al-Tarikh; not re-checked against the text on 25 Dec 2026): 751, the Talas river, in today's Kyrgyzstan and Kazakhstan.
+// The Tang general Gao Xianzhi against the Abbasid army under Ziyad ibn Salih. After days of fighting, the Karluk Turks in the Tang army changed sides and attacked the Tang from behind. The story that prisoners taught paper-making
+// in Samarkand comes from later writers and may not be true, so the Short calls it a story.
+title: In the Middle of the Battle, Half His Allies Changed Sides
+opening: Two empires meet
+about: The Talas river, Central Asia, 751. For the only time, the armies of Tang China and the Abbasid caliphate meet in battle.
+source: Du Huan, in Du You's Tongdian; Ibn al-Athir
+tags: #history #china #tangdynasty #silkroad #centralasia
+thumb: THEY / SWITCHED / SIDES
+thumb scene: meet 3
+long: no
+ground: dry
+hills: 1.1
+stream: 880-1000
+
+north: The Abbasids | green | skin=#b8906c
+south: The Tang army | red | skin=#e0bc94
+place: Talas, 72.24, 42.52
+
+unit: ab_m | north | turban | The Abbasid army | middle row 1 460x90 | abbasids, the abbasid army, the enemy
+unit: ab_r | north | horse_archer | | right row 1 220x60
+unit: tg_m | south | spearman | The Tang army | middle row 2 400x90 | tang, the tang army, his army
+unit: kl_m | south | steppe_rider | The Karluks | left row 2 240x60 | karluks, karluk riders, allies
+hero: Gao Xianzhi | tg_m | Gao Xianzhi, the Tang general | helmet=kettle helmetColor=#ffcf3a crest=lion armor=scale armorColor=#b81a1a cape=#2a2a6a beard=#2a2a2a hair=#2a2a2a skin=#e0bc94 legs=trousers legColor=#2a2a3a sleeves=yes coat=#5a3820 mane=#2a1a10
+hero: Ziyad | ab_m | Ziyad ibn Salih, the Abbasid general | helmet=turban helmetColor=#1a1a1a gem=#ffffff armor=scale armorColor=#1a4a2a cape=#f0f8f0 beard=#17100a hair=#17100a skin=#b8906c legs=trousers legColor=#3a3a3a sleeves=yes coat=#2a2018 mane=#0c0a08
+set: tg_m kl_m | ab_m ab_r | river
+
+phase meet day: ab_m+ab_r back 20
+phase days haze: tg_m meets ab_m
+phase switch haze: kl_m forward 300; kl_m behind tg_m
+phase lost dusk: tg_m falls 40; tg_m flees
+
+# Opening
+[battle meet]
+Tang China rules far into Central Asia. Now the Abbasid caliphate has arrived from the west.
+
+## Short: switch | They switched sides | In the Middle of the Battle, Half His Allies Changed Sides
+[scene march.above, speech.leader gao_xianzhi 1]
+What happens when your allies change sides in the middle of a battle? It is 751, by the Talas river in Central Asia. The Tang general Gao Xianzhi meets the army of the Abbasid caliphate.
+[battle days]
+{DAYS OF FIGHTING} For days, the two armies fight, and nobody wins.
+[scene speech.leader gao_xianzhi, march.side 1]
+{THE KARLUKS} With the Tang ride the Karluks. They are Turkish riders, and they are supposed to be on his side.
+[battle switch]
+{THEY TURN} Then, in the middle of the fighting, the Karluks turn round, and attack the Tang from behind.
+[scene flight.panic, flight.faces 1]
+{TRAPPED} Now the Tang army is caught between two enemies. And it breaks.
+[scene march.yoke, speech.men ziyad them 1]
+{A STORY ABOUT PAPER} A later story says some prisoners taught papermaking in Samarkand. So what happens when your allies switch sides? You learn, very fast, who your friends are.

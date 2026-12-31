@@ -43,34 +43,48 @@ def use(channel: str) -> None:
     yt.PAUSE = DATA / f"yt_{channel}_pause.json"
 
 
+COVER_S = 0.3  # the title card is on screen from the first frame until the title is read
+
+
+def cover(video):
+    """The title-card frame as the thumbnail/cover (Avles 17 Dec: the story card is the thumbnail)."""
+    from core import run as sh
+    jpg = video.parent / "cover.jpg"
+    if not jpg.exists():
+        sh(["ffmpeg", "-y", "-v", "error", "-ss", str(COVER_S), "-i", video, "-frames:v", "1", "-q:v", "2", jpg])
+    return jpg
+
+
 def precheck(folder):
-    """storycraft's pre-post check (text, beat plan and video, no AI) for stories that came with a plan; else None."""
-    if not (folder / "story.txt").exists():
-        return None
-    from storycraft.plan_check import check_plan
-    from storycraft.report import build
-    from storycraft.script_check import check_script
-    from storycraft.video_check import check_video
-    plan = json.loads((folder / "plan.json").read_text(encoding="utf-8"))
-    return build(check_script((folder / "story.txt").read_text(encoding="utf-8"), title=plan.get("title"),
-                              final_twist_words=plan.get("final_twist_words", ())),
-                 check_plan(plan), other_checks=check_video(str(folder / "final.mp4")))
+    """The same pre-post check the factory runs (one copy, in factory/__main__.py)."""
+    from factory.__main__ import precheck as check
+    return check(folder)
+
+
+AB = {"story": "test", "story_b": "control"}  # Plot Twist Daily = new format, Peak Stream = current format
+AB_GO = DATA / "ab_test_approved"  # created once Avles OKs the first test video
 
 
 def queue(channel: str) -> list:
-    """What to post, in order: new-format stories (v3), then full-story long videos, then older singles.
+    """What to post, in order: new-format stories (v3), then older singles, then full-story long videos last
+    (17 Dec: YouTube treats anything over 3 min as a regular video, not a Short; 12 of 22 posted were, all 0 views).
     Cliffhanger part Shorts are never posted (Avles 15 Dec: none of 32 winning story Shorts was a "Part 1")."""
     from core import dur
     name = DIRS[channel].name
     v3 = sorted((WORK / f"{name}_v3").glob("*/meta.json"))
     longs = [f for f in sorted((WORK / f"{name}_series").glob("*/long/meta.json"))]
     singles = [f for f in sorted(DIRS[channel].glob("*/meta.json")) if dur(f.parent / "final.mp4") >= MIN_S]
-    return v3 + longs + singles
+    if channel in AB:  # 17-24 Dec A/B test (docs/research/ab-test-2026-12-17.md): each arm posts only its format
+        return v3 if AB[channel] == "test" else singles
+    return v3 + singles + longs
 
 
 def run(channel: str, most: int = 4) -> None:
     """YouTube: the next `most` videos, scheduled 3 h apart. Instagram (chatclipit only): ONE reel per run, since
     its API posts immediately and a burst of reels looks like spam."""
+    if AB.get(channel) == "test" and not AB_GO.exists():
+        print("  A/B test: waiting for Avles to OK the first new-format video; nothing posted")
+        return
     when = datetime.now(timezone.utc) + timedelta(minutes=30)
     ig_done = False
     for meta_f in queue(channel):
@@ -91,6 +105,7 @@ def run(channel: str, most: int = 4) -> None:
                 return
             try:
                 m["youtube"] = yt.upload_short(video, m["title"], m["description"], publish_at=when,
+                                               thumbnail=cover(video),
                                                tags=["storytime"] + (["shorts"] if m.get("kind") != "long" else []),
                                                category="24")
             except yt.UploadLimit as e:
@@ -108,20 +123,22 @@ def run(channel: str, most: int = 4) -> None:
             from clipper.common import ClipperError
             ig_mod = ig_labelled()
             from core import run as sh
-            ig = meta_f.parent / "ig.mp4"  # Instagram failed to process the NVENC file (15 Dec): libx264 copy
+            ig = meta_f.parent / "ig3.mp4"  # libx264 copy kept near the ~10-20 MB of Reels that do post (17 Dec: 55 MB ones failed)
             if not ig.exists():
-                sh(["ffmpeg", "-y", "-v", "error", "-i", video, "-c:v", "libx264", "-preset", "veryfast", "-crf", "21",
-                    "-profile:v", "high", "-level", "4.1", "-pix_fmt", "yuv420p", "-r", "30", "-c:a", "aac",
-                    "-b:a", "128k", "-ar", "44100", "-movflags", "+faststart", ig])
+                sh(["ffmpeg", "-y", "-v", "error", "-i", video, "-c:v", "libx264", "-preset", "veryfast", "-crf", "26",
+                    "-maxrate", "1800k", "-bufsize", "3600k", "-g", "60", "-profile:v", "high", "-level", "4.0",
+                    "-pix_fmt", "yuv420p", "-r", "30", "-c:a", "aac", "-b:a", "160k", "-ar", "48000",
+                    "-movflags", "+faststart", ig])  # matches the old app's Reels that Instagram accepts (~4 Mb/s)
             ig_done = True
             try:
-                m["instagram"] = ig_mod.publish_reel(ig, m["description"])
+                m["instagram"] = ig_mod.publish_reel(ig, m["description"], cover_ms=COVER_S * 1000)
                 chk = ig_mod._call("GET", f"{ig_mod.graph()}/{m['instagram']['media_id']}",
                                    params={"fields": "is_ai_generated", "access_token": ig_mod.token()})
                 m["instagram"]["ai_label"] = bool(chk.get("is_ai_generated"))
                 print(f"  Instagram: {m['title']} -> {m['instagram'].get('permalink')}")
             except ClipperError as e:  # YouTube keeps going; this reel is retried on the next run
                 print(f"  Instagram failed for {m['title']}: {e}")
+                m["ig_error"] = f"{datetime.now(timezone.utc):%Y-%m-%d %H:%M} UTC: {e}"[:300]  # shown on the dashboard
         if m.get("youtube") and (channel != "chatclipit" or not IG_ON or m.get("kind") == "long" or m.get("instagram")):
             m["status"] = "posted"
         meta_f.write_text(json.dumps(m, indent=1, ensure_ascii=False), encoding="utf-8")

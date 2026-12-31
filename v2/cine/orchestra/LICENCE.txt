@@ -1,0 +1,16 @@
+Recorded instruments for the Emperors at War film score
+
+Source: VS Chamber Orchestra: Community Edition (VSCO 2: CE) 1.1.0, by Versilian Studios.
+Recorded by Sam Gossner and Simon Dalzell; sample cutting by Elan Hickler / Soundemote.
+Home page: http://vis.versilstudios.net/vsco-community.html
+Repository: https://github.com/sgossner/VSCO-2-CE (master branch, downloaded 27 Dec 2026)
+
+Licence: CC0 1.0 Universal (public domain dedication), as in the repository's LICENSE file, including for commercial purposes.
+The library's own README adds: "You are permitted to use these samples for ANY purpose. We ask that you do not sell the samples
+directly ... Please provide credit to Versilian Studios/Sam Gossner, and/or Ivy Audio/Simon Dalzell where applicable."
+So: use them in videos freely; don't sell or hand out this folder as a sample pack; a credit line in descriptions is welcome
+(for example "Orchestra samples: VS Chamber Orchestra Community Edition by Versilian Studios").
+
+What was done to them: a selection of 650 recordings (see index.json, "src" gives each original file), silence trimmed,
+long notes shortened to 9 seconds with a fade, converted to 48 kHz 16-bit FLAC. tools/curate.py in the film-sound package
+rebuilds this folder from the original download.

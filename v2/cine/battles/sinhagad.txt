@@ -1,0 +1,48 @@
+// Facts (Sabhasad Bakhar; Maratha ballad, the powada of Tanaji; not re-checked against the text on 25 Dec 2026): February 1670, Kondhana fort near Pune, held for the Mughals by Udaybhan Rathod.
+// Tanaji Malusare and his men climbed the cliff at night; Tanaji and Udaybhan fought and both were killed; Tanaji's brother Suryaji led the men on and took the fort. Shivaji is said to have said: the fort is taken, but the lion is gone.
+title: They Took the Fort, but Lost the Lion
+opening: The cliff
+about: Kondhana, near Pune, 1670. Tanaji Malusare climbs a cliff at night to take back a fort for Shivaji.
+source: Sabhasad Bakhar; the powada of Tanaji
+tags: #history #india #shivaji #tanaji #maratha
+thumb: UP / THE / CLIFF
+thumb scene: cliff 3
+long: no
+ground: dry
+hills: 1.9
+ridge: 300 600 15
+wall: 520-1400 360
+
+north: The fort's guards | teal | skin=#a87c5c
+south: Tanaji's men | orange | skin=#8a5a3c
+place: Kondhana, 73.76, 18.37
+
+unit: fo_m | north | turban | The fort's guards | middle row 1 420x80 | guards, mughal guards, the fort
+unit: ta_m | south | light | Tanaji's men | middle row 2 320x80 | his men, tanaji's men, marathas
+hero: Tanaji | ta_m | Tanaji Malusare, Shivaji's old friend | helmet=turban helmetColor=#ff9a2a gem=#3fd0ff armor=no armorColor=#b8321a cape=#b8321a capeTrim=#ffd05a beard=#120d0a hair=#120d0a skin=#8a5a3c legs=trousers legColor=#f2e8d0 sleeves=yes | on foot
+hero: Udaybhan | fo_m | Udaybhan Rathod, who holds the fort | helmet=turban helmetColor=#9af0e0 gem=#ff7a1a armor=scale armorColor=#3a7a72 cape=#0f4f4a beard=#120d0a hair=#120d0a skin=#8a5a3c legs=trousers legColor=#e8dcc0 sleeves=yes | on foot
+set: ta_m | fo_m | hill
+
+phase cliff night: fo_m back 30
+phase top night: ta_m forward 200; fo_m forward 40
+phase duel night: ta_m meets fo_m
+phase gone night: tanaji falls; udaybhan falls
+phase won dawn: fo_m flees; ta_m forward 80
+
+# Opening
+[battle cliff]
+The fort of Kondhana sits on top of steep cliffs. Shivaji wants it back.
+
+## Short: lion | The fort is taken, the lion is gone | They Took the Fort, but Lost the Lion
+[scene siege.above night, speech.leader tanaji night 1]
+How do you take a fort that sits on top of a cliff? It is 1670, near Pune. Shivaji asks his old friend, Tanaji Malusare.
+[scene march.low night, siege.wall them night 1]
+{AT NIGHT} Tanaji and his men climb the steep rock in the dark. They hold on to ropes, with no light at all.
+[battle top]
+{OVER THE TOP} At the top, they jump over, and the guards wake up. The fight spreads across the whole fort.
+[battle duel]
+{TWO LEADERS} Tanaji finds the man who holds the fort, Udaybhan. They fight, sword against sword.
+[battle gone]
+{BOTH FALL} Both men are killed. Tanaji's men almost run, but his brother calls them back.
+[scene siege.above dawn, hill.wait dawn 1]
+{THE FORT IS TAKEN} By morning the fort is theirs. Shivaji is said to have cried, the fort is taken, but the lion is gone. That is why it is called Sinhagad, the lion fort.

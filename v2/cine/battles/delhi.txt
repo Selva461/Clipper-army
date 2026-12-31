@@ -1,0 +1,47 @@
+// Facts (Sharaf ad-Din Ali Yazdi, Zafarnama; the burning camels come from later tellings and may be a legend; not re-checked against the text on 25 Dec 2026): December 1398, outside Delhi.
+// Timur's men feared the war elephants of Sultan Mahmud Tughlaq and his minister Mallu Iqbal. Timur had ditches dug, buffaloes tied together and iron spikes thrown down in front of his line. A story says he also set fire to hay on camels and drove them at the elephants.
+title: He Set Camels on Fire to Scare the Elephants
+opening: Afraid of elephants
+about: Outside Delhi, 1398. Timur's soldiers have never fought war elephants, and they are afraid. So Timur gets ready in a very strange way.
+source: Sharaf ad-Din Ali Yazdi, Zafarnama; later tellings
+tags: #history #india #timur #delhi #indianhistory
+thumb: FIRE / VS / ELEPHANTS
+thumb scene: fear 3
+long: no
+ground: dry
+hills: .7
+fire: 560-1360 420 in fire, break
+
+north: The sultan of Delhi | purple | skin=#8a5a3c
+south: Timur's army | green | skin=#b8906c
+place: Delhi, 77.21, 28.61
+
+unit: de_el | north | elephant | War elephants | middle row 1 460x60 | elephants, war elephants
+unit: de_m | north | turban | The sultan's army | middle row 2 460x80 | delhi, the sultan's army
+unit: ti_c | south | camel | Burning camels | middle row 1 300x50 | camels, burning camels
+unit: ti_m | south | steppe_rider | Timur's army | middle row 2 460x80 | timur's army, his men, his soldiers
+hero: Timur | ti_m | Timur, the conqueror from Samarkand | helmet=conic helmetColor=#e8d088 gem=#ff3b2f armor=scale armorColor=#3a5a2a cape=#7a3a1a fur=#e8e2d6 beard=#8a4a22 hair=#8a4a22 skin=#b8906c legs=trousers legColor=#4a3a2c sleeves=yes coat=#2a2018 mane=#0c0a08
+hero: Mallu | de_el | Mallu Iqbal, the minister who ran Delhi | mount=elephant helmet=turban helmetColor=#e0c8ff gem=#3fd0ff armor=scale armorColor=#6a2fa0 cape=#f0f0f0 hair=#120d0a beard=#120d0a skin=#8a5a3c legs=trousers legColor=#f2e8d0
+set: ti_c ti_m | de_el de_m | plain
+
+phase fear day: de_el+de_m forward 40
+phase fire haze: ti_c meets de_el; de_el back 120
+phase break haze: ti_m meets de_m; de_el+de_m flees
+
+# Opening
+[battle fear]
+Timur has reached Delhi. In front of him stand the sultan's war elephants, and his men are scared.
+
+## Short: camels | Camels on fire | He Set Camels on Fire to Scare the Elephants
+[scene charge.elephants them, charge.lines them 1, speech.leader timur 2]
+How do you fight an army of war elephants, when your soldiers are terrified of them? It is 1398, outside Delhi. Timur has come all the way from Samarkand.
+[scene siege.build, camp.above 1]
+{DITCHES AND SPIKES} So he gets ready. His men dig ditches, and throw iron spikes on the ground in front of them.
+[scene speech.leader timur, wagons.fire 1]
+{FIRE} And a story says he did one more thing. He loaded camels with dry hay, and set it on fire.
+[battle fire]
+{STRAIGHT AT THE ELEPHANTS} The burning camels run screaming at the elephants. The elephants panic, and turn round.
+[scene flight.panic them, flight.above them 1]
+{THEY RUN} The elephants crash back into their own army. And the army of Delhi breaks.
+[battle break]
+{DELHI FALLS} Timur takes Delhi. So how do you fight an elephant? Maybe, you scare it first.

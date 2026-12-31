@@ -1,0 +1,8 @@
+# All 100 new Shorts, India first (25 Dec 2026)
+queues/india.txt
+queues/china.txt
+queues/japan_korea.txt
+queues/middle_east.txt
+queues/africa.txt
+queues/greece_rome.txt
+queues/europe.txt

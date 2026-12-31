@@ -1,0 +1,49 @@
+// Facts (Jan Dlugosz, Annals, written two centuries later; the Hypatian Chronicle; not re-checked against the text on 25 Dec 2026): 9 April 1241, Legnica in Silesia. Duke Henry II the Pious of Silesia against a Mongol force under Baidar and Orda.
+// The Mongol riders pretended to flee and drew the knights away from the foot soldiers; Dlugosz says the Mongols used smoke to hide what was happening, and that a voice shouted to run. Henry was killed.
+title: The Mongols Ran Away, and the Knights Followed
+opening: The knights of Silesia
+about: Legnica, Poland, 1241. Duke Henry's knights face a Mongol army. The Mongols seem to run away.
+source: Jan Dlugosz, Annals; Hypatian Chronicle
+tags: #history #mongols #poland #medievalhistory #battle
+thumb: DON'T / FOLLOW
+thumb scene: lines 3
+long: no
+ground: green
+hills: .8
+
+north: The Mongols | orange | skin=#d0a87c
+south: Duke Henry's army | blue
+place: Legnica, 16.16, 51.21
+
+unit: mo_m | north | steppe_rider | The Mongols | middle row 1 480x70 | mongols, mongol riders
+unit: mo_r | north | horse_archer | | far-right row 1 200x60
+unit: he_k | south | horse_knight | Henry's knights | middle row 2 380x70 | knights, henry's knights
+unit: he_f | south | footman | Henry's foot soldiers | middle row 3 420x70 | foot soldiers
+hero: Duke Henry | he_k | Henry the Pious, duke of Silesia | helmet=visor helmetColor=#ffd23f crest=crown armor=plate armorColor=#e8e8ff cape=#1a3a9a capeTrim=#ffffff beard=#8a5a2e hair=#8a5a2e legs=trousers legColor=#c9ced4 sleeves=yes coat=#5a4634 mane=#2a1a10
+hero: Baidar | mo_m | Baidar, a grandson of Genghis Khan | helmet=conic helmetColor=#e8a020 crest=side plume=#ffffff armor=scale armorColor=#8a3a1a cape=#2affaa fur=#6a4526 beard=#2a1e16 hair=#2a1e16 skin=#d0a87c legs=trousers legColor=#3a2c22 sleeves=yes coat=#0f0c0b mane=#0f0c0b
+set: he_k he_f | mo_m mo_r | plain
+
+phase lines day: mo_m+mo_r forward 20
+phase chase haze: he_k forward 300; mo_m back 300
+phase trap haze: mo_r right-of he_k; mo_m forward 160; he_k falls 40
+phase end dusk: duke_henry falls; he_f flees
+
+# Opening
+[battle lines]
+The Mongols have ridden into Europe. Duke Henry of Silesia gathers his knights to stop them.
+
+## Short: follow | The knights followed | The Mongols Ran Away, and the Knights Followed
+[scene charge.wait, speech.leader duke_henry 1]
+What should you do when the enemy runs away? It is 1241, at Legnica, in Poland. Duke Henry's knights face a Mongol army, led by a grandson of Genghis Khan.
+[scene charge.low, flight.panic them 1]
+{THEY RUN} The knights charge. And the Mongol riders turn, and run.
+[battle chase]
+{FOLLOW THEM} The knights chase them, further and further, leaving their own foot soldiers far behind.
+[scene ambush.rush, signal.horns them 1]
+{THE TRAP} Then the Mongols turn round. More riders appear from the sides, shooting arrows from every direction.
+[battle trap]
+{TOO FAR} The knights are cut off, and surrounded. A later chronicle even says smoke hid the field, and someone shouted to run.
+[battle end]
+{HENRY FALLS} Duke Henry is killed.
+[scene speech.leader baidar them dusk, speech.men baidar them dusk 1]
+So what should you do when the enemy runs away? Ask yourself, first, why.

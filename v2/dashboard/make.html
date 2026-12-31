@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Make videos</title>
+<meta name="claude:search" content="A control page for a battle-video engine running on a home laptop. Pick a batch of Shorts, press Start, watch which one is being drawn with a progress bar and time left, then play each finished video and press OK to send it to posting. Imperial red header, white cards, step-by-step strip that shows what the engine is doing.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f3f1,#121012);--card:light-dark(#fff,#1d1a1c);--ink:light-dark(#1a1718,#efeaea);--soft:light-dark(#625b5d,#b3aaad);--line:light-dark(#e2dedc,#353033);--red:#8a1a12;--red2:#b3271b;--go:#0f7a5c;--go2:#14a079;--warn:#b86e00}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--red);color:#fff}
+header .top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header a{color:#fff;opacity:.85;font-size:14px}
+h1{font:700 clamp(32px,5vw,48px)/1.05 Cinzel,Georgia,serif;margin:6px 0 4px}
+h2{font:700 22px/1.2 Cinzel,Georgia,serif;margin:0 0 12px}
+.pill{display:inline-flex;align-items:center;gap:8px;background:#ffffff22;border:1px solid #ffffff55;border-radius:99px;padding:6px 14px;font-weight:600;font-size:14px}
+.dot{width:10px;height:10px;border-radius:50%;background:#ccc}
+.pill.run .dot{background:#5df0b4;box-shadow:0 0 0 4px #5df0b433}
+.start{margin-top:18px;display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:end;background:#00000026;border-radius:14px;padding:14px}
+label{font-size:14px;font-weight:600;display:block;margin-bottom:6px;opacity:.9}
+select{width:100%;font:16px Inter,sans-serif;padding:11px 12px;border-radius:10px;border:0;min-height:46px;background:#fff;color:#1a1718}
+button{font:700 16px Inter,sans-serif;border:0;border-radius:10px;padding:12px 20px;min-height:46px;cursor:pointer}
+button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #ffd8d2;outline-offset:2px}
+button:disabled{opacity:.45;cursor:default}
+.b-go{background:var(--go2);color:#fff}
+.b-stop{background:#fff;color:var(--red)}
+.hint{font-size:14px;opacity:.9;margin:10px 2px 0}
+.steps{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin:0;padding:0;list-style:none}
+.steps li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px}
+.steps b{display:block;font-size:15px}
+.steps span{color:var(--soft)}
+.steps li.on{border-color:var(--go2);box-shadow:0 0 0 2px var(--go2) inset}
+.steps li.done b::after{content:" ✓";color:var(--go)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.now{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;align-items:baseline}
+.now .t{font-size:20px;font-weight:700}
+.now .n{color:var(--soft);font-weight:600}
+.bar{grid-column:1/-1;height:14px;background:var(--line);border-radius:99px;overflow:hidden;margin:8px 0 4px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--go),var(--go2));transition:width .6s}
+.facts{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 22px;color:var(--soft);font-size:15px}
+.facts b{color:var(--ink)}
+.stepnow{grid-column:1/-1;font-weight:700;color:var(--go);font-size:17px}
+.blabel{grid-column:1/-1;margin-top:10px;font-size:15px;color:var(--soft)}
+.bar.thin{height:8px;margin-top:4px}
+details{margin-top:12px}
+summary{cursor:pointer;font-weight:600;font-size:15px}
+pre{background:light-dark(#f6f4f3,#151314);border:1px solid var(--line);border-radius:10px;padding:10px;font-size:13px;overflow-x:auto;max-height:260px;margin:8px 0 0;white-space:pre}
+.sec{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.sum{color:var(--soft);font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:12px}
+.v{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.pic{aspect-ratio:9/16;max-height:420px;background:#000;position:relative;display:grid;place-items:center;cursor:pointer;border:0;padding:0;border-radius:0;width:100%}
+.pic img,.pic video{width:100%;height:100%;object-fit:cover;display:block}
+.pic .play{position:absolute;width:62px;height:62px;border-radius:50%;background:#000a;display:grid;place-items:center}
+.pic .play::after{content:"";border-left:20px solid #fff;border-top:12px solid transparent;border-bottom:12px solid transparent;margin-left:5px}
+.pic.wide{aspect-ratio:16/9}
+.body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.title{font-weight:700;line-height:1.3}
+.meta{color:var(--soft);font-size:14px}
+.tag{display:inline-block;font-size:13px;font-weight:700;border-radius:6px;padding:2px 8px;margin-right:6px}
+.ok{background:light-dark(#dff5ec,#123528);color:var(--go)}
+.look{background:light-dark(#fff1dc,#3a2a10);color:var(--warn)}
+.sent{background:light-dark(#e6ecff,#1b2340);color:light-dark(#2343b5,#9fb3ff)}
+.why{font-size:14px;color:var(--warn)}
+.act{margin-top:auto;display:flex;gap:8px;flex-wrap:wrap}
+.act button{flex:1;background:var(--go);color:#fff}
+.act button.sure{background:var(--red2)}
+.act .done{flex:1;font-size:14px;color:var(--soft)}
+.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;max-width:min(560px,92vw);font-size:15px;display:none;z-index:9}
+.demo{background:#ffd34d;color:#2a2000;font-size:14px;text-align:center;padding:6px 12px}
+.empty{color:var(--soft);padding:20px 0}
+@media(max-width:820px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.start{grid-template-columns:1fr 1fr}.start>div{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<div class="demo" id="demo" hidden>Preview with sample Shorts: the buttons work here, but nothing is drawn or posted.</div>
+<header class="band">
+  <div class="wrap">
+    <div class="top">
+      <a href="/" id="back">← Back to the dashboard</a>
+      <span class="pill" id="pill"><span class="dot"></span><span id="pilltxt">Loading</span></span>
+    </div>
+    <h1>Make videos</h1>
+    <div>Emperors at War. Pick a batch, press Start. Nothing posts until you press OK on a video.</div>
+    <div class="start">
+      <div>
+        <label for="batch">Batch</label>
+        <select id="batch"></select>
+      </div>
+      <button class="b-go" id="go">Start</button>
+      <button class="b-stop" id="stop">Stop</button>
+    </div>
+    <p class="hint" id="hint">Laptop switched off halfway? Press Start again. Finished scenes are kept, so it carries on where it stopped.</p>
+  </div>
+</header>
+
+<section class="band" style="padding-bottom:0">
+  <div class="wrap">
+    <h2>What the engine is doing</h2>
+    <ol class="steps" id="steps">
+      <li data-s="batch"><b>1. Batch</b><span>A list of battle names. Each battle's story is already written in its battle file.</span></li>
+      <li data-s="voice"><b>2. Voice</b><span>The voice model reads the script. Each sentence's length sets how long its scene runs.</span></li>
+      <li data-s="draw"><b>3. Draw</b><span>Your graphics card draws every frame in a hidden browser. The slow part.</span></li>
+      <li data-s="sound"><b>4. Sound</b><span>Voice, music and battle sound are mixed, and ffmpeg joins them to the picture.</span></li>
+      <li data-s="check"><b>5. Check</b><span>Size, length, loudness and smeared shots are measured, into REPORT.txt.</span></li>
+      <li data-s="ok"><b>6. Your OK</b><span>You watch it here and press OK, or leave it.</span></li>
+      <li data-s="post"><b>7. Posting</b><span>The factory posts it on the channel's schedule.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band" style="padding-bottom:0">
+  <div class="wrap">
+    <div class="panel">
+      <h2 id="nowhead">Now making</h2>
+      <div class="now" id="now"></div>
+      <details id="logbox"><summary>Show the engine's own log</summary><pre id="log"></pre></details>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="sec"><h2>Finished videos</h2><span class="sum" id="sum"></span></div>
+    <div class="grid" id="grid"></div>
+    <details><summary>Show REPORT.txt</summary><pre id="report"></pre></details>
+  </div>
+</section>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const TOKEN = "__TOKEN__";
+const DEMO = TOKEN.startsWith("__");
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const mins = s => s < 90 ? `${Math.round(s)} s` : s < 5400 ? `${Math.round(s / 60)} min` : `${(s / 3600).toFixed(1)} h`;
+let state = null, sure = null, playing = null, picked = null;
+
+function toast(msg) {
+  const t = $("toast"); t.textContent = msg; t.style.display = "block";
+  clearTimeout(toast.t); toast.t = setTimeout(() => t.style.display = "none", 6000);
+}
+
+// ---------- the sample engine, used only on the preview page ----------
+const demo = (() => {
+  const shorts = [["tarain1","carried","One Soldier Carried a Sultan Out of a Lost Battle",71],["tarain2","plan","He Lost at Tarain. One Year Later, He Came Back With a New Plan.",78],
+    ["panipat","arrow","He Was Winning. Then One Arrow Hit His Eye.",66],["haldighati","chetak","The King Who Rode a Horse at an Elephant",74],
+    ["talikota","empty","The Richest City in India Was Empty in a Few Months",69],["chausa","halfday","A Water Carrier Saved the Emperor, and Got to Be King for Half a Day",77]];
+  const pic = (a, b) => "data:image/svg+xml," + encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 90 160'><defs><linearGradient id='g' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='${a}'/><stop offset='1' stop-color='${b}'/></linearGradient></defs><rect width='90' height='160' fill='url(#g)'/><path d='M0 120 Q30 100 50 112 T90 104 V160 H0Z' fill='#0006'/><g fill='#111'>${Array.from({length:14},(_,i)=>`<rect x='${6+i*6}' y='${112+(i%3)}' width='3' height='9'/><rect x='${7+i*6}' y='${104+(i%3)}' width='1' height='9'/>`).join("")}</g></svg>`);
+  const cols = [["#e9a46a","#5a2a1a"],["#9fb7d6","#2c3a52"],["#f2c879","#6b3b16"],["#c9a0a0","#3c1d26"],["#d8d2a6","#4b4a2a"],["#f0b39a","#4a2318"]];
+  const s = {running:false, batch:"queues/india.txt", jobs:shorts.map(x=>x[0]), done:2, frames:0, sent:{}, t0:0, tick:5};
+  const fin = () => shorts.slice(0, s.done).map(([b,n,t,sec],i) => ({id:`emperors/film_${b}_${n}`, channel:"emperors", title:t, seconds:sec, mb:+(sec*0.62).toFixed(1),
+    problems: i===1 ? ["look at 31-34 s: picture may be smeared"] : [], wide:false, thumb:pic(...cols[i]), video:"", sent:s.sent[`emperors/film_${b}_${n}`]||null, at:i}));
+  const step = () => s.tick <= 4 ? "voice" : s.frames > 2000 ? "sound" : "draw";
+  return {
+    state() {
+      if (s.running) { s.tick++; if (s.tick > 4) s.frames += 140; if (s.frames >= 2200) { s.frames = 0; s.tick = 0; s.done++; if (s.done >= shorts.length) s.running = false; } }
+      const cur = shorts[s.done], f = fin();
+      return {demo:true, running:s.running, mine:s.running, batch:s.batch, batches:[
+          {id:"queue.txt",label:"Usual order (queue.txt): Alesia only, paused on 24 Dec",count:1},
+          {id:"queues/india.txt",label:"India: 20 Shorts, one per battle",count:20},{id:"queues/china.txt",label:"China: 14 Shorts",count:14},
+          {id:"queues/all_100.txt",label:"All 100 new Shorts, India first",count:100}],
+        jobs:s.jobs.length, index:s.done, stage:s.running ? step() : (f.length ? "ok" : "batch"), batch_eta_s:(s.jobs.length - s.done) * 400 - s.frames / 6.6,
+        current: s.running && cur ? {what:cur[0], title:cur[2], step:step(), text:{voice:"Writing the voice and timing every scene",draw:"Drawing the frames on the graphics card",sound:"Mixing voice, music and battle sound, and joining picture and sound"}[step()],
+          scene:1 + Math.floor(s.frames / 320), voices:s.tick * 3, elapsed_s:s.tick * 20 + s.frames / 6.6,
+          frames_done:s.frames, frames_total:2200, fps:6.6, eta_s:(2200-s.frames)/6.6,
+          log:[`making ${cur[0]} - progress in build/all/${cur[0]}.log`, `scene 0 done, ${Math.min(s.frames,700)}/2200 frames, 6.6 a second`, ...(s.frames>700?[`scene 1 done, ${s.frames}/2200 frames, 6.5 a second`]:[])]} : null,
+        finished:f.slice().reverse(), report:{text:`${f.length} results, ${f.filter(x=>x.problems.length).length} need a look\n` + f.map(x=>`${x.problems.length?"CHECK ":"OK    "}${x.id}  ${x.seconds} s  ${x.mb} MB  ${x.problems.join("; ")}`).join("\n")},
+        last:null};
+    },
+    act(a) {
+      if (a.do === "start") { s.running = true; s.tick = 0; s.batch = a.batch; return "Started. The first Short is being drawn now."; }
+      if (a.do === "stop") { s.running = false; s.frames = 0; return "Stopped. Press Start to carry on where it stopped."; }
+      if (a.do === "ok") { s.sent[a.id] = {state:"ready", at:new Date().toLocaleString()}; return "Sent to the factory with your OK. It posts on the channel's schedule."; }
+    }
+  };
+})();
+
+// ---------- talking to the laptop ----------
+async function load() {
+  if (DEMO) return draw(demo.state());
+  try { const r = await fetch("/api/make/state", {cache:"no-store"}); draw(await r.json()); }
+  catch (e) { $("pilltxt").textContent = "Dashboard not reachable"; }
+}
+async function act(body) {
+  if (DEMO) { toast(demo.act(body)); return draw(demo.state()); }
+  try {
+    const r = await fetch("/api/make", {method:"POST", headers:{"Content-Type":"application/json","X-Token":TOKEN}, body:JSON.stringify(body)});
+    const j = await r.json(); toast(j.msg || "Done."); if (j.state) draw(j.state);
+  } catch (e) { toast("That didn't reach the dashboard. Is it still running?"); }
+}
+
+// ---------- drawing the page ----------
+const ORDER = ["batch","voice","draw","sound","check","ok","post"];
+const STEPNO = {voice:2, draw:3, sound:4, check:5};
+function draw(s) {
+  state = s;
+  $("demo").hidden = !s.demo;
+  const pill = $("pill");
+  pill.classList.toggle("run", !!s.running);
+  $("pilltxt").textContent = s.running ? `Making videos: ${Math.min(s.index + 1, s.jobs)} of ${s.jobs}${s.by_hand ? " (PowerShell)" : ""}` : s.last && s.last.code ? "Stopped with a problem" : "Ready";
+  const sel = $("batch");
+  if (!sel.options.length || sel.dataset.n !== String(s.batches.length)) {
+    sel.innerHTML = s.batches.map(b => `<option value="${esc(b.id)}">${esc(b.label)} (${b.count})</option>`).join("");
+    sel.dataset.n = s.batches.length;
+  }
+  if (!picked && s.batch) sel.value = s.batch;
+  sel.disabled = $("go").disabled = !!s.running;
+  $("stop").disabled = !s.running;
+  $("go").textContent = s.running ? "Making…" : "Start";
+
+  const at = ORDER.indexOf(s.stage);
+  for (const li of $("steps").children) {
+    const i = ORDER.indexOf(li.dataset.s);
+    li.classList.toggle("on", i === at);
+    li.classList.toggle("done", s.running ? i < at : false);
+  }
+
+  const c = s.current;
+  if (c) {
+    const pct = c.frames_total ? Math.round(100 * c.frames_done / c.frames_total) : 0;
+    const shortPct = {voice: 3, draw: 5 + pct * 0.85, sound: 92, check: 98}[c.step] || 0;
+    const bpct = s.jobs ? Math.round(100 * (s.index + shortPct / 100) / s.jobs) : 0;
+    const detail = c.step === "draw" ? (c.frames_total ? `<span><b>${pct}%</b> drawn</span><span>drawing scene <b>${c.scene || 1}</b></span><span><b>${c.frames_done}</b> of ${c.frames_total} frames</span>${c.fps ? `<span><b>${c.fps}</b> frames a second</span>` : ""}${c.eta_s != null ? `<span>about <b>${mins(c.eta_s)}</b> left to draw</span>` : ""}` : `<span>first scene: the browser is loading the battlefield</span>`)
+      : c.step === "voice" ? (c.voices ? `<span><b>${c.voices}</b> voice lines written</span>` : `<span>reading the battle file</span>`)
+      : c.step === "sound" ? `<span>all frames drawn</span>` : `<span>measuring the finished file</span>`;
+    $("nowhead").textContent = s.by_hand ? "Now making (started from PowerShell)" : "Now making";
+    $("now").innerHTML = `<span class="t">${esc(c.title || c.what)}</span><span class="n">${Math.min(s.index + 1, s.jobs)} of ${s.jobs}</span>
+      <div class="stepnow">Step ${STEPNO[c.step] || ""} of 7: ${esc(c.text)}</div>
+      <div class="bar"><i style="width:${Math.round(shortPct)}%"></i></div>
+      <div class="facts">${detail}${c.elapsed_s != null ? `<span>working on this one for <b>${mins(c.elapsed_s)}</b></span>` : ""}</div>
+      <div class="blabel">Whole batch: ${s.index} of ${s.jobs} done${s.batch_eta_s != null ? `, about <b>${mins(s.batch_eta_s)}</b> left` : ""}</div>
+      <div class="bar thin"><i style="width:${bpct}%"></i></div>`;
+    $("log").textContent = (c.log || []).join("\n");
+  } else {
+    $("nowhead").textContent = s.running ? "Starting" : "Nothing is being made";
+    const why = s.last && s.last.code ? `The last run stopped with a problem: ${esc(s.last.msg || "see its log")}. Press Start to try again.` : s.running ? "The engine is getting ready." : "Pick a batch above and press Start. It takes about 6 minutes per Short on your graphics card. A run you start in PowerShell shows up here too.";
+    $("now").innerHTML = `<span class="meta" style="grid-column:1/-1">${why}</span>`;
+    $("log").textContent = (s.last && s.last.log || []).join("\n");
+  }
+
+  const f = s.finished || [];
+  const look = f.filter(x => x.problems.length).length, sent = f.filter(x => x.sent).length;
+  $("sum").textContent = f.length ? `${f.length} made · ${look} need a look · ${sent} sent for posting` : "";
+  const key = JSON.stringify([f.map(x => [x.id, x.sent, x.problems, x.thumb]), sure, playing]);
+  if (key !== draw.key) {     // redraw the cards only when something on them changed, so a playing video keeps playing
+    draw.key = key;
+    $("grid").innerHTML = f.length ? f.map(card).join("") : `<div class="empty">Finished videos appear here, newest first.</div>`;
+  }
+  $("report").textContent = s.report && s.report.text || "No REPORT.txt yet.";
+}
+
+function card(v) {
+  const id = esc(v.id);
+  const media = playing === v.id && v.video ? `<video src="${esc(v.video)}" controls autoplay playsinline></video>`
+    : `${v.thumb ? `<img src="${esc(v.thumb)}" alt="">` : ""}<span class="play"></span>`;
+  const tag = v.sent ? `<span class="tag sent">${v.sent.state === "held" ? "Copied, waiting" : "Sent for posting"}</span>`
+    : v.problems.length ? `<span class="tag look">Needs a look</span>` : `<span class="tag ok">Checks passed</span>`;
+  let btn;
+  if (v.sent && v.sent.state !== "held") btn = `<span class="done">Your OK is saved${v.sent.at ? ` (${esc(v.sent.at)})` : ""}. The factory posts it on the channel's schedule.</span>`;
+  else btn = `<button data-ok="${id}" class="${sure === v.id ? "sure" : ""}">${sure === v.id ? (v.problems.length ? "Post it anyway? Tap again" : "Sure? Tap again") : v.sent ? "Finish OK" : "OK to post"}</button>`;
+  return `<article class="v"><button class="pic${v.wide ? " wide" : ""}" data-play="${id}" aria-label="Play ${esc(v.title)}">${media}</button>
+    <div class="body"><div class="title">${esc(v.title)}</div>
+    <div class="meta">${tag}${v.seconds} s · ${v.mb} MB</div>
+    ${v.problems.length ? `<div class="why">${esc(v.problems.join("; "))}</div>` : ""}
+    <div class="act">${btn}</div></div></article>`;
+}
+
+$("batch").addEventListener("change", () => picked = $("batch").value);
+$("go").addEventListener("click", () => act({do:"start", batch:$("batch").value}));
+$("stop").addEventListener("click", () => act({do:"stop"}));
+$("grid").addEventListener("click", e => {
+  const ok = e.target.closest("[data-ok]"), pl = e.target.closest("[data-play]");
+  if (ok) {
+    const id = ok.dataset.ok;
+    if (sure === id) { sure = null; act({do:"ok", id}); }
+    else { sure = id; draw(state); clearTimeout(card.t); card.t = setTimeout(() => { sure = null; draw(state); }, 5000); }
+  } else if (pl && !e.target.closest("video")) {
+    const v = state.finished.find(x => x.id === pl.dataset.play);
+    if (v && !v.video) return toast(DEMO ? "On the laptop this plays the finished video right here." : "No video file found.");
+    playing = playing === pl.dataset.play ? null : pl.dataset.play; draw(state);
+  }
+});
+load();
+setInterval(load, DEMO ? 1500 : 3000);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+// Facts (Caesar, The Civil War 2.37-42; Appian, Civil Wars 2.44-46; not re-checked against the text on 25 Dec 2026): 49 BC, the Bagradas river, in today's Tunisia. Curio, fighting for Caesar, heard from deserters that King Juba had gone home
+// and only a small force under Saburra was near. He marched out at night, beat the riders he met, and kept chasing; Juba's whole army was waiting, and surrounded his tired men on the open plain. Curio refused to run and was killed.
+title: He Believed the King Had Gone Home
+opening: Good news
+about: The Bagradas river, Tunisia, 49 BC. Curio, a young general of Caesar, hears that the enemy king has gone home. He is wrong.
+source: Caesar, The Civil War 2.37-42; Appian, Civil Wars 2
+tags: #history #rome #juliuscaesar #numidia #tunisia
+thumb: IT WAS / A LIE
+thumb scene: news 3
+long: no
+ground: dry
+hills: 1.0
+stream: 860-980
+
+north: King Juba's army | blue | skin=#6f4c3a
+south: Curio's army | red
+place: Bagradas, 10.1, 36.9
+
+unit: ju_r | north | light_rider | Numidian riders | middle row 1 300x60 | numidian riders, saburra's riders, small force
+unit: ju_m | north | light_rider | King Juba's army | far-right row 1 300x70 | juba's army, the whole army, the king's army
+unit: ju_el | north | elephant | | far-left row 1 200x50
+unit: cu_m | south | legionary | Curio's army | middle row 2 420x80 | curio's army, his men, romans
+hero: Curio | cu_m | Curio, a young general fighting for Caesar | helmet=monte helmetColor=#ffffff crest=side plume=#ffd02a armor=plate armorColor=#e86a6a cape=#2a2a8a beard=no hair=#3a2a1a coat=#5a3820 mane=#2a1a10
+hero: Juba | ju_m | Juba I, king of Numidia | helmet=none crown=band gem=#ffd23f curls=yes armor=scale armorColor=#2a5aa8 cape=#ff6ae8 beard=#120d0a hair=#120d0a skin=#6f4c3a legs=trousers legColor=#e8dcc0 sleeves=yes coat=#1a1410 mane=#0c0a08
+set: cu_m | ju_r ju_m ju_el | plain
+
+phase news night: ju_r forward 30
+phase chase day: cu_m forward 260; ju_r back 260
+phase trap haze: ju_m left-of cu_m; ju_el right-of cu_m; ju_r forward 200
+phase end dusk: curio falls; cu_m falls 30
+
+# Opening
+[battle news]
+Curio has heard good news. The enemy king has gone home, and only a few riders are left.
+
+## Short: news | The king had not gone home | He Believed the King Had Gone Home
+[scene speech.spy night, speech.leader curio night, speech.men curio night 3]
+Would you trust good news from the enemy's side? It is 49 BC, in North Africa. Deserters tell Curio, a young general of Caesar: King Juba has gone home. Only a few riders are left.
+[scene march.low night, march.side dawn 1]
+{MARCH NOW} Curio believes it. He marches out at night, to catch the few riders.
+[battle chase]
+{CHASE THEM} At dawn he finds them, beats them, and keeps chasing, mile after mile, in the heat.
+[battle trap]
+{THE KING IS HERE} Then, on the open plain, the whole army of King Juba appears, riders and elephants. He never went home.
+[scene pikes.front, speech.leader curio 1]
+{SURROUNDED} Curio's tired men are surrounded. His officers beg him to run. He says he cannot face Caesar after losing his army.
+[battle end]
+{CURIO FALLS} Curio dies fighting, with most of his men. So would you trust good news from the enemy's side? Curio did. Check it first.

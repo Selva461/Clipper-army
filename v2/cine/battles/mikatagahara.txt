@@ -1,0 +1,48 @@
+// Facts (Mikawa Monogatari of Okubo Tadataka, written later; the open-gate story is a famous tale that some historians doubt; not re-checked on 25 Dec 2026): January 1573, Mikatagahara. Takeda Shingen's army
+// beat the young Tokugawa Ieyasu, who fled back to Hamamatsu castle. The tale says he ordered the gates left open and fires lit, and the Takeda generals, fearing a trap, did not attack.
+title: He Lost the Battle, So He Left His Castle Gates Wide Open
+opening: The open field
+about: Mikatagahara, Japan, 1573. The young Tokugawa Ieyasu attacks the great Takeda Shingen, and loses badly.
+source: Okubo Tadataka, Mikawa Monogatari
+tags: #history #japan #samurai #tokugawa #takedashingen
+thumb: OPEN / THE / GATES
+thumb scene: plain 3
+long: no
+ground: dry
+hills: .9
+wall: 560-1360 820 in gates
+fire: 760-1160 880 in gates
+
+north: Takeda's army | red | skin=#e6c29c
+south: Ieyasu's army | teal | skin=#e6c29c
+place: Mikatagahara, 137.72, 34.76
+
+unit: tk_m | north | knight | Takeda's army | middle row 1 480x90 | takeda, takeda's army, shingen's army
+unit: tk_r | north | horse_knight | | right row 1 240x60
+unit: iy_m | south | knight | Ieyasu's army | middle row 2 380x80 | ieyasu's army, his army, his men
+hero: Ieyasu | iy_m | Tokugawa Ieyasu, a young lord | helmet=kettle helmetColor=#2a2a2a crest=lion armor=scale armorColor=#1a5a5a cape=#ffe8b0 beard=#120d0a hair=#120d0a skin=#e6c29c legs=trousers legColor=#1a1a1a sleeves=yes coat=#0f0c0b mane=#0f0c0b
+hero: Shingen | tk_m | Takeda Shingen, the great lord of Kai | helmet=kettle helmetColor=#c81a1a crest=wings fur=#ffffff armor=scale armorColor=#a81a1a cape=#3a1a0a beard=#120d0a hair=#120d0a skin=#e6c29c legs=trousers legColor=#3a1a1a sleeves=yes
+set: iy_m | tk_m tk_r | plain
+
+phase plain day: tk_m+tk_r back 20
+phase beaten dusk: iy_m meets tk_m; tk_r right-of iy_m; iy_m falls 40
+phase home night: iy_m flees
+phase gates night: tk_m forward 100
+
+# Opening
+[battle plain]
+Takeda Shingen is marching past the young Tokugawa Ieyasu. Ieyasu decides to attack him.
+
+## Short: gates | He left the gates open | He Lost the Battle, So He Left His Castle Gates Wide Open
+[scene charge.low them, speech.leader ieyasu 1]
+What would you do if a winning army chased you home? It is 1573, in Japan. The young Tokugawa Ieyasu attacks the great Takeda Shingen.
+[battle beaten]
+{A BAD MISTAKE} It is a disaster. Shingen's army smashes Ieyasu's, and his men are cut down.
+[scene flight.faces night, flight.panic night 1]
+{RUN HOME} Ieyasu rides back to his castle in the dark. The enemy is right behind him.
+[scene speech.leader ieyasu night, speech.men ieyasu night 2]
+{OPEN THE GATES} Then, the story says, he gives a strange order. Leave the gates wide open. Light big fires. And beat the drums.
+[battle gates]
+{IS IT A TRAP?} The Takeda generals arrive, and stop. Open gates, fires, drums? It must be a trap. So they turn back.
+[scene speech.leader shingen them night, speech.men shingen them night 2]
+{THE BLUFF} Ieyasu later ruled all of Japan. So what would you do if a winning army chased you home? Ieyasu opened the door, and they did not come in.

@@ -1,0 +1,46 @@
+// Facts (the Victory Stela of Piye, found at Jebel Barkal and now in the Cairo Museum; not re-checked against the text on 25 Dec 2026): about 727 BC. Piye, king of Kush, in today's Sudan, marched north and conquered Egypt.
+// He took Memphis by bringing his ships against the harbour wall and climbing over from them. When King Nimlot of Hermopolis gave up, Piye went to his stables, found the horses starving, and said this hurt him more than anything else Nimlot had done.
+title: The Conqueror Who Cared Most About the Horses
+opening: The king from the south
+about: Egypt, about 727 BC. Piye, the king of Kush in Sudan, marches north and conquers Egypt. His own stone tells what angered him most.
+source: Victory Stela of Piye (Cairo Museum)
+tags: #history #africa #kush #nubia #ancientegypt
+thumb: THE / HORSES
+thumb scene: north 3
+long: no
+ground: dry
+hills: .8
+wall: 520-1400 420 in walls
+
+north: The kings of Egypt | blue | skin=#9a6a48
+south: Piye's army | orange | skin=#4a3020
+place: Hermopolis, 30.80, 27.78
+
+unit: eg_m | north | spearman | The kings of Egypt | middle row 1 460x60 | egypt, the kings, defenders
+unit: ku_m | south | archer | Piye's army | middle row 2 460x80 | piye's army, kush, nubians, his army
+unit: ku_c | south | chariot | | left row 2 220x60
+hero: Piye | ku_c | Piye, king of Kush | mount=chariot helmet=none crown=tiara gem=#ffd23f armor=scale armorColor=#ff9a1a cape=#e8ffe8 hair=#120d0a beard=no skin=#4a3020 legs=trousers legColor=#f2e8d0
+hero: Nimlot | eg_m | Nimlot, king of Hermopolis | helmet=none crown=band gem=#3fa7ff armor=scale armorColor=#1a5ab0 cape=#ffd0ff hair=#120d0a beard=no skin=#9a6a48 legs=trousers legColor=#f2e8d0 sleeves=yes | on foot
+set: ku_m ku_c | eg_m | plain
+
+phase north day: ku_m+ku_c forward 60
+phase walls haze: ku_m forward 140
+phase give dusk: eg_m falls 20; eg_m back 100
+
+# Opening
+[battle north]
+Egypt is split between many small kings. From the south, the king of Kush marches north.
+
+## Short: horses | He cared about the horses | The Conqueror Who Cared Most About the Horses
+[scene march.low, speech.leader piye 1]
+What would make a conqueror truly angry? About 727 BC, Piye, king of Kush in today's Sudan, marches north to conquer Egypt.
+[scene siege.wall them, siege.above 1]
+{CITY AFTER CITY} City after city falls to him. At Memphis, his ships sail right up to the harbour wall, and his men climb over.
+[battle walls]
+{HERMOPOLIS} The city of Hermopolis holds out, until hunger forces King Nimlot to give up.
+[scene speech.leader nimlot them, march.yoke them 1]
+{THE SURRENDER} Nimlot brings gold, silver and jewels, and bows down. But Piye wants to see something else.
+[scene speech.leader piye, bread.hungry, camp.fires 3]
+{THE STABLES} He walks into the stables. The horses are thin and starving. His own stone says: this hurts me more than all the evil you have done.
+[battle give]
+{HE MEANT IT} Piye went on to rule all of Egypt. So what would make a conqueror angry? Hungry horses.

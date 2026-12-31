@@ -1,0 +1,51 @@
+// Facts (Badauni, Muntakhab-ut-Tawarikh, who fought there on the Mughal side; Abul Fazl, Akbarnama; Rajput tradition for Chetak and Jhala Man; not re-checked against the text on 25 Dec 2026):
+// 18 June 1576, the narrow Haldighati pass. Maharana Pratap of Mewar against Akbar's army under Man Singh of Amber. Pratap charged Man Singh on his elephant. Tradition says his horse Chetak was wounded there,
+// and a chief, Jhala Man, took up Pratap's royal umbrella so the Mughals chased him, while Pratap got away. The Mughals held the field; Pratap kept fighting from the hills for twenty more years.
+title: The King Who Rode a Horse at an Elephant
+opening: The yellow pass
+about: Haldighati, Rajasthan, 1576. Maharana Pratap will not bow to Akbar, so he rides at Akbar's general on his war elephant.
+source: Badauni, Muntakhab-ut-Tawarikh; Abul Fazl, Akbarnama; Rajput tradition
+tags: #history #india #maharanapratap #rajput #indianhistory
+thumb: HORSE / AGAINST / ELEPHANT
+thumb scene: pass 3
+long: no
+ground: dust
+hills: 1.6
+ridge: 300 520 10
+
+north: Akbar's army | teal | skin=#a87c5c
+south: Mewar | orange | skin=#8a5a3c
+place: Haldighati, 73.68, 24.89
+
+unit: mg_el | north | elephant | Akbar's elephants | middle row 1 360x60 | elephants, akbar's army
+unit: mg_m | north | turban | Akbar's army | middle row 2 460x90 | mughals, mughal army
+unit: mg_l | north | horse_archer | | left row 1 220x60
+unit: mw_m | south | light_rider | Pratap's riders | middle row 1 300x70 | rajputs, his riders, riders
+unit: mw_l | south | light | | left row 1 220x60
+unit: mw_r | south | light | | right row 1 220x60
+hero: Pratap | mw_m | Maharana Pratap, king of Mewar | helmet=turban helmetColor=#ff8a1a gem=#3fd06a crown=band armor=plate armorColor=#d8a032 cape=#ffd84a beard=#120d0a hair=#120d0a skin=#8a5a3c legs=trousers legColor=#f2e8d0 sleeves=yes coat=#f6f2ea mane=#ffffff
+hero: Man Singh | mg_el | Man Singh, Akbar's general | mount=elephant helmet=turban helmetColor=#2fb5a0 gem=#ffffff armor=scale armorColor=#1f6f66 cape=#8a1f2f hair=#120d0a beard=#120d0a skin=#8a5a3c legs=trousers legColor=#f2e8d0
+set: mw_m mw_l mw_r | mg_el mg_m mg_l | valley
+
+phase pass day: mw_m+mw_l+mw_r back 40
+phase charge day: mw_m meets mg_el
+phase umbrella haze: mw_m left 200; mg_l left 200
+phase hills dusk: mw_m+mw_l+mw_r flees
+
+# Opening
+[battle pass]
+Akbar wants every king in Rajasthan to bow to him. Maharana Pratap says no.
+
+## Short: chetak | A horse against an elephant | The King Who Rode a Horse at an Elephant
+[scene charge.wait them, speech.leader pratap 1]
+What do you do, when the enemy general sits high up on an elephant? It is 1576, in the narrow Haldighati pass. Maharana Pratap of Mewar will not bow to Akbar.
+[battle charge]
+{STRAIGHT AT MAN SINGH} So Pratap rides his horse, Chetak, straight at Akbar's general, Man Singh, on his elephant.
+[scene clash.close, flank.low 1]
+{THE HORSE IS HURT} The story says Chetak reached the elephant, and Pratap struck at Man Singh. But Chetak was badly wounded.
+[battle umbrella]
+{A FAKE KING} Then one of his chiefs, Jhala Man, takes the royal umbrella. The Mughals see it, and chase him instead.
+[scene flight.above, hill.wait 1]
+{PRATAP GETS AWAY} Pratap rides away into the hills. The Mughals win the battle, but they do not catch the king.
+[scene hill.wait dusk, speech.men pratap dusk 1]
+{TWENTY MORE YEARS} He fought them from the hills for twenty more years. So what do you do against an elephant? You ride at it, and you never bow.

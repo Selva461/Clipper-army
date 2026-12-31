@@ -1,0 +1,47 @@
+// Facts (Sima Qian, Shiji, the Annals of Xiang Yu; not re-checked against the text on 25 Dec 2026): 202 BC, Gaixia. Xiang Yu's army was surrounded by the Han armies. At night he heard songs of his own homeland, Chu,
+// sung on every side, and thought Han had already taken all of Chu. He broke out with about 800 riders and was chased to the Wu river, where his last stand ended his life. The Short stops before the end of his life.
+title: At Night, the Enemy Sang the Songs of His Home
+opening: Surrounded
+about: Gaixia, China, 202 BC. Xiang Yu, the great general of Chu, is surrounded. In the dark, he hears something that breaks his heart.
+source: Sima Qian, Shiji (Annals of Xiang Yu)
+tags: #history #china #xiangyu #handynasty #ancientchina
+thumb: SONGS / OF HOME
+thumb scene: ring 3
+long: no
+ground: green
+hills: .9
+
+north: The Han armies | orange | skin=#e0bc94
+south: Xiang Yu's army | red | skin=#e0bc94
+place: Gaixia, 117.6, 33.3
+
+unit: hn_l | north | spearman | The Han armies | left row 1 340x90 | han, the han armies, enemy
+unit: hn_m | north | spearman | | middle row 1 340x90
+unit: hn_r | north | spearman | | right row 1 340x90
+unit: xy_m | south | swordsman | Xiang Yu's army | middle row 2 300x80 | xiang yu's army, his army, his men, chu
+unit: xy_r | south | rider | 800 riders | middle row 3 160x50 | eight hundred riders, riders
+hero: Xiang Yu | xy_r | Xiang Yu, the general of Chu | helmet=conic helmetColor=#2a2a2a crest=wings armor=scale armorColor=#8a1a1a cape=#e83a1a beard=#120d0a hair=#120d0a skin=#e0bc94 legs=trousers legColor=#3a2a2a sleeves=yes coat=#1a1410 mane=#0c0a08
+hero: Liu Bang | hn_m | Liu Bang, king of Han | helmet=none crown=tiara gem=#ff3b2f armor=plate armorColor=#d82a2a cape=#ffd02a beard=#2a2a2a hair=#2a2a2a skin=#e0bc94 legs=trousers legColor=#2a2a3a sleeves=yes coat=#efe6d2 mane=#ffffff
+set: xy_m xy_r | hn_l hn_m hn_r | plain
+
+phase ring dusk: hn_l+hn_m+hn_r forward 60
+phase songs night: hn_l+hn_m+hn_r forward 30
+phase out night: xy_r forward 400; xy_m falls 40
+
+# Opening
+[battle ring]
+Xiang Yu was once the strongest general in China. Now he is surrounded at Gaixia.
+
+## Short: songs | The songs of home | At Night, the Enemy Sang the Songs of His Home
+[scene march.above them dusk, speech.leader xiang_yu dusk 1]
+Can a song beat an army? It is 202 BC, at Gaixia. Xiang Yu, the great general of Chu, is surrounded by the armies of Han.
+[scene camp.fires night, camp.above them night 1]
+{NIGHT FALLS} His men are hungry and tired. They sit by their fires in the dark.
+[battle songs]
+{SONGS OF CHU} Then, from every side, they hear singing. It is the songs of their own home, Chu.
+[scene speech.leader xiang_yu night, flight.faces night 1]
+{HOME IS LOST} Xiang Yu thinks: if the enemy sings our songs, then they have taken our home. His men think it too, and many slip away.
+[scene charge.low night, flight.above night 1]
+{800 RIDERS} That night he breaks out, with only eight hundred riders. But he never makes it home.
+[scene speech.leader liu_bang them, speech.men liu_bang them 2]
+{HAN WINS} Liu Bang becomes the first Han emperor. So can a song beat an army? This one did, without a single arrow.

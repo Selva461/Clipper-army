@@ -1,0 +1,47 @@
+// Facts (Khafi Khan, Muntakhab-ul-Lubab; not re-checked against the text on 25 Dec 2026): 1687. Aurangzeb besieged Golconda, the fort of Abul Hasan Qutb Shah, for about eight months.
+// Attacks and mines failed, and rain and hunger hit the Mughal camp. In the end an Afghan officer inside, Sardar Khan (other accounts name Abdullah Khan Pani), opened a gate at night and the Mughals walked in.
+title: Eight Months of Siege, Then One Man Opened the Gate
+opening: The fort
+about: Golconda, near Hyderabad, 1687. The emperor Aurangzeb cannot break the walls of Golconda, so he finds another way in.
+source: Khafi Khan, Muntakhab-ul-Lubab
+tags: #history #india #golconda #aurangzeb #hyderabad
+thumb: ONE / OPEN / GATE
+thumb scene: walls 3
+long: no
+ground: dry
+hills: 1.2
+wall: 420-1500 470
+
+north: Golconda | blue | skin=#8a5a3c
+south: Aurangzeb's army | teal | skin=#a87c5c
+place: Golconda, 78.40, 17.38
+
+unit: go_m | north | guard | Golconda's defenders | middle row 1 460x60 | defenders, golconda, the fort
+unit: au_m | south | turban | Aurangzeb's army | middle row 2 480x100 | mughals, aurangzeb's army, his army
+unit: au_el | south | elephant | | left row 2 220x60
+hero: Aurangzeb | au_m | Aurangzeb, the Mughal emperor | helmet=turban helmetColor=#f8f8f0 gem=#1fae5a armor=mail armorColor=#e8e8e8 cape=#0f6a5a beard=#d8d8d8 hair=#d8d8d8 skin=#a87c5c legs=trousers legColor=#e8dcc0 sleeves=yes coat=#ffffff mane=#ffffff
+hero: Abul Hasan | go_m | Abul Hasan, the last king of Golconda | helmet=turban helmetColor=#7fb0ff gem=#ffd23f crown=tiara armor=scale armorColor=#2f5fb0 cape=#ffb0c8 beard=#120d0a hair=#120d0a skin=#8a5a3c legs=trousers legColor=#f2e8d0 sleeves=yes | on foot
+set: au_m au_el | go_m | plain
+
+phase walls day: au_m+au_el forward 40
+phase fail storm: au_m forward 60; au_m back 60
+phase gate night: au_m forward 160; go_m falls 40
+phase taken dawn: go_m flees
+
+# Opening
+[battle walls]
+The fort of Golconda has thick walls. The king inside will not give up.
+
+## Short: gate | One man opened the gate | Eight Months of Siege, Then One Man Opened the Gate
+[scene siege.above, speech.leader aurangzeb 1]
+How do you get into a fort you cannot break? It is 1687. The emperor Aurangzeb has surrounded Golconda, near Hyderabad.
+[scene siege.wall, siege.build 1]
+{MONTH AFTER MONTH} His men attack the walls, and fail. They dig tunnels under them, and fail again.
+[scene camp.fires storm, bread.hungry storm 1]
+{RAIN AND HUNGER} Then the rains come. Food runs out in his own camp. Eight months go by.
+[scene speech.spy night, march.low night 1]
+{ONE MAN INSIDE} So Aurangzeb tries money instead. An officer inside the fort is paid to open a gate.
+[battle gate]
+{THE GATE OPENS} One night the gate swings open, and the Mughal army walks straight in.
+[scene speech.leader abul_hasan dawn, march.yoke them dawn 1]
+{THE LAST KING} The last king of Golconda is taken away, and never comes back. So how do you get into a fort you cannot break? You find someone with a key.

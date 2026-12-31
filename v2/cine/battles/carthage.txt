@@ -1,0 +1,47 @@
+// Facts (Appian, Punic Wars 113-135, drawing on Polybius, who was there; not re-checked against the text on 25 Dec 2026): 149-146 BC. Rome demanded that Carthage hand over its weapons, which it did, and then that the people leave the city
+// and live ten miles from the sea. Carthage refused, made new weapons day and night (Appian says the women cut their hair for catapult ropes), and held out for three years. Scipio Aemilianus took the city street by street in 146 BC.
+title: Carthage Gave Rome All Its Weapons. Then Rome Asked for More.
+opening: The demand
+about: Carthage, 149 BC. Rome tells Carthage to hand over all its weapons. Carthage does. Then Rome makes one more demand.
+source: Appian, Punic Wars 113-135 (after Polybius)
+tags: #history #carthage #rome #ancientrome #tunisia
+thumb: NEVER
+thumb scene: walls 3
+long: no
+ground: dry
+hills: 1.0
+wall: 420-1500 420
+
+north: Carthage | purple | skin=#94705a
+south: Rome | red
+place: Carthage, 10.32, 36.85
+
+unit: ca_m | north | spearman | Carthage | middle row 1 460x60 | carthage, the people of carthage, defenders
+unit: ro_m | south | legionary | Rome | middle row 2 500x100 | rome, romans, roman army, legions
+hero: Scipio Aemilianus | ro_m | Scipio Aemilianus, the Roman general | helmet=monte helmetColor=#ffd84a crest=lion armor=plate armorColor=#ff8a8a cape=#1a3a1a beard=no hair=#5a3a20 coat=#efe6d2 mane=#ffffff
+hero: Hasdrubal Boetharch | ca_m | Hasdrubal, the last general of Carthage | helmet=thracian helmetColor=#c8a0ff crest=wings armor=scale armorColor=#5a1a8a cape=#ffd0a0 beard=#120d0a hair=#120d0a skin=#94705a legs=trousers legColor=#e8dcc0 sleeves=yes | on foot
+set: ro_m | ca_m | plain
+
+phase walls day: ro_m forward 40
+phase years haze: ro_m forward 100; ro_m back 100
+phase fall dusk: ro_m meets ca_m; ca_m flees
+
+# Opening
+[battle walls]
+Rome has already beaten Carthage twice. Now it wants Carthage gone.
+
+## Short: never | Then Rome asked for more | Carthage Gave Rome All Its Weapons. Then Rome Asked for More.
+[scene speech.leader scipio_aemilianus, speech.spy them, speech.leader them 3]
+What would you do if you gave up all your weapons, and the enemy still wanted more? It is 149 BC. Rome tells Carthage: hand over all your weapons, and we will leave you in peace.
+[scene march.yoke them, camp.fires them 1]
+{THEY OBEY} Carthage obeys. Thousands of swords, spears and catapults are handed over.
+[scene city.envoy, speech.men hasdrubal_boetharch them 1]
+{ONE MORE DEMAND} Then Rome says: now leave your city, and live ten miles from the sea. The people of Carthage say no.
+[scene siege.build them, siege.wall 1]
+{DAY AND NIGHT} They make new weapons, day and night. An old book says the women cut off their hair, to make ropes for the catapults.
+[battle years]
+{THREE YEARS} Without its old weapons, Carthage holds Rome back for three whole years.
+[battle fall]
+{THE END} In 146 BC, Rome breaks in, and fights street by street until the city falls.
+[scene speech.leader hasdrubal_boetharch them dusk, speech.men hasdrubal_boetharch them dusk 1]
+So what would you do? Carthage chose to fight, and the world still remembers it.

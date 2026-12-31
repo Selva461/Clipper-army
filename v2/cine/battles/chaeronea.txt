@@ -1,0 +1,48 @@
+// Facts (Diodorus 16.85-86; Polyaenus, Stratagems 4.2.2, for the pretended retreat; Plutarch, Pelopidas 18 and Alexander 9; not re-checked against the text on 25 Dec 2026): 338 BC, Chaeronea. Philip II of Macedon against Athens and Thebes.
+// Polyaenus says Philip's wing stepped back on purpose; the eager Athenians followed and the allied line stretched and opened. Eighteen-year-old Alexander led the charge on the other wing against the Theban Sacred Band, which fought to the last man.
+title: Alexander Was 18 When He Broke the Sacred Band
+opening: The allied line
+about: Chaeronea, Greece, 338 BC. Athens and Thebes stand together against Philip of Macedon. His son Alexander is eighteen.
+source: Diodorus 16.85-86; Polyaenus 4.2.2; Plutarch, Pelopidas 18
+tags: #history #alexanderthegreat #macedon #ancientgreece #athens
+thumb: AGE / 18
+thumb scene: lines 3
+long: no
+ground: green
+hills: 1.0
+stream: 120-200
+
+north: Athens and Thebes | teal
+south: Philip's army | purple
+place: Chaeronea, 22.85, 38.49
+
+unit: at_m | north | hoplite | The Athenians | left row 1 360x80 | athenians, athens
+unit: th_m | north | hoplite | The Sacred Band | right row 1 200x80 | sacred band, thebans, thebes
+unit: ph_m | south | pikeman | Philip's phalanx | left row 2 380x100 | philip's phalanx, his phalanx, macedonians
+unit: al_r | south | rider | Alexander's riders | right row 2 240x60 | alexander's riders, companions, riders
+hero: Philip | ph_m | Philip II, king of Macedon | helmet=thracian helmetColor=#e8d8b0 crest=lion eyepatch=yes armor=plate armorColor=#9a2ad8 cape=#ffe8ff beard=#3a2a1a hair=#3a2a1a coat=#efe6d2 mane=#ffffff
+hero: Alexander | al_r | Alexander, Philip's son, eighteen years old | same
+set: ph_m al_r | at_m th_m | plain
+
+phase lines day: at_m+th_m forward 20
+phase back haze: ph_m back 200; at_m forward 260
+phase gap haze: al_r meets th_m
+phase won dusk: th_m falls 10; ph_m forward 200; at_m flees
+
+# Opening
+[battle lines]
+Athens and Thebes have joined together against Philip of Macedon. It is the battle for all of Greece.
+
+## Short: band | Alexander at eighteen | Alexander Was 18 When He Broke the Sacred Band
+[scene pikes.front, speech.leader philip 1]
+What were you doing at eighteen? It is 338 BC, at Chaeronea. King Philip of Macedon faces the armies of Athens and Thebes.
+[battle back]
+{STEP BACK} Philip's phalanx steps back, on purpose. The Athenians think they are winning, and rush after it.
+[scene speech.leader alexander, flank.above 1]
+{A GAP} Their line stretches, and a gap opens. On the other side waits Philip's son, Alexander, eighteen years old.
+[battle gap]
+{THE SACRED BAND} Alexander charges with his riders, straight at the Sacred Band of Thebes. They have never been beaten.
+[scene clash.close, clash.above 1]
+{TO THE LAST MAN} They do not run. They fight, and fall, almost to the last man.
+[battle won]
+{GREECE IS HIS} Philip turns round, and the Athenians break. So what were you doing at eighteen? Alexander was winning Greece for his father.

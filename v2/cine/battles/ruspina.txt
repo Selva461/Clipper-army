@@ -1,0 +1,47 @@
+// Facts (the Bellum Africum 11-18, written by one of Caesar's officers; not re-checked against the text on 25 Dec 2026): January 46 BC, near Ruspina, in today's Tunisia. Caesar, out foraging with about 30 cohorts and few riders,
+// was surrounded by Labienus' Numidian riders and light troops. He stretched his line as long as he could, then ordered every second cohort to turn round, so his men fought back to back, and broke out to his camp.
+title: Surrounded, Caesar Told Every Second Soldier to Turn Round
+opening: The open plain
+about: Near Ruspina, in today's Tunisia, 46 BC. Caesar has just landed in Africa with too few men. His old general Labienus surrounds him.
+source: Bellum Africum 11-18
+tags: #history #rome #juliuscaesar #ancientrome #tunisia
+thumb: BACK / TO / BACK
+thumb scene: plain 3
+long: no
+ground: dry
+hills: .8
+
+north: Labienus' riders | blue | skin=#6f4c3a
+south: Caesar's men | red
+place: Ruspina, 10.84, 35.77
+
+unit: la_m | north | light_rider | Numidian riders | middle row 1 520x70 | numidian riders, labienus' riders, riders, the enemy
+unit: la_l | north | light | | far-left row 1 200x60
+unit: la_r | north | light | | far-right row 1 200x60
+unit: ca_m | south | legionary | Caesar's men | middle row 2 420x80 | caesar's men, his men, his line, cohorts
+hero: Caesar | ca_m | Julius Caesar | crown=laurel armorColor=#f4d27a cape=#ff2e3a coat=#f2efe8 mane=#ffffff
+hero: Labienus | la_m | Labienus, once Caesar's best general, now his enemy | helmet=monte helmetColor=#2c3036 crest=side plume=#ffd05a armor=scale armorColor=#4a525c cape=#ff8c42 beard=#3a2114 coat=#9a5a2a
+set: ca_m | la_m la_l la_r | plain
+
+phase plain day: la_m+la_l+la_r forward 40
+phase ring haze: la_l left-of ca_m; la_r right-of ca_m; la_m behind ca_m
+phase turn haze: ca_m becomes 300x140
+phase out dusk: ca_m back 300; la_m back 100
+
+# Opening
+[battle plain]
+Caesar has landed in Africa with too few men and almost no riders. Out on the plain, the enemy finds him.
+
+## Short: backtoback | Every second man, turn round | Surrounded, Caesar Told Every Second Soldier to Turn Round
+[scene march.low, speech.leader caesar 1]
+What do you do when enemies attack from every side at once? It is 46 BC, in North Africa. Caesar is out on an open plain, with few riders.
+[scene charge.low them, speech.leader labienus them 1]
+{SURROUNDED} Thousands of Numidian riders appear. They are led by Labienus, once Caesar's best general.
+[battle ring]
+{EVERY SIDE} They ride all the way round Caesar's army, throwing javelins from every side.
+[scene speech.leader caesar, pikes.front 1]
+{TURN ROUND} Then Caesar gives a strange order. Every second unit, turn round. Now his men stand back to back, facing out both ways.
+[battle turn]
+{BACK TO BACK} They push out in both directions at once, and break the ring.
+[battle out]
+{BACK TO CAMP} Caesar gets his army back to camp, safe. So what do you do when attacked from every side? Turn every second man round.

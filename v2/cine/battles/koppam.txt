@@ -1,0 +1,47 @@
+// Facts (Chola inscriptions, the meykirti of Rajendra II; not re-checked against the text on 25 Dec 2026): 1054, Koppam, on the Tungabhadra. The Chola king Rajadhiraja I, fighting the Western Chalukyas from an elephant,
+// was killed. His younger brother Rajendra took command on the field, rallied the army and won, and was crowned king there, on the battlefield.
+title: He Was Crowned King in the Middle of a Battle
+opening: The king falls
+about: Koppam, 1054. The Chola king is killed in battle. His brother has only minutes to decide what to do.
+source: Chola inscriptions (meykirti of Rajendra II)
+tags: #history #india #chola #tamil #indianhistory
+thumb: CROWNED / ON THE / FIELD
+thumb scene: lines 3
+long: no
+ground: green
+hills: .9
+
+north: The Chalukyas | green | skin=#8a5a3c
+south: The Cholas | red | skin=#7a4e34
+place: Koppam, 75.9, 15.4
+
+unit: ch_m | north | spearman | The Chalukyas | middle row 1 460x80 | chalukyas, the enemy
+unit: ch_r | north | light_rider | | right row 1 240x60
+unit: co_el | south | elephant | Chola elephants | middle row 1 400x60 | elephants, the king's elephant
+unit: co_m | south | spearman | The Cholas | middle row 2 460x80 | cholas, chola army, the army
+hero: Rajadhiraja | co_el | Rajadhiraja, king of the Cholas | mount=elephant helmet=none crown=tiara gem=#ff3b2f armor=scale armorColor=#e8b020 cape=#a8102a hair=#120d0a beard=#120d0a skin=#7a4e34 legs=trousers legColor=#f2e8d0
+hero: Rajendra | co_m | Rajendra, his younger brother | helmet=none crown=band gem=#3fa7ff armor=plate armorColor=#f0c040 cape=#ff7ab0 beard=#120d0a hair=#120d0a skin=#7a4e34 legs=trousers legColor=#f2e8d0 sleeves=yes coat=#efe6d2 mane=#ffffff
+set: co_el co_m | ch_m ch_r | plain
+
+phase lines day: ch_m+ch_r back 20
+phase fight day: co_el meets ch_m
+phase fall haze: rajadhiraja falls; co_m back 40
+phase rally haze: co_m forward 120; ch_m falls 40; ch_m+ch_r flees
+
+# Opening
+[battle lines]
+The Cholas and the Chalukyas have fought for years. At Koppam they meet again.
+
+## Short: crowned | Crowned on the battlefield | He Was Crowned King in the Middle of a Battle
+[scene charge.lines, speech.leader rajadhiraja 1]
+What do you do when your king dies in the middle of a battle? It is 1054, at Koppam. Rajadhiraja, king of the Cholas, leads from his war elephant.
+[battle fight]
+{THE KING LEADS} His elephant pushes deep into the Chalukya army.
+[battle fall]
+{THE KING FALLS} Then he is hit, and he falls. His army sees it, and starts to step back.
+[scene speech.leader rajendra, speech.men rajendra 1]
+{HIS BROTHER} But his younger brother, Rajendra, rides to the front. He takes command, and calls the army back.
+[scene charge.low, flight.faces them 1]
+{THEY TURN ROUND} The Cholas turn round, and charge again. This time the Chalukyas break.
+[scene speech.men rajendra dusk, speech.leader rajendra dusk 2]
+{A KING ON THE FIELD} Rajendra is crowned king right there, on the battlefield. So what do you do when your king falls? You become the king, and you finish the fight.

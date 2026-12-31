@@ -1,0 +1,47 @@
+// Facts (Xenophon, Anabasis 1.8-10; Plutarch, Artaxerxes 8-11; not re-checked against the text on 25 Dec 2026): 401 BC, Cunaxa near Babylon. Cyrus the Younger rebelled against his brother, King Artaxerxes II, with about 10,000 Greek soldiers.
+// The Greeks beat everything in front of them. Cyrus saw his brother in the middle of the Persian army, charged him with a few hundred riders, shouting "I see the man", wounded him, and was killed by a javelin. The rebellion was over, though the Greeks had won their part.
+title: He Was Winning, Then He Saw His Brother
+opening: Two brothers
+about: Cunaxa, near Babylon, 401 BC. Cyrus wants his brother's throne. His Greek soldiers are winning. Then Cyrus sees the king.
+source: Xenophon, Anabasis 1.8-10; Plutarch, Artaxerxes
+tags: #history #persia #xenophon #ancientgreece #anabasis
+thumb: I SEE / THE MAN
+thumb scene: lines 3
+long: no
+ground: dry
+hills: .7
+
+north: The king's army | purple | skin=#c09a78
+south: Cyrus' army | orange
+place: Cunaxa, 44.2, 33.2
+
+unit: ar_m | north | turban | The king's army | middle row 1 520x100 | the king's army, persians, the persian army
+unit: ar_g | north | cataphract | The king's guard | middle row 2 200x50 | king's guard, guard
+unit: gr_m | south | hoplite | The Greeks | right row 1 300x80 | greeks, ten thousand greeks, greek soldiers
+unit: cy_r | south | rider | Cyrus' riders | middle row 1 200x50 | cyrus' riders, riders, six hundred riders
+hero: Cyrus the Younger | cy_r | Cyrus the Younger, who wants the throne | helmet=none crown=band gem=#ff7a1a armor=scale armorColor=#e8a82a cape=#c81aff beard=#2a1e16 hair=#2a1e16 skin=#c09a78 legs=trousers legColor=#e8dcc0 sleeves=yes coat=#efe6d2 mane=#ffffff
+hero: Artaxerxes | ar_g | Artaxerxes II, king of Persia, his brother | helmet=none crown=tiara gem=#ffd23f armor=scale armorColor=#7a1aa0 cape=#ffffa0 beard=#2a1e16 hair=#2a1e16 skin=#c09a78 legs=trousers legColor=#e8dcc0 sleeves=yes coat=#1a1410 mane=#0c0a08
+set: gr_m cy_r | ar_m ar_g | plain
+
+phase lines day: ar_m+ar_g forward 20
+phase greeks day: gr_m forward 260; ar_m back 60
+phase charge haze: cy_r meets ar_g
+phase falls haze: cyrus_the_younger falls
+
+# Opening
+[battle lines]
+Cyrus has marched all the way to Babylon to take his brother's throne. Now the two armies meet.
+
+## Short: brother | He saw his brother | He Was Winning, Then He Saw His Brother
+[scene march.low, speech.leader cyrus_the_younger 1]
+What is the most dangerous thing to do while you are winning? It is 401 BC, near Babylon. Cyrus wants his brother's throne, and he has brought ten thousand Greek soldiers.
+[battle greeks]
+{THE GREEKS WIN} The Greeks charge, and everything in front of them runs away.
+[scene speech.leader artaxerxes them, speech.leader cyrus_the_younger 1]
+{I SEE THE MAN} Then Cyrus sees his brother, the king, in the middle of the enemy army. He shouts: I see the man!
+[battle charge]
+{STRAIGHT AT THE KING} With a few hundred riders, he charges straight at him, and wounds him.
+[battle falls]
+{A JAVELIN} But a javelin hits Cyrus under the eye, and he falls.
+[scene speech.men artaxerxes them, flight.above 1]
+{IT'S OVER} The Greeks won their part of the battle, but Cyrus is dead. So what is the most dangerous thing to do while you are winning? Get impatient.

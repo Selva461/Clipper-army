@@ -1,0 +1,47 @@
+// Facts (the Bellum Alexandrinum 72-77; Suetonius, Julius 35-37; Plutarch, Caesar 50; not re-checked against the text on 25 Dec 2026): 47 BC, Zela, in today's Turkey. Pharnaces II of Pontus attacked Caesar's army uphill while it was still building its camp,
+// with scythed chariots in front. The legions recovered and drove them back down. The war took five days; Caesar wrote to a friend in Rome: veni, vidi, vici, "I came, I saw, I conquered". In his triumph a sign carried just those three words.
+title: "I Came, I Saw, I Conquered"
+opening: Uphill
+about: Zela, Turkey, 47 BC. King Pharnaces attacks Caesar's army uphill, with scythed chariots, while it is still building its camp.
+source: Bellum Alexandrinum 72-77; Suetonius, Julius 37; Plutarch, Caesar 50
+tags: #history #rome #juliuscaesar #venividivici #ancientrome
+thumb: CAME / SAW / CONQUERED
+thumb scene: camp 3
+long: no
+ground: dry
+hills: 1.6
+ridge: 300 560 12
+
+north: Caesar's legions | red
+south: Pharnaces' army | purple | skin=#c09a78
+place: Zela, 35.90, 40.30
+
+unit: ca_m | north | legionary | Caesar's legions | middle row 1 420x80 | caesar's legions, legions, romans
+unit: ph_c | south | chariot | Scythed chariots | middle row 1 300x50 | scythed chariots, chariots
+unit: ph_m | south | turban | Pharnaces' army | middle row 2 460x90 | pharnaces' army, his army, pontus
+hero: Pharnaces | ph_m | Pharnaces II, king of Pontus | helmet=none crown=tiara gem=#1fae5a armor=scale armorColor=#6a1a9a cape=#ff8ad8 beard=#2a1e16 hair=#2a1e16 skin=#c09a78 legs=trousers legColor=#e8dcc0 sleeves=yes coat=#1a1410 mane=#0c0a08
+hero: Caesar | ca_m | Julius Caesar | crown=laurel armorColor=#f4d27a cape=#ff2e3a coat=#f2efe8 mane=#ffffff
+set: ph_c ph_m | ca_m | hill
+
+phase camp day: ca_m back 20
+phase uphill haze: ph_c forward 260; ph_m forward 200
+phase down haze: ca_m forward 200; ph_c flees; ph_m falls 40
+phase won dusk: ph_m flees
+
+# Opening
+[battle camp]
+Caesar's army is on a hill, building its camp. Down below, King Pharnaces decides not to wait.
+
+## Short: veni | I came, I saw, I conquered | "I Came, I Saw, I Conquered"
+[scene hill.wait them, speech.leader pharnaces, speech.men pharnaces 3]
+How fast can you win a war? It is 47 BC, at Zela, in today's Turkey. Caesar's army is on a hill, building its camp. King Pharnaces sees his chance.
+[battle uphill]
+{UPHILL} He sends his whole army up the hill, with scythed chariots in front. Caesar's men are still digging.
+[scene charge.side, hill.down them 1]
+{THEY RECOVER} The legions drop their shovels, and grab their weapons. Then they meet the charge.
+[battle down]
+{DOWN THE HILL} The chariots are beaten, and the legions push the whole army back down the hill.
+[scene speech.leader caesar them, speech.men caesar them 1]
+{THREE WORDS} The war is over in five days. Caesar writes a letter to Rome with just three words: I came, I saw, I conquered.
+[battle won]
+{VENI, VIDI, VICI} So how fast can you win a war? Fast enough that three words are enough to tell it.

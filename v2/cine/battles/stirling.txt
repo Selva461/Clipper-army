@@ -1,0 +1,48 @@
+// Facts (Walter of Guisborough's chronicle, a hostile English source; the Lanercost Chronicle; not re-checked against the text on 25 Dec 2026): 11 September 1297, Stirling Bridge. The English army under the Earl of Surrey and Hugh de Cressingham
+// began crossing a narrow bridge over the Forth, two riders abreast. William Wallace and Andrew Moray waited until about half had crossed, then attacked and took the end of the bridge. The English across were cut off and beaten; Cressingham was killed.
+title: They Waited Until Half the Army Was Across
+opening: The narrow bridge
+about: Stirling Bridge, Scotland, 1297. The English army must cross a bridge so narrow that only two riders fit side by side.
+source: Walter of Guisborough, chronicle; Lanercost Chronicle
+tags: #history #scotland #williamwallace #medievalhistory #braveheart
+thumb: WAIT / FOR / HALF
+thumb scene: bridge 3
+long: no
+ground: green
+hills: 1.3
+ridge: 300 520 9
+stream: 560-700
+
+north: Wallace's Scots | blue
+south: The English | red
+place: Stirling Bridge, -3.93, 56.12
+
+unit: sc_m | north | spearman | Wallace's Scots | middle row 1 460x90 | scots, wallace's army, the scots
+unit: en_a | south | horse_knight | The English, across | middle row 1 300x60 | english, the first half, knights
+unit: en_b | south | footman | The rest of the English | middle row 3 420x80 | the rest, the other half
+hero: Wallace | sc_m | William Wallace, a Scottish leader | helmet=none crown=band gem=#3fa7ff armor=mail armorColor=#2a4a8a cape=#2affff beard=#8a4a1a hair=#8a4a1a legs=trousers legColor=#4d5a78 sleeves=yes | on foot
+hero: Cressingham | en_a | Hugh de Cressingham, the English treasurer | helmet=visor helmetColor=#ffd23f crest=lion armor=mail armorColor=#c86a2a cape=#2a1a6a beard=no hair=#3a2a1a legs=trousers legColor=#c9ced4 sleeves=yes coat=#7a5232 mane=#2a1a10
+set: en_a en_b | sc_m | river
+
+phase bridge day: en_a forward 40
+phase half day: en_a forward 140
+phase attack haze: sc_m forward 200; sc_m meets en_a; en_a falls 40
+phase cut dusk: cressingham falls; en_a flees; en_b back 100
+
+# Opening
+[battle bridge]
+The English army must cross the river Forth. The only bridge is narrow and long.
+
+## Short: half | Wait until half are across | They Waited Until Half the Army Was Across
+[scene march.side, speech.leader cressingham 1]
+When is the perfect moment to attack? It is 1297, at Stirling in Scotland. A big English army must cross a bridge so narrow, only two riders fit side by side.
+[scene hill.wait them, speech.leader wallace them 1]
+{THEY WAIT} On the hill above, William Wallace and his Scots watch. And they wait.
+[battle half]
+{HALF ACROSS} Slowly, the English cross. Riders, then foot soldiers. The Scots still wait.
+[battle attack]
+{NOW!} When about half are over, the Scots charge down, and take the end of the bridge.
+[scene river.trapped, clash.above 1]
+{CUT IN TWO} Now the English army is cut in two. Half are trapped, with the river at their backs. The other half can only watch.
+[battle cut]
+{SCOTLAND WINS} The English across the river are beaten. So when is the perfect moment to attack? When half your enemy is on the wrong side of a bridge.

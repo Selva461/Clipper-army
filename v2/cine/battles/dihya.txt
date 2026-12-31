@@ -1,0 +1,49 @@
+// Facts (Ibn Khaldun, Kitab al-Ibar; Ibn Abd al-Hakam; the details are told by Arab historians long after; not re-checked against the text on 25 Dec 2026): about 698-703, the Aures mountains, in today's Algeria. Dihya, called al-Kahina,
+// a Berber queen, beat the Umayyad general Hassan ibn al-Numan and drove him back. Ibn Khaldun says she then had towns and orchards burned so that invaders would find nothing worth taking, which turned many of her own people against her.
+// Hassan came back years later and she was killed.
+title: The Queen Who Burned Her Own Land
+opening: The queen of the mountains
+about: The Aures mountains, North Africa, about 698. The Berber queen Dihya beats an Umayyad army. Then she makes a terrible choice.
+source: Ibn Khaldun, Kitab al-Ibar; Ibn Abd al-Hakam
+tags: #history #africa #berber #algeria #africanhistory
+thumb: BURN / IT / ALL
+thumb scene: hills 3
+long: no
+ground: dry
+hills: 1.6
+ridge: 300 560 11
+fire: 360-1560 780 in burn
+
+north: Hassan's army | green | skin=#b8906c
+south: Dihya's army | orange | skin=#a07b62
+place: Aures, 6.5, 35.3
+
+unit: ha_m | north | light_rider | Hassan's army | middle row 1 460x80 | hassan's army, the umayyads, the enemy
+unit: di_m | south | light_rider | Dihya's army | middle row 2 400x80 | dihya's army, berbers, her army
+unit: di_f | south | tribesman | | left row 2 240x60
+hero: Dihya | di_m | Dihya, queen of the Berbers of the Aures | helmet=none crown=ring queen=yes weapon=no armor=linen armorColor=#e86a3a cape=#5a1aff capeTrim=#ffd05a beard=no hair=#1a120a skin=#a07b62 greaves=no coat=#7a5232 mane=#2a1a10
+hero: Hassan | ha_m | Hassan ibn al-Numan, the Umayyad general | helmet=turban helmetColor=#fff8d8 gem=#ff3b2f armor=mail armorColor=#7a7a5a cape=#2a6aaa beard=#17100a hair=#17100a skin=#b8906c legs=trousers legColor=#e8dcc0 sleeves=yes coat=#2a2018 mane=#0c0a08
+set: di_m di_f | ha_m | hill
+
+phase hills day: ha_m forward 60
+phase win haze: di_m meets ha_m; ha_m flees
+phase burn dusk: di_m back 100
+phase return dusk: ha_m forward 260
+
+# Opening
+[battle hills]
+An Umayyad army marches into the mountains of North Africa. A Berber queen is waiting for it.
+
+## Short: burn | She burned her own land | The Queen Who Burned Her Own Land
+[scene march.low them, speech.leader dihya 1]
+Would you burn your own home, to keep an enemy away? About 698, an Umayyad army marches into the mountains of North Africa. The Berber queen, Dihya, is waiting.
+[battle win]
+{SHE WINS} Her riders smash the invaders, and drive them all the way back east.
+[scene speech.leader dihya, speech.men dihya 1]
+{THEY WILL COME BACK} But Dihya thinks they want the rich towns and farms. If there is nothing left, they won't come back.
+[scene wagons.fire, city.wall 1]
+{BURN IT ALL} So, a later history says, she gave a terrible order. Burn the towns, and the orchards.
+[battle burn]
+{HER OWN PEOPLE} Many of her own people are furious. They have lost everything, and some turn against her.
+[battle return]
+{HE COMES BACK} Years later, the enemy army does come back, and Dihya dies fighting. So would you burn your home to keep an enemy away? Dihya did, and lost her people instead.

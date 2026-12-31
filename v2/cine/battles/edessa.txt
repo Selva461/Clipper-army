@@ -1,0 +1,45 @@
+// Facts (Shapur I's own inscription at Naqsh-e Rostam, the Res Gestae Divi Saporis; Zosimus says he was taken while going to talk; Lactantius adds a footstool story, which is likely invented; not re-checked against the text on 25 Dec 2026): 260, near Edessa.
+// The Roman emperor Valerian, with an army weakened by plague, was captured by King Shapur I of Persia. Shapur had the scene carved in rock, the only Roman emperor ever taken prisoner by a foreign enemy.
+title: The Only Roman Emperor Ever Captured by an Enemy
+opening: A sick army
+about: Edessa, near today's Turkey-Syria border, 260. The Roman emperor Valerian marches against the Persian king Shapur, with an army falling ill.
+source: Shapur I, inscription at Naqsh-e Rostam (Res Gestae Divi Saporis)
+tags: #history #rome #persia #sasanian #ancientrome
+thumb: CAPTURED
+thumb scene: sick 3
+long: no
+ground: dry
+hills: .9
+
+north: The Persians | purple | skin=#c09a78
+south: Valerian's army | red
+place: Edessa, 38.79, 37.16
+
+unit: pe_m | north | cataphract | Shapur's army | middle row 1 480x80 | persians, shapur's army, persian riders
+unit: pe_a | north | horse_archer | | right row 1 240x60
+unit: ro_m | south | legionary | Valerian's army | middle row 2 420x90 | romans, valerian's army, his army, the legions
+hero: Valerian | ro_m | Valerian, emperor of Rome | helmet=none crown=laurel gem=#ffd23f armor=plate armorColor=#ffaa2a cape=#5a0a3a beard=#d8d8d8 hair=#d8d8d8 coat=#efe6d2 mane=#ffffff
+hero: Shapur | pe_m | Shapur I, king of kings of Persia | helmet=none crown=tiara gem=#ff3b2f curls=yes armor=scale armorColor=#4a2a9a cape=#ffe8e0 beard=#2a1e16 hair=#2a1e16 skin=#c09a78 legs=trousers legColor=#e8dcc0 sleeves=yes coat=#1a1410 mane=#0c0a08
+set: ro_m | pe_m pe_a | plain
+
+phase sick day: pe_m+pe_a forward 30
+phase ring haze: pe_a right-of ro_m; pe_m meets ro_m
+phase caught dusk: ro_m falls 30
+
+# Opening
+[battle sick]
+Valerian's legions march east, but many of his soldiers are sick.
+
+## Short: captured | The captured emperor | The Only Roman Emperor Ever Captured by an Enemy
+[scene march.low, speech.leader valerian 1]
+What happens when an emperor is captured? It is the year 260. The Roman emperor Valerian marches east, to fight Shapur, king of Persia.
+[scene camp.fires dusk, bread.hungry dusk 1]
+{A SICK ARMY} But his army is sick with plague. Many soldiers are too weak to fight.
+[battle ring]
+{SURROUNDED} Near the city of Edessa, the Persian riders surround what is left of his army.
+[scene speech.pair them, speech.leader valerian 1]
+{CAPTURED} One Roman writer says Valerian went to talk with Shapur. Either way, he is taken prisoner, the only Roman emperor ever captured by an enemy.
+[scene speech.leader shapur them, speech.laugh shapur them 1]
+{CARVED IN ROCK} Shapur had it carved in a huge rock in Iran, the Roman emperor bowing before his horse. You can still see it.
+[battle caught]
+{NEVER CAME HOME} Valerian never came home. So what happens when an emperor is captured? It becomes a picture, for two thousand years.

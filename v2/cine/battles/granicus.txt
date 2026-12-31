@@ -1,0 +1,47 @@
+// Facts (Arrian, Anabasis 1.13-16; Plutarch, Alexander 16; not re-checked against the text on 25 Dec 2026): 334 BC, the Granicus river. Alexander's first battle against the Persians. He led his riders across the river and up the steep bank.
+// The Persian noble Rhoesaces struck Alexander's helmet; Spithridates raised his sword to strike from behind, and Cleitus the Black cut off his arm and saved Alexander. The Persians broke.
+title: Alexander's First Battle Nearly Was His Last
+opening: The river bank
+about: The Granicus river, in today's Turkey, 334 BC. The young Alexander rides into the river against the Persian riders, first of all his men.
+source: Arrian, Anabasis 1.13-16; Plutarch, Alexander 16
+tags: #history #alexanderthegreat #persia #ancientgreece #macedon
+thumb: SAVED / BY / CLEITUS
+thumb scene: bank 3
+long: no
+ground: green
+hills: 1.0
+stream: 520-680
+
+north: The Persian riders | purple | skin=#c09a78
+south: Alexander's army | orange
+place: Granicus, 27.25, 40.25
+
+unit: pe_r | north | cataphract | The Persian riders | middle row 1 500x80 | persians, persian riders, the enemy
+unit: al_r | south | rider | Alexander's riders | middle row 2 260x70 | alexander's riders, companions, riders
+unit: al_m | south | pikeman | | left row 2 300x90
+hero: Alexander | al_r | Alexander, the young king of Macedon | same
+hero: Cleitus | al_r | Cleitus the Black, Alexander's friend | helmet=thracian helmetColor=#1a1a1a crest=side plume=#ff2a2a armor=plate armorColor=#3a3a3a cape=#8a2aff beard=#120d0a hair=#120d0a coat=#0f0c0b mane=#0f0c0b
+set: al_r al_m | pe_r | river
+
+phase bank day: pe_r forward 20
+phase cross haze: al_r forward 200
+phase melee haze: al_r meets pe_r
+phase won dusk: pe_r flees; al_m forward 160
+
+# Opening
+[battle bank]
+Alexander is 22. Across the river, on a steep bank, wait the Persian riders.
+
+## Short: cleitus | Saved by a friend | Alexander's First Battle Nearly Was His Last
+[scene river.above, speech.leader alexander 1]
+How close did Alexander the Great come to dying in his very first battle? It is 334 BC, at the Granicus river. Alexander, only 22, leads his riders into the water.
+[battle cross]
+{UP THE BANK} They push up the steep, muddy bank, straight into the Persian riders.
+[scene clash.close, speech.leader alexander 1]
+{AN AXE ON HIS HELMET} A Persian noble rides at Alexander. He strikes him on the head, and splits his helmet.
+[scene clash.close, speech.leader cleitus 1]
+{FROM BEHIND} Another Persian lifts his sword behind him, to finish him. Then Alexander's friend, Cleitus, cuts him down just in time.
+[battle won]
+{THE PERSIANS RUN} Alexander fights on, and the Persians break. His conquest of Persia has begun.
+[scene speech.pair alexander]
+{ONE SECOND} So how close did Alexander come to dying? One second, and one friend.

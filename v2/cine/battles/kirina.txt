@@ -1,0 +1,48 @@
+// Facts (the Epic of Sundiata, an oral epic kept by the griots of the Mande; Ibn Khaldun names Mari Djata as the founder of Mali; this is a legend, told as a legend; not re-checked on 25 Dec 2026): about 1235, Kirina, in today's Mali.
+// Sundiata Keita, who could not walk as a child, came back from exile to fight Soumaoro Kante, the sorcerer king of Sosso. The epic says Soumaoro's power could only be broken by an arrow tipped with the spur of a white rooster;
+// when it grazed him, he fled, and Sundiata founded the Mali empire.
+title: The Boy Who Couldn't Walk Became the King of Mali
+opening: The sorcerer king
+about: Kirina, West Africa, around 1235. A prince who could not walk as a child comes back to face the most feared king in the land. This is how the griots tell it.
+source: The Epic of Sundiata (Mande griots); Ibn Khaldun
+tags: #history #africa #mali #sundiata #africanhistory
+thumb: ONE / ARROW
+thumb scene: kings 3
+long: no
+ground: dry
+hills: .9
+
+north: Soumaoro's army | purple | skin=#4a3020
+south: Sundiata's army | orange | skin=#4a3020
+place: Kirina, -8.25, 12.42
+
+unit: so_m | north | spearman | Soumaoro's army | middle row 1 460x80 | soumaoro's army, sosso, the enemy
+unit: so_r | north | light_rider | | right row 1 240x60
+unit: su_m | south | light_rider | Sundiata's army | middle row 2 400x80 | sundiata's army, his army, the mande
+unit: su_a | south | archer | | left row 2 220x60
+hero: Sundiata | su_m | Sundiata Keita, the lion king of Mali | helmet=none crown=band gem=#ffd23f armor=no armorColor=#e8a020 cape=#ff8a00 capeTrim=#ffd05a beard=#120d0a hair=#120d0a skin=#4a3020 legs=trousers legColor=#f2e8d0 sleeves=yes coat=#efe6d2 mane=#ffffff
+hero: Soumaoro | so_m | Soumaoro Kante, the sorcerer king of Sosso | helmet=none crown=tiara gem=#3fd06a armor=scale armorColor=#3a1a5a cape=#1affff fur=#2a1a10 beard=#120d0a hair=#120d0a skin=#4a3020 legs=trousers legColor=#3a2a2a sleeves=yes coat=#1a1410 mane=#0c0a08
+set: su_m su_a | so_m so_r | plain
+
+phase kings day: so_m+so_r forward 20
+phase clash haze: su_m meets so_m
+phase arrow haze: su_a forward 160
+phase flee dusk: so_m flees; so_r flees
+
+# Opening
+[battle kings]
+The sorcerer king of Sosso rules the land. Against him rides a prince who once could not even walk.
+
+## Short: arrow | The boy who couldn't walk | The Boy Who Couldn't Walk Became the King of Mali
+[scene speech.leader sundiata, march.low 1]
+Can a boy who couldn't walk become a great king? The griots of West Africa tell of Sundiata. As a child, he could not stand up, and people laughed at him.
+[scene speech.men sundiata]
+{HE STANDS} Then, the story says, he pulled himself up on an iron rod, and walked. He grew up strong, but he was sent away from home.
+[scene speech.leader soumaoro them, charge.low them 1]
+{THE SORCERER KING} Meanwhile, a cruel king, Soumaoro, takes over the land. The story says no iron could hurt him.
+[battle clash]
+{THE BATTLE} Sundiata comes back with an army, and they meet at Kirina, around the year 1235.
+[battle arrow]
+{THE WHITE ROOSTER} Sundiata learns his secret. One arrow, tipped with the spur of a white rooster, is shot, and grazes Soumaoro.
+[battle flee]
+{MALI IS BORN} The epic says his power broke, and he fled. Sundiata founded the empire of Mali. So can a boy who couldn't walk become king? The griots still sing that he did.

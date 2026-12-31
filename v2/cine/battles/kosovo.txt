@@ -1,0 +1,48 @@
+// Facts (Serbian and Ottoman sources disagree about almost everything; the Florentine letter of 1389 and Ottoman chronicles agree that Sultan Murad I was killed, and Serbian tradition names his killer Milos Obilic; not re-checked on 25 Dec 2026):
+// 15 June 1389, the Field of Blackbirds (Kosovo Polje). Prince Lazar of Serbia and his allies against Sultan Murad I. Murad was stabbed, the only Ottoman sultan killed in battle; Lazar was also killed. Murad's son Bayezid took command.
+title: The Battle Where Both Leaders Died
+opening: The Field of Blackbirds
+about: Kosovo Polje, 1389. Prince Lazar of Serbia faces the Ottoman sultan Murad. By evening, neither will be alive.
+source: Florentine letter (1389); Ottoman chronicles; Serbian tradition
+tags: #history #serbia #ottoman #balkans #medievalhistory
+thumb: BOTH / KINGS / FALL
+thumb scene: field 3
+long: no
+ground: green
+hills: .9
+
+north: The Ottomans | green | skin=#c8a080
+south: Lazar's army | red
+place: Kosovo Polje, 21.10, 42.68
+
+unit: ot_m | north | turban | The Ottomans | middle row 1 480x90 | ottomans, the sultan's army, turks
+unit: ot_r | north | horse_archer | | right row 1 240x60
+unit: se_k | south | horse_knight | Lazar's knights | middle row 2 400x70 | lazar's army, serbs, knights
+unit: se_f | south | footman | | left row 2 260x60
+hero: Lazar | se_k | Prince Lazar of Serbia | helmet=none crown=yes gem=#ff3b2f armor=plate armorColor=#d8c8a0 cape=#a80a1a capeTrim=#ffd23f beard=#5a3a20 hair=#5a3a20 legs=trousers legColor=#c9ced4 sleeves=yes coat=#efe6d2 mane=#ffffff
+hero: Murad | ot_m | Murad I, the Ottoman sultan | helmet=turban helmetColor=#fff0c8 gem=#ff3b2f armor=scale armorColor=#3a8a3a cape=#c8ffc8 beard=#d8d8d8 hair=#d8d8d8 skin=#c8a080 legs=trousers legColor=#e8dcc0 sleeves=yes coat=#ffffff mane=#ffffff | on foot
+hero: Milos | se_f | Milos Obilic, a Serbian knight in the old songs | helmet=visor helmetColor=#c81a1a crest=side plume=#ffffff armor=mail armorColor=#7a2a2a cape=#3a9aff beard=#3a2a1a hair=#3a2a1a legs=trousers legColor=#c9ced4 sleeves=yes | on foot
+set: se_k se_f | ot_m ot_r | plain
+
+phase field day: ot_m+ot_r forward 20
+phase charge day: se_k meets ot_m; ot_m back 80
+phase sultan haze: murad falls
+phase prince dusk: ot_r left-of se_k; lazar falls; se_k flees
+
+# Opening
+[battle field]
+Prince Lazar of Serbia faces Sultan Murad. They meet on the Field of Blackbirds.
+
+## Short: both | Both leaders fell | The Battle Where Both Leaders Died
+[scene charge.wait, speech.leader lazar 1]
+Can a battle end with both kings dead? It is 1389, on the Field of Blackbirds, in Kosovo. Prince Lazar of Serbia faces the Ottoman sultan, Murad.
+[battle charge]
+{THE KNIGHTS CHARGE} Lazar's knights charge, and push into the Ottoman lines.
+[scene speech.leader milos, speech.leader murad them 1]
+{ONE KNIGHT} Serbian songs tell of a knight, Milos Obilic. He reaches the sultan's tent, some say pretending to give up.
+[battle sultan]
+{THE SULTAN FALLS} He stabs Sultan Murad, the only Ottoman sultan ever killed in battle.
+[scene clash.falls, flight.faces 1]
+{THE PRINCE FALLS} But the sultan's son takes command, and the battle turns. Prince Lazar is captured, and killed too.
+[battle prince]
+{BOTH GONE} By evening, both leaders are dead. So can a battle end with both kings dead? This one did, and both sides sang about it for centuries.

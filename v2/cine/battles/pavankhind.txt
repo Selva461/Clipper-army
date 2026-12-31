@@ -1,0 +1,50 @@
+// Facts (Shivabharat; Sabhasad Bakhar; numbers differ between sources; not re-checked against the text on 25 Dec 2026): July 1660. Shivaji escaped the siege of Panhala at night in heavy rain.
+// Baji Prabhu Deshpande held the narrow pass of Ghod Khind with a few hundred men against the pursuing army of Siddi Masud, until the agreed signal came from Vishalgad that Shivaji was safe. Baji Prabhu died of his wounds; the pass was renamed Pavan Khind.
+title: He Held a Narrow Pass Until He Heard One Signal
+opening: The pass
+about: Ghod Khind, in the Sahyadri hills, 1660. Shivaji is escaping in the rain. A few hundred men stay behind in a narrow pass to stop the army chasing him.
+source: Shivabharat; Sabhasad Bakhar
+tags: #history #india #shivaji #maratha #bajiprabhu
+thumb: HOLD / THE / PASS
+thumb scene: pass 3
+long: no
+ground: mud
+hills: 1.8
+ridge: 300 560 13
+forest: 40-620 40-1040
+forest: 1300-1880 40-1040
+
+north: Siddi Masud's army | purple | skin=#a87c5c
+south: Baji Prabhu's men | orange | skin=#8a5a3c
+place: Pavan Khind, 73.86, 16.93
+place: Panhala, 74.11, 16.81
+place: Vishalgad, 73.75, 16.89
+
+unit: sm_m | north | turban | Siddi Masud's army | middle row 1 300x200 | the army, siddi masud's army, enemy
+unit: bp_m | south | light | Baji Prabhu's men | middle row 1 200x70 | his men, baji prabhu's men, few hundred men
+hero: Baji Prabhu | bp_m | Baji Prabhu Deshpande, Shivaji's commander | helmet=turban helmetColor=#ffb03a gem=#ff3b2f armor=no armorColor=#c8541a cape=#c8541a capeTrim=#ffd05a beard=#120d0a hair=#120d0a skin=#8a5a3c legs=trousers legColor=#f2e8d0 sleeves=yes | on foot
+hero: Masud | sm_m | Siddi Masud, the general chasing Shivaji | helmet=turban helmetColor=#c8b8f0 gem=#25e0c8 armor=mail armorColor=#4a3a6a cape=#e8c8ff beard=#17100a hair=#17100a skin=#5a3a28 legs=trousers legColor=#3a3a3a sleeves=yes coat=#2a2018 mane=#0c0a08
+set: bp_m | sm_m | valley
+
+phase pass storm: sm_m back 40
+phase hold storm: sm_m meets bp_m
+phase signal storm: sm_m back 30; bp_m falls 40
+phase falls storm: baji_prabhu falls
+
+# Opening
+[battle pass]
+Shivaji is escaping in the rain, and an army is right behind him. Somebody has to stop it.
+
+## Short: signal | Hold the pass until the signal | He Held a Narrow Pass Until He Heard One Signal
+[scene flight.panic storm, march.side storm 1, speech.leader baji_prabhu storm 2]
+How long can a few hundred men stop a whole army? It is 1660. Shivaji has escaped a siege at night, in heavy rain, and an army is chasing him. His commander, Baji Prabhu, makes a promise.
+[battle pass]
+{THE NARROW PASS} He will stay in this narrow pass, with a few hundred men, until Shivaji reaches the fort of Vishalgad. When he is safe, the fort will give a signal.
+[scene clash.close storm, clash.above storm 1]
+{THEY HOLD} Siddi Masud's army attacks, again and again. The pass is so narrow, only a few can fight at once.
+[battle hold]
+{HOUR AFTER HOUR} Baji Prabhu is wounded, but he keeps fighting, and keeps listening.
+[scene signal.horns storm]
+{THE SIGNAL} Then, far away, the signal sounds. Shivaji is safe.
+[battle falls]
+{NOW HE FALLS} Only then does Baji Prabhu fall. The pass is called Pavan Khind now, the holy pass. So how long can a few hundred men stop an army? Exactly as long as they have to.

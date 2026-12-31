@@ -1,0 +1,48 @@
+// Facts (the Bellum Africum, written by one of Caesar's officers, 80-86; Plutarch, Caesar 53; not re-checked against the text on 25 Dec 2026): 46 BC, Thapsus, in today's Tunisia. Caesar against the Pompeian army of Metellus Scipio and King Juba,
+// with about 60 elephants. Caesar's archers and slingers shot at the elephants on the right; maddened, they turned and trampled their own men. The book tells of a veteran of the Fifth legion who fought an elephant that had seized a camp follower,
+// and saved him; the Fifth legion later carried an elephant on its badge.
+title: One Soldier Fought an Elephant With a Sword
+opening: The elephants
+about: Thapsus, in today's Tunisia, 46 BC. Caesar's enemies bring war elephants. Caesar's soldiers have trained for this.
+source: Bellum Africum 80-86; Plutarch, Caesar 53
+tags: #history #rome #juliuscaesar #ancientrome #tunisia
+thumb: MAN / VS / ELEPHANT
+thumb scene: lines 3
+long: no
+ground: dry
+hills: .7
+
+north: Scipio and Juba | blue
+south: Caesar's army | red
+place: Thapsus, 11.05, 35.62
+
+unit: ju_el | north | elephant | War elephants | right row 1 300x60 | elephants, war elephants
+unit: sc_m | north | legionary | Scipio's legions | middle row 1 420x90 | scipio's army, the enemy
+unit: ca_a | south | light | Archers and slingers | left row 1 260x60 | archers, slingers
+unit: ca_m | south | legionary | Caesar's army | middle row 2 420x90 | caesar's army, his legions, the fifth legion
+hero: Caesar | ca_m | Julius Caesar | crown=laurel armorColor=#f4d27a cape=#ff2e3a coat=#f2efe8 mane=#ffffff
+hero: Metellus Scipio | sc_m | Metellus Scipio, leader of the enemy army | helmet=monte helmetColor=#3a5ad8 crest=lion armor=plate armorColor=#7a9ae8 cape=#e8ff6a beard=no hair=#c8c0b0 coat=#3a2a20 mane=#1a1410
+set: ca_a ca_m | ju_el sc_m | plain
+
+phase lines day: ju_el+sc_m forward 20
+phase arrows haze: ca_a forward 160; ju_el forward 100
+phase turn haze: ju_el back 300; sc_m falls 40
+phase won dusk: ca_m meets sc_m; sc_m flees
+
+# Opening
+[battle lines]
+Caesar's enemies in Africa have war elephants. Caesar's men have been practising against elephants for weeks.
+
+## Short: veteran | Man against elephant | One Soldier Fought an Elephant With a Sword
+[scene charge.elephants them, speech.leader caesar 1]
+Could you fight an elephant with a sword? It is 46 BC, at Thapsus, in North Africa. Caesar's enemies bring sixty war elephants.
+[battle arrows]
+{ARROWS AND STONES} Caesar sends his archers and slingers at them. They shoot and throw, at the elephants' eyes and ears.
+[battle turn]
+{THE ELEPHANTS TURN} The wounded elephants panic, turn round, and crash into their own army.
+[scene charge.low them, clash.close 1]
+{ONE SOLDIER} The book tells of one elephant that grabbed a man with its trunk. An old soldier of the Fifth legion runs at it, with only his sword.
+[scene clash.close, flight.panic them 1]
+{HE WINS} He strikes again and again, at its trunk. The elephant drops the man, and runs away.
+[battle won]
+{THE ELEPHANT BADGE} Caesar wins. And the Fifth legion carried an elephant on its badge. So could you fight an elephant with a sword? One man did.

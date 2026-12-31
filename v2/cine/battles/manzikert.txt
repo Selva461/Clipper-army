@@ -1,0 +1,46 @@
+// Facts (Michael Attaleiates, who was there; Michael Psellos; later Muslim historians such as Ibn al-Athir for the meeting; not re-checked against the text on 25 Dec 2026): August 1071, Manzikert in eastern Anatolia.
+// Emperor Romanos IV Diogenes chased the Seljuk horse archers of Sultan Alp Arslan, who fell back all day. When Romanos turned back to camp at evening, his rearguard under Andronikos Doukas, who disliked him, left the field;
+// the army broke and Romanos was captured. Alp Arslan treated him with respect and let him go after a treaty.
+title: The Emperor Was Captured, and the Sultan Let Him Go
+opening: The chase
+about: Manzikert, eastern Turkey, 1071. The Roman emperor Romanos chases the Seljuk sultan's riders all day, and never catches them.
+source: Michael Attaleiates, History; Ibn al-Athir
+tags: #history #byzantine #seljuk #turkey #medievalhistory
+thumb: CAPTURED
+thumb scene: chase 3
+long: no
+ground: dry
+hills: 1.0
+
+north: The Seljuks | green | skin=#c8a080
+south: The Roman army | purple
+place: Manzikert, 42.54, 39.14
+
+unit: se_m | north | horse_archer | The Seljuk riders | middle row 1 500x70 | seljuks, seljuk riders, horse archers, riders
+unit: ro_m | south | cataphract | The emperor's army | middle row 2 420x80 | the emperor's army, romans, his army
+unit: ro_b | south | footman | The rearguard | middle row 3 360x60 | rearguard, doukas' men
+hero: Romanos | ro_m | Romanos IV, emperor of the Romans in Constantinople | helmet=none crown=yes gem=#ff3b2f armor=plate armorColor=#9a3ad8 cape=#ffc8e8 capeTrim=#ffffff beard=#2a1e16 hair=#2a1e16 coat=#efe6d2 mane=#ffffff
+hero: Alp Arslan | se_m | Alp Arslan, sultan of the Seljuks | helmet=conic helmetColor=#ffffff crest=lion armor=scale armorColor=#2a6a3a cape=#ff6a1a fur=#e8e2d6 beard=#2a1e16 hair=#2a1e16 skin=#c8a080 legs=trousers legColor=#3a2c22 sleeves=yes coat=#0f0c0b mane=#0f0c0b
+set: ro_m ro_b | se_m | plain
+
+phase chase day: ro_m forward 260; se_m back 260
+phase turn dusk: ro_m back 120; ro_b back 300
+phase caught dusk: se_m left-of ro_m; se_m behind ro_m; ro_m falls 40
+
+# Opening
+[battle chase]
+The emperor Romanos has marched east with a huge army. He wants to finish the Seljuks.
+
+## Short: mercy | The sultan let him go | The Emperor Was Captured, and the Sultan Let Him Go
+[scene charge.low, speech.leader romanos 1]
+What would you do with an emperor you just captured? It is 1071, at Manzikert. The emperor Romanos marches east to fight the Seljuk sultan, Alp Arslan.
+[battle chase]
+{CHASE ALL DAY} All day he chases the Seljuk riders. They shoot, ride back, and never let him catch them.
+[battle turn]
+{TURN BACK} At evening, he turns round, to go back to camp. But his rearguard is led by a rival, and it simply marches away.
+[battle caught]
+{CAUGHT} The Seljuks close in, and the emperor is captured, dragged before the sultan.
+[scene speech.leader alp_arslan them, speech.pair them, speech.leader them 3]
+{WHAT WOULD YOU DO?} The story says Alp Arslan asked him: what would you do with me? Romanos said: kill you, or parade you in chains.
+[scene speech.laugh alp_arslan them, march.home, march.side 3, march.side 5]
+{HE LETS HIM GO} The sultan answered: I will do something worse. I forgive you. And he let him go home. So what do you do with a captured emperor? Alp Arslan chose mercy.

@@ -1,0 +1,49 @@
+// Facts (Polybius 11.20-24; Livy 28.12-16; not re-checked against the text on 25 Dec 2026): 206 BC, Ilipa in Spain. For days Scipio drew up his army the same way as Hasdrubal Gisco, with his best Romans in the centre, facing Carthage's best.
+// Then one morning he came out early, before the enemy had eaten, with the Spanish allies in the centre and the Romans on the wings. The Roman wings beat the weaker Carthaginian wings, while the enemy's best men in the centre stood with nothing to do.
+title: Same Army, Same Place, Every Day. Then He Changed One Thing.
+opening: The same every day
+about: Ilipa, Spain, 206 BC. For days, Scipio and Hasdrubal line up their armies the same way, and nothing happens.
+source: Polybius 11.20-24; Livy 28.12-16
+tags: #history #rome #carthage #scipio #spain
+thumb: SWITCH
+thumb scene: days 3
+long: no
+ground: green
+hills: 1.0
+
+north: Carthage | purple | skin=#94705a
+south: Scipio's army | red
+place: Ilipa, -6.0, 37.5
+
+unit: ca_m | north | spearman | Carthage's best | middle row 1 400x90 | carthage's best, the centre, carthaginians, best men
+unit: ca_l | north | tribesman | Carthage's allies | left row 1 260x70 | allies, wings, carthage's wings
+unit: ca_r | north | tribesman | | right row 1 260x70
+unit: ro_m | south | tribesman | Spanish allies | middle row 2 400x80 | spanish allies, the centre
+unit: ro_l | south | legionary | Roman legions | left row 2 260x80 | romans, legions, roman wings
+unit: ro_r | south | legionary | | right row 2 260x80
+hero: Scipio | ro_l | Scipio, the young Roman general who later beat Hannibal | same
+hero: Hasdrubal Gisco | ca_m | Hasdrubal Gisco, the Carthaginian general | helmet=thracian helmetColor=#e8d0ff crest=lion armor=scale armorColor=#3a1a6a cape=#ffaacc beard=#120d0a hair=#120d0a skin=#94705a legs=trousers legColor=#e8dcc0 sleeves=yes coat=#1a1410 mane=#0c0a08
+set: ro_m ro_l ro_r | ca_m ca_l ca_r | plain
+
+phase days day: ca_m+ca_l+ca_r forward 20
+phase dawn dawn: ro_l forward 200; ro_r forward 200
+phase wings haze: ro_l meets ca_l; ro_r meets ca_r; ca_l flees; ca_r flees
+phase won dusk: ca_m flees
+
+# Opening
+[battle days]
+Every day, the two armies come out. They line up the same way, and go back to camp.
+
+## Short: switch | He changed one thing | Same Army, Same Place, Every Day. Then He Changed One Thing.
+[scene charge.wait, speech.leader scipio, speech.men scipio 3]
+What happens when you change one small thing your enemy has stopped watching? It is 206 BC, in Spain. Every day, Scipio lines up his army: his best Romans in the middle, facing Carthage's best.
+[battle days]
+{EVERY DAY THE SAME} Hasdrubal does the same. Day after day, nothing happens. Everyone gets used to it.
+[scene camp.fires dawn, march.low dawn 1]
+{BEFORE BREAKFAST} Then, one morning, Scipio comes out early, before the enemy has even eaten. And he has switched his army round.
+[battle dawn]
+{SWITCHED} Now his Romans are on the sides, and his weaker allies in the middle.
+[battle wings]
+{THE WINGS} The Roman wings smash Carthage's weaker wings. And Carthage's best soldiers stand in the middle, with nobody to fight.
+[battle won]
+{SPAIN IS ROMAN} Carthage loses Spain for good. So what happens when you change one thing your enemy stopped watching? You win.

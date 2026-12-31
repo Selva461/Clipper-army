@@ -1,0 +1,51 @@
+// Facts (Minhaj-i-Siraj, Tabaqat-i-Nasiri; Firishta, much later; not re-checked against the text on 25 Dec 2026): 1192, the same field at Tarain, one year after Muhammad's defeat.
+// He split his riders into groups of horse archers who attacked from all sides and fell back; Firishta says the attack came at dawn. A last reserve of about 12,000 armoured riders charged the tired army; Prithviraj was taken.
+title: He Lost at Tarain. One Year Later, He Came Back With a New Plan.
+opening: The second time
+about: Tarain, 1192. Muhammad of Ghor comes back to the field where he nearly died, and this time he does not charge.
+source: Minhaj-i-Siraj, Tabaqat-i-Nasiri; Firishta
+tags: #history #india #prithvirajchauhan #indianhistory #battle
+thumb: HIT / AND / RUN
+thumb scene: dawn 3
+long: no
+ground: dry
+hills: .8
+
+north: Prithviraj's army | orange | skin=#8a5a3c
+south: Muhammad's army | green | skin=#b08a6a
+place: Tarain, 76.82, 29.88
+
+unit: pr_el | north | elephant | War elephants | middle row 1 440x60 | elephants
+unit: pr_m | north | turban | Prithviraj's army | middle row 2 480x90 | prithviraj's army, huge army, the big army
+unit: pr_l | north | light_rider | | left row 1 220x60
+unit: pr_r | north | light_rider | | right row 1 220x60
+unit: ha_l | south | horse_archer | Horse archers | left row 1 200x50 | horse archers, archers
+unit: ha_r | south | horse_archer | | right row 1 200x50
+unit: ha_m | south | horse_archer | | middle row 1 260x50
+unit: res | south | cataphract | Armoured riders | middle row 3 300x80 | armoured riders, reserve, twelve thousand
+hero: Prithviraj | pr_m | Prithviraj Chauhan, king of Ajmer and Delhi | helmet=turban helmetColor=#ffb52e gem=#ff3b2f crown=band armor=scale armorColor=#e8a21c cape=#c8202e beard=no hair=#120d0a skin=#8a5a3c legs=trousers legColor=#f4e8d0 sleeves=yes coat=#f4ece0 mane=#ffffff
+hero: Muhammad | res | Muhammad of Ghor, the sultan who came to take India | helmet=turban helmetColor=#1d7a46 gem=#ffd23f armor=scale armorColor=#3d6b4f cape=#0b5d3b beard=#17100a hair=#17100a legs=trousers legColor=#e8dcc0 sleeves=yes coat=#2a2018 mane=#0c0a08
+set: ha_l ha_r ha_m res | pr_el pr_m pr_l pr_r | plain
+
+phase dawn dawn: ha_l+ha_r+ha_m forward 120
+phase tease day: ha_l+ha_r+ha_m back 120; pr_el+pr_m forward 80
+phase tired haze: ha_l+ha_r+ha_m forward 80; pr_el+pr_m+pr_l+pr_r forward 40
+phase hammer haze: res meets pr_m; pr_m falls 40; pr_el+pr_m+pr_l+pr_r flees
+
+# Opening
+[battle dawn]
+One year ago, Muhammad of Ghor lost here, and nearly died. Now he is back.
+
+## Short: plan | He came back with a plan | He Lost at Tarain. One Year Later, He Came Back With a New Plan.
+[scene charge.wait them dawn, speech.leader muhammad 1]
+How do you beat an army that already beat you? It is 1192, at Tarain. One year ago, Muhammad of Ghor lost on this field.
+[battle dawn]
+{AT DAWN} Now he is back, and he attacks at dawn, while Prithviraj's camp is still waking up.
+[battle tease]
+{HIT AND RUN} His horse archers ride in, shoot, and ride away. The big army chases them. And they ride away again.
+[scene flight.above them, bread.hungry them 1]
+{AGAIN AND AGAIN} Hour after hour, it goes on. The elephants and the men on foot get slow, and thirsty.
+[battle hammer]
+{NOW THE HAMMER} Then Muhammad sends in his last men, twelve thousand armoured riders, all fresh. The tired army breaks.
+[hero prithviraj hammer]
+{PRITHVIRAJ IS CAUGHT} Prithviraj Chauhan is caught. So how do you beat an army that beat you? You don't fight it. You make it tired first.

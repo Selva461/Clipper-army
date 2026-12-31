@@ -1,0 +1,50 @@
+// Facts (Sima Qian, Shiji, the biographies of Sun Zi and Wu Qi; not re-checked against the text on 25 Dec 2026): 342 BC, Maling. Sun Bin of Qi made his retreating army light fewer cooking fires each day
+// (100,000, then 50,000, then 30,000), so that Pang Juan of Wei thought the Qi soldiers were deserting. Pang Juan rushed ahead with light troops. At a narrow place Sun Bin peeled the bark off a tree and wrote
+// "Pang Juan dies under this tree", and hid crossbowmen with orders to shoot when a fire was lit. At night Pang Juan lit a torch to read it.
+title: He Counted His Enemy's Campfires, and Walked Into a Trap
+opening: The cooking fires
+about: Maling, China, 342 BC. Sun Bin wants his old enemy Pang Juan to believe that his army is running away.
+source: Sima Qian, Shiji (biographies of Sun Zi and Wu Qi)
+tags: #history #china #ancientchina #sunbin #artofwar
+thumb: READ / THE / TREE
+thumb scene: fires 3
+long: no
+ground: green
+hills: 1.6
+ridge: 300 560 11
+forest: 40-600 40-1040
+forest: 1320-1880 40-1040
+
+north: The Qi army | teal | skin=#e0bc94
+south: Pang Juan's army | purple | skin=#e0bc94
+place: Maling, 115.2, 36.1
+
+unit: qi_l | north | archer | Hidden crossbowmen | left row 1 300x80 | crossbowmen, hidden archers, archers
+unit: qi_r | north | archer | | right row 1 300x80
+unit: pj_m | south | rider | Pang Juan's riders | middle row 2 260x80 | pang juan's men, his army, riders, wei
+hero: Pang Juan | pj_m | Pang Juan, general of Wei | helmet=kettle helmetColor=#e8d8a0 crest=lion armor=scale armorColor=#5a2a7a cape=#b88aff beard=#2a2a2a hair=#2a2a2a skin=#e0bc94 legs=trousers legColor=#2a2a3a sleeves=yes coat=#3a2a20 mane=#1a1410
+hero: Sun Bin | qi_l | Sun Bin, the Qi general who could not walk | helmet=none crown=band gem=#25e0c8 armor=no armorColor=#1a8a8a cape=#d8f0f0 beard=#2a2a2a hair=#2a2a2a skin=#e0bc94 legs=trousers legColor=#3a3a3a sleeves=yes | on foot
+set: pj_m | qi_l qi_r | valley
+
+phase fires dusk: pj_m forward 60
+phase chase dusk: pj_m forward 220
+phase tree night: pj_m forward 100
+phase trap night: qi_l forward 80; qi_r forward 80; pj_m falls 30; pang_juan falls
+
+# Opening
+[battle fires]
+Sun Bin's army is falling back. Every night, Pang Juan counts their cooking fires.
+
+## Short: tree | Read the tree | He Counted His Enemy's Campfires, and Walked Into a Trap
+[scene camp.fires them dusk, camp.above them dusk 1]
+Can you lie with campfires? It is 342 BC, in China. The general Sun Bin is falling back, and his old enemy, Pang Juan, is chasing him.
+[scene speech.leader pang_juan dusk, camp.fires them night, camp.above them night 3]
+{FEWER FIRES} Every night, Pang Juan counts Sun Bin's cooking fires. One hundred thousand. Then fifty thousand. Then thirty thousand.
+[battle chase]
+{THEY ARE RUNNING AWAY} He thinks the enemy soldiers are running home. So he leaves his slow army behind, and races ahead.
+[scene ambush.quiet night, march.low night 1]
+{A WORD ON A TREE} At a narrow valley, it is dark. A tree stands in the road, with words written on its bare wood.
+[scene speech.leader pang_juan night, ambush.rush night, clash.run night 3]
+{PANG JUAN DIES HERE} Pang Juan lights a torch to read it. The words say: Pang Juan dies under this tree. And that torch is the signal.
+[battle trap]
+{THE ARROWS} Thousands of hidden crossbows shoot at the light. So can you lie with campfires? Sun Bin did, and Pang Juan believed every one of them.

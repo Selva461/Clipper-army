@@ -1,0 +1,50 @@
+// Facts (Joseon Wangjo Sillok; Yu Seong-ryong, Jingbirok; the story that the women of Haengju carried stones in their short aprons, giving the apron its name, is a popular tale; not re-checked on 25 Dec 2026): March 1593.
+// Gwon Yul held the small hill fort of Haengju near Seoul with a few thousand soldiers, monks and townspeople against a much larger Japanese army, which attacked in waves all day. When arrows ran low, stones were thrown;
+// the Japanese army withdrew.
+title: When the Arrows Ran Out, the Whole Town Threw Stones
+opening: The hill fort
+about: Haengju, near Seoul, 1593. A few thousand Koreans hold a small hill fort against a huge Japanese army.
+source: Joseon Wangjo Sillok; Yu Seong-ryong, Jingbirok; local tradition
+tags: #history #korea #joseon #imjinwar #koreanhistory
+thumb: THROW / THE / STONES
+thumb scene: hill 3
+long: no
+ground: dry
+hills: 1.7
+ridge: 300 560 13
+wall: 560-1360 440
+
+north: Gwon Yul's fort | red | skin=#e4c098
+south: The Japanese army | purple | skin=#e6c29c
+place: Haengju, 126.82, 37.60
+
+unit: hj_m | north | archer | Gwon Yul's men | middle row 1 420x60 | gwon yul's men, the fort, defenders, koreans
+unit: jp_m | south | knight | The Japanese army | middle row 2 520x110 | japanese, the japanese army, huge army, waves
+hero: Gwon Yul | hj_m | Gwon Yul, the Korean commander | helmet=kettle helmetColor=#ff2a2a crest=wings armor=scale armorColor=#d82a3a cape=#1a1aaa beard=#2a2a2a hair=#2a2a2a skin=#e4c098 legs=trousers legColor=#3a2a2a sleeves=yes | on foot
+hero: Ukita | jp_m | Ukita Hideie, the Japanese commander | helmet=kettle helmetColor=#e8d0ff crest=lion armor=scale armorColor=#4a1a6a cape=#ffaa1a beard=no hair=#120d0a skin=#e6c29c legs=trousers legColor=#2a1a3a sleeves=yes | on foot
+set: jp_m | hj_m | hill
+
+phase hill day: jp_m forward 40
+phase waves day: jp_m forward 160; jp_m back 60
+phase stones haze: jp_m forward 120; jp_m falls 40
+phase gone dusk: jp_m flees
+
+# Opening
+[battle hill]
+A small hill fort near Seoul. Inside, a few thousand Koreans. Outside, a huge Japanese army.
+
+## Short: stones | The whole town threw stones | When the Arrows Ran Out, the Whole Town Threw Stones
+[scene hill.wait them, speech.leader gwon_yul them, speech.men gwon_yul them 3]
+What do you fight with when the arrows run out? It is 1593. A huge Japanese army attacks the little hill fort of Haengju, near Seoul. Inside, Gwon Yul has only a few thousand men.
+[battle waves]
+{WAVE AFTER WAVE} The Japanese attack in waves, all day long. Each wave is pushed back down the hill.
+[scene siege.wall them, siege.above them 1]
+{SOLDIERS, MONKS AND TOWNSPEOPLE} Soldiers, monks and townspeople all climb the wall. They fight side by side.
+[scene speech.leader gwon_yul them]
+{NO MORE ARROWS} Then the arrows begin to run out.
+[battle stones]
+{STONES} So everybody grabs stones. A popular story says the women carried them up in their aprons.
+[battle gone]
+{THEY HOLD} By evening, the Japanese army gives up, and marches away.
+[scene speech.men gwon_yul them, speech.leader gwon_yul them 1]
+So what do you fight with when the arrows run out? Anything you can carry.

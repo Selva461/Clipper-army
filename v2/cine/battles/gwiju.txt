@@ -1,0 +1,49 @@
+// Facts (Goryeosa, the biography of Gang Gam-chan; not re-checked against the text on 25 Dec 2026): 1018-1019, the third Khitan invasion of Goryeo. Gang Gam-chan dammed a stream with ox hides and released it on the Khitan army
+// as it crossed (at Heunghwajin); later, at Gwiju, as the Khitan army retreated north, a wind turned in Goryeo's favour and the Khitan army was nearly destroyed; the Goryeosa says only a few thousand got home.
+title: He Held Back a River With Cowhides, Then Let It Go
+opening: The stream
+about: Goryeo, Korea, 1018. A huge Khitan army invades. The old general Gang Gam-chan gets the river ready first.
+source: Goryeosa (biography of Gang Gam-chan)
+tags: #history #korea #goryeo #gangamchan #koreanhistory
+thumb: LET IT / GO
+thumb scene: dam 3
+long: no
+ground: green
+hills: 1.0
+stream: 560-760
+
+north: The Khitans | blue | skin=#d8b088
+south: Goryeo | red | skin=#e4c098
+place: Gwiju, 125.3, 40.1
+
+unit: kh_m | north | steppe_rider | The Khitan army | middle row 1 500x100 | khitans, the khitan army, huge army
+unit: gr_m | south | spearman | Goryeo | middle row 2 400x80 | goryeo, his army, his men
+unit: gr_r | south | rider | | right row 2 220x60
+hero: Gang Gam chan | gr_m | Gang Gam-chan, Goryeo's old general | helmet=kettle helmetColor=#e8e8e8 crest=lion armor=scale armorColor=#c81a2a cape=#1affa0 beard=#f0f0f0 hair=#f0f0f0 skin=#e4c098 legs=trousers legColor=#3a2a2a sleeves=yes coat=#5a3820 mane=#2a1a10
+hero: Xiao Paiya | kh_m | Xiao Paiya, the Khitan general | helmet=conic helmetColor=#2a4aaa crest=wings armor=scale armorColor=#1a2a6a cape=#e8d0a0 fur=#6a4526 beard=#2a1e16 hair=#2a1e16 skin=#d8b088 legs=trousers legColor=#3a2c22 sleeves=yes coat=#0f0c0b mane=#0f0c0b
+set: gr_m gr_r | kh_m | river
+
+phase dam day: kh_m forward 40
+phase cross haze: kh_m forward 160
+phase flood storm: kh_m falls 30; kh_m back 120
+phase gwiju dusk: gr_m meets kh_m; gr_r right-of kh_m; kh_m flees
+
+# Opening
+[battle dam]
+A huge Khitan army is coming. Across its road runs a small stream.
+
+## Short: dam | The cowhide dam | He Held Back a River With Cowhides, Then Let It Go
+[scene charge.low them, speech.leader gang_gam_chan, speech.men gang_gam_chan 3]
+Can you use a river as a weapon? It is 1018. A huge Khitan army invades Goryeo, in Korea. Its old general, Gang Gam-chan, has an idea.
+[scene city.bank, river.above 1]
+{A DAM OF COWHIDES} Upstream, his men block a stream with cowhides sewn together. The water piles up behind it.
+[battle cross]
+{THEY CROSS} The Khitan army reaches the shallow stream, and starts to wade across.
+[scene city.burst, river.trapped them storm 1]
+{LET IT GO} Then the dam is cut. A wall of water rushes down, right into the middle of the army.
+[battle flood]
+{HALF ARE GONE} The army is broken in two. Goryeo attacks, and keeps attacking all the way home.
+[battle gwiju]
+{GWIJU} At Gwiju, the wind turns, and the Khitans are crushed.
+[scene flight.panic them, speech.leader gang_gam_chan 1]
+So can you use a river as a weapon? Gang Gam-chan did.

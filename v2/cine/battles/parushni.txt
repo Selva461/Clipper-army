@@ -1,0 +1,48 @@
+// Facts (Rigveda, book 7, hymns 18, 33 and 83; a hymn, not a history, so the story is told as the hymn tells it; not re-checked against the text on 25 Dec 2026): King Sudas of the Bharatas against ten kings
+// at the river Parushni (today's Ravi). The hymn says his enemies tried to cross or change the course of the river and were swept away and drowned, and that the priest Vasishtha prayed for Sudas.
+title: The Oldest Battle Story in India Is a Song About a River
+opening: Ten kings
+about: The river Parushni, in the Punjab, more than 3,000 years ago. A hymn of the Rigveda tells how one king beat ten.
+source: Rigveda, book 7, hymns 18, 33 and 83
+tags: #history #india #rigveda #ancientindia #punjab
+thumb: TEN / KINGS / ONE RIVER
+thumb scene: ten 3
+long: no
+ground: green
+hills: .7
+stream: 560-760
+
+north: The ten kings | green | skin=#8a5a3c
+south: King Sudas | orange | skin=#8a5a3c
+place: Parushni, 74.32, 31.58
+
+unit: tk_a | north | chariot | The ten kings | middle row 1 420x70 | ten kings, the kings, their armies, enemies
+unit: tk_b | north | light | | left row 1 260x70
+unit: tk_c | north | light | | right row 1 260x70
+unit: su_m | south | chariot | Sudas's army | middle row 2 300x70 | sudas's army, his army, bharatas
+unit: su_l | south | archer | | left row 2 200x60
+hero: Sudas | su_m | Sudas, king of the Bharatas | mount=chariot helmet=none crown=band gem=#ffd23f armor=scale armorColor=#e86a1a cape=#9a1f1a beard=#120d0a hair=#120d0a skin=#8a5a3c legs=trousers legColor=#f2e8d0
+hero: Vasishtha | su_l | Vasishtha, the priest who sang for Sudas | helmet=none armor=no armorColor=#f6f0e1 cape=#f6f0e0 beard=#f0f0f0 hair=#f0f0f0 skin=#8a5a3c legs=trousers legColor=#f2e8d0 | on foot
+set: su_m su_l | tk_a tk_b tk_c | river
+
+phase ten day: tk_a+tk_b+tk_c back 20
+phase cross storm: tk_a+tk_b+tk_c forward 200
+phase swept storm: tk_a falls 30; tk_b falls 30; tk_c falls 30; tk_a+tk_b+tk_c flees
+
+# Opening
+[battle ten]
+Ten kings join together against one. Between them flows the river Parushni.
+
+## Short: river | Ten kings and one river | The Oldest Battle Story in India Is a Song About a River
+[scene river.above, speech.leader sudas 1]
+What happens when ten kings attack one? More than 3,000 years ago, a song in the Rigveda tells of King Sudas, by the river Parushni.
+[battle ten]
+{TEN AGAINST ONE} Ten kings join their armies against him. Sudas has far fewer men.
+[scene speech.leader vasishtha, speech.men sudas 1]
+{A PRAYER} His priest, Vasishtha, prays for him. He sings to the gods for help.
+[scene river.cross them storm, river.trapped them storm 1]
+{THE RIVER RISES} The enemies try to get across the river. But the water rises, and pulls them down.
+[battle swept]
+{SWEPT AWAY} The hymn says thousands were swept away, and the ten kings lost.
+[scene speech.men sudas dawn, speech.leader sudas dawn 2]
+{THE SONG STAYS} We do not know how much is true. But the song is still sung today. So what happens when ten kings attack one? This time, the river chose.

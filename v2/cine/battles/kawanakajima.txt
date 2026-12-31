@@ -1,0 +1,48 @@
+// Facts (Koyo Gunkan, a Takeda war chronicle written decades later; the famous single combat may be legend; not re-checked against the text on 25 Dec 2026): 1561, the fourth battle of Kawanakajima.
+// Takeda Shingen split his army to trap Uesugi Kenshin, but Kenshin came down from his mountain in the night fog and hit Shingen's half at dawn. The Koyo Gunkan says Kenshin rode alone into Shingen's camp and cut at him,
+// and Shingen, sitting on his stool, blocked the blows with his iron war fan.
+title: He Blocked a Sword With a Fan
+opening: The fog
+about: Kawanakajima, Japan, 1561. The two great rivals, Takeda Shingen and Uesugi Kenshin, meet for the fourth time, in thick morning fog.
+source: Koyo Gunkan
+tags: #history #japan #samurai #takedashingen #uesugikenshin
+thumb: SWORD / VS / FAN
+thumb scene: fog 3
+long: no
+ground: green
+hills: 1.3
+stream: 840-960
+tent: 960 760
+
+north: Kenshin's army | blue | skin=#e6c29c
+south: Shingen's army | red | skin=#e6c29c
+place: Kawanakajima, 138.20, 36.61
+
+unit: ke_m | north | knight | Kenshin's army | middle row 1 420x90 | kenshin's army, uesugi, the enemy
+unit: ke_r | north | horse_knight | | right row 1 200x60
+unit: sh_m | south | knight | Shingen's army | middle row 3 400x80 | shingen's army, takeda, his army, the camp
+hero: Shingen | sh_m | Takeda Shingen, lord of Kai | helmet=kettle helmetColor=#c81a1a crest=wings fur=#ffffff armor=scale armorColor=#a81a1a cape=#3a1a0a beard=#120d0a hair=#120d0a skin=#e6c29c legs=trousers legColor=#3a1a1a sleeves=yes | on foot
+hero: Kenshin | ke_r | Uesugi Kenshin, lord of Echigo | helmet=none crown=band gem=#ffffff armor=scale armorColor=#e8e8f0 cape=#1a3aff beard=no hair=#120d0a skin=#e6c29c legs=trousers legColor=#e8e8f0 sleeves=yes coat=#f6f2ea mane=#ffffff
+set: sh_m | ke_m ke_r | river
+
+phase fog mist: ke_m+ke_r forward 30
+phase dawn mist: ke_m meets sh_m
+phase ride haze: ke_r forward 300
+
+# Opening
+[battle fog]
+Takeda Shingen and Uesugi Kenshin have fought here three times already. This time, a thick fog covers everything.
+
+## Short: fan | Sword against fan | He Blocked a Sword With a Fan
+[scene march.low them mist, speech.leader kenshin them mist 1]
+Could you stop a sword with a fan? It is 1561, in Japan. Uesugi Kenshin comes down from his mountain at night, hidden by thick fog.
+[scene speech.leader shingen dawn, camp.above dawn 1]
+{SURPRISE AT DAWN} His great rival, Takeda Shingen, wakes up at dawn. Kenshin's whole army is right in front of him.
+[battle dawn]
+{THE ARMIES CLASH} The fighting is wild. Shingen's men are pushed back, closer and closer to his camp.
+[battle ride]
+{ONE RIDER} Then, the story says, a single rider bursts into the camp, on a white horse. It is Kenshin himself.
+[scene clash.close, speech.leader shingen 1]
+{THE FAN} Shingen is sitting on his stool. He has no time to draw his sword. So he blocks the blows with his iron war fan.
+[scene flank.low them, speech.men shingen dusk 1]
+{BOTH LIVE} His guards drive Kenshin off, and both men live. So could you stop a sword with a fan? Shingen did, if the story is true.

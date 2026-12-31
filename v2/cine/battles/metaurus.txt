@@ -1,0 +1,53 @@
+// Nero stood on the Roman right, marched behind his own line and struck the other end (Livy 27.48), so he goes from right to left on screen.
+// Mago still landed in Italy later, so the story never says that this was Hannibal's last help.
+// Facts: Polybius, Histories 11.1-3; Livy, Ab Urbe Condita 27.43-49 (checked against the text 24 Dec 2026). The trumpets were heard by Hasdrubal's scouts (Livy 27.47). No ships or siege machines.
+title: How Two Trumpet Calls Doomed Hannibal's Brother
+opening: Trapped by the river
+about: Metaurus River, Italy, 207 BC. Hasdrubal marches to help Hannibal, until a secret Roman march traps him against a river.
+source: Polybius, Histories, book 11 (11.1-3); Livy, History of Rome, book 27 (27.43-49)
+tags: #history #hannibal #rome #metaurus #battle
+thumb: TWO / TRUMPET / CALLS
+thumb scene: river 3
+long: no
+ground: green
+hills: 0.8
+stream: 60-170
+
+north: Carthage | purple
+south: Romans | red
+place: Metaurus, 13.00, 43.80
+
+unit: ca_m | north | spearman | Hasdrubal's army | middle row 1 420x65 | hasdrubal, fresh soldiers
+unit: ca_l | north | light | | left row 1 240x55
+unit: ca_r | north | elephant | | right row 1 240x55 | elephants
+unit: ro_m | south | legionary | Roman line | middle row 1 440x65 | roman army, roman line, two generals
+unit: ro_l | south | legionary | | left row 1 220x55
+unit: ro_r | south | rider | | right row 1 220x55
+unit: nero | south | legionary | Nero's picked men | right row 2 200x55 | nero, picked men
+hero: Nero | nero | Roman consul in secret march | helmet=monte helmetColor=#ffd05a crest=side plume=#ff3b2f armor=plate armorColor=#c9ced4 cape=#ff7a1c beard=#3a2416 coat=#efe9de mane=#ffffff
+hero: Hasdrubal | ca_m | Hannibal's brother | helmet=conic helmetColor=#8a4dff crest=wings armor=scale armorColor=#5c3a7a cape=#6a2fa0 beard=#1a120c coat=#d8d2c4 mane=#0f0c0b
+set: ro_m ro_l ro_r nero | ca_m ca_l ca_r | river
+
+phase river dawn: ca_m+ca_l+ca_r back 50; ro_m+ro_l+ro_r back 40; nero gone
+phase march day: ro_m+ro_l+ro_r forward 30; ca_m+ca_l+ca_r back 20; nero enters
+phase clash haze: ro_m meets ca_m; ro_l meets ca_l; ro_r meets ca_r
+phase flank haze: nero left-of ca_l; ca_l falls 40
+phase win dusk: hasdrubal falls; ca_m falls 35; ca_m flees; ca_l flees; ca_r flees
+
+# Opening
+[battle river]
+Two Roman armies are closing in. Hasdrubal is trapped against a dark river.
+
+## Short: chain | Two trumpets | How Two Trumpet Calls Doomed Hannibal's Brother
+[scene march.low hasdrubal, march.elephants them 1]
+If you bring help to Hannibal, how do you hide from Rome? Hasdrubal is marching through Italy with fresh soldiers and elephants.
+[scene speech.men, speech.leader hasdrubal 1, march.low nero night 2]
+{A SECRET MARCH} So he faces one Roman army. He thinks the other Roman general is far south. But Roman general Nero makes a secret forced march north.
+[scene camp.above, march.side nero night 1, signal.horns 2]
+{TWO TRUMPETS} He leaves most men behind to fool Hannibal. Then Nero joins the northern camp. Hasdrubal's scouts hear two Roman trumpets instead of one. Two generals are here.
+[scene march.side hasdrubal night, speech.leader hasdrubal night 1, river.trapped them 2, clash.close 3]
+{BACK TO THE RIVER} So Hasdrubal tries to slip away at night. But his guides run off. Trapped by the river, he has to fight. His men hold the front.
+[scene speech.leader nero, flank.above 1, flank.low 2]
+{FROM THE SIDE} So Nero pulls troops from his right side. He marches behind his own line. His men slam into Hasdrubal's side.
+[scene clash.falls hasdrubal, flight.faces them 1, camp.fires them 2, flight.above them 3]
+{HELP IS GONE} Hasdrubal falls. His army breaks. Hannibal waits in the south. But the help never comes.

@@ -1,0 +1,49 @@
+// Facts (Kim Bu-sik, Samguk Sagi, the biography of Eulji Mundeok; Book of Sui; the story of a dam being broken on the Sui army is a later legend and not in the old books, so it is left out; not re-checked on 25 Dec 2026): 612.
+// A great Sui army marched on Pyongyang. Eulji Mundeok fought and fell back again and again, wearing the Sui soldiers out, and sent the Sui general a mocking poem. As the tired Sui army crossed the Salsu river going home,
+// Goguryeo attacked it in the middle of the crossing. The Book of Sui says only 2,700 of 305,000 men got back.
+title: He Lost Seven Fights on Purpose, Then Won the Last One
+opening: The great invasion
+about: Goguryeo, Korea, 612. The Sui emperor sends a gigantic army. The Goguryeo general Eulji Mundeok keeps losing, on purpose.
+source: Kim Bu-sik, Samguk Sagi; Book of Sui
+tags: #history #korea #goguryeo #euljimundeok #koreanhistory
+thumb: LOSE / TO / WIN
+thumb scene: invade 3
+long: no
+ground: green
+hills: 1.2
+stream: 560-760
+
+north: The Sui army | purple | skin=#e0bc94
+south: Goguryeo | red | skin=#e4c098
+place: Salsu, 125.6, 39.6
+
+unit: su_m | north | spearman | The Sui army | middle row 1 520x110 | sui, the sui army, gigantic army, huge army
+unit: su_r | north | rider | | right row 1 240x60
+unit: go_m | south | rider | Goguryeo | middle row 2 300x70 | goguryeo, his army, his men
+unit: go_a | south | archer | | left row 2 220x60
+hero: Eulji | go_m | Eulji Mundeok, general of Goguryeo | helmet=kettle helmetColor=#c8a050 crest=wings armor=scale armorColor=#b82a1a cape=#2ae0ff beard=#2a2a2a hair=#2a2a2a skin=#e4c098 legs=trousers legColor=#3a2a2a sleeves=yes coat=#5a3820 mane=#2a1a10
+hero: Yu Zhongwen | su_m | Yu Zhongwen, a Sui general | helmet=kettle helmetColor=#e8e0ff crest=lion armor=plate armorColor=#6a4aa0 cape=#ff4a8a beard=#2a2a2a hair=#2a2a2a skin=#e0bc94 legs=trousers legColor=#2a2a3a sleeves=yes coat=#3a2a20 mane=#1a1410
+set: go_m go_a | su_m su_r | river
+
+phase invade day: su_m+su_r forward 60
+phase lure haze: go_m back 200; su_m+su_r forward 200
+phase cross dusk: su_m back 200
+phase strike dusk: go_m meets su_m; go_a left-of su_m; su_m falls 30; su_m+su_r flees
+
+# Opening
+[battle invade]
+The Sui emperor sends a gigantic army. Its target is Goguryeo, in Korea.
+
+## Short: lose | Lose seven times, win once | He Lost Seven Fights on Purpose, Then Won the Last One
+[scene march.above them, speech.leader eulji, speech.men eulji 3]
+Can losing be part of a plan? It is 612. A gigantic army from Sui China marches into Goguryeo, in Korea. General Eulji Mundeok rides out to meet it.
+[battle lure]
+{LOSE, AND RUN} He fights, and pulls back. Fights again, and pulls back again. Seven times in one day.
+[scene bread.hungry them, march.low them 1]
+{DEEPER AND DEEPER} The Sui army chases him, deeper and deeper into Korea. Its soldiers get hungry, and tired.
+[scene speech.leader eulji, speech.leader yu_zhongwen them 1]
+{A POEM} Then Eulji sends the Sui general a poem. It says: your victories are great, so why not go home?
+[battle cross]
+{THE RIVER} The worn-out Sui army turns back. To get home, it has to cross the Salsu river.
+[scene river.trapped them dusk, river.cross them dusk, river.above them dusk 3]
+{HALFWAY ACROSS} When half of them are in the water, Goguryeo attacks. An old book says only a few thousand made it home. So can losing be part of a plan? Ask Eulji Mundeok.

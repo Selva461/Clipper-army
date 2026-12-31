@@ -1,0 +1,47 @@
+// Facts (Plutarch, Pyrrhus 21; Dionysius of Halicarnassus 20.1-3; not re-checked against the text on 25 Dec 2026): 279 BC, Asculum in Italy. King Pyrrhus beat Rome a second time, over two days, with his phalanx and elephants,
+// but lost many of his best men and officers. Plutarch says that when someone congratulated him, he answered that one more such victory would utterly undo him. That is where the phrase "Pyrrhic victory" comes from.
+title: "One More Victory Like This, and We Are Finished"
+opening: The second battle
+about: Asculum, Italy, 279 BC. King Pyrrhus beats Rome for the second time. And then he counts what it cost.
+source: Plutarch, Pyrrhus 21; Dionysius of Halicarnassus 20
+tags: #history #rome #pyrrhus #ancientrome #pyrrhicvictory
+thumb: WON / AND / LOST
+thumb scene: lines 3
+long: no
+ground: green
+hills: 1.0
+
+north: Rome | red
+south: Pyrrhus' army | green
+place: Asculum, 15.55, 41.20
+
+unit: ro_m | north | legionary | Rome | middle row 1 480x90 | rome, romans, the legions
+unit: ro_r | north | rider | | right row 1 220x60
+unit: py_el | south | elephant | Pyrrhus' elephants | right row 1 240x60 | elephants, war elephants
+unit: py_m | south | pikeman | Pyrrhus' army | middle row 1 460x90 | pyrrhus' army, his army, phalanx, his best men
+hero: Pyrrhus | py_m | Pyrrhus, king of Epirus | crown=band gem=#2fd07a armor=linen armorColor=#c9b48c greaves=no cape=#6f5a3a hair=#9a3f1c beard=#9a3f1c coat=#b8845a mane=#f0e2c4
+hero: Decius | ro_m | Publius Decius Mus, a Roman consul | helmet=monte helmetColor=#ffffff crest=lion armor=plate armorColor=#e8b8a8 cape=#5aff5a beard=no hair=#5a4a3a coat=#5a3820 mane=#2a1a10
+set: py_el py_m | ro_m ro_r | plain
+
+phase lines day: ro_m+ro_r forward 20
+phase day1 haze: py_m meets ro_m
+phase day2 day: py_el meets ro_m; ro_m back 160
+phase cost dusk: py_m falls 50
+
+# Opening
+[battle lines]
+King Pyrrhus has already beaten Rome once. Now the two armies meet again at Asculum.
+
+## Short: pyrrhic | One more victory like this | "One More Victory Like This, and We Are Finished"
+[scene charge.lines, speech.leader pyrrhus 1]
+Can you win a battle, and lose the war? It is 279 BC, at Asculum, in Italy. King Pyrrhus faces Rome for the second time, with his phalanx and his elephants.
+[battle day1]
+{DAY ONE} The first day, the two armies fight in rough ground until dark. Nobody wins.
+[battle day2]
+{DAY TWO} The second day, on open ground, his elephants smash the Roman line. Rome pulls back. Pyrrhus has won.
+[battle cost]
+{THE COST} But thousands of his best soldiers are dead, and many of his officers. And they cannot be replaced.
+[scene speech.leader pyrrhus dusk, camp.fires dusk 1]
+{ONE MORE} When someone congratulates him, Pyrrhus answers: one more victory like this, and we are finished.
+[scene speech.men decius them dusk, speech.leader decius them dusk 2, speech.leader decius them dusk 4]
+{A PYRRHIC VICTORY} Rome could always raise a new army. Pyrrhus could not. So can you win a battle, and lose the war? Ask Pyrrhus. We still use his name for it.

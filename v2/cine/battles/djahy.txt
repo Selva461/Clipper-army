@@ -1,0 +1,48 @@
+// Facts (the reliefs and texts of Ramesses III's temple at Medinet Habu; not re-checked against the text on 25 Dec 2026): about 1178 BC, Djahy, on the coast of the Levant. The Sea Peoples, among them the Peleset and the Sherden,
+// came by sea and by land, with whole families in ox-carts, after other kingdoms such as the Hittites had fallen. Ramesses III met the land column at Djahy and beat it, and later beat their ships in the Nile delta.
+title: When Whole Peoples Moved, Egypt Stood Alone
+opening: The Sea Peoples
+about: Djahy, on the coast of today's Lebanon and Israel, about 1178 BC. Kingdom after kingdom has fallen to the Sea Peoples. Now they march on Egypt, with their families.
+source: Medinet Habu reliefs and texts of Ramesses III
+tags: #history #egypt #ramesses #bronzeagecollapse #ancientegypt
+thumb: THEY / BROUGHT / FAMILIES
+thumb scene: march 3
+long: no
+ground: dry
+hills: .8
+wagons: 760-1160 80-300
+
+north: The Sea Peoples | teal
+south: Egypt | orange | skin=#9a6a48
+place: Djahy, 35.2, 33.0
+
+unit: sp_m | north | tribesman | The Sea Peoples | middle row 1 480x90 | sea peoples, the newcomers, peleset, sherden
+unit: sp_c | north | chariot | | right row 1 220x60
+unit: eg_m | south | spearman | Egypt | middle row 2 420x80 | egypt, egyptians, the pharaoh's army
+unit: eg_c | south | chariot | | left row 2 240x60
+unit: eg_a | south | archer | Egyptian archers | middle row 1 420x50 | archers
+hero: Ramesses III | eg_c | Ramesses III, pharaoh of Egypt | mount=chariot helmet=none crown=tiara gem=#25e0c8 armor=scale armorColor=#1ab0ff cape=#ff6a6a hair=#120d0a beard=no skin=#9a6a48 legs=trousers legColor=#f2e8d0
+hero: Peleset Chief | sp_m | a chief of the Peleset; his name is lost | helmet=conic helmetColor=#ffffff crest=side plume=#ff2a2a armor=scale armorColor=#1a7a7a cape=#ffaa00 beard=#5a3a20 hair=#5a3a20 legs=trousers legColor=#4b4a3c sleeves=yes | on foot
+set: eg_a eg_m eg_c | sp_m sp_c | plain
+
+phase march day: sp_m+sp_c forward 60
+phase meet haze: eg_a forward 80; sp_m forward 120
+phase win dusk: eg_c meets sp_m; sp_m falls 40; sp_m+sp_c flees
+
+# Opening
+[battle march]
+Whole peoples are on the move, with their wives, children and ox-carts. Kingdom after kingdom has fallen.
+
+## Short: families | Egypt stood alone | When Whole Peoples Moved, Egypt Stood Alone
+[scene march.above them, wagons.ring them 1]
+What happens when everyone around you falls? About 1178 BC, the Sea Peoples are moving. Not just armies, but whole families, in ox-carts.
+[scene speech.leader peleset_chief them, march.low them 1]
+{KINGDOMS FALL} The great Hittite kingdom has fallen. City after city on the coast has burned.
+[scene speech.leader ramesses_iii, charge.lines 1]
+{EGYPT IS NEXT} Now they march on Egypt. Pharaoh Ramesses the Third rides out to meet them, at Djahy.
+[battle meet]
+{ARROWS} His archers shoot, rank after rank, and his chariots charge.
+[battle win]
+{EGYPT HOLDS} The Sea Peoples are beaten on land, and later on the water too.
+[scene speech.men ramesses_iii dusk, speech.leader ramesses_iii dusk 2]
+{CARVED IN STONE} Ramesses carved the whole story on his temple walls. So what happens when everyone around you falls? Egypt stood alone, and held.

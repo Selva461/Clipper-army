@@ -1,0 +1,49 @@
+// Facts (Gesta Francorum, by a knight who was there; Fulcher of Chartres; Anna Komnene, Alexiad; not re-checked against the text on 25 Dec 2026): 1 July 1097, Dorylaeum in Anatolia. The First Crusade marched in two groups.
+// Kilij Arslan's Seljuk horse archers surrounded the first group under Bohemond, who made a camp by a marsh and held all morning; around midday the second group under Godfrey and Raymond arrived, and the Seljuks fled, leaving their camp.
+title: Hold On Until Noon
+opening: Two columns
+about: Dorylaeum, Turkey, 1097. The crusaders march in two groups. The Seljuk sultan attacks the first one, and the second one is hours away.
+source: Gesta Francorum; Fulcher of Chartres; Anna Komnene, Alexiad
+tags: #history #crusades #seljuk #turkey #medievalhistory
+thumb: HOLD / UNTIL / NOON
+thumb scene: ring 3
+long: no
+ground: green
+hills: 1.0
+tent: 860 900
+tent: 1060 900
+
+north: The Seljuks | green | skin=#c8a080
+south: Bohemond's crusaders | blue
+place: Dorylaeum, 30.53, 39.80
+
+unit: se_m | north | horse_archer | Seljuk archers | middle row 1 480x70 | seljuks, archers, kilij arslan's army
+unit: se_l | north | horse_archer | | far-left row 2 200x60
+unit: bo_m | south | footman | Bohemond's crusaders | middle row 2 380x100 | bohemond's men, crusaders, the camp
+unit: go_k | south | horse_knight | Godfrey's knights | far-right row 3 300x60 | godfrey's knights, second group, help
+hero: Bohemond | bo_m | Bohemond, a Norman crusade leader | helmet=visor helmetColor=#d8d8e0 crest=side plume=#ff2a2a armor=mail armorColor=#7a8aa0 cape=#aa1a4a beard=no hair=#e8c890 legs=trousers legColor=#c9ced4 sleeves=yes coat=#7a5232 mane=#2a1a10
+hero: Kilij Arslan | se_m | Kilij Arslan, the Seljuk sultan | helmet=conic helmetColor=#ffcf3a crest=side plume=#ffffff armor=scale armorColor=#4a7a2a cape=#3a1a1a fur=#e8e2d6 beard=#2a1e16 hair=#2a1e16 skin=#c8a080 legs=trousers legColor=#3a2c22 sleeves=yes coat=#0f0c0b mane=#0f0c0b
+set: bo_m go_k | se_m se_l | plain
+
+phase ring day: se_m forward 60; se_l left-of bo_m
+phase hold day: se_m forward 100; se_m back 60
+phase help haze: go_k forward 300; go_k left 200
+phase run haze: se_m flees; se_l flees
+
+# Opening
+[battle ring]
+The crusaders march across Anatolia in two groups. The first one walks into the sultan's army.
+
+## Short: noon | Hold on until noon | Hold On Until Noon
+[scene charge.low them, speech.leader kilij_arslan them, speech.men kilij_arslan them 3]
+How long can you hold out, when help is hours away? It is 1097. The crusaders march through Turkey in two groups. The Seljuk sultan, Kilij Arslan, attacks the first one.
+[scene wagons.ring, speech.leader bohemond 1]
+{MAKE A CAMP} Its leader, Bohemond, sends a rider to fetch the second group. Then he makes a camp by a marsh, and puts everyone inside.
+[battle hold]
+{ALL MORNING} All morning, arrows rain down. The knights want to charge, but Bohemond keeps them together.
+[scene camp.above, siege.wall 1]
+{HOLD ON} Men fall, the heat grows, and the women bring water to the fighters. They hold on.
+[battle help]
+{NOON} Around noon, the second group arrives, from where the Seljuks are not looking.
+[battle run]
+{THE SULTAN RUNS} Now the sultan is caught between two armies, and he runs. So how long can you hold out? Until noon, if you know help is coming.

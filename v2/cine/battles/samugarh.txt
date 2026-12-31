@@ -1,0 +1,48 @@
+// Facts (Francois Bernier, Travels in the Mogul Empire, who came to India soon after; Niccolao Manucci; not re-checked against the text on 25 Dec 2026): 29 May 1658, Samugarh near Agra.
+// Dara Shikoh, Shah Jahan's chosen heir, against his brother Aurangzeb. Bernier says Dara got down from his elephant to mount a horse; his soldiers saw the empty howdah, thought he was dead, and fled. Aurangzeb went on to take the throne.
+title: He Got Off His Elephant for One Minute and Lost an Empire
+opening: Two brothers
+about: Samugarh, near Agra, 1658. Two sons of Shah Jahan fight for the Mughal throne, and one small choice decides it.
+source: Francois Bernier, Travels in the Mogul Empire; Niccolao Manucci
+tags: #history #india #mughal #darashikoh #aurangzeb
+thumb: THE EMPTY / ELEPHANT
+thumb scene: brothers 3
+long: no
+ground: dust
+hills: .6
+
+north: Aurangzeb's army | teal | skin=#a87c5c
+south: Dara's army | blue | skin=#a87c5c
+place: Samugarh, 78.10, 27.18
+
+unit: au_m | north | turban | Aurangzeb's army | middle row 1 420x80 | aurangzeb's army, his brother's army
+unit: au_r | north | horse_archer | | right row 1 240x60
+unit: da_el | south | elephant | Dara's elephant | middle row 1 300x60 | elephant, dara's elephant
+unit: da_m | south | turban | Dara's army | middle row 2 460x90 | dara's army, his army, his soldiers
+unit: da_l | south | horse_archer | | left row 2 240x60
+hero: Dara | da_el | Dara Shikoh, the emperor's favourite son | mount=elephant helmet=turban helmetColor=#d8e8ff gem=#ffd23f crown=band armor=scale armorColor=#2a4fa0 cape=#ff9ad0 hair=#120d0a beard=#120d0a skin=#a87c5c legs=trousers legColor=#f2e8d0
+hero: Aurangzeb | au_m | Aurangzeb, the emperor's son | helmet=turban helmetColor=#f8f8f0 gem=#1fae5a armor=mail armorColor=#e8e8e8 cape=#0f6a5a beard=#d8d8d8 hair=#d8d8d8 skin=#a87c5c legs=trousers legColor=#e8dcc0 sleeves=yes coat=#ffffff mane=#ffffff
+set: da_el da_m da_l | au_m au_r | plain
+
+phase brothers day: au_m+au_r back 20
+phase fight day: da_m meets au_m; da_el forward 80
+phase empty haze: da_el back 60
+phase run haze: da_m+da_l flees; au_m forward 120
+
+# Opening
+[battle brothers]
+Shah Jahan is ill. Two of his sons both want his throne, and they meet in battle.
+
+## Short: howdah | The empty elephant | He Got Off His Elephant for One Minute and Lost an Empire
+[scene march.elephants, speech.leader dara 1]
+Can getting off an elephant lose you an empire? It is 1658, near Agra. Dara Shikoh, the emperor's favourite son, fights his brother Aurangzeb for the throne.
+[battle fight]
+{DARA LEADS} Dara sits high on his elephant, where every soldier can see him. His army fights hard.
+[scene charge.low, clash.run 1]
+{THE FIGHT IS CLOSE} The battle could go either way. Then Dara does something small.
+[battle empty]
+{ONE SMALL CHOICE} He climbs down from his elephant, to get on a horse.
+[scene flight.panic, flight.faces 1]
+{WHERE IS DARA?} His soldiers look up. The seat on the elephant is empty. They think he is dead, so they run.
+[scene speech.leader aurangzeb, march.low them 1]
+{AURANGZEB WINS} Aurangzeb wins, and becomes emperor. So can getting off an elephant lose you an empire? Dara found out, on one hot day in May.

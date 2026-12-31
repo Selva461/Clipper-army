@@ -1,0 +1,49 @@
+// Facts (Minhaj-i-Siraj, Tabaqat-i-Nasiri; the Kanai Barasi rock inscription near Guwahati, dated 1206, says the Turks who came were destroyed; not re-checked against the text on 25 Dec 2026): 1206.
+// Bakhtiyar Khalji, who had taken Bengal, marched north through Kamarupa towards Tibet. Coming back beaten and hungry, his army found the stone bridge over the river broken; most of the men drowned trying to cross.
+// Minhaj says only about a hundred came home, of about ten thousand riders.
+title: He Went to Conquer Tibet. The Bridge Home Was Gone.
+opening: The bridge
+about: Kamarupa, in today's Assam, 1206. Bakhtiyar Khalji marches north to conquer Tibet, and has to come back the same way.
+source: Minhaj-i-Siraj, Tabaqat-i-Nasiri; Kanai Barasi rock inscription
+tags: #history #india #assam #kamarupa #indianhistory
+thumb: THE BRIDGE / IS GONE
+thumb scene: north 3
+long: no
+ground: green
+hills: 1.4
+stream: 620-820
+forest: 40-500 40-300
+forest: 1420-1880 40-300
+
+north: Kamarupa | red | skin=#9a7050
+south: Bakhtiyar's riders | green | skin=#b08a6a
+place: Kamarupa, 91.75, 26.18
+
+unit: km_a | north | archer | Kamarupa's men | left row 1 300x70 | kamarupa, the people of kamarupa, local army
+unit: km_b | north | light | | right row 1 300x70
+unit: bk_m | south | steppe_rider | Bakhtiyar's riders | middle row 2 420x90 | his riders, his army, ten thousand riders, the riders
+hero: Bakhtiyar | bk_m | Bakhtiyar Khalji, who had just taken Bengal | helmet=conic helmetColor=#c8d0d8 gem=#1fae5a armor=scale armorColor=#4a6a3a cape=#b0d84a fur=#6a4526 beard=#17100a hair=#17100a legs=trousers legColor=#4a3a2c sleeves=yes coat=#8a5f3a mane=#2a1c14
+hero: Prithu | km_a | the king of Kamarupa; old books disagree about his name | helmet=none crown=band gem=#ff7a1a armor=scale armorColor=#a8321e cape=#2a7fd0 beard=#120d0a hair=#120d0a skin=#9a7050 legs=trousers legColor=#e8dcc0 sleeves=yes | on foot
+set: bk_m | km_a km_b | river
+
+phase north day: bk_m forward 120
+phase back haze: bk_m back 200; km_a+km_b forward 120
+phase river storm: bk_m falls 20; bk_m flees
+
+# Opening
+[battle north]
+Bakhtiyar Khalji has just taken Bengal. Now he wants Tibet, and the only way is north, through Kamarupa.
+
+## Short: bridge | The bridge home was gone | He Went to Conquer Tibet. The Bridge Home Was Gone.
+[scene march.low, speech.leader bakhtiyar 1]
+What if the way home disappears behind you? It is 1206. Bakhtiyar Khalji has just conquered Bengal, and now he rides north, to conquer Tibet.
+[scene march.side, river.cross 1]
+{OVER THE BRIDGE} His ten thousand riders cross an old stone bridge. Then they go up into the mountains.
+[scene bread.hungry, flight.faces 1]
+{BEATEN AND HUNGRY} But the mountain people beat them back. Hungry and tired, they turn round, and ride home.
+[scene march.blocked, river.trapped 1]
+{THE BRIDGE IS GONE} When they reach the river, the bridge is broken. And the army of Kamarupa is right behind them.
+[battle river]
+{INTO THE WATER} So they ride into the deep, fast river. Most of them drown.
+[scene speech.leader bakhtiyar dusk, speech.men bakhtiyar dusk 2]
+{ABOUT A HUNDRED} An old book says only about a hundred came home. A stone in Assam still says the Turks were destroyed. So what if the way home disappears? Then you should never have left it.

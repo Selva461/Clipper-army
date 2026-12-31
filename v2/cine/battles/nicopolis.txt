@@ -1,0 +1,51 @@
+// Facts (Jean Froissart, Chronicles; Johann Schiltberger, who was taken prisoner there; not re-checked against the text on 25 Dec 2026): 25 September 1396, Nicopolis on the Danube. A crusade army of Hungarians, French knights and others
+// under King Sigismund against Sultan Bayezid I. The French knights refused to let the Hungarians go first, charged uphill alone through the light troops and a line of stakes, and found the Sultan's best soldiers waiting behind the hill. They were beaten and many were captured.
+title: The Knights Who Wouldn't Wait
+opening: Who goes first
+about: Nicopolis, on the Danube, 1396. A great crusade army faces the Ottoman sultan Bayezid. The French knights insist on charging first.
+source: Jean Froissart, Chronicles; Johann Schiltberger, memoir
+tags: #history #crusades #ottoman #bulgaria #medievalhistory
+thumb: WE / GO / FIRST
+thumb scene: lines 3
+long: no
+ground: green
+hills: 1.3
+ridge: 320 560 9
+stakes: 560-1360 560 north
+
+north: Bayezid's army | green | skin=#c8a080
+south: The crusaders | blue
+place: Nicopolis, 24.90, 43.70
+
+unit: ba_l | north | light | Light troops | middle row 1 460x60 | light troops
+unit: ba_m | north | turban | Bayezid's best soldiers | middle row 3 460x90 | bayezid's army, best soldiers, ottomans
+unit: fr_k | south | horse_knight | The French knights | middle row 2 360x70 | french knights, knights, the french
+unit: hu_m | south | footman | The Hungarians | middle row 3 420x70 | hungarians, sigismund's army
+hero: Sigismund | hu_m | Sigismund, king of Hungary | helmet=none crown=yes gem=#ffd23f armor=plate armorColor=#ff8a2a cape=#1a8a2a capeTrim=#ffd23f beard=#c8862e hair=#c8862e legs=trousers legColor=#c9ced4 sleeves=yes coat=#7a5232 mane=#2a1a10
+hero: Bayezid | ba_m | Bayezid I, the Ottoman sultan called the Thunderbolt | helmet=turban helmetColor=#ffe0e0 gem=#3fa7ff armor=scale armorColor=#1a5a3a cape=#e8a0ff beard=#2a1e16 hair=#2a1e16 skin=#c8a080 legs=trousers legColor=#e8dcc0 sleeves=yes coat=#1a1410 mane=#0c0a08
+set: fr_k hu_m | ba_l ba_m | hill
+
+phase lines day: ba_l+ba_m forward 20
+phase charge day: fr_k forward 260; fr_k meets ba_l; ba_l flees
+phase hill haze: fr_k forward 160; fr_k meets ba_m; fr_k falls 50
+phase end dusk: fr_k flees; hu_m flees
+
+# Opening
+[battle lines]
+A great crusade army faces the Ottoman sultan by the Danube. The French knights want to go first.
+
+## Short: wait | The knights wouldn't wait | The Knights Who Wouldn't Wait
+[scene charge.wait, speech.leader sigismund 1]
+What happens when everyone wants to be the hero? It is 1396, at Nicopolis, on the Danube. King Sigismund of Hungary leads a huge crusade against Sultan Bayezid.
+[scene speech.leader sigismund, speech.laugh 1]
+{WE GO FIRST} Sigismund wants to send his foot soldiers in first, to clear the way. The French knights refuse. The glory must be theirs.
+[scene charge.low, charge.side 1]
+{UPHILL} So they charge alone, up the hill. They smash through the light troops, and a line of sharpened stakes.
+[scene charge.low dusk, hill.wait them 1]
+{OVER THE HILL} Tired, many now on foot, they reach the top of the hill. And there, waiting, stand the sultan's best soldiers.
+[battle hill]
+{THE TRAP} The knights are beaten and surrounded. Many are captured.
+[battle end]
+{THE CRUSADE FAILS} The rest of the army breaks.
+[scene speech.leader bayezid them dusk, speech.leader sigismund dusk 1]
+So what happens when everyone wants to be the hero? Nobody wins.

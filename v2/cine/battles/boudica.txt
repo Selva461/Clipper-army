@@ -1,0 +1,139 @@
+// Facts: Tacitus, Annals 14.29-37; Cassius Dio, Roman History 62.1-12 (LacusCurtius translations, checked 22 Dec 2026).
+// The two disagree on numbers and on how she died; the story says so. Nobody knows where the last battle was. The violence against her family is told gently: children watch this.
+title: Rome Hurt the Wrong Queen — Until Her Own Wagons Trapped Her
+opening: The queen who burned three cities
+about: Britain, about AD 60. Rome takes a kingdom from a widow and her two daughters. Boudica answers by burning three Roman towns to the ground. Then ten thousand Romans choose the place for one last battle.
+about: This episode follows Tacitus and Cassius Dio: the broken promise, the burning towns, the empty island, the narrow valley, and the wagons.
+source: Tacitus, Annals, book 14 (14.29-37); Cassius Dio, Roman History, book 62 (62.1-12)
+tags: #history #boudica #ancientrome #britain #battle
+brief: Boudica 60 AD: The Queen Who Burned Three Roman Towns | 0 1 2 4 5 17 18 19 21 23 24 25 26 29
+thumb: SHE BURNED / THREE ROMAN TOWNS / THEN THIS
+thumb scene: charge 4
+poster: boudica | charge | HERE SHE COMES
+poster: suetonius | trapped | NO WAY OUT
+ground: green
+north: Romans | red
+south: Britons | green
+place: Camulodunum, 0.90, 51.89
+place: Londinium, -0.09, 51.51
+place: Verulamium, -0.36, 51.75
+place: Mona, -4.35, 53.28
+
+unit: rom | north | legionary | 10,000 Romans | middle row 1 460x110 | romans, roman, roman soldiers, ten thousand
+unit: ral | north | spearman | | mid-left row 2 200x70
+unit: rar | north | spearman | | mid-right row 2 200x70
+unit: rcl | north | rider | | left row 2 120x70 | roman horsemen
+unit: rcr | north | rider | | right row 2 120x70
+unit: bm | south | swordsman | Boudica's army | middle row 1 640x150 | britons, big army, green army
+unit: bl | south | swordsman | | left row 1 460x150
+unit: br | south | swordsman | | right row 1 460x150
+unit: ch | south | chariot | Chariots | middle row 3 260x50 | chariots, chariot
+unit: wag | south | chariot | Their own wagons | middle row 4 1300x40 | wagons, families
+hero: Boudica | ch | Queen of the Iceni. She leads the green army | mount=chariot crown=ring curls=yes hair=#d2561c skin=#e0b294 armor=no trim=#ffd05a cape=#9be02a capeTrim=#ffd05a fur=#c8a070 weapon=spear greaves=no coat=#d8c8b0 mane=#ffffff
+hero: Suetonius | rom | He leads the Romans, the red army | helmet=monte helmetColor=#c0392b plume=#ffd05a armorColor=#f4f6f8 fur=#4a3626 trim=#c0392b cape=#5c0a0a capeTrim=#f4f6f8 hair=#8a8078 coat=#5a3820
+
+// Tacitus 14.34: a narrow place with woods behind the Romans and nobody able to come around.
+forest: 330-1590 20-170
+forest: 10-300 20-430
+forest: 1620-1910 20-430
+
+phase stand dawn: bm+bl+br back 40
+phase charge day: bm forward 130; bl forward 100; br forward 100; bl right 90; br left 90
+phase wait haze: bm meets rom; bl becomes 330x170; br becomes 330x170; bm falls 80
+phase wedge haze: rom forward 130; bm back 160; bm falls 45; ral forward 160; rar forward 160
+phase horse haze: rcl left-of bl 130x120; rcr right-of br 130x120; bl back 70; br back 70
+phase trapped dusk: bm back 60; bl back 60; br back 60; bm falls 25; bl falls 35; br falls 35; rom forward 90; ral forward 90; rar forward 90
+
+# Opening | Rome hurt the wrong queen | Rome Took Her Kingdom. She Burned Three Cities | Who was the queen that burned down three Roman towns? This is Britain, almost two thousand years ago.
+[battle stand]
+{TEN THOUSAND MEN} Ten thousand Romans are standing in a narrow valley. In front of them is an army so big that they cannot see the end of it. {SHE HAS BURNED THREE TOWNS} It has already burned three Roman towns. And a woman is leading it.
+[hero boudica stand]
+This is Boudica. She is a queen, and she is very angry. {LOOK AT HER} A Roman writer says she was tall, with a big gold ring around her neck, and red brown hair down to her hips. He says her eyes were fierce, and her voice was rough.
+[hero suetonius stand]
+And this is Suetonius. He leads the Romans. {HE CHOSE THIS PLACE} He has far fewer men. But he picked this valley himself, and he picked it for a reason.
+
+## The whole battle in one minute
+[battle charge]
+{A GIANT ARMY} A giant army is running at ten thousand Romans. And a queen leads it. Rome took her land, and hurt her daughters. So she burned three towns, even London.
+[battle stand]
+{^LOOK AT THE BACK} Her people are so sure of winning, that they bring their families. They sit on wagons, at the back, like people at a football game.
+[battle charge]
+{^THE VALLEY GETS NARROW} But the valley gets narrow. There is no room to swing a sword.
+[battle wait]
+{THE ROMANS WAIT} And the Romans wait. Then they throw their spears.
+[battle trapped]
+{^HER OWN WAGONS} So her army turns around, to run. But the wagons are in the way. Nobody can get out.
+[hero boudica stand]
+{HER NAME WAS BOUDICA} Her name was Boudica. She lost. But today, she has a statue in London. The town that she burned.
+
+# The broken promise | The king tried to be nice to Rome | He Left Half His Kingdom to Rome. Rome Took It All | Why did a king leave a part of his kingdom to the emperor of Rome?
+[hero boudica stand]
+{A KING MAKES A PLAN} Boudica's husband was a king in the east of Britain. He was a friend of Rome. When he died, he left his kingdom to two sides. One part was for his daughters. One part was for the emperor, Nero. {HE THOUGHT THEY WOULD BE SAFE} He thought that would keep his family safe.
+Do you think it worked?
+[battle stand]
+{ROME TOOK EVERYTHING} It did not work. Roman soldiers walked in and took everything. They took the land, and the houses. They beat the queen, and they hurt her daughters.
+{THE WRONG FAMILY} They thought she was just a widow, on a small island, far away from Rome. They were very wrong.
+And there was more. {THE LOAN} A very rich man in Rome, called Seneca, had lent the Britons a huge amount of money. Cassius Dio says they never even wanted it. Then he asked for all of it back, at once.
+So the farmers were angry, and the leaders were angry, and now the queen was angry too. {ONE SPARK} What happens when a whole country is angry, and one person stands up?
+[hero boudica charge]
+{A HUNDRED THOUSAND PEOPLE} They came to her. Dio says it was a hundred and twenty thousand people. She climbed up on a hill of earth, and she talked to them. She was not asking for her crown back. She wanted them to be free.
+
+# The island of the Druids | The soldiers were too scared to move | Roman Soldiers Froze When They Saw This Island | Why were the best soldiers in the world too scared to move? In Britain, Queen Boudica is about to fight Rome.
+[map -1.7 52.4 520: mark Mona | The Roman army | red; mark Camulodunum | Camulodunum | blue; pulse Camulodunum]
+{THE ROMAN ARMY IS AWAY} And look at the map. The Roman general is far away in the west, fighting on an island called Mona. There is almost nobody left to stop her.
+[hero suetonius stand]
+{WHY WAS HE THERE?} Why was he so far away? Mona was a holy island. It was the home of the Druids, the wise men of Britain. Many people who ran from Rome went to hide there. Suetonius wanted to end that.
+[map -4.0 53.1 130: swords Mona | The island of Mona; pulse Mona]
+{THE SOLDIERS FREEZE} His soldiers came to the beach, and then they stopped. Women in black ran between the enemy soldiers, with wild hair and burning torches. The Druids lifted their hands to the sky, and they shouted curses.
+The Romans just stood there. They were the best soldiers in the world, and they could not move their legs. {"ARE YOU AFRAID?"} Then their general shouted at them, and they shouted at each other. And they walked forward, and they took the island.
+{A MESSAGE ARRIVES} He had won. And then a message came. Behind you, the whole country is on fire.
+[map 0.6 51.8 160: mark Camulodunum | Camulodunum | red; pulse Camulodunum]
+{STRANGE SIGNS} People in the Roman towns had been scared for days. Tacitus tells the stories they told each other. A statue of Victory fell down, with its back to the enemy, as if it was running away. {SCREAMS IN AN EMPTY THEATRE} People heard screams in the empty theatre. They said the sea had turned red.
+Were the stories true? Probably not. But when people are afraid, they see signs everywhere. And this time, they were right to be afraid.
+
+# Three towns | She burned London to the ground | The Roman General Gave Up London to Beat Her | Why did a Roman general leave London, when the people begged him to stay? Boudica is a queen in Britain, and she is at war with Rome.
+[map 0.2 51.8 170: mark Camulodunum | Camulodunum | red; swords Camulodunum | The first town burns]
+{THE FIRST TOWN} The first town is Camulodunum. Today it is called Colchester. It has no wall around it. The people ask for help, and they get two hundred soldiers. {THE LAST ONES HIDE IN THE TEMPLE} The last ones hide in the temple. They hold out for two days.
+A whole Roman legion comes running to save them. {SHE BEATS THEM TOO} She beats them too. Only the men on horses get away.
+[map -0.6 52.0 420: route Mona > -2.7,52.7 > -1.2,52.2 > Londinium red; route Camulodunum > 0.4,51.7 > Londinium blue; mark Londinium | London | red; pulse Londinium]
+{THE GENERAL RUNS TO LONDON} Now Suetonius hurries back across the whole island, and he gets to London first. London has no wall, and he has too few men. The people beg him to stay. What would you do?
+{HE LEAVES} He leaves. Tacitus says he gave up one town to save everything else. Anyone who could walk went with him. Everyone who stayed behind was killed.
+[map -0.2 51.7 130: swords Londinium | London; swords Verulamium | Verulamium; mark Camulodunum | Camulodunum | red]
+{THREE TOWNS GONE} London burns. Then a third town burns, Verulamium. Tacitus says about seventy thousand people died in those three towns. It was a terrible time, for everyone.
+
+# The valley | He picked the perfect place | 10,000 Romans vs a Giant Army: The Trick Was the Valley | Why did ten thousand Romans stand in a narrow valley, and wait for a giant army? Queen Boudica has burned three Roman towns. Now she is coming for them.
+[battle stand]
+{WHERE WAS IT?} Now both armies are here, in one valley. And here is something strange. Nobody knows where this valley is. People are still looking for it today.
+{^A FOREST BEHIND, A GAP IN FRONT} But we know what it looked like. There was thick forest behind the Romans, so nobody could come from the back. The sides were narrow, so nobody could come around. There was only one way in.
+[hero boudica stand]
+{SHE RIDES TO EVERYONE} Boudica rides along her army in a chariot, with her two daughters in front of her. She says, I am not here as a queen. {"WIN, OR DIE"} I am here as a woman who lost her freedom. We win today, or we die. That is what I will do. The men can live as slaves, if they want.
+[battle stand]
+{THEY BROUGHT THEIR FAMILIES} Her people are so sure of winning that they brought their families to watch. {^LOOK AT THE BACK} The families sit on wagons, in a long line at the end of the field. Remember those wagons.
+[hero suetonius stand]
+{THE MAN WHO DID NOT COME} Suetonius had asked for more men. A whole legion was waiting in the west. But the officer there was called Postumus, and he said no. He did not come. So ten thousand is all there is.
+{"DO NOT LISTEN TO THE NOISE"} Suetonius talks to his soldiers. Do not listen to the noise, he says. Stay close together. Throw your spears, then use your shields and your swords. And do not stop to pick up gold. When we win, you can have everything.
+[battle charge]
+{THEY ALL RUN IN} And then the giant army runs at the gap, with a great shout. {^NOW THEY ARE TOO CLOSE} But look from above. The valley gets narrow. They push together, tighter and tighter. Soon there is no room to swing a long sword.
+
+# The wagons | Her own wagons trapped her | Boudica's Own Wagons Lost Her the War | How can your own wagons lose you a battle? The giant army of Queen Boudica is attacking the Romans. Behind it, the families sit on wagons, to watch.
+[battle wait]
+{THE ROMANS DO NOT MOVE} The Romans do not move. They wait until they cannot miss. Then they throw their heavy spears, all of them, right into the crowd.
+[battle wedge]
+{NOW THEY PUSH} And now they push forward, in the shape of an arrowhead. Big shields in front, short swords behind them. A short sword works very well when there is no room.
+[battle horse]
+{HORSES ON BOTH SIDES} The Roman horsemen come in on the sides. The big army starts to step back. Then it turns around to run.
+[battle trapped]
+{^THE WAGONS ARE IN THE WAY} But where can they go? Look at the back. The wagons are in the way. The families came to see them win. Now they are a wall, and nobody can get out.
+Tacitus says that some people counted eighty thousand Britons dead, and only four hundred Romans. {CAN THAT BE TRUE?} Those are Roman numbers, so be careful with them. But she lost, and she lost everything.
+[hero suetonius stand]
+{AND POSTUMUS?} When Postumus heard about it, he could not live with the shame. His men had missed the biggest battle of their lives, because he said no.
+{WHY DID SHE LOSE?} So why did the bigger army lose? She had more people. She had more courage, maybe. {HE CHOSE THE PLACE} But he chose the place, and she did not. In that valley, being many did not help her. It hurt her.
+
+# What happened to Boudica | She lost, and nobody forgot her | Two Romans Tell Two Endings for Queen Boudica | How can one queen die in two different ways? Boudica burned down London, and then she lost the last battle against Rome.
+[hero boudica stand]
+{WHAT HAPPENED TO HER?} And Boudica? One Roman writer says she took poison. Another says she got sick and died, and her people cried for her, and gave her a rich funeral.
+{WHO TOLD THIS STORY?} And here is something to think about. Everything we know about her was written by Romans. They were her enemies. Not one word from her own people is left.
+[battle charge]
+{EVEN HER ENEMIES} But even her enemies wrote that she was brave, and clever, and that they were afraid of her. Dio says the thing that hurt Rome most was that a woman had done this to them.
+[hero boudica stand]
+{THEY STILL REMEMBER HER} Rome won that day. But today there is a big statue of her in London, the city she burned down. She is standing in her chariot, with her two daughters beside her.

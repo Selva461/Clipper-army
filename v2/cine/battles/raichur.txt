@@ -1,0 +1,48 @@
+// Facts (Fernao Nunes, chronicle of Vijayanagara, who was there or near; not re-checked against the text on 25 Dec 2026): May 1520, Raichur. Krishnadevaraya of Vijayanagara against Ismail Adil Shah of Bijapur.
+// Nunes says the first part of the Vijayanagara army broke and fled; the king rode forward, ordered that anyone running away be cut down, and charged himself, and the army turned and won. Raichur fort then fell.
+title: His Army Was Running Away. So the King Rode the Other Way.
+opening: The fort by the river
+about: Raichur, 1520. Krishnadevaraya of Vijayanagara wants the fort of Raichur back. Then his first line breaks.
+source: Fernao Nunes, chronicle of Vijayanagara
+tags: #history #india #vijayanagara #krishnadevaraya #hampi
+thumb: TURN / AROUND
+thumb scene: lines 3
+long: no
+ground: dry
+hills: 1.0
+
+north: Bijapur | green | skin=#a87c5c
+south: Vijayanagara | red | skin=#8a5a3c
+place: Raichur, 77.36, 16.20
+
+unit: bi_m | north | turban | Bijapur's army | middle row 1 420x80 | bijapur, the enemy
+unit: bi_r | north | horse_archer | | right row 1 240x60
+unit: vj_m | south | turban | Vijayanagara | middle row 1 460x80 | vijayanagara, his army, the first line
+unit: vj_el | south | elephant | | left row 2 220x60
+unit: vj_k | south | light_rider | The king's riders | middle row 3 260x60 | the king's riders
+hero: Krishnadevaraya | vj_k | Krishnadevaraya, emperor of Vijayanagara | helmet=none crown=tiara gem=#25e0c8 armor=plate armorColor=#ffcf3a cape=#e02040 beard=#120d0a hair=#120d0a skin=#8a5a3c legs=trousers legColor=#f2e8d0 sleeves=yes coat=#ffffff mane=#ffffff
+hero: Ismail | bi_m | Ismail Adil Shah, sultan of Bijapur | helmet=turban helmetColor=#e0ffe0 gem=#ff7a1a armor=mail armorColor=#3a6a3a cape=#c8a0ff beard=#17100a hair=#17100a skin=#a87c5c legs=trousers legColor=#e8dcc0 sleeves=yes coat=#2a2018 mane=#0c0a08
+set: vj_m vj_el vj_k | bi_m bi_r | plain
+
+phase lines day: bi_m+bi_r back 20
+phase break day: bi_m meets vj_m; vj_m back 160
+phase turn haze: vj_k forward 260; vj_m forward 120
+phase win dusk: bi_m falls 40; bi_m+bi_r flees
+
+# Opening
+[battle lines]
+The fort of Raichur belongs to Bijapur. Krishnadevaraya wants it back.
+
+## Short: turn | The king rode the other way | His Army Was Running Away. So the King Rode the Other Way.
+[scene march.elephants, speech.leader krishnadevaraya 1]
+What does a king do when his army runs away? It is 1520, at Raichur. Krishnadevaraya of Vijayanagara wants the fort back from Bijapur.
+[battle break]
+{THE LINE BREAKS} But Bijapur hits his first line hard, and it breaks. His men turn, and run.
+[scene flight.panic, speech.leader krishnadevaraya 1]
+{THE KING STAYS} Krishnadevaraya does not run. He rides forward, and gives a hard order: nobody runs past me.
+[battle turn]
+{HE CHARGES} Then he charges himself, straight into the enemy. His men see their king, and turn round.
+[scene flight.panic them, flight.above them 1]
+{BIJAPUR BREAKS} Now it is Bijapur that runs. A few weeks later, the fort of Raichur falls too.
+[scene speech.men krishnadevaraya dusk]
+{FROM THE FRONT} So what does a king do when his army runs? Krishnadevaraya rode the other way, and they followed him.

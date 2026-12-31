@@ -1,0 +1,142 @@
+// Facts: Herodotus, Histories 7.175-228, and 9 for Plataea (LacusCurtius translation, checked 22 Dec 2026).
+// Herodotus's five million for the Persian side is not believed today; the story says that. Everything about the path and the last day is his.
+title: 300 Spartans Held the Pass — Until One Man Sold the Way Around It
+opening: The wall of three hundred
+about: Thermopylae, Greece, 480 BC. The biggest army anyone has ever seen has to squeeze through one narrow gap beside the sea. In the gap stands a king with three hundred men, and they are combing their hair.
+about: This episode follows Herodotus: the narrow pass, the four days of waiting, the Immortals, the secret path, the last morning, and the thousands of Greeks the legend forgot.
+source: Herodotus, The Histories, book 7 (7.175-228) and book 9
+tags: #history #sparta #300 #thermopylae #ancientgreece
+brief: Thermopylae 480 BC: The Last Stand of Leonidas and His 300 | 0 1 2 5 6 8 9 10 11 12 16 19 20 21
+thumb: 300 MEN / ONE NARROW GAP / BETRAYED
+thumb scene: medes 4
+poster: leonidas | behind | THEY STAYED
+poster: xerxes | turn | HE JUMPED UP
+north: Greeks | red
+south: Persians | purple
+place: Thermopylae, 22.54, 38.80
+place: Sparta, 22.43, 37.08
+place: Athens, 23.73, 37.98
+place: Hellespont, 26.40, 40.20
+place: Plataea, 23.27, 38.22
+
+unit: sp | north | hoplite | 300 Spartans | middle row 1 330x70 | spartans, three hundred, the wall
+unit: allies | north | hoplite | Other Greeks | middle row 2 520x60 | other greeks, thousands of greeks, friends
+unit: thes | north | hoplite | | mid-right row 3 260x40 | thespians, men from thespiae, seven hundred
+unit: medes | south | spearman | Persia's first wave | middle row 1 560x90 | first wave, medes
+unit: imm | south | guard | The Immortals | middle row 2 460x70 | immortals, ten thousand, best soldiers
+unit: hostl | south | spearman | | left row 2 420x200
+unit: hostr | south | spearman | The Persian army | right row 2 420x200 | persian army, persians, persian, giant army, biggest army
+hero: Leonidas | sp | King of Sparta. He leads the red army | helmet=thracian helmetColor=#e0a040 crest=side plume=#ff2a1a armorColor=#b8742c cape=#c41010 capeTrim=#e0a040 beard=#4a2c1a coat=#241c18 mane=#0e0a08
+hero: Xerxes | hostr | King of Persia. He leads the purple army | crown=tiara armor=scale armorColor=#c86af0 cape=#c9b8ff capeTrim=#ffd05a fur=#ffffff beard=#120c08 hair=#120c08 curls=yes skin=#9c7458 legs=trousers legColor=#ffd05a sleeves=yes coat=#fbf7ee mane=#ffffff
+hero: Ephialtes | imm | The man who knew the secret path | helmet=cap helmetColor=#6a6a3c tunic=#8a8456 armor=no cape=#6b3f1d capeTrim=#3a3820 beard=#7a5a34 hair=#7a5a34 greaves=no coat=#8a7a62
+
+// The mountain side of the pass, and the old wall the Greeks repaired (7.176, 7.208, 7.217). The sea side is shown on the maps.
+forest: 10-640 20-520
+wall: 720-1200 285
+
+phase stand dawn: medes+imm+hostl+hostr back 50
+phase medes day: medes meets sp 340x110
+phase immortals day: medes falls 25; medes back 200; medes left 330; imm meets sp 340x90
+phase trick haze: sp back 60; imm forward 50
+phase turn haze: sp forward 60; imm falls 55; imm back 40
+phase night dusk: imm back 190; medes gone
+phase behind dawn from night: allies flees; imm right 420
+phase last day: thes left-of sp 160x70; imm behind sp; hostl becomes 520x200; hostl right 330; hostl meets sp; sp falls 60
+phase hill dusk: sp becomes 150x90; thes becomes 90x90; sp falls 35; thes falls 35; hostr left 260; hostr forward 150
+
+# Opening | They were combing their hair | 300 Spartans Were Combing Their Hair. The Enemy Laughed | Why would soldiers comb their hair, right before a battle?
+[battle stand]
+{THE BIGGEST ARMY EVER} The biggest army anyone has ever seen is marching into Greece. It is so big that people say it drinks the rivers dry. {AND THIS IS IN THE WAY} And this small group of men is standing in its way.
+The Persian king sends a rider to look at them. What are they doing? Are they scared? Are they packing?
+{THEY ARE COMBING THEIR HAIR} They are doing exercises. And they are combing their hair.
+[hero xerxes stand]
+This is Xerxes, the king of Persia. {HE LAUGHS} He thinks it is funny. But he has a Greek man with him, who used to be a king of Sparta. And that man is not laughing.
+He says, that is what they do before they fight to the death.
+[hero leonidas stand]
+And this is Leonidas, a king of Sparta. {HE BROUGHT 300 MEN} He brought three hundred of his own men. And every one of them had a son at home, so that no family would end here.
+
+## The whole battle in one minute
+[battle medes]
+{THEY ARE COMING FOR YOU} You are a Spartan, and the biggest army in the world is running at you. This morning, you combed your hair.
+[battle stand]
+{^ONE NARROW GAP} But you stand in a narrow gap, next to the sea. It is like a crowd at one small door. Only a few can come in at once.
+[battle immortals]
+{HIS BEST MEN} So the king of Persia sends his best men, the Immortals. But they do not get in.
+[hero ephialtes night]
+{A SECRET PATH} Then one man sells him a secret. There is a path over the mountain.
+[battle behind]
+{WHO GOES HOME?} So in the morning, they are behind you. Most of the Greeks go home. But your king, Leonidas, stays. So you stay.
+[battle hill]
+{THE LAST HILL} You fight on a little hill, until your sword is gone. And your hair? Spartans comb it, before they fight to the death. You knew.
+
+# The narrow gap | A giant can not fit through a door | How Do You Stop a Giant Army? Find a Door | Why did a small army go and stand in a narrow gap? The giant army of Persia is marching into Greece.
+[map 24 39 600: route Hellespont > 24.3,40.9 > 22.7,40.5 > 22.4,39.6 > Thermopylae red; mark Athens | Athens | blue; pulse Thermopylae; mark Thermopylae | Thermopylae | blue | l]
+{HOW BIG WAS IT?} How big was the Persian army? Herodotus says more than five million people, with all the cooks and the servants. Nobody believes that today. But it was huge, and everyone agrees on that.
+[map 22.6 38.8 60: swords Thermopylae | The narrow gap]
+{ONE ROAD} To get to Athens, the army has to pass here. It is called Thermopylae. On one side there is a steep mountain. On the other side there is the sea. {AS NARROW AS A CART} In some places, Herodotus says, there was only room for one cart.
+[battle stand]
+Do you see why that is clever? {^THEY CANNOT ALL FIGHT} Look from above. If you have a hundred thousand men, but only a few can stand in front, the rest just wait. It is like a crowd trying to go through one door.
+So being big does not help here. {THE WALL} Leonidas finds an old wall in the gap. His men fix it, and they stand in front of it.
+
+# The first day | The king jumped up from his chair | Xerxes Sent His Best Men. Then He Jumped Off His Throne | Why did a king jump up from his chair three times in one day? His name is Xerxes, and he is the king of Persia. A small Greek army is blocking his road.
+[battle stand]
+{HE WAITS FOUR DAYS} Xerxes waits four days. He is sure they will run away. They do not run away. On the fifth day, he gets angry. {"BRING THEM TO ME ALIVE"} He says, go and get them, and bring them to me alive.
+[battle medes]
+{THE FIRST WAVE} The first wave runs in. The Spartans have big round shields and long spears. The Persians have shorter spears. They cannot even reach. They fight all day, and they do not get through.
+Herodotus says it became clear to everyone, and most of all to the king. {MANY PEOPLE, FEW SOLDIERS} He had very many people, but not many real soldiers.
+[battle immortals]
+{THE IMMORTALS} So he sends his best. They are called the Immortals. There are always ten thousand of them, because when one man falls, a new one takes his place.
+[battle trick]
+{ARE THEY RUNNING?} And then the Spartans turn around and run. The Immortals shout, and they chase them. {IT IS A TRICK} But it is a trick.
+[battle turn]
+{THEY TURN BACK} All at once, the Spartans turn back. The Immortals are spread out now, and they are not ready. The Spartans do it again, and again.
+[hero xerxes turn]
+{HE JUMPED UP THREE TIMES} The king is watching from his chair. Herodotus says he jumped up three times that day. He was afraid for his army.
+One Spartan had been told that the Persians have so many archers, their arrows hide the sun. {"GOOD. WE WILL FIGHT IN THE SHADE"} Good, he said. Then we will fight in the shade.
+
+# The secret path | One man sold them all | The Man Who Sold the 300 Spartans for a Reward | Why did one man tell the enemy king about a secret path? The Spartans and their friends are blocking the road into Greece. Xerxes, the king of Persia, cannot get past them.
+[battle turn]
+{TWO DAYS, AND NOTHING} Two days pass, and the gap is still closed. Xerxes does not know what to do. Then somebody asks to see him.
+[hero ephialtes night]
+This is Ephialtes. He lives near here. He wants a reward. {THERE IS A PATH} And he tells the king something worth more than ten thousand men. There is a path over the mountain. It comes down behind the Greeks.
+[map 22.5 38.78 45: route 22.42,38.80 > 22.43,38.74 > 22.52,38.74 > 22.60,38.78 red; mark Thermopylae | Leonidas | blue; pulse Thermopylae]
+{THEY WALK ALL NIGHT} That evening, when people light their lamps, the Immortals start to walk. They walk all night, up through the oak trees.
+Leonidas knew about the path. He had put a thousand men up there to guard it, men from Phocis. {DRY LEAVES} They hear feet in the dry leaves. Then the arrows come. The guards run to the top of the mountain, and get ready to die there.
+{BUT THE IMMORTALS WALK PAST} But the Immortals do not stop for them. They walk right past them, and down the other side.
+And what happened to Ephialtes? He had to run away, because the Greeks offered money for him. {ANOTHER MAN KILLED HIM} Years later, a man killed him over something else.
+
+# The last morning | They knew, and they stayed | Why Did the 300 Spartans Stay When They Could Leave? | Why did the Spartans stay, when they could still go home? A giant Persian army has found a way behind them. Leonidas is their king.
+[battle behind]
+{THE BAD NEWS} In the morning, men come running down from the hill. They are behind us. There is still a little time. {WHO GOES HOME?} If you were Leonidas, what would you do?
+He sends most of the Greeks home. But he stays, and his three hundred stay with him. A king of Sparta does not leave the place he was told to hold.
+{THE OLD WARNING} And maybe there was one more reason. Before the war, the Spartans asked the priestess at Delphi what would happen. She said, either your city falls, or your king dies. Leonidas could choose which one.
+{THEY WERE NOT ALONE} And they are not alone. Seven hundred men from a small town called Thespiae say, we are not leaving you. They stay too. Four hundred men from Thebes are also there. Herodotus says they had no choice, and most of them gave up at the end.
+[battle last]
+{THEY WALK FORWARD} This time they do not wait behind the wall. They walk out into the open, because they know how this ends. {SPEARS BREAK} They fight until their spears break. Then they use their swords.
+Leonidas falls. {FOUR TIMES} The Greeks fight over his body, and they push the Persians back four times, until they can carry him away.
+[battle hill]
+{THE LITTLE HILL} Then the Immortals arrive behind them. The last men climb onto a little hill, and stand close together. Herodotus says that when their swords were gone, they fought with their hands and their teeth.
+And then the arrows came, from every side. {AND IT WAS QUIET} And then it was quiet.
+
+# The man who came home | One of the 300 came home alive | One of the 300 Spartans Came Home. Nobody Would Talk to Him | Why did a whole city stop talking to one man? Three hundred Spartans went to fight the Persians, at a narrow gap in Greece.
+[battle turn]
+{TWO SICK MEN} Two of the three hundred were not in that last fight. Their names were Eurytus and Aristodemus. They had a bad sickness in their eyes, and they could hardly see. Leonidas had sent them away to rest.
+{HE GOES BACK, BLIND} Then they heard that the Immortals were coming. Eurytus put on his armour, and he told his servant to lead him to the battle. He could not see. He walked in anyway, and he died there.
+[battle behind]
+{HE DOES NOT GO} Aristodemus did not go. He was sick, and he was afraid, and he went home. What do you think happened, when he walked back into Sparta?
+[map 22.45 37.6 200: route Thermopylae > 22.7,38.3 > 22.8,37.8 > Sparta red; mark Sparta | Sparta | red | l]
+{NOBODY SPEAKS TO HIM} Nobody spoke to him. If his fire went out, nobody would give him a light. They gave him a new name, Aristodemus the coward. And he had to live with it for a whole year.
+[battle medes]
+{ONE MORE BATTLE} Then came the next big battle, at Plataea. Aristodemus ran out in front of everyone, and he fought like a man on fire. He died there. Herodotus says nobody fought better than him that day.
+{IS THAT BRAVE?} But the Spartans gave him no prize. They said he only wanted to die. So was he a coward, or was he the bravest of them all? What do you think?
+
+# What the legend forgot | It was never only three hundred | It Was Never Only 300: What the Movie Forgot | Who did everybody forget, when they told the story of the three hundred Spartans? They stood in a narrow gap in Greece, against the giant army of Persia.
+[battle stand]
+{WERE THERE ONLY 300?} So was it really three hundred against the world? Not quite. {^COUNT THEM} Look at the blocks behind the Spartans. Thousands of other Greeks fought in that gap for two days. And seven hundred Thespians died there on the last morning.
+More Thespians died than Spartans. But they came from a small town, and almost nobody remembers their name. {SAY IT: THESPIAE} Now you do.
+[map 23.2 38.3 200: route Thermopylae > 22.9,38.6 > Athens red; mark Athens | Athens burns | red; mark Plataea | Plataea | blue; swords Plataea]
+{DID THEY LOSE?} And did they lose? Yes. The Persians came through, and they burned Athens. But the next year, the Greeks met them again at Plataea. This time they came together, in one big army. And they won.
+[hero leonidas stand]
+{WHAT THE STONE SAYS} Later, the Greeks put a stone on that little hill. It asks you for a favour. Stranger, go and tell the Spartans that we are lying here, because we did what they asked.
+[battle medes]
+{ONE GOOD PLACE} So what did Leonidas understand? You do not have to be big. {^STAND IN THE RIGHT PLACE} You have to stand in the right place, with people who will not leave.

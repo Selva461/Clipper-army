@@ -1,0 +1,49 @@
+// Facts (Polybius, Histories 5.79-86; not re-checked against the text on 25 Dec 2026): 217 BC, Raphia near Gaza. Ptolemy IV of Egypt against Antiochus III of the Seleucids. Antiochus had 102 Indian elephants,
+// Ptolemy 73 smaller African (forest) elephants, which, Polybius says, could not stand the smell, the noise or the size of the Indian ones and fled. Antiochus won on his wing but chased too far; Ptolemy's phalanx, with many newly trained Egyptians, won the centre and the battle.
+title: African Elephants Against Indian Elephants
+opening: Elephant against elephant
+about: Raphia, near Gaza, 217 BC. For the only time we know of, African elephants fight Indian elephants.
+source: Polybius, Histories 5.79-86
+tags: #history #egypt #ptolemy #seleucid #ancienthistory
+thumb: ELEPHANT / VS / ELEPHANT
+thumb scene: lines 3
+long: no
+ground: dry
+hills: .7
+
+north: Antiochus' army | blue
+south: Ptolemy's army | orange | skin=#9a6a48
+place: Raphia, 34.25, 31.29
+
+unit: an_el | north | elephant | Indian elephants | left row 1 300x60 | indian elephants, his elephants, the big elephants
+unit: an_m | north | pikeman | Antiochus' phalanx | middle row 1 420x90 | antiochus' army, his phalanx
+unit: an_r | north | rider | Antiochus' riders | right row 1 240x60 | his riders, antiochus' riders
+unit: pt_el | south | elephant | African elephants | left row 1 260x50 | african elephants, small elephants
+unit: pt_m | south | pikeman | Ptolemy's phalanx | middle row 1 460x100 | ptolemy's army, phalanx, egyptians
+unit: pt_r | south | rider | | right row 1 220x60
+hero: Ptolemy | pt_m | Ptolemy IV, king of Egypt | helmet=none crown=band gem=#25e0c8 armor=plate armorColor=#ffcf6a cape=#1aa0ff beard=no hair=#3a2a1a coat=#efe6d2 mane=#ffffff
+hero: Antiochus | an_r | Antiochus III, the Seleucid king | helmet=thracian helmetColor=#e8e8e8 crest=wings armor=plate armorColor=#3a6ad8 cape=#ffd8f0 beard=no hair=#3a2a1a coat=#5a3820 mane=#2a1a10
+set: pt_el pt_m pt_r | an_el an_m an_r | plain
+
+phase lines day: an_el+an_m+an_r back 20
+phase beasts haze: pt_el meets an_el; pt_el back 200
+phase chase haze: an_r forward 300; pt_r flees
+phase phalanx dusk: pt_m meets an_m; an_m falls 40; an_m flees
+
+# Opening
+[battle lines]
+Two kings, two phalanxes, and something nobody has seen before: elephants on both sides.
+
+## Short: beasts | Elephant against elephant | African Elephants Against Indian Elephants
+[scene charge.lines them, charge.lines 2, charge.wait them 3]
+What happens when elephants fight elephants? It is 217 BC, at Raphia, near Gaza. Ptolemy of Egypt brings African elephants. Antiochus brings Indian ones.
+[battle beasts]
+{THE ELEPHANTS MEET} The old book says the African elephants were smaller. They could not stand the smell and the noise of the Indian ones, and they ran.
+[battle chase]
+{TOO FAR} Antiochus charges with his riders, and beats the side in front of him. Then he keeps chasing, far away from the battle.
+[scene speech.leader ptolemy, pikes.front 1]
+{THE CENTRE} Meanwhile, Ptolemy rides to his own phalanx in the middle. Many of his soldiers are Egyptians, trained just for this war.
+[battle phalanx]
+{THE PHALANX WINS} His phalanx pushes, and the enemy phalanx breaks.
+[scene speech.leader antiochus them dusk, speech.men antiochus them dusk 2]
+{TOO LATE} When Antiochus rides back, the battle is lost. So what happens when elephants fight elephants? This time, the elephants did not decide it.

@@ -1,0 +1,48 @@
+// Facts (Strabo, Geography 15.2.9; Appian, Syrian Wars 55; Plutarch, Demetrius 28-29; Diodorus 20-21; not re-checked against the text on 25 Dec 2026): about 305 BC Seleucus crossed the Indus and fought or faced Chandragupta Maurya;
+// the war ended in a treaty: Seleucus gave up lands in the east, and got 500 war elephants. In 301 BC at Ipsus those elephants blocked Demetrius' riders from coming back to help his father Antigonus, who was killed, and Seleucus' side won.
+title: He Gave Away a Whole Land for 500 Elephants
+opening: The deal
+about: The Indus, about 305 BC. Seleucus, one of Alexander's generals, meets Chandragupta Maurya, and makes a very strange deal.
+source: Strabo, Geography 15.2.9; Appian, Syrian Wars 55; Plutarch, Demetrius 28-29
+tags: #history #india #chandraguptamaurya #maurya #alexanderthegreat
+thumb: 500 / ELEPHANTS
+thumb scene: deal 3
+long: no
+ground: dry
+hills: .8
+
+north: Antigonus' army | blue
+south: Seleucus' army | purple
+place: Ipsus, 31.02, 38.93
+
+unit: an_m | north | pikeman | Antigonus' army | middle row 1 460x90 | antigonus' army, phalanx
+unit: an_r | north | rider | Demetrius' riders | right row 1 280x60 | demetrius' riders, riders, his son
+unit: se_el | south | elephant | The 500 elephants | middle row 1 460x60 | elephants, five hundred elephants, war elephants
+unit: se_m | south | pikeman | Seleucus' army | middle row 2 460x90 | seleucus' army, his army
+unit: se_r | south | rider | | left row 1 220x60
+hero: Seleucus | se_m | Seleucus, once a general of Alexander | helmet=thracian helmetColor=#e0d090 crest=lion armor=plate armorColor=#b07ad8 cape=#4a1f6a beard=#5a3a20 hair=#5a3a20 coat=#efe6d2 mane=#ffffff
+hero: Chandragupta | se_el | Chandragupta Maurya, emperor of India | mount=elephant helmet=none crown=tiara gem=#25e0c8 armor=scale armorColor=#d07a1a cape=#ffe8a0 hair=#120d0a beard=#120d0a skin=#8a5a3c legs=trousers legColor=#f2e8d0
+set: se_el se_m se_r | an_m an_r | plain
+
+phase deal day: an_m+an_r back 20
+phase chase haze: an_r forward 300; se_r flees
+phase wall haze: se_el right 300; se_el meets an_r
+phase alone dusk: an_m falls 40; an_m flees
+
+# Opening
+[battle deal]
+Seleucus once marched with Alexander. Now he wants Alexander's lands in the east. But India has a new emperor.
+
+## Short: elephants | 500 elephants for a land | He Gave Away a Whole Land for 500 Elephants
+[scene speech.pair, march.elephants 1]
+Would you give away a whole country, for elephants? About 305 BC, Seleucus, one of Alexander's old generals, marched to India. There he met Chandragupta Maurya.
+[scene speech.leader chandragupta, march.elephants 1]
+{A STRANGE DEAL} They fought, and then they made a deal. Seleucus gave up his lands in the east. And Chandragupta gave him 500 war elephants.
+[battle chase]
+{FOUR YEARS LATER} Four years later, at Ipsus, Seleucus fights another of Alexander's generals. The enemy riders chase his riders far away.
+[battle wall]
+{A WALL OF ELEPHANTS} Then Seleucus moves the elephants in between. The enemy riders cannot get back to help.
+[battle alone]
+{LEFT ALONE} Their army is left alone, and it breaks. Their old king, Antigonus, is killed.
+[scene speech.leader seleucus dusk, speech.men seleucus dusk 2]
+{WORTH IT} Seleucus wins a huge empire. So would you give away a country for elephants? Seleucus did. And it paid off.

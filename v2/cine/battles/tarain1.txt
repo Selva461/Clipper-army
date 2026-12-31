@@ -1,0 +1,50 @@
+// Facts (Minhaj-i-Siraj, Tabaqat-i-Nasiri; as told there, not re-checked against the text on 25 Dec 2026): 1191, Tarain, north of Delhi. Prithviraj's army beat both wings of the Ghurid army.
+// The Sultan charged Govind Rai of Delhi, who sat on an elephant, and broke two of his teeth with a lance; Govind Rai's javelin wounded the Sultan's arm. A young Khalji soldier jumped up behind the reeling Sultan and carried him out of the battle.
+title: One Soldier Carried a Sultan Out of a Lost Battle
+opening: The falling sultan
+about: Tarain, north of Delhi, 1191. Muhammad of Ghor attacks Prithviraj Chauhan, and is nearly killed by a spear thrown from an elephant.
+source: Minhaj-i-Siraj, Tabaqat-i-Nasiri
+tags: #history #india #prithvirajchauhan #indianhistory #battle
+thumb: HE / CAN'T / HOLD ON
+thumb scene: lines 3
+long: no
+ground: dry
+hills: .8
+
+north: Prithviraj's army | orange | skin=#8a5a3c
+south: Muhammad's army | green | skin=#b08a6a
+place: Tarain, 76.82, 29.88
+
+unit: pr_el | north | elephant | War elephants | middle row 1 420x60 | elephants
+unit: pr_m | north | turban | Prithviraj's army | middle row 2 460x80 | prithviraj's army, huge army
+unit: pr_l | north | light_rider | | left row 1 260x60
+unit: pr_r | north | light_rider | Prithviraj's riders | right row 1 260x60 | riders
+unit: gh_m | south | steppe_rider | Muhammad's riders | middle row 1 300x70 | muhammad's army, his army, the army
+unit: gh_l | south | horse_archer | | left row 1 220x60
+unit: gh_r | south | horse_archer | | right row 1 220x60
+hero: Muhammad | gh_m | Muhammad of Ghor, the sultan who came to take India | helmet=turban helmetColor=#1d7a46 gem=#ffd23f armor=scale armorColor=#3d6b4f cape=#0b5d3b beard=#17100a hair=#17100a legs=trousers legColor=#e8dcc0 sleeves=yes coat=#2a2018 mane=#0c0a08
+hero: Govind Rai | pr_el | Govind Rai, governor of Delhi | mount=elephant helmet=none crown=band gem=#3fd0ff armor=scale armorColor=#c86a1e cape=#7a1f4f hair=#120d0a beard=#120d0a skin=#8a5a3c legs=trousers legColor=#f4e8d0
+set: gh_m gh_l gh_r | pr_el pr_m pr_l pr_r | plain
+
+phase lines day: gh_m+gh_l+gh_r back 40
+phase wings day: pr_l meets gh_l; pr_r meets gh_r; gh_l flees; gh_r flees
+phase charge haze: gh_m meets pr_el
+phase rescue haze: gh_m flees
+
+# Opening
+[battle lines]
+Muhammad of Ghor has come to take India. In front of him stands the army of Prithviraj Chauhan.
+
+## Short: carried | One soldier saved the sultan | One Soldier Carried a Sultan Out of a Lost Battle
+[scene charge.lines them, march.low 1, speech.leader muhammad 2]
+How do you save a sultan who is falling off his horse? It is 1191, at Tarain, north of Delhi. Muhammad of Ghor has come to take India.
+[battle wings]
+{BOTH SIDES BREAK} But Prithviraj Chauhan's army is huge. Prithviraj's riders crush both sides of his army.
+[scene charge.low, speech.leader govind_rai them 1]
+{STRAIGHT AT THE ELEPHANTS} So Muhammad charges, straight at the war elephants. On one of them sits Govind Rai, the governor of Delhi.
+[scene clash.close, charge.low them 1]
+{ONE HIT EACH} Muhammad's lance knocks out two of his teeth. But Govind Rai throws a spear, and it goes deep into Muhammad's arm.
+[scene flight.panic, flight.faces 1]
+{HE CAN'T HOLD ON} The sultan sways in the saddle. Then a young soldier jumps up behind him, and holds him on the horse.
+[scene flight.above, speech.leader muhammad 1]
+{OUT OF THE BATTLE} He rides the sultan out of the battle, and the whole army runs after them. So how do you save a falling sultan? You jump on behind him, and you hold on.

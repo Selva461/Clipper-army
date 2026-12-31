@@ -1,0 +1,48 @@
+// Facts (Sima Qian, Shiji, the biography of Han Xin, Marquis of Huaiyin; not re-checked against the text on 25 Dec 2026): 205 BC, the Jingxing pass. Han Xin put his army with its back to a river, which the Zhao generals laughed at.
+// Before dawn he had sent 2,000 riders, each with a red Han flag, to hide near the Zhao camp. When the Zhao army came out to attack, the riders took the empty camp and raised the flags; the Zhao soldiers saw them and broke.
+title: He Put His Army With Its Back to a River on Purpose
+opening: The pass
+about: Jingxing, northern China, 205 BC. The general Han Xin does everything a general should never do.
+source: Sima Qian, Shiji (biography of Han Xin)
+tags: #history #china #ancientchina #hanxin #handynasty
+thumb: BACK TO / THE RIVER
+thumb scene: river 3
+long: no
+ground: green
+hills: 1.4
+ridge: 300 520 9
+stream: 900-1060
+
+north: The Zhao army | blue | skin=#e0bc94
+south: Han Xin's army | red | skin=#e0bc94
+place: Jingxing, 114.14, 38.03
+
+unit: zh_m | north | spearman | The Zhao army | middle row 1 480x90 | zhao, the zhao army, the enemy
+unit: hx_m | south | spearman | Han Xin's army | middle row 2 420x80 | his army, han xin's army, his men
+unit: hx_r | south | rider | 2,000 riders | far-left row 1 160x60 | riders, two thousand riders, red flags
+hero: Han Xin | hx_m | Han Xin, general of Han | helmet=conic helmetColor=#c8a050 crest=lion armor=scale armorColor=#c83a2a cape=#f2e0c0 beard=#120d0a hair=#120d0a skin=#e0bc94 legs=trousers legColor=#3a2a2a sleeves=yes coat=#efe6d2 mane=#ffffff
+hero: Chen Yu | zh_m | Chen Yu, who led the Zhao army | helmet=kettle helmetColor=#2a4a8a crest=wings armor=mail armorColor=#2a3a6a cape=#9ad0ff beard=#2a2a2a hair=#2a2a2a skin=#e0bc94 legs=trousers legColor=#2a2a3a sleeves=yes coat=#3a2a20 mane=#1a1410
+set: hx_m hx_r | zh_m | river
+
+phase river dawn: hx_m back 120
+phase attack day: zh_m forward 260; zh_m meets hx_m
+phase flags day: hx_r forward 400
+phase broken haze: zh_m flees; hx_m forward 100
+
+# Opening
+[battle river]
+Han Xin leads his army through a narrow pass. At the other end, a much bigger army waits.
+
+## Short: river | Back to the river | He Put His Army With Its Back to a River on Purpose
+[scene river.trapped, speech.laugh them 1]
+Why would a general trap his own army? It is 205 BC, in China. Han Xin lines up his men with their backs to a river, and the enemy laughs.
+[scene ambush.quiet dawn, march.side dawn 1]
+{2,000 RIDERS} But before dawn, he has sent away two thousand riders. Each one carries a red flag, and they hide near the enemy camp.
+[battle attack]
+{THE ENEMY ATTACKS} Now the Zhao army pours out of its camp, to finish him off. Han Xin's men cannot run, so they fight like mad.
+[battle flags]
+{THE CAMP IS EMPTY} Meanwhile, the riders gallop into the empty camp, and put up their red flags everywhere.
+[scene flight.faces them, flight.panic them 1]
+{RED FLAGS} The Zhao soldiers look back, and see red flags on their own camp. They think it is lost, and they run.
+[scene flight.above them, speech.leader han_xin 1]
+{TRAPPED, ON PURPOSE} So why trap your own army? To make the enemy laugh, come out, and leave its camp empty.

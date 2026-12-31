@@ -1,0 +1,54 @@
+// Facts: Ammianus Marcellinus, Res Gestae 31.12-13 (checked against the text 24 Dec 2026). "Eight miles" is only one reading; the text says they arrived at the eighth hour, so the story says hours. No ships or siege machines.
+// The fires were lit to add to the heat. Valens's body was never found (31.13.12-17). "Our man" is explicitly marked as made up (story device).
+title: How Hungry Soldiers Walked Into a Gothic Trap
+opening: Smoke and wagons
+about: Adrianople, Thrace, 378 AD. Emperor Valens marches his hungry, thirsty Roman soldiers into battle against Goths circled behind wagons.
+source: Ammianus Marcellinus, Res Gestae, book 31 (31.12-13)
+tags: #history #rome #adrianople #goths #battle
+thumb: SMOKE / AND / WAGONS
+thumb scene: heat 3
+long: no
+ground: dry
+hills: 0.6
+wagons: 700-1220 115-385
+fire: 420-1500 470 in fire, ambush, win
+
+north: Goths | green
+south: Romans | red
+place: Adrianople, 26.55, 41.67
+
+unit: go_m | north | tribesman | Goths at the wagons | middle row 1 460x70 | goths, wagons
+unit: go_l | north | tribesman | | left row 1 220x55
+unit: go_r | north | tribesman | | right row 1 220x55
+unit: go_c | north | noble_rider | Returning Gothic riders | far-left row 1 280x60 | gothic riders, riders
+unit: ro_m | south | footman | Roman soldiers | middle row 1 460x65 | romans
+unit: ro_l | south | rider | Roman horses | left row 1 180x50 | roman horses
+unit: ro_r | south | rider | | right row 1 180x50
+hero: Our man | ro_m | Made up, but the battle is real | helmet=conic helmetColor=#9aa1a8 crest=side plume=#35b6c9 armor=mail armorColor=#7c848c cape=#c9a26a beard=#1f1a17 hair=#1f1a17 | on foot
+hero: Valens | ro_r | Roman emperor, the red army | helmet=conic helmetColor=#f0b429 crest=lion armor=plate armorColor=#e3b84e cape=#5e1a6e beard=#3a2416 coat=#efe9de mane=#ffffff
+hero: Fritigern | go_m | Leader of the Goths, the green army | helmet=thracian helmetColor=#7f95a8 crest=wings armor=mail armorColor=#5c5f66 cape=#4e6b2c beard=#8a5a2b hair=#8a5a2b coat=#2a2422 mane=#0f0c0b
+set: ro_m ro_l ro_r | go_m go_l go_r go_c | plain
+
+phase heat day: go_m+go_l+go_r back 60; ro_m+ro_l+ro_r back 60; go_c gone
+phase march day: ro_m+ro_l+ro_r forward 60; go_c gone
+phase fire haze: ro_m+ro_l+ro_r forward 40; ro_m falls 85; go_c gone
+phase ambush haze: go_c enters; go_c meets ro_l; ro_l flees; go_m meets ro_m; ro_m becomes 320x90
+phase win dusk: ro_m falls 35; ro_m flees; ro_r flees
+
+# Opening
+[battle heat]
+The Roman soldiers are hungry and thirsty. And a ring of wagons stands in their way.
+
+## Short: wagons | Hungry, hot and late | How Hungry Soldiers Walked Into a Gothic Trap
+[scene wagons.fire them, speech.leader our_man 1, clash.close 3]
+Can a tired army win a fight in burning heat? Ask our man in the front row. {HE IS MADE UP} He is made up, but the battle is real. Adrianople, in the year three seventy eight.
+[scene march.low valens, bread.hungry 1, wagons.ring them 2, wagons.low them 3]
+{NO FOOD, HOT SUN} Emperor Valens marches him for hours in the August sun. Our man is hungry, and his throat is dry. {A RING OF WAGONS} Ahead sits a ring of Gothic wagons. Their riders are away.
+[scene speech.leader fritigern, wagons.fire them 2]
+{STALLING FOR TIME} The Gothic leader, Fritigern, sends men to talk about peace. He only wants time. And his Goths light fires, to make it even hotter.
+[scene clash.run]
+{BEFORE THE TALKS END} Some Romans attack before the talks end.
+[scene flank.low them, charge.low them 1, clash.close our_man 2]
+{LIKE LIGHTNING} Suddenly, the Gothic riders are back, like lightning. They smash the Roman horses. Our man is packed so tight, he cannot lift his sword.
+[scene flight.faces, clash.falls valens 1, flight.above 2, bread.eat 3]
+{THE LINE BREAKS} The Roman line breaks. And Emperor Valens is gone. Nobody ever finds his body. So feed your army first.

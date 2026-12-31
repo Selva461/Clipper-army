@@ -1,0 +1,53 @@
+// Facts (Ota Gyuichi, Shincho Koki, the chronicle of Oda Nobunaga; numbers are uncertain; not re-checked against the text on 25 Dec 2026): June 1560 (fifth month of Eiroku 3), Okehazama. Imagawa Yoshimoto marched
+// on Owari with a big army, perhaps 25,000. Oda Nobunaga had a few thousand. While Yoshimoto's men rested in a narrow valley, a sudden heavy storm hid Nobunaga's approach; when it cleared, he attacked, and Yoshimoto was killed.
+title: A Storm Hid 2,000 Men, and a Warlord Lost Everything
+opening: The resting army
+about: Okehazama, Japan, 1560. A huge army marches through the lands of a young lord, Oda Nobunaga. It stops in a narrow valley to rest.
+source: Ota Gyuichi, Shincho Koki
+tags: #history #japan #samurai #odanobunaga #sengoku
+thumb: IN THE / STORM
+thumb scene: rest 3
+long: no
+ground: green
+hills: 1.5
+ridge: 320 560 10
+forest: 40-560 40-1040
+forest: 1360-1880 40-1040
+tent: 960 400
+
+north: Imagawa's army | purple | skin=#e6c29c
+south: Nobunaga's men | red | skin=#e6c29c
+place: Okehazama, 136.97, 35.06
+
+unit: im_m | north | spearman | Imagawa's army | middle row 1 460x100 | imagawa's army, huge army, the army
+unit: im_g | north | knight | Imagawa's guards | middle row 2 200x50 | guards
+unit: on_m | south | knight | Nobunaga's men | middle row 3 260x70 | nobunaga's men, his men, two thousand men
+unit: on_r | south | horse_knight | | left row 3 160x50
+hero: Nobunaga | on_r | Oda Nobunaga, a young lord | helmet=kettle helmetColor=#1a1a1a crest=wings armor=plate armorColor=#2a1a1a cape=#ff1a3a beard=#120d0a hair=#120d0a skin=#e6c29c legs=trousers legColor=#1a1a1a sleeves=yes coat=#0f0c0b mane=#0f0c0b
+hero: Yoshimoto | im_g | Imagawa Yoshimoto, the great lord marching west | helmet=kettle helmetColor=#ffd84a crest=lion armor=scale armorColor=#6a3aa0 cape=#f8f0ff beard=#120d0a hair=#120d0a skin=#e6c29c legs=trousers legColor=#3a2a4a sleeves=yes | on foot
+set: on_m on_r | im_m im_g | valley
+
+phase rest day: im_m+im_g back 20
+phase storm thunder: on_m forward 240; on_r forward 240
+phase strike storm: on_m meets im_g; on_r left-of im_g
+phase falls haze: yoshimoto falls; im_m flees
+
+# Opening
+[battle rest]
+A huge army has stopped to rest in a narrow valley. Its lord is sure nobody will dare to attack.
+
+## Short: storm | Hidden by the storm | A Storm Hid 2,000 Men, and a Warlord Lost Everything
+[scene camp.above them, speech.leader yoshimoto them 1]
+How do two thousand men beat an army ten times bigger? It is 1560, in Japan. The great lord Imagawa Yoshimoto marches west, and his army stops to rest in a narrow valley.
+[scene speech.leader nobunaga, march.low 1]
+{THE YOUNG LORD} The young lord of these lands, Oda Nobunaga, has only a few thousand men. Everyone tells him to hide in his castle. Instead, he rides out.
+[scene march.side thunder, march.low thunder 1]
+{A SUDDEN STORM} Then a huge storm breaks. Rain pours down, so hard that nobody can see or hear.
+[battle storm]
+{CLOSER AND CLOSER} Under the storm, Nobunaga's men creep closer, right up to the resting army.
+[battle strike]
+{THE RAIN STOPS} The rain stops, and they charge, straight at Yoshimoto's own tent.
+[battle falls]
+{YOSHIMOTO FALLS} Yoshimoto is killed, and his army runs.
+[scene flight.panic them, speech.leader nobunaga 1]
+So how do two thousand men beat a huge army? They wait for the rain, and go for the one man who matters.

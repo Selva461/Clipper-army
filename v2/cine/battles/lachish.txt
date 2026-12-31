@@ -1,0 +1,46 @@
+// Facts (the Lachish reliefs from Sennacherib's palace at Nineveh, now in the British Museum; Sennacherib's annals; the Bible, 2 Kings 18; the siege ramp still exists at Tel Lachish; not re-checked on 25 Dec 2026): 701 BC.
+// King Sennacherib of Assyria besieged Lachish, the second city of the kingdom of Judah. His army built a huge ramp of stones against the wall and pushed battering rams up it; the defenders built a counter-ramp inside. The city fell.
+title: The Siege Ramp You Can Still Walk On, 2,700 Years Later
+opening: The city on the hill
+about: Lachish, in today's Israel, 701 BC. The Assyrian king Sennacherib wants this city, and he builds a mountain to get it.
+source: Lachish reliefs (British Museum); annals of Sennacherib; 2 Kings 18
+tags: #history #assyria #ancienthistory #archaeology #bible
+thumb: BUILD / A / MOUNTAIN
+thumb scene: walls 3
+long: no
+ground: dry
+hills: 1.3
+wall: 520-1400 420
+
+north: Lachish | blue | skin=#b08a6a
+south: The Assyrians | red | skin=#b08a6a
+place: Lachish, 34.85, 31.56
+
+unit: la_m | north | archer | Lachish's defenders | middle row 1 460x60 | defenders, lachish, the city
+unit: as_m | south | spearman | The Assyrians | middle row 2 480x100 | assyrians, assyrian army, his army
+unit: as_a | south | archer | Assyrian archers | left row 2 240x60 | archers
+hero: Sennacherib | as_m | Sennacherib, king of Assyria | helmet=none crown=tiara gem=#ffd23f armor=scale armorColor=#c86a2a cape=#2aa8a0 beard=#120d0a curls=yes hair=#120d0a skin=#b08a6a legs=trousers legColor=#e8dcc0 sleeves=yes coat=#efe6d2 mane=#ffffff
+hero: Lachish Captain | la_m | a captain of Lachish; we do not know his name | helmet=conic helmetColor=#d8d8d8 crest=side plume=#2a6aff armor=scale armorColor=#2a3a8a cape=#e8b0ff beard=#120d0a hair=#120d0a skin=#b08a6a legs=trousers legColor=#e8dcc0 sleeves=yes | on foot
+set: as_m as_a | la_m | hill
+
+phase walls day: as_m+as_a forward 40
+phase ramp haze: as_m forward 140; as_a forward 100
+phase fall dusk: as_m meets la_m; la_m flees
+
+# Opening
+[battle walls]
+Lachish sits on a hill, behind high walls. The Assyrian army surrounds it.
+
+## Short: ramp | Build a mountain | The Siege Ramp You Can Still Walk On, 2,700 Years Later
+[scene siege.above, speech.leader sennacherib 1]
+How do you get over a wall that's too high to climb? It is 701 BC. King Sennacherib of Assyria surrounds the city of Lachish, high on its hill.
+[scene siege.build, camp.above 1]
+{BUILD A MOUNTAIN} So he builds a mountain. His men pile up thousands of tons of stones, into a ramp against the wall.
+[scene siege.wall them, speech.leader lachish_captain them 1]
+{THE DEFENDERS} Inside, the defenders shoot arrows and throw fire down on them. They even build a ramp of their own, behind the wall.
+[battle ramp]
+{UP THE RAMP} Then the Assyrians push battering rams up the slope, against the top of the wall.
+[scene siege.breaks, march.yoke them 1]
+{THE CITY FALLS} The wall breaks, and Lachish falls. The king had the whole siege carved in stone, on his palace walls.
+[scene siege.above dusk, hill.wait dusk 2, speech.leader sennacherib dusk 3]
+{STILL THERE} And the ramp is still there. You can walk up it today. So how do you get over a wall that's too high? You make the ground higher.

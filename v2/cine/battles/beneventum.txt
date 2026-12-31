@@ -1,0 +1,49 @@
+// Facts (Plutarch, Pyrrhus 25; Florus 1.13; Dionysius of Halicarnassus 20.12; not re-checked against the text on 25 Dec 2026): 275 BC, Beneventum in Italy. King Pyrrhus against the consul Manius Curius Dentatus.
+// Florus and others say a young elephant calf was wounded and cried out; its mother turned to help it and ran through Pyrrhus' own lines, throwing the elephants and the army into disorder. Pyrrhus left Italy soon after.
+title: A Baby Elephant Lost the Battle
+opening: The last battle in Italy
+about: Beneventum, Italy, 275 BC. King Pyrrhus brings his war elephants against Rome one last time.
+source: Plutarch, Pyrrhus 25; Florus 1.13
+tags: #history #rome #pyrrhus #ancientrome #ancienthistory
+thumb: THE / BABY / ELEPHANT
+thumb scene: lines 3
+long: no
+ground: green
+hills: 1.1
+
+north: Pyrrhus' army | green
+south: Rome | red
+place: Beneventum, 14.78, 41.13
+
+unit: py_el | north | elephant | Pyrrhus' elephants | middle row 1 420x60 | elephants, war elephants, the mother
+unit: py_m | north | pikeman | Pyrrhus' army | middle row 2 460x90 | pyrrhus' army, his army, phalanx
+unit: ro_m | south | legionary | Rome | middle row 2 460x90 | rome, romans, the legions
+unit: ro_a | south | light | Roman javelin men | middle row 1 400x50 | javelin men
+hero: Pyrrhus | py_m | Pyrrhus, king of Epirus | crown=band gem=#2fd07a armor=linen armorColor=#c9b48c greaves=no cape=#6f5a3a hair=#9a3f1c beard=#9a3f1c coat=#b8845a mane=#f0e2c4
+hero: Curius | ro_m | Manius Curius, the Roman consul | helmet=monte helmetColor=#c8c8c8 crest=lion armor=plate armorColor=#e84a4a cape=#3affff beard=no hair=#5a4a3a coat=#5a3820 mane=#2a1a10
+set: ro_a ro_m | py_el py_m | plain
+
+phase lines day: py_el+py_m forward 20
+phase charge haze: py_el forward 180
+phase calf haze: ro_a meets py_el; py_el back 260; py_m falls 40
+phase won dusk: ro_m meets py_m; py_m flees
+
+# Opening
+[battle lines]
+King Pyrrhus has beaten Rome twice with his elephants. This is his last chance in Italy.
+
+## Short: calf | The baby elephant | A Baby Elephant Lost the Battle
+[scene charge.elephants them, speech.leader pyrrhus them 1]
+Can a baby elephant lose a battle? It is 275 BC, at Beneventum, in Italy. King Pyrrhus has beaten Rome twice before, with his war elephants.
+[scene speech.leader curius, pikes.front 1]
+{ROME IS READY} This time, the Romans are ready. Their javelin men wait for the elephants.
+[battle charge]
+{THE CHARGE} Pyrrhus sends the elephants in. Among them walks a young elephant, beside its mother.
+[scene clash.close, charge.low them 1]
+{THE CALF CRIES} A javelin hits the calf, and it cries out. Its mother turns round to find it.
+[battle calf]
+{THE MOTHER} She charges back through Pyrrhus' own army, and the other elephants follow her. Everything falls apart.
+[battle won]
+{ROME WINS} Rome wins, and Pyrrhus leaves Italy for good.
+[scene speech.leader pyrrhus them dusk, speech.leader curius dusk 1]
+So can a baby elephant lose a battle? This one did.

@@ -21,7 +21,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from .common import DATA_DIR, ROOT, ClipperError, env, read_json
+from .common import DATA_DIR, ROOT, ClipperError, env, hidden_task, read_json
 
 PLATFORMS = ("youtube", "instagram")
 
@@ -350,8 +350,8 @@ def install(specs: list[str]) -> None:
                        f'>> "{logs / "autopost.log"}" 2>&1\n', encoding="utf-8")
         for i, at in enumerate(t.strip() for t in times.split(",")):
             name = f"ClipperArmy_{plat}_{i + 1}"
-            subprocess.run(["schtasks", "/Create", "/SC", "DAILY", "/ST", at, "/TN", name, "/TR", f'"{bat}"', "/F"],
-                           check=True)
+            subprocess.run(["schtasks", "/Create", "/SC", "DAILY", "/ST", at, "/TN", name, "/TR",
+                            '"{}" {}'.format(*hidden_task(bat)), "/F"], check=True)
             print(f"  scheduled {name} at {at}")
     print("  remove one later with: schtasks /Delete /TN ClipperArmy_youtube_1 /F")
 

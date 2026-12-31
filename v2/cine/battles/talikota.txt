@@ -1,0 +1,51 @@
+// Facts (Firishta; Cesare Federici, who saw the empty city in 1567; Diogo do Couto; not re-checked against the text on 25 Dec 2026): 1565, near Talikota (Rakkasa-Tangadi). Vijayanagara under the old regent
+// Rama Raya against four Deccan sultanates allied together. Rama Raya was caught and killed, his army broke, and the city of Vijayanagara was looted for months and never lived again.
+title: The Richest City in India Was Empty in a Few Months
+opening: Four against one
+about: Talikota, 1565. Four sultans who hate each other join together against the great empire of Vijayanagara.
+source: Firishta; Cesare Federici, travel account
+tags: #history #india #vijayanagara #hampi #indianhistory
+thumb: AN / EMPTY / CITY
+thumb scene: four 3
+long: no
+ground: dry
+hills: .9
+
+north: The four sultans | green | skin=#a87c5c
+south: Vijayanagara | red | skin=#8a5a3c
+place: Talikota, 76.32, 16.47
+place: Vijayanagara, 76.47, 15.33
+
+unit: su_a | north | turban | The four sultans | middle row 1 300x70 | four sultans, the sultans, sultans
+unit: su_b | north | turban | | left row 1 240x70
+unit: su_c | north | horse_archer | | right row 1 240x60
+unit: su_d | north | horse_archer | | far-left row 1 160x60
+unit: vi_m | south | turban | Vijayanagara | middle row 1 480x90 | vijayanagara, huge army, empire, his army
+unit: vi_el | south | elephant | | mid-left row 1 220x60
+unit: vi_r | south | light_rider | | right row 1 240x60
+hero: Rama Raya | vi_m | Rama Raya, the old ruler of Vijayanagara | helmet=none crown=tiara gem=#3fa7ff armor=scale armorColor=#c41e3a cape=#ffe08a beard=#e8e8e8 hair=#e8e8e8 skin=#8a5a3c legs=trousers legColor=#f2e8d0 sleeves=yes coat=#f6f2ea mane=#ffffff
+hero: Husain | su_a | Husain Nizam Shah, one of the four sultans | helmet=turban helmetColor=#e8f8e0 gem=#1fae5a armor=mail armorColor=#2d5a3a cape=#6a2f8f beard=#17100a hair=#17100a legs=trousers legColor=#3a3a3a sleeves=yes coat=#2a2018 mane=#0c0a08
+set: vi_m vi_el vi_r | su_a su_b su_c su_d | plain
+
+phase four day: su_a+su_b+su_c+su_d back 30
+phase clash day: vi_m meets su_a; vi_el meets su_b
+phase caught haze: su_c behind vi_m; su_d left-of vi_m; vi_m falls 40
+phase run dusk: vi_m+vi_el+vi_r flees
+
+# Opening
+[battle four]
+Four sultans who hate each other join together. Their enemy is Vijayanagara.
+
+## Short: empty | The city that emptied | The Richest City in India Was Empty in a Few Months
+[scene camp.above, march.elephants 1, speech.leader rama_raya 2]
+How does the richest city in India become empty? In 1565, Vijayanagara rules all of the south. Its old ruler, Rama Raya, has never lost a war.
+[battle four]
+{FOUR AGAINST ONE} But four sultans of the Deccan, who usually fight each other, join together against him.
+[battle clash]
+{THE ARMIES MEET} Near Talikota the two armies meet. At first, Vijayanagara pushes hard.
+[battle caught]
+{RAMA RAYA IS CAUGHT} Then Rama Raya, who is very old, is caught by the sultans, and killed on the field.
+[scene flight.faces, flight.above 1]
+{NOBODY LEADS} Without him, the huge army runs. And nobody is left to protect the city.
+[scene siege.breaks them, camp.fires them, camp.above them 3]
+{MONTHS OF LOOTING} For months the city is looted. Two years later, a traveller found it empty. So how does a great city die? Its enemies stop fighting each other, for just one day.

@@ -1,0 +1,48 @@
+// Facts (Chen Shou, Records of the Three Kingdoms, the biographies of Huang Zhong and Xiahou Yuan; not re-checked against the text on 25 Dec 2026): 219, Mount Dingjun. Liu Bei's army took the high ground.
+// Xiahou Yuan, Cao Cao's general, was repairing the wooden fences of his camp at night when the attack came; the old general Huang Zhong charged down the mountain with drums beating and killed Xiahou Yuan.
+title: The Oldest General Charged Down the Mountain
+opening: The high ground
+about: Mount Dingjun, China, 219. Liu Bei's army sits on the mountain. Below it, Cao Cao's general is busy mending fences.
+source: Chen Shou, Records of the Three Kingdoms (Huang Zhong; Xiahou Yuan)
+tags: #history #china #threekingdoms #huangzhong #chinesehistory
+thumb: DOWN / THE / MOUNTAIN
+thumb scene: high 3
+long: no
+ground: green
+hills: 1.7
+ridge: 300 600 14
+wall: 560-1360 780 in high, fence
+
+north: Huang Zhong's army | green | skin=#e0bc94
+south: Xiahou Yuan's camp | blue | skin=#e0bc94
+place: Mount Dingjun, 106.6, 33.1
+
+unit: hz_m | north | spearman | Huang Zhong's army | middle row 1 420x80 | huang zhong's army, liu bei's army, his men
+unit: hz_r | north | rider | | right row 1 200x60
+unit: xh_m | south | spearman | Xiahou Yuan's men | middle row 3 360x80 | xiahou yuan's men, the camp, cao cao's men
+hero: Huang Zhong | hz_m | Huang Zhong, Liu Bei's old general | helmet=kettle helmetColor=#d8d8d8 crest=wings armor=scale armorColor=#3a8a2a cape=#ffe82a beard=#f0f0f0 hair=#f0f0f0 skin=#e0bc94 legs=trousers legColor=#2a2a3a sleeves=yes coat=#5a3820 mane=#2a1a10
+hero: Xiahou Yuan | xh_m | Xiahou Yuan, Cao Cao's general | helmet=kettle helmetColor=#2a3a8a crest=lion armor=mail armorColor=#2a2a5a cape=#ff9a5a beard=#2a2a2a hair=#2a2a2a skin=#e0bc94 legs=trousers legColor=#2a2a3a sleeves=yes | on foot
+set: xh_m | hz_m hz_r | hill
+
+phase high day: hz_m+hz_r back 20
+phase fence night: hz_m forward 20
+phase charge night: hz_m forward 340; hz_r forward 340; hz_m meets xh_m
+phase down night: xiahou_yuan falls; xh_m flees
+
+# Opening
+[battle high]
+Liu Bei's army sits on top of the mountain. Down below is the camp of Cao Cao's general.
+
+## Short: old | The oldest general charged | The Oldest General Charged Down the Mountain
+[scene hill.wait them, speech.leader huang_zhong them 1]
+Who would you send to lead a charge down a mountain? It is 219, in China. Liu Bei's army has taken the high ground at Mount Dingjun, and his oldest general, Huang Zhong, is waiting.
+[scene siege.build night, speech.leader xiahou_yuan night 1]
+{MENDING FENCES} Below them, Cao Cao's general, Xiahou Yuan, is busy at night. He is mending the wooden fences round his camp.
+[scene signal.horns them night]
+{THE DRUMS} Then the drums start up on the mountain.
+[battle charge]
+{DOWN THE MOUNTAIN} Huang Zhong charges down the slope with his men, shouting, straight into the camp.
+[battle down]
+{XIAHOU YUAN FALLS} Xiahou Yuan is caught at his fences, and falls. His men run.
+[scene speech.men huang_zhong them dawn]
+{OLD, NOT SLOW} So who would you send to charge down a mountain? Liu Bei sent his oldest general, and he won.

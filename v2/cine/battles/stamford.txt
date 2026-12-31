@@ -1,0 +1,49 @@
+// Facts (the Anglo-Saxon Chronicle, version C, a later addition; Snorri Sturluson, Heimskringla, written much later; not re-checked against the text on 25 Dec 2026): 25 September 1066, Stamford Bridge near York.
+// King Harold of England marched north fast and surprised Harald Hardrada of Norway, whose men had left much of their armour at the ships. The Chronicle tells of a single Norwegian who held the bridge until an Englishman floated under it in a tub and speared him from below.
+// Hardrada was killed by an arrow in the throat. Three days later William landed in the south.
+title: One Man Held the Bridge, Until Someone Came From Below
+opening: The surprise
+about: Stamford Bridge, near York, 1066. The Viking king Harald Hardrada thinks the English army is far away. It is just over the hill.
+source: Anglo-Saxon Chronicle (C); Snorri Sturluson, Heimskringla
+tags: #history #vikings #1066 #england #medievalhistory
+thumb: ONE MAN / ONE BRIDGE
+thumb scene: bridge 3
+long: no
+ground: green
+hills: 1.0
+stream: 560-700
+
+north: The English | blue
+south: Hardrada's Vikings | red
+place: Stamford Bridge, -0.91, 53.99
+
+unit: en_m | north | footman | The English | middle row 1 480x90 | english, the english army, harold's army
+unit: vk_m | south | swordsman | Hardrada's Vikings | middle row 2 420x80 | vikings, norwegians, hardrada's army
+hero: Hardrada | vk_m | Harald Hardrada, king of Norway | helmet=conic helmetColor=#c0c8d0 crest=side plume=#ffd23f armor=mail armorColor=#7a1a1a cape=#e8c8a0 beard=#e0b060 hair=#e0b060 legs=trousers legColor=#4b4a3c sleeves=yes | on foot
+hero: Harold | en_m | Harold, king of England | helmet=none crown=yes gem=#3fa7ff armor=mail armorColor=#c9a23a cape=#1f5fd0 fur=#e8e2d6 beard=#c9822e hair=#c9822e legs=trousers legColor=#3a4a6a sleeves=yes coat=#c9b08a mane=#6a4a2a
+set: vk_m | en_m | river
+
+phase bridge day: en_m forward 120
+phase hold day: en_m forward 60; en_m back 40
+phase cross haze: en_m forward 200; en_m meets vk_m
+phase end dusk: hardrada falls; vk_m flees
+
+# Opening
+[battle bridge]
+The Vikings rest by the river on a hot day. Most of their armour is back at the ships.
+
+## Short: bridge | One man on the bridge | One Man Held the Bridge, Until Someone Came From Below
+[scene camp.above, speech.leader hardrada, speech.men hardrada 3]
+Can one man stop an army? It is 1066, near York. The Viking king Harald Hardrada rests by a river. It is hot, and his men have left their armour at the ships.
+[scene march.low them, speech.leader harold them 1]
+{SURPRISE} Then dust rises over the hill. King Harold of England has marched north faster than anyone thought possible.
+[scene clash.close, river.above 1]
+{ONE MAN} The old chronicle says one huge Viking stood alone on the narrow bridge. He held back the whole English army.
+[battle hold]
+{FROM BELOW} Then an Englishman floats under the bridge in a tub, and stabs him from below.
+[battle cross]
+{ACROSS THE BRIDGE} The English pour across. Without armour, the Vikings are cut down.
+[battle end]
+{HARDRADA FALLS} Hardrada is killed by an arrow.
+[scene speech.leader harold them dusk, speech.men harold them dusk 2]
+So can one man stop an army? For a while. Three days later, another army landed in the south.

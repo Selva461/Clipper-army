@@ -1,0 +1,48 @@
+// Facts (Widukind of Corvey, Deeds of the Saxons 3.44-49; Gerhard, Life of Saint Ulrich; not re-checked against the text on 25 Dec 2026): 10 August 955, the Lechfeld near Augsburg. The Magyars, riders who had raided Europe for fifty years,
+// were besieging Augsburg, which Bishop Ulrich defended. Otto I came with armoured riders from many German lands. Magyar riders got round and hit his baggage at the rear; Conrad the Red led a charge that drove them off. Otto's armoured riders then charged the main Magyar army and beat it; Conrad was killed by an arrow when he loosened his helmet in the heat.
+title: The Battle That Ended Fifty Years of Raids
+opening: The raiders
+about: The Lechfeld, near Augsburg, 955. For fifty years the Magyar riders have raided Europe, and nobody could stop them. King Otto tries.
+source: Widukind of Corvey, Deeds of the Saxons 3.44-49
+tags: #history #germany #hungary #medievalhistory #battle
+thumb: NO / MORE / RAIDS
+thumb scene: siege 3
+long: no
+ground: green
+hills: .8
+stream: 120-220
+
+north: The Magyars | green | skin=#d8b090
+south: Otto's army | red
+place: Lechfeld, 10.88, 48.27
+
+unit: ma_m | north | horse_archer | The Magyars | middle row 1 500x80 | magyars, magyar riders, raiders
+unit: ma_r | north | steppe_rider | Magyar raiders | far-right row 1 200x60 | raiders
+unit: ot_k | south | horse_knight | Otto's riders | middle row 2 420x80 | otto's riders, armoured riders, his army
+unit: ot_b | south | footman | The baggage | middle row 3 260x50 | baggage, the rear
+hero: Otto | ot_k | Otto I, king of the Germans | helmet=none crown=yes gem=#ff3b2f armor=mail armorColor=#ffd23f cape=#c81a1a fur=#e8e2d6 beard=#c8862e hair=#c8862e legs=trousers legColor=#5a3a20 sleeves=yes coat=#7a5232 mane=#2a1a10
+hero: Conrad | ot_b | Conrad the Red, Duke of Lorraine | helmet=visor helmetColor=#ff4a2a crest=side plume=#ffd23f armor=mail armorColor=#c81a4a cape=#3a2a1a beard=#c83a1a hair=#c83a1a legs=trousers legColor=#c9ced4 sleeves=yes coat=#5a4634 mane=#2a1a10
+set: ot_k ot_b | ma_m ma_r | river
+
+phase siege day: ma_m+ma_r forward 40
+phase rear haze: ma_r left 400; ma_r behind ot_b; ot_b back 80
+phase rescue haze: ot_b meets ma_r; ma_r flees
+phase charge day: ot_k meets ma_m; ma_m flees; conrad falls
+
+# Opening
+[battle siege]
+The Magyar riders surround Augsburg. King Otto marches to save it, with armoured riders from all over Germany.
+
+## Short: raids | The end of the raids | The Battle That Ended Fifty Years of Raids
+[scene charge.low them, flank.above them 1]
+How do you stop raiders who have never been stopped? It is 955. For fifty years, Magyar riders have raided Europe, fast, and gone before anyone could catch them.
+[scene speech.leader otto, march.low 1]
+{KING OTTO} Now they are attacking the city of Augsburg. King Otto marches to save it, with heavy armoured riders.
+[battle rear]
+{FROM BEHIND} The Magyars ride round, and hit his baggage at the back.
+[battle rescue]
+{CONRAD} Duke Conrad the Red turns back with his riders, and drives them off.
+[battle charge]
+{THE CHARGE} Then Otto's armoured riders charge the main Magyar army. The light riders can't stand the weight, and they break. Conrad is killed by an arrow, in the summer heat.
+[scene speech.men otto dusk, speech.leader otto dusk 2]
+{NO MORE RAIDS} The raids stopped for good. So how do you stop raiders who can't be caught? You make them stand, and fight.

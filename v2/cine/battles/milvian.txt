@@ -1,0 +1,48 @@
+// Facts (Lactantius, On the Deaths of the Persecutors 44; Eusebius, Life of Constantine 1.28-38; the sign before the battle is told differently by the two; not re-checked against the text on 25 Dec 2026): 28 October 312, the Milvian Bridge, Rome.
+// Maxentius came out of Rome and stood with the Tiber behind him, crossing on a bridge of boats beside the old stone bridge, which had been cut. Constantine's army beat his; as they fled back across, the bridge of boats gave way and Maxentius drowned.
+title: He Burned His Own Bridge, and Needed It
+opening: The river behind him
+about: The Milvian Bridge, Rome, 312. Maxentius leaves the safe walls of Rome to fight Constantine, with the river Tiber behind him.
+source: Lactantius 44; Eusebius, Life of Constantine 1.28-38
+tags: #history #rome #constantine #ancientrome #italy
+thumb: THE / BRIDGE / BREAKS
+thumb scene: river 3
+long: no
+ground: green
+hills: .8
+stream: 860-1000
+
+north: Constantine's army | blue
+south: Maxentius' army | purple
+place: Milvian Bridge, 12.47, 41.94
+
+unit: co_m | north | legionary | Constantine's army | middle row 1 460x80 | constantine's army, his army
+unit: co_r | north | rider | | right row 1 240x60
+unit: mx_m | south | legionary | Maxentius' army | middle row 2 460x80 | maxentius' army, his army, praetorians
+unit: mx_r | south | cataphract | | left row 2 220x60
+hero: Constantine | co_m | Constantine, who would become the first Christian emperor | helmet=none crown=yes gem=#3fa7ff armor=plate armorColor=#2a6aff cape=#f0f4ff capeTrim=#ffd23f beard=no hair=#3a2a1a coat=#efe6d2 mane=#ffffff
+hero: Maxentius | mx_m | Maxentius, emperor in Rome | helmet=none crown=laurel gem=#ff3b2f armor=plate armorColor=#7a2ab0 cape=#8aff8a beard=#2a1e16 hair=#2a1e16 coat=#1a1410 mane=#0c0a08
+set: mx_m mx_r | co_m co_r | river
+
+phase river day: co_m+co_r forward 20
+phase charge haze: co_r meets mx_r; mx_r flees; co_m meets mx_m
+phase bridge haze: mx_m back 200; mx_m falls 40
+phase drown dusk: maxentius falls; mx_m flees
+
+# Opening
+[battle river]
+Maxentius could have stayed behind the walls of Rome. Instead, he marches out, with the river at his back.
+
+## Short: bridge | The bridge breaks | He Burned His Own Bridge, and Needed It
+[scene river.trapped, speech.leader maxentius 1]
+What if your way home is the most dangerous place on the battlefield? It is 312, just outside Rome. The emperor Maxentius marches out to fight Constantine, with the river Tiber behind him.
+[scene river.above, march.low 1]
+{A BRIDGE OF BOATS} He has cut the old stone bridge, so the enemy cannot use it. His own army crosses on a bridge made of boats.
+[scene speech.leader constantine them, charge.low them 1]
+{CONSTANTINE ATTACKS} Constantine leads the attack. His riders charge, and Maxentius' riders break.
+[battle bridge]
+{EVERYBODY RUNS} His whole army runs back to the river, and pushes onto the bridge of boats, all at once.
+[battle drown]
+{THE BRIDGE BREAKS} The boats tip over. Thousands fall into the water, and Maxentius is among them.
+[scene speech.men constantine them dusk, speech.leader constantine them dusk 2]
+{A NEW EMPEROR} Constantine rides into Rome. So what if your way home is the most dangerous place? Maxentius found out on his own bridge.

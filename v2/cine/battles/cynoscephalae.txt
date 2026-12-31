@@ -1,0 +1,48 @@
+// Facts (Polybius 18.18-27; Livy 33.6-10; not re-checked against the text on 25 Dec 2026): 197 BC, the hills of Cynoscephalae ("dog's heads") in Thessaly, in fog. Philip V of Macedon against the Roman consul Flamininus.
+// Philip's right wing phalanx charged downhill and pushed the Romans back; his left was still forming. An unnamed Roman tribune took about twenty maniples from the winning Roman right and hit the Macedonian right phalanx from behind, where it could not turn its long pikes.
+title: The Phalanx Couldn't Turn Round
+opening: Fog on the hills
+about: Cynoscephalae, Greece, 197 BC. Rome's legions meet the famous Macedonian phalanx on foggy hills.
+source: Polybius 18.18-27; Livy 33.6-10
+tags: #history #rome #macedon #ancientgreece #ancientrome
+thumb: HIT IT / FROM / BEHIND
+thumb scene: fog 3
+long: no
+ground: green
+hills: 1.5
+ridge: 300 520 10
+
+north: Philip's phalanx | blue
+south: The Roman legions | red
+place: Cynoscephalae, 22.53, 39.42
+
+unit: ph_m | north | pikeman | Philip's phalanx | left row 1 380x110 | phalanx, philip's phalanx, macedonians, pikes
+unit: ph_r | north | pikeman | | right row 1 300x90
+unit: ro_l | south | legionary | The Roman left | left row 2 360x90 | roman left, romans, legions
+unit: ro_r | south | legionary | Twenty units | right row 2 300x80 | twenty units, the tribune's men
+hero: Flamininus | ro_l | Titus Flamininus, the Roman consul | helmet=monte helmetColor=#ffcf3a crest=wings armor=plate armorColor=#ff5a3a cape=#1a8aff beard=no hair=#5a4a3a coat=#5a3820 mane=#2a1a10
+hero: Philip V | ph_m | Philip V, king of Macedon | helmet=thracian helmetColor=#ffffff crest=lion armor=plate armorColor=#2a4ad8 cape=#ffaa2a beard=#3a2a1a hair=#3a2a1a coat=#efe6d2 mane=#ffffff
+set: ro_l ro_r | ph_m ph_r | hill
+
+phase fog mist: ph_m+ph_r forward 20
+phase push haze: ph_m forward 200; ro_l back 200
+phase behind haze: ro_r meets ph_r; ph_r flees; ro_r left 400; ro_r behind ph_m
+phase broken dusk: ph_m falls 40; ph_m flees
+
+# Opening
+[battle fog]
+Fog hangs over the hills of Cynoscephalae. Somewhere in it, Rome's legions meet the phalanx of Macedon.
+
+## Short: phalanx | The phalanx couldn't turn | The Phalanx Couldn't Turn Round
+[scene pikes.front them mist, speech.leader philip_v them mist 1]
+What is the weak spot of a wall of spears? It is 197 BC, in Greece. King Philip of Macedon's phalanx is a wall of pikes, six metres long.
+[battle push]
+{THE WALL PUSHES} Down the hill it comes, and the Romans in front of it are pushed back, step by step.
+[scene speech.leader flamininus, pikes.side them 1]
+{ONE OFFICER} The consul Flamininus is losing on this side. But on the other side, one Roman officer, whose name we do not even know, looks at the phalanx, and has an idea.
+[battle behind]
+{FROM BEHIND} He takes twenty units, and marches them round, behind the phalanx.
+[scene pikes.gaps, flight.panic them 1]
+{IT CAN'T TURN} The long pikes all point forward. The men cannot turn them round in time. The phalanx falls apart.
+[battle broken]
+{ROME WINS} So what is the weak spot of a wall of spears? Its back. And an officer with no name found it.

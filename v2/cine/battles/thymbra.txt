@@ -1,0 +1,47 @@
+// Facts (Herodotus, Histories 1.80; Xenophon, Cyropaedia, a looser telling; not re-checked against the text on 25 Dec 2026): 547 BC, before Sardis (Herodotus; Xenophon calls it Thymbra). Cyrus of Persia against Croesus of Lydia,
+// whose riders were the best of their time. On the advice of Harpagus, Cyrus put the baggage camels in front with men on them, because horses fear the sight and smell of camels. The Lydian horses turned and fled.
+title: He Beat the Best Riders in the World With Camels
+opening: The Lydian riders
+about: Near Sardis, in today's Turkey, 547 BC. Cyrus of Persia faces the famous riders of King Croesus. He has no riders as good. So he uses camels.
+source: Herodotus, Histories 1.80; Xenophon, Cyropaedia
+tags: #history #persia #cyrusthegreat #ancienthistory #battle
+thumb: HORSES / HATE / CAMELS
+thumb scene: riders 3
+long: no
+ground: dry
+hills: .8
+
+north: The Lydians | blue
+south: Cyrus' army | orange | skin=#c09a78
+place: Sardis, 28.04, 38.49
+
+unit: ly_r | north | rider | Lydian riders | middle row 1 480x70 | lydian riders, the riders, lydians, horses
+unit: ly_m | north | hoplite | | middle row 2 420x70
+unit: py_c | south | camel | The camels | middle row 1 420x50 | camels, the camels
+unit: py_m | south | spearman | Cyrus' army | middle row 2 460x80 | cyrus' army, persians, his army
+hero: Cyrus | py_m | Cyrus the Great, king of Persia | helmet=none crown=tiara gem=#25e0c8 armor=scale armorColor=#d8902a cape=#7a1a5a beard=#2a1e16 hair=#2a1e16 skin=#c09a78 legs=trousers legColor=#e8dcc0 sleeves=yes coat=#efe6d2 mane=#ffffff
+hero: Croesus | ly_r | Croesus, the richest king in the world | helmet=none crown=laurel gem=#ffd23f armor=plate armorColor=#ffd84a cape=#1a6aff beard=#5a3a20 hair=#5a3a20 coat=#efe6d2 mane=#ffffff
+set: py_c py_m | ly_r ly_m | plain
+
+phase riders day: ly_r forward 60
+phase charge day: ly_r forward 160
+phase camels haze: py_c meets ly_r; ly_r back 260
+phase won dusk: ly_r flees; ly_m flees
+
+# Opening
+[battle riders]
+King Croesus of Lydia has the best riders in the world. Cyrus of Persia has nothing to match them.
+
+## Short: camels | Horses hate camels | He Beat the Best Riders in the World With Camels
+[scene charge.low them, speech.leader croesus them 1]
+How do you beat the best riders in the world, without any riders? It is 547 BC. King Croesus of Lydia, the richest man alive, rides out against Cyrus of Persia.
+[scene speech.leader cyrus, march.low 1]
+{NOT ENOUGH RIDERS} Cyrus knows his riders cannot match the Lydians. But one of his generals noticed something about horses.
+[scene speech.pair, charge.wait 1]
+{HORSES HATE CAMELS} Horses hate camels. The sight and smell of a camel makes them panic. So Cyrus takes the camels that carry his baggage, and puts them in front.
+[battle charge]
+{HERE THEY COME} The famous Lydian riders charge.
+[battle camels]
+{THE HORSES PANIC} When their horses meet the camels, they rear up, and turn round. Nobody can control them.
+[scene flight.panic them, flight.above them, flight.faces them 3]
+{CYRUS WINS} The Lydians fight on foot, and lose. Soon Cyrus takes Sardis too. So how do you beat the best riders in the world? You scare their horses.

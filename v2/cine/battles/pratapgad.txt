@@ -1,0 +1,50 @@
+// Facts (Sabhasad Bakhar, 1697; not re-checked against the text on 25 Dec 2026): 10 November 1659, below Pratapgad fort. Afzal Khan of Bijapur and Shivaji met alone in a tent, each with a few bodyguards.
+// The Bakhar says Afzal Khan embraced Shivaji and tried to kill him; Shivaji, with armour under his clothes and tiger claws (wagh nakh) on his hand, killed him. Hidden Maratha troops then attacked the Bijapur army in the forest.
+title: Shivaji Came to the Meeting Wearing Armour Under His Clothes
+opening: The meeting in the tent
+about: Pratapgad, 1659. A huge Bijapur army comes for Shivaji. Its general asks for a meeting, alone, in a tent.
+source: Sabhasad Bakhar (1697)
+tags: #history #india #shivaji #maratha #indianhistory
+thumb: THE / TIGER / CLAWS
+thumb scene: forest 3
+long: no
+ground: green
+hills: 1.7
+ridge: 300 560 12
+forest: 40-560 40-1040
+forest: 1360-1880 40-1040
+tent: 960 640
+
+north: Bijapur's army | purple | skin=#a87c5c
+south: Shivaji's men | orange | skin=#8a5a3c
+place: Pratapgad, 73.58, 17.94
+
+unit: bj_m | north | turban | Bijapur's army | middle row 1 420x90 | bijapur, huge army, the army
+unit: bj_r | north | horse_archer | | right row 1 240x60
+unit: ma_a | south | light | Shivaji's men | left row 1 220x70 | marathas, his men, hidden men
+unit: ma_b | south | light | | right row 1 220x70
+unit: ma_c | south | light_rider | | middle row 2 200x60
+hero: Shivaji | ma_c | Shivaji, the young Maratha leader | helmet=turban helmetColor=#ff7a1a gem=#ffd23f armor=no armorColor=#ff5a1f cape=#ff5a1f capeTrim=#ffd05a beard=#120d0a hair=#120d0a skin=#8a5a3c legs=trousers legColor=#f2e8d0 sleeves=yes coat=#1a1410 mane=#0c0a08 | on foot
+hero: Afzal Khan | bj_m | Afzal Khan, general of Bijapur | helmet=turban helmetColor=#d8c8f8 gem=#3fa7ff armor=scale armorColor=#5a3a8a cape=#2a1f6a beard=#17100a hair=#17100a legs=trousers legColor=#e8dcc0 sleeves=yes coat=#efe6d2 mane=#ffffff | on foot
+set: ma_a ma_b ma_c | bj_m bj_r | valley
+
+phase forest mist: bj_m+bj_r forward 60
+phase rush mist: ma_a left-of bj_m; ma_b right-of bj_m; bj_m falls 50; bj_m+bj_r flees
+
+# Opening
+[battle forest]
+A huge army has come from Bijapur to catch Shivaji. Its general wants to talk, alone, in a tent.
+
+## Short: claws | He wore armour to a meeting | Shivaji Came to the Meeting Wearing Armour Under His Clothes
+[scene march.low them, speech.leader afzal_khan 1, speech.leader shivaji 2]
+Would you go to a meeting wearing armour? It is 1659. A huge army from Bijapur has come for Shivaji, the young Maratha leader.
+[scene speech.pair them, camp.above 1]
+{ALONE IN A TENT} Its general, Afzal Khan, asks to meet him alone. They will meet in a tent, below the fort of Pratapgad.
+[scene speech.leader shivaji, ambush.quiet them 1]
+{ARMOUR UNDER HIS CLOTHES} Shivaji does not trust him. Under his clothes he wears armour. And on his hand, hidden, he wears tiger claws.
+[scene clash.close, clash.falls them 1]
+{THE HUG} The story says Afzal Khan hugs him, and tries to stab him. The armour stops the blade. Shivaji strikes back, and Afzal Khan falls.
+[scene signal.horns, ambush.rush them 1]
+{THE FOREST ATTACKS} Then a signal. Shivaji's men, hidden in the forest, jump out at the leaderless army.
+[battle rush]
+{THE ARMY BREAKS} The army from Bijapur runs. So would you go to a meeting wearing armour? Shivaji did, and it saved his life.

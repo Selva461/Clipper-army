@@ -18,8 +18,8 @@ from pathlib import Path
 
 
 
-from core import WORK, dur, llm, load, run, safety, save, tts_start
-from story import CH, render
+from core import WORK, dur, llm, load, retime, run, safety, save, tts_start
+from story import CH, GOSSIP_STYLE, narrator_voice, render, speed_of
 
 GAP = 0.6  # silence between parts in the long video
 
@@ -34,9 +34,11 @@ Short spoken sentences, believable details, invented first names only. No slurs,
 people or brands. Never use stock lines like "you won't believe", "wait for it", "plot twist", "stay tuned".
 Proper sentence casing. Let emotion show through punctuation (! ? and ... for a beat) and give each sentence a mood
 from: calm, excited, shocked, sad, angry, suspense, funny, curious.
-Reply with JSON only: {"title": "...", "narrator": "f" or "m",
+The narrator is a woman telling her own story (the channel's voice is female).
+Reply with JSON only: {"title": "...", "narrator": "f",
  "parts": [{"lines": [{"text": "one sentence", "mood": "..."}]}, ...]}
-title: first-person headline, max 70 characters, like a post title."""
+title: first-person headline, max 70 characters, like a post title.
+""" + GOSSIP_STYLE
 
 
 def write(c: dict, parts: int, avoid: list[str]) -> dict | None:
@@ -91,32 +93,43 @@ def make(ch: str, count: int = 1, parts: int = 4) -> list[Path]:
     jobs, plan = [], []
     for i, s in enumerate(stories):
         root = base / f"{len(done) + i + 1:03d}"
-        voice = c["voices"].get(s["narrator"], c["voices"]["m"])
+        voice = narrator_voice(c, s["narrator"])
         pf = [root / f"part{k + 1}" for k in range(len(s["parts"]))]
         for f, lines in zip(pf, s["parts"]):
             f.mkdir(parents=True, exist_ok=True)
             (f / "vo.json").unlink(missing_ok=True)
-            jobs.append({"voice": voice, "speed": 1.1, "out": f / "vo.wav", "lines": lines})
+            jobs.append({"voice": voice, "speed": speed_of(voice) if c.get("voice_style") == "clean" else 1.1,
+                         "out": f / "vo.wav", "lines": lines,
+                         "style": c.get("voice_style", "old")})
         plan.append((root, s, pf))
     proc = tts_start(jobs)
     outs, futs = [], []
     with ThreadPoolExecutor(3) as ex:
         for root, s, pf in plan:
             n = len(pf)
+            # one background for the whole series (bg_mode "one"): part k starts where part k-1 ended; each part
+            # video is its voice + 0.6 s, the same as the voice + GAP it takes up in the full-length video
+            key, offset, need = f"{c['dir']}_series/{root.name}", 0.0, None
+            words = [sum(len(ln["text"].split()) for ln in p) for p in s["parts"]]
             for k, (f, lines) in enumerate(zip(pf, s["parts"]), 1):
                 while not (f / "vo.json").exists():  # the voice process writes vo.json right after vo.wav
                     if proc.poll() not in (None, 0):
                         raise RuntimeError(f"voice failed: {proc.stderr.read().decode(errors='replace')[-800:]}")
                     time.sleep(0.05)
+                d = retime(f, c.get("tempo", 1.0))
+                if need is None:  # the whole series' length, estimated from part 1's pace (+10% spare)
+                    need = (d + GAP) * sum(words) / max(1, words[0]) * 1.1
                 outro = f"Part {k + 1}\non my page" if k < n else "Follow for\nthe next story"
-                futs.append(ex.submit(render, c, f, {"title": f"Part {k}: {s['title']}", "lines": lines}, outro))
+                futs.append(ex.submit(render, c, f, {"title": f"Part {k}: {s['title']}", "lines": lines}, outro,
+                                      bg_series=key, bg_offset=offset, bg_need=need))
+                offset += d + GAP
                 meta(f, c, f"{s['title']} | Part {k}/{n}", "part", " ".join(ln["text"] for ln in lines),
                      series=root.name, part=k, parts=n)
             long_f = root / "long"
             join_voice(pf, long_f)
             all_lines = [ln for p in s["parts"] for ln in p]
             futs.append(ex.submit(render, c, long_f, {"title": s["title"], "lines": all_lines},
-                                  "Follow for\nthe next story"))
+                                  "Follow for\nthe next story", bg_series=key, bg_offset=0.0, bg_need=need))
             meta(long_f, c, f"{s['title']} (Full Story)", "long", " ".join(ln["text"] for ln in all_lines),
                  series=root.name)
             done.append({"n": int(root.name), "title": s["title"]})

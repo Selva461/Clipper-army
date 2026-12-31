@@ -1,0 +1,47 @@
+// Facts (the Mozarabic Chronicle of 754, written soon after; the Continuations of Fredegar; Arab writers call it the Battle of the Court of Martyrs; not re-checked against the text on 25 Dec 2026): October 732, between Tours and Poitiers.
+// Charles Martel's Frankish foot soldiers formed a dense square and, the Chronicle of 754 says, stood like a wall of ice against the charges of the Umayyad riders of Abd al-Rahman al-Ghafiqi. Abd al-Rahman was killed; in the night his army left its camp and withdrew.
+title: They Stood Like a Wall of Ice
+opening: The square
+about: Between Tours and Poitiers, France, 732. Charles Martel's Franks stand on foot in a tight square. The Umayyad riders charge.
+source: Mozarabic Chronicle of 754; Continuations of Fredegar
+tags: #history #france #franks #charlesmartel #medievalhistory
+thumb: A WALL / OF ICE
+thumb scene: square 3
+long: no
+ground: green
+hills: 1.0
+forest: 40-500 40-300
+forest: 1420-1880 40-300
+
+north: The Umayyad riders | green | skin=#b8906c
+south: Charles Martel's Franks | blue
+place: Tours, 0.69, 47.39
+
+unit: um_r | north | light_rider | The Umayyad riders | middle row 1 500x80 | riders, umayyads, the army
+unit: fr_m | south | footman | The Franks | middle row 2 360x140 | franks, the square, charles martel's men
+hero: Charles | fr_m | Charles Martel, leader of the Franks | helmet=conic helmetColor=#e8e8e8 crest=lion armor=mail armorColor=#3a5aaa cape=#ff4a00 beard=#8a5a2e hair=#8a5a2e legs=trousers legColor=#3a4a6a sleeves=yes | on foot
+hero: Abd al Rahman | um_r | Abd al-Rahman al-Ghafiqi, governor of al-Andalus | helmet=turban helmetColor=#ffffff gem=#3fd06a armor=mail armorColor=#6a8a6a cape=#2a4a2a beard=#17100a hair=#17100a skin=#b8906c legs=trousers legColor=#e8dcc0 sleeves=yes coat=#2a2018 mane=#0c0a08
+set: fr_m | um_r | plain
+
+phase square day: um_r forward 40
+phase charge haze: um_r forward 200; um_r back 120
+phase falls dusk: um_r meets fr_m; abd_al_rahman falls
+phase night night: um_r back 300
+
+# Opening
+[battle square]
+The Franks stand on foot in one huge, tight square. Across the field, the Umayyad riders get ready to charge.
+
+## Short: ice | A wall of ice | They Stood Like a Wall of Ice
+[scene charge.low them, speech.leader abd_al_rahman them 1]
+Can soldiers on foot stop a charge of riders? It is 732, between Tours and Poitiers, in France. The Umayyad army, led by Abd al Rahman, charges the Franks.
+[scene speech.leader charles, pikes.front 1]
+{THE SQUARE} Charles Martel keeps his men on foot. They stand packed tight together, shield to shield.
+[battle charge]
+{CHARGE AFTER CHARGE} The riders charge again and again. And again and again they bounce off.
+[scene clash.deep, clash.close 1]
+{A WALL OF ICE} A chronicle written soon after says the Franks stood like a wall of ice. They did not move.
+[battle falls]
+{THE LEADER FALLS} Then Abd al Rahman is killed in the fighting.
+[battle night]
+{GONE BY MORNING} In the night, his army packs up and leaves. So can soldiers on foot stop riders? If they don't move an inch, they can.

@@ -1,0 +1,3 @@
+# PAUSED on 24 Dec: only Alesia until it is good enough. The whole order is in queue_paused.txt.
+# Never leave this file without an entry: make_all.py then draws every battle.
+alesia:alesia_chain

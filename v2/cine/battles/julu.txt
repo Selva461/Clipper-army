@@ -1,0 +1,45 @@
+// Facts (Sima Qian, Shiji, the Annals of Xiang Yu; not re-checked against the text on 25 Dec 2026): 207 BC, Julu. Xiang Yu took his army across the river, then had the boats sunk, the cooking pots broken
+// and the huts burned, leaving three days of food, so his men had to win or die. Other rebel armies watched from their walls. Xiang Yu's men beat the Qin army in nine fights.
+title: He Sank His Own Boats So His Army Could Not Run
+opening: Across the river
+about: Julu, northern China, 207 BC. The rebel general Xiang Yu crosses a river to fight the army of the Qin empire, and then he destroys his own boats.
+source: Sima Qian, Shiji (Annals of Xiang Yu)
+tags: #history #china #ancientchina #xiangyu #qin
+thumb: NO WAY / BACK
+thumb scene: across 3
+long: no
+ground: dry
+hills: .9
+stream: 820-960
+
+north: The Qin army | purple | skin=#e0bc94
+south: Xiang Yu's army | red | skin=#e0bc94
+place: Julu, 115.03, 37.22
+
+unit: qi_m | north | spearman | The Qin army | middle row 1 480x90 | qin, the qin army, the empire, enemy
+unit: qi_r | north | archer | | right row 1 240x60
+unit: xy_m | south | swordsman | Xiang Yu's army | middle row 2 400x90 | his men, xiang yu's army, his army, rebels
+unit: xy_r | south | rider | | left row 2 200x60
+hero: Xiang Yu | xy_m | Xiang Yu, the rebel general | helmet=conic helmetColor=#2a2a2a crest=wings armor=scale armorColor=#8a1a1a cape=#e83a1a beard=#120d0a hair=#120d0a skin=#e0bc94 legs=trousers legColor=#3a2a2a sleeves=yes coat=#1a1410 mane=#0c0a08
+hero: Zhang Han | qi_m | Zhang Han, the Qin general | helmet=kettle helmetColor=#3a3a4a crest=side plume=#e8e8e8 armor=scale armorColor=#4a3a6a cape=#1a1a3a beard=#2a2a2a hair=#2a2a2a skin=#e0bc94 legs=trousers legColor=#2a2a3a sleeves=yes coat=#3a2a20 mane=#1a1410
+set: xy_m xy_r | qi_m qi_r | river
+
+phase across day: xy_m+xy_r forward 60
+phase nine haze: xy_m meets qi_m; xy_r left-of qi_m
+phase won dusk: qi_m falls 40; qi_m+qi_r flees
+
+# Opening
+[battle across]
+Xiang Yu has crossed the river. Ahead stands the army of the Qin empire.
+
+## Short: boats | He sank his own boats | He Sank His Own Boats So His Army Could Not Run
+[scene river.cross, speech.leader xiang_yu 1]
+Why would a general destroy his own boats? It is 207 BC, in China. The rebel general Xiang Yu has just crossed a river, to fight the mighty Qin army.
+[scene river.trapped, camp.fires 1, bread.eat 2]
+{NO WAY BACK} Then he gives an order. Sink the boats. Smash the cooking pots. Take food for three days, and no more.
+[scene speech.men xiang_yu, speech.leader xiang_yu 2]
+{WIN OR DIE} Now his men know it. There is no way home, and no food to wait with. They must win, or die.
+[battle nine]
+{NINE FIGHTS} They attack the Qin army nine times. The other rebel armies just watch from their walls.
+[scene flight.panic them, speech.men xiang_yu 1]
+{QIN BREAKS} And the huge Qin army breaks. So why destroy your own boats? Because men who cannot run away, fight harder.

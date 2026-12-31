@@ -1,0 +1,47 @@
+// Facts (Kim Bu-sik, Samguk Sagi, the biographies of Gyebaek and Gwanchang; not re-checked against the text on 25 Dec 2026): 660, Hwangsanbeol. The Baekje general Gyebaek with 5,000 men held off a Silla army of about 50,000
+// under Kim Yusin in four fights. The young hwarang Gwanchang charged alone, was caught and sent back by Gyebaek, charged again and was killed; his courage stirred the Silla army, which then won. Baekje fell soon after.
+title: 5,000 Men Held Back 50,000, Four Times
+opening: The last army of Baekje
+about: Hwangsanbeol, Korea, 660. Baekje is about to fall. Its general Gyebaek takes 5,000 men to stop an army ten times bigger.
+source: Kim Bu-sik, Samguk Sagi (Gyebaek; Gwanchang)
+tags: #history #korea #baekje #silla #koreanhistory
+thumb: FOUR / TIMES
+thumb scene: lines 3
+long: no
+ground: green
+hills: 1.2
+ridge: 320 580 9
+
+north: Silla | orange | skin=#e4c098
+south: Baekje | blue | skin=#e4c098
+place: Hwangsanbeol, 127.2, 36.2
+
+unit: si_m | north | spearman | Silla's army | middle row 1 520x110 | silla, silla's army, fifty thousand
+unit: si_r | north | rider | | right row 1 240x60
+unit: bk_m | south | spearman | Gyebaek's 5,000 | middle row 2 300x80 | baekje, his men, five thousand men, gyebaek's men
+hero: Gyebaek | bk_m | Gyebaek, Baekje's last great general | helmet=kettle helmetColor=#2a5aff crest=lion armor=scale armorColor=#1a3a9a cape=#ffe02a beard=#2a2a2a hair=#2a2a2a skin=#e4c098 legs=trousers legColor=#2a2a3a sleeves=yes coat=#5a3820 mane=#2a1a10
+hero: Gwanchang | si_r | Gwanchang, a sixteen-year-old Silla warrior | helmet=kettle helmetColor=#ffa82a crest=side plume=#ff2a2a armor=scale armorColor=#e8792a cape=#fff0d8 beard=no hair=#120d0a skin=#e4c098 legs=trousers legColor=#3a2a1a sleeves=yes coat=#efe6d2 mane=#ffffff
+set: bk_m | si_m si_r | hill
+
+phase lines day: si_m+si_r forward 30
+phase four haze: si_m meets bk_m; si_m back 120
+phase alone haze: si_r forward 200
+phase last dusk: si_m meets bk_m; bk_m falls 20
+
+# Opening
+[battle lines]
+Baekje is about to fall. Its last general takes 5,000 men to stop an army ten times bigger.
+
+## Short: four | Four times | 5,000 Men Held Back 50,000, Four Times
+[scene march.above them, speech.leader gyebaek 1]
+How long can 5,000 men stop 50,000? It is 660, in Korea. The kingdom of Baekje is about to fall, and its general Gyebaek takes his last 5,000 men to the field of Hwangsanbeol.
+[battle four]
+{FOUR TIMES} The Silla army attacks. Gyebaek throws it back. Then again. And again. Four times.
+[scene speech.leader gwanchang them, charge.low them 1]
+{ONE BOY} Silla's soldiers lose heart. Then a sixteen-year-old warrior, Gwanchang, charges alone into the Baekje lines.
+[scene speech.leader gyebaek, charge.low them 1]
+{SENT BACK} Gyebaek catches him, and sends him back, alive, because he is so young. But Gwanchang charges again.
+[battle alone]
+{THE SECOND TIME} This time he does not come back. And his courage shames his whole army into attacking.
+[battle last]
+{THE FIFTH ATTACK} The fifth attack breaks Baekje. So how long can 5,000 men stop 50,000? Four times, until one boy changed everything.

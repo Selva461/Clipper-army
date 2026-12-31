@@ -1,0 +1,49 @@
+// Facts (Sima Qian, Shiji, the biographies of Lian Po and Lin Xiangru, and of Bai Qi; not re-checked against the text on 25 Dec 2026): 260 BC, Changping. The old Zhao general Lian Po held strong forts and would not fight Qin.
+// Qin spread rumours that it only feared the young Zhao Kuo, who knew the books of war by heart; Zhao's king replaced Lian Po with him. Bai Qi pretended to retreat, cut Zhao Kuo off and surrounded him; after 46 days
+// without food the Zhao army gave up. Zhao Kuo's own mother had warned the king against him. (The killing of the prisoners afterwards is left out of this Short.)
+title: He Knew Every Book About War, and Lost the Biggest Battle
+opening: The patient general
+about: Changping, China, 260 BC. Zhao's old general will not come out of his forts. So Qin makes Zhao replace him with a young man who has read every book about war.
+source: Sima Qian, Shiji (Lian Po; Bai Qi)
+tags: #history #china #ancientchina #qin #warringstates
+thumb: BOOK / SMART
+thumb scene: forts 3
+long: no
+ground: dry
+hills: 1.3
+wall: 520-1400 700 in forts
+
+north: The Qin army | purple | skin=#e0bc94
+south: The Zhao army | orange | skin=#e0bc94
+place: Changping, 112.9, 35.8
+
+unit: qn_m | north | spearman | The Qin army | middle row 1 460x90 | qin, the qin army
+unit: qn_l | north | rider | | far-left row 1 200x60
+unit: qn_r | north | rider | | far-right row 1 200x60
+unit: zo_m | south | spearman | The Zhao army | middle row 2 460x90 | zhao, the zhao army, his army
+hero: Zhao Kuo | zo_m | Zhao Kuo, the young general who knew the books | helmet=kettle helmetColor=#ffd88a crest=side plume=#ff7a1a armor=plate armorColor=#e89a3a cape=#5a3a1a beard=no hair=#2a2a2a skin=#e0bc94 legs=trousers legColor=#2a2a3a sleeves=yes coat=#efe6d2 mane=#ffffff
+hero: Bai Qi | qn_m | Bai Qi, general of Qin | helmet=kettle helmetColor=#1a1a2a crest=wings armor=scale armorColor=#3a1a4a cape=#aa1a1a beard=#2a2a2a hair=#2a2a2a skin=#e0bc94 legs=trousers legColor=#1a1a2a sleeves=yes coat=#0f0c0b mane=#0f0c0b
+set: zo_m | qn_m qn_l qn_r | valley
+
+phase forts day: qn_m+qn_l+qn_r back 20
+phase out day: zo_m forward 260; qn_m back 160
+phase ring haze: qn_l left-of zo_m; qn_r right-of zo_m; qn_l behind zo_m
+phase hungry dusk: zo_m falls 30
+
+# Opening
+[battle forts]
+Zhao's old general sits behind strong walls, and will not fight. Qin cannot get at him.
+
+## Short: books | He knew every book | He Knew Every Book About War, and Lost the Biggest Battle
+[scene siege.wall, speech.leader bai_qi them 1]
+Is reading about war the same as fighting one? It is 260 BC, in China. Zhao's old general sits behind strong walls, and Qin cannot break them.
+[scene speech.spy them, speech.leader zhao_kuo 1]
+{A RUMOUR} So Qin spreads a rumour. We only fear one man, the young Zhao Kuo. He knows every book about war by heart.
+[scene speech.men zhao_kuo]
+{THE NEW GENERAL} The king of Zhao believes it, and sends Zhao Kuo. Even Zhao Kuo's mother begs the king not to.
+[battle out]
+{OUT OF THE FORTS} Zhao Kuo marches out at once, to attack. The Qin army runs away from him, just as the books say it should.
+[battle ring]
+{THE TRAP} But it is a trap. Qin riders close in behind him, and his whole army is surrounded.
+[battle hungry]
+{46 DAYS} After 46 days without food, Zhao Kuo is killed, and his army gives up. So is reading about war the same as fighting one? Zhao found out the hard way.

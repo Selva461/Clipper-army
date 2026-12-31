@@ -1,0 +1,48 @@
+// Facts (Polybius, Histories 2.27-31; not re-checked against the text on 25 Dec 2026): 225 BC, Telamon in Etruria. A great army of Gauls marching home from a raid on Italy found itself between two Roman armies: one under Atilius, just landed from Sardinia,
+// and one under Aemilius Papus, following behind. The Gauls fought facing both ways; Polybius says the Gaesatae fought naked in the front, and were shot down by the Roman javelin men. The Gauls were destroyed. Atilius was killed early in the fighting for a hill.
+title: An Army Caught Between Two Armies, by Luck
+opening: Going home
+about: Telamon, Italy, 225 BC. A huge army of Gauls heads home from a raid, with a Roman army behind it. It has no idea another Roman army has just landed ahead of it.
+source: Polybius, Histories 2.27-31
+tags: #history #rome #gauls #ancientrome #italy
+thumb: TRAPPED / BY / LUCK
+thumb scene: home 3
+long: no
+ground: green
+hills: 1.0
+
+north: The Gauls | green
+south: The two Roman armies | red
+place: Telamon, 11.17, 42.56
+
+unit: ga_f | north | tribesman | The Gauls, facing one way | middle row 1 460x80 | gauls, the gauls, the front
+unit: ga_b | north | tribesman | | middle row 2 460x80
+unit: ra_m | south | legionary | Atilius' army | middle row 2 420x80 | atilius' army, the army from sardinia
+unit: ra_j | south | light | Javelin men | middle row 1 400x50 | javelin men
+unit: rb_m | south | legionary | Aemilius' army | far-left row 1 360x80 | aemilius' army, the army behind
+hero: Atilius | ra_m | Gaius Atilius, the Roman consul from Sardinia | helmet=monte helmetColor=#ffaa2a crest=side plume=#ffffff armor=plate armorColor=#c82a5a cape=#2a8a2a beard=no hair=#5a4a3a coat=#5a3820 mane=#2a1a10
+hero: Papus | rb_m | Lucius Aemilius Papus, the other Roman consul | helmet=monte helmetColor=#e8ffe8 crest=lion armor=plate armorColor=#ff6a3a cape=#5a2aaa beard=no hair=#5a4a3a coat=#5a3820 mane=#2a1a10
+set: ra_j ra_m rb_m | ga_f ga_b | plain
+
+phase home day: ga_f+ga_b forward 60
+phase trap haze: rb_m right 300; rb_m behind ga_b
+phase javelins haze: ra_j meets ga_f; ga_f falls 40
+phase crushed dusk: ga_f flees; ga_b falls 40
+
+# Opening
+[battle home]
+A huge army of Gauls marches home after raiding Italy. One Roman army follows it. Another has just landed ahead.
+
+## Short: luck | Trapped by luck | An Army Caught Between Two Armies, by Luck
+[scene march.low them, march.side them 2, speech.leader papus 3]
+What are the odds of being trapped by two armies at once? It is 225 BC, in Italy. A huge army of Gauls heads home after a raid. Behind it marches the consul Papus, with a Roman army.
+[scene speech.leader atilius, march.side 1]
+{THE OTHER ARMY} What they do not know: a second Roman army, under Atilius, has just landed from Sardinia, right in front of them.
+[battle trap]
+{BOTH SIDES} Suddenly there are Romans ahead, and Romans behind. The Gauls turn their army to face both ways.
+[battle javelins]
+{THE JAVELINS} At the front stand warriors who fight without armour. The Roman javelin men cut them down.
+[scene clash.above, flank.above 1]
+{CRUSHED} Squeezed from both sides, the Gauls cannot move. Their army is destroyed.
+[battle crushed]
+{BY LUCK} Atilius fell early that day. But Rome won. So what are the odds? Small. But on that day, they came true.

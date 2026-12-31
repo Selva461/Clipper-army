@@ -1,0 +1,43 @@
+// Facts (Chen Shou, Records of the Three Kingdoms, the biography of Zhang Fei; not re-checked against the text on 25 Dec 2026): 208, Changban. Liu Bei fled south from Cao Cao's riders and left Zhang Fei
+// with twenty riders to hold the rear. Zhang Fei broke the bridge, stood by the river with his spear and shouted: "I am Zhang Yide! Come and fight me to the death!" None of the enemy dared come near, and Liu Bei got away.
+title: Twenty Riders, One Bridge, and One Very Loud Man
+opening: The bridge
+about: Changban, China, 208. Liu Bei is running from Cao Cao's army. One of his generals, Zhang Fei, stays behind at a bridge.
+source: Chen Shou, Records of the Three Kingdoms (biography of Zhang Fei)
+tags: #history #china #threekingdoms #zhangfei #chinesehistory
+thumb: COME / AND / FIGHT
+thumb scene: bridge 3
+long: no
+ground: green
+hills: 1.0
+stream: 600-760
+
+north: Cao Cao's riders | blue | skin=#e0bc94
+south: Zhang Fei's riders | green | skin=#e0bc94
+place: Changban, 111.8, 30.8
+
+unit: cc_m | north | rider | Cao Cao's riders | middle row 1 460x100 | cao cao's riders, the enemy, his army
+unit: zf_m | south | rider | Twenty riders | middle row 2 120x40 | twenty riders, his riders, zhang fei's men
+hero: Zhang Fei | zf_m | Zhang Fei, general of Liu Bei | helmet=kettle helmetColor=#1a1a1a crest=lion armor=scale armorColor=#1a3a1a cape=#8aff6a beard=#0e0a08 hair=#0e0a08 skin=#e0bc94 legs=trousers legColor=#1a1a1a sleeves=yes coat=#0f0c0b mane=#0f0c0b
+hero: Liu Bei | zf_m | Liu Bei, the lord Zhang Fei serves | helmet=none crown=band gem=#ffd23f armor=plate armorColor=#2a8a4a cape=#f8e8c8 beard=#2a2a2a hair=#2a2a2a skin=#e0bc94 legs=trousers legColor=#2a2a3a sleeves=yes coat=#efe6d2 mane=#ffffff
+set: zf_m | cc_m | river
+
+phase bridge day: cc_m forward 60
+phase stop day: cc_m forward 140; cc_m back 40
+phase gone dusk: cc_m back 200
+
+# Opening
+[battle bridge]
+Cao Cao's riders are chasing Liu Bei. Between them is one river, and one bridge.
+
+## Short: shout | One very loud man | Twenty Riders, One Bridge, and One Very Loud Man
+[scene flight.panic, speech.leader liu_bei 1]
+Can one man stop an army with his voice? It is 208, in China. Liu Bei is running for his life, with Cao Cao's riders right behind him.
+[scene speech.leader zhang_fei, march.side 1]
+{TWENTY RIDERS} His general, Zhang Fei, stays behind with just twenty riders. They reach a river, and he breaks the bridge.
+[battle stop]
+{HERE THEY COME} Then the enemy riders arrive, thousands of them. Zhang Fei stands at the river, with his long spear.
+[scene speech.leader zhang_fei, speech.laugh them, speech.men them 3]
+{COME AND FIGHT ME} He shouts: I am Zhang Fei! Come and fight me, to the death! His voice is so fierce, nobody dares to go first.
+[battle gone]
+{NOBODY COMES} The riders just stop, and wait. And Liu Bei gets away. So can one man stop an army with his voice? Zhang Fei did, for one afternoon.

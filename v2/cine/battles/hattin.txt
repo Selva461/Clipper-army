@@ -1,0 +1,143 @@
+// Facts: Four accounts of Hattin (Old French Continuation of William of Tyre and others, De Re Militari); Ibn al-Athir with al-Afdal's memory; Imad al-Din;
+// De Expugnatione Terrae Sanctae (Fordham sourcebook); Z. Kedar, The Battle of Hattin Revisited. Army sizes are modern estimates. Checked 22 Dec 2026.
+title: He Beat an Entire Army Without Fighting — He Just Took Their Water
+opening: The army that died of thirst
+about: Galilee, 3 and 4 July 1187. Saladin does not run at the knights. He puts himself between them and the water, and waits.
+about: This episode follows writers from both sides: the broken promise, the good advice nobody took, the night without water, the fire, the red tent, and the cup of cold water.
+source: Ibn al-Athir; Imad al-Din; the Old French Continuation of William of Tyre; De Expugnatione Terrae Sanctae; B. Z. Kedar, The Battle of Hattin Revisited
+tags: #history #saladin #hattin #crusades #battle
+brief: Hattin 1187: Saladin Beat an Army With Thirst | 0 1 11 12 15 16 18 22 23 24 25 26 32
+thumb: NO WATER / NO WAY BACK / ONE SULTAN
+thumb scene: fire 5
+poster: saladin | sting | NO WATER
+poster: guy | hill | NO WAY DOWN
+ground: dust
+hills: 1
+fire: 420-1500 470 in fire, escape
+tent: 960 945 in hill, charge, again
+north: Saladin's army | green
+south: Knights of Jerusalem | blue
+place: Jerusalem, 35.22, 31.78
+place: Damascus, 36.30, 33.51
+place: Springs, 35.28, 32.75
+place: Hattin, 35.45, 32.80
+place: Tiberias, 35.53, 32.79
+place: Cairo, 31.24, 30.04
+
+unit: guard | north | turban | Saladin's men | middle row 1 560x80 | saladin's men, his army, his men
+unit: hal | north | horse_archer | Riders with bows | left row 1 260x70 | bows, arrows, fast riders
+unit: har | north | horse_archer | | right row 1 260x70
+unit: hab | north | horse_archer | | middle row 3 420x60
+unit: foot | south | footman | Foot soldiers | middle row 1 460x80 | foot soldiers, the army
+unit: kn | south | horse_knight | Knights | middle row 2 340x60 | knights, knight
+unit: van | south | horse_knight | Raymond's knights | left row 1 170x50 | front of the army
+unit: rear | south | horse_knight | The last men | right row 2 200x50 | last men, back of the army
+hero: Saladin | guard | Sultan of Egypt and Syria | helmet=turban helmetColor=#ffffff gem=#1fae5a armor=scale armorColor=#e3b84e cape=#f7c531 beard=#1a120c hair=#1a120c legs=trousers legColor=#e8dcc0 sleeves=yes coat=#ece4d6 mane=#ffffff
+hero: Guy | kn | The new king of Jerusalem | helmet=none crown=yes curls=yes armorColor=#8fb4e8 cape=#6fb7ff beard=#d9a04a hair=#d9a04a legs=trousers legColor=#c9ced4 greaves=#8fb4e8 sleeves=yes coat=#7a5232 mane=#e8d6a8
+hero: Raymond | van | He knows this land best | helmet=kettle helmetColor=#8d9094 armor=mail armorColor=#7d838a cape=#5c5f66 beard=#d8d8d8 hair=#d8d8d8 legs=trousers legColor=#6a6e74 sleeves=yes coat=#3a2a20
+
+phase camp dawn: guard+hal+har+hab gone; foot back 40; kn left 0; van right 60; rear left 80
+phase march day: foot forward 60 300x90; kn right 0; van forward 40; hal+har enters; hal forward 60; har forward 60
+phase sting day: hal+har enters; guard enters; hal left-of van 150x130; har right-of rear 150x130; foot falls 90; hab enters; hab behind kn 300x50
+phase night dusk: guard forward 30; foot becomes 420x90; van left-of foot 140x60; rear right-of foot 140x60; hal right 60; har left 60
+phase fire haze: foot falls 75; guard forward 30
+phase escape haze: van forward 330 150x44; guard right 170 420x80; hal left 60
+phase hill haze: van+hab gone; foot back 170 420x70; foot falls 40; kn back 20; rear falls 60; guard left 170 520x80; guard forward 110
+phase charge haze: kn meets guard 320x56; kn falls 75; guard falls 80
+phase again haze: kn back 190; guard forward 110; kn falls 50; hal left-of kn 160x90; har right-of kn 160x90
+phase won dusk: kn falls 20; foot falls 15; rear gone; guard forward 40
+
+# Opening | He took away their water | How to Beat an Army Without Fighting It | How do you beat an army without fighting it?
+[battle fire]
+{NO WATER} This army has not had one drop of water since yesterday. It is July. It is one of the hottest places they know. And now the grass around them is burning.
+{THE MAN WHO PLANNED IT} The man who planned this did not have better knights. He did not have a secret weapon. He had something simpler. He knew where the water was.
+[hero saladin sting]
+{ONE BATTLE, ONE CITY} His name is Saladin. And in two days, he will win a battle that changes the world.
+
+## The whole battle in one minute
+[battle march]
+{TWENTY THOUSAND MEN} Twenty thousand men in steel are coming for Saladin. But it is July. And men in steel have to drink.
+[battle sting]
+{SO HE MAKES THEM SLOW} So he sends fast riders with bows, all day long, like flies around a horse. And his men close the way to the water.
+[battle night]
+{THEY CAN SEE THE LAKE} But at night, they can almost see a lake. Tomorrow, they will run for it.
+[battle fire]
+{THEN, FIRE} So in the morning, he burns the dry grass. Now they have smoke in their eyes, too.
+[battle charge]
+{THE KNIGHTS DO NOT GIVE UP} But the knights do not give up. They charge, right at Saladin. And then again.
+[battle won]
+{NO WATER, NO ARMY} But nobody can fight all day without water. By the evening, their king is a prisoner. And what does Saladin give him? A cup of cold water.
+
+# The promise | He broke a promise to Saladin | One Robbery That Cost a Whole Kingdom | How can one robbery cost a whole kingdom?
+[map 35.4 32.4 520: mark Jerusalem | Jerusalem | blue | l; mark Damascus | Damascus | green; pulse Hattin]
+{ONE LAND, TWO SIDES} It is the year eleven eighty seven. Here is Jerusalem. It is holy for Jews, for Christians, and for Muslims. For eighty eight years, knights from Europe have ruled it. And all around them is the land of Saladin.
+[hero saladin camp]
+Saladin is the sultan of Egypt and Syria. {EVEN HIS ENEMIES LIKE HIM} Even his enemies say that he keeps his word. So when he makes peace with the knights, there is peace.
+[battle camp]
+{THEN SOMEBODY BREAKS IT} But one of the knights does not care. His name is Raynald. A rich group of travellers comes past his castle, in the middle of the peace. He robs them, and he locks them up.
+{SALADIN MAKES A PROMISE} Saladin asks for them back, nicely. Raynald says no. So Saladin makes a promise. If I ever get this man, I will kill him with my own hand. Remember that promise.
+
+# The good advice | The right answer, thrown away | He Told the King to Do Nothing, and He Was Right | Why did a man tell his king, let him take the town with my wife in it?
+[map 35.4 32.78 60: mark Springs | The army, with water | blue | l; swords Tiberias | Tiberias]
+{SALADIN PUTS OUT BAIT} Saladin attacks a town by a big lake. Tiberias. The knights are about a day's walk away. They have a good camp, with springs, and lots of cold water. Between them and the town, there is almost nothing to drink.
+[hero raymond camp]
+{IT IS HIS TOWN} This is Raymond. The town that is burning is his own town. His wife is in the castle. So you would think he shouts, let us go, now!
+{LET IT FALL} But he says the opposite. Stay here. Let him have my town. If he takes my wife, I will pay to get her back. But if we walk out there, in this heat, we will lose everything.
+[hero guy camp]
+{THE NEW KING} And this is Guy. He has been king for less than a year, and many people think he is weak. He listens to Raymond, and says yes, we stay. {THEN IT IS NIGHT} But at night another man comes to his tent, and says, Raymond is a traitor. Do you want to look like a coward?
+And the king changes his mind. In the morning, the whole army walks out.
+
+# The march | One day without water | The Walk That Killed an Army | What happens if a whole army walks all day in July, without water? This is the army of Jerusalem, on its way to fight Saladin.
+[battle march]
+{IT LOOKS GREAT} It looks great, in the beginning. About twenty thousand men, and more than a thousand knights in steel. It is the biggest army this kingdom has ever sent out. To get it, they emptied every castle.
+{AND IT IS HOT} But it is July. The sun is on the metal. There is one small spring on the way, and it is far too small for all of them.
+[battle sting]
+{LIKE BEES} And then the fast riders come. They have bows, and light horses. They ride close, they shoot, and they are gone before you can hit them. All day long. Like bees.
+{THE LAST MEN HAVE TO STOP} The last men in the line have it the worst. They have to stop again and again, to fight. So the whole army gets slower, and slower. {^THE WAY BACK IS CLOSED} And look from above. Saladin's men have gone around. The way back to the water is closed.
+[hero raymond sting]
+{IT IS OVER} In the afternoon, the king orders everyone to stop, and camp for the night. Raymond is riding in front. He turns around, and he cries out. Oh God, the war is over. We are dead men.
+
+# The night | They poured the water out | They Poured Water on the Ground to Break Them | Why would anybody pour good water on the ground, in the desert heat? This is the army of Jerusalem. It has walked all day, and it has nothing left to drink.
+[battle night]
+{SO CLOSE} From here, you can almost see the lake. It is only a few hours away. A whole lake of sweet water. And between them and the lake stands Saladin.
+{NOBODY DRINKS} One writer says, not a man, not a horse, and not a dog had anything to drink that night. They could hear the other camp, so close that they could hear them talk. There was singing over there, and drums.
+{THE JARS} And then there is this story. Saladin had water brought up from the lake, on camels, in big jars. And he had it poured out on the ground, where the knights could see it. {HOW LONG COULD YOU LAST?}
+[battle fire]
+{THEN THE FIRE} In the morning, the wind blows towards the knights. Saladin's men light the dry grass. So now there is the sun, and the thirst, and on top of that, smoke in your eyes.
+
+# The gap | They opened up and let him through | They Opened Their Line and Let Him Ride Away | Why did Saladin's men open their line, and let their enemy ride away? It is July, eleven eighty seven. The army of Jerusalem is dying of thirst.
+[battle escape]
+{THE FOOT SOLDIERS GIVE UP} The foot soldiers cannot take it any more. They see the lake, and they run for it. They climb a hill with two tops, and they sit down there. The king calls them back. They say, we cannot. We are dying of thirst.
+[hero raymond escape]
+{RAYMOND CHARGES} The king asks Raymond to break a hole in the enemy line. So he takes his knights, and he charges downhill, as fast as he can.
+[battle escape]
+{THEY STEP ASIDE} And Saladin's men do something clever. They do not fight him. They step aside, and let him ride through. And then they close the line again behind him. {HE CANNOT COME BACK} Raymond is out. He is alive. But he cannot get back in. He rides away, and some people call him a traitor for it, for ever.
+
+# The red tent | Two charges and one red tent | Be Quiet. We Have Not Won Until That Tent Falls. | Why did Saladin say, be quiet, we have not won yet? He has beaten the army of Jerusalem. Almost.
+[battle hill]
+{THE KING'S RED TENT} Now the king is up on the hill, with his last knights. They put up his tent. It is red, and everyone can see it. As long as it stands, they are not beaten.
+[battle charge]
+{ONE MORE TRY} And these knights do not sit and wait. They charge down the hill, straight at Saladin himself. If they kill him, they can still win. And they get very close.
+{A BOY IS WATCHING} Saladin's son is there. He is seventeen or so, and it is his first battle. Later he told a writer what he saw. He looked at his father, and his father was pale, and he was holding his beard.
+[battle again]
+{WE BEAT THEM!} Then the knights are pushed back up the hill. The boy shouts, we have beaten them! But they come again. A second time. And a second time, they are pushed back. We have beaten them, shouts the boy.
+[hero saladin again]
+{BE QUIET} And his father turns to him, and says, be quiet. We have not beaten them until that tent falls. {AND THEN} And while he is saying it, the tent falls.
+[battle won]
+{HE WEPT} Saladin got off his horse. He put his face to the ground, to thank God. And he wept, because he was so happy.
+
+# The cup | A cup of ice water | The Most Famous Cup of Water in History | Why did a cup of water decide who lives, and who dies? It is eleven eighty seven. Saladin has just caught the king of Jerusalem.
+[hero guy won]
+{TWO PRISONERS} They bring two prisoners to Saladin's tent. The king, and Raynald, the man who broke the peace. The king is shaking. He has not had a drink for more than a day.
+[hero saladin won]
+{ICE WATER} Saladin gives him a cup of water, cooled with ice. In his land, that means something. If I give you a drink, you are my guest, and you are safe.
+{THE CUP MOVES ON} The king drinks, and he gives the cup to Raynald. And Saladin says, I did not give him that water. You did. So he is not safe. {THE PROMISE} And he keeps his promise. He kills Raynald himself.
+{KINGS DO NOT KILL KINGS} The king thinks that he is next. But Saladin tells him, do not be afraid. A king does not kill a king. He let him go, a year later. He was not so kind to everyone. The warrior monks, the knights who never gave up, were killed, about two hundred of them.
+
+# Jerusalem | He took a city without a massacre | He Took Jerusalem, and Then He Let Them Go | Why did Saladin take Jerusalem, and then let the people go? He had just beaten the biggest army that the kingdom ever had.
+[map 35.4 32.4 520: route Tiberias > 35.07,32.9 > 34.9,32.0 > Jerusalem green; mark Jerusalem | Jerusalem | green | l; swords Hattin | Hattin]
+{NOBODY LEFT TO DEFEND IT} And now every castle was empty, because all the soldiers had been in that army. City after city opened its gates. Three months later, Saladin stood in front of Jerusalem.
+{NO MASSACRE} When the knights took this city, eighty eight years before, they killed most of the people in it. Everyone remembered that. But Saladin made a deal. Pay a small price, and you can leave, safe. Many poor people could not pay, and he let a lot of them go for free. But not all. Thousands were sold as slaves.
+[battle won]
+{KINGS ARE COMING} Europe was shocked. Three kings got ready for a new war, and one of them was Richard the Lionheart. But that is a story for another day.
+{THEY HAD THE RIGHT ANSWER} The strange thing is, the knights knew what to do. Somebody had told the king, stay here, by the water. It was the right answer. He just could not stand the idea that someone might call him a coward.

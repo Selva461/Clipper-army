@@ -4,6 +4,7 @@ needed). Every video gets its own montage that cuts to a new clip every 2-3 s, l
 """
 from __future__ import annotations
 
+import json
 import random
 import sys
 from pathlib import Path
@@ -17,7 +18,12 @@ V2 = Path(__file__).parent
 DIR = V2 / "bg_sat"
 QUERIES = ["cake decorating", "soap cutting", "kinetic sand", "slime", "pottery wheel", "chocolate pouring",
            "pressure washing", "cooking pan", "icing cake", "paint mixing", "honey pouring", "factory machine",
-           "wood turning lathe", "candle making", "pizza dough", "frosting"]
+           "wood turning lathe", "candle making", "pizza dough", "frosting",
+           # Avles 17 Dec: the background must be fun to watch on mute, so add high-energy motion too
+           "domino", "marble run", "hydraulic press", "glass blowing", "paint pouring", "sand cutting",
+           "fireworks", "water drop slow motion", "skateboard trick", "parkour", "surfing wave",
+           "snowboard", "drone racing", "chef knife", "latte art", "metal casting", "laser cutting",
+           "3d printing", "ice cream rolls", "spray paint art"]
 
 
 def fetch(per_query: int = 6) -> int:
@@ -50,9 +56,33 @@ def fetch(per_query: int = 6) -> int:
     return got
 
 
+def motion(p: Path) -> float:
+    """How much the picture moves: mean change between frames at 4 fps on a 64x114 grey copy."""
+    import subprocess
+    import numpy as np
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(p), "-vf", "fps=4,scale=64:114,format=gray",
+                          "-f", "rawvideo", "-"], capture_output=True, check=True).stdout
+    f = np.frombuffer(raw, np.uint8).reshape(-1, 114, 64).astype(np.float32)
+    return float(np.abs(np.diff(f, axis=0)).mean()) if len(f) > 1 else 0.0
+
+
+def lively(keep: float = 0.65) -> list[Path]:
+    """The most eye-catching clips (Avles 17 Dec: entertaining even on mute): the stillest 35% are dropped.
+    Scores are cached in bg_sat/motion.json."""
+    cache_f = DIR / "motion.json"
+    cache = json.loads(cache_f.read_text()) if cache_f.exists() else {}
+    clips = [p for p in sorted(DIR.glob("*.mp4")) if not p.name.endswith(".raw.mp4")]
+    for p in clips:
+        if p.name not in cache:
+            cache[p.name] = motion(p)
+    cache_f.write_text(json.dumps(cache, indent=1))
+    ranked = sorted(clips, key=lambda p: -cache[p.name])
+    return ranked[:max(5, int(len(ranked) * keep))]
+
+
 def montage(seconds: float, out: Path) -> Path:
     """A new clip every 2-3 s, never the same clip twice in a row, at least `seconds` long."""
-    clips = [(p, dur(p)) for p in sorted(DIR.glob("*.mp4")) if not p.name.endswith(".raw.mp4")]
+    clips = [(p, dur(p)) for p in lively()]
     if len(clips) < 5:
         raise RuntimeError("too few satisfying clips: run `python v2/bgsat.py fetch` first")
     lines, t, last = [], 0.0, None

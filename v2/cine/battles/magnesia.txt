@@ -1,0 +1,49 @@
+// Facts (Livy 37.38-44; Appian, Syrian Wars 30-36; not re-checked against the text on 25 Dec 2026): 190 BC, Magnesia. Antiochus III against Rome under Lucius Scipio (with his brother Publius Scipio Africanus as adviser) and Eumenes of Pergamon.
+// Antiochus put scythed chariots in front of his left. Eumenes sent slingers, archers and javelin men to scare the horses with noise and missiles; the chariots turned round and threw his own left wing into disorder. Antiochus won on his right but chased too far, and Rome won.
+title: His Scythed Chariots Turned Round, and Hit His Own Army
+opening: Scythed chariots
+about: Magnesia, in today's Turkey, 190 BC. King Antiochus has chariots with blades on their wheels. Rome's ally knows how to scare their horses.
+source: Livy 37.38-44; Appian, Syrian Wars 30-36
+tags: #history #rome #seleucid #ancientrome #ancienthistory
+thumb: BLADES / ON THE / WHEELS
+thumb scene: lines 3
+long: no
+ground: dry
+hills: .8
+
+north: Antiochus' army | blue
+south: Rome and Pergamon | red
+place: Magnesia, 27.43, 38.62
+
+unit: an_c | north | chariot | Scythed chariots | left row 1 300x50 | chariots, scythed chariots
+unit: an_m | north | pikeman | Antiochus' army | middle row 1 460x90 | antiochus' army, phalanx
+unit: an_l | north | rider | | far-left row 2 200x60
+unit: ro_l | south | light | Slingers and archers | right row 1 260x60 | slingers, archers, javelin men
+unit: ro_m | south | legionary | Rome | middle row 1 420x90 | rome, romans, legions
+unit: ro_r | south | rider | Eumenes' riders | right row 2 220x60 | eumenes' riders, riders
+hero: Eumenes | ro_r | Eumenes II, king of Pergamon, Rome's ally | helmet=thracian helmetColor=#ffffff crest=lion armor=plate armorColor=#a8d8ff cape=#2a1aaa beard=#5a3a20 hair=#5a3a20 coat=#5a3820 mane=#2a1a10
+hero: Antiochus | an_l | Antiochus III, the Seleucid king | helmet=thracian helmetColor=#e8e8e8 crest=wings armor=plate armorColor=#3a6ad8 cape=#ffd8f0 beard=no hair=#3a2a1a coat=#5a3820 mane=#2a1a10
+set: ro_l ro_m ro_r | an_c an_m an_l | plain
+
+phase lines day: an_c+an_m+an_l back 20
+phase noise haze: ro_l forward 160; an_c forward 100
+phase turn haze: an_c back 300; an_l falls 40
+phase win dusk: ro_r meets an_l; ro_m meets an_m; an_m flees
+
+# Opening
+[battle lines]
+King Antiochus faces Rome. His chariots have long blades on their wheels.
+
+## Short: blades | Blades on the wheels | His Scythed Chariots Turned Round, and Hit His Own Army
+[scene charge.side them, speech.leader antiochus them 1]
+What is the most dangerous weapon on a battlefield? It is 190 BC, at Magnesia. King Antiochus puts chariots in front, with long blades on their wheels.
+[scene speech.leader eumenes, march.low 1]
+{A SMALL IDEA} Rome's ally, King Eumenes, does not send soldiers at them. He sends slingers and archers.
+[battle noise]
+{NOISE AND STONES} They run at the chariots, shouting, throwing stones, and shooting at the horses.
+[battle turn]
+{THEY TURN ROUND} The horses panic. The chariots turn round, and crash into their own army, blades and all.
+[scene flight.panic them, flight.faces them 1]
+{CHAOS} The whole side of the army falls apart. Nobody can stop it.
+[battle win]
+{ROME WINS} Rome wins. So what is the most dangerous weapon on a battlefield? A weapon you cannot steer.

@@ -1,0 +1,47 @@
+// Facts (Fan Ye, Book of the Later Han, the annals of Emperor Guangwu; the old books' numbers are surely far too big; not re-checked against the text on 25 Dec 2026): 23, Kunyang. Wang Mang sent a huge army,
+// said to bring wild animals such as tigers and elephants, against the rebels in Kunyang. Liu Xiu slipped out to fetch help and came back with a few thousand men, who attacked Wang Mang's generals.
+// A great thunderstorm broke, the river rose, and Wang Mang's army fled and many drowned in the Zhi river.
+title: A Few Thousand Men, a Huge Army, and One Thunderstorm
+opening: The besieged town
+about: Kunyang, China, in the year 23. A small rebel town is surrounded by an enormous army, and its leaders want to give up.
+source: Fan Ye, Book of the Later Han
+tags: #history #china #handynasty #liuxiu #ancientchina
+thumb: THE / STORM
+thumb scene: siege 3
+long: no
+ground: green
+hills: .8
+stream: 880-1020
+
+north: Wang Mang's army | purple | skin=#e0bc94
+south: Liu Xiu's men | red | skin=#e0bc94
+place: Kunyang, 113.1, 33.6
+
+unit: wm_m | north | spearman | Wang Mang's army | middle row 1 520x120 | wang mang's army, huge army, enormous army, the army
+unit: wm_e | north | elephant | | right row 1 200x50
+unit: lx_m | south | rider | Liu Xiu's men | middle row 2 260x70 | his men, liu xiu's men, few thousand men, rebels
+hero: Liu Xiu | lx_m | Liu Xiu, a rebel who became emperor | helmet=kettle helmetColor=#c82a2a crest=side plume=#ffd02a armor=scale armorColor=#a82a1a cape=#2a2a2a beard=#2a2a2a hair=#2a2a2a skin=#e0bc94 legs=trousers legColor=#2a2a3a sleeves=yes coat=#5a3820 mane=#2a1a10
+hero: Wang Yi | wm_m | Wang Yi, Wang Mang's general | helmet=kettle helmetColor=#e8d8ff crest=wings armor=plate armorColor=#5a3a9a cape=#2fd0d0 beard=#2a2a2a hair=#2a2a2a skin=#e0bc94 legs=trousers legColor=#2a2a3a sleeves=yes coat=#3a2a20 mane=#1a1410
+set: lx_m | wm_m wm_e | river
+
+phase siege day: wm_m+wm_e forward 30
+phase strike haze: lx_m meets wm_m
+phase storm thunder: wm_m falls 40; wm_m+wm_e flees
+
+# Opening
+[battle siege]
+The rebel town of Kunyang is surrounded. Outside its walls stands the biggest army anyone has seen.
+
+## Short: storm | One thunderstorm | A Few Thousand Men, a Huge Army, and One Thunderstorm
+[scene siege.above them, charge.elephants them 1]
+Can a few thousand men beat the biggest army in China? It is the year 23. The emperor Wang Mang has sent a huge army, even with elephants, to crush a small rebel town.
+[scene speech.leader liu_xiu night, march.low night 1]
+{HE SLIPS OUT} The rebels want to give up. But one of them, Liu Xiu, slips out at night, to find help.
+[scene speech.men liu_xiu dawn]
+{A FEW THOUSAND} He comes back with only a few thousand men. And he leads them himself, straight at the enemy generals.
+[battle strike]
+{STRAIGHT AT THE GENERALS} They break through, and kill one of the enemy generals. The huge army starts to waver.
+[scene river.trapped them thunder, flight.panic them thunder 1]
+{THE STORM} Then the sky breaks open. Thunder, wind, and rain. The river floods, and the huge army runs into the water.
+[battle storm]
+{LIU XIU WINS} Liu Xiu later became emperor. So can a few thousand men beat the biggest army in China? With a little help from the sky, they can.

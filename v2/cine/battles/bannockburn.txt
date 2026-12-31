@@ -1,0 +1,47 @@
+// Facts (John Barbour, The Brus, 1375; the Lanercost Chronicle; Vita Edwardi Secundi; not re-checked against the text on 25 Dec 2026): 23-24 June 1314, Bannockburn near Stirling. On the first day the English knight Henry de Bohun charged Robert the Bruce,
+// who was riding a small pony in front of his army; Bruce stood in his stirrups and split de Bohun's head with his axe, breaking the axe handle. On the second day the Scottish schiltrons, rings of spearmen, pushed the English knights into the boggy ground by the Bannock burn.
+title: A Knight Charged the King. The King Only Had an Axe.
+opening: The first day
+about: Bannockburn, Scotland, 1314. Robert the Bruce rides out in front of his army on a small pony. An English knight sees the king, and charges.
+source: John Barbour, The Brus; Lanercost Chronicle; Vita Edwardi Secundi
+tags: #history #scotland #robertthebruce #medievalhistory #battle
+thumb: KNIGHT / VS / KING
+thumb scene: field 3
+long: no
+ground: mud
+hills: 1.0
+stream: 860-980
+
+north: The English | red
+south: Bruce's Scots | blue
+place: Bannockburn, -3.92, 56.09
+
+unit: en_k | north | horse_knight | The English knights | middle row 1 460x70 | english knights, knights, the english
+unit: en_f | north | archer | | right row 1 240x60
+unit: sc_m | south | spearman | Bruce's Scots | middle row 2 420x90 | scots, schiltrons, spearmen, bruce's army
+hero: Bruce | sc_m | Robert the Bruce, king of Scots | helmet=visor helmetColor=#ffd23f crest=crown armor=mail armorColor=#3a6ad8 cape=#ffd23f capeTrim=#1a3aff beard=#5a3a20 hair=#5a3a20 legs=trousers legColor=#4d5a78 sleeves=yes coat=#9a8a6a mane=#5a4a3a
+hero: De Bohun | en_k | Sir Henry de Bohun, an English knight | helmet=visor helmetColor=#e8e8e8 crest=wings armor=mail armorColor=#2a5a2a cape=#d8fff0 capeTrim=#1a3aff beard=no hair=#3a2a1a legs=trousers legColor=#c9ced4 sleeves=yes coat=#5a4634 mane=#2a1a10
+set: sc_m | en_k en_f | river
+
+phase field day: en_k forward 60
+phase duel day: en_k forward 120
+phase rings day: sc_m forward 200; sc_m meets en_k
+phase bog haze: en_k back 200; en_k falls 40; en_k flees
+
+# Opening
+[battle field]
+The English army has come to rescue Stirling Castle. Robert the Bruce is waiting.
+
+## Short: axe | The king had an axe | A Knight Charged the King. The King Only Had an Axe.
+[scene charge.wait them, speech.leader bruce 1]
+What would you do if a knight in full armour charged straight at you? It is 1314, at Bannockburn in Scotland. Robert the Bruce rides in front of his army, on a small pony, checking his lines.
+[scene speech.leader de_bohun them, charge.low them 1]
+{THE KNIGHT CHARGES} An English knight, Henry de Bohun, sees the Scottish king. He lowers his lance, and charges.
+[scene clash.close, speech.leader bruce 1]
+{THE AXE} At the last moment Bruce turns his pony aside. He stands up in his stirrups, and brings his axe down on the knight's helmet.
+[scene speech.men bruce, speech.leader bruce 2]
+{A BROKEN AXE} De Bohun falls. Bruce's only complaint, the story says: he broke his good axe.
+[battle rings]
+{THE NEXT DAY} The next day, the Scottish spearmen march forward in tight rings, pushing the English knights back.
+[battle bog]
+{INTO THE BOG} The knights are forced into the boggy ground by the stream, and the English army breaks. So what would you do if a knight charged at you? Bruce stepped aside, and swung.

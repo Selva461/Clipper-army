@@ -1,0 +1,48 @@
+// Facts (Sima Qian, Shiji, the biography of Wei Qing and Huo Qubing, and the account of the Xiongnu; not re-checked against the text on 25 Dec 2026): 119 BC, the Mobei campaign north of the Gobi. Wei Qing met the Xiongnu ruler Yizhixie Chanyu.
+// He made a fortified camp with his armoured wagons in a ring and sent out riders. At sunset a great wind blew sand in their faces; Wei Qing sent riders round both sides, and the Chanyu fled in the dark with a few hundred riders.
+title: A Ring of Wagons and a Sandstorm Beat the Xiongnu
+opening: Across the Gobi
+about: North of the Gobi desert, 119 BC. A Han army crosses the desert, and finds the whole Xiongnu army waiting for it.
+source: Sima Qian, Shiji (Wei Qing and Huo Qubing; the Xiongnu)
+tags: #history #china #xiongnu #handynasty #weiqing
+thumb: THE / SANDSTORM
+thumb scene: ring 3
+long: no
+ground: dust
+hills: .8
+wagons: 700-1220 600-860
+
+north: The Xiongnu | orange | skin=#d0a87c
+south: Wei Qing's army | red | skin=#e0bc94
+place: Mobei, 106.9, 47.9
+
+unit: xn_m | north | steppe_rider | The Xiongnu | middle row 1 520x90 | xiongnu, the xiongnu army, riders
+unit: wq_m | south | spearman | Wei Qing's army | middle row 2 300x120 | his army, wei qing's army, the camp
+unit: wq_l | south | rider | | left row 2 200x60
+unit: wq_r | south | rider | | right row 2 200x60
+hero: Wei Qing | wq_m | Wei Qing, general of Han | helmet=kettle helmetColor=#e82a2a crest=wings armor=plate armorColor=#c8a03a cape=#2a5a2a beard=#2a2a2a hair=#2a2a2a skin=#e0bc94 legs=trousers legColor=#2a2a3a sleeves=yes coat=#5a3820 mane=#2a1a10
+hero: Yizhixie | xn_m | Yizhixie, ruler of the Xiongnu | helmet=conic helmetColor=#e8e8e8 crest=lion armor=scale armorColor=#8a5a2a cape=#1a1aff fur=#e8e2d6 beard=#2a1e16 hair=#2a1e16 skin=#d0a87c legs=trousers legColor=#3a2c22 sleeves=yes coat=#0f0c0b mane=#0f0c0b
+set: wq_m wq_l wq_r | xn_m | plain
+
+phase ring day: xn_m forward 60
+phase wind storm: xn_m forward 120
+phase round dusk: wq_l left-of xn_m; wq_r right-of xn_m
+phase run night: xn_m flees
+
+# Opening
+[battle ring]
+The Han army has crossed the Gobi desert. On the other side waits the whole Xiongnu army.
+
+## Short: sand | A ring of wagons and a sandstorm | A Ring of Wagons and a Sandstorm Beat the Xiongnu
+[scene charge.low them, speech.leader wei_qing 1]
+How do you fight an army made only of riders? It is 119 BC. The Han general Wei Qing has crossed the Gobi desert, and the whole Xiongnu army is waiting.
+[scene wagons.ring, wagons.low 1]
+{A RING OF WAGONS} Wei Qing does not run. He puts his armoured wagons in a ring, and his men inside, like a wall.
+[battle wind]
+{THE SANDSTORM} At sunset a great wind rises, and throws sand into everybody's faces. Nobody can see.
+[battle round]
+{ROUND BOTH SIDES} Wei Qing sends his riders out of the ring, round both sides of the enemy.
+[scene speech.leader yizhixie them night, flight.above them night 1]
+{THE KING RUNS} The Xiongnu ruler sees he is being surrounded. He runs away in the dark, with a few hundred riders.
+[battle run]
+{THE XIONGNU BREAK} His army breaks. So how do you fight an army of riders? First you build a wall, and then you wait for the wind.

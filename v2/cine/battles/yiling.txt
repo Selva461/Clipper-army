@@ -1,0 +1,48 @@
+// Facts (Chen Shou, Records of the Three Kingdoms, the biographies of Lu Xun and Liu Bei; not re-checked against the text on 25 Dec 2026): 221-222, Yiling. Liu Bei attacked Wu to avenge his sworn brother Guan Yu.
+// The young Wu general Lu Xun refused to fight for months while Liu Bei's men camped in a long chain of camps in the woods along the river. In the heat of summer Lu Xun attacked with fire, burned the camps one after another, and Liu Bei fled.
+title: He Waited Seven Months, Then He Used Fire
+opening: The young general
+about: Yiling, China, 222. Liu Bei invades Wu. The Wu general is young, and he will not fight. His own officers are furious.
+source: Chen Shou, Records of the Three Kingdoms (Lu Xun; Liu Bei)
+tags: #history #china #threekingdoms #luxun #chinesehistory
+thumb: WAIT / THEN / FIRE
+thumb scene: camps 3
+long: no
+ground: green
+hills: 1.3
+forest: 40-1880 40-260
+fire: 300-1620 200 in fire, run
+
+north: Liu Bei's camps | green | skin=#e0bc94
+south: Lu Xun's army | red | skin=#e0bc94
+place: Yiling, 111.3, 30.7
+
+unit: lb_a | north | spearman | Liu Bei's camps | left row 1 360x80 | liu bei's camps, his camps, liu bei's army
+unit: lb_b | north | spearman | | middle row 1 360x80
+unit: lb_c | north | spearman | | right row 1 360x80
+unit: lx_m | south | spearman | Lu Xun's army | middle row 2 420x80 | lu xun's army, wu, his army
+hero: Lu Xun | lx_m | Lu Xun, the young general of Wu | helmet=kettle helmetColor=#e8e8e8 crest=side plume=#e82a2a armor=scale armorColor=#d84a3a cape=#f0e0ff beard=no hair=#2a2a2a skin=#e0bc94 legs=trousers legColor=#2a2a3a sleeves=yes coat=#efe6d2 mane=#ffffff
+hero: Liu Bei | lb_b | Liu Bei, ruler of Shu | helmet=none crown=band gem=#ffd23f armor=plate armorColor=#2a8a4a cape=#f8e8c8 beard=#2a2a2a hair=#2a2a2a skin=#e0bc94 legs=trousers legColor=#2a2a3a sleeves=yes coat=#efe6d2 mane=#ffffff
+set: lx_m | lb_a lb_b lb_c | valley
+
+phase camps day: lx_m back 30
+phase fire night: lx_m forward 200; lb_a falls 40; lb_b falls 40; lb_c falls 40
+phase run night: lb_a+lb_b+lb_c flees
+
+# Opening
+[battle camps]
+Liu Bei has marched into Wu with a big army. The young general of Wu just waits.
+
+## Short: fire | Wait, then fire | He Waited Seven Months, Then He Used Fire
+[scene march.above them, speech.leader liu_bei them 1]
+What if waiting is the best attack? It is 222, in China. Liu Bei has invaded the kingdom of Wu, to avenge his sworn brother.
+[scene speech.leader lu_xun, speech.laugh 1]
+{HE WILL NOT FIGHT} The young Wu general, Lu Xun, refuses to fight. Month after month, he waits. His own officers think he is a coward.
+[scene camp.above them, camp.fires them 1]
+{A CHAIN OF CAMPS} Liu Bei's army gets tired in the summer heat. They build a long chain of camps, in the woods, along the river.
+[scene wagons.fire night, siege.above night 1]
+{NOW FIRE} Then Lu Xun strikes. His men carry fire into the dry woods, and set the camps alight.
+[battle fire]
+{ONE CAMP AFTER ANOTHER} The fire jumps from camp to camp, all along the chain.
+[battle run]
+{LIU BEI RUNS} Liu Bei escapes, and dies the next year. So can waiting be an attack? Lu Xun waited seven months, for one dry, hot night.

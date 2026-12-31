@@ -1,0 +1,50 @@
+// Facts (the Annals of Thutmose III, cut into the walls of the temple of Karnak; not re-checked against the text on 25 Dec 2026): about 1457 BC, Megiddo. Thutmose III marched against a league of Canaanite kings led by the king of Kadesh.
+// Of three roads, his generals wanted the two wide ones; he chose the narrow Aruna pass, where the army had to go single file. The enemy guarded the wide roads. Egypt won, but its soldiers stopped to loot the camp,
+// and the enemy got inside Megiddo, which then had to be besieged for seven months.
+title: He Took the Road His Generals Said Was Too Narrow
+opening: Three roads
+about: Megiddo, about 1457 BC. Pharaoh Thutmose III has three roads to the enemy. He picks the worst one.
+source: Annals of Thutmose III, temple of Karnak
+tags: #history #egypt #ancientegypt #pharaoh #thutmose
+thumb: THE / NARROW / ROAD
+thumb scene: roads 3
+long: no
+ground: dry
+hills: 1.6
+ridge: 300 520 11
+wall: 560-1360 220 in roads, siege
+
+north: The kings of Canaan | purple | skin=#b08a6a
+south: Egypt | orange | skin=#9a6a48
+place: Megiddo, 35.18, 32.58
+
+unit: ca_m | north | chariot | The kings of Canaan | middle row 1 460x80 | canaan, the kings, the enemy
+unit: ca_r | north | spearman | | right row 1 240x60
+unit: eg_c | south | chariot | Egypt's chariots | middle row 2 380x70 | egypt, egyptians, chariots, the army
+unit: eg_a | south | archer | | left row 2 200x60
+hero: Thutmose | eg_c | Thutmose III, pharaoh of Egypt | mount=chariot helmet=none crown=tiara gem=#1a6aff armor=scale armorColor=#2a6aff cape=#f7d23e hair=#120d0a beard=no skin=#9a6a48 legs=trousers legColor=#f2e8d0
+hero: Kadesh King | ca_m | the king of Kadesh, who led the kings of Canaan | mount=chariot helmet=none crown=band gem=#ff3b2f armor=scale armorColor=#6a2a8a cape=#a8e8ff hair=#120d0a beard=#120d0a skin=#b08a6a legs=trousers legColor=#e8dcc0
+set: eg_c eg_a | ca_m ca_r | valley
+
+phase roads day: eg_c+eg_a back 40
+phase pass day: eg_c forward 300
+phase dawn dawn: eg_c meets ca_m; eg_a left-of ca_m; ca_m flees
+phase siege dusk: eg_c forward 100
+
+# Opening
+[battle roads]
+The kings of Canaan wait for Egypt at Megiddo. Three roads lead there through the hills.
+
+## Short: road | The narrow road | He Took the Road His Generals Said Was Too Narrow
+[scene march.above, speech.leader thutmose 1]
+Would you take the road everyone says is too dangerous? About 1457 BC, Pharaoh Thutmose III marches against the kings of Canaan, at Megiddo. Three roads lead through the hills.
+[scene speech.pair, march.blocked 1]
+{TOO NARROW} Two roads are wide and safe. The third is so narrow, horses and men must walk one behind the other. His generals beg him not to take it.
+[battle pass]
+{HE TAKES IT} Thutmose takes it anyway. And the enemy is guarding the two wide roads.
+[battle dawn]
+{SURPRISE} His army comes out of the hills, right next to the enemy. At dawn they charge, and the enemy runs.
+[scene flight.above them, camp.fires 1]
+{THE LOOT} But Egypt's soldiers stop to grab everything in the enemy camp. The enemy kings slip inside the city of Megiddo.
+[battle siege]
+{SEVEN MONTHS} So Egypt has to surround the city for seven months. So would you take the dangerous road? Thutmose did, and it worked. The looting was the mistake.

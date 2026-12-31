@@ -1,0 +1,48 @@
+// Facts (al-Tabari, History of the Prophets and Kings; not re-checked against the text on 25 Dec 2026): 636, al-Qadisiyyah, in today's Iraq. The Sasanian Persian army under Rustam against the Arab army of Sa'd ibn Abi Waqqas.
+// The battle lasted several days. The Persian war elephants scared the Arab horses at first; al-Tabari tells of Arab warriors who blinded the leading white elephant and cut the girths of the howdahs. The elephants fled through their own lines,
+// a dust storm blew into the Persians' faces on the last day, Rustam was killed, and the Persian army broke.
+title: The Elephants That Ran Through Their Own Army
+opening: Days of battle
+about: Al-Qadisiyyah, Iraq, 636. The Persian empire brings war elephants against an Arab army. For days, nobody wins.
+source: al-Tabari, History of the Prophets and Kings
+tags: #history #persia #sasanian #iraq #battle
+thumb: THE / ELEPHANTS / TURN
+thumb scene: lines 3
+long: no
+ground: dust
+hills: .6
+
+north: The Persians | purple | skin=#c09a78
+south: The Arab army | green | skin=#b8906c
+place: Qadisiyyah, 44.4, 31.7
+
+unit: pe_el | north | elephant | Persian elephants | middle row 1 460x60 | elephants, the white elephant, persian elephants
+unit: pe_m | north | cataphract | The Persians | middle row 2 460x80 | persians, persian army, rustam's army
+unit: ar_m | south | light_rider | The Arab army | middle row 1 460x80 | arabs, the arab army, riders
+unit: ar_f | south | light | | middle row 2 400x70
+hero: Rustam | pe_m | Rustam, general of the Persian empire | helmet=conic helmetColor=#e8c84a crest=lion armor=scale armorColor=#5a2a8a cape=#ffaa6a beard=#2a1e16 hair=#2a1e16 skin=#c09a78 legs=trousers legColor=#e8dcc0 sleeves=yes coat=#1a1410 mane=#0c0a08
+hero: Saad | ar_m | Sa'd ibn Abi Waqqas, leader of the Arab army | helmet=turban helmetColor=#e8e8e8 gem=#1fae5a armor=mail armorColor=#9a9a8a cape=#1a5a2a beard=#17100a hair=#17100a skin=#b8906c legs=trousers legColor=#e8dcc0 sleeves=yes coat=#2a2018 mane=#0c0a08
+set: ar_m ar_f | pe_el pe_m | plain
+
+phase lines day: pe_el+pe_m forward 20
+phase beasts day: pe_el meets ar_m; ar_m back 120
+phase turn haze: pe_el back 260; pe_m falls 30
+phase dust storm: ar_m meets pe_m; pe_m flees
+
+# Opening
+[battle lines]
+The Persian empire has brought war elephants. The Arab army has never fought them before.
+
+## Short: elephants | The elephants turned | The Elephants That Ran Through Their Own Army
+[scene charge.elephants them, speech.leader rustam them 1]
+How do you stop an elephant that scares your horses? It is 636, at al-Qadisiyyah, in Iraq. The Persian general Rustam brings war elephants against the Arab army.
+[battle beasts]
+{THE HORSES PANIC} The horses have never seen elephants, and they turn and run. For days, the battle goes back and forth.
+[scene speech.leader saad, march.elephants them 1]
+{THE WHITE ELEPHANT} Then, the old history says, a few warriors go for the lead elephant, a great white one. They strike at its eyes and its trunk.
+[battle turn]
+{THE ELEPHANTS TURN} The wounded elephant runs, and the others follow it, straight back through their own army.
+[battle dust]
+{A DUST STORM} On the last day, a wind blows dust into the Persians' faces. Rustam is killed, and his army breaks.
+[scene speech.leader saad, speech.men saad 1]
+{AN EMPIRE FALLS} Persia never recovered. So how do you stop an elephant? You turn it round, and let it do the rest.

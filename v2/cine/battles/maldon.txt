@@ -1,0 +1,46 @@
+// Facts (The Battle of Maldon, an Old English poem written soon after; the Anglo-Saxon Chronicle; not re-checked against the text on 25 Dec 2026): August 991, Maldon in Essex. The Vikings were camped on Northey Island,
+// joined to the land only by a narrow causeway at low tide. Three English warriors held the causeway. The poem says the Vikings asked to be allowed across, and the ealdorman Byrhtnoth, out of pride (ofermod), let them, to fight on open ground. Byrhtnoth was killed and the English lost.
+title: He Let the Vikings Cross, to Make It a Fair Fight
+opening: The causeway
+about: Maldon, England, 991. The Vikings are stuck on an island. Only a narrow causeway joins it to the land, and three Englishmen hold it.
+source: The Battle of Maldon (Old English poem); Anglo-Saxon Chronicle
+tags: #history #vikings #england #anglosaxon #medievalhistory
+thumb: LET / THEM / CROSS
+thumb scene: causeway 3
+long: no
+ground: mud
+hills: .6
+stream: 520-700
+
+north: The Vikings | purple
+south: Byrhtnoth's English | blue
+place: Maldon, 0.70, 51.72
+
+unit: vk_m | north | swordsman | The Vikings | middle row 1 460x90 | vikings, the vikings, the raiders
+unit: en_m | south | footman | Byrhtnoth's English | middle row 2 420x80 | english, byrhtnoth's men, his men, shield wall
+hero: Byrhtnoth | en_m | Byrhtnoth, ealdorman of Essex | helmet=none crown=band gem=#ff3b2f armor=mail armorColor=#c8c8d8 cape=#1a2aaa capeTrim=#ffd23f beard=#f0f0f0 hair=#f0f0f0 legs=trousers legColor=#3a4a6a sleeves=yes | on foot
+hero: Olaf | vk_m | a Viking leader; some think it was Olaf Tryggvason | helmet=conic helmetColor=#c8a050 crest=side plume=#ff2aff armor=mail armorColor=#2a1a3a cape=#ffffaa beard=#e0b060 hair=#e0b060 legs=trousers legColor=#4b4a3c sleeves=yes | on foot
+set: en_m | vk_m | river
+
+phase causeway day: vk_m forward 60; vk_m back 60
+phase cross haze: en_m back 120; vk_m forward 260
+phase fall haze: vk_m meets en_m; byrhtnoth falls
+phase end dusk: en_m falls 50
+
+# Opening
+[battle causeway]
+The Vikings are camped on an island. At low tide, a narrow causeway joins it to the land.
+
+## Short: cross | He let them cross | He Let the Vikings Cross, to Make It a Fair Fight
+[scene river.above, speech.leader byrhtnoth 1]
+Would you give your enemy a fair chance? It is 991, at Maldon in England. The Vikings are camped on an island, joined to the land only by a narrow causeway.
+[scene clash.close, march.blocked them 1]
+{THREE MEN} Three English warriors stand on the causeway. Every Viking who tries to cross is cut down.
+[scene speech.leader olaf them, speech.leader byrhtnoth 1]
+{LET US CROSS} So the Vikings shout across: let us come over, and fight you properly. And the English leader, Byrhtnoth, says yes.
+[battle cross]
+{THEY CROSS} His men step back, and the Vikings walk across, onto the open field.
+[battle fall]
+{BYRHTNOTH FALLS} The battle is fierce. Byrhtnoth is killed, and some of his men run.
+[scene speech.men byrhtnoth dusk, speech.leader olaf them dusk 1]
+{TOO PROUD} The poem written soon after calls it too much pride. So would you give your enemy a fair chance? Byrhtnoth did, and it cost him everything.

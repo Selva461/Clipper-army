@@ -1,0 +1,45 @@
+// Facts (William of Tyre, Historia; Ernoul; Abu Shama, quoting Saladin's secretary al-Imad; numbers vary; not re-checked against the text on 25 Dec 2026): 25 November 1177, Montgisard near Ramla.
+// King Baldwin IV of Jerusalem, sixteen and suffering from leprosy, slipped out of Ascalon where Saladin had trapped him, joined the Templars, and caught Saladin's army spread out and looting. The surprise attack routed it; Saladin escaped.
+title: A Sick 16-Year-Old King Beat Saladin
+opening: The trapped king
+about: Montgisard, 1177. Saladin marches on Jerusalem. Its king, Baldwin IV, is sixteen, sick with leprosy, and trapped in a castle.
+source: William of Tyre, Historia; Abu Shama
+tags: #history #crusades #saladin #jerusalem #medievalhistory
+thumb: 16 / AND / SICK
+thumb scene: spread 3
+long: no
+ground: dry
+hills: 1.0
+
+north: Saladin's army | green | skin=#b8906c
+south: Baldwin's knights | blue
+place: Montgisard, 34.95, 31.87
+
+unit: sa_a | north | horse_archer | Saladin's army | left row 1 300x60 | saladin's army, the army, his men
+unit: sa_b | north | turban | | right row 1 300x60
+unit: ba_k | south | horse_knight | Baldwin's knights | middle row 2 300x60 | knights, templars, baldwin's knights
+hero: Baldwin | ba_k | Baldwin IV, the young king of Jerusalem | helmet=visor helmetColor=#e8f0ff crest=wings armor=mail armorColor=#e8e8f0 cape=#1a4aff capeTrim=#ffd23f beard=no hair=#d8b070 legs=trousers legColor=#c9ced4 sleeves=yes coat=#efe6d2 mane=#ffffff
+hero: Saladin | sa_b | Saladin, sultan of Egypt and Syria | helmet=turban helmetColor=#ffffff gem=#1fae5a armor=scale armorColor=#e3b84e cape=#f7c531 beard=#1a120c hair=#1a120c legs=trousers legColor=#e8dcc0 sleeves=yes coat=#ece4d6 mane=#ffffff
+set: ba_k | sa_a sa_b | plain
+
+phase spread day: sa_a left 120; sa_b right 120
+phase surprise haze: ba_k forward 300; ba_k meets sa_b
+phase rout haze: sa_a flees; sa_b flees
+
+# Opening
+[battle spread]
+Saladin's army marches towards Jerusalem. It is spread out across the land, and it is not expecting anyone.
+
+## Short: king | A sick young king | A Sick 16-Year-Old King Beat Saladin
+[scene march.low them, speech.leader saladin them 1]
+Can a sick sixteen-year-old beat one of history's greatest generals? It is 1177. Saladin marches on Jerusalem with a big army.
+[scene speech.leader baldwin, siege.wall them 1]
+{THE BOY KING} Jerusalem's king, Baldwin, is sixteen, and he has leprosy. Saladin traps him in a castle, and marches past.
+[scene march.side, march.low 1]
+{HE SLIPS OUT} But Baldwin slips out, with a few hundred knights. They ride after Saladin.
+[battle spread]
+{SPREAD OUT} Saladin's army is spread out, looting the countryside. Nobody expects an attack.
+[battle surprise]
+{CHARGE} At Montgisard, Baldwin's knights crash into them, from out of nowhere.
+[battle rout]
+{SALADIN RUNS} Saladin's army breaks, and Saladin barely escapes. So can a sick boy beat a great general? Baldwin did, at sixteen.

@@ -1,0 +1,49 @@
+// Facts (Shinchokoki-style chronicles and later Tokugawa histories; many details, such as the musket shots fired at Kobayakawa's hill, are disputed by historians; not re-checked on 25 Dec 2026): 21 October 1600, Sekigahara.
+// Tokugawa Ieyasu's Eastern army against Ishida Mitsunari's Western army. Kobayakawa Hideaki, with about 15,000 men on Mount Matsuo, was on the Western side but had secretly promised to help Ieyasu. For hours he waited;
+// then he attacked the Western army's flank, other Western units followed him, and the Western army broke. Ieyasu went on to rule Japan.
+title: 15,000 Men Watched the Battle From a Hill, Then Picked a Side
+opening: The hill
+about: Sekigahara, Japan, 1600. The biggest battle in Japan's history. On a hill above it, 15,000 men have not decided who they are fighting for.
+source: Tokugawa-era chronicles; modern historians disagree on details
+tags: #history #japan #samurai #sekigahara #tokugawa
+thumb: WHOSE / SIDE?
+thumb scene: fog 3
+long: no
+ground: green
+hills: 1.4
+ridge: 300 520 9
+
+north: The Western army | purple | skin=#e6c29c
+south: Ieyasu's army | teal | skin=#e6c29c
+place: Sekigahara, 136.47, 35.37
+
+unit: we_m | north | knight | The Western army | middle row 1 480x90 | the western army, ishida's army, the west
+unit: ko_m | north | spearman | Kobayakawa's men | far-right row 1 200x110 | kobayakawa's men, the hill, fifteen thousand men
+unit: ie_m | south | knight | Ieyasu's army | middle row 2 480x90 | ieyasu's army, the east, his army
+unit: ie_r | south | horse_knight | | left row 2 200x60
+hero: Ieyasu | ie_m | Tokugawa Ieyasu, leader of the East | helmet=kettle helmetColor=#2a2a2a crest=lion armor=scale armorColor=#1a5a5a cape=#ffe8b0 beard=#120d0a hair=#120d0a skin=#e6c29c legs=trousers legColor=#1a1a1a sleeves=yes coat=#0f0c0b mane=#0f0c0b
+hero: Kobayakawa | ko_m | Kobayakawa Hideaki, the young lord on the hill | helmet=kettle helmetColor=#ff8a3a crest=wings armor=scale armorColor=#c86a1a cape=#3a6aff beard=no hair=#120d0a skin=#e6c29c legs=trousers legColor=#3a2a1a sleeves=yes | on foot
+set: ie_m ie_r | we_m ko_m | hill
+
+phase fog mist: we_m+ko_m back 20
+phase clash day: ie_m meets we_m
+phase switch haze: ko_m left 300; ko_m right-of we_m; we_m falls 40
+phase break haze: we_m flees; ie_m forward 120
+
+# Opening
+[battle fog]
+In the morning fog, the two biggest armies Japan has ever seen face each other. And on one hill, 15,000 men stand still.
+
+## Short: hill | The men on the hill | 15,000 Men Watched the Battle From a Hill, Then Picked a Side
+[scene march.above mist, speech.leader ieyasu mist 1]
+What if the biggest army on the field has not chosen a side? It is 1600, at Sekigahara. Tokugawa Ieyasu's army faces the Western army, in thick morning fog.
+[scene hill.wait them, speech.leader kobayakawa them 1]
+{THE HILL} On a hill above the field stand fifteen thousand men. Their young lord, Kobayakawa, is supposed to fight for the West. But he has secretly promised to help Ieyasu.
+[battle clash]
+{HOURS OF FIGHTING} The battle starts. For hours, the West holds firm. Kobayakawa just watches.
+[scene speech.leader ieyasu, signal.horns 1]
+{MAKE UP YOUR MIND} Ieyasu grows angry. He sends him a clear message: make up your mind.
+[battle switch]
+{DOWN THE HILL} At last, Kobayakawa's men charge down the hill, into the side of the Western army.
+[battle break]
+{THE WEST BREAKS} Other lords switch too, and the West breaks. Ieyasu goes on to rule Japan. So what if the biggest army has not chosen? Then the battle waits for it.

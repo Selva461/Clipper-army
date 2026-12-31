@@ -1,0 +1,47 @@
+// Facts (Plutarch, Marius 25-27; Florus 1.38; numbers in the old books are surely too big; not re-checked against the text on 25 Dec 2026): 101 BC, the Raudine Plain near Vercellae, in northern Italy. Gaius Marius and Catulus against the Cimbri,
+// a migrating people who had beaten several Roman armies. Plutarch says the Cimbri front ranks tied themselves together with chains so the line could not be broken, and that the dust and the hot sun were in their faces. The Cimbri were destroyed, and their women at the wagons fought on.
+title: They Chained Themselves Together So Nobody Could Run
+opening: The people on the move
+about: Near Vercellae, northern Italy, 101 BC. The Cimbri, a whole people on the move, have beaten Rome again and again. Now they face Gaius Marius.
+source: Plutarch, Marius 25-27; Florus 1.38
+tags: #history #rome #cimbri #ancientrome #italy
+thumb: CHAINED / TOGETHER
+thumb scene: plain 3
+long: no
+ground: dust
+hills: .6
+wagons: 700-1220 60-300
+
+north: The Cimbri | teal
+south: Marius' legions | red
+place: Vercellae, 8.42, 45.32
+
+unit: ci_m | north | tribesman | The Cimbri | middle row 1 520x100 | cimbri, the cimbri, the front ranks
+unit: ci_r | north | noble_rider | | right row 1 240x60
+unit: ma_m | south | legionary | Marius' legions | middle row 2 460x90 | marius' legions, romans, legions
+hero: Marius | ma_m | Gaius Marius, Rome's greatest general of the day | helmet=monte helmetColor=#d8c8a8 crest=lion armor=plate armorColor=#c84a2a cape=#8a8aff beard=no hair=#d8d8d8 coat=#5a3820 mane=#2a1a10
+hero: Boiorix | ci_r | Boiorix, king of the Cimbri | helmet=monte helmetColor=#ffd23f crest=wings armor=mail armorColor=#2a8a8a cape=#ff3a00 fur=#e8e2d6 beard=#e0c070 hair=#e0c070 legs=trousers legColor=#4d5a78 sleeves=yes coat=#7a5232 mane=#2a1a10
+set: ma_m | ci_m ci_r | plain
+
+phase plain day: ci_m+ci_r forward 40
+phase dust day: ci_m forward 160
+phase clash haze: ma_m meets ci_m; ci_m falls 40
+phase end dusk: ci_m flees; boiorix falls
+
+# Opening
+[battle plain]
+The Cimbri have marched across Europe, with their wagons and families. They have beaten every Roman army sent against them.
+
+## Short: chains | Chained together | They Chained Themselves Together So Nobody Could Run
+[scene march.above them, wagons.ring them 1]
+Would you chain yourself to the soldier next to you? It is 101 BC, in northern Italy. The Cimbri, a whole people on the move, have beaten Rome again and again.
+[scene speech.leader boiorix them, pikes.front them 1]
+{CHAINED} The old book says their front ranks tied themselves together with chains. That way, their line could never break, and nobody could run.
+[scene speech.leader marius, charge.wait 1]
+{MARIUS} Against them stands Gaius Marius. He puts his legions with the sun and the wind behind them.
+[battle dust]
+{SUN AND DUST} The Cimbri charge into the blazing sun, with dust blowing in their faces.
+[battle clash]
+{THEY CAN'T MOVE} The legions hit them. And the chained men cannot step aside, or move back.
+[battle end]
+{THE END OF THE CIMBRI} The Cimbri are destroyed. So would you chain yourself to the man next to you? It stopped them running, but it also stopped them moving.

@@ -1,0 +1,47 @@
+// Facts (al-Tabari, History of the Prophets and Kings; al-Baladhuri, Futuh al-Buldan; not re-checked against the text on 25 Dec 2026): 642, Nahavand, in today's Iran. The last great Sasanian army sat behind trenches and spiked ground.
+// The Arab commander al-Nu'man ibn Muqarrin spread word that the caliph had died and pulled back, as if leaving; the Persians came out to chase them, and the Arab army turned on them. Al-Nu'man was killed in the fighting, but his army won.
+title: They Pretended to Go Home, and the Persians Came Out
+opening: The trenches
+about: Nahavand, Iran, 642. The last big army of the Persian empire hides behind trenches and spikes. The Arab army needs it to come out.
+source: al-Tabari, History of the Prophets and Kings; al-Baladhuri, Futuh al-Buldan
+tags: #history #persia #sasanian #iran #battle
+thumb: COME / OUT
+thumb scene: trench 3
+long: no
+ground: dry
+hills: 1.3
+stakes: 560-1360 460 north
+
+north: The Persians | purple | skin=#c09a78
+south: The Arab army | green | skin=#b8906c
+place: Nahavand, 48.37, 34.19
+
+unit: pe_m | north | cataphract | The Persians | middle row 1 460x80 | persians, persian army, the last army
+unit: pe_f | north | turban | | middle row 2 420x70
+unit: ar_m | south | light_rider | The Arab army | middle row 2 460x80 | arabs, the arab army, his army
+hero: Numan | ar_m | al-Nu'man ibn Muqarrin, the Arab commander | helmet=turban helmetColor=#3a3a3a gem=#ffd23f armor=mail armorColor=#6a6a5a cape=#e8f0ff beard=#17100a hair=#17100a skin=#b8906c legs=trousers legColor=#e8dcc0 sleeves=yes coat=#2a2018 mane=#0c0a08
+hero: Firuzan | pe_m | Firuzan, the Persian commander | helmet=conic helmetColor=#c0c8ff crest=wings armor=scale armorColor=#3a1a6a cape=#ff3a3a beard=#2a1e16 hair=#2a1e16 skin=#c09a78 legs=trousers legColor=#e8dcc0 sleeves=yes coat=#1a1410 mane=#0c0a08
+set: ar_m | pe_m pe_f | plain
+
+phase trench day: ar_m forward 40
+phase leave haze: ar_m back 220
+phase chase haze: pe_m+pe_f forward 300
+phase turn dusk: ar_m meets pe_m; numan falls; pe_m flees
+
+# Opening
+[battle trench]
+The Persians sit safe behind trenches and spikes. The Arab army cannot get at them.
+
+## Short: lure | They pretended to leave | They Pretended to Go Home, and the Persians Came Out
+[scene siege.wall them, speech.leader firuzan them 1]
+How do you get an enemy out from behind its walls? It is 642, at Nahavand, in Iran. The last big army of the Persian empire hides behind trenches and iron spikes.
+[scene speech.leader numan, speech.spy 1]
+{A RUMOUR} The Arab commander, al-Nu'man, spreads a rumour: our caliph is dead, and we are going home.
+[battle leave]
+{THEY LEAVE} His army packs up, and starts to pull back, slowly, as if it were finished.
+[battle chase]
+{THE PERSIANS COME OUT} The Persians see their chance. They pour out of their trenches, and chase them.
+[battle turn]
+{NOW TURN} Then the Arab army turns round, and attacks. Al-Nu'man is killed, but his men win.
+[scene flight.panic them dusk, flight.above them dusk 1]
+{THE LAST ARMY} The last Persian army is gone. So how do you get an enemy out from behind its walls? You pretend to leave.

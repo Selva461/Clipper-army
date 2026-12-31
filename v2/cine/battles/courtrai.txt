@@ -1,0 +1,46 @@
+// Facts (the Annals of Ghent; Lodewijk van Velthem; French chronicles; not re-checked against the text on 25 Dec 2026): 11 July 1302, Courtrai (Kortrijk), Flanders. Flemish town militias on foot, with long spiked clubs (goedendags) and pikes,
+// stood behind streams and ditches against the French knights of Robert of Artois. The knights charged across the boggy ground, lost their order, and were beaten; Robert was killed. The Flemish hung hundreds of golden spurs in a church, so it is called the Battle of the Golden Spurs.
+title: Townsmen With Clubs Beat the Knights of France
+opening: The ditches
+about: Courtrai, Flanders, 1302. The French send their proud knights against an army of weavers and townsmen on foot.
+source: Annals of Ghent; Lodewijk van Velthem; French chronicles
+tags: #history #belgium #flanders #medievalhistory #battle
+thumb: GOLDEN / SPURS
+thumb scene: ditch 3
+long: no
+ground: mud
+hills: .6
+stream: 520-620
+
+north: The French knights | blue
+south: The Flemish towns | green
+place: Courtrai, 3.27, 50.83
+
+unit: fr_k | north | horse_knight | The French knights | middle row 1 480x80 | french knights, knights, the french
+unit: fl_m | south | pikeman | The Flemish towns | middle row 2 480x90 | flemish, townsmen, weavers, the towns
+hero: Robert | fr_k | Robert of Artois, leader of the French | helmet=visor helmetColor=#ffd23f crest=lion armor=plate armorColor=#2a3aff cape=#f0c020 capeTrim=#1a1aff beard=#8a5a2e hair=#8a5a2e legs=trousers legColor=#c9ced4 sleeves=yes coat=#5a4634 mane=#2a1a10
+hero: Guy of Namur | fl_m | Guy of Namur, a Flemish leader | helmet=kettle helmetColor=#e8e8e8 crest=wings armor=mail armorColor=#2a6a2a cape=#1a1a1a capeTrim=#ffd23f beard=no hair=#5a3a20 legs=trousers legColor=#4a4238 sleeves=yes | on foot
+set: fl_m | fr_k | river
+
+phase ditch day: fr_k forward 40
+phase charge day: fr_k forward 200
+phase stuck haze: fl_m meets fr_k; fr_k falls 40
+phase spurs dusk: robert falls; fr_k flees
+
+# Opening
+[battle ditch]
+The Flemish townsmen stand behind streams and ditches. The French knights look at them, and laugh.
+
+## Short: spurs | The golden spurs | Townsmen With Clubs Beat the Knights of France
+[scene charge.low them, speech.leader robert them 1]
+Can weavers and butchers beat the finest knights in Europe? It is 1302, at Courtrai in Flanders. The French knights charge against an army of townsmen on foot.
+[scene pikes.front, speech.leader guy_of_namur 1]
+{BEHIND THE DITCHES} The Flemish stand behind streams and ditches. Guy of Namur leads them, with long pikes, and spiked clubs.
+[battle charge]
+{INTO THE MUD} The knights charge across the soft, wet ground. Their horses stumble, and their lines fall apart.
+[battle stuck]
+{THE CLUBS} The townsmen step forward, and pull the knights down from their horses.
+[battle spurs]
+{THE LEADER FALLS} Robert of Artois, the French leader, is killed, and the knights are beaten.
+[scene speech.men guy_of_namur dusk, speech.leader guy_of_namur dusk 2]
+{GOLDEN SPURS} Afterwards, the Flemish hung hundreds of golden spurs from the dead knights in a church. So can townsmen beat knights? On the right ground, they can.

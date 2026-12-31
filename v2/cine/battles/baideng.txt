@@ -1,0 +1,48 @@
+// Facts (Sima Qian, Shiji, the account of the Xiongnu and the biography of Chen Ping; Ban Gu, Hanshu; not re-checked against the text on 25 Dec 2026): 200 BC, Baideng near Pingcheng. The first Han emperor, Gaozu,
+// was lured forward and surrounded for seven days by the Xiongnu ruler Modu Chanyu, whose riders, the Shiji says, rode horses of one colour on each side: white in the west, grey in the east, black in the north, red in the south.
+// He got out after Chen Ping sent rich gifts to Modu's wife, who persuaded Modu to open the ring.
+title: The Emperor Was Surrounded by Horses of Four Colours
+opening: The trap
+about: Baideng, northern China, 200 BC. The first emperor of Han chases the Xiongnu, and finds himself surrounded on a hill.
+source: Sima Qian, Shiji (the Xiongnu; biography of Chen Ping); Ban Gu, Hanshu
+tags: #history #china #xiongnu #handynasty #ancientchina
+thumb: SEVEN / DAYS
+thumb scene: chase 3
+long: no
+ground: dust
+hills: 1.2
+ridge: 340 640 10
+
+north: The Xiongnu | green | skin=#d0a87c
+south: The emperor's army | orange | skin=#e0bc94
+place: Baideng, 113.3, 40.1
+
+unit: xn_w | north | steppe_rider | White horses | left row 1 260x60 | white horses, the xiongnu
+unit: xn_e | north | steppe_rider | Grey horses | right row 1 260x60 | grey horses
+unit: xn_n | north | steppe_rider | Black horses | middle row 1 300x60 | black horses
+unit: hn_m | south | spearman | The emperor's army | middle row 2 300x80 | emperor's army, han army, his army
+hero: Liu Bang | hn_m | Liu Bang, first emperor of Han, called Gaozu | helmet=none crown=tiara gem=#ff3b2f armor=plate armorColor=#d82a2a cape=#ffd02a beard=#2a2a2a hair=#2a2a2a skin=#e0bc94 legs=trousers legColor=#2a2a3a sleeves=yes coat=#efe6d2 mane=#ffffff
+hero: Modu | xn_n | Modu Chanyu, ruler of the Xiongnu | helmet=conic helmetColor=#ffcf3a crest=wings armor=scale armorColor=#e8791c cape=#3a2416 fur=#e8e2d6 beard=#2a1e16 hair=#2a1e16 skin=#d0a87c legs=trousers legColor=#3a2c22 sleeves=yes coat=#0f0c0b mane=#0f0c0b
+set: hn_m | xn_w xn_e xn_n | hill
+
+phase chase day: hn_m forward 120; xn_w+xn_e+xn_n back 120
+phase ring haze: xn_w right 200; xn_e left 200; xn_w left-of hn_m; xn_e right-of hn_m; xn_n forward 120
+phase open dusk: xn_w back 200; hn_m back 300
+
+# Opening
+[battle chase]
+The emperor chases the Xiongnu riders north. They seem to run away from him.
+
+## Short: colours | Horses of four colours | The Emperor Was Surrounded by Horses of Four Colours
+[scene charge.low them, speech.leader liu_bang 1]
+How does an emperor get out of a trap with no way out? It is 200 BC. Liu Bang, the first emperor of Han, chases the Xiongnu riders across the north.
+[battle chase]
+{TOO FAR} They seem to run. But they are pulling him forward, away from most of his army.
+[battle ring]
+{SURROUNDED} Suddenly, on a hill called Baideng, he is surrounded. The old books say there were white horses on one side, grey on another, then black, and red.
+[scene hill.wait haze, bread.hungry 1]
+{SEVEN DAYS} For seven days he is stuck on the hill, in the cold. His food is running out.
+[scene speech.leader modu them, speech.spy 1]
+{A GIFT} Then his adviser has an idea. He sends rich gifts, not to the Xiongnu king, Modu, but to his wife.
+[battle open]
+{THE RING OPENS} She talks to her husband, and one side of the ring opens. So how do you get out of a trap with no way out? You find the person the trapper listens to.

@@ -10,7 +10,7 @@ import shutil
 import subprocess
 import sys
 
-from .common import CONFIG_DIR, DATA_DIR, ROOT, ClipperError, env, load_config, load_env, read_json, write_json
+from .common import CONFIG_DIR, DATA_DIR, ROOT, ClipperError, env, hidden_task, load_config, load_env, read_json, write_json
 
 KEYS = [  # (name, what for, required?)
     ("YOUTUBE_API_KEY", "YouTube VOD search + Shorts stats (free key)", True),
@@ -144,7 +144,7 @@ def install_schedule(at: str = "07:00", track_args: str = "") -> str:
         bat.write_text(f'@echo off\ncd /d "{ROOT}"\n"{py}" -m clipper daily >> "{logs / "daily.log"}" 2>&1\n'
                        + (f'"{py}" -m clipper track {track_args} >> "{logs / "track.log"}" 2>&1\n' if track_args else ""),
                        encoding="utf-8")
-        cmd = ["schtasks", "/Create", "/SC", "DAILY", "/ST", at, "/TN", "ClipperArmyDaily", "/TR", f'"{bat}"', "/F"]
+        cmd = ["schtasks", "/Create", "/SC", "DAILY", "/ST", at, "/TN", "ClipperArmyDaily", "/TR", '"{}" {}'.format(*hidden_task(bat)), "/F"]
         subprocess.run(cmd, check=True)
         return f"Windows Task Scheduler: 'ClipperArmyDaily' every day at {at} (runs {bat})"
     hh, mm = at.split(":")

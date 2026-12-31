@@ -1,0 +1,51 @@
+// Facts (Procopius, History of the Wars, books 3-4, the Vandal War; Procopius was there as Belisarius' secretary; not re-checked against the text on 25 Dec 2026): 13 September 533, the tenth milestone south of Carthage.
+// The Vandal king Gelimer planned to trap Belisarius' army from three sides, but his parts arrived at different times and were beaten one by one. Gelimer, winning, found the body of his brother Ammatas on the road, stopped to bury him,
+// and lost the moment; Belisarius rallied his riders, beat him, and entered Carthage the next days.
+title: The King Stopped in the Middle of the Battle, to Bury His Brother
+opening: Three armies at once
+about: Ad Decimum, ten miles from Carthage, 533. The Vandal king Gelimer plans to attack Belisarius from three sides at once.
+source: Procopius, History of the Wars (the Vandal War)
+tags: #history #byzantine #belisarius #vandals #tunisia
+thumb: HE / STOPPED
+thumb scene: three 3
+long: no
+ground: dry
+hills: 1.0
+
+north: The Vandals | green
+south: Belisarius' army | purple
+place: Ad Decimum, 10.2, 36.75
+
+unit: va_a | north | noble_rider | Ammatas' riders | right row 1 220x60 | ammatas' riders
+unit: va_m | north | noble_rider | Gelimer's army | middle row 1 420x80 | gelimer's army, vandals, the vandal army
+unit: by_m | south | cataphract | Belisarius' riders | middle row 2 380x80 | belisarius' army, his riders, romans
+unit: by_f | south | footman | | left row 2 260x60
+hero: Belisarius | by_m | Belisarius, general of the emperor Justinian | helmet=visor helmetColor=#ffd84a crest=side plume=#ffffff armor=plate armorColor=#9a7ad8 cape=#2a8aff beard=#2a1e16 hair=#2a1e16 legs=trousers legColor=#c9ced4 sleeves=yes coat=#5a3820 mane=#2a1a10
+hero: Gelimer | va_m | Gelimer, king of the Vandals | helmet=none crown=yes gem=#3fd06a armor=mail armorColor=#2a8a4a cape=#ff3aaa fur=#e8e2d6 beard=#c8862e hair=#c8862e legs=trousers legColor=#4a5a40 sleeves=yes coat=#7a5232 mane=#2a1a10
+set: by_m by_f | va_a va_m | plain
+
+phase three day: va_a forward 160
+phase early haze: by_m meets va_a; va_a flees
+phase gelimer haze: va_m meets by_m; by_m back 160
+phase stops dusk: va_m back 60
+phase back dusk: by_m forward 260; va_m flees
+
+# Opening
+[battle three]
+Belisarius marches on Carthage. The Vandal king plans to trap him from three sides at once.
+
+## Short: brother | He stopped to bury his brother | The King Stopped in the Middle of the Battle, to Bury His Brother
+[scene march.low, speech.leader belisarius 1]
+What would you do if you were winning a battle, and saw your brother lying on the road? It is 533, ten miles from Carthage. Belisarius marches on the city of the Vandals.
+[scene speech.leader gelimer them, march.side them 1]
+{THREE ARMIES} The Vandal king, Gelimer, has a plan. Three armies will hit Belisarius at the same moment.
+[battle early]
+{TOO EARLY} But his brother, Ammatas, arrives too early, with too few men, and is killed.
+[battle gelimer]
+{GELIMER WINS} Then Gelimer arrives with the main army. He beats Belisarius' riders, and they flee. He is winning.
+[scene speech.leader gelimer them, flight.faces 1]
+{HIS BROTHER} On the road, he finds his brother's body. He stops everything, to weep and bury him.
+[battle back]
+{TOO LATE} Belisarius gathers his riders, and charges. The Vandals break, and Carthage falls.
+[scene speech.leader belisarius, speech.leader gelimer them dusk 1]
+So what would you do? Gelimer stopped, and lost a kingdom.

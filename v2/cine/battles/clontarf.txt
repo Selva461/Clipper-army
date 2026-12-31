@@ -1,0 +1,47 @@
+// Facts (the Annals of Ulster; Cogadh Gaedhel re Gallaibh, a later and much coloured telling; Njal's Saga; not re-checked against the text on 25 Dec 2026): Good Friday, 23 April 1014, Clontarf near Dublin. The army of Brian Boru, High King of Ireland,
+// against the King of Leinster, the Norse of Dublin and Vikings from overseas. Brian, old (about 73), stayed in his tent praying while his son Murchad led the army. Brian's army won, but a fleeing Viking, Brodir, found the tent and killed Brian.
+title: He Won the Battle, and Was Killed in His Tent
+opening: Good Friday
+about: Clontarf, near Dublin, 1014. The old High King of Ireland, Brian Boru, sends his army against the Vikings, and stays behind in his tent.
+source: Annals of Ulster; Cogadh Gaedhel re Gallaibh; Njal's Saga
+tags: #history #ireland #vikings #brianboru #medievalhistory
+thumb: THE / TENT
+thumb scene: shore 3
+long: no
+ground: green
+hills: .8
+lake: 920
+tent: 960 960
+
+north: The Vikings and Leinster | purple
+south: Brian Boru's army | green
+place: Clontarf, -6.20, 53.36
+
+unit: vk_m | north | swordsman | The Vikings | middle row 1 480x80 | vikings, the vikings, leinster, the norse
+unit: ir_m | south | swordsman | Brian's army | middle row 2 460x80 | irish, brian's army, his army
+hero: Brian | ir_m | Brian Boru, High King of Ireland | helmet=none crown=yes gem=#3fd06a armor=mail armorColor=#2a8a5a cape=#ffd8a8 fur=#e8e2d6 beard=#f0f0f0 hair=#f0f0f0 legs=trousers legColor=#4a5a40 sleeves=yes | on foot
+hero: Brodir | vk_m | Brodir, a Viking from the Isle of Man | helmet=conic helmetColor=#2a2a2a crest=wings armor=mail armorColor=#4a1a5a cape=#ff2a5a beard=#120d0a hair=#120d0a legs=trousers legColor=#4b4a3c sleeves=yes | on foot
+set: ir_m | vk_m | coast
+
+phase shore day: vk_m forward 40
+phase fight day: ir_m meets vk_m
+phase win dusk: vk_m flees
+phase tent dusk: brian falls
+
+# Opening
+[battle shore]
+The Vikings have landed near Dublin. The old High King of Ireland sends his army against them.
+
+## Short: tent | Killed in his tent | He Won the Battle, and Was Killed in His Tent
+[scene speech.leader brian, camp.above 1]
+Can you win a battle and still lose everything? It is 1014, at Clontarf, near Dublin. Brian Boru, the old High King of Ireland, is over seventy.
+[scene speech.men brian, march.low 1]
+{HE STAYS BEHIND} His son leads the army against the Vikings. Brian stays behind, in his tent, praying.
+[battle fight]
+{ALL DAY} All day the two armies fight on the shore, hand to hand.
+[battle win]
+{THE VIKINGS RUN} By evening, the Vikings break, and run for their ships. Brian's army has won.
+[scene ambush.rush them dusk, clash.falls dusk 1]
+{THE TENT} But one fleeing Viking, Brodir, stumbles on the king's tent. Its guards are away chasing the enemy. He kills the old king.
+[battle tent]
+{THE KING FALLS} So can you win a battle and still lose everything? Ireland won that day, and lost its king.

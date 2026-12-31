@@ -1,0 +1,51 @@
+// Facts (Jean Froissart, Chronicles; Giovanni Villani; the Grandes Chroniques de France; not re-checked against the text on 25 Dec 2026): 26 August 1346, Crecy. Edward III's army on a slope, with longbowmen and dismounted knights,
+// against the much bigger French army of Philip VI. Froissart says a rain shower fell before the battle and that the Genoese crossbowmen, sent forward first, were outshot by the English archers and fell back; the French knights rode them down
+// and then charged again and again up the slope into the arrows, fifteen or sixteen times. The blind King John of Bohemia had his knights tie their horses to his so he could ride into the battle.
+title: The French Charged Up the Hill Sixteen Times
+opening: The slope
+about: Crecy, northern France, 1346. Edward III's small English army waits on a slope. The huge French army arrives, late and tired, and attacks at once.
+source: Jean Froissart, Chronicles; Giovanni Villani
+tags: #history #england #france #hundredyearswar #longbow
+thumb: SIXTEEN / TIMES
+thumb scene: slope 3
+long: no
+ground: green
+hills: 1.2
+ridge: 340 600 9
+
+north: Edward's army | red
+south: The French | blue
+place: Crecy, 1.88, 50.25
+
+unit: en_a | north | archer | English archers | middle row 1 480x60 | archers, longbowmen, english archers
+unit: en_m | north | footman | Edward's army | middle row 2 400x70 | edward's army, english, knights on foot
+unit: fr_c | south | archer | Genoese crossbowmen | middle row 1 400x60 | genoese, crossbowmen
+unit: fr_k | south | horse_knight | French knights | middle row 2 480x80 | french knights, knights, the french
+hero: Edward | en_m | Edward III, king of England | helmet=visor helmetColor=#ffd23f crest=lion armor=plate armorColor=#d82a2a cape=#1a1aa8 capeTrim=#ffd23f beard=#c8a050 hair=#c8a050 legs=trousers legColor=#c9ced4 sleeves=yes coat=#7a5232 mane=#2a1a10 | on foot
+hero: Blind King John | fr_k | John, the blind king of Bohemia | helmet=visor helmetColor=#e8e8e8 crest=crown armor=plate armorColor=#ffe8a0 cape=#000000 capeTrim=#ffd23f beard=#d8d8d8 hair=#d8d8d8 legs=trousers legColor=#c9ced4 sleeves=yes coat=#5a4634 mane=#2a1a10
+set: fr_c fr_k | en_a en_m | hill
+
+phase slope storm: fr_c+fr_k forward 60
+phase arrows haze: fr_c forward 120; fr_c back 200
+phase charges haze: fr_k forward 260; fr_k back 120; fr_k falls 40
+phase dark dusk: fr_k flees
+
+# Opening
+[battle slope]
+The English wait on a slope. The French army arrives after a long march, and a summer storm has just passed.
+
+## Short: sixteen | Sixteen charges uphill | The French Charged Up the Hill Sixteen Times
+[scene hill.wait them storm, speech.leader edward them storm 1]
+How many times would you charge up a hill into arrows? It is 1346, at Crecy in France. King Edward the Third's English army waits on a slope, after a summer rain.
+[battle arrows]
+{THE CROSSBOWS} The French send their Genoese crossbowmen first. But the English longbows shoot faster and further, and the crossbowmen fall back.
+[scene charge.low dusk, flight.panic dusk 1]
+{THE KNIGHTS} The French knights are furious. They ride over their own crossbowmen, and charge up the hill.
+[battle charges]
+{AGAIN AND AGAIN} The arrows drop horses and men. They charge again. And again. An old chronicle counts sixteen times.
+[scene speech.leader blind_king_john dusk, charge.side dusk 1]
+{THE BLIND KING} Even the blind King John of Bohemia joins in. He has his knights tie their horses to his, and rides into the battle.
+[battle dark]
+{NIGHT FALLS} By night, the French army is broken.
+[scene speech.leader edward them dusk, speech.men edward them dusk 1]
+So how many times would you charge up a hill into arrows? Once should have been enough.

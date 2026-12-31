@@ -1,0 +1,48 @@
+// Facts (the Novgorod First Chronicle; the Livonian Rhymed Chronicle, from the other side; the story of the ice breaking under the knights comes from much later tellings and the 1938 film, so the Short says so; not re-checked on 25 Dec 2026):
+// 5 April 1242, on the frozen Lake Peipus (Lake Chud). Prince Alexander Nevsky of Novgorod against the Livonian knights and their Estonian allies. The knights' wedge broke into his line, but Novgorod's men closed round them and the knights fled across the ice.
+title: The Battle on the Ice
+opening: The frozen lake
+about: Lake Peipus, between today's Estonia and Russia, 1242. Prince Alexander Nevsky waits for the knights on a frozen lake.
+source: Novgorod First Chronicle; Livonian Rhymed Chronicle
+tags: #history #russia #estonia #medievalhistory #alexandernevsky
+thumb: BATTLE / ON THE / ICE
+thumb scene: ice 3
+long: no
+ground: dust
+hills: .6
+
+north: The Livonian knights | blue
+south: Novgorod | red
+place: Lake Peipus, 27.5, 58.7
+
+unit: kn_k | north | horse_knight | The knights | middle row 1 300x100 | knights, the knights, wedge
+unit: kn_f | north | footman | | middle row 2 380x60
+unit: no_m | south | spearman | Novgorod's army | middle row 2 460x80 | novgorod, his army, russians
+unit: no_l | south | light_rider | | left row 2 220x60
+unit: no_r | south | light_rider | | right row 2 220x60
+hero: Nevsky | no_m | Alexander Nevsky, prince of Novgorod | helmet=conic helmetColor=#ffd23f crest=crown armor=scale armorColor=#e82a2a cape=#3a3a8a fur=#e8e2d6 beard=#8a5a2e hair=#8a5a2e legs=trousers legColor=#3a2a20 sleeves=yes coat=#7a5232 mane=#2a1a10
+hero: Hermann | kn_k | a knight of the Order; we do not know who led them | helmet=visor helmetColor=#ffffff crest=wings armor=plate armorColor=#f4f4f8 cape=#ececf4 capeTrim=#1a1a1a beard=no hair=#e0d0b0 legs=trousers legColor=#dfe2e6 sleeves=yes coat=#5a4634 mane=#2a1a10
+set: no_m no_l no_r | kn_k kn_f | plain
+
+phase ice mist: kn_k+kn_f forward 40
+phase wedge haze: kn_k forward 200; kn_k meets no_m
+phase close haze: no_l left-of kn_k; no_r right-of kn_k; kn_k falls 30
+phase flee dusk: kn_k flees; kn_f flees
+
+# Opening
+[battle ice]
+It is April, and the lake is still frozen. On the ice, a Russian prince waits for an army of knights.
+
+## Short: ice | The battle on the ice | The Battle on the Ice
+[scene charge.low them mist, speech.leader nevsky mist 1]
+What if you had to fight on a frozen lake? It is 1242, on Lake Peipus. The prince of Novgorod, Alexander Nevsky, waits on the ice for the German knights.
+[battle wedge]
+{THE WEDGE} The knights charge in a wedge, like a spearhead, and break into the middle of his army.
+[scene clash.close, clash.thin 1]
+{THEY HOLD} But Novgorod's army does not run. It holds, and wraps round the wedge from both sides.
+[battle close]
+{SURROUNDED} Now the knights are trapped in the middle. They fight, and many fall.
+[scene flight.above them dusk]
+{ACROSS THE ICE} The rest turn and flee across the frozen lake, chased for miles.
+[scene speech.men nevsky dusk, speech.leader nevsky dusk 2]
+{A LATER STORY} A much later story says the ice broke under the heavy knights. The old chronicles don't say that. So what if you had to fight on a frozen lake? Nevsky won anyway.

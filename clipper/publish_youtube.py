@@ -77,8 +77,11 @@ def _client() -> tuple[str, str]:
     return require_env("YT_CLIENT_ID", how), require_env("YT_CLIENT_SECRET", how)
 
 
-def login() -> None:
-    """Browser sign-in (PKCE, loopback). You type your password into Google, never into this tool."""
+def login(token_file: Path | None = None, login_hint: str = "") -> None:
+    """Browser sign-in (PKCE, loopback). You type your password into Google, never into this tool.
+    token_file: where this channel's sign-in is kept (default: the old app's one channel). login_hint: the
+    channel's Google account, so the account chooser shows the right one first."""
+    token_file = token_file or TOKEN
     cid, secret = _client()
     verifier = secrets.token_urlsafe(64)
     challenge = base64.urlsafe_b64encode(hashlib.sha256(verifier.encode()).digest()).rstrip(b"=").decode()
@@ -100,7 +103,8 @@ def login() -> None:
     redirect = f"http://127.0.0.1:{srv.server_port}"
     url = AUTH + "?" + urllib.parse.urlencode({
         "client_id": cid, "redirect_uri": redirect, "response_type": "code", "scope": SCOPES, "state": state,
-        "code_challenge": challenge, "code_challenge_method": "S256", "access_type": "offline", "prompt": "consent"})
+        "code_challenge": challenge, "code_challenge_method": "S256", "access_type": "offline",
+        "prompt": "select_account consent", **({"login_hint": login_hint} if login_hint else {})})
     print(f"  opening the Google sign-in page (if it doesn't open, paste this into your browser):\n  {url}\n")
     webbrowser.open(url)
     t = threading.Thread(target=lambda: [srv.handle_request() for _ in range(5) if "code" not in got and "error" not in got])
@@ -113,11 +117,11 @@ def login() -> None:
                  "grant_type": "authorization_code", "code_verifier": verifier})
     if not tok.get("refresh_token"):
         raise ClipperError("Google gave no refresh token; run --login again")
-    TOKEN.parent.mkdir(parents=True, exist_ok=True)
-    TOKEN.write_text(json.dumps({"refresh_token": tok["refresh_token"]}), encoding="utf-8")
+    token_file.parent.mkdir(parents=True, exist_ok=True)
+    token_file.write_text(json.dumps({"refresh_token": tok["refresh_token"]}), encoding="utf-8")
     ch = http_json("GET", "https://www.googleapis.com/youtube/v3/channels", params={"part": "snippet", "mine": "true"},
                    headers={"Authorization": f"Bearer {tok['access_token']}"}).get("items", [])
-    print(f"  connected: {ch[0]['snippet']['title'] if ch else 'your channel'} (login saved in {TOKEN})")
+    print(f"  connected: {ch[0]['snippet']['title'] if ch else 'your channel'} (login saved in {token_file})")
 
 
 def _access() -> str:

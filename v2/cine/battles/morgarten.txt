@@ -1,0 +1,47 @@
+// Facts (John of Winterthur, chronicle, written soon after; not re-checked against the text on 25 Dec 2026): 15 November 1315, Morgarten, by the lake of Aegeri in Switzerland. Duke Leopold of Austria's knights rode along a narrow path between the steep slope and the lake.
+// The Swiss of Schwyz and their allies, waiting above, rolled down rocks and tree trunks and then attacked with halberds; the knights could not turn their horses and many were killed or drowned in the lake.
+title: The Swiss Rolled Rocks Down on the Knights
+opening: The narrow path
+about: Morgarten, Switzerland, 1315. The knights of Duke Leopold ride along a narrow path between a mountain and a lake.
+source: John of Winterthur, chronicle
+tags: #history #switzerland #medievalhistory #austria #battle
+thumb: ROCKS / FROM / ABOVE
+thumb scene: path 3
+long: no
+ground: green
+hills: 1.9
+ridge: 300 560 15
+lake: 860
+
+north: The Swiss | red
+south: Leopold's knights | teal
+place: Morgarten, 8.63, 47.10
+
+unit: sw_m | north | footman | The Swiss | middle row 1 460x70 | swiss, the swiss, mountain men
+unit: au_k | south | horse_knight | Leopold's knights | middle row 3 520x50 | knights, leopold's knights, austrians
+hero: Leopold | au_k | Duke Leopold of Austria | helmet=visor helmetColor=#ff2a2a crest=crown armor=plate armorColor=#e8e8e8 cape=#c80a1a capeTrim=#ffffff beard=no hair=#c8a050 legs=trousers legColor=#c9ced4 sleeves=yes coat=#5a4634 mane=#2a1a10
+hero: Werner | sw_m | Werner Stauffacher, a leader of Schwyz | helmet=kettle helmetColor=#9a9aa0 crest=side plume=#ff2a2a armor=mail armorColor=#6a5a4a cape=#ffaa4a beard=#8a5a2e hair=#8a5a2e legs=trousers legColor=#4a4238 sleeves=yes | on foot
+set: au_k | sw_m | hill
+
+phase path day: au_k left 200
+phase rocks haze: au_k falls 40
+phase charge haze: sw_m forward 260; sw_m meets au_k
+phase lake dusk: au_k flees
+
+# Opening
+[battle path]
+The road runs between a steep mountain and a cold lake. Duke Leopold's knights ride along it, one behind another.
+
+## Short: rocks | Rocks from above | The Swiss Rolled Rocks Down on the Knights
+[scene march.side, speech.leader leopold 1]
+How do farmers on foot beat an army of knights? It is 1315, in the mountains of Switzerland. Duke Leopold of Austria rides in with his knights, to punish the Swiss.
+[scene march.low, hill.wait them 1]
+{THE NARROW PATH} The path runs between a steep mountain and a lake. The knights ride in a long line. Above them, the Swiss wait in the trees.
+[scene ambush.rush, march.blocked 1 | rocks 0 1; horde 1 .8]
+{ROCKS AND LOGS} Suddenly, rocks and tree trunks come rolling down the slope. The front of the column is blocked.
+[battle charge]
+{DOWN THE HILL} Then the Swiss charge down, with long axes on poles. The knights cannot turn their horses.
+[battle lake]
+{INTO THE LAKE} Some are cut down. Others are pushed into the icy lake.
+[scene speech.men werner them dusk, speech.leader werner them dusk 2]
+{FREEDOM} The Swiss stayed free. So how do farmers beat knights? You choose the place, and let the mountain fight first.

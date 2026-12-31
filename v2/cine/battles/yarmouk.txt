@@ -1,0 +1,49 @@
+// Facts (al-Tabari; al-Baladhuri, Futuh al-Buldan; Byzantine writers such as Theophanes; details and numbers differ widely; not re-checked against the text on 25 Dec 2026): August 636, the Yarmouk river.
+// The Byzantine army of Emperor Heraclius, under Vahan, against the Arab army commanded by Khalid ibn al-Walid. The battle lasted six days. On the last day Khalid's riders drove the Byzantine horsemen away from their foot soldiers
+// and took the one bridge over the deep Wadi al-Raqqad behind them, so the Byzantine army had nowhere to go.
+title: Six Days of Battle, and One Bridge
+opening: The river valley
+about: The Yarmouk river, in today's Jordan and Syria, 636. A great Byzantine army meets the Arab army of Khalid ibn al-Walid.
+source: al-Tabari; al-Baladhuri; Theophanes
+tags: #history #byzantine #syria #jordan #battle
+thumb: TAKE / THE / BRIDGE
+thumb scene: lines 3
+long: no
+ground: dry
+hills: 1.2
+stream: 900-1040
+
+north: The Byzantine army | purple
+south: Khalid's army | green | skin=#b8906c
+place: Yarmouk, 35.95, 32.80
+
+unit: by_m | north | footman | The Byzantine army | middle row 1 520x90 | byzantines, the byzantine army, foot soldiers
+unit: by_r | north | cataphract | Byzantine riders | right row 1 240x60 | byzantine riders, horsemen
+unit: kh_m | south | light | Khalid's army | middle row 2 460x80 | khalid's army, arabs, the arab army
+unit: kh_r | south | light_rider | Khalid's riders | right row 2 260x60 | khalid's riders, riders
+hero: Khalid | kh_r | Khalid ibn al-Walid, the Arab commander | helmet=turban helmetColor=#2a2a2a gem=#ff3b2f armor=mail armorColor=#8a8a7a cape=#c82a1a beard=#17100a hair=#17100a skin=#b8906c legs=trousers legColor=#e8dcc0 sleeves=yes coat=#2a2018 mane=#0c0a08
+hero: Vahan | by_m | Vahan, the Byzantine general | helmet=visor helmetColor=#ffd84a crest=wings armor=plate armorColor=#8a5ad8 cape=#2affd8 beard=#2a1e16 hair=#2a1e16 legs=trousers legColor=#c9ced4 sleeves=yes coat=#5a3820 mane=#2a1a10
+set: kh_m kh_r | by_m by_r | river
+
+phase lines day: by_m+by_r forward 20
+phase days haze: by_m meets kh_m; kh_m back 80
+phase split haze: kh_r meets by_r; by_r flees
+phase bridge dusk: kh_r behind by_m; by_m falls 40; by_m flees
+
+# Opening
+[battle lines]
+A huge Byzantine army has come to take back Syria. Khalid ibn al-Walid waits for it by the Yarmouk river.
+
+## Short: bridge | Six days and one bridge | Six Days of Battle, and One Bridge
+[scene march.above them, speech.leader vahan them 1]
+How do you win a battle that has lasted six days? It is 636, by the Yarmouk river. A huge Byzantine army has come to take back Syria.
+[battle days]
+{DAY AFTER DAY} For five days, the two armies push each other back and forth. Neither side breaks.
+[scene speech.leader khalid, flank.above 1]
+{THE SIXTH DAY} On the sixth day, the Arab commander, Khalid ibn al-Walid, has a plan. He goes after the Byzantine riders first.
+[battle split]
+{NO RIDERS} His riders drive them right off the field. Now the Byzantine foot soldiers stand alone.
+[battle bridge]
+{THE BRIDGE} Behind them is a deep valley, with only one bridge. Khalid's men have taken it. There is nowhere left to go.
+[scene river.trapped them dusk, flight.panic them dusk 1]
+{SYRIA IS LOST} The Byzantine army breaks, and Syria is lost to it for good. So how do you win a six-day battle? You close the door behind your enemy.

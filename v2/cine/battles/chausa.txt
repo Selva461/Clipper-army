@@ -1,0 +1,49 @@
+// Facts (Jauhar Aftabchi, Tazkirat-ul-Waqiat, Humayun's water-bearer; Gulbadan Begum, Humayun-nama; not re-checked against the text on 25 Dec 2026): June 1539, Chausa, on the Ganges. The two camps faced each other
+// for about three months; the rains flooded the Mughal camp. Sher Khan (later Sher Shah) attacked at dawn. Humayun fled into the river and nearly drowned; a water-carrier named Nizam got him across on his inflated water skin,
+// and Humayun later let him sit on the throne for half a day.
+title: A Water Carrier Saved the Emperor, and Got to Be King for Half a Day
+opening: The flooded camp
+about: Chausa, on the Ganges, 1539. Sher Khan surprises the emperor Humayun at dawn, and Humayun has to jump into the river.
+source: Jauhar Aftabchi, Tazkirat-ul-Waqiat; Gulbadan Begum, Humayun-nama
+tags: #history #india #mughal #humayun #shershahsuri
+thumb: KING FOR / HALF / A DAY
+thumb scene: wait 3
+long: no
+ground: mud
+hills: .6
+stream: 860-1000
+
+north: Sher Khan's army | green | skin=#a87c5c
+south: Humayun's camp | teal | skin=#b08a6a
+place: Chausa, 83.89, 25.52
+
+unit: sk_a | north | turban | Sher Khan's army | middle row 1 340x70 | sher khan's army, afghans
+unit: sk_b | north | horse_archer | | left row 1 240x60
+unit: sk_c | north | horse_archer | | right row 1 240x60
+unit: hu_m | south | turban | Humayun's army | middle row 2 420x90 | humayun's army, the camp, mughals
+unit: hu_r | south | horse_archer | | right row 2 220x60
+hero: Humayun | hu_m | Humayun, the Mughal emperor | helmet=turban helmetColor=#ffffff gem=#ff3b2f crown=band armor=plate armorColor=#7ad0c8 cape=#1f8f8a beard=#17100a hair=#17100a legs=trousers legColor=#f2e8d0 sleeves=yes coat=#efe6d2 mane=#ffffff
+hero: Nizam | hu_r | Nizam, a water carrier | helmet=none armor=no armorColor=#b88a4a cape=#b88a4a beard=#2a1e16 hair=#2a1e16 skin=#9a7050 legs=trousers legColor=#8a7a60 | on foot
+set: hu_m hu_r | sk_a sk_b sk_c | river
+
+phase wait storm: sk_a+sk_b+sk_c back 30
+phase dawn dawn: sk_a meets hu_m; sk_b left-of hu_m; sk_c right-of hu_m
+phase river dawn: hu_m+hu_r flees
+
+# Opening
+[battle wait]
+For three months, two armies wait beside the river Ganges. And then the rain comes.
+
+## Short: halfday | King for half a day | A Water Carrier Saved the Emperor, and Got to Be King for Half a Day
+[scene camp.fires storm, camp.above storm 1, speech.leader humayun storm 2]
+How does a water carrier become king? It is 1539, at Chausa, beside the Ganges. For three months, the emperor Humayun has waited here, in the rain.
+[scene city.flood]
+{THE CAMP FLOODS} The river rises, and the water runs right into his camp.
+[battle dawn]
+{AT DAWN} Then, at dawn, his enemy, Sher Khan, attacks from three sides at once.
+[scene flight.panic, river.trapped 1]
+{INTO THE RIVER} Humayun's army runs. And the emperor himself rides into the river, and starts to sink.
+[scene river.cross, speech.leader nizam 1]
+{A WATER SKIN} Then a water carrier named Nizam swims out to him. He holds on to his water skin, full of air, and pulls the emperor across.
+[scene speech.men humayun, speech.laugh humayun, speech.men humayun 3]
+{KING FOR HALF A DAY} Later, Humayun kept his promise. He let Nizam sit on his throne, and rule for half a day. So how does a water carrier become king? He saves one.

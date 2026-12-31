@@ -1,0 +1,152 @@
+// Facts: Caesar, Civil Wars 3.82-99 and 103-104; Plutarch, Life of Caesar 14, 42-48; Plutarch, Life of Pompey 65-80 (LacusCurtius translations, 22 Dec 2026).
+// The numbers are Caesar's own, and he was one of the two sides, so the story says so. Plutarch's Asinius Pollio, who was there, gives 6,000 dead.
+title: Caesar Had Half the Men — Until He Hid 3,000 of Them Behind His Line
+opening: Half the men, one hidden line
+about: Pharsalus, Greece, 48 BC. Julius Caesar is hungry, tired and outnumbered two to one. His enemy is Pompey the Great, who used to be family. One hidden line of soldiers decides who will rule Rome.
+about: This episode follows Caesar's own book and Plutarch: the defeat before the battle, the oath of the riders, the hidden line, the halt in the middle of the charge, and the end of Pompey in Egypt.
+source: Caesar, Civil Wars, book 3 (3.82-99, 3.103-104); Plutarch, Life of Caesar 14 and 42-48, and Life of Pompey 65-80
+tags: #history #juliuscaesar #ancientrome #pharsalus #battle
+brief: Pharsalus 48 BC: Caesar Won With Half the Men | 0 2 3 4 10 11 14 15 16 22 23 25 26 32
+thumb: HALF THE MEN / ONE HIDDEN LINE / CAESAR WINS
+thumb scene: spring 4
+poster: caesar | spring | HE HID THEM
+poster: caesar | round | BEHIND THEM
+north: Pompey's army | blue
+south: Caesar's army | red
+place: Rome, 12.48, 41.89
+place: Dyrrachium, 19.45, 41.32
+place: Pharsalus, 22.38, 39.29
+place: Pelusium, 32.55, 31.04
+
+unit: pl | north | legionary | | left row 1 430x110
+unit: pm | north | legionary | Pompey's men | middle row 1 430x110 | big army, blue army, blue men, blue soldiers
+unit: pr | north | legionary | | right row 1 400x110
+unit: pcav | north | rider | 7,000 riders | far-right row 1 280x150 | riders, horsemen, horses, seven thousand
+unit: parch | north | light | | far-right row 3 240x50 | archers
+unit: cl | south | legionary | | left row 1 430x60
+unit: cm | south | legionary | Caesar's men | middle row 1 430x60 | small army, red army, red men, red soldiers
+unit: cr | south | legionary | | right row 1 400x60 | tenth legion, best legion
+unit: ccav | south | rider | 1,000 riders | far-right row 1 150x60 | one thousand
+unit: res | south | legionary | | middle row 2 620x40 | fresh men, men who have rested
+unit: hid | south | spearman | The hidden line | middle row 3 330x50 | hidden line, hidden men, secret line, three thousand
+hero: Caesar | cr | He leads the red army | crown=laurel armorColor=#f4d27a cape=#ff2e3a coat=#f2efe8 mane=#ffffff
+hero: Pompey | pr | He leads the blue army | helmet=thracian helmetColor=#3a62c8 crest=wings armorColor=#8fb4ff trim=#ffffff cape=#3a3f8f capeTrim=#ffffff hair=#cfc8bc coat=#1a1614 mane=#0c0a0a
+hero: Labienus | pcav | He leads Pompey's riders | helmet=monte helmetColor=#2c3036 crest=side plume=#ffd05a armor=scale armorColor=#4a525c cape=#ff8c42 beard=#3a2114 coat=#9a5a2a
+
+// Pompey's camp, dressed for the party (3.96).
+tent: 860 110 #7fae6a
+tent: 960 90 #dfe4ea
+tent: 1060 110 #7fae6a
+
+phase stand dawn: pl+pm+pr+pcav back 40; cl+cm+cr+ccav back 30
+phase hide day: hid right 500
+phase halfway day: cl+cm+cr forward 95
+phase clash day: cl meets pl; cm meets pm; cr meets pr
+phase ride haze: ccav back 190; ccav left 60; pcav forward 250; parch forward 200
+phase spring haze: hid right 230; hid meets pcav; pcav falls 75; pcav back 90
+phase break haze: pcav flees; parch falls 15; hid forward 120
+phase round dusk: hid right-of pr 120x240; res forward 120
+phase rout dusk: pl flees; pm flees; pr flees
+
+# Opening | He had half the men and a secret | Caesar Hid 3,000 Men, and It Won Him Rome | Why did Julius Caesar hide some of his soldiers behind the others?
+[battle stand]
+{TWO ROMAN ARMIES} Look closely, because this is strange. Both of these armies are Roman. The blue army has forty five thousand men on foot. {HALF AS MANY} The red army has twenty two thousand. That is less than half.
+The winner gets Rome. And Rome is most of the world they know.
+[battle ride]
+{SEVEN THOUSAND HORSES} Then seven thousand horsemen charge at the end of the small army. {ONE THOUSAND} It has one thousand horsemen to stop them. It should be over in minutes.
+[battle spring]
+{WHERE DID THEY COME FROM?} But somebody is hiding behind the red line. And nobody in the blue army knows it yet.
+[hero caesar stand]
+This is Julius Caesar. {HE HID THEM} He hid them there. He is hungry, he is far from home, and one month ago he lost.
+[hero pompey stand]
+And this is Pompey. People call him Pompey the Great. {HE HAS ALMOST NEVER LOST} For thirty four years, he has beaten everyone he fought. And he used to be family.
+
+## The whole battle in one minute
+[battle ride]
+{SEVEN THOUSAND HORSES} Seven thousand horses are coming for the red army. That is Caesar's. He has less than half the men. And he takes about three thousand of them out of the line.
+[battle hide]
+{^BEHIND THE LINE} It looks stupid. But he hides them here, behind the end of his line. It is like keeping one card in your sleeve.
+[battle ride]
+{HERE THEY COME} So the horses ride around him. They think that nobody is there.
+[battle spring]
+{NOW!} But then the hidden men jump up, and push their spears at the riders' faces.
+[battle break]
+{THE HORSES RUN} One rider turns away. Then a hundred. Then all of them.
+[battle round]
+{^NOW LOOK WHO IS BEHIND WHO} So now the hidden men go around, and hit the blue army from behind.
+[hero caesar stand]
+{ONE CARD IN HIS SLEEVE} And Caesar wins. Everybody saw the seven thousand horses. Nobody saw his card.
+
+# They used to be family | The two enemies were once family | Caesar's Worst Enemy Was Married to His Daughter | Why did Julius Caesar go to war with the man who married his daughter?
+[hero pompey stand]
+{THEY WERE FRIENDS} Pompey and Caesar were not always enemies. Once, they ran Rome together. And Pompey was married to Julia. {JULIA WAS CAESAR'S DAUGHTER} Julia was Caesar's only daughter.
+By all the stories, it was a happy marriage. Then Julia died, and so did her baby. After that, nothing held the two men together.
+[map 16 41 1500: mark Rome | Rome | red | l; route Rome > 18,40.6 > Dyrrachium blue; mark Dyrrachium | Dyrrachium | blue]
+{ROME PICKS A SIDE} The leaders of Rome grew afraid of Caesar. They told him to give up his army. He marched on Rome instead. Pompey crossed the sea to Greece, to build a bigger army there. Caesar went after him.
+[map 20.8 40.4 420: swords Dyrrachium | Caesar loses; route Dyrrachium > 20.6,40.2 > 21.6,39.7 > Pharsalus red; mark Pharsalus | Pharsalus | red]
+{CAESAR LOSES} They met at Dyrrachium, on the coast. And Caesar lost. His men ran away, and about two thousand of them died. He was almost finished that day.
+But Pompey stopped. He did not follow them into their camp. {"THEY HAD NO WINNER"} Plutarch says Caesar told his friends, today the enemy would have won, if they had a man who knew how to win.
+So Caesar walked away, deep into Greece. His men had very little food. And Pompey came after him.
+
+# The party before the battle | They planned the party before the battle | They Planned the Victory Party Before the Battle | Why would anybody plan the victory party before the battle? Two Roman armies are standing in Greece. Pompey has the big one, and Caesar has the small one.
+[battle stand]
+{POMPEY WANTS TO WAIT} Now Pompey has a clever plan, and it is very boring. Do not fight. Just wait. Caesar's men have almost no food. If you wait long enough, you win without a battle.
+What would you do? Would you wait?
+[hero labienus stand]
+His friends will not wait. This is Labienus. He leads Pompey's riders. {HE USED TO WORK FOR CAESAR} And for years, he was one of Caesar's best commanders. He knows how Caesar thinks. Or he believes he does.
+Labienus stands up and makes a promise in front of everyone. I will not come back to this camp, unless I have won. {EVERYONE PROMISES} Then all the others promise the same thing.
+[battle stand]
+{SO SURE OF WINNING} They were so sure. When Caesar's men got into that camp later, they found silver plates set out, and tents covered in green ivy. The party was ready. Only the winning was missing.
+And so Pompey gave in. He agreed to fight. Remember that, because he knew better.
+
+# The hidden line | One look, and he knew the plan | Caesar Saw the Trap and Built a Better One | How did Julius Caesar know the enemy's plan, before the battle even started? He is fighting Pompey, and he has less than half the men.
+[battle stand]
+{^LOOK AT THE RIGHT SIDE} Look from above, at the right side. Pompey has put nearly all his horsemen in one place. Seven thousand of them. Why there?
+{^THE PLAN: RIDE AROUND} Because they want to chase away Caesar's one thousand riders. Then they ride around the end of his line, and hit him from behind. It is a good plan.
+There is one problem. {CAESAR SEES IT} Caesar can see it too.
+[battle hide]
+{^HE TAKES MEN FROM THE BACK} So he quietly takes men from the back rows. Six groups, about three thousand men. {^HE HIDES THEM HERE} And he puts them here, behind the end of his line, where the enemy cannot see them.
+[hero caesar hide]
+{WAIT FOR MY SIGNAL} He gives them two orders. First, stay hidden until I give the signal. Second, do not throw your spears. Everyone throws their spears. You will hold them, and push them up at the riders' faces.
+And he tells them one more thing. {"YOU WILL WIN THIS"} If we win today, it will be because of you.
+
+# The charge that stopped | They stopped in the middle of a charge | Why Did Caesar's Men Stop in the Middle of the Charge? | Why did a whole army stop running, right in the middle of a charge? It is Julius Caesar's army, and it is attacking Pompey.
+[battle stand]
+{STAND STILL} Before the fight, Pompey gives his men a strange order. Do not run at them. Stand still, and let them come. They will run twice as far, and they will arrive tired.
+It sounds smart, doesn't it?
+[battle halfway]
+{THE RED ARMY RUNS} The signal comes. A soldier called Crastinus shouts, follow me! He tells Caesar, today you will thank me, alive or dead. And the red army runs.
+{WAIT. NOBODY IS COMING} Then they look up. The blue men are not moving. So what do the red soldiers do? {^THEY STOP} They stop, right in the middle of the field. Nobody told them to. They are old soldiers, and they know what tired legs mean.
+{THEY CATCH THEIR BREATH} They take a breath. They fix their lines. And then they run again.
+[battle clash]
+{NOW THEY HIT} They throw their spears, they pull out their swords, and the two lines crash together. Roman against Roman. They have the same swords and the same shields, and they shout in the same language.
+Caesar wrote later that standing still was a mistake. A man who runs into a fight feels braver, he said. A good leader should use that, and not hold it down.
+
+# The trap springs | Seven thousand horses ran from men on foot | How 3,000 Men on Foot Beat 7,000 Horsemen | How do men on foot chase away seven thousand horses? Caesar's army is small, so he has hidden some men behind it. Labienus leads the riders of his enemy, Pompey.
+[battle ride]
+{HERE THEY COME} Now Labienus sends in the riders. {^ALL OF THEM, TOGETHER} Seven thousand horses, all of them, together. Caesar's one thousand horsemen fall back. {^THE PLAN IS WORKING} The blue riders start to turn around the end of the red line. It is all going right.
+[battle spring]
+{CAESAR GIVES THE SIGNAL} And then Caesar gives his signal. The hidden men stand up and run straight at the horses. {MEN RUN AT HORSES} Think about that. Men on foot, running at seven thousand horses.
+They do not throw. They push their spears up, at the faces. Plutarch says many of the riders were young and rich, and they had never seen anything like it. They covered their faces, and they turned away.
+[battle break]
+{THE RIDERS RUN} One rider turns, and then a hundred turn, and then all of them. They ride for the hills, and they do not come back. The archers behind them are left alone in the open field, with nobody to protect them.
+[battle round]
+{THEY DO NOT STOP} The hidden men do not stop. {^NOW LOOK WHO IS BEHIND WHO} And now look from above. They go around the end of the blue line. It is Pompey's own plan, and it is happening to Pompey.
+{FRESH MEN} At the same moment, Caesar sends in the men who have rested all day. The blue army is being hit from the front and from behind.
+[battle rout]
+{IT IS OVER} They hold for a while. And then they run.
+
+# The end of Pompey | The man who won, and cried | Caesar Won the War, Then Cried for His Enemy | Why did Julius Caesar cry, after he won? It begins with his enemy Pompey, on the day he lost.
+[hero pompey ride]
+{HE SAW THE DUST} Pompey saw the dust, and he saw his horsemen running. He did not shout, and he did not fight. He walked slowly back to his tent, and he sat down. He said nothing at all.
+Plutarch says he looked like a man who had forgotten that he was Pompey the Great.
+[battle rout]
+{THE NUMBERS} Caesar says fifteen thousand of the blue army died, and twenty four thousand gave up. He says he lost about two hundred men. {CAN WE TRUST HIM?} But remember who is telling us that. Another man who was there says six thousand died.
+[map 27.5 35.5 1500: mark Pharsalus | Pharsalus | red; route Pharsalus > 25.5,39 > 27.5,36 > 32.5,34.4 > Pelusium blue; mark Pelusium | Egypt | blue]
+{HE RUNS TO EGYPT} Pompey took a ship to Egypt. The king there was only a boy, and Pompey had once helped his father. He thought he would be safe. But the men around the king were afraid of Caesar.
+{THEY SENT A SMALL BOAT} They sent a small boat to bring him to the beach. His wife watched from the ship. And as he stood up to step out, they killed him. They thought Caesar would be pleased.
+[hero caesar stand]
+{HE TURNED AWAY} Caesar came to Egypt soon after. They showed him what they had done, and he turned away. Then they gave him Pompey's ring. It had a lion on it, holding a sword.
+{AND CAESAR CRIED} And Julius Caesar, who had just won the whole world, cried.
+[battle spring]
+{THE LESSON} So how did he win, with half the men? Everybody could see seven thousand horses. That was the problem with them. {THEY NEVER SAW THIS} The thing that beats you is usually the thing you did not see.

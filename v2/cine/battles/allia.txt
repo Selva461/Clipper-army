@@ -1,0 +1,47 @@
+// Facts (Livy 5.35-49; Plutarch, Camillus 18-29; the geese story is in both; not re-checked against the text on 25 Dec 2026): about 390 BC (Livy's date). Gauls under Brennus beat a Roman army at the Allia river and took Rome itself.
+// Romans held only the Capitol hill. One night the Gauls climbed the cliff in silence; the dogs did not bark, but the sacred geese of Juno honked and woke Marcus Manlius, who threw the first Gaul down.
+title: The Geese That Saved Rome
+opening: Rome has fallen
+about: Rome, about 390 BC. The Gauls have beaten the Roman army and taken the city. Only one hill still holds out.
+source: Livy 5.35-49; Plutarch, Camillus
+tags: #history #rome #ancientrome #gauls #ancienthistory
+thumb: THE / GEESE
+thumb scene: river 3
+long: no
+ground: green
+hills: 1.6
+ridge: 300 600 14
+wall: 560-1360 480 in cliff, geese
+stream: 900-1040
+
+north: The Romans | red
+south: Brennus' Gauls | green
+place: Rome, 12.48, 41.89
+
+unit: ro_m | north | legionary | The Romans | middle row 1 300x60 | romans, the capitol, defenders
+unit: ga_m | south | tribesman | Brennus' Gauls | middle row 2 480x100 | gauls, brennus' army, the gauls
+hero: Manlius | ro_m | Marcus Manlius, a Roman who had once been consul | helmet=monte helmetColor=#ffd84a crest=side plume=#ffffff armor=plate armorColor=#d82a3a cape=#e8ffd8 beard=no hair=#3a2a1a | on foot
+hero: Brennus | ga_m | Brennus, chief of the Gauls | helmet=monte helmetColor=#c8a050 crest=wings armor=mail armorColor=#4a8a3a cape=#ffaa8a beard=#d08a3a hair=#d08a3a legs=trousers legColor=#4d5a78 sleeves=yes coat=#7a5232 mane=#2a1a10
+set: ga_m | ro_m | hill
+
+phase river day: ga_m forward 60
+phase cliff night: ga_m forward 200
+phase geese night: ro_m forward 60; ga_m back 120
+
+# Opening
+[battle river]
+The Gauls have beaten the Roman army at the river Allia. Rome is open.
+
+## Short: geese | The geese that saved Rome | The Geese That Saved Rome
+[scene charge.low, speech.leader brennus 1]
+Can a flock of geese save a city? It is about 390 BC. The Gauls, led by Brennus, have beaten the Roman army and marched into Rome itself.
+[scene hill.wait them, siege.above 1]
+{ONE HILL} Only one hill still holds out, the Capitol. A few hundred Romans hold it, on top of steep cliffs.
+[scene march.low night, ambush.quiet night 1]
+{IN THE DARK} One night, the Gauls find a path up the cliff. They climb in total silence. Even the guard dogs do not wake up.
+[scene speech.leader manlius them night, siege.wall them night 1]
+{THE GEESE} But on top live the sacred geese of the goddess Juno. They hear something, and start honking like mad.
+[battle geese]
+{WAKE UP!} The noise wakes a soldier named Manlius. He runs to the edge, and pushes the first Gaul off the cliff.
+[scene flight.faces night, hill.down them night 1]
+{SAVED} The others fall back, and the Capitol is saved. So can geese save a city? Rome thought so, and honoured its geese for centuries.

@@ -1,0 +1,46 @@
+// Facts (Thucydides, History of the Peloponnesian War 4.26-40; not re-checked against the text on 25 Dec 2026): 425 BC, the island of Sphacteria. About 420 Spartan hoplites were trapped on the island by the Athenians.
+// Cleon and Demosthenes landed thousands of light troops, archers and slingers, who would not stand and fight but shot from all sides; a fire had burned off the trees, so the Spartans could not hide. 292 Spartans, 120 of them true Spartiates, surrendered. Greece was amazed.
+title: The Day Spartans Surrendered
+opening: The island
+about: Sphacteria, an island off Pylos in Greece, 425 BC. A few hundred Spartans are trapped on an island. Spartans never surrender. Or do they?
+source: Thucydides, History of the Peloponnesian War 4.26-40
+tags: #history #sparta #athens #ancientgreece #peloponnesianwar
+thumb: SPARTANS / GIVE UP?
+thumb scene: island 3
+long: no
+ground: dust
+hills: 1.2
+lake: 900
+
+north: The Spartans | red
+south: The Athenians | teal
+place: Sphacteria, 21.67, 36.94
+
+unit: sp_m | north | hoplite | The Spartans | middle row 1 260x70 | spartans, the spartans, hoplites
+unit: at_a | south | light | Archers and slingers | middle row 2 460x60 | archers, slingers, light troops, athenians
+unit: at_m | south | hoplite | | left row 2 260x60
+hero: Demosthenes | at_m | Demosthenes, the Athenian general | helmet=thracian helmetColor=#1affd8 crest=wings armor=linen armorColor=#d8e8e0 cape=#1a5a8a beard=#3a2a1a hair=#3a2a1a coat=#efe6d2 mane=#ffffff | on foot
+hero: Epitadas | sp_m | Epitadas, commander of the Spartans on the island | helmet=thracian helmetColor=#c8862e crest=lion armor=linen armorColor=#c8a888 cape=#ff3a1a beard=#3a2a1a hair=#3a2a1a | on foot
+set: at_a at_m | sp_m | coast
+
+phase island day: sp_m back 20
+phase shoot haze: at_a forward 160; at_a back 60
+phase corner dusk: sp_m back 160; sp_m falls 30
+
+# Opening
+[battle island]
+A few hundred Spartans are trapped on a small island. Athens' ships stand all around it.
+
+## Short: surrender | Spartans never surrender | The Day Spartans Surrendered
+[scene speech.leader epitadas them, speech.men epitadas them 1]
+Do Spartans ever surrender? It is 425 BC. A few hundred Spartan soldiers are trapped on a small island, called Sphacteria.
+[scene speech.leader demosthenes, march.low 1]
+{A NEW KIND OF FIGHT} The Athenian general, Demosthenes, lands thousands of men. But not to fight the Spartans face to face.
+[battle shoot]
+{ARROWS AND STONES} His archers and slingers shoot from every side, and run away whenever the Spartans charge.
+[scene flight.faces them, camp.above them 1]
+{NOWHERE TO HIDE} A fire has burned the trees on the island. The Spartans have nowhere to hide, and nothing to drink.
+[battle corner]
+{THE CORNER} They are pushed back to the end of the island, and surrounded.
+[scene march.yoke them, speech.laugh demosthenes, speech.men demosthenes 3]
+{THEY SURRENDER} And then, the unthinkable happens. 292 Spartans put down their shields. So do Spartans ever surrender? All of Greece learned the answer that day.

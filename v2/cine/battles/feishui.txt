@@ -1,0 +1,49 @@
+// Facts (Book of Jin; Sima Guang, Zizhi Tongjian; numbers are those of the old books and are certainly too big; not re-checked against the text on 25 Dec 2026): 383, the Fei river. Fu Jian of Former Qin with a huge army
+// against the Eastern Jin under Xie Shi and Xie Xuan. Jin asked Qin to step back from the river so both could fight on the far bank. As Qin's line stepped back, a captured Jin officer, Zhu Xu, shouted that Qin was beaten;
+// the step back turned into panic. The fleeing soldiers are said to have taken the wind and the cries of cranes for the enemy.
+title: A Huge Army Took One Step Back, and Never Stopped Running
+opening: The river
+about: The Fei river, China, 383. The giant army of Fu Jian faces a small Jin army across a river. The Jin ask for one small favour.
+source: Book of Jin; Sima Guang, Zizhi Tongjian
+tags: #history #china #ancientchina #battle #chinesehistory
+thumb: ONE / STEP / BACK
+thumb scene: river 3
+long: no
+ground: green
+hills: .7
+stream: 520-680
+
+north: The Jin army | teal | skin=#e0bc94
+south: Fu Jian's army | purple | skin=#e0bc94
+place: Fei river, 116.8, 32.5
+
+unit: ji_m | north | spearman | The Jin army | middle row 1 300x80 | jin, the jin army, small army
+unit: ji_r | north | rider | | right row 1 200x60
+unit: fj_m | south | spearman | Fu Jian's army | middle row 2 520x110 | his army, fu jian's army, giant army, huge army
+unit: fj_l | south | rider | | left row 2 240x60
+unit: fj_r | south | rider | | right row 2 240x60
+hero: Fu Jian | fj_m | Fu Jian, emperor of Former Qin | helmet=none crown=tiara gem=#ffd23f armor=plate armorColor=#7a5ab0 cape=#ffe0a0 beard=#2a2a2a hair=#2a2a2a skin=#e0bc94 legs=trousers legColor=#2a2a3a sleeves=yes coat=#efe6d2 mane=#ffffff
+hero: Xie Xuan | ji_m | Xie Xuan, general of Jin | helmet=kettle helmetColor=#1a8a7a crest=side plume=#ffffff armor=scale armorColor=#1a6a5a cape=#ff8a3a beard=#2a2a2a hair=#2a2a2a skin=#e0bc94 legs=trousers legColor=#2a2a3a sleeves=yes coat=#3a2a20 mane=#1a1410
+set: fj_m fj_l fj_r | ji_m ji_r | river
+
+phase river day: fj_m+fj_l+fj_r forward 40
+phase step haze: fj_m+fj_l+fj_r back 60
+phase panic haze: fj_m+fj_l+fj_r flees; ji_m+ji_r forward 200
+
+# Opening
+[battle river]
+Fu Jian has the biggest army in China. Across the Fei river stands a much smaller one.
+
+## Short: step | One step back | A Huge Army Took One Step Back, and Never Stopped Running
+[scene march.above, speech.leader fu_jian 1]
+Can a single step back lose a war? It is 383, in China. The emperor Fu Jian has a giant army, and he wants to finish off the small Jin army across the Fei river.
+[scene speech.leader xie_xuan them, river.above 1]
+{A SMALL FAVOUR} The Jin general sends a message. Step back from the river, so we can cross, and then we will fight properly.
+[battle step]
+{ONE STEP BACK} Fu Jian agrees. He plans to hit them in the water. His front lines begin to step back.
+[scene flight.faces, flight.panic 1]
+{QIN IS BEATEN!} Then someone in his army shouts: we are beaten! The men in the back cannot see what is happening, and they start to run.
+[battle panic]
+{EVERYBODY RUNS} The Jin cross the river, and charge. The giant army runs, and runs.
+[scene flight.above storm, flight.faces storm 2]
+{AFRAID OF THE WIND} It is said the soldiers even took the wind, and the cries of birds, for the enemy. So can one step back lose a war? It can, if a whole army takes it at once.

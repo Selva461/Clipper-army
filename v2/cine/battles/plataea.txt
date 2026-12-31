@@ -1,0 +1,46 @@
+// Facts (Herodotus, Histories 9.46-70; not re-checked against the text on 25 Dec 2026): 479 BC, Plataea. The Greek allies under the Spartan Pausanias against the Persian army of Mardonius. Short of water after the Persian riders spoiled the spring,
+// the Greeks moved back at night, and at dawn the Spartans and Tegeans were caught alone. Mardonius attacked. Pausanias waited for the sacrifices to be good, then the Spartans charged; Mardonius, on a white horse, was killed, and the Persians fled to their stockade.
+title: The Spartans Waited, Then Charged
+opening: The spring
+about: Plataea, Greece, 479 BC. The last Persian army in Greece faces the Greek allies. The Persian riders have spoiled the Greeks' water.
+source: Herodotus, Histories 9.46-70
+tags: #history #sparta #persia #ancientgreece #ancienthistory
+thumb: WAIT / THEN / CHARGE
+thumb scene: water 3
+long: no
+ground: green
+hills: 1.1
+
+north: The Persians | purple | skin=#c09a78
+south: The Spartans | red
+place: Plataea, 23.27, 38.21
+
+unit: pe_m | north | turban | The Persians | middle row 1 480x80 | persians, persian army, the enemy
+unit: pe_r | north | horse_archer | Persian riders | right row 1 260x60 | persian riders, riders
+unit: sp_m | south | hoplite | The Spartans | middle row 2 400x80 | spartans, the spartans, greeks
+hero: Pausanias | sp_m | Pausanias, the Spartan commander | helmet=thracian helmetColor=#c8862e crest=side plume=#c81a1a armor=linen armorColor=#d8c8a8 cape=#a80a0a beard=#3a2a1a hair=#3a2a1a coat=#efe6d2 mane=#ffffff | on foot
+hero: Mardonius | pe_r | Mardonius, the Persian general | helmet=none crown=tiara gem=#25e0c8 armor=scale armorColor=#8a2aff cape=#ffd8d8 beard=#2a1e16 hair=#2a1e16 skin=#c09a78 legs=trousers legColor=#e8dcc0 sleeves=yes coat=#ffffff mane=#ffffff
+set: sp_m | pe_m pe_r | plain
+
+phase water day: pe_r forward 160; pe_r back 160
+phase dawn dawn: sp_m back 100; pe_m forward 260
+phase wait dawn: pe_m forward 60
+phase charge day: sp_m meets pe_m; mardonius falls; pe_m flees
+
+# Opening
+[battle water]
+The last Persian army in Greece faces the Greeks at Plataea. Persian riders keep attacking the Greeks' water.
+
+## Short: wait | Wait, then charge | The Spartans Waited, Then Charged
+[scene charge.low them, speech.leader mardonius them 1]
+Can waiting be the bravest thing to do? It is 479 BC, at Plataea. The last Persian army in Greece is led by Mardonius, on a white horse.
+[scene well.bad, march.low night 1]
+{NO WATER} His riders spoil the Greeks' only spring. So at night, the Greeks move back to find water.
+[battle dawn]
+{ALONE AT DAWN} At dawn, the Spartans are caught alone on the plain. The Persians rush at them.
+[scene speech.leader pausanias, hill.wait 1]
+{WAIT} The Persian archers shoot, and Spartans fall. But their commander, Pausanias, makes them wait, kneeling behind their shields.
+[battle charge]
+{NOW!} Then he gives the signal. The Spartans charge, and Mardonius is killed.
+[scene flight.panic them, flight.above them 1]
+{PERSIA RUNS} The Persian army breaks, and never comes back to Greece. So can waiting be brave? At Plataea, it was the bravest thing of all.

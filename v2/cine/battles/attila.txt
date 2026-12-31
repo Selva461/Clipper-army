@@ -1,0 +1,100 @@
+// Facts: Jordanes, Getica 36-41 (sections 184-218, Mierow translation, LacusCurtius); Prosper, Hydatius and the Gallic Chronicle for the result; Gregory of Tours 2.8 for Aetius as a hostage.
+// Jordanes wrote about a hundred years later and liked the Goths. His 165,000 dead is not believed today, and the story says so. Checked 23 Dec 2026.
+title: He Had Attila Trapped — Then He Let Him Go
+opening: Attila gets ready to die
+about: Gaul, now France, 451 AD. Attila the Hun is locked inside a ring of his own wagons. One Roman general could finish him, and he does not.
+about: This episode follows Jordanes, a writer who lived about a hundred years later, and says what we can and cannot believe.
+source: Jordanes, Getica, chapters 36 to 41; Gregory of Tours, History of the Franks 2.8; Prosper; Hydatius; the Gallic Chronicle of 452
+tags: #history #attila #huns #rome #battle
+brief: Attila 451 AD: Rome Had Him Trapped, Then Let Him Go | 0 1 3 4 6 7 9 10 11 13 14 16 17
+thumb: ATTILA / TRAPPED / THEN LET GO
+thumb scene: clash 5
+poster: attila | wagons | LOCKED IN
+poster: aetius | letgo | GO HOME
+long: no
+ground: dry
+hills: 1.3
+fire: 1040-1110 290 in wagons
+wagons: 700-1220 115-385 in wagons, morning, letgo
+tent: 960 165 #6a2fa0 in wagons, morning, letgo
+north: The Huns | purple
+south: Rome and the Goths | red
+place: Rome, 12.48, 41.89
+place: Orleans, 1.91, 47.90
+place: Troyes, 4.08, 48.30
+place: Toulouse, 1.44, 43.60
+
+unit: hu | north | steppe_rider | Attila's riders | middle row 1 460x80 | huns, hun, attila's men
+unit: ol | north | noble | | left row 1 280x70
+unit: og | north | noble | Goths who follow Attila | right row 1 300x80
+unit: al | south | noble_rider | The ones nobody trusts | middle row 1 400x60 | nobody trusts
+unit: ro | south | footman | The Romans | left row 1 320x80 | romans, roman army
+unit: vg | south | tribesman | The Goths | right row 1 340x80 | the goths, goths
+unit: vr | south | noble_rider | Riders of the Goths | right row 2 300x60 | their riders
+hero: Attila | hu | King of the Huns | helmet=conic helmetColor=#f0b429 gem=#ff3b2f armor=scale armorColor=#3a2f45 fur=#3a2416 cape=#8c1020 beard=#120d0a hair=#120d0a legs=trousers legColor=#2a2028 sleeves=yes coat=#1e1a1c mane=#0a0808
+hero: Aetius | ro | The Roman who grew up with Huns | helmet=monte helmetColor=#dfe4ea crest=side plume=#ff3b2f armor=plate armorColor=#dfe4ea cape=#ffffff beard=#8a6a4a legs=trousers legColor=#5c2a22 sleeves=yes coat=#e9e2d6 mane=#ffffff
+hero: Theodoric | vg | Old king of the Goths | helmet=none crown=yes armor=mail armorColor=#7f9a86 cape=#1fae5a fur=#e8e2d6 beard=#f0f0f0 hair=#f0f0f0 legs=trousers legColor=#4a5a40 sleeves=yes coat=#7a5232 mane=#e8d6a8
+hero: Thorismund | vr | His son | helmet=none crown=laurel armor=scale armorColor=#c98a4a cape=#ffb52e hair=#e0b050 legs=trousers legColor=#5b4a34 sleeves=yes coat=#a88458 mane=#2a1a10
+
+phase dawn dawn: hu back 40; ol back 40; og back 40; al back 40; ro back 40; vg back 40; vr back 40
+phase hill day: vr right 60; vr forward 230 260x50; og forward 30; ro forward 60; ol forward 20
+phase clash day: theodoric falls; hu meets al; ol meets ro; og meets vg; vr home; hu falls 88; al falls 80; vg falls 85; og falls 85
+phase king haze: vg forward 60; og back 70; og falls 60; al falls 65; al back 40; hu falls 75; hu back 190 on runs; vr behind og 260x50
+phase dusk dusk: og flees; vg right-of hu 90x220; hu falls 60; ro forward 30; ol flees; vr back 40
+phase retreat dusk: ol+og gone; hu home; hu becomes 340x70; hu back 110; hu falls 45; al home; ro home; vg home; vr home; vr gone
+phase wagons dusk: ro forward 70; vg forward 70; al forward 50
+phase morning dawn: hu falls 43; vg falls 65; ro falls 70; al falls 50
+phase letgo day from morning: vg back 230; ro back 40
+
+# Opening | Attila gets ready to die | Attila Was Ready to Die That Night | Why was Attila the Hun ready to jump into a fire?
+[battle wagons]
+{ATTILA IS TRAPPED} This is Attila the Hun. All of Europe is afraid of him. And tonight, he is locked in. {^LOCKED INSIDE} Around him is a ring made of his own wagons. And outside, the enemy is waiting.
+[hero attila wagons]
+{READY FOR THE FIRE} They say that he made a big pile of saddles, and got ready to burn himself. Nobody was going to catch him alive. And then, his worst enemy let him go. Why would anybody do that?
+
+## The whole battle in one minute
+[battle hill]
+{EVERYBODY IS AFRAID OF HIM} Purple is Attila the Hun. All of Europe is afraid of him. Red is Rome, and Rome cannot stop him alone.
+[battle clash]
+{TWO OLD ENEMIES} So Rome asks an old enemy for help. The Goths, in green. And together, they hold him. But then the old king of the Goths falls.
+[battle king]
+{ATTILA RUNS} His men do not stop. They ride on, straight at Attila. And Attila runs.
+[battle wagons]
+{^LOCKED INSIDE} He hides behind a ring of wagons, like a hedgehog. They say he made a big fire, to jump in. Nobody was going to catch him alive.
+[hero aetius morning]
+{GO HOME, HE SAYS} But the Roman general, Aetius, sends the Goths home. If Attila is gone, who will keep the Goths small?
+[battle letgo]
+{IT IS SO QUIET} So the fire was never lit. Attila waited, and it was quiet, and he went home. One year later, he was back.
+
+# The hostage | The enemy who knew him best | The Roman Boy Who Grew Up With the Huns | How did Attila's worst enemy grow up with the Huns?
+[hero aetius dawn]
+{A ROMAN BOY, WITH THE HUNS} This is Aetius. He is the best general that Rome has left. And he knows the Huns better than anyone. When he was young, Rome gave him to them, as a promise of peace. He lived with them. He learned how they ride, and how they think. {THEY WERE HIS FRIENDS} Later, Huns even fought for him.
+[map 5.5 46.2 1300: mark Rome | Rome | red; route 13.0,48.3 > 8.0,49.8 > 5.0,49.0 > Orleans purple; mark Toulouse | The Goths | green | l; pulse Troyes]
+{BUT NOW THEY ARE COMING} But now it is four fifty one, and Attila comes to take what is France today. Rome is weak. It cannot stop him alone. So Aetius needs help. And the only ones who are strong enough are the Goths.
+
+# The hill | Two old enemies stand together | They Hated Each Other. Attila Made Them Friends | Why would you help a man that you hate? It is four fifty one. Attila the Hun is coming, and Rome cannot stop him alone.
+[hero theodoric dawn]
+{ROME'S OLD ENEMY} This is Theodoric, the old king of the Goths. He has fought against Rome for years, and against Aetius himself. Would you help a man like that? But he knows that he is next. So he comes, and he brings his son.
+[battle dawn]
+{^LOOK WHO IS IN THE MIDDLE} Look at the plan. The Romans stand on the left. The Goths stand on the right. And in the middle, Aetius puts the men that nobody trusts. The old story says that their king wanted to join Attila. In the middle, they cannot run away.
+
+# The king falls | The old king falls | The King Died, and His Army Got Stronger | What happens to an army, if its king falls off his horse? It is four fifty one. The Romans and the Goths stand together against Attila the Hun.
+[battle hill]
+{WHO GETS THE HILL?} Attila waits until the afternoon. If it goes wrong, the night will hide him. Between the armies there is a hill, and both sides run for it. The Goths and the Romans are faster. They push the Huns back down.
+[battle clash]
+{THEN EVERYBODY FIGHTS} Now everybody crashes together. There are Goths on this side. And there are Goths on that side too, because some of them have to fight for Attila. {WHERE IS THE KING?} The old king rides along his line and shouts, go on, go on! And then he falls from his horse. In the noise, almost nobody sees it.
+[battle king]
+{THEY DO NOT STOP} You would think that his men give up now. They do not. They break through, and they ride straight at Attila. They almost get him. {ATTILA RUNS} And the man that everybody runs away from, runs away. Back to his wagons.
+
+# The strange decision | Why did he let him go? | He Could Have Finished Attila. He Said Go Home. | Why would you let Attila the Hun go home? The Romans and the Goths have beaten him. He is locked in, behind his own wagons.
+[battle morning]
+{WHO WON?} The next morning, the field is full of the dead. One old writer says a hundred and sixty five thousand. Nobody believes that today. But it was terrible. Attila does not come out. {LIKE A LION IN A CAVE} He sits there like a hurt lion in his cave, and he makes a lot of noise, so that nobody comes in.
+[hero thorismund morning]
+{THE SON WANTS REVENGE} The Goths find their king under the dead. They carry him away, and they sing for him, and the Huns have to watch. This is his son, Thorismund. He wants to finish it. Today.
+
+# The answer | He needed his enemy alive | Why Rome Needed Attila Alive | Why did a Roman general let Attila the Hun live? Attila is locked in, behind his own wagons. The young king of the Goths wants to finish him, today.
+[hero aetius morning]
+{GO HOME, HE SAYS} But Aetius tells him, go home. Quickly. You have brothers. If you wait, one of them will take your throne. And the young man believes him, and he leaves.
+[battle letgo]
+{WHAT AETIUS WAS THINKING} Why did he do it? One writer says that Aetius was afraid. Not of Attila. Of the Goths. If the Huns are gone, who will stop the Goths? He needed both of them, so that they stay afraid of each other. {IS IT TRUE?} Some historians doubt it. Maybe his army was just too tired. We cannot ask him. But Attila sat in his camp, and it was suddenly very quiet. At first he thought that it was a trick. Then he went home.
+{AND ONE YEAR LATER} And one year later, he came back, and he attacked Italy. So, what do you think? Was it clever? Or was it the biggest mistake of his life?

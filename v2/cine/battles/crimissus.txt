@@ -1,0 +1,47 @@
+// Facts (Plutarch, Timoleon 25-29; Diodorus 16.77-80; not re-checked against the text on 25 Dec 2026): about 341 BC, the river Crimissus in Sicily. Timoleon of Corinth with a small Greek army attacked a big Carthaginian army as it crossed the river.
+// A violent storm with hail blew into the Carthaginians' faces; the river flooded, their heavy armour and the mud dragged them down, and the Greeks won. Plutarch says the Sacred Band of Carthage, its finest citizens, fell there.
+title: The Storm Fought for the Smaller Army
+opening: The river crossing
+about: The river Crimissus, Sicily, about 341 BC. Timoleon's small Greek army sees a huge Carthaginian army crossing a river.
+source: Plutarch, Timoleon 25-29; Diodorus 16.77-80
+tags: #history #carthage #sicily #ancientgreece #ancienthistory
+thumb: THE / STORM
+thumb scene: cross 3
+long: no
+ground: mud
+hills: 1.0
+stream: 560-720
+
+north: Carthage | purple | skin=#94705a
+south: Timoleon's Greeks | teal
+place: Crimissus, 12.85, 37.9
+
+unit: ca_m | north | spearman | The Carthaginians | middle row 1 480x90 | carthaginians, carthage, the big army, sacred band
+unit: ca_c | north | chariot | | right row 1 240x50
+unit: gr_m | south | hoplite | Timoleon's Greeks | middle row 2 360x80 | greeks, timoleon's army, his men
+hero: Timoleon | gr_m | Timoleon of Corinth | helmet=thracian helmetColor=#1affff crest=lion armor=linen armorColor=#d8f0f0 cape=#a81aa8 beard=#d8d8d8 hair=#d8d8d8 coat=#efe6d2 mane=#ffffff
+hero: Hasdrubal Crimissus | ca_m | a Carthaginian general | helmet=thracian helmetColor=#7a2ab0 crest=side plume=#ffd23f armor=scale armorColor=#4a1a7a cape=#ffff8a beard=#120d0a hair=#120d0a skin=#94705a legs=trousers legColor=#e8dcc0 sleeves=yes | on foot
+set: gr_m | ca_m ca_c | river
+
+phase cross day: ca_m forward 160
+phase attack haze: gr_m meets ca_m
+phase storm thunder: ca_m back 120; ca_m falls 40
+phase flood thunder: ca_m flees; ca_c flees
+
+# Opening
+[battle cross]
+A huge Carthaginian army is crossing the river. On the hill above, Timoleon's small Greek army watches.
+
+## Short: storm | The storm fought for them | The Storm Fought for the Smaller Army
+[scene river.cross them, speech.leader timoleon, speech.men timoleon 3]
+Can the weather pick a winner? It is about 341 BC, in Sicily. Timoleon has a small Greek army. Below him, a huge Carthaginian army is crossing a river.
+[battle attack]
+{HALFWAY ACROSS} He attacks while only half of them are over. The fighting is hard.
+[scene clash.close thunder, flight.faces them thunder 1]
+{THE STORM} Then a storm breaks. Thunder, rain, and hail, blowing straight into the Carthaginians' faces.
+[battle storm]
+{BLINDED} The Greeks have the wind at their backs. The Carthaginians can't see, and their heavy armour sinks into the mud.
+[scene river.trapped them thunder, flight.panic them thunder 1]
+{THE RIVER RISES} The river floods behind them. Men slip, fall, and are swept away.
+[battle flood]
+{THE GREEKS WIN} Timoleon wins, and Carthage's best soldiers are lost. So can the weather pick a winner? That day, it picked Timoleon.

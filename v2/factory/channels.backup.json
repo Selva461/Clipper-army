@@ -1,0 +1,275 @@
+{
+  "_doc": "A/B test 17-24 Dec (docs/research/ab-test-2026-12-17.md): story posts only the new format, story_b only the current singles (made by story.py b). One entry per channel. Times are UTC. Change numbers here, not in code. See factory/config.py.",
+  "ai": {
+    "order": [
+      "groq",
+      "gemini"
+    ],
+    "limits": {
+      "groq": {
+        "rpm": 30,
+        "tpm": 8000,
+        "rpd": 100,
+        "tpd": 200000
+      },
+      "gemini": {
+        "rpm": 10,
+        "rpd": 250,
+        "day_reset": "08:00Z"
+      }
+    }
+  },
+  "channels": {
+    "story": {
+      "name": "Plot Twist Daily",
+      "yt_token": "yt_story.json",
+      "folders": [
+        "stories_v3/*"
+      ],
+      "writer": null,
+      "bank_target": 0,
+      "youtube": {
+        "slots_utc": [
+          "23:00",
+          "02:00"
+        ],
+        "buffer_days": 10,
+        "max_uploads_24h": 0,
+        "channel_id": "UCAD4fnFXZSBXnpFoc0xktvA"
+      },
+      "instagram": {
+        "account": "STORY",
+        "per_day": 2,
+        "min_gap_h": 4,
+        "trial": false,
+        "ai_label": true
+      },
+      "facebook": {
+        "account": "STORY",
+        "per_day": 2,
+        "min_gap_h": 4,
+        "trial": false,
+        "ai_label": true
+      },
+      "policy": {
+        "min_s": 60,
+        "max_s": 180,
+        "needs_ok": false
+      },
+      "links": {
+        "youtube": "https://www.youtube.com/channel/UCAD4fnFXZSBXnpFoc0xktvA",
+        "instagram": "https://www.instagram.com/plottwistdaily16/",
+        "facebook": "https://www.facebook.com/1486512344551771"
+      }
+    },
+    "story_b": {
+      "name": "Peak Stream",
+      "yt_token": "yt_story_b.json",
+      "folders": [
+        "stories_b/*"
+      ],
+      "writer": null,
+      "bank_target": 0,
+      "youtube": {
+        "slots_utc": [
+          "23:30",
+          "02:30"
+        ],
+        "buffer_days": 10,
+        "max_uploads_24h": 0,
+        "channel_id": "UCcZi7JMiChoY_Zvt-cE7dyw"
+      },
+      "instagram": {
+        "account": "STORY_B",
+        "per_day": 2,
+        "min_gap_h": 4,
+        "trial": false,
+        "ai_label": true
+      },
+      "facebook": {
+        "account": "STORY_B",
+        "per_day": 2,
+        "min_gap_h": 4,
+        "trial": false,
+        "ai_label": true
+      },
+      "policy": {
+        "min_s": 60,
+        "max_s": 180,
+        "needs_ok": false
+      },
+      "links": {
+        "youtube": "https://www.youtube.com/channel/UCcZi7JMiChoY_Zvt-cE7dyw",
+        "instagram": "https://www.instagram.com/peakstream27/",
+        "facebook": "https://www.facebook.com/1428179880387979"
+      }
+    },
+    "chatclipit": {
+      "name": "ChatClipIt",
+      "yt_token": "yt_chatclipit.json",
+      "folders": [
+        "stories_c_v3/*",
+        "stories_c_series/*/long",
+        "stories_c/*"
+      ],
+      "writer": null,
+      "bank_target": 0,
+      "youtube": {
+        "slots_utc": [
+          "13:30"
+        ],
+        "buffer_days": 10,
+        "max_uploads_24h": 0,
+        "channel_id": "UCDBtrLe_u_Bkv0rGquSWfTw"
+      },
+      "instagram": {
+        "per_day": 2,
+        "min_gap_h": 4,
+        "trial": false,
+        "ai_label": true,
+        "account": "CCI"
+      },
+      "facebook": {
+        "account": "CCI",
+        "per_day": 2,
+        "min_gap_h": 4,
+        "trial": false,
+        "ai_label": true
+      },
+      "policy": {
+        "min_s": 60,
+        "max_s": 180,
+        "needs_ok": false
+      },
+      "links": {
+        "youtube": "https://www.youtube.com/@theChatClipIt",
+        "instagram": "https://www.instagram.com/thechatclipit/",
+        "facebook": "https://www.facebook.com/1496778786849326"
+      }
+    },
+    "emperors": {
+      "name": "Emperors at War",
+      "yt_token": "yt_emperors.json",
+      "folders": [
+        "emperors/*"
+      ],
+      "writer": null,
+      "bank_target": 0,
+      "youtube": {
+        "slots_utc": [
+          "14:00",
+          "03:00"
+        ],
+        "buffer_days": 10,
+        "max_uploads_24h": 8,
+        "channel_id": "UC1VfaeGRTQf-yOWHpTO3V2g"
+      },
+      "instagram": {
+        "account": "EMPERORS",
+        "per_day": 6,
+        "min_gap_h": 2,
+        "trial": false,
+        "ai_label": true,
+        "cloud": true,
+        "cloud_drive": "chatclipit",
+        "ahead": 42,
+        "slots_utc": [
+          "23:00",
+          "01:00",
+          "03:00",
+          "05:00",
+          "13:00",
+          "18:00"
+        ]
+      },
+      "facebook": {
+        "account": "EMPERORS",
+        "per_day": 4,
+        "min_gap_h": 3,
+        "trial": false,
+        "ai_label": true
+      },
+      "policy": {
+        "min_s": 15,
+        "max_s": 180,
+        "needs_ok": false
+      },
+      "links": {
+        "youtube": "https://www.youtube.com/channel/UC1VfaeGRTQf-yOWHpTO3V2g",
+        "instagram": "https://www.instagram.com/emperorsatwar/",
+        "facebook": "https://www.facebook.com/1568392496359623"
+      },
+      "category": "27"
+    },
+    "emperors_long": {
+      "name": "Emperors at War (long)",
+      "yt_token": "yt_emperors.json",
+      "folders": [
+        "emperors_long/*"
+      ],
+      "writer": null,
+      "bank_target": 0,
+      "format": "long",
+      "tags": [
+        "history",
+        "battles",
+        "documentary"
+      ],
+      "youtube": {
+        "slots_utc": [
+          "18:30"
+        ],
+        "buffer_days": 10,
+        "max_uploads_24h": 2,
+        "channel_id": "UC1VfaeGRTQf-yOWHpTO3V2g"
+      },
+      "instagram": null,
+      "policy": {
+        "min_s": 480,
+        "max_s": 1200,
+        "needs_ok": false
+      },
+      "links": {
+        "youtube": "https://www.youtube.com/channel/UC1VfaeGRTQf-yOWHpTO3V2g",
+        "instagram": "https://www.instagram.com/emperorsatwar/",
+        "facebook": "https://www.facebook.com/1568392496359623"
+      },
+      "category": "27"
+    },
+    "emperors_brief": {
+      "name": "Emperors at War (whole battle)",
+      "yt_token": "yt_emperors.json",
+      "folders": [
+        "emperors_brief/*"
+      ],
+      "writer": null,
+      "bank_target": 0,
+      "format": "long",
+      "tags": [
+        "history",
+        "battles",
+        "documentary"
+      ],
+      "youtube": {
+        "slots_utc": [
+          "18:30"
+        ],
+        "buffer_days": 10,
+        "max_uploads_24h": 5,
+        "channel_id": "UC1VfaeGRTQf-yOWHpTO3V2g"
+      },
+      "instagram": null,
+      "policy": {
+        "min_s": 120,
+        "max_s": 479,
+        "needs_ok": false
+      },
+      "links": {
+        "youtube": "https://www.youtube.com/channel/UC1VfaeGRTQf-yOWHpTO3V2g",
+        "instagram": "https://www.instagram.com/emperorsatwar/",
+        "facebook": "https://www.facebook.com/1568392496359623"
+      },
+      "category": "27"
+    }
+  }
+}
