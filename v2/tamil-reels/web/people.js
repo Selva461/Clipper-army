@@ -7,7 +7,7 @@ import { clamp, mix, lerp3 } from './moves.js';
 import { Life, blink, dart } from './life.js';
 import { skinOf, clothOf } from './cloth.js';
 
-const SPEAKS = { hero: 'hero', appa: 'appa', laundry: 'monster', friend: 'friend', amma: 'amma', police: 'police', manager: 'manager', speaker: 'hero' };        // the names in cues/<episode>.json
+const SPEAKS = { hero: 'hero', appa: 'appa', laundry: 'monster', friend: 'friend', amma: 'amma', police: 'police', manager: 'manager', speaker: 'hero', thangachi: 'thangachi', uncle: 'uncle' };        // the names in cues/<episode>.json
 export const cast = [];                // everybody on this set
 
 const canvas = (w, h, draw) => { const c = Object.assign(document.createElement('canvas'), { width: w, height: h }); draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; return t; };
@@ -23,6 +23,8 @@ export const LOOKS = {
   police: { skin: 0x8f5734, shirt: 0xb08d57, sleeve: 0xb08d57, bare: true, leg: 'jeans', trousers: 0x8a6d42, hair: 'bald', slippers: 0x2a1c14, wide: 1.2, belly: true, moustache: true, cap: true },
   speaker: { skin: 0xa8683c, shirt: 0x23376e, sleeve: 0x23376e, bare: true, leg: 'lungi', hair: 'mop', slippers: 0x2f7de0, tie: 0xd8221e },        // Bala dressed for the camera, from the waist up
   manager: { skin: 0xb07a4e, shirt: 0xbfd6ee, sleeve: 0xbfd6ee, bare: true, leg: 'jeans', trousers: 0x2a2f3a, hair: 'mop', slippers: 0x1c1613, wide: 1.1, glasses: true, tie: 0x7a1f3a },
+  thangachi: { skin: 0xb0723f, shirt: 0xf4f1e8, sleeve: 0xf4f1e8, bare: true, leg: 'skirt', trousers: 0x24427c, hair: 'plaits', slippers: 0xd8226a, size: .8, tie: 0x24427c },
+  uncle: { skin: 0x8a5532, shirt: 0x9db7a4, sleeve: 0x9db7a4, bare: true, leg: 'jeans', trousers: 0x4a4038, hair: 'bald', slippers: 0x2a1c14, wide: 1.18, belly: true, moustache: true, glasses: true },
   laundry: { skin: null, shirt: 0x4b4f63, sleeve: 0x4b4f63, bare: false, leg: 'jeans', hair: 'hood' },
 };
 export const FACES = {                 // eye size, pupil size, lids 0 open to 1 shut, brow height and tilt (+ is angry), mouth: width, opening, smile
@@ -62,6 +64,10 @@ function head(look) {
     const cap = mesh(new THREE.SphereGeometry(.288, 32, 20, 0, TAU, 0, Math.PI * .5), dark, [0, .05, -.03], [-.5, 0, 0]), knot = mesh(new THREE.SphereGeometry(.13, 22, 16), dark, [0, .03, -.33]); knot.scale.z = .8; g.add(cap, knot, mesh(new THREE.SphereGeometry(.024, 14, 10), tone(0xc4161c, .5), [0, .135, .262]));
     for (let i = 0; i < 13; i++) { const a = i / 12 * Math.PI; g.add(ball(.032, tone(0xfffdf0, .8), [Math.cos(a) * .165, .06 + Math.sin(a) * .15, -.29])); } for (const x of [-1, 1]) g.add(ball(.03, tone(0xe0a92a, .25, .8), [x * .278, -.1, .0]));       // jasmine, and the good earrings
   }
+  else if (look.hair === 'plaits') {
+    const cap = mesh(new THREE.SphereGeometry(.286, 32, 20, 0, TAU, 0, Math.PI * .5), dark, [0, .05, -.03], [-.52, 0, 0]), red = tone(0xe0182c, .5); g.add(cap, ball(.014, tone(0x8a0f2a, .4), [0, .13, .268]));
+    for (const x of [-1, 1]) { for (let i = 0; i < 6; i++) g.add(ball(.052 - i * .004, dark, [x * (.285 + .03 * Math.sin(i * .6)), -.03 - i * .062, -.07])); for (const y of [.03, -.36]) for (const k of [-1, 1]) { const loop = ball(.05, red, [x * .305 + k * .045, y, -.05]); loop.scale.set(1.1, .7, .45); loop.rotation.z = k * .5; g.add(loop); } g.add(ball(.026, tone(0xf6b8a0, .7), [x * .165, -.11, .205])); }        // ribbons, and cheeks that ask for nothing
+  }
   else for (let i = 0; i < 17; i++) for (const y of [.03, -.05]) { const a = Math.PI * (.03 - i / 16 * 1.06), b = ball(.062, grey, [Math.cos(a) * .228, y, Math.sin(a) * .22 - .015]); g.add(b); }
   const eyes = [-1, 1].map(x => {
     const e = group(), white = mesh(new THREE.SphereGeometry(.088, 26, 20), tone(0xffffff, .25, 0, { emissive: 0xffffff, emissiveIntensity: .12 })), pupil = mesh(new THREE.SphereGeometry(.047, 18, 14), tone(0x0b0808, .15), [0, 0, 0]), shine = ball(.013, glow(0xffffff, 1.5), [.016, .018, .024]), look3 = group(pupil, shine); look3.position.z = .066; white.scale.z = .8; pupil.scale.z = .6; white.castShadow = pupil.castShadow = false;
@@ -87,8 +93,8 @@ export const blend = (a, b, k) => { const o = {}; for (const key of Object.keys(
 export const mixFace = (a, b, k) => lerp3(FACES[a], FACES[b], k);
 
 export function person(kind) {
-  const look = LOOKS[kind], wide = look.wide ?? 1, root = group(), body = group(), hips = group(), chest = group(), shirt = clothOf(look.shirt), skin = look.skin ? skinOf(look.skin) : shirt, H = head(look), neck = group(H.g), empty = kind === 'laundry';
-  root.add(body); body.add(hips, chest); chest.add(neck); neck.position.y = .5; H.g.position.y = .27; if (!empty) chest.add(rod(.072, .14, skin, [0, .5, 0]));
+  const look = LOOKS[kind], wide = look.wide ?? 1, root = group(), body = group(), fit = group(body), hips = group(), chest = group(), shirt = clothOf(look.shirt), skin = look.skin ? skinOf(look.skin) : shirt, H = head(look), neck = group(H.g), empty = kind === 'laundry';
+  fit.scale.setScalar(look.size ?? 1); root.add(fit); body.add(hips, chest); chest.add(neck); neck.position.y = .5; H.g.position.y = .27; if (!empty) chest.add(rod(.072, .14, skin, [0, .5, 0]));
   const torso = lathe([[.001, -.1], [.15, -.1], [.178, -.05], [.172, .12], [.186, .3], [.17, .41], [.1, .48], [.001, .5]].map(([x, y]) => [x * wide * (look.belly && y > -.05 && y < .25 ? 1.12 : 1), y]), shirt); torso.scale.z = look.belly ? 1.02 : .8; chest.add(torso);
   if (look.pallu) { const m = clothOf(look.drape, { side: THREE.DoubleSide }), over = new THREE.CatmullRomCurve3([V(-.2, -.08, .1), V(-.08, .1, .185), V(.08, .3, .185), V(.17, .45, .08), V(.17, .47, -.06), V(.17, .3, -.2), V(.17, 0, -.24), V(.16, -.35, -.27)]), n = 40, geo = new THREE.PlaneGeometry(1, 1, 6, n), q = geo.attributes.position; for (let i = 0; i < q.count; i++) { const u = .5 - q.getY(i), c = over.getPoint(clamp(u)), d = over.getTangent(clamp(u)), side = V(1, 0, 0).addScaledVector(d, -d.x).normalize(), w = q.getX(i) * mix(.26, .2, u); q.setXYZ(i, c.x + side.x * w, c.y + side.y * w, c.z + side.z * w + .012 * Math.sin(q.getX(i) * 20)); } geo.computeVertexNormals(); chest.add(mesh(geo, m)); }
   if (look.tie) { const silk = tone(look.tie, .45), white = tone(0xf7f5ee, .8); chest.add(slab(.1, .17, .03, white, [0, .37, .128], [-.16, 0, 0], .02), slab(.05, .05, .04, silk, [0, .42, .14], [-.16, 0, 0], .015), slab(.062, .32, .022, silk, [0, .24, .152], [-.02, 0, 0], .012)); }
@@ -109,6 +115,7 @@ export function person(kind) {
   const flap = group(), drape = group(); hips.add(drape);
   if (look.leg === 'lungi') { const m = new THREE.MeshStandardMaterial({ map: checks('#2456b8', '#16357e', '#f4f1e6'), roughness: .85, side: THREE.DoubleSide }); m.map.repeat.set(4, 1); hips.add(lathe([[.17, .09], [.182, .05], [.19, -.02], [.17, -.09], [.09, -.14], [.001, -.15]], m), mesh(new THREE.TorusGeometry(.178, .026, 10, 36), m, [0, .085, 0], [Math.PI / 2, 0, 0])); const p = slab(.17, .27, .016, m, [0, -.13, 0], undefined, .02); flap.add(p); flap.position.set(.03, .06, .185); hips.add(flap); hips.scale.z = .9; }
   let cloth = null; if (look.leg === 'veshti') { cloth = lathe([[.001, .1], [.215, .1], [.25, 0], [.262, -.2], [.27, -.45], [.285, -.72], [.27, -.73]], clothOf(look.drape ?? 0xdcd6c4, { side: THREE.DoubleSide })); drape.add(cloth, mesh(new THREE.TorusGeometry(.222, .022, 10, 36), tone(look.drape ?? 0xdcd6c4, .9), [0, .09, 0], [Math.PI / 2, 0, 0]), ring(.284, .014, tone(0xc89a2a, .5, .3), [0, -.7, 0], [Math.PI / 2, 0, 0]), slab(.03, .74, .012, tone(0xc89a2a, .5, .3), [.09, -.33, .27], [-.03, 0, 0], .005)); }
+  if (look.leg === 'skirt') { const m = clothOf(look.trousers, { side: THREE.DoubleSide }), folds = lathe([[.001, .11], [.165, .1], [.2, 0], [.25, -.18], [.31, -.4], [.3, -.41]], m), q = folds.geometry.attributes.position; for (let i = 0; i < q.count; i++) { const a = Math.atan2(q.getZ(i), q.getX(i)), k = 1 + .05 * Math.sin(a * 14) * clamp(-q.getY(i) * 3); q.setX(i, q.getX(i) * k); q.setZ(i, q.getZ(i) * k); } folds.geometry.computeVertexNormals(); drape.add(folds); }
   if (look.leg === 'jeans') hips.add(lathe([[.001, .1], [.17, .09], [.18, 0], [.15, -.1], [.001, -.14]], clothOf(look.trousers ?? 0x2f4e7e)));
   const depth = torso.scale.z, seed = cast.length * .37 + .15;
   const self = {

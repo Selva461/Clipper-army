@@ -69,9 +69,139 @@
    "style": "normal"
   }
  ],
- "sfx": [],
- "extra_sfx": [],
- "beds": [],
+ "sfx": [
+  {
+   "time": 1.05,
+   "tag": "sees_friday",
+   "volume": 0.8,
+   "fallback_synth": "record_scratch"
+  },
+  {
+   "time": 12.9,
+   "tag": "oath",
+   "volume": 0.9,
+   "fallback_synth": "heavy_thud"
+  }
+ ],
+ "extra_sfx": [
+  {
+   "time": 0.1,
+   "tag": "hop_1",
+   "volume": 0.4,
+   "fallback_synth": "boing"
+  },
+  {
+   "time": 3.95,
+   "tag": "page_1",
+   "volume": 0.7,
+   "fallback_synth": "cloth_snap"
+  },
+  {
+   "time": 5.12,
+   "tag": "shock",
+   "volume": 0.6,
+   "fallback_synth": "dun_dun_dun"
+  },
+  {
+   "time": 7.95,
+   "tag": "page_2",
+   "volume": 0.7,
+   "fallback_synth": "cloth_snap"
+  },
+  {
+   "time": 9.05,
+   "tag": "chicken",
+   "volume": 0.7,
+   "fallback_synth": "slide_up"
+  },
+  {
+   "time": 14.08,
+   "tag": "monday",
+   "volume": 0.6,
+   "fallback_synth": "phone_ping"
+  },
+  {
+   "time": 16.0,
+   "tag": "peek",
+   "volume": 0.6,
+   "fallback_synth": "slide_up"
+  },
+  {
+   "time": 18.15,
+   "tag": "gone_again",
+   "volume": 0.6,
+   "fallback_synth": "slide_down"
+  },
+  {
+   "time": 18.7,
+   "tag": "page_3",
+   "volume": 0.8,
+   "fallback_synth": "cloth_snap"
+  },
+  {
+   "time": 20.68,
+   "tag": "glasses",
+   "volume": 0.4,
+   "fallback_synth": "magic_shield"
+  },
+  {
+   "time": 21.0,
+   "tag": "joke_rimshot",
+   "volume": 0.6,
+   "fallback_synth": "rimshot"
+  }
+ ],
+ "beds": [
+  {
+   "start": 0,
+   "end": 1.05,
+   "kind": "kuthu",
+   "volume": 0.7,
+   "tune": 0
+  },
+  {
+   "start": 1.4,
+   "end": 5.05,
+   "kind": "sly",
+   "volume": 0.55,
+   "tune": 0
+  },
+  {
+   "start": 5.9,
+   "end": 9,
+   "kind": "sly",
+   "volume": 0.55,
+   "tune": 1
+  },
+  {
+   "start": 9.05,
+   "end": 11.4,
+   "kind": "kuthu",
+   "volume": 0.6,
+   "tune": 1
+  },
+  {
+   "start": 11.5,
+   "end": 14,
+   "kind": "mass",
+   "volume": 0.7,
+   "tune": 0
+  },
+  {
+   "start": 14.1,
+   "end": 18.4,
+   "kind": "sly",
+   "volume": 0.55,
+   "tune": 1
+  },
+  {
+   "start": 19.0,
+   "end": 20.2,
+   "kind": "sly",
+   "volume": 0.45,
+   "tune": 0
+  }
+ ],
  "voices": [
   {
    "start": 0.2,
