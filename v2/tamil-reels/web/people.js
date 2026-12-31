@@ -4,6 +4,10 @@
 import * as THREE from 'three';
 import { tone, glow, group, mesh, slab, rod, ring, ball, V, TAU, rng } from './kit.js';
 import { clamp, mix, lerp3 } from './moves.js';
+import { Life, blink, dart } from './life.js';
+import { skinOf, clothOf } from './cloth.js';
+
+export const cast = [];                // everybody on this set
 
 const canvas = (w, h, draw) => { const c = Object.assign(document.createElement('canvas'), { width: w, height: h }); draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; return t; };
 const checks = (base, a, b) => canvas(128, 128, (g, w) => { g.fillStyle = base; g.fillRect(0, 0, w, w); g.fillStyle = a; g.globalAlpha = .55; g.fillRect(0, 0, 44, w); g.fillRect(0, 0, w, 44); g.globalAlpha = .9; g.fillStyle = b; g.fillRect(78, 0, 7, w); g.fillRect(0, 78, w, 7); });
@@ -32,22 +36,22 @@ class Limb {                           // two segments and an end, placed by the
 const sleeve = (r0, r1, len, material, over = .02) => { const g = new THREE.CapsuleGeometry(1, 1, 8, 18), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const y = p.getY(i), k = clamp((y + .5)), r = mix(r1, r0, k); p.setXYZ(i, p.getX(i) * r, y > .5 ? (y - .5) * r0 : y < -.5 ? -len + (y + .5) * r1 : (y - .5) * len, p.getZ(i) * r); } g.computeVertexNormals(); return mesh(g, material, [0, over, 0]); };
 
 // An empty sleeve or trouser leg: open at the bottom, dark inside.
-const hollow = (r0, r1, len, color) => { const m = tone(color, .9, 0, { side: THREE.DoubleSide }), hem = ring(r1, .012, m, [0, -len, 0], [Math.PI / 2, 0, 0]), dark = mesh(new THREE.CircleGeometry(r1 * .98, 20), new THREE.MeshBasicMaterial({ color: 0x07070c, side: THREE.DoubleSide }), [0, -len + .02, 0], [Math.PI / 2, 0, 0]); return group(lathe([[.001, r0 * .9], [r0 * .7, r0 * .65], [r0, 0], [mix(r0, r1, .5) * .95, -len * .5], [r1, -len]], m), hem, dark); };
-function hand(skin) { const s = tone(skin, .6), g = group(mesh(new THREE.SphereGeometry(.062, 18, 14), s, [0, -.03, 0])); g.children[0].scale.set(1, 1.15, .62); const f = [-1, 0, 1].map(i => { const q = group(mesh(new THREE.CapsuleGeometry(.017, .05, 5, 10), s, [0, -.035, 0])); q.position.set(i * .032, -.075, .004); g.add(q); return q; }), th = mesh(new THREE.CapsuleGeometry(.018, .035, 5, 10), s, [.062, -.03, .012], [0, 0, .7]); g.add(th); g.fingers = f; return g; }
+const hollow = (r0, r1, len, color) => { const m = clothOf(color, { side: THREE.DoubleSide }), hem = ring(r1, .012, m, [0, -len, 0], [Math.PI / 2, 0, 0]), dark = mesh(new THREE.CircleGeometry(r1 * .98, 20), new THREE.MeshBasicMaterial({ color: 0x07070c, side: THREE.DoubleSide }), [0, -len + .02, 0], [Math.PI / 2, 0, 0]); return group(lathe([[.001, r0 * .9], [r0 * .7, r0 * .65], [r0, 0], [mix(r0, r1, .5) * .95, -len * .5], [r1, -len]], m), hem, dark); };
+function hand(skin) { const s = skinOf(skin), g = group(mesh(new THREE.SphereGeometry(.062, 18, 14), s, [0, -.03, 0])); g.children[0].scale.set(1, 1.15, .62); const f = [-1, 0, 1].map(i => { const q = group(mesh(new THREE.CapsuleGeometry(.017, .05, 5, 10), s, [0, -.035, 0])); q.position.set(i * .032, -.075, .004); g.add(q); return q; }), th = mesh(new THREE.CapsuleGeometry(.018, .035, 5, 10), s, [.062, -.03, .012], [0, 0, .7]); g.add(th); g.fingers = f; return g; }
 export function chappal(color = 0x2f7de0) { const g = group(slab(.13, .3, .035, tone(color, .6), [0, .018, .045], [Math.PI / 2, 0, 0], .055), slab(.115, .285, .012, tone(0xf3f1ea, .7), [0, .04, .045], [Math.PI / 2, 0, 0], .05)); const strap = tone(color, .5); for (const x of [-1, 1]) g.add(mesh(new THREE.TubeGeometry(new THREE.QuadraticBezierCurve3(V(0, .045, .15), V(x * .055, .115, .09), V(x * .055, .04, -.01)), 12, .011, 8), strap)); return g; }
 
 function head(look) {
-  const g = group(), s = tone(look.skin ?? 0x4b4f63, .6);
+  const g = group(), s = look.skin ? skinOf(look.skin) : tone(0x4b4f63, .6);
   if (look.hair === 'hood') {
-    const cloth = tone(look.shirt, .92, 0, { side: THREE.DoubleSide }), hood = lathe([[.001, -.33], [.13, -.31], [.24, -.21], [.292, -.05], [.288, .08], [.252, .17], [.236, .185], [.222, .17], [.232, .1], [.236, 0]], cloth); hood.geometry.rotateX(Math.PI / 2); { const q = hood.geometry.attributes.position; for (let i = 0; i < q.count; i++) { const y = q.getY(i), z = q.getZ(i); q.setY(i, y * 1.13 + (y > 0 ? y * y * .55 * clamp(.3 - z * 1.2) : 0)); } hood.geometry.computeVertexNormals(); }
+    const cloth = clothOf(look.shirt, { side: THREE.DoubleSide }), hood = lathe([[.001, -.33], [.13, -.31], [.24, -.21], [.292, -.05], [.288, .08], [.252, .17], [.236, .185], [.222, .17], [.232, .1], [.236, 0]], cloth); hood.geometry.rotateX(Math.PI / 2); { const q = hood.geometry.attributes.position; for (let i = 0; i < q.count; i++) { const y = q.getY(i), z = q.getZ(i); q.setY(i, y * 1.13 + (y > 0 ? y * y * .55 * clamp(.3 - z * 1.2) : 0)); } hood.geometry.computeVertexNormals(); }
     const hole = mesh(new THREE.CircleGeometry(.236, 32), new THREE.MeshBasicMaterial({ color: 0x030306 }), [0, 0, .02]); hole.scale.y = 1.13; hole.castShadow = false; g.add(hood, hole);
     const eyes = [-1, 1].map(x => { const e = mesh(new THREE.SphereGeometry(.042, 18, 12), new THREE.MeshBasicMaterial({ color: new THREE.Color(0xff0808).multiplyScalar(1.4), toneMapped: false }), [x * .092, .025, .2], [0, 0, x * .42]); e.scale.set(1.35, .62, .5); e.castShadow = false; g.add(e); return e; }), lamp = new THREE.PointLight(0xff2020, 0, 2.2); lamp.position.set(0, 0, .4); g.add(lamp);
-    for (const x of [-1, 1]) g.add(rod(.009, .2, tone(0xe8e6df, .6), [x * .09, -.33, .17], [.12, 0, x * .06], 8), rod(.014, .035, tone(0xe8e6df, .6), [x * .096, -.44, .158], [.12, 0, x * .06], 8));
-    return { g, glow: k => { eyes.forEach(e => { e.visible = k > .02; e.scale.set(1.35 * k, .62 * k, .5); }); lamp.intensity = k * .7; }, face: () => {}, eyes: () => {} };
+    const strings = [-1, 1].map(x => { const q = group(rod(.009, .2, tone(0xe8e6df, .6), [0, -.1, 0], undefined, 8), rod(.014, .035, tone(0xe8e6df, .6), [0, -.21, 0], undefined, 8)); q.position.set(x * .085, -.23, .185); q.rotation.set(.12, 0, x * .06); g.add(q); return q; });
+    return { g, sway: (x, z) => { strings.forEach(q => { q.rotation.x -= x * 1.1; q.rotation.z -= z * 1.1; }); }, glow: k => { eyes.forEach(e => { e.visible = k > .02; e.scale.set(1.35 * k, .62 * k, .5); }); lamp.intensity = k * .7; }, face: () => {}, eyes: () => {} };
   }
   const skull = mesh(new THREE.SphereGeometry(.27, 36, 28), s); { const q = skull.geometry.attributes.position; for (let i = 0; i < q.count; i++) { const y = q.getY(i) / .27, low = Math.max(0, -y); q.setXYZ(i, q.getX(i) * (.97 + .16 * low * (1 - low * .6)), q.getY(i) * 1.04, q.getZ(i) * (.94 + .14 * low * (1 - low * .5))); } skull.geometry.computeVertexNormals(); } g.add(skull, mesh(new THREE.SphereGeometry(.043, 16, 12), s, [0, -.05, .275])); for (const x of [-1, 1]) { const e = ball(.062, s, [x * .262, -.02, -.01]); e.scale.x = .5; g.add(e); }
-  const dark = tone(0x14100f, .55), grey = tone(0x3a3634, .7), r = rng(12);
-  if (look.hair === 'mop') { const cap = mesh(new THREE.SphereGeometry(.287, 32, 20, 0, TAU, 0, Math.PI * .5), dark, [0, .06, -.035], [-.62, 0, 0]); g.add(cap); for (let i = 0; i < 22; i++) { const a = i / 22 * TAU * 2.6, d = .06 + .19 * (i / 22), m = mesh(new THREE.ConeGeometry(.066, .2, 7), dark, [Math.cos(a) * d, .29 - d * .42 + r() * .02, Math.sin(a) * d - .02], [Math.sin(a) * 1.0 + (r() - .5) * .5 + .35, 0, -Math.cos(a) * 1.0 + (r() - .5) * .5]); g.add(m); } for (let i = 0; i < 5; i++) g.add(mesh(new THREE.ConeGeometry(.055, .17, 7), dark, [(i - 2) * .075, .262 + (i % 2) * .02, .17 - Math.abs(i - 2) * .018], [1.95, 0, (i - 2) * -.22])); }
+  const tufts = [], tuft = (geo, at, turn, h) => { geo.translate(0, h / 2, 0); const m = mesh(geo, dark, at, turn); m.position.addScaledVector(V(0, 1, 0).applyEuler(m.rotation), -h / 2); m.userData.turn = m.quaternion.clone(); tufts.push(m); g.add(m); }, dark = tone(0x14100f, .5), grey = tone(0x3a3634, .7), r = rng(12);
+  if (look.hair === 'mop') { const cap = mesh(new THREE.SphereGeometry(.287, 32, 20, 0, TAU, 0, Math.PI * .5), dark, [0, .06, -.035], [-.62, 0, 0]); g.add(cap); for (let i = 0; i < 22; i++) { const a = i / 22 * TAU * 2.6, d = .06 + .19 * (i / 22), at = [Math.cos(a) * d, .29 - d * .42 + r() * .02, Math.sin(a) * d - .02]; tuft(new THREE.ConeGeometry(.066, .2, 9), at, [Math.sin(a) * 1.0 + (r() - .5) * .5 + .35, 0, -Math.cos(a) * 1.0 + (r() - .5) * .5], .2); } for (let i = 0; i < 5; i++) tuft(new THREE.ConeGeometry(.055, .17, 9), [(i - 2) * .075, .262 + (i % 2) * .02, .17 - Math.abs(i - 2) * .018], [1.95, 0, (i - 2) * -.22], .17); }
   else for (let i = 0; i < 17; i++) for (const y of [.03, -.05]) { const a = Math.PI * (.03 - i / 16 * 1.06), b = ball(.062, grey, [Math.cos(a) * .228, y, Math.sin(a) * .22 - .015]); g.add(b); }
   const eyes = [-1, 1].map(x => {
     const e = group(), white = mesh(new THREE.SphereGeometry(.088, 26, 20), tone(0xffffff, .25, 0, { emissive: 0xffffff, emissiveIntensity: .12 })), pupil = mesh(new THREE.SphereGeometry(.047, 18, 14), tone(0x0b0808, .15), [0, 0, 0]), shine = ball(.013, glow(0xffffff, 1.5), [.016, .018, .024]), look3 = group(pupil, shine); look3.position.z = .066; white.scale.z = .8; pupil.scale.z = .6; white.castShadow = pupil.castShadow = false;
@@ -60,6 +64,7 @@ function head(look) {
   if (look.glasses) { const wire = tone(0x1b1b20, .4, .5); for (const x of [-1, 1]) { const lens = mesh(new THREE.CircleGeometry(.1, 32), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0 }), [x * .115, .03, .298]); lens.castShadow = false; specs.push(lens); g.add(ring(.104, .011, wire, [x * .115, .03, .295]), lens, rod(.007, .24, wire, [x * .235, .04, .18], [Math.PI / 2, 0, 0], 8)); } g.add(rod(.008, .05, wire, [0, .04, .3], [0, 0, Math.PI / 2], 8)); }
   const now = { f: FACES.calm };
   return { g, now,
+    sway(x, z, y = 0) { for (const m of tufts) m.quaternion.copy(m.userData.turn).premultiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(x, 0, z))); for (const m of tufts) m.scale.y = 1 + y * .5; },
     face(f) { const [size, pupil, lid, by, tilt, mw, open, smile] = now.f = f; for (const q of eyes) { q.e.scale.setScalar(size); q.look3.scale.setScalar(pupil); q.lid.rotation.x = mix(-1.15, .3, lid); q.lid.visible = lid > .03; q.under.rotation.x = mix(.9, .28, lid); q.under.visible = lid > .03; q.look3.visible = lid < .85; q.brow.position.y = .165 + by + (size - 1) * .075; q.brow.position.z = .262 + (size - 1) * .02; q.brow.rotation.z = q.x * tilt; }
       const isOpen = open > .08; inside.visible = teeth.visible = tongue.visible = isOpen; line.visible = !isOpen; inside.scale.set(mw * 1.1, .25 + open * 1.05, .72); inside.position.y = -.17 - open * .035; teeth.scale.x = mw * 1.15; teeth.position.y = -.17 + open * .025; tongue.position.y = -.18 - open * .075; tongue.scale.x = mw;
       if (!isOpen) { const key = `${mw.toFixed(2)},${smile.toFixed(2)}`; if (key !== bend) { bend = key; const w = .072 * mw; line.geometry.dispose(); line.geometry = new THREE.TubeGeometry(new THREE.QuadraticBezierCurve3(V(-w, -.175 + smile * .022, .222), V(0, -.175 - smile * .034, .258), V(w, -.175 + smile * .022, .222)), 14, .0105, 8); } } },
@@ -71,7 +76,7 @@ export const blend = (a, b, k) => { const o = {}; for (const key of Object.keys(
 export const mixFace = (a, b, k) => lerp3(FACES[a], FACES[b], k);
 
 export function person(kind) {
-  const look = LOOKS[kind], wide = look.wide ?? 1, root = group(), body = group(), hips = group(), chest = group(), shirt = tone(look.shirt, .85), skin = tone(look.skin ?? look.shirt, .65), H = head(look), neck = group(H.g), empty = kind === 'laundry';
+  const look = LOOKS[kind], wide = look.wide ?? 1, root = group(), body = group(), hips = group(), chest = group(), shirt = clothOf(look.shirt), skin = look.skin ? skinOf(look.skin) : shirt, H = head(look), neck = group(H.g), empty = kind === 'laundry';
   root.add(body); body.add(hips, chest); chest.add(neck); neck.position.y = .5; H.g.position.y = .27; if (!empty) chest.add(rod(.072, .14, skin, [0, .5, 0]));
   const torso = lathe([[.001, -.1], [.15, -.1], [.178, -.05], [.172, .12], [.186, .3], [.17, .41], [.1, .48], [.001, .5]].map(([x, y]) => [x * wide * (look.belly && y > -.05 && y < .25 ? 1.12 : 1), y]), shirt); torso.scale.z = look.belly ? 1.02 : .8; chest.add(torso);
   if (look.belly) for (const x of [-1, 1]) chest.add(ball(.1, skin, [x * .2, .4, 0]));
@@ -79,20 +84,22 @@ export function person(kind) {
   else if (kind === 'hero') chest.add(ring(.088, .014, tone(0xf2d14a, .7), [0, .475, 0], [Math.PI / 2 - .1, 0, 0]));
   const legs = {}, arms = {}, slip = {};
   for (const [side, x] of [['l', 1], ['r', -1]]) {
-    const armR = empty ? .072 : .05, cloth = look.sleeve === null ? skin : tone(look.sleeve, .85), up = group(sleeve(armR * 1.02, armR * .92, .27, look.bare ? skin : cloth)), low = group(empty ? hollow(armR * .97, armR * .86, .3, look.sleeve) : sleeve(armR * .95, look.bare ? armR * .8 : armR * 1.02, .26, look.bare ? skin : cloth)); if (look.bare && look.sleeve !== null) up.add(sleeve(.078, .083, .15, cloth, .015));
+    const armR = empty ? .072 : .05, cloth = look.sleeve === null ? skin : clothOf(look.sleeve), up = group(sleeve(armR * 1.02, armR * .92, .27, look.bare ? skin : cloth)), low = group(empty ? hollow(armR * .97, armR * .86, .3, look.sleeve) : sleeve(armR * .95, look.bare ? armR * .8 : armR * 1.02, .26, look.bare ? skin : cloth)); if (look.bare && look.sleeve !== null) up.add(sleeve(.078, .083, .15, cloth, .015));
     let end; if (empty) end = group(); else end = hand(look.skin); if (x < 0 && !empty) end.scale.x = -1;
     arms[side] = new Limb(body, .27, .27, { up, low, end });
-    const denim = tone(0x2f4e7e, .85), lm = look.leg === 'jeans' ? denim : skin, lu = group(sleeve(look.leg === 'jeans' ? .1 : .078, look.leg === 'jeans' ? .085 : .06, .37, lm)), ll = group(empty ? hollow(.088, .1, .37, 0x2f4e7e) : sleeve(.06, .044, .35, lm)), foot = group(); foot.end = true;
+    const denim = clothOf(0x2f4e7e), lm = look.leg === 'jeans' ? denim : skin, lu = group(sleeve(look.leg === 'jeans' ? .1 : .078, look.leg === 'jeans' ? .085 : .06, .37, lm)), ll = group(empty ? hollow(.088, .1, .37, 0x2f4e7e) : sleeve(.06, .044, .35, lm)), foot = group(); foot.end = true;
     if (look.leg === 'lungi') { const m = new THREE.MeshStandardMaterial({ map: checks('#2456b8', '#16357e', '#f4f1e6'), roughness: .85, side: THREE.DoubleSide }); m.map.repeat.set(3, 1.4); lu.add(lathe([[.001, .05], [.09, .045], [.118, 0], [.128, -.12], [.142, -.25], [.13, -.252]], m)); }
+    if (look.leg === 'veshti') for (const m of [...lu.children, ...ll.children]) m.visible = false;          // knees must not poke through the cloth
     if (!empty) { const f = mesh(new THREE.SphereGeometry(.062, 18, 12), skin, [0, .055, .05]); f.scale.set(.88, .6, 1.75); foot.add(f); slip[side] = chappal(look.slippers); foot.add(slip[side]); }
     legs[side] = new Limb(body, .38, .36, { up: lu, low: ll, end: foot });
   }
-  const flap = group();
+  const flap = group(), drape = group(); hips.add(drape);
   if (look.leg === 'lungi') { const m = new THREE.MeshStandardMaterial({ map: checks('#2456b8', '#16357e', '#f4f1e6'), roughness: .85, side: THREE.DoubleSide }); m.map.repeat.set(4, 1); hips.add(lathe([[.17, .09], [.182, .05], [.19, -.02], [.17, -.09], [.09, -.14], [.001, -.15]], m), mesh(new THREE.TorusGeometry(.178, .026, 10, 36), m, [0, .085, 0], [Math.PI / 2, 0, 0])); const p = slab(.17, .27, .016, m, [0, -.13, 0], undefined, .02); flap.add(p); flap.position.set(.03, .06, .185); hips.add(flap); hips.scale.z = .9; }
-  let cloth = null; if (look.leg === 'veshti') { cloth = lathe([[.001, .1], [.215, .1], [.25, 0], [.262, -.2], [.27, -.45], [.285, -.72], [.27, -.73]], tone(0xdcd6c4, .9, 0, { side: THREE.DoubleSide })); hips.add(cloth, mesh(new THREE.TorusGeometry(.222, .022, 10, 36), tone(0xdcd6c4, .9), [0, .09, 0], [Math.PI / 2, 0, 0]), ring(.284, .014, tone(0xc89a2a, .5, .3), [0, -.7, 0], [Math.PI / 2, 0, 0]), slab(.03, .74, .012, tone(0xc89a2a, .5, .3), [.09, -.33, .27], [-.03, 0, 0], .005)); }
-  if (look.leg === 'jeans') hips.add(lathe([[.001, .1], [.17, .09], [.18, 0], [.15, -.1], [.001, -.14]], tone(0x2f4e7e, .85)));
+  let cloth = null; if (look.leg === 'veshti') { cloth = lathe([[.001, .1], [.215, .1], [.25, 0], [.262, -.2], [.27, -.45], [.285, -.72], [.27, -.73]], clothOf(0xdcd6c4, { side: THREE.DoubleSide })); drape.add(cloth, mesh(new THREE.TorusGeometry(.222, .022, 10, 36), tone(0xdcd6c4, .9), [0, .09, 0], [Math.PI / 2, 0, 0]), ring(.284, .014, tone(0xc89a2a, .5, .3), [0, -.7, 0], [Math.PI / 2, 0, 0]), slab(.03, .74, .012, tone(0xc89a2a, .5, .3), [.09, -.33, .27], [-.03, 0, 0], .005)); }
+  if (look.leg === 'jeans') hips.add(lathe([[.001, .1], [.17, .09], [.18, 0], [.15, -.1], [.001, -.14]], clothOf(0x2f4e7e)));
+  const depth = torso.scale.z, seed = cast.length * .37 + .15;
   const self = {
-    root, body, head: H, legs, arms, slip, flap,
+    root, body, chest, neck, hips, cloth: drape, belly: look.belly ? torso : null, clock: 0, head: H, legs, arms, slip, flap,
     at(x, y, z, turn = 0) { root.position.set(x, y, z); root.rotation.set(0, turn, 0); return self; },
     squash(sy) { body.scale.set(1 / Math.sqrt(sy), sy, 1 / Math.sqrt(sy)); return self; },
     show(part = 'all') { for (const o of body.children) o.visible = part === 'all'; chest.visible = true; for (const o of chest.children) o.visible = part === 'all' || o === neck; return self; },
@@ -103,11 +110,11 @@ export function person(kind) {
       for (const [s, x] of [['l', 1], ['r', -1]]) { const sh = V(x * .19 * wide, .39, 0).applyEuler(chest.rotation).add(chest.position), hp = V(x * .095, -.05, 0).applyEuler(hips.rotation).add(hips.position); arms[s].set(sh, place(more[`${s}h`] ?? q[`${s}h`]), V(...q[`${s}e`]), more[`${s}hR`]); const foot = V(...q[`${s}f`]); legs[s].set(hp, foot.clone().add(V(0, .06, 0)), V(...q[`${s}k`]), more[`${s}fR`] ?? [0, 0, 0]); legs[s].end.position.copy(foot); }
       return self;
     },
-    face(f, look2 = [0, 0]) { H.face(typeof f === 'string' ? FACES[f] : f); H.eyes(...look2); return self; },
+    face(f, look2 = [0, 0]) { const t = self.clock, q = [...(typeof f === 'string' ? FACES[f] : f)], [dx, dy] = dart(t, seed); if (q[2] < .9 && q[0] < 1.4) q[2] = Math.max(q[2], blink(t, seed)); if (q[0] > 1.4) q[1] *= 1 + .09 * Math.sin(t * 61); if (q[6] > .15) q[6] *= 1 + .12 * Math.sin(t * 27); H.face(q); H.eyes(look2[0] + dx, look2[1] + dy); const wind = q[0] > 1.4 ? .022 * Math.sin(t * 15) : .012 * Math.sin(t * 3.1 + seed); torso.scale.x = 1 + wind; torso.scale.z = depth * (1 + wind * 1.4); return self; },
     limp(k) { H.g.scale.set(1 - .1 * k, 1 - .42 * k, 1 - .3 * k); H.g.position.y = .27 - .13 * k; chest.scale.set(1 + .08 * k, 1 - .16 * k, 1 - .3 * k); return self; },       // washing, with nobody in it
     point(side, k = 1) { const h = arms[side].end; h.fingers?.forEach((q, i) => { q.rotation.x = i === 1 ? 0 : -1.9 * k; }); return self; },
   };
-  self.pose(STAND); self.face('calm'); H.glow(0); return self;
+  self.pose(STAND); self.face('calm'); H.glow(0); self.life = new Life(self); cast.push(self); return self;
 }
 
 // ---- Poses and cycles

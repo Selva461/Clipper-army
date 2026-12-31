@@ -1,13 +1,27 @@
 // Entry point: draws any frame of an episode from its number alone and hands it to the renderer in ../reel.py.
 import { Stage } from './stage.js';
 import { Overlay } from './overlay.js';
+import { cast } from './people.js';
+import { stop } from './moves.js';
 
 const { timeline: T, w: W, h: H, fps: FPS } = await (await fetch('/job.json')).json();
 await Promise.all([document.fonts.load('800 40px Anek', 'அ'), document.fonts.load('800 40px Anek', 'A')]);
 const stage = new Stage(W, H), ui = new Overlay(W, H, T.captions); document.body.appendChild(ui.c);
-const { default: episode } = await import(`./${T.episode_id}.js`), draw = episode(stage, ui); stage.settle();
+const { default: episode, CUTS = [], HITS = [] } = await import(`./${T.episode_id}.js`), draw = episode(stage, ui); stage.settle();
 
-window.draw = t => { stage.reset(); ui.reset(); draw(t); stage.render(); ui.paint(stage.renderer.domElement, t); return ui.c; };
+
+const SHUTTER = .5 / FPS, PAST = 20, shotAt = raw => { const t = stop(raw, HITS); return CUTS.filter(c => t >= c).length; };
+const scene = raw => { stage.reset(); ui.reset(); cast.forEach(p => { p.clock = raw; }); draw(raw); };
+const act = raw => { scene(raw); cast.forEach(p => p.life.watch(raw, stop(raw, HITS))); };
+// One picture: play the shot's last third of a second for the springs, then expose as many moments of the open shutter as the movement needs.
+window.draw = raw => {
+  const shot = shotAt(raw), same = u => u >= 0 && u < T.duration_sec && shotAt(u) === shot; cast.forEach(p => p.life.forget());
+  for (let i = PAST; i > 0; i--) if (same(raw - i / 60)) act(raw - i / 60);
+  const open = u => same(u) && stop(u, HITS) - stop(raw, HITS) < u - raw + 1e-3;       // the jump out of a frozen hit is a cut, not a movement
+  act(raw); const page = ui.keep(), before = stage.marks(cast); let n = 1; if (open(raw + SHUTTER)) { scene(raw + SHUTTER); n = Math.min(16, Math.max(1, Math.ceil(stage.travel(before, stage.marks(cast)) / 6))); }
+  stage.film.open(); for (let i = 0; i < n; i++) { if (i) act(raw + SHUTTER * i / n); else scene(raw); cast.forEach(p => p.life.apply()); stage.expose(raw + SHUTTER * i / n, shot, i, n); } stage.film.close();
+  ui.restore(page); ui.paint(stage.renderer.domElement, raw); return ui.c;
+};
 
 if (location.search.includes('farm')) {
   const post = (u, b) => fetch(u, { method: 'POST', body: b }); let sent = Promise.resolve();

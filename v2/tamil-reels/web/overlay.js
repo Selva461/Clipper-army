@@ -9,6 +9,8 @@ const WIDTH = 680;                                                              
 export class Overlay {
   constructor(w, h, captions) { this.w = w; this.h = h; this.captions = captions; this.c = Object.assign(document.createElement('canvas'), { width: w, height: h }); this.g = this.c.getContext('2d'); this.small = Object.assign(document.createElement('canvas'), { width: w / 6, height: h / 6 }); this.reset(); }
   reset() { this.after = []; this.glow = .5; this.dark = .35; }
+  keep() { return [this.after, this.glow, this.dark]; }
+  restore([after, glow, dark]) { this.after = after; this.glow = glow; this.dark = dark; }
   flash(color, k) { if (k > .01) this.after.push(g => { g.globalAlpha = clamp(k); g.fillStyle = color; g.fillRect(0, 0, this.w, this.h); g.globalAlpha = 1; }); }
   // White streaks that rush out from a vanishing point.
   speed(t, k = 1, [cx, cy] = [540, 860], color = '255,255,255') {

@@ -7,7 +7,7 @@ They come from the handoff pack in the Gemini chat "Tamil 3D Reel Prompts" (31 D
     python reel.py pilot01_hall_sprint --stills 1,4.5       pictures at those seconds
     python reel.py pilot01_hall_sprint --workers 4          the finished video in build/<episode>/
 
-Without a graphics card set `INVENT_SOFTWARE=1` (about 3 minutes a Reel with four workers).
+Without a graphics card set `INVENT_SOFTWARE=1` (10 to 15 minutes a Reel with four workers, because fast moments are drawn up to 16 times for motion blur).
 
 | File | What it holds |
 |---|---|
@@ -16,10 +16,16 @@ Without a graphics card set `INVENT_SOFTWARE=1` (about 3 minutes a Reel with fou
 | `web/set.js` | hall, doorway, bedroom, props, bedsheet, dome, the endless hall |
 | `web/people.js` | hero, Appa, the laundry; faces and poses |
 | `web/stage.js`, `web/fx.js`, `web/overlay.js` | light moods and camera; boom, sparks, sweat, wind; glow, speed lines, captions |
+| `web/life.js` | what bodies do by themselves: springs for hair, hands, strings and cloth, stretch at speed, blinks |
+| `web/film.js` | motion blur, shade in corners, film tones |
+| `web/cloth.js` | skin, cloth and plaster |
 | `sfx.py` | makes every sound; a file `assets/sfx/<tag>.wav` or `.ogg` replaces the made one |
 
 The engine underneath (browser farm, encoder, shapes, font, drum and string) is `../invent`. Its `draw` and `encode` take a
 list of web folders since this module exists; nothing else there changed.
+
+Springs need a past, so for each picture `web/main.js` plays the last third of a second again without drawing it. A frame still depends on
+its number alone. An episode must therefore list its shot changes in `CUTS`, or movement would smear across a cut.
 
 New episode: one cue file and one scene file of the same name. Poses are lists of points in metres, see the top of `people.js`.
 

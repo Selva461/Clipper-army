@@ -17,7 +17,7 @@ export function buildFx() {
     reset() { boom.visible = false; sparks.set(none, -1, 0); dust.set(none, -1, 0); drops.set(none, 0, 0, 0); wind.forEach(m => { m.visible = false; }); radar.forEach(m => { m.visible = false; }); },
     boom(at, turn, age) { boom.visible = age >= 0 && age < .7; if (!boom.visible) return; boom.position.set(...at); boom.rotation.y = turn; const k = outExpo(age * 1.8), fade = 1 - age / .7; cone.scale.setScalar(.3 + k * 1.5); cone.position.z = -.4; cone.material.opacity = .4 * fade; rings.forEach((m, i) => { m.scale.setScalar(.3 + k * (1.1 + i * .55)); m.position.z = -.3 * i; m.material.opacity = .95 * fade; }); },
     sparks: (at, age, size = 1) => sparks.set(at, age, size), dust: (at, age, size = 1) => dust.set(at, age, size), sweat: (at, t, k = 1, turn = 0) => drops.set(at, t, k, turn),
-    vortex([x, y, z], t, k, h = 2.4) { wind.forEach((m, i) => { const a = (t * .9 + i / 5) % 1; m.visible = k > .02; m.position.set(x, y - a * h, z); m.scale.setScalar(.5 + a * .9); m.rotation.z = t * 9 + i * 2; m.material.opacity = k * .5 * Math.sin(a * Math.PI); }); },
+    vortex([x, y, z], t, k, h = 2.4) { wind.forEach((m, i) => { const a = (t * .9 + i / 5) % 1; m.visible = k > .02; m.position.set(x, y - a * h, z); m.scale.setScalar(.5 + a * .9); m.rotation.z = t * 9 + i * 2; m.material.opacity = k * .2 * Math.sin(a * Math.PI); }); },
     radar([x, y, z], turn, age, k) { radar.forEach((m, i) => { const a = (age * .9 + i / 4) % 1; m.visible = k > .02; m.position.set(x + Math.sin(turn) * a * 1.8, y + a * .25, z + Math.cos(turn) * a * 1.8); m.rotation.y = turn; m.scale.setScalar(.12 + a * .85); m.material.opacity = k * (1 - a); }); },
   };
 }

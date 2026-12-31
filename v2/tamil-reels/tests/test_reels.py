@@ -36,6 +36,16 @@ def test_scenes_depend_on_time_alone():
         assert not re.search(r"Date\.now|performance\.now|Math\.random|requestAnimationFrame", f.read_text(encoding="utf-8")), f.name
 
 
+@pytest.mark.parametrize("name", EPISODES)
+def test_every_shot_change_is_listed(name):
+    """Motion blur and springs stop at CUTS; a scene that switches at an unlisted time would smear over the change."""
+    js = (ROOT / "web" / f"{name}.js").read_text(encoding="utf-8")
+    cuts = [float(c) for c in re.search(r"CUTS = \[(.*?)\]", js)[1].split(",")]
+    assert cuts == sorted(set(cuts)) and 0 < cuts[0] and cuts[-1] < 24
+    scenes = {float(c) for c in re.findall(r"(?:^|\} |    )(?:else )?if \(t < ([\d.]+)\) \{ {2,}", js, re.M)}
+    assert len(scenes) > 5 and scenes - {20.6} <= set(cuts), "20.6 in pilot 1 is one camera move, not a cut"
+
+
 @pytest.mark.parametrize("name", sorted(sfx.SYNTHS))
 def test_every_made_sound_is_audible_and_ends_quietly(name):
     x = sfx.SYNTHS[name](np.random.default_rng(1))
