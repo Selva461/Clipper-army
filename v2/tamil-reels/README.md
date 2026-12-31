@@ -15,6 +15,7 @@ Without a graphics card set `INVENT_SOFTWARE=1` (10 to 15 minutes a Reel with fo
 | `web/<episode>.js` | the scenes: one function that draws any moment from its time alone |
 | `web/set.js` | hall, doorway, bedroom, props, bedsheet, dome, the endless hall |
 | `web/outside.js`, `web/night.js` | front of the house with a kolam, ECR, bike, beach, night sky; fireworks |
+| `web/rooms.js` | the office behind a video call, the gym, the kitchen at night, and what belongs in them |
 | `web/people.js` | hero, Appa, Amma, the friend, the laundry; faces and poses |
 | `web/stage.js`, `web/fx.js`, `web/overlay.js` | light moods and camera; boom, sparks, sweat, wind; glow, speed lines, captions |
 | `web/life.js` | what bodies do by themselves: springs for hair, hands, strings and cloth, stretch at speed, blinks |
