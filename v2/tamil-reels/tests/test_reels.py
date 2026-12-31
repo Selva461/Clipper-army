@@ -20,7 +20,7 @@ STYLES = {"normal", "wtf_yellow", "boss_red"}
 def test_cues_fit_the_video_and_name_real_things(name):
     ep = reel.episode(name)
     assert ep["episode_id"] == name and (ROOT / "web" / f"{name}.js").is_file()
-    assert ep["fps"] == 30 and ep["duration_sec"] == 24 and len(ep["preview_timestamps"]) == 6
+    assert ep["fps"] == 30 and (ep["duration_sec"] == 24 if name.startswith("pilot") else 15 <= ep["duration_sec"] <= 24) and len(ep["preview_timestamps"]) == 6
     for c in ep["captions"]:
         assert 0 <= c["start"] < c["end"] <= ep["duration_sec"] and c["anchor"] in ANCHORS and c["style"] in STYLES
     for a, b in zip(ep["captions"], ep["captions"][1:]):

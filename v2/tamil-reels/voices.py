@@ -27,10 +27,14 @@ CAST = {                                         # stock voice, and who is speak
     "hero": ("Fenrir", "A skinny 19-year-old Chennai boy in a comedy sketch, everyday spoken Tamil, big cartoon reactions"),
     "appa": ("Algenib", "A stern 55-year-old Tamil father in a comedy sketch, everyday spoken Tamil, dry as dust and never in a hurry"),
     "monster": ("Charon", "A huge ghost in a Tamil comedy sketch, everyday spoken Tamil, deep and hollow, but with very ordinary household worries"),
+    "friend": ("Puck", "A loud 19-year-old Chennai boy, the hero's best friend, in a comedy sketch, everyday spoken Tamil, always too excited"),
+    "amma": ("Kore", "A sharp 45-year-old Tamil mother in a comedy sketch, everyday spoken Tamil, sees everything, calm until she is not"),
 }
 PAUSE = "<long pause>"
 COMIC = {                                        # what makes a stock voice a cartoon: pitch in semitones, then a room or a cave
     "hero": (2.0, "highpass=f=130,acompressor=threshold=-20dB:ratio=4:attack=4:release=90"),
+    "friend": (3.0, "highpass=f=140,acompressor=threshold=-20dB:ratio=4:attack=4:release=90"),
+    "amma": (0.5, "highpass=f=120,acompressor=threshold=-20dB:ratio=3:attack=5:release=120"),
     "appa": (-1.0, "highpass=f=80,acompressor=threshold=-20dB:ratio=3:attack=5:release=120"),
     "monster": (-3.5, "bass=g=5:f=140,aecho=0.8:0.6:55|110:0.32|0.18,acompressor=threshold=-20dB:ratio=3"),
 }

@@ -1,0 +1,217 @@
+{
+ "episode_id": "newyear_resolution",
+ "title": "New Year, New Bala",
+ "fps": 30,
+ "duration_sec": 17.0,
+ "preview_timestamps": [
+  1,
+  4,
+  7,
+  9,
+  11.5,
+  15.5
+ ],
+ "captions": [
+  {
+   "start": 0,
+   "end": 2.6,
+   "text": "NEW YEAR, NEW ME",
+   "anchor": "top_hook",
+   "style": "wtf_yellow"
+  },
+  {
+   "start": 2.8,
+   "end": 4.9,
+   "text": "NO PHONE. FOR ONE FULL YEAR.",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 8.1,
+   "end": 9.9,
+   "text": "RESOLUTION LASTED 4 SECONDS",
+   "anchor": "lower_mid",
+   "style": "boss_red"
+  },
+  {
+   "start": 10.1,
+   "end": 12.2,
+   "text": "THE LAUNDRY HAS A QUESTION",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 14.3,
+   "end": 17,
+   "text": "SAME PROMISE. EVERY YEAR.",
+   "anchor": "lower_mid",
+   "style": "wtf_yellow"
+  }
+ ],
+ "sfx": [
+  {
+   "time": 5.1,
+   "tag": "phone_ping",
+   "volume": 1,
+   "fallback_synth": "phone_ping"
+  },
+  {
+   "time": 10.0,
+   "tag": "laundry_stands",
+   "volume": 0.8,
+   "fallback_synth": "horror_sting"
+  }
+ ],
+ "extra_sfx": [
+  {
+   "time": 0.1,
+   "tag": "hero_pose",
+   "volume": 0.6,
+   "fallback_synth": "whoosh"
+  },
+  {
+   "time": 4.7,
+   "tag": "phone_down",
+   "volume": 0.4,
+   "fallback_synth": "heavy_thud"
+  },
+  {
+   "time": 5.9,
+   "tag": "phone_ping",
+   "volume": 0.8,
+   "fallback_synth": "phone_ping"
+  },
+  {
+   "time": 7.9,
+   "tag": "grab",
+   "volume": 0.8,
+   "fallback_synth": "whoosh"
+  },
+  {
+   "time": 14.4,
+   "tag": "phone_taken",
+   "volume": 0.8,
+   "fallback_synth": "whoosh"
+  }
+ ],
+ "beds": [
+  {
+   "start": 0,
+   "end": 5,
+   "kind": "glow",
+   "volume": 0.5
+  },
+  {
+   "start": 5.6,
+   "end": 9.9,
+   "kind": "sneak",
+   "volume": 0.7
+  },
+  {
+   "start": 10.6,
+   "end": 17,
+   "kind": "drone",
+   "volume": 0.5
+  }
+ ],
+ "voices": [
+  {
+   "start": 0.1,
+   "end": 2.5,
+   "who": "hero",
+   "text": "புது வருஷம்... புது பாலா!",
+   "style": "over-dramatic film hero introducing himself",
+   "take": [
+    [
+     0,
+     0.98
+    ],
+    [
+     1.51,
+     2.35
+    ]
+   ]
+  },
+  {
+   "start": 2.7,
+   "end": 4.8,
+   "who": "hero",
+   "text": "இனிமே ஃபோனே தொட மாட்டேன்!",
+   "style": "swearing a solemn oath, very proud",
+   "take": [
+    [
+     4.09,
+     5.85
+    ]
+   ]
+  },
+  {
+   "start": 6.4,
+   "end": 7.9,
+   "who": "hero",
+   "text": "ஒரே ஒரு மெசேஜ்...",
+   "style": "guilty whisper, tempted, weak",
+   "take": [
+    [
+     7.15,
+     8.57
+    ]
+   ]
+  },
+  {
+   "start": 10.15,
+   "end": 12.3,
+   "who": "monster",
+   "text": "அப்போ... என்னை துவைக்கிறது?",
+   "style": "deep, hurt, patient, like a relative who was forgotten",
+   "take": [
+    [
+     0,
+     0.86
+    ],
+    [
+     1.18,
+     2.85
+    ]
+   ]
+  },
+  {
+   "start": 12.4,
+   "end": 14.2,
+   "who": "hero",
+   "text": "அது... அடுத்த வருஷம்!",
+   "style": "caught, stammering, forced cheerful",
+   "take": [
+    [
+     9.77,
+     9.98
+    ],
+    [
+     10.3,
+     10.41
+    ],
+    [
+     10.67,
+     10.87
+    ],
+    [
+     11.04,
+     11.67
+    ]
+   ]
+  },
+  {
+   "start": 14.4,
+   "end": 16.8,
+   "who": "monster",
+   "text": "போன வருஷமும் இதேதான்டா சொன்ன!",
+   "style": "fed up, offended, scolding",
+   "take": [
+    [
+     5.35,
+     8.23
+    ]
+   ]
+  }
+ ]
+}

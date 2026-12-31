@@ -12,6 +12,9 @@ const MOODS = {
   HORROR_DARK: { sky: 0x3557a8, ground: 0x0b1024, amb: .72, key: [0xaec4ff, 34, [-4, 4.4, 2.2]], side: [0x8fb0ff, 1.7, [3, 2.5, -4]], back: 0x050814, env: .1, exposure: 1.1, rim: [0x6f9dff, 0.95] },
   BOSS_RED: { sky: 0xff3a2a, ground: 0x2a0204, amb: .4, key: [0xff2a1a, 40, [0, 1.2, 5.5]], side: [0xff6a3a, 1.8, [2, 3, -3]], back: 0x1a0203, env: .12, exposure: 1.05, rim: [0xff5030, 0.9] },
   FLASHLIGHT_BEAM: { sky: 0x22335f, ground: 0x05070f, amb: .3, key: [0xffffff, 0, [0, 1, 0]], side: [0x4f7dff, .3, [3, 2.5, -4]], back: 0x03050b, env: .06, exposure: 1.1, rim: [0x5f8cff, 0.5] },
+  NIGHT_ROAD: { sky: 0x6f8ce6, ground: 0x4a3828, amb: .8, key: [0xffdca0, 34, [1.6, 5.2, 3.6]], side: [0x7fa0ff, 1.7, [-4, 3, -3]], back: 0x0a1230, env: .14, exposure: 1.1, rim: [0x8fb0ff, 0.9] },
+  BEACH_PARTY: { sky: 0x8a7cff, ground: 0x7a4a3a, amb: .85, key: [0xffd0a0, 34, [-1.8, 5, 5]], side: [0xff5fa8, 1.8, [4, 3, -3]], back: 0x0a1230, env: .16, exposure: 1.1, rim: [0xff9fd0, 0.9] },
+  DAWN: { sky: 0xffd9e6, ground: 0xb08a72, amb: .72, key: [0xffc48a, 26, [4.2, 3.6, 5]], side: [0x9fb4ff, 1.0, [-4, 3, 2]], back: 0xf4b8a4, env: .2, exposure: .98, rim: [0xffc9a0, 0.7] },
   BLACKOUT: { sky: 0x1a2850, ground: 0x000000, amb: .3, key: [0x5a7cff, 9, [-4, 4, 2]], side: [0x3a5cff, .12, [3, 2, -4]], back: 0x010205, env: .02, exposure: 1.0, rim: [0x4068ff, 0.35] },
 };
 

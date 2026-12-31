@@ -17,7 +17,8 @@ export function floor(w, d, at) { const map = tiles.clone(); map.repeat.set(w / 
 // A wall painted the way halls at home are: gloss green to the waist, a brown line, cream above, a red skirting.
 export function wall(w, at, turn, h = 3) { const g = group(); g.position.set(...at); g.rotation.y = turn; g.add(flat(w, h, plaster(CREAM, .9, w, h), [0, h / 2, 0], [0, 0, 0]), flat(w, 1.1, plaster(MINT, .42, w, 1.1), [0, .55, .004], [0, 0, 0]), flat(w, .045, tone(0x7a3b22, .6), [0, 1.12, .006], [0, 0, 0]), flat(w, .13, tone(0x8f2f22, .5), [0, .065, .008], [0, 0, 0])); return g; }
 
-export function buildHome() {
+export const NEW_YEAR = ['ஜனவரி', '1', 'வெள்ளி'];
+export function buildHome([month, day, weekday] = ['டிசம்பர்', '31', 'வியாழன்']) {
   const g = group(), hall = group(), bed = group(); g.add(hall, bed);
   hall.add(floor(5.2, 6, [0, 0, 3]), wall(6, [-2.6, 0, 3], Math.PI / 2), wall(6, [2.6, 0, 3], -Math.PI / 2), wall(5.2, [0, 0, 6], Math.PI), flat(5.2, 6, tone(0xf5efdf, .95), [0, 3, 3], [Math.PI / 2, 0, 0]));
   bed.add(floor(5.2, 4.6, [0, 0, -2.3]), wall(4.6, [-2.6, 0, -2.3], Math.PI / 2), wall(4.6, [2.6, 0, -2.3], -Math.PI / 2), wall(5.2, [0, 0, -4.6], 0), flat(5.2, 4.6, tone(0xf5efdf, .95), [0, 3, -2.3], [Math.PI / 2, 0, 0]));
@@ -34,7 +35,7 @@ export function buildHome() {
   const pads = [-.62, 0, .62].flatMap(z => [slab(.62, .13, .6, cushion, [.02, .415, z], undefined, .05), slab(.12, .46, .6, cushion, [-.25, .7, z], [0, 0, .1], .05)]); sofa.add(...pads); sofa.position.set(-2.16, 0, 3.3); hall.add(sofa);
   const chair = plasticChair(); hall.add(chair);
   const clock = wallClock(); clock.g.position.set(-1.6, 2.2, .06); hall.add(clock.g);
-  const page = canvas(256, 340, (c, w, h) => { c.fillStyle = '#fffaf0'; c.fillRect(0, 0, w, h); c.fillStyle = '#c62828'; c.fillRect(0, 0, w, 92); c.fillStyle = '#ffe9a8'; c.font = '800 46px Anek'; c.textAlign = 'center'; c.fillText('டிசம்பர்', w / 2, 62); c.fillStyle = '#c62828'; c.font = '800 170px Anek'; c.fillText('31', w / 2, 244); c.font = '700 40px Anek'; c.fillStyle = '#1a4a2a'; c.fillText('வியாழன்', w / 2, 312); });
+  const page = canvas(256, 340, (c, w, h) => { c.fillStyle = '#fffaf0'; c.fillRect(0, 0, w, h); c.fillStyle = '#c62828'; c.fillRect(0, 0, w, 92); c.fillStyle = '#ffe9a8'; c.font = '800 46px Anek'; c.textAlign = 'center'; c.fillText(month, w / 2, 62); c.fillStyle = '#c62828'; c.font = '800 170px Anek'; c.fillText(day, w / 2, 244); c.font = '700 40px Anek'; c.fillStyle = '#1a4a2a'; c.fillText(weekday, w / 2, 312); });
   hall.add(flat(.36, .48, new THREE.MeshStandardMaterial({ map: page, roughness: .8 }), [1.35, 1.95, .06], [0, 0, 0]), slab(.38, .05, .03, tone(0xc89a2a, .4, .5), [1.35, 2.2, .07], undefined, .01));
   const breaker = group(slab(.3, .42, .1, tone(0x8d959c, .5, .4), [0, 0, .05], undefined, .02), slab(.2, .06, .02, tone(0xffd23a, .5), [0, .15, .105], undefined, .005)), lever = group(slab(.06, .2, .05, tone(0xd8221e, .4), [0, .09, 0], undefined, .02)); lever.position.set(0, -.04, .12); breaker.add(lever); breaker.position.set(.98, 1.42, .06); hall.add(breaker);
   const shadow = clawShadow(); hall.add(shadow.g);

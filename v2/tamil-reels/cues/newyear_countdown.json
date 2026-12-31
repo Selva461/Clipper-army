@@ -1,0 +1,357 @@
+{
+ "episode_id": "newyear_countdown",
+ "title": "New Year Countdown at Home",
+ "fps": 30,
+ "duration_sec": 20.0,
+ "preview_timestamps": [
+  1.0,
+  4.0,
+  5.6,
+  8.6,
+  12.0,
+  18.6
+ ],
+ "captions": [
+  {
+   "start": 0,
+   "end": 2.9,
+   "text": "NEW YEAR WITH A TAMIL APPA",
+   "anchor": "top_hook",
+   "style": "wtf_yellow"
+  },
+  {
+   "start": 3.1,
+   "end": 4.9,
+   "text": "APPA IS ALSO COUNTING. THE UNITS.",
+   "anchor": "lower_mid",
+   "style": "boss_red"
+  },
+  {
+   "start": 7.6,
+   "end": 10.2,
+   "text": "LAST YEAR'S BILL IS STILL PENDING!",
+   "anchor": "lower_mid",
+   "style": "wtf_yellow"
+  },
+  {
+   "start": 11.0,
+   "end": 13.4,
+   "text": "FIREWORKS = FREE LIGHT",
+   "anchor": "lower_mid",
+   "style": "wtf_yellow"
+  },
+  {
+   "start": 13.7,
+   "end": 16.6,
+   "text": "HAPPY NEW YEAR, APPA",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 18.0,
+   "end": 20.0,
+   "text": "FAN: NEXT YEAR.",
+   "anchor": "lower_mid",
+   "style": "boss_red"
+  }
+ ],
+ "sfx": [
+  {
+   "time": 0.1,
+   "tag": "count_5",
+   "volume": 0.5,
+   "fallback_synth": "radar_ping"
+  },
+  {
+   "time": 5.95,
+   "tag": "main_breaker_off",
+   "volume": 1,
+   "fallback_synth": "power_down"
+  },
+  {
+   "time": 10.3,
+   "tag": "firework_1",
+   "volume": 0.9,
+   "fallback_synth": "sonic_boom"
+  }
+ ],
+ "extra_sfx": [
+  {
+   "time": 1.1,
+   "tag": "count_4",
+   "volume": 0.5,
+   "fallback_synth": "radar_ping"
+  },
+  {
+   "time": 2.1,
+   "tag": "count_3",
+   "volume": 0.5,
+   "fallback_synth": "radar_ping"
+  },
+  {
+   "time": 3.1,
+   "tag": "count_2",
+   "volume": 0.5,
+   "fallback_synth": "radar_ping"
+  },
+  {
+   "time": 4.1,
+   "tag": "count_1",
+   "volume": 0.6,
+   "fallback_synth": "radar_ping"
+  },
+  {
+   "time": 5.9,
+   "tag": "lever",
+   "volume": 1,
+   "fallback_synth": "sharp_click"
+  },
+  {
+   "time": 7.5,
+   "tag": "torch_click",
+   "volume": 0.8,
+   "fallback_synth": "sharp_click"
+  },
+  {
+   "time": 11.6,
+   "tag": "firework_2",
+   "volume": 0.6,
+   "fallback_synth": "sonic_boom"
+  },
+  {
+   "time": 13.0,
+   "tag": "firework_3",
+   "volume": 0.6,
+   "fallback_synth": "sonic_boom"
+  },
+  {
+   "time": 14.4,
+   "tag": "firework_4",
+   "volume": 0.5,
+   "fallback_synth": "sonic_boom"
+  },
+  {
+   "time": 15.9,
+   "tag": "firework_5",
+   "volume": 0.5,
+   "fallback_synth": "sonic_boom"
+  },
+  {
+   "time": 17.3,
+   "tag": "firework_6",
+   "volume": 0.4,
+   "fallback_synth": "sonic_boom"
+  },
+  {
+   "time": 10.85,
+   "tag": "torch_off",
+   "volume": 0.9,
+   "fallback_synth": "sharp_click"
+  }
+ ],
+ "beds": [
+  {
+   "start": 0,
+   "end": 5.9,
+   "kind": "chase",
+   "volume": 0.6
+  },
+  {
+   "start": 13.2,
+   "end": 17.8,
+   "kind": "glow",
+   "volume": 0.5
+  }
+ ],
+ "voices": [
+  {
+   "start": 0.1,
+   "end": 1.0,
+   "who": "hero",
+   "text": "அஞ்சு!",
+   "style": "excited New Year countdown shout, very happy",
+   "take": [
+    [
+     0,
+     0.51
+    ]
+   ]
+  },
+  {
+   "start": 1.1,
+   "end": 2.0,
+   "who": "hero",
+   "text": "நாலு!",
+   "style": "excited New Year countdown shout, louder",
+   "take": [
+    [
+     1.6,
+     2.13
+    ]
+   ]
+  },
+  {
+   "start": 2.1,
+   "end": 3.0,
+   "who": "hero",
+   "text": "மூணு!",
+   "style": "excited New Year countdown shout, louder still",
+   "take": [
+    [
+     3.03,
+     3.55
+    ]
+   ]
+  },
+  {
+   "start": 3.1,
+   "end": 4.0,
+   "who": "hero",
+   "text": "ரெண்டு!",
+   "style": "excited New Year countdown shout, nearly bursting",
+   "take": [
+    [
+     4.47,
+     5.09
+    ]
+   ]
+  },
+  {
+   "start": 4.1,
+   "end": 5.0,
+   "who": "hero",
+   "text": "ஒண்ணு!",
+   "style": "the last number, screamed with joy",
+   "take": [
+    [
+     5.94,
+     6.55
+    ]
+   ]
+  },
+  {
+   "start": 5.05,
+   "end": 5.95,
+   "who": "hero",
+   "text": "ஹேப்பி நியூ...",
+   "style": "joyful scream that stops dead in the middle",
+   "take": [
+    [
+     7.55,
+     8.08
+    ]
+   ]
+  },
+  {
+   "start": 6.65,
+   "end": 7.45,
+   "who": "hero",
+   "text": "அப்பா...?",
+   "style": "tiny scared whisper in the dark",
+   "take": [
+    [
+     8.75,
+     9.01
+    ]
+   ]
+  },
+  {
+   "start": 7.7,
+   "end": 10.2,
+   "who": "appa",
+   "text": "போன வருஷ பில்லே... இன்னும் கட்டல!",
+   "style": "slow, dangerously calm, bitter about the electricity bill",
+   "take": [
+    [
+     0,
+     1.52
+    ],
+    [
+     2.15,
+     2.72
+    ],
+    [
+     2.87,
+     3.16
+    ]
+   ]
+  },
+  {
+   "start": 11.0,
+   "end": 13.3,
+   "who": "appa",
+   "text": "வெளிய பாரு... ஃப்ரீ லைட்டு!",
+   "style": "quietly delighted, like a man who found money on the road",
+   "take": [
+    [
+     4.0,
+     4.72
+    ],
+    [
+     5.92,
+     6.96
+    ]
+   ]
+  },
+  {
+   "start": 13.7,
+   "end": 15.2,
+   "who": "hero",
+   "text": "ஹேப்பி நியூ இயர் பா!",
+   "style": "warm, touched, smiling",
+   "take": [
+    [
+     10.15,
+     10.86
+    ]
+   ]
+  },
+  {
+   "start": 15.3,
+   "end": 16.8,
+   "who": "appa",
+   "text": "ம்ம்... சந்தோஷமா இரு.",
+   "style": "gruff, soft, a little shy about being kind",
+   "take": [
+    [
+     8.04,
+     8.24
+    ],
+    [
+     9.27,
+     10.25
+    ]
+   ]
+  },
+  {
+   "start": 16.95,
+   "end": 17.95,
+   "who": "hero",
+   "text": "அப்பா... ஃபேன்?",
+   "style": "sweet, careful, hopeful begging",
+   "take": [
+    [
+     12.2,
+     12.51
+    ],
+    [
+     13.01,
+     13.47
+    ]
+   ]
+  },
+  {
+   "start": 18.0,
+   "end": 19.1,
+   "who": "appa",
+   "text": "அடுத்த வருஷம்.",
+   "style": "instantly deadpan and final",
+   "take": [
+    [
+     11.56,
+     12.1
+    ]
+   ]
+  }
+ ]
+}

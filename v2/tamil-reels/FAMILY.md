@@ -145,7 +145,10 @@ outside, holding a torch over his book. Then: "Battery costs forty rupees."
 
 ## Which episodes next
 
-From the 25 ideas in the Gemini chat. Nothing is drawn before the first three Reels have their 72-hour numbers.
+New Year came first (Avles, 31 Dec 2026): `newyear_countdown`, `newyear_resolution`, `newyear_kolam`, `newyear_no_shouting`, `newyear_ecr_sparks` and `newyear_beach_dance`.
+They brought in Amma (green sari, jasmine in her bun) and Guna. More New Year moments, with sources: `docs/research/tamil-new-year-moments-2026-12-31.md`.
+
+After New Year, from the 25 ideas in the Gemini chat, once the first three Reels have their 72-hour numbers:
 
 | If this wins | Next episodes | Hint inside |
 |---|---|---|
