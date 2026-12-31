@@ -115,7 +115,7 @@ Avles asked for at least 10 of each. Read: **16 YouTube channels** and **13 Inst
 
 | Channel | Language | Joined | Subs | Total views | Middle listed Short | Best | Weakest |
 |---|---|---|---|---|---|---|---|
-| [FACT RADAR](https://www.youtube.com/@FACTRADAR-1888/shorts) | Hindi | 4 Sep 2026 | 1.12M | 392M, 123 videos | ~3.95M (latest 48) | bridge pillar in a rushing river 68M | high bridge 372K; one wide dam video 18K |
+| [FACT RADAR](https://www.youtube.com/@FACTRADAR-1888/shorts) | Hindi | 4 Sep 2026 | 1.12M | 392M, 123 videos | ~4.1M (latest 48) | bridge pillar in a rushing river 68M | high bridge 372K; one wide dam video 18K |
 | [Engineer Explain in Hindi](https://www.youtube.com/@EngineerExplaininhindi/about) | Hindi | 2 May 2023 | 512K | 1.02B, 608 videos | ~122K | trains on rubber tyres 6M | about 10K |
 | [3D Eye](https://www.youtube.com/@3D_Eyee/shorts) | Hindi | 16 Nov 2025 | 323K | 251.7M, 104 videos | ~118K (36 on a page copy of 26 Nov) | bridge pillars under water 41M | fire extinguisher 15K |
 | [PivotAndPinion](https://www.youtube.com/@PivotAndPinion/about) | Tamil | 19 Nov 2026 | 205K | 28.9M, 20 videos | ~1.2M | dam 4.9M | differential gear 216K |
@@ -123,10 +123,10 @@ Avles asked for at least 10 of each. Read: **16 YouTube channels** and **13 Inst
 | [Nextronix Studio Tamil](https://www.youtube.com/@nextronixstudiotamil/about) | Tamil | 28 May 2021 | 62K | 5.7M, 75 videos | ~11K | wind turbine 1.8M; ship built in pieces 882K | car park project 948 |
 | [Rishi Thikaz](https://www.youtube.com/@rishithikaz/about) | Tamil | 15 Aug 2026 | 59.9K | 49.3M, 138 videos | not computed | how the Cholas built the temple 1.7M | Ashoka and Tamil Nadu 2.2K |
 | [Anim3D Explained Hindi](https://www.youtube.com/@Anim3DExplainedhindi/shorts) | Hindi | 28 Aug 2025 | 36K | ~50M (1 Dec) | ~5.8K (latest 48) | road speed breaker 1.8M | pocket in jeans 567 |
-| [Aevora 3D](https://www.youtube.com/@Aevora_3D/shorts) | Hindi | 2 Nov 2026 | 17.3K | 47.7M, 33 videos | ~200K (30) | bridge pillar in a flowing river 15M; half-full tanker 14M | bridge without nuts and bolts 4.7K |
+| [Aevora 3D](https://www.youtube.com/@Aevora_3D/shorts) | Hindi | 2 Nov 2026 | 17.3K | 47.7M, 33 videos | ~234K (30) | bridge pillar in a flowing river 15M; half-full tanker 14M | bridge without nuts and bolts 4.7K |
 | [Meyyarivu](https://www.youtube.com/@Meyyarivu3D/about) | Tamil | 12 Dec 2026 | 6.04K | 3.05M, 7 videos | ~318K (6) | Chennai double metro bridge 1.2M | uranium pellet 6.4K |
 | [CSA Tamil](https://www.youtube.com/@CSA_Tamil/about) | Tamil | 23 May 2025 | 4.46K | 1.31M, 19 videos | ~3K | INS Vikrant 746K | UPI payments 1.4K |
-| [Tamil Blueprint](https://www.youtube.com/@TamilBlueprint3D/shorts) | Tamil | 16 Nov 2026 | 3.69K | 1.38M, 50 videos | ~2K (48) | 12 wonder temples, how many have you visited? 628K | where ATM cash comes from 208 |
+| [Tamil Blueprint](https://www.youtube.com/@TamilBlueprint3D/shorts) | Tamil | 16 Nov 2026 | 3.69K | 1.38M, 50 videos | ~1.7K (48) | 12 wonder temples, how many have you visited? 628K | where ATM cash comes from 208 |
 | [Snapcee Academy](https://www.youtube.com/@SnapceeAcademy) | Tamil | 9 Jun 2025 | 1.91K | 634K, 296 videos | not computed | hand pump 117K | computer tips, down to 10 |
 | [Eppadi Vandhuchu](https://www.youtube.com/@Eppadivandhuchu/about) | Tamil | 8 Jan 2021 | 939 | 543K, 16 videos | ~11K | toothbrush 218K | computer 2.1K |
 | [Machine Verse Hindi](https://www.youtube.com/@MachineVerseHindi/about) | Hindi | 9 Oct 2026 | 620 | 177K, 24 wide videos | mostly under 3K | car engine 110K | under 1K |
@@ -172,7 +172,7 @@ Tamil Blueprint also tried hollow beams (1.1K) and bending bridges (1.4K), both 
 
 1. **Big things from the outside world win** (bridges, dams, trains, ships, roads, temples). That is the best subject on 12 of 16 YouTube channels. Exceptions: Eppadi (toothbrush), Three D Series (soldier tricks, though bridges are next), Snapcee (hand pump), Machine Verse (car engine). VERIFIED count, small and hand-picked group.
 2. **Invisible systems and small gadgets lose** on most: payments, computers, data, sensors, thermos.
-3. **The question contains a contradiction**, often with a number: something heavy, hot or dangerous that should fail and doesn't. Nearly all 48 FACT RADAR titles do this. Its lowest of the 48 is 372K. But 3D-Learn uses similar questions and stays at 1.4K, so the title is not enough.
+3. **The question contains a contradiction**, often with a number: something heavy, hot or dangerous that should fail and doesn't. Most of the 48 FACT RADAR titles do this. Its lowest of the 48 is 372K. But 3D-Learn uses similar questions and stays at 1.4K, so the title is not enough.
 4. **The telling differs** (from transcripts, INFERRED). FACT RADAR: paradox, what plain sense says should happen, a home comparison (an elephant tied to a pebble), then a "dangerous twist" about two thirds in. Aevora: fix, "but water still seeps in", "so", next fix. 3D-Learn's railway Short: one question, then a list of facts with nothing going wrong.
 5. **Asking the viewer to count themselves in** (how many have you visited?) gave Tamil Blueprint its top two on YouTube and its top reel read on Instagram. One channel only, but the clearest Tamil lead for a tiny new page.
 6. **New channels can win, and can fail.** Eight of the 16 joined since August 2026. Six passed 1M total views, two did not (3D-Learn, Machine Verse).
@@ -183,7 +183,7 @@ Tamil Blueprint also tried hollow beams (1.1K) and bending bridges (1.4K), both 
 
 ## Does the advice change?
 
-- **Convert? Still no.** All eight newcomers are new channels, and two of them pass 28M views in weeks.
+- **Convert? Still no.** Four channels that joined since August 2026 have passed 28M views each (FACT RADAR, Rishi Thikaz, Aevora, PivotAndPinion), so starting new is no handicap.
 - **Tamil first? Still yes,** as Avles chose. But the biggest winners are Hindi, so Hindi should follow fast if the Tamil test passes, with its own script.
 - **The six test subjects change:**
 
