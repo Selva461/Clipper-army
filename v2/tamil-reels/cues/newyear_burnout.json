@@ -50,7 +50,7 @@
   {
    "start": 15.9,
    "end": 19,
-   "text": "BURNOUT. FOR THE WHOLE STREET.",
+   "text": "HE WAS RIGHT. THE CITY VANISHED.",
    "anchor": "lower_mid",
    "style": "wtf_yellow"
   }
@@ -162,7 +162,7 @@
    "start": 0.2,
    "end": 2.0,
    "who": "friend",
-   "text": "மச்சான்! பர்ன் அவுட் பண்ணு டா!",
+   "text": "முறுக்கு டா! பர்ன் அவுட் பண்ணு!",
    "style": "screaming with excitement",
    "take": []
   },
@@ -170,7 +170,7 @@
    "start": 2.3,
    "end": 4.0,
    "who": "hero",
-   "text": "புகைல ஊரே மறையும்!",
+   "text": "ஊரே காணாம போயிடும் டா!",
    "style": "boasting like a film hero",
    "take": []
   },
@@ -186,7 +186,7 @@
    "start": 9.2,
    "end": 11.1,
    "who": "appa",
-   "text": "நேத்து தான் புது டயர் போட்டேன்.",
+   "text": "புது டயர்... நேத்து தான் போட்டேன்.",
    "style": "quiet voice out of the smoke, deadly calm",
    "take": []
   },
@@ -202,7 +202,7 @@
    "start": 13.4,
    "end": 15.5,
    "who": "appa",
-   "text": "புகை தானே வேணும்? கொசு மருந்து அடி!",
+   "text": "புகை வேணுமா? கொசு மருந்து அடி!",
    "style": "generous offer that is really a sentence",
    "take": []
   },
@@ -210,8 +210,8 @@
    "start": 16.2,
    "end": 18.4,
    "who": "friend",
-   "text": "மச்சான்... இருமல் வருது டா!",
-   "style": "coughing, miserable",
+   "text": "மச்சான்... நெஜமாவே ஊரே காணோம் டா!",
+   "style": "coughing, amazed that his friend was right",
    "take": []
   }
  ]

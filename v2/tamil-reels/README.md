@@ -47,3 +47,16 @@ reach under the like and share buttons at x = 880.
 
 Recordings in `assets/sfx` are CC0: `bolts_pop`, `bedsheet_snap`, `pillow_flop`, `chappal_slip_on`, `chappal_drop` and
 `head_creak`, all from "RPG sounds" by Kenney, https://opengameart.org/content/50-rpg-sound-effects.
+
+
+## Review before voices, review before sending
+
+Every new Reel goes through these two steps (asked for by Avles, 1 January 2027):
+
+1. **Script review, before a voice is read.** A fresh reviewer who has not seen how the script came about gets all new scripts,
+   `FAMILY.md` and the owner's wishes, and judges them as a tough Tamil comedy editor: hook in the first two seconds, spoken Chennai
+   Tamil, spelling, set-up before punchline, the biggest laugh last, a line to tag a friend with, a reason for every action, nothing
+   repeated between Reels, and at most about six syllables a second. The reviewer writes better lines, not remarks. The owner's own
+   words change only where the language is wrong.
+2. **Film review, before the file is sent.** Look at one frame of every shot, check that each joke sound sits on its joke and that
+   the music has stopped before it, and measure length and loudness.

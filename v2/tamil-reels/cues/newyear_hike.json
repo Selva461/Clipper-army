@@ -203,7 +203,7 @@
    "start": 4.7,
    "end": 6.6,
    "who": "manager",
-   "text": "நல்ல கேள்வி! லிஸ்ட்ல சேர்த்துட்டேன்.",
+   "text": "நல்ல கேள்வி! பேர லிஸ்ட்ல சேத்துட்டேன்.",
    "style": "bright and friendly, writing something down",
    "take": []
   },
@@ -219,7 +219,7 @@
    "start": 8.7,
    "end": 10.2,
    "who": "manager",
-   "text": "லே ஆஃப் லிஸ்ட்!",
+   "text": "லேஆஃப் லிஸ்ட்!",
    "style": "just as bright and friendly",
    "take": []
   },
@@ -227,7 +227,7 @@
    "start": 10.8,
    "end": 12.8,
    "who": "appa",
-   "text": "மூணு பர்சன்ட்டா? டீக்கு கூட பத்தாது!",
+   "text": "மூணா? டீக்கு கூட பத்தாது!",
    "style": "dry contempt, holding a glass of tea",
    "take": []
   },

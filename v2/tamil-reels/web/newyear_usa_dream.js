@@ -8,7 +8,10 @@ import { buildFx } from './fx.js';
 import { buildFront } from './outside.js';
 import { roll, ribbon, tap, confetti, label, words, clear, put, inHand } from './props.js';
 
-export const HITS = [], CUTS = [2.45, 4.4, 6.5, 8.5, 10.85, 12.35, 14.45, 17.2];
+export const HITS = [], CUTS = [3.0, 5.8, 8.0, 10.55, 13.0, 14.6, 16.75, 19.35];
+// The shots are written on a 20 second clock; Avles's words need 22.5. Every shot is stretched to the length its words take.
+const SHOTS = [0, 2.45, 4.4, 6.5, 8.5, 10.85, 12.35, 14.45, 17.2, 20], ENDS = [0, ...CUTS, 22.5];
+const clock = t => { const i = Math.max(1, ENDS.findIndex(e => t < e)); return ENDS.at(-1) <= t ? SHOTS.at(-1) : mix(SHOTS[i - 1], SHOTS[i], ramp(t, ENDS[i - 1], ENDS[i])); };
 const GOLD = tone(0xf1c232, .3, .6);
 
 export default function (S, ui) {
@@ -20,8 +23,8 @@ export default function (S, ui) {
   const drip = mesh(new THREE.SphereGeometry(.035, 16, 12), tone(0x7fd4ff, .1, 0, { emissive: 0x2a8ad0, emissiveIntensity: .5 }), [0, 0, 0]); drip.scale.y = 1.4; S.scene.add(drip);
   const cast = [hero, appa], things = [desk, pipe.g, torch, stream.g, sheet, sign, lock, ...rolls]; S.scene.add(front.g, party.g, ...things, ...cast.map(w => w.root), ...fx.map(f => f.g)); front.draw(1, 0);
 
-  return t => {
-    fx.forEach(f => f.reset()); clear(cast, things); party.set([0, 3, 0], -1); front.g.visible = true; crown.visible = t > 4.4 && t < 8.5; torch.scale.setScalar(1.15); S.mood('DAY_BRIGHT', [0, 0, .5]); ui.glow = .35; ui.dark = .2;
+  return now => {
+    const t = clock(now); fx.forEach(f => f.reset()); clear(cast, things); party.set([0, 3, 0], -1); front.g.visible = true; crown.visible = t > 4.4 && t < 8.5; torch.scale.setScalar(1.15); S.mood('DAY_BRIGHT', [0, 0, .5]); ui.glow = .35; ui.dark = .2;
 
     if (t < 4.4) {                                                 // important announcement
       const close = t > 2.45, k = close ? ramp(t, 2.45, 4.4) : ramp(t, 0, 2.45), jab = Math.abs(Math.sin(t * 6)), up = outBack(ramp(t, .05, .3)); hero.root.visible = true; put(desk, [0, 0, .75]); hero.at(0, 0, .3, 0).pose({ ...STAND, chest: [.12, .08 * Math.sin(t * 2.6), 0], lh: [.3, 1.04, .3], le: [1, -.2, -.3], rh: close ? [-.36, 1.36 + .1 * jab, .42] : [mix(-.3, -.5, up), mix(1.0, 1.62, up) + .05 * Math.sin(t * 11), .3], re: [-1, -.3, 0], head: [.02, .12 * Math.sin(t * 2.1), .05 * Math.sin(t * 3.4)] }).face(mixFace('smug', 'panicked', .12), [0, 0]); hero.point('r', close ? 1 : 0);

@@ -43,7 +43,7 @@
   {
    "start": 11.1,
    "end": 13.0,
-   "text": "'HI AMMA! HI APPA!'",
+   "text": "NATIONAL TV. ZERO SHAME.",
    "anchor": "lower_mid",
    "style": "wtf_yellow"
   },
@@ -57,7 +57,7 @@
   {
    "start": 16.4,
    "end": 20,
-   "text": "BREAKING NEWS",
+   "text": "BREAKING NEWS: AMMA NEVER MISSES",
    "anchor": "lower_mid",
    "style": "boss_red"
   }
@@ -226,7 +226,7 @@
    "start": 4.1,
    "end": 6.3,
    "who": "news",
-   "text": "இது... யார் பெத்த பிள்ளையோ?",
+   "text": "இது... யாரு பெத்த புள்ளையோ?",
    "style": "dramatic late night newsreader, sorrowful",
    "take": []
   },
@@ -263,7 +263,7 @@
    "start": 14.0,
    "end": 16.1,
    "who": "appa",
-   "text": "வா டா... சூப்பர் ஸ்டார்.",
+   "text": "வாங்க... டிவி ஸ்டார்.",
    "style": "soft welcome in the dark, deadly",
    "take": []
   },
@@ -271,7 +271,7 @@
    "start": 16.5,
    "end": 18.5,
    "who": "amma",
-   "text": "என் ஆட்டோகிராஃப் வேணுமா... முதுகுல?",
+   "text": "ஆட்டோகிராஃப் வேணுமா... முதுகுல?",
    "style": "sweet request that is really a threat",
    "take": []
   }

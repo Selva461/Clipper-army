@@ -200,7 +200,7 @@
    "start": 2.5,
    "end": 4.1,
    "who": "friend",
-   "text": "முதல்ல போட்டோ எடு டா!",
+   "text": "முதல்ல போட்டோ எடுப்போம் டா!",
    "style": "urgent, this is the important part",
    "take": []
   },
@@ -224,7 +224,7 @@
    "start": 8.8,
    "end": 10.5,
    "who": "friend",
-   "text": "போதும் டா, பிரியாணி சாப்பிடலாம்!",
+   "text": "போதும் டா... வா, பிரியாணி!",
    "style": "sudden joyful idea",
    "take": []
   },
@@ -232,7 +232,7 @@
    "start": 13.1,
    "end": 14.9,
    "who": "appa",
-   "text": "ஒரு வருஷத்துக்கு பணம் கட்டினேன்.",
+   "text": "ஒரு வருஷ ஃபீஸ் கட்டிருக்கேன்.",
    "style": "quiet, counting every rupee",
    "take": []
   },
@@ -240,8 +240,8 @@
    "start": 15.1,
    "end": 16.5,
    "who": "hero",
-   "text": "ஜிம் இன்னைக்கு லீவ்!",
-   "style": "very bad liar",
+   "text": "இதுவும் ப்ரோட்டீன் தான் பா!",
+   "style": "proud excuse with a full mouth",
    "take": []
   },
   {

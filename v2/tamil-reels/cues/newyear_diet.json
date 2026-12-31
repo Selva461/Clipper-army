@@ -57,7 +57,7 @@
   {
    "start": 16.4,
    "end": 19,
-   "text": "NO DEAL.",
+   "text": "THE JUDGE WAS AWAKE",
    "anchor": "lower_mid",
    "style": "boss_red"
   }
@@ -187,7 +187,7 @@
    "start": 0.2,
    "end": 2.4,
    "who": "appa",
-   "text": "இந்த வருஷம் எண்ணெய் பலகாரம் கிடையாது!",
+   "text": "டயட் ஸ்டார்ட்! இனிமே வடையே வேணாம்!",
    "style": "solemn public vow, hand on his belly",
    "take": []
   },
@@ -235,7 +235,7 @@
    "start": 14.0,
    "end": 16.1,
    "who": "appa",
-   "text": "நூறு ரூபா தரேன்... அம்மா கிட்ட சொல்லாத!",
+   "text": "நூறு ரூபா... அம்மா கிட்ட சொல்லாத!",
    "style": "secret deal, whispering fast",
    "take": []
   },
@@ -243,7 +243,7 @@
    "start": 16.5,
    "end": 18.5,
    "who": "amma",
-   "text": "ரெண்டு பேருக்கும் நாளைக்கு கஞ்சி!",
+   "text": "ரெண்டு பேருக்கும்... ஒரு மாசம் கஞ்சி!",
    "style": "voice of a judge out of the dark",
    "take": []
   }
