@@ -1,0 +1,112 @@
+{
+ "episode_id": "no_lending",
+ "title": "No More Lending",
+ "fps": 30,
+ "duration_sec": 18,
+ "preview_timestamps": [
+  1.5,
+  4.5,
+  7.5,
+  10.5,
+  13.5,
+  16.5
+ ],
+ "captions": [
+  {
+   "start": 0,
+   "end": 2.8,
+   "text": "THE BANK IS CLOSED",
+   "anchor": "top_hook",
+   "style": "wtf_yellow"
+  },
+  {
+   "start": 3,
+   "end": 4.9,
+   "text": "HE PRACTISED 'NO'",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 5.5,
+   "end": 10.2,
+   "text": "FIRST CALLER",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 10.5,
+   "end": 14.2,
+   "text": "THE BANK IS OPEN",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 14.7,
+   "end": 18,
+   "text": "THE BANK ALSO HAS A LOAN",
+   "anchor": "lower_mid",
+   "style": "normal"
+  }
+ ],
+ "sfx": [],
+ "extra_sfx": [],
+ "beds": [],
+ "voices": [
+  {
+   "start": 0.2,
+   "end": 2.8,
+   "who": "hero",
+   "text": "இனிமே யாருக்கும் கடன் தர மாட்டேன்!",
+   "style": "boxer before the fight, to the mirror",
+   "take": []
+  },
+  {
+   "start": 3.0,
+   "end": 4.8,
+   "who": "hero",
+   "text": "நோ! நோ! நோ சொல்லணும்!",
+   "style": "training",
+   "take": []
+  },
+  {
+   "start": 5.6,
+   "end": 8.5,
+   "who": "friend",
+   "text": "மச்சான், பெட்ரோல் பங்க்ல மாட்டிக்கிட்டேன். ஒரு ஐநூறு!",
+   "style": "on the phone, tragic",
+   "take": []
+  },
+  {
+   "start": 8.7,
+   "end": 10.1,
+   "who": "friend",
+   "text": "நைட்டே தரேன் டா!",
+   "style": "the oldest lie in the world",
+   "take": []
+  },
+  {
+   "start": 10.5,
+   "end": 12.9,
+   "who": "hero",
+   "text": "உனக்கு இல்லாத காசா டா? அனுப்பிட்டேன்!",
+   "style": "melts like butter",
+   "take": []
+  },
+  {
+   "start": 13.1,
+   "end": 14.1,
+   "who": "hero",
+   "text": "ச்சே!",
+   "style": "slaps his own forehead",
+   "take": []
+  },
+  {
+   "start": 14.7,
+   "end": 17.2,
+   "who": "appa",
+   "text": "சரி... என் ஐநூறு எப்போ தருவ?",
+   "style": "standing behind him in the mirror, very calm",
+   "take": []
+  }
+ ]
+}

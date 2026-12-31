@@ -1,0 +1,89 @@
+{
+ "episode_id": "green_tea",
+ "title": "The Green Tea Betrayal",
+ "fps": 30,
+ "duration_sec": 15,
+ "preview_timestamps": [
+  1.2,
+  3.8,
+  6.2,
+  8.8,
+  11.2,
+  13.8
+ ],
+ "captions": [
+  {
+   "start": 0,
+   "end": 3.1,
+   "text": "NO MORE MILK TEA. EVER.",
+   "anchor": "top_hook",
+   "style": "wtf_yellow"
+  },
+  {
+   "start": 3.3,
+   "end": 6.6,
+   "text": "ONE SIP",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 7,
+   "end": 11.7,
+   "text": "5 MINUTES LATER",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 12.8,
+   "end": 15,
+   "text": "EVEN THE PLANT QUIT",
+   "anchor": "lower_mid",
+   "style": "normal"
+  }
+ ],
+ "sfx": [],
+ "extra_sfx": [],
+ "beds": [],
+ "voices": [
+  {
+   "start": 0.2,
+   "end": 3.0,
+   "who": "hero",
+   "text": "பால் டீக்கு குட் பை! ஒன்லி க்ரீன் டீ!",
+   "style": "monk on a mountain",
+   "take": []
+  },
+  {
+   "start": 5.2,
+   "end": 6.5,
+   "who": "hero",
+   "text": "ம்ம்... ஹெல்தி.",
+   "style": "strangled, eyes watering",
+   "take": []
+  },
+  {
+   "start": 7.0,
+   "end": 9.6,
+   "who": "hero",
+   "text": "அண்ணா! ஒரு இஞ்சி டீ, ரெண்டு சமோசா!",
+   "style": "begging, out of breath",
+   "take": []
+  },
+  {
+   "start": 9.8,
+   "end": 11.7,
+   "who": "hero",
+   "text": "சீக்கிரம்... நாக்கு செத்துப் போச்சு!",
+   "style": "dying patient",
+   "take": []
+  },
+  {
+   "start": 12.4,
+   "end": 14.4,
+   "who": "hero",
+   "text": "அண்ணா... செடியும் செத்துப் போச்சு!",
+   "style": "horrified discovery",
+   "take": []
+  }
+ ]
+}

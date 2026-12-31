@@ -1,0 +1,73 @@
+{
+ "episode_id": "one_book",
+ "title": "One Book a Week",
+ "fps": 30,
+ "duration_sec": 14,
+ "preview_timestamps": [
+  1.2,
+  3.5,
+  5.8,
+  8.2,
+  10.5,
+  12.8
+ ],
+ "captions": [
+  {
+   "start": 0,
+   "end": 4.1,
+   "text": "52 BOOKS THIS YEAR",
+   "anchor": "top_hook",
+   "style": "wtf_yellow"
+  },
+  {
+   "start": 4.5,
+   "end": 7.8,
+   "text": "7 MINUTES LATER. PAGE 2.",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 9,
+   "end": 11,
+   "text": "AMMA IS PROUD",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 11.3,
+   "end": 14,
+   "text": "IT WORKS ON APPA TOO",
+   "anchor": "lower_mid",
+   "style": "normal"
+  }
+ ],
+ "sfx": [],
+ "extra_sfx": [],
+ "beds": [],
+ "voices": [
+  {
+   "start": 0.2,
+   "end": 4.0,
+   "who": "hero",
+   "text": "ரீல்ஸ் போதும்! வருஷத்துக்கு அம்பத்திரண்டு புக்!",
+   "style": "new intellectual, fake deep voice",
+   "take": []
+  },
+  {
+   "start": 4.6,
+   "end": 7.6,
+   "who": "hero",
+   "text": "ஸ்மால் ஹேபிட்ஸ்... க்ரியேட்... பிக்...",
+   "style": "falling asleep word by word",
+   "take": []
+  },
+  {
+   "start": 8.6,
+   "end": 11.0,
+   "who": "amma",
+   "text": "பரவால்லையே... ஒரு பக்கம் முடிச்சிட்டான்!",
+   "style": "honestly impressed whisper",
+   "take": []
+  }
+ ]
+}

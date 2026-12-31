@@ -1,0 +1,112 @@
+{
+ "episode_id": "wrong_year",
+ "title": "The Wrong Year",
+ "fps": 30,
+ "duration_sec": 17,
+ "preview_timestamps": [
+  1.4,
+  4.2,
+  7.1,
+  9.9,
+  12.8,
+  15.6
+ ],
+ "captions": [
+  {
+   "start": 0,
+   "end": 1.9,
+   "text": "JANUARY PROBLEM",
+   "anchor": "top_hook",
+   "style": "wtf_yellow"
+  },
+  {
+   "start": 2.1,
+   "end": 6.5,
+   "text": "HE IS STILL IN 2026",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 6.8,
+   "end": 9.1,
+   "text": "PROBLEM SOLVED",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 9.4,
+   "end": 13.3,
+   "text": "REJECTED",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 13.8,
+   "end": 17,
+   "text": "READ THE STAMP",
+   "anchor": "lower_mid",
+   "style": "normal"
+  }
+ ],
+ "sfx": [],
+ "extra_sfx": [],
+ "beds": [],
+ "voices": [
+  {
+   "start": 0.2,
+   "end": 1.7,
+   "who": "uncle",
+   "text": "தம்பி, டேட்ட பாரு.",
+   "style": "bored bank clerk over his glasses",
+   "take": []
+  },
+  {
+   "start": 2.1,
+   "end": 3.8,
+   "who": "hero",
+   "text": "கரெக்டா தான் சார் இருக்கு!",
+   "style": "confident",
+   "take": []
+  },
+  {
+   "start": 4.0,
+   "end": 6.5,
+   "who": "uncle",
+   "text": "போன வருஷ டேட்! நியூ இயர் வந்தாச்சு பா!",
+   "style": "tired of the whole world",
+   "take": []
+  },
+  {
+   "start": 6.8,
+   "end": 9.0,
+   "who": "hero",
+   "text": "ஓவர்ரைட் பண்ணிட்டேன் சார், அட்ஜஸ்ட்!",
+   "style": "salesman smile",
+   "take": []
+  },
+  {
+   "start": 9.4,
+   "end": 11.1,
+   "who": "uncle",
+   "text": "ஓவர்ரைட்டிங் நாட் அலவுட்!",
+   "style": "stamp comes down",
+   "take": []
+  },
+  {
+   "start": 11.4,
+   "end": 13.0,
+   "who": "uncle",
+   "text": "கவுன்ட்டர் நாலுக்கு போ!",
+   "style": "next!",
+   "take": []
+  },
+  {
+   "start": 13.8,
+   "end": 16.3,
+   "who": "hero",
+   "text": "சார்... சீல்ல போன வருஷம்! நாட் அலவுட்!",
+   "style": "slow, delighted discovery",
+   "take": []
+  }
+ ]
+}

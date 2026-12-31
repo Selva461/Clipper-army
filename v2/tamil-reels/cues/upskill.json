@@ -1,0 +1,111 @@
+{
+ "episode_id": "upskill",
+ "title": "40 Hours of Upskilling",
+ "fps": 30,
+ "duration_sec": 16,
+ "preview_timestamps": [
+  1.3,
+  4.0,
+  6.7,
+  9.3,
+  12.0,
+  14.7
+ ],
+ "captions": [
+  {
+   "start": 0,
+   "end": 3.2,
+   "text": "UPDATE OR BE DELETED",
+   "anchor": "top_hook",
+   "style": "wtf_yellow"
+  },
+  {
+   "start": 3.4,
+   "end": 6.2,
+   "text": "40 HOURS. EASY.",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 7.2,
+   "end": 9.0,
+   "text": "1 MINUTE LATER",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 9.2,
+   "end": 11.4,
+   "text": "HE EARNED IT",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 12,
+   "end": 13.8,
+   "text": "PROGRESS REPORT",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 14,
+   "end": 16,
+   "text": "39 HOURS 59 MINUTES LEFT",
+   "anchor": "lower_mid",
+   "style": "normal"
+  }
+ ],
+ "sfx": [],
+ "extra_sfx": [],
+ "beds": [],
+ "voices": [
+  {
+   "start": 0.2,
+   "end": 3.1,
+   "who": "hero",
+   "text": "ஏஐ வந்துருச்சு! அப்டேட் ஆகலேனா காலி!",
+   "style": "alarm siren of a man",
+   "take": []
+  },
+  {
+   "start": 3.4,
+   "end": 6.1,
+   "who": "hero",
+   "text": "பைத்தான், டேட்டா சயின்ஸ்... எல்லாம் முடிச்சிடுவேன்!",
+   "style": "cracks his knuckles",
+   "take": []
+  },
+  {
+   "start": 7.4,
+   "end": 9.0,
+   "who": "hero",
+   "text": "சூப்பரா படிச்சிட்டேன்!",
+   "style": "deeply satisfied",
+   "take": []
+  },
+  {
+   "start": 9.2,
+   "end": 11.3,
+   "who": "hero",
+   "text": "இதுக்கு மூணு மணி நேரம் பிரேக்!",
+   "style": "stretching, he deserves it",
+   "take": []
+  },
+  {
+   "start": 12.0,
+   "end": 13.4,
+   "who": "appa",
+   "text": "எவ்ளோ டா முடிச்ச?",
+   "style": "hopeful for once",
+   "take": []
+  },
+  {
+   "start": 14.0,
+   "end": 15.6,
+   "who": "hero",
+   "text": "வெல்கம் வீடியோ பா!",
+   "style": "pure pride",
+   "take": []
+  }
+ ]
+}

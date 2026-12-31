@@ -19,10 +19,12 @@ what makes it funny. The reason is the person's want, fear or secret. An action 
 |---|---|---|
 | Bala crouches like an Olympic runner | he has to beat the dark to his bed | far too serious for a light switch |
 | the hoodie calls after him, then takes the phone | Bala left it on the sofa, and the hoodie wants it | a ghost who says thank you |
-| Appa turns the fan back to 2 | the current bill | he says two words and wins |
+| Appa turns the fan back to 2 | in his house he decides | he says two words and wins |
 | Appa cuts the main switch while Bala flies | the only way to stop the meter | he finishes his coffee first |
 | Bala sleeps with a chappal under his pillow | he is afraid at 3 AM, and Amma's chappal never misses | he treats it like a film weapon |
 | the laundry puts on the chappal and walks out | Bala said "tomorrow" for a month, so it goes to wash itself | it salutes like a soldier |
+
+**Calling each other:** Amma is "நீ" with "மா", Appa is "நீங்க" with "பா". "The parent secretly does it too" is a good ending, but never in two Reels in a row.
 
 ## At home
 
@@ -41,11 +43,13 @@ what makes it funny. The reason is the person's want, fear or secret. An action 
 
 - **Look:** round belly, moustache, glasses, white vest, veshti with a gold border.
 - **Voice:** low, dry, two words at a time. He never shouts.
-- **Running joke:** the current bill. He feels every unit.
+- **Running jokes, taken in turns:** his pride (he did everything first, in 1995); his comparisons; his own secret weakness, caught in the act;
+  love that comes out as scolding. **Never the current bill in lines, captions or punchlines** (Avles, 31 Dec 2026: "too much"). At most he
+  switches off a lamp in the background, without a word, and rarely.
 - **Wants:** a debt-free house to leave to his children.
 - **Fears:** that the money runs out and they find out.
 - **Hides:** as a boy he studied under a street light, because their house had no current. He also pays Bala's exam fees twice without a word.
-- **Why the joke:** to him, light is not a small thing.
+- **Why the joke:** he shows off and scolds because saying "I am proud of you" is too hard.
 - **Small hints:** he switches off every light in the house except the one outside Bala's room.
 
 ### Amma Selvi, 48
@@ -153,12 +157,12 @@ After New Year, from the 25 ideas in the Gemini chat, once the first three Reels
 | If this wins | Next episodes | Hint inside |
 |---|---|---|
 | a ghost Reel (1 or 3) | the 3 AM mirror; the nail cutter at 6:01 PM (first with Paati); the mosquito air force | blanket back on Bala; the empty chair; the college letter |
-| the Appa Reel (2) | Amma's flying chappal (first with Amma); cold water after ice cream; the inverter (first with Mama) | the trophy; Appa's street light; the washed plates |
+| the Appa Reel (2) | Amma's flying chappal (first with Amma); cold water after ice cream; Appa's old scooter (first with Mama) | the trophy; Appa's street light; the washed plates |
 | after either | relatives in ten seconds (Mama and Kamala Aunty); the last chicken leg (Nila and Bujji); "Five minutes, da" (Guna) | the silent phone; the tin; the tea stains |
 
 Left out: exam hall, hostel, bus, auto and tea shop ideas, because no family is in them.
 
 ## Voices
 
-Stock computer voices made into cartoons, never copies of real people. Bala, Appa and Hoodie Annan have theirs. Planned for the others:
-Amma Kore, Nila Leda, Paati Gacrux, Mama Sadachbia, Kamala Aunty Pulcherrima, Guna Zubenelgenubi. Bujji never speaks.
+Stock computer voices made into cartoons, never copies of real people. Bala, Appa and Hoodie Annan have theirs. Amma is Kore,
+Guna Puck, Nila Leda; the man behind a counter is Schedar. Planned for the others: Paati Gacrux, Mama Sadachbia, Kamala Aunty Pulcherrima. Bujji never speaks.

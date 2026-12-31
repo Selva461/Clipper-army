@@ -1,0 +1,104 @@
+{
+ "episode_id": "biryani_diet",
+ "title": "Zero Oil, Zero Carbs",
+ "fps": 30,
+ "duration_sec": 17,
+ "preview_timestamps": [
+  1.4,
+  4.2,
+  7.1,
+  9.9,
+  12.8,
+  15.6
+ ],
+ "captions": [
+  {
+   "start": 0,
+   "end": 3.4,
+   "text": "NEW YEAR. NEW NILA.",
+   "anchor": "top_hook",
+   "style": "wtf_yellow"
+  },
+  {
+   "start": 3.8,
+   "end": 5.5,
+   "text": "AMMA RESPECTS THAT",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 5.7,
+   "end": 9,
+   "text": "SHE JUST COOKED A LITTLE",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 9.5,
+   "end": 14,
+   "text": "NEW YEAR STARTS MONDAY",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 14.6,
+   "end": 17,
+   "text": "APPA ATE THE EVIDENCE",
+   "anchor": "lower_mid",
+   "style": "normal"
+  }
+ ],
+ "sfx": [],
+ "extra_sfx": [],
+ "beds": [],
+ "voices": [
+  {
+   "start": 0.2,
+   "end": 3.3,
+   "who": "thangachi",
+   "text": "ஸீரோ ஆயில்! ஸீரோ கார்ப்ஸ்! எனக்கு சாதம் வேணாம்!",
+   "style": "princess renouncing the throne",
+   "take": []
+  },
+  {
+   "start": 3.8,
+   "end": 5.4,
+   "who": "amma",
+   "text": "சரி மா... உன் இஷ்டம்.",
+   "style": "suspiciously kind",
+   "take": []
+  },
+  {
+   "start": 5.7,
+   "end": 8.9,
+   "who": "amma",
+   "text": "சும்மா சின்ன லெவல்ல... மட்டன் பிரியாணி செஞ்சேன்.",
+   "style": "opens the lid slowly, she knows exactly what she does",
+   "take": []
+  },
+  {
+   "start": 9.6,
+   "end": 11.9,
+   "who": "thangachi",
+   "text": "அம்மா... டயட் மண்டே தான் ஸ்டார்ட்னு போட்ருக்கு!",
+   "style": "already holding a plate",
+   "take": []
+  },
+  {
+   "start": 12.1,
+   "end": 13.9,
+   "who": "thangachi",
+   "text": "அந்த லெக் பீஸ் போடு மா!",
+   "style": "hungry hunter",
+   "take": []
+  },
+  {
+   "start": 14.6,
+   "end": 16.5,
+   "who": "amma",
+   "text": "அது... அப்பா எடுத்துட்டாரு.",
+   "style": "looks sideways",
+   "take": []
+  }
+ ]
+}

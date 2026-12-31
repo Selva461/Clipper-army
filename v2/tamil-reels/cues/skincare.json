@@ -1,0 +1,104 @@
+{
+ "episode_id": "skincare",
+ "title": "Korean Glass Skin",
+ "fps": 30,
+ "duration_sec": 17.5,
+ "preview_timestamps": [
+  1.5,
+  4.4,
+  7.3,
+  10.2,
+  13.1,
+  16.0
+ ],
+ "captions": [
+  {
+   "start": 0,
+   "end": 3.4,
+   "text": "GLASS SKIN: LOADING",
+   "anchor": "top_hook",
+   "style": "wtf_yellow"
+  },
+  {
+   "start": 3.8,
+   "end": 7.8,
+   "text": "THE PRICE OF BEAUTY",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 8.1,
+   "end": 10.8,
+   "text": "AMMA READ THE LABEL",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 11,
+   "end": 13.2,
+   "text": "AMMA HAS A 10 RUPEE VERSION",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 14,
+   "end": 17.5,
+   "text": "SOMEBODY ELSE GLOWS",
+   "anchor": "lower_mid",
+   "style": "normal"
+  }
+ ],
+ "sfx": [],
+ "extra_sfx": [],
+ "beds": [],
+ "voices": [
+  {
+   "start": 0.2,
+   "end": 3.3,
+   "who": "hero",
+   "text": "ஹயலுரானிக் ஆசிட்! விட்டமின் சி! கொரியன் கிளாஸ் ஸ்கின்!",
+   "style": "beauty commercial",
+   "take": []
+  },
+  {
+   "start": 3.8,
+   "end": 5.0,
+   "who": "amma",
+   "text": "எவ்ளோ செலவு?",
+   "style": "already knows it is bad",
+   "take": []
+  },
+  {
+   "start": 5.2,
+   "end": 7.7,
+   "who": "hero",
+   "text": "கம்மி தான் மா... நாலாயிரத்தி ஐநூறு.",
+   "style": "getting quieter",
+   "take": []
+  },
+  {
+   "start": 8.1,
+   "end": 10.7,
+   "who": "amma",
+   "text": "அவ்ளோ காசுக்கு மூஞ்சில ஆசிடா?!",
+   "style": "outraged",
+   "take": []
+  },
+  {
+   "start": 11.0,
+   "end": 13.1,
+   "who": "amma",
+   "text": "கடல மாவு பூசிட்டு போய் படு!",
+   "style": "order from a doctor",
+   "take": []
+  },
+  {
+   "start": 14.0,
+   "end": 16.4,
+   "who": "appa",
+   "text": "டேய்... அந்த கிரீம் காலி. இன்னொண்ணு வாங்கு.",
+   "style": "whispering, vain, shining like a mirror",
+   "take": []
+  }
+ ]
+}

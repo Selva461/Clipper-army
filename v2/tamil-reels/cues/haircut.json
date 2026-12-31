@@ -1,0 +1,89 @@
+{
+ "episode_id": "haircut",
+ "title": "The Haircut Disaster",
+ "fps": 30,
+ "duration_sec": 16,
+ "preview_timestamps": [
+  1.3,
+  4.0,
+  6.7,
+  9.3,
+  12.0,
+  14.7
+ ],
+ "captions": [
+  {
+   "start": 0,
+   "end": 2.6,
+   "text": "JUST LIKE THIS PHOTO",
+   "anchor": "top_hook",
+   "style": "wtf_yellow"
+  },
+  {
+   "start": 3,
+   "end": 5.6,
+   "text": "FAMOUS LAST WORDS",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 7.6,
+   "end": 12,
+   "text": "15 MINUTES LATER",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 12.7,
+   "end": 16,
+   "text": "APPA'S SCHOOL PHOTO, 1985",
+   "anchor": "lower_mid",
+   "style": "normal"
+  }
+ ],
+ "sfx": [],
+ "extra_sfx": [],
+ "beds": [],
+ "voices": [
+  {
+   "start": 0.2,
+   "end": 2.6,
+   "who": "hero",
+   "text": "அண்ணா! இதே மாதிரி டெக்ஸ்சர்ட் ஃபேட்!",
+   "style": "shows the phone like a treasure map",
+   "take": []
+  },
+  {
+   "start": 3.0,
+   "end": 5.5,
+   "who": "uncle",
+   "text": "கவலைப்படாத தம்பி, சாலிடா பண்ணிடலாம்!",
+   "style": "cheerful barber who did not look at the photo",
+   "take": []
+  },
+  {
+   "start": 7.8,
+   "end": 9.3,
+   "who": "uncle",
+   "text": "சூப்பரா இருக்குல்ல?",
+   "style": "proud artist",
+   "take": []
+  },
+  {
+   "start": 9.8,
+   "end": 11.9,
+   "who": "hero",
+   "text": "ரொம்ப... சூப்பர்ணா...",
+   "style": "smiling, one tear",
+   "take": []
+  },
+  {
+   "start": 12.8,
+   "end": 15.4,
+   "who": "appa",
+   "text": "இப்ப தான் டா என் புள்ள மாதிரி இருக்க!",
+   "style": "deeply moved, first compliment in years",
+   "take": []
+  }
+ ]
+}

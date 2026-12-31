@@ -1,0 +1,104 @@
+{
+ "episode_id": "gym_day4",
+ "title": "Doctor Conscience",
+ "fps": 30,
+ "duration_sec": 14.5,
+ "preview_timestamps": [
+  1.2,
+  3.6,
+  6.0,
+  8.5,
+  10.9,
+  13.3
+ ],
+ "captions": [
+  {
+   "start": 0,
+   "end": 1.9,
+   "text": "GYM: DAY 4",
+   "anchor": "top_hook",
+   "style": "wtf_yellow"
+  },
+  {
+   "start": 2.1,
+   "end": 4.7,
+   "text": "MEDICAL REASONS",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 4.9,
+   "end": 8.5,
+   "text": "WHICH DOCTOR?",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 8.8,
+   "end": 10.8,
+   "text": "SAME DOCTOR",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 11.2,
+   "end": 14.5,
+   "text": "SAME DOCTOR. NEW PRESCRIPTION.",
+   "anchor": "lower_mid",
+   "style": "normal"
+  }
+ ],
+ "sfx": [],
+ "extra_sfx": [],
+ "beds": [],
+ "voices": [
+  {
+   "start": 0.2,
+   "end": 1.7,
+   "who": "friend",
+   "text": "டேய், ஜிம் போலயா?",
+   "style": "in full gym dress with a headband",
+   "take": []
+  },
+  {
+   "start": 2.1,
+   "end": 4.6,
+   "who": "hero",
+   "text": "ஷோல்டர் புடிச்சிக்கிச்சு. டாக்டர் ரெஸ்ட் சொன்னாரு.",
+   "style": "suffering beautifully in bed",
+   "take": []
+  },
+  {
+   "start": 4.9,
+   "end": 6.1,
+   "who": "friend",
+   "text": "எந்த டாக்டர்?",
+   "style": "suspicious",
+   "take": []
+  },
+  {
+   "start": 6.5,
+   "end": 8.4,
+   "who": "hero",
+   "text": "என் மனசாட்சி தான் டாக்டர்!",
+   "style": "solemn",
+   "take": []
+  },
+  {
+   "start": 8.8,
+   "end": 10.7,
+   "who": "friend",
+   "text": "அட! எனக்கும் அதே டாக்டர் தான்!",
+   "style": "delighted, drops onto the bed",
+   "take": []
+  },
+  {
+   "start": 11.3,
+   "end": 14.0,
+   "who": "amma",
+   "text": "அதே டாக்டர் தான்... கஷாயம் குடுக்க சொன்னாரு!",
+   "style": "sweet, unstoppable",
+   "take": []
+  }
+ ]
+}

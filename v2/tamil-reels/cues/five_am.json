@@ -1,0 +1,141 @@
+{
+ "episode_id": "five_am",
+ "title": "The 5 AM Club",
+ "fps": 30,
+ "duration_sec": 20.5,
+ "preview_timestamps": [
+  1.7,
+  5.1,
+  8.5,
+  12.0,
+  15.4,
+  18.8
+ ],
+ "captions": [
+  {
+   "start": 0,
+   "end": 2.2,
+   "text": "15 ALARMS. 0 RESULTS.",
+   "anchor": "top_hook",
+   "style": "wtf_yellow"
+  },
+  {
+   "start": 2.5,
+   "end": 4.4,
+   "text": "RESOLUTION: PAUSED",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 4.6,
+   "end": 7.0,
+   "text": "TOMORROW. DEFINITELY.",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 7.4,
+   "end": 11.4,
+   "text": "AMMA HAS A QUESTION",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 11.7,
+   "end": 13.9,
+   "text": "HE HEARD NOTHING",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 14.2,
+   "end": 16.4,
+   "text": "APPA HEARD EVERYTHING",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 16.9,
+   "end": 18.2,
+   "text": "TOMORROW. 5:00 AM.",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 18.4,
+   "end": 20.5,
+   "text": "ALARM NUMBER 16: APPA",
+   "anchor": "lower_mid",
+   "style": "normal"
+  }
+ ],
+ "sfx": [],
+ "extra_sfx": [],
+ "beds": [],
+ "voices": [
+  {
+   "start": 0.2,
+   "end": 2.1,
+   "who": "amma",
+   "text": "டேய்! மணி பத்து ஆகுது, எந்திரி!",
+   "style": "shouting from the kitchen",
+   "take": []
+  },
+  {
+   "start": 2.5,
+   "end": 4.3,
+   "who": "hero",
+   "text": "இன்னைக்கு நியூ இயர் ரெஸ்ட் மா...",
+   "style": "half asleep, face in the pillow",
+   "take": []
+  },
+  {
+   "start": 4.6,
+   "end": 7.0,
+   "who": "hero",
+   "text": "நாளைக்கு அஞ்சு மணிக்கு எந்திரிப்பேன்!",
+   "style": "sleepy but solemn promise",
+   "take": []
+  },
+  {
+   "start": 7.4,
+   "end": 9.5,
+   "who": "amma",
+   "text": "அப்போ அஞ்சு மணி அலாரம் எதுக்கு?",
+   "style": "dangerous calm",
+   "take": []
+  },
+  {
+   "start": 9.6,
+   "end": 11.3,
+   "who": "amma",
+   "text": "என்ன எழுப்பி விடவா?",
+   "style": "exhausted, she has been up since five",
+   "take": []
+  },
+  {
+   "start": 11.7,
+   "end": 13.9,
+   "who": "hero",
+   "text": "பதினஞ்சு வெச்சேன்... ஒண்ணு கூட கேக்கல!",
+   "style": "honestly surprised",
+   "take": []
+  },
+  {
+   "start": 14.2,
+   "end": 16.3,
+   "who": "appa",
+   "text": "எனக்கு... பதினஞ்சும் கேட்டுச்சு.",
+   "style": "a man who has not slept, hollow voice",
+   "take": []
+  },
+  {
+   "start": 17.2,
+   "end": 19.6,
+   "who": "appa",
+   "text": "பதினாறாவது அலாரம்... நான் தான் டா!",
+   "style": "triumphant revenge at dawn",
+   "take": []
+  }
+ ]
+}

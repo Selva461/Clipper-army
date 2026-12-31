@@ -1,0 +1,103 @@
+{
+ "episode_id": "creator",
+ "title": "The Future Content Creator",
+ "fps": 30,
+ "duration_sec": 17,
+ "preview_timestamps": [
+  1.4,
+  4.2,
+  7.1,
+  9.9,
+  12.8,
+  15.6
+ ],
+ "captions": [
+  {
+   "start": 0,
+   "end": 3,
+   "text": "1 MILLION FOLLOWERS. TODAY.",
+   "anchor": "top_hook",
+   "style": "wtf_yellow"
+  },
+  {
+   "start": 3.3,
+   "end": 6.4,
+   "text": "TAKE 1",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 6.7,
+   "end": 9.8,
+   "text": "TAKE 8",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 10,
+   "end": 11.6,
+   "text": "TAKE 15",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 11.9,
+   "end": 14.1,
+   "text": "SOMEBODY LEFT THE CAMERA ON",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 14.4,
+   "end": 17,
+   "text": "1.2 MILLION. ALREADY.",
+   "anchor": "lower_mid",
+   "style": "normal"
+  }
+ ],
+ "sfx": [],
+ "extra_sfx": [],
+ "beds": [],
+ "voices": [
+  {
+   "start": 0.2,
+   "end": 2.9,
+   "who": "hero",
+   "text": "ஒன் மில்லியன் ஃபாலோவர்ஸ் கன்ஃபார்ம்! ஷூட்!",
+   "style": "star of tomorrow",
+   "take": []
+  },
+  {
+   "start": 3.4,
+   "end": 6.3,
+   "who": "hero",
+   "text": "ஹாய் கைஸ்... ச்சீ! என் வாய்ஸ் ஏன் இப்படி?",
+   "style": "smile dies in the middle",
+   "take": []
+  },
+  {
+   "start": 6.8,
+   "end": 9.7,
+   "who": "hero",
+   "text": "வணக்கம் மக்களே... மூக்கு மட்டும் தான் தெரியுது!",
+   "style": "smile dies again",
+   "take": []
+  },
+  {
+   "start": 12.0,
+   "end": 14.0,
+   "who": "friend",
+   "text": "டேய்! உங்க அப்பா வைரல் டா!",
+   "style": "bursting in with a phone",
+   "take": []
+  },
+  {
+   "start": 14.4,
+   "end": 16.7,
+   "who": "appa",
+   "text": "ஹாய் கைஸ்... என் கண்ணாடி பாத்தீங்களா?",
+   "style": "completely flat, does not know what it means",
+   "take": []
+  }
+ ]
+}

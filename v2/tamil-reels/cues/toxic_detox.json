@@ -1,0 +1,112 @@
+{
+ "episode_id": "toxic_detox",
+ "title": "Toxic People Detox",
+ "fps": 30,
+ "duration_sec": 18,
+ "preview_timestamps": [
+  1.5,
+  4.5,
+  7.5,
+  10.5,
+  13.5,
+  16.5
+ ],
+ "captions": [
+  {
+   "start": 0,
+   "end": 3.5,
+   "text": "12:01 AM. NO MORE FAKE PEOPLE.",
+   "anchor": "top_hook",
+   "style": "wtf_yellow"
+  },
+  {
+   "start": 3.9,
+   "end": 8.2,
+   "text": "SAME DAY, 4 PM",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 8.6,
+   "end": 10.9,
+   "text": "WAIT. IS THAT HER?",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 11.2,
+   "end": 15.6,
+   "text": "PEACE HAS A PRICE",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 16,
+   "end": 18,
+   "text": "BALA HAS NO PRINCIPLES EITHER",
+   "anchor": "lower_mid",
+   "style": "normal"
+  }
+ ],
+ "sfx": [],
+ "extra_sfx": [],
+ "beds": [],
+ "voices": [
+  {
+   "start": 0.2,
+   "end": 3.4,
+   "who": "thangachi",
+   "text": "ஃபேக் பீப்பிள் எல்லாம் அவுட்! என் பீஸ் தான் முக்கியம்!",
+   "style": "queen signing a law",
+   "take": []
+  },
+  {
+   "start": 3.9,
+   "end": 6.5,
+   "who": "thangachi",
+   "text": "ஹேய்! உன்ன தவிர எனக்கு யாரு இருக்கா?",
+   "style": "sugar sweet, giggling on the phone",
+   "take": []
+  },
+  {
+   "start": 6.7,
+   "end": 8.2,
+   "who": "thangachi",
+   "text": "வா, மாலுக்கு போலாம்!",
+   "style": "even sweeter",
+   "take": []
+  },
+  {
+   "start": 8.6,
+   "end": 10.9,
+   "who": "hero",
+   "text": "இது அந்த ஃபேக் ஃப்ரெண்ட் தானே?",
+   "style": "suspicious big brother",
+   "take": []
+  },
+  {
+   "start": 11.2,
+   "end": 13.1,
+   "who": "thangachi",
+   "text": "ஷ்ஷ்! அவ அப்பா கார்ல வரா!",
+   "style": "sharp whisper",
+   "take": []
+  },
+  {
+   "start": 13.3,
+   "end": 15.6,
+   "who": "thangachi",
+   "text": "பீஸ் எல்லாம் அப்புறம்... ஃப்ரீ பெட்ரோல் முக்கியம்!",
+   "style": "wise conclusion",
+   "take": []
+  },
+  {
+   "start": 16.0,
+   "end": 17.7,
+   "who": "hero",
+   "text": "மாலுக்கா? எனக்கும் சீட் இருக்கா?",
+   "style": "instantly friendly",
+   "take": []
+  }
+ ]
+}

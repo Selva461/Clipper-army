@@ -1,0 +1,149 @@
+{
+ "episode_id": "next_monday",
+ "title": "The Next Monday Trap",
+ "fps": 30,
+ "duration_sec": 21.5,
+ "preview_timestamps": [
+  1.8,
+  5.4,
+  9.0,
+  12.5,
+  16.1,
+  19.7
+ ],
+ "captions": [
+  {
+   "start": 0,
+   "end": 3.6,
+   "text": "NEW HABIT. WRONG DAY.",
+   "anchor": "top_hook",
+   "style": "wtf_yellow"
+  },
+  {
+   "start": 3.9,
+   "end": 5.0,
+   "text": "SATURDAY?",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 5.2,
+   "end": 7.8,
+   "text": "WEEKEND. OBVIOUSLY.",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 9.1,
+   "end": 11.4,
+   "text": "SUNDAY IS CHICKEN DAY",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 11.6,
+   "end": 13.9,
+   "text": "MONDAY! FINAL!",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 14.2,
+   "end": 15.8,
+   "text": "MONDAY.",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 16.0,
+   "end": 18.4,
+   "text": "MONDAY IS BUSY. FEB 1!",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 18.8,
+   "end": 21.5,
+   "text": "FEB 1 IS ALSO A MONDAY.",
+   "anchor": "lower_mid",
+   "style": "normal"
+  }
+ ],
+ "sfx": [],
+ "extra_sfx": [],
+ "beds": [],
+ "voices": [
+  {
+   "start": 0.2,
+   "end": 3.7,
+   "who": "hero",
+   "text": "இன்னைக்கு ஃப்ரைடே! ஃப்ரைடேல ஸ்டார்ட் பண்ணா ஃப்ளோ வராது!",
+   "style": "expert on habits, very sure of himself",
+   "take": []
+  },
+  {
+   "start": 3.9,
+   "end": 4.9,
+   "who": "friend",
+   "text": "அப்போ சாட்டர்டே?",
+   "style": "innocent question",
+   "take": []
+  },
+  {
+   "start": 5.2,
+   "end": 7.7,
+   "who": "hero",
+   "text": "வீக்கெண்ட்ல யாராவது கஷ்டப்படுவாங்களா?",
+   "style": "shocked by the idea",
+   "take": []
+  },
+  {
+   "start": 7.9,
+   "end": 8.9,
+   "who": "friend",
+   "text": "அப்போ சண்டே?",
+   "style": "still innocent",
+   "take": []
+  },
+  {
+   "start": 9.1,
+   "end": 11.3,
+   "who": "hero",
+   "text": "சண்டே சிக்கன் சாப்பிடாம எப்படி?",
+   "style": "as if quoting the law",
+   "take": []
+  },
+  {
+   "start": 11.6,
+   "end": 13.8,
+   "who": "hero",
+   "text": "கரெக்டா மண்டேல இருந்து ஸ்டார்ட்!",
+   "style": "heroic vow",
+   "take": []
+  },
+  {
+   "start": 14.2,
+   "end": 15.8,
+   "who": "friend",
+   "text": "டேய், மண்டே வந்துருச்சு!",
+   "style": "cheerful alarm",
+   "take": []
+  },
+  {
+   "start": 16.0,
+   "end": 18.4,
+   "who": "hero",
+   "text": "மண்டே பிசி டா... பிப்ரவரி ஒண்ணு, பக்கா!",
+   "style": "slippery, already leaving",
+   "take": []
+  },
+  {
+   "start": 18.8,
+   "end": 21.1,
+   "who": "appa",
+   "text": "பிப்ரவரி ஒண்ணும்... மண்டே தான் டா.",
+   "style": "dry as dust, holding the calendar",
+   "take": []
+  }
+ ]
+}

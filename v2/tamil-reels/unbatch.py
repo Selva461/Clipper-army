@@ -90,7 +90,7 @@ def quietest(wav, a, b):
 if __name__ == "__main__":
     for f in sorted(voices.READINGS.glob("batch-*.plan.json")):
         base = f.name.removesuffix(".plan.json")
-        who = base.split("-")[1]
+        who = base.split("-")[2]
         wav = sf.read(f.with_name(f"{base}.wav"), dtype="float32")[0]
         words = json.loads(f.with_name(f"{base}.heard.json").read_text(encoding="utf-8"))
         for name, sounds in cut(wav, words, json.loads(f.read_text(encoding="utf-8"))).items():

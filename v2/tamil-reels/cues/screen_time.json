@@ -1,0 +1,119 @@
+{
+ "episode_id": "screen_time",
+ "title": "30 Minutes a Day",
+ "fps": 30,
+ "duration_sec": 16,
+ "preview_timestamps": [
+  1.3,
+  4.0,
+  6.7,
+  9.3,
+  12.0,
+  14.7
+ ],
+ "captions": [
+  {
+   "start": 0,
+   "end": 2.6,
+   "text": "LIMIT: 30 MINUTES",
+   "anchor": "top_hook",
+   "style": "wtf_yellow"
+  },
+  {
+   "start": 3.3,
+   "end": 5.6,
+   "text": "9:35 AM. LIMIT REACHED.",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 6,
+   "end": 7.4,
+   "text": "LAST REEL",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 7.8,
+   "end": 9.6,
+   "text": "11 PM. LAST REEL.",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 10,
+   "end": 13.2,
+   "text": "2 AM. AMMA IS AWAKE.",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 13.5,
+   "end": 16,
+   "text": "IT RUNS IN THE FAMILY",
+   "anchor": "lower_mid",
+   "style": "normal"
+  }
+ ],
+ "sfx": [],
+ "extra_sfx": [],
+ "beds": [],
+ "voices": [
+  {
+   "start": 0.2,
+   "end": 2.5,
+   "who": "hero",
+   "text": "ஒரு நாளைக்கு முப்பது நிமிஷம் தான்!",
+   "style": "iron discipline",
+   "take": []
+  },
+  {
+   "start": 3.4,
+   "end": 5.5,
+   "who": "hero",
+   "text": "ஓ, முடிஞ்சுருச்சா? செம டிசிப்ளின்!",
+   "style": "praises himself and taps ignore",
+   "take": []
+  },
+  {
+   "start": 6.0,
+   "end": 7.3,
+   "who": "hero",
+   "text": "இது லாஸ்ட் ரீல்.",
+   "style": "sure",
+   "take": []
+  },
+  {
+   "start": 7.9,
+   "end": 9.6,
+   "who": "hero",
+   "text": "சத்தியமா... இது தான் லாஸ்ட்.",
+   "style": "darker, eyes red",
+   "take": []
+  },
+  {
+   "start": 10.0,
+   "end": 11.5,
+   "who": "amma",
+   "text": "டேய்! மணி ரெண்டு!",
+   "style": "thunder in the doorway",
+   "take": []
+  },
+  {
+   "start": 11.7,
+   "end": 13.3,
+   "who": "hero",
+   "text": "நீ ஏன் மா முழிச்சிருக்க?",
+   "style": "innocent detective",
+   "take": []
+  },
+  {
+   "start": 13.6,
+   "end": 15.3,
+   "who": "amma",
+   "text": "இது... லாஸ்ட் ரீல் டா.",
+   "style": "caught, phone behind her back",
+   "take": []
+  }
+ ]
+}

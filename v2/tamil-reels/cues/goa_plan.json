@@ -1,0 +1,127 @@
+{
+ "episode_id": "goa_plan",
+ "title": "The Eternal Goa Plan",
+ "fps": 30,
+ "duration_sec": 21,
+ "preview_timestamps": [
+  1.8,
+  5.2,
+  8.8,
+  12.2,
+  15.8,
+  19.2
+ ],
+ "captions": [
+  {
+   "start": 0,
+   "end": 2.4,
+   "text": "GOA. 100% CONFIRMED.",
+   "anchor": "top_hook",
+   "style": "wtf_yellow"
+  },
+  {
+   "start": 2.6,
+   "end": 6.2,
+   "text": "LEAVE! TICKETS! GO!",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 6.6,
+   "end": 8.2,
+   "text": "ONE NEW MESSAGE",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 8.4,
+   "end": 11.0,
+   "text": "AMMA: RAIN IN GOA. STAY HOME.",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 11.4,
+   "end": 15.6,
+   "text": "GOA. NEXT YEAR. CONFIRMED.",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 18.2,
+   "end": 21,
+   "text": "SAME PLAN SINCE 1995",
+   "anchor": "lower_mid",
+   "style": "normal"
+  }
+ ],
+ "sfx": [],
+ "extra_sfx": [],
+ "beds": [],
+ "voices": [
+  {
+   "start": 0.2,
+   "end": 2.3,
+   "who": "friend",
+   "text": "மச்சி! இந்த வருஷம் கோவா கன்ஃபார்ம்!",
+   "style": "explorer announcing an expedition",
+   "take": []
+  },
+  {
+   "start": 2.6,
+   "end": 4.3,
+   "who": "hero",
+   "text": "நான் லீவ் அப்ளை பண்றேன்!",
+   "style": "on fire",
+   "take": []
+  },
+  {
+   "start": 4.5,
+   "end": 6.2,
+   "who": "friend",
+   "text": "நான் டிக்கெட் போடுறேன்!",
+   "style": "on fire too",
+   "take": []
+  },
+  {
+   "start": 6.7,
+   "end": 8.1,
+   "who": "hero",
+   "text": "டேய்... எங்க அம்மா...",
+   "style": "the blood leaves his face",
+   "take": []
+  },
+  {
+   "start": 8.4,
+   "end": 10.9,
+   "who": "amma",
+   "text": "கோவால மழை பெய்யுமாம். வீட்ல இரு!",
+   "style": "sweet voice message, final verdict",
+   "take": []
+  },
+  {
+   "start": 11.4,
+   "end": 13.4,
+   "who": "friend",
+   "text": "சரி விடு... நெக்ஸ்ட் இயர் போலாம்.",
+   "style": "instantly gives up, no pain at all",
+   "take": []
+  },
+  {
+   "start": 13.7,
+   "end": 15.5,
+   "who": "friend",
+   "text": "அண்ணா! இன்னொரு ரெண்டு டீ!",
+   "style": "happy again",
+   "take": []
+  },
+  {
+   "start": 16.2,
+   "end": 20.2,
+   "who": "appa",
+   "text": "நாங்களும் நெக்ஸ்ட் இயர் தான் டா போறோம்... தொண்ணூத்தஞ்சுல இருந்து!",
+   "style": "from behind a newspaper, dreamy, 30 years of the same plan",
+   "take": []
+  }
+ ]
+}

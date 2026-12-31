@@ -1,0 +1,134 @@
+{
+ "episode_id": "savings_guru",
+ "title": "The Savings Guru",
+ "fps": 30,
+ "duration_sec": 20,
+ "preview_timestamps": [
+  1.7,
+  5.0,
+  8.3,
+  11.7,
+  15.0,
+  18.3
+ ],
+ "captions": [
+  {
+   "start": 0,
+   "end": 3.2,
+   "text": "NOT ONE RUPEE. WATCH ME.",
+   "anchor": "top_hook",
+   "style": "wtf_yellow"
+  },
+  {
+   "start": 3.4,
+   "end": 5.8,
+   "text": "MILLIONAIRE MINDSET",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 6.2,
+   "end": 8.0,
+   "text": "NEXT DAY, 8 PM",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 8.3,
+   "end": 11.2,
+   "text": "SPENDING = SAVING",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 11.7,
+   "end": 13.8,
+   "text": "DELIVERY FOR THE MILLIONAIRE",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 14.0,
+   "end": 17.1,
+   "text": "HOW MUCH DID YOU SAVE?",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 17.4,
+   "end": 20,
+   "text": "SAVINGS, COLLECTED",
+   "anchor": "lower_mid",
+   "style": "normal"
+  }
+ ],
+ "sfx": [],
+ "extra_sfx": [],
+ "beds": [],
+ "voices": [
+  {
+   "start": 0.2,
+   "end": 3.2,
+   "who": "hero",
+   "text": "இனிமே ஒரு ரூபா கூட வேஸ்ட் பண்ண மாட்டேன்!",
+   "style": "motivational speaker, burning eyes",
+   "take": []
+  },
+  {
+   "start": 3.4,
+   "end": 5.8,
+   "who": "hero",
+   "text": "ஃபுல் சேவிங்ஸ்! மில்லியனர் மைண்ட்செட்!",
+   "style": "louder, fist in the air",
+   "take": []
+  },
+  {
+   "start": 6.2,
+   "end": 8.0,
+   "who": "hero",
+   "text": "சிக்ஸ்டி பர்சன்ட்... ஆஃப்!",
+   "style": "weak whisper, in love with his phone",
+   "take": []
+  },
+  {
+   "start": 8.3,
+   "end": 11.1,
+   "who": "hero",
+   "text": "ஆஃபர்ல வாங்குனா... அதுவும் சேவிங்ஸ் தானே?",
+   "style": "convincing himself",
+   "take": []
+  },
+  {
+   "start": 11.8,
+   "end": 13.7,
+   "who": "appa",
+   "text": "மில்லியனர் சார்... பார்சல்!",
+   "style": "mock respect of a butler",
+   "take": []
+  },
+  {
+   "start": 14.0,
+   "end": 15.3,
+   "who": "appa",
+   "text": "எவ்ளோ சேவ் பண்ண?",
+   "style": "innocent question, it is a trap",
+   "take": []
+  },
+  {
+   "start": 15.5,
+   "end": 17.0,
+   "who": "hero",
+   "text": "நூத்தி இருபது பா!",
+   "style": "proud",
+   "take": []
+  },
+  {
+   "start": 17.4,
+   "end": 19.6,
+   "who": "appa",
+   "text": "அப்போ... அந்த நூத்தி இருபத குடு!",
+   "style": "hand out, cheerful tax collector",
+   "take": []
+  }
+ ]
+}

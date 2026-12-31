@@ -1,0 +1,134 @@
+{
+ "episode_id": "state_first",
+ "title": "State First",
+ "fps": 30,
+ "duration_sec": 21,
+ "preview_timestamps": [
+  1.8,
+  5.2,
+  8.8,
+  12.2,
+  15.8,
+  19.2
+ ],
+ "captions": [
+  {
+   "start": 0,
+   "end": 2.6,
+   "text": "SCHOOL DAYS. FUTURE TOPPER.",
+   "anchor": "top_hook",
+   "style": "wtf_yellow"
+  },
+  {
+   "start": 2.9,
+   "end": 5.2,
+   "text": "APPA HAS A SMALLER DREAM",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 5.4,
+   "end": 9.6,
+   "text": "HE KNOWS THIS SPEECH",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 9.8,
+   "end": 13.1,
+   "text": "RESULT DAY: HE HID THE REMOTE",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 13.4,
+   "end": 15.0,
+   "text": "STRATEGY",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 15.2,
+   "end": 17.3,
+   "text": "FIRST SUBJECT: MILK",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 17.8,
+   "end": 21,
+   "text": "FIRST. AT LAST.",
+   "anchor": "lower_mid",
+   "style": "normal"
+  }
+ ],
+ "sfx": [],
+ "extra_sfx": [],
+ "beds": [],
+ "voices": [
+  {
+   "start": 0.2,
+   "end": 2.6,
+   "who": "hero",
+   "text": "அப்பா! இந்த வருஷம் நான் தான் ஸ்டேட் ஃபர்ஸ்ட்!",
+   "style": "film hero oath, hand on a thick book",
+   "take": []
+  },
+  {
+   "start": 2.9,
+   "end": 5.1,
+   "who": "appa",
+   "text": "மொதல்ல மேத்ஸ்ல முப்பத்தஞ்சு எடு.",
+   "style": "calm, sipping filter coffee",
+   "take": []
+  },
+  {
+   "start": 5.4,
+   "end": 7.0,
+   "who": "hero",
+   "text": "நான் சீரியஸா சொல்றேன் பா!",
+   "style": "wounded pride",
+   "take": []
+  },
+  {
+   "start": 7.3,
+   "end": 9.6,
+   "who": "appa",
+   "text": "போன வருஷமும் இதே டயலாக் தான்.",
+   "style": "bored, he knows it by heart",
+   "take": []
+  },
+  {
+   "start": 9.8,
+   "end": 13.1,
+   "who": "appa",
+   "text": "ரிசல்ட் அன்னைக்கு டிவி ரிமோட்ட ஒளிச்சுட்டு ஓடுனியே!",
+   "style": "slowly enjoying the evidence",
+   "take": []
+  },
+  {
+   "start": 13.4,
+   "end": 14.9,
+   "who": "hero",
+   "text": "அது... ஸ்ட்ராட்டஜி பா.",
+   "style": "caught, tiny",
+   "take": []
+  },
+  {
+   "start": 15.3,
+   "end": 17.2,
+   "who": "appa",
+   "text": "போ! போய் பால் வாங்கிட்டு வா.",
+   "style": "end of the discussion",
+   "take": []
+  },
+  {
+   "start": 18.0,
+   "end": 20.2,
+   "who": "hero",
+   "text": "அப்பா! க்யூல நான் தான் ஃபர்ஸ்ட்!",
+   "style": "bursting with pride, milk packet as a trophy",
+   "take": []
+  }
+ ]
+}

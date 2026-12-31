@@ -1,0 +1,104 @@
+{
+ "episode_id": "horoscope",
+ "title": "Love Marriage Confirmed",
+ "fps": 30,
+ "duration_sec": 17,
+ "preview_timestamps": [
+  1.4,
+  4.2,
+  7.1,
+  9.9,
+  12.8,
+  15.6
+ ],
+ "captions": [
+  {
+   "start": 0,
+   "end": 3.2,
+   "text": "BALA AT 27. THE STARS SAID LOVE.",
+   "anchor": "top_hook",
+   "style": "wtf_yellow"
+  },
+  {
+   "start": 3.6,
+   "end": 6.4,
+   "text": "AMMA HAS 14 OTHER STARS",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 6.6,
+   "end": 8.6,
+   "text": "SUNDAY. WHITE SHIRT.",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 11.2,
+   "end": 13.8,
+   "text": "THE OLDEST LOGIC",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 14.4,
+   "end": 17,
+   "text": "STILL WAITING TO SETTLE",
+   "anchor": "lower_mid",
+   "style": "normal"
+  }
+ ],
+ "sfx": [],
+ "extra_sfx": [],
+ "beds": [],
+ "voices": [
+  {
+   "start": 0.2,
+   "end": 3.1,
+   "who": "hero",
+   "text": "எனக்கு லவ் மேரேஜ் தான்! என் ராசிலயே இருக்கு!",
+   "style": "dreamy, hearts in his eyes",
+   "take": []
+  },
+  {
+   "start": 3.6,
+   "end": 6.3,
+   "who": "amma",
+   "text": "ராசிய விடு. பதினாலு ஜாதகம் வந்துருக்கு.",
+   "style": "businesswoman with a folder",
+   "take": []
+  },
+  {
+   "start": 6.6,
+   "end": 8.5,
+   "who": "amma",
+   "text": "சண்டே பொண்ணு பாக்க போறோம்!",
+   "style": "it is already decided",
+   "take": []
+  },
+  {
+   "start": 8.9,
+   "end": 10.9,
+   "who": "hero",
+   "text": "அம்மா, நான் இன்னும் செட்டில் ஆகல!",
+   "style": "last defence",
+   "take": []
+  },
+  {
+   "start": 11.2,
+   "end": 13.7,
+   "who": "amma",
+   "text": "கல்யாணம் பண்ணா தானா செட்டில் ஆயிடுவ!",
+   "style": "the law of every mother",
+   "take": []
+  },
+  {
+   "start": 14.4,
+   "end": 16.6,
+   "who": "appa",
+   "text": "என் கிட்டயும்... அதான் சொன்னாங்க.",
+   "style": "quietly, thirty years later",
+   "take": []
+  }
+ ]
+}
