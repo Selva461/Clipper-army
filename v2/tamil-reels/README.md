@@ -71,3 +71,15 @@ When a story really moves to another place, the scene can fly there: up over the
     export const MAP = { at: 6.85, from: 'home', to: 'stall' };
 
 Places: `home`, `stall`, `pump`, `bank`, `goa`; a new one is one line in `PLACES` and one `roof(...)`. The scene keeps its own times. In the cue file everything behind `at` moves by 1.5 s (`duration_sec`, captions, voices, beds, sounds), and the music of the trip is the cue `map_zoom` at `at`. With `back: true` the trip stops above the target and is pulled home (2.02 s, cue `map_trip`, and a `record_scratch` 1.7 s in).
+
+## Before a Reel is posted
+
+1. A fresh reviewer, who is not told the intent, looks at two pictures per second next to the script: does the first picture explain itself, does anything float or end in the air, is any text cut off or under the app's buttons, does the picture show what the words say.
+2. The spoken words are compared with what Whisper hears on the laptop. Nobody here can hear the voices, so how natural they sound is never claimed.
+3. Faults are fixed and the new file gets its own name (`9-wheelie-v2.mp4`), so that the old one cannot be posted by mistake.
+
+`voices.py` lifts the quiet words of every line, and `sfx.mix` lets music and effects step back under speech.
+
+## Many lines from one reading
+
+`python unbatch.py <set> [--pauses READING ...]` cuts the readings of a set into lines, writes the takes and levels the pitch of each character. It looks for the words that Whisper heard; `--pauses` names a reading that is better cut at its silences.
