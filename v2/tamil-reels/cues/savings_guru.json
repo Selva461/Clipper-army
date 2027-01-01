@@ -72,7 +72,7 @@
   {
    "time": 11.42,
    "tag": "doorbell",
-   "volume": 0.8,
+   "volume": 0.6,
    "fallback_synth": "doorbell"
   }
  ],
@@ -134,13 +134,13 @@
   {
    "time": 13.72,
    "tag": "joke_dun_dun_dun",
-   "volume": 0.35,
+   "volume": 0.22,
    "fallback_synth": "dun_dun_dun"
   },
   {
    "time": 15.5,
    "tag": "phone_up",
-   "volume": 0.3,
+   "volume": 0.15,
    "fallback_synth": "slide_up"
   },
   {

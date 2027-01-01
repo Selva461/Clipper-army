@@ -110,19 +110,19 @@
   {
    "time": 9.85,
    "tag": "run",
-   "volume": 0.7,
+   "volume": 0.5,
    "fallback_synth": "cartoon_sprint"
   },
   {
    "time": 11.6,
    "tag": "joke_dun_dun_dun",
-   "volume": 0.5,
+   "volume": 0.35,
    "fallback_synth": "dun_dun_dun"
   },
   {
    "time": 13.35,
    "tag": "shrinks",
-   "volume": 0.5,
+   "volume": 0.25,
    "fallback_synth": "slide_down"
   },
   {
@@ -175,7 +175,7 @@
    "start": 9.75,
    "end": 11.5,
    "kind": "kuthu",
-   "volume": 0.6,
+   "volume": 0.5,
    "tune": 1
   },
   {

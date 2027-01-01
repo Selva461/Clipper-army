@@ -123,13 +123,13 @@
   {
    "time": 14.07,
    "tag": "appa",
-   "volume": 0.7,
+   "volume": 0.5,
    "fallback_synth": "horror_sting"
   },
   {
    "time": 14.1,
    "tag": "joke_dun_dun_dun",
-   "volume": 0.5,
+   "volume": 0.4,
    "fallback_synth": "dun_dun_dun"
   },
   {
@@ -337,8 +337,8 @@
    ]
   },
   {
-   "start": 14.2,
-   "end": 16.3,
+   "start": 14.5,
+   "end": 16.58,
    "who": "appa",
    "text": "எனக்கு... பதினஞ்சும் கேட்டுச்சு.",
    "style": "a man who has not slept, hollow voice",
