@@ -41,9 +41,100 @@
    "style": "normal"
   }
  ],
- "sfx": [],
- "extra_sfx": [],
- "beds": [],
+ "sfx": [
+  {
+   "time": 4.3,
+   "tag": "honk",
+   "volume": "air_horn",
+   "fallback_synth": 0.9
+  },
+  {
+   "time": 4.55,
+   "tag": "volcano",
+   "volume": "sonic_boom",
+   "fallback_synth": 0.7
+  },
+  {
+   "time": 9.65,
+   "tag": "his_voice",
+   "volume": "record_scratch",
+   "fallback_synth": 0.8
+  },
+  {
+   "time": 14.15,
+   "tag": "honk_again",
+   "volume": "air_horn",
+   "fallback_synth": 0.9
+  }
+ ],
+ "extra_sfx": [
+  {
+   "time": 0.3,
+   "tag": "calm",
+   "volume": "magic_shield",
+   "fallback_synth": 0.4
+  },
+  {
+   "time": 4.1,
+   "tag": "green",
+   "volume": "sharp_click",
+   "fallback_synth": 0.5
+  },
+  {
+   "time": 6.95,
+   "tag": "louder",
+   "volume": "heavy_thud",
+   "fallback_synth": 0.7
+  },
+  {
+   "time": 10.2,
+   "tag": "glasses",
+   "volume": "dun_dun_dun",
+   "fallback_synth": 0.6
+  },
+  {
+   "time": 11.8,
+   "tag": "folded",
+   "volume": "cloth_snap",
+   "fallback_synth": 0.6
+  },
+  {
+   "time": 13.0,
+   "tag": "one_eye",
+   "volume": "slide_up",
+   "fallback_synth": 0.35
+  }
+ ],
+ "beds": [
+  {
+   "start": 0,
+   "end": 3.1,
+   "kind": "dream",
+   "volume": 0.6,
+   "tune": 0
+  },
+  {
+   "start": 3.2,
+   "end": 4.2,
+   "kind": "dream",
+   "volume": 0.5,
+   "tune": 0
+  },
+  {
+   "start": 4.7,
+   "end": 9.5,
+   "kind": "mass",
+   "volume": 0.6,
+   "tune": 1
+  },
+  {
+   "start": 11.8,
+   "end": 14,
+   "kind": "dream",
+   "volume": 0.5,
+   "tune": 0
+  }
+ ],
  "voices": [
   {
    "start": 0.2,

@@ -55,9 +55,120 @@
    "style": "normal"
   }
  ],
- "sfx": [],
- "extra_sfx": [],
- "beds": [],
+ "sfx": [
+  {
+   "time": 1.95,
+   "tag": "bang",
+   "volume": "heavy_thud",
+   "fallback_synth": 0.8
+  },
+  {
+   "time": 7.15,
+   "tag": "one_minute",
+   "volume": "magic_shield",
+   "fallback_synth": 0.6
+  },
+  {
+   "time": 8.08,
+   "tag": "laptop_shut",
+   "volume": "sharp_click",
+   "fallback_synth": 0.9
+  },
+  {
+   "time": 14.5,
+   "tag": "hope_dies",
+   "volume": "record_scratch",
+   "fallback_synth": 0.8
+  }
+ ],
+ "extra_sfx": [
+  {
+   "time": 0.25,
+   "tag": "alarm",
+   "volume": "alarm",
+   "fallback_synth": 0.5
+  },
+  {
+   "time": 3.9,
+   "tag": "knuckles",
+   "volume": "creak",
+   "fallback_synth": 0.5
+  },
+  {
+   "time": 6.3,
+   "tag": "page",
+   "volume": "whoosh",
+   "fallback_synth": 0.5
+  },
+  {
+   "time": 9.3,
+   "tag": "stretch",
+   "volume": "slide_up",
+   "fallback_synth": 0.5
+  },
+  {
+   "time": 10.8,
+   "tag": "feet_up",
+   "volume": "heavy_thud",
+   "fallback_synth": 0.5
+  },
+  {
+   "time": 11.9,
+   "tag": "appa_comes",
+   "volume": "cloth_snap",
+   "fallback_synth": 0.4
+  },
+  {
+   "time": 15.15,
+   "tag": "fruit_leaves",
+   "volume": "slide_down",
+   "fallback_synth": 0.6
+  }
+ ],
+ "beds": [
+  {
+   "start": 0,
+   "end": 3.1,
+   "kind": "mass",
+   "volume": 0.6,
+   "tune": 1
+  },
+  {
+   "start": 3.3,
+   "end": 6.2,
+   "kind": "mass",
+   "volume": 0.65,
+   "tune": 0
+  },
+  {
+   "start": 7.3,
+   "end": 9.0,
+   "kind": "dream",
+   "volume": 0.5,
+   "tune": 0
+  },
+  {
+   "start": 9.15,
+   "end": 11.5,
+   "kind": "sly",
+   "volume": 0.5,
+   "tune": 1
+  },
+  {
+   "start": 11.7,
+   "end": 13.6,
+   "kind": "sly",
+   "volume": 0.4,
+   "tune": 0
+  },
+  {
+   "start": 15.3,
+   "end": 16,
+   "kind": "sad",
+   "volume": 0.5,
+   "tune": 0
+  }
+ ],
  "voices": [
   {
    "start": 0.2,

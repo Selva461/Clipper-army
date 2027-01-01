@@ -43,7 +43,8 @@ def test_every_shot_change_is_listed(name):
     js = (ROOT / "web" / f"{name}.js").read_text(encoding="utf-8")
     cuts = [float(c) for c in re.search(r"CUTS = \[(.*?)\]", js)[1].split(",")]
     assert cuts == sorted(set(cuts)) and 0 < cuts[0] and cuts[-1] < 24
-    scenes = {float(c) for c in re.findall(r"(?:^|\} |    )(?:else )?if \(t < ([\d.]+)\) \{ {2,}", js, re.M)}
+    scenes = {float(c) for c in re.findall(r"(?:^|\} |    )(?:else )?if \(t < ([\d.]+)\) ", js, re.M)}
+    scenes |= {float(c) for c in re.findall(r"(?:near|late|mine|inside) = t (?:<|>=?) ([\d.]+)", js)}        # two shots that share one branch
     assert len(scenes) > 5 and scenes - {20.6} <= set(cuts), "20.6 in pilot 1 is one camera move, not a cut"
 
 

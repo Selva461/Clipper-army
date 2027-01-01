@@ -9,7 +9,7 @@ import { glass, label, table, words, clear, put, inHand } from './props.js';
 import { buildTeaStall, stallBench, pottedPlant, samosa } from './places.js';
 
 export const HITS = [], CUTS = [3.15, 5.0, 6.85, 9.7, 11.95, 13.3];
-const LOTUS = { hip: [0, .2, 0], hipR: [0, 0, 0], chest: [0, 0, 0], lf: [-.16, .05, .3], rf: [.16, .07, .36], lk: [1, .25, .5], rk: [-1, .25, .5] };
+export const LOTUS = { hip: [0, .2, 0], hipR: [0, 0, 0], chest: [0, 0, 0], lf: [-.16, .05, .3], rf: [.16, .07, .36], lk: [1, .25, .5], rk: [-1, .25, .5] };
 
 export default function (S, ui) {
   const home = buildHome(NEW_YEAR), stall = buildTeaStall(), hero = person('hero'), fx = [buildFx(), buildFx()], china = tone(0xf2f4ea, .35, 0, { side: THREE.DoubleSide }), cup = group(mesh(new THREE.CylinderGeometry(.078, .055, .11, 30, 1, true), china), rod(.055, .01, china, [0, -.05, 0], undefined, 26)), tea = glass(), plant = pottedPlant(), bites = [samosa(), samosa()], seat = stallBench(1.3), robe = group(), cast = [hero];

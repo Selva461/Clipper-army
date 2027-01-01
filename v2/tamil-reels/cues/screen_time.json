@@ -55,9 +55,119 @@
    "style": "normal"
   }
  ],
- "sfx": [],
- "extra_sfx": [],
- "beds": [],
+ "sfx": [
+  {
+   "time": 0.35,
+   "tag": "limit_on",
+   "volume": "power_up",
+   "fallback_synth": 0.5
+  },
+  {
+   "time": 5.18,
+   "tag": "ignore",
+   "volume": "sharp_click",
+   "fallback_synth": 0.8
+  },
+  {
+   "time": 9.85,
+   "tag": "amma_in_the_door",
+   "volume": "horror_sting",
+   "fallback_synth": 0.8
+  },
+  {
+   "time": 14.1,
+   "tag": "she_too",
+   "volume": "record_scratch",
+   "fallback_synth": 0.8
+  }
+ ],
+ "extra_sfx": [
+  {
+   "time": 2.02,
+   "tag": "tap",
+   "volume": "sharp_click",
+   "fallback_synth": 0.6
+  },
+  {
+   "time": 2.9,
+   "tag": "limit_over",
+   "volume": "phone_ping",
+   "fallback_synth": 0.6
+  },
+  {
+   "time": 6.6,
+   "tag": "swipe_1",
+   "volume": "whoosh",
+   "fallback_synth": 0.3
+  },
+  {
+   "time": 7.65,
+   "tag": "night",
+   "volume": "slide_down",
+   "fallback_synth": 0.5
+  },
+  {
+   "time": 8.4,
+   "tag": "swipe_2",
+   "volume": "whoosh",
+   "fallback_synth": 0.3
+  },
+  {
+   "time": 9.0,
+   "tag": "swipe_3",
+   "volume": "whoosh",
+   "fallback_synth": 0.3
+  },
+  {
+   "time": 13.45,
+   "tag": "caught",
+   "volume": "boing",
+   "fallback_synth": 0.5
+  },
+  {
+   "time": 15.5,
+   "tag": "proud",
+   "volume": "rimshot",
+   "fallback_synth": 0.5
+  }
+ ],
+ "beds": [
+  {
+   "start": 0,
+   "end": 2.8,
+   "kind": "mass",
+   "volume": 0.6,
+   "tune": 0
+  },
+  {
+   "start": 2.9,
+   "end": 7.6,
+   "kind": "kuthu",
+   "volume": 0.5,
+   "tune": 0
+  },
+  {
+   "start": 7.7,
+   "end": 9.75,
+   "kind": "dream",
+   "volume": 0.5,
+   "tune": 0
+  },
+  {
+   "start": 11.6,
+   "end": 13.35,
+   "kind": "sly",
+   "volume": 0.5,
+   "tune": 1
+  },
+  {
+   "start": 14.5,
+   "end": 16,
+   "kind": "sly",
+   "volume": 0.55,
+   "tune": 0
+  }
+ ],
  "voices": [
   {
    "start": 0.2,

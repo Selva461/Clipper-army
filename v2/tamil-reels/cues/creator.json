@@ -55,9 +55,119 @@
    "style": "normal"
   }
  ],
- "sfx": [],
- "extra_sfx": [],
- "beds": [],
+ "sfx": [
+  {
+   "time": 2.0,
+   "tag": "clap",
+   "volume": "sharp_click",
+   "fallback_synth": 0.8
+  },
+  {
+   "time": 4.5,
+   "tag": "own_voice",
+   "volume": "record_scratch",
+   "fallback_synth": 0.7
+  },
+  {
+   "time": 11.85,
+   "tag": "guna",
+   "volume": "heavy_thud",
+   "fallback_synth": 0.8
+  },
+  {
+   "time": 16.7,
+   "tag": "the_star",
+   "volume": "rimshot",
+   "fallback_synth": 0.5
+  }
+ ],
+ "extra_sfx": [
+  {
+   "time": 0.3,
+   "tag": "light_on",
+   "volume": "power_up",
+   "fallback_synth": 0.5
+  },
+  {
+   "time": 3.2,
+   "tag": "rec_1",
+   "volume": "radar_ping",
+   "fallback_synth": 0.4
+  },
+  {
+   "time": 6.6,
+   "tag": "rec_8",
+   "volume": "radar_ping",
+   "fallback_synth": 0.4
+  },
+  {
+   "time": 7.0,
+   "tag": "nose",
+   "volume": "boing",
+   "fallback_synth": 0.6
+  },
+  {
+   "time": 9.9,
+   "tag": "rec_15",
+   "volume": "radar_ping",
+   "fallback_synth": 0.35
+  },
+  {
+   "time": 10.3,
+   "tag": "gives_up",
+   "volume": "sad_trombone",
+   "fallback_synth": 0.6
+  },
+  {
+   "time": 12.9,
+   "tag": "what",
+   "volume": "boing",
+   "fallback_synth": 0.4
+  },
+  {
+   "time": 14.3,
+   "tag": "rec_appa",
+   "volume": "radar_ping",
+   "fallback_synth": 0.45
+  }
+ ],
+ "beds": [
+  {
+   "start": 0,
+   "end": 3.1,
+   "kind": "mass",
+   "volume": 0.65,
+   "tune": 0
+  },
+  {
+   "start": 3.3,
+   "end": 4.4,
+   "kind": "kuthu",
+   "volume": 0.5,
+   "tune": 0
+  },
+  {
+   "start": 6.7,
+   "end": 7.9,
+   "kind": "kuthu",
+   "volume": 0.5,
+   "tune": 1
+  },
+  {
+   "start": 12.0,
+   "end": 14.2,
+   "kind": "kuthu",
+   "volume": 0.5,
+   "tune": 0
+  },
+  {
+   "start": 14.5,
+   "end": 17,
+   "kind": "sly",
+   "volume": 0.5,
+   "tune": 0
+  }
+ ],
  "voices": [
   {
    "start": 0.2,

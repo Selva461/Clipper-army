@@ -13,21 +13,21 @@ Drawn by: A = thread with branch claude/project-thread-4o0fq8, B = branch claude
 | 1 | 19 | The "next Monday" trap (1 January is a Friday, 1 February a Monday again) | next_monday | 1 Jan | A | scene (calendar in the Saturday and Sunday shots is still cut at the right edge) |
 | 2 | 5 | The financial guru | savings_guru | 1 Jan | B | reviewed |
 | 3 | 3 | The 5 AM club | five_am | 1 Jan | B | reviewed |
-| 4 | 8 | Toxic people detox (Nila) | toxic_detox | 1 Jan | A | reviewed |
-| 5 | 20 | The wrong year (moved to 2 January, a bank day) | wrong_year | 2 Jan | A | reviewed |
-| 6 | 6 | The eternal Goa plan | goa_plan | 2 Jan | A | reviewed |
+| 4 | 8 | Toxic people detox (Nila) | toxic_detox | 1 Jan | A | scene |
+| 5 | 20 | The wrong year (moved to 2 January, a bank day) | wrong_year | 2 Jan | A | scene |
+| 6 | 6 | The eternal Goa plan | goa_plan | 2 Jan | A | scene |
 | 7 | 1 | The "State First" ambition | state_first | 2 Jan | B | reviewed |
-| 8 | 11 | The green tea betrayal | green_tea | 2 Jan | A | reviewed |
+| 8 | 11 | The green tea betrayal | green_tea | 2 Jan | A | scene |
 | 9 | 2 | Gym on day 4: "my conscience is the doctor" | gym_day4 | 2 Jan | B | reviewed |
-| 10 | 10 | No more lending money | no_lending | 2 Jan | A | reviewed |
+| 10 | 10 | No more lending money | no_lending | 2 Jan | A | scene |
 | 11 | 16 | The clean room illusion | clean_room | 2 Jan | B | reviewed |
-| 12 | 9 | Screen-time limit | screen_time | 3 Jan | A | reviewed |
+| 12 | 9 | Screen-time limit | screen_time | 3 Jan | A | scene |
 | 13 | 15 | The haircut disaster | haircut | 3 Jan | B | reviewed |
-| 14 | 14 | No anger | no_anger | 3 Jan | A | reviewed |
+| 14 | 14 | No anger | no_anger | 3 Jan | A | scene |
 | 15 | 12 | The skincare glow-up | skincare | 3 Jan | B | reviewed |
-| 16 | 17 | The future content creator | creator | 3 Jan | A | reviewed |
+| 16 | 17 | The future content creator | creator | 3 Jan | A | scene |
 | 17 | 18 | Horoscope against arranged marriage | horoscope | 3 Jan | B | reviewed |
-| 18 | 13 | The upskill course | upskill | 3 Jan | A | reviewed |
+| 18 | 13 | The upskill course | upskill | 3 Jan | A | scene |
 | 19 | 7 | One book a week | one_book | 3 Jan | B | reviewed |
 | 20 | 4 | Nila's salad diet against Amma's biryani | biryani_diet | 3 Jan | B | reviewed |
 
