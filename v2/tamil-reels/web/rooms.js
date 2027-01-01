@@ -36,7 +36,7 @@ export function biryani() {
   const egg = group(ball(.045, tone(0xfffdf4, .4)), ball(.022, tone(0xffb21f, .5), [0, 0, .032])); egg.position.set(-.07, .085, .08); hill.add(egg, legPiece()); hill.children.at(-1).position.set(.05, .11, .05); hill.children.at(-1).rotation.set(0, 0, -1.0);
   return { g, left(k) { hill.scale.set(.5 + .5 * k, Math.max(k, .02), .5 + .5 * k); } };
 }
-export function legPiece() { const meat = mesh(new THREE.SphereGeometry(.058, 20, 16), tone(0x9a4a1c, .45), [0, 0, 0]); meat.scale.set(1, 1.35, .95); return group(meat, rod(.012, .11, tone(0xf6eedc, .5), [0, .11, 0], undefined, 12), ball(.018, tone(0xf6eedc, .5), [-.01, .165, 0]), ball(.018, tone(0xf6eedc, .5), [.012, .165, 0])); }
+export function legPiece(color = 0x9a4a1c) { const meat = mesh(new THREE.SphereGeometry(.058, 20, 16), tone(color, .45), [0, 0, 0]); meat.scale.set(1, 1.35, .95); return group(meat, rod(.012, .11, tone(0xf6eedc, .5), [0, .11, 0], undefined, 12), ball(.018, tone(0xf6eedc, .5), [-.01, .165, 0]), ball(.018, tone(0xf6eedc, .5), [.012, .165, 0])); }
 
 // ---- the kitchen corner: a counter, a gas stove, steel pots, and a shelf that Amma can count with her eyes shut
 export function buildKitchen() {

@@ -2,14 +2,14 @@
  "episode_id": "horoscope",
  "title": "Love Marriage Confirmed",
  "fps": 30,
- "duration_sec": 17,
+ "duration_sec": 18.0,
  "preview_timestamps": [
   1.4,
   4.2,
   7.1,
   9.9,
   12.8,
-  15.6
+  17.3
  ],
  "captions": [
   {
@@ -42,7 +42,7 @@
   },
   {
    "start": 14.4,
-   "end": 17,
+   "end": 18,
    "text": "STILL WAITING TO SETTLE",
    "anchor": "lower_mid",
    "style": "normal"
@@ -118,13 +118,13 @@
    "fallback_synth": "slide_down"
   },
   {
-   "time": 16.25,
+   "time": 16.75,
    "tag": "one_more",
    "volume": 0.5,
    "fallback_synth": "heavy_thud"
   },
   {
-   "time": 16.5,
+   "time": 17.0,
    "tag": "joke_sad_trombone",
    "volume": 0.45,
    "fallback_synth": "sad_trombone"
@@ -161,7 +161,7 @@
   },
   {
    "start": 14.3,
-   "end": 17.0,
+   "end": 18.0,
    "kind": "sad",
    "volume": 0.55,
    "tune": 0
