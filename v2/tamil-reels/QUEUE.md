@@ -26,13 +26,13 @@ Drawn by: A = thread with branch claude/project-thread-4o0fq8, B = branch claude
 | 14 | 14 | No anger | no_anger | 3 Jan | A | finished |
 | 15 | 12 | The skincare glow-up | skincare | 3 Jan | B | finished |
 | 16 | 17 | The future content creator | creator | 3 Jan | A | finished |
-| 17 | 18 | Horoscope against arranged marriage | horoscope | 3 Jan | B | scene |
+| 17 | 18 | Horoscope against arranged marriage | horoscope | 3 Jan | B | finished |
 | 18 | 13 | The upskill course | upskill | 3 Jan | A | finished |
 | 19 | 7 | One book a week | one_book | 3 Jan | B | finished |
 | 20 | 4 | Nila's salad diet against Amma's biryani | biryani_diet | 3 Jan | A | done |
 
 Corrected on 1 January (natural speed, a pause before every cut, real physics, things held; see the README, "Calm timing and real physics"). Only these files may be posted, from `/mnt/project-files/tamil-reels/newyear/final/`:
-5-ecr-sparks-v3, 6-beach-party-v2, 8-barricade-v3, 9-wheelie-v3, 10-burnout-v3, 11-usa-dream-v3, 12-next-monday-v4, 13-toxic-detox-v3, 14-goa-plan-v3, 15-wrong-year-v4, 16-green-tea-v3, 17-no-lending-v3, 18-no-anger-v2, 19-upskill-v2, 20-screen-time-v5, 20-creator-v2.
+5-ecr-sparks-v3, 6-beach-party-v2, 8-barricade-v4, 9-wheelie-v4, 10-burnout-v3, 11-usa-dream-v3, 12-next-monday-v4, 13-toxic-detox-v3, 14-goa-plan-v3, 15-wrong-year-v4, 16-green-tea-v3, 17-no-lending-v3, 18-no-anger-v2, 19-upskill-v2, 20-screen-time-v5, 20-creator-v2, 26-haircut-v2, 27-one-book-v2, 29-skincare-v2, 30-horoscope-v2.
 
 ## The scripts as Avles wrote them
 
