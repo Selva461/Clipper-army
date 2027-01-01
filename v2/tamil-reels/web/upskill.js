@@ -17,7 +17,7 @@ function course(c, w, h, k) { c.fillStyle = '#12141d'; c.fillRect(0, 0, w, h); w
 export default function (S, ui) {
   const home = buildHome(NEW_YEAR), hero = person('hero'), appa = person('appa'), fx = [buildFx(), buildFx()], desk = table(1.3, .6, .68), lap = laptop(), sign = neon(), plate = fruit(), big = screen(960, 640), page = group(slab(1.3, .88, .04, tone(0x1b1d24, .4), [0, 0, 0], undefined, .02)), face = new THREE.Mesh(new THREE.PlaneGeometry(1.24, .826), big.material), cast = [hero, appa], things = [desk, lap.g, sign, plate, page]; face.position.z = .022; page.add(face); S.scene.add(home.g, ...things, ...cast.map(w => w.root), ...fx.map(f => f.g));
   const seat = (more, hands) => { hero.root.visible = true; return hero.at(0, 0, 2.62, 0).pose({ ...STAND, hip: [0, .56, 0], lf: [.16, .05, .42], rf: [-.16, .05, .42], lk: [.2, .5, 1], rk: [-.2, .5, 1], ...more }, hands); };
-  const room = (open = 1) => { put(desk, [0, 0, 3.15]); put(lap.g, [0, .705, 3.16], [0, Math.PI, 0], 1.15); lap.open(open); put(sign, [.1, 2.24, .1]); };
+  const room = (open = 1) => { put(desk, [0, 0, 3.15]); put(lap.g, [0, .705, 3.16], [0, Math.PI, 0], 1.15); lap.open(open); put(sign, [-.15, 2.22, .1], [0, 0, 0], .7); };
 
   return t => {
     home.reset(); fx.forEach(f => f.reset()); clear(cast, things); home.phone.g.visible = home.chair.visible = home.clock.g.visible = false; home.fan.set(t * 3); home.lights(1); ui.glow = .5; ui.dark = .28; S.mood('HALL_TUBE_ON', [0, 0, 3]); room(t < 7.9 ? 1 : 1 - .955 * ease(t, 7.9, 8.1));

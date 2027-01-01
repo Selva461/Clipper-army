@@ -15,28 +15,28 @@
   {
    "start": 0,
    "end": 3,
-   "text": "1 MILLION FOLLOWERS. TODAY.",
+   "text": "1M FOLLOWERS TODAY",
    "anchor": "top_hook",
    "style": "wtf_yellow"
   },
   {
-   "start": 3.3,
+   "start": 3.4,
    "end": 6.4,
-   "text": "TAKE 1",
+   "text": "WHY DO I SOUND LIKE THIS?",
    "anchor": "lower_mid",
    "style": "normal"
   },
   {
-   "start": 6.7,
+   "start": 6.8,
    "end": 9.8,
-   "text": "TAKE 8",
+   "text": "ONLY MY NOSE FITS",
    "anchor": "lower_mid",
    "style": "normal"
   },
   {
    "start": 10,
    "end": 11.6,
-   "text": "TAKE 15",
+   "text": "15 TAKES. 0 VIDEOS.",
    "anchor": "lower_mid",
    "style": "normal"
   },
@@ -50,7 +50,7 @@
   {
    "start": 14.4,
    "end": 17,
-   "text": "1.2 MILLION. ALREADY.",
+   "text": "SEEN MY GLASSES?",
    "anchor": "lower_mid",
    "style": "normal"
   }
