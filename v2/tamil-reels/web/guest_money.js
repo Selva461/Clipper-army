@@ -10,6 +10,7 @@ import { clear, label, offHand, put, words } from './props.js';
 export const HITS = [], CUTS = [2.0, 5.4, 8.2, 11.9, 14.5, 18.65, 21.8];            // each cut waits until its line is over
 
 const cash = () => group(slab(.34, .17, .004, tone(0xb9b39a, .7), [0, 0, 0], undefined, .002), ...[1, -1].map(s => { const m = label(.335, .165, 560, 280, (c, w, h) => { c.fillStyle = '#c9c2a4'; c.fillRect(0, 0, w, h); c.strokeStyle = '#6d6747'; c.lineWidth = 14; c.strokeRect(14, 14, w - 28, h - 28); words(c, '₹500', w / 2, h / 2 - 20, 140, '#4c4628', 'center'); words(c, 'அப்பா பேங்க்', w / 2, h - 50, 46, '#4c4628', 'center'); }, true); m.position.z = s * .0035; if (s < 0) m.rotation.y = Math.PI; return m; }));      // the family's own bank: no real note is copied
+const UPRIGHT = new THREE.Quaternion().setFromAxisAngle(V(0, 0, 1), Math.PI / 2);          // the note stands on its short side, parallel to the pocket
 const HIPS = { lh: [.3, .98, .02], le: [1, 0, -.4], rh: [-.3, .98, .02], re: [-1, 0, -.4] };
 
 export default function (S, ui) {
@@ -17,7 +18,7 @@ export default function (S, ui) {
   S.scene.add(home.g, ...things, ...cast.map(w => w.root), ...fx.map(f => f.g));
   // A pocket on the left of the chest; `k` 0 flat, 1 held open like the mouth of a letter box.
   const cloth = tone(0x9c1c30, .9), lip = tone(0xf2d14a, .7), pocket = group(slab(.13, .13, .012, cloth, [0, 0, 0], undefined, .01), slab(.13, .016, .016, lip, [0, .062, .002], undefined, .005), slab(.012, .12, .03, cloth, [-.06, 0, -.014], undefined, .004), slab(.012, .12, .03, cloth, [.06, 0, -.014], undefined, .004)); hero.chest.add(pocket); const open = k => { pocket.position.set(.075, .25, .152 + .022 * k); pocket.rotation.set(-.02 + .42 * k, .14, 0); };
-  const mouth = () => { hero.root.updateWorldMatrix(true, true); return pocket.localToWorld(V(.0, .075, .012)); }, inPocket = o => { hero.root.updateWorldMatrix(true, true); o.visible = true; pocket.localToWorld(o.position.set(0, .07, -.022)); o.rotation.set(0, hero.root.rotation.y, Math.PI / 2); o.scale.setScalar(.72); };
+  const mouth = () => { hero.root.updateWorldMatrix(true, true); return pocket.localToWorld(V(.0, .075, .012)); }, inPocket = o => { hero.root.updateWorldMatrix(true, true); o.visible = true; pocket.localToWorld(o.position.set(0, .07, -.022)); pocket.getWorldQuaternion(o.quaternion).multiply(UPRIGHT); o.scale.setScalar(.72); };
   const standing = (who, x, z, turn, more, hands) => { who.root.visible = true; return who.at(x, 0, z, turn).pose({ ...STAND, ...more }, hands); };
 
   const spot = (who, x, y, z) => { who.root.updateWorldMatrix(true, true); return who.root.localToWorld(V(x, y, z)); }, TROUSERS = [-.215, .8, -.05];
