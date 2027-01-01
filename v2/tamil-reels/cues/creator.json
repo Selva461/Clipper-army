@@ -2,7 +2,7 @@
  "episode_id": "creator",
  "title": "The Future Content Creator",
  "fps": 30,
- "duration_sec": 17,
+ "duration_sec": 18,
  "preview_timestamps": [
   1.4,
   4.2,
@@ -43,13 +43,13 @@
   {
    "start": 11.9,
    "end": 12.9,
-   "text": "SOMEBODY LEFT THE CAMERA ON",
+   "text": "YOUR DAD IS VIRAL!",
    "anchor": "lower_mid",
    "style": "normal"
   },
   {
    "start": 14.4,
-   "end": 17,
+   "end": 18,
    "text": "SEEN MY GLASSES?",
    "anchor": "lower_mid",
    "style": "normal"
@@ -75,7 +75,7 @@
    "fallback_synth": "heavy_thud"
   },
   {
-   "time": 16.7,
+   "time": 17.5,
    "tag": "the_star",
    "volume": 0.5,
    "fallback_synth": "rimshot"
@@ -162,7 +162,7 @@
   },
   {
    "start": 14.5,
-   "end": 17,
+   "end": 17.5,
    "kind": "sly",
    "volume": 0.5,
    "tune": 0
@@ -242,8 +242,8 @@
    ]
   },
   {
-   "start": 14.2,
-   "end": 16.75,
+   "start": 14.3,
+   "end": 17.5,
    "who": "appa",
    "text": "ஹாய் கைஸ்... என் கண்ணாடி பாத்தீங்களா?",
    "style": "completely flat, does not know what it means",
