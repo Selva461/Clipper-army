@@ -1,0 +1,130 @@
+{
+ "episode_id": "juice_twin",
+ "title": "The Twin",
+ "fps": 30,
+ "duration_sec": 24.2,
+ "preview_timestamps": [
+  1.0,
+  12.1,
+  22.2
+ ],
+ "captions": [
+  {
+   "start": 0.25,
+   "end": 2.35,
+   "text": "BALA! WHAT ARE YOU DOING HERE?",
+   "anchor": "top_hook",
+   "style": "wtf_yellow"
+  },
+  {
+   "start": 2.6,
+   "end": 5.24,
+   "text": "I'M NOT BALA... I'M HIS TWIN!",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 5.49,
+   "end": 7.3,
+   "text": "BROTHER, IS THIS CHAIR FREE?",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 7.55,
+   "end": 9.94,
+   "text": "COME IN! HOW WAS THE LIBRARY?",
+   "anchor": "lower_mid",
+   "style": "boss_red"
+  },
+  {
+   "start": 10.19,
+   "end": 12.43,
+   "text": "VERY PEACEFUL, PA!",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 12.68,
+   "end": 15.94,
+   "text": "DOES THE LIBRARY GIVE TWO STRAWS PER JUICE?",
+   "anchor": "lower_mid",
+   "style": "boss_red"
+  },
+  {
+   "start": 16.19,
+   "end": 20.03,
+   "text": "MANI, YOU'RE DIABETIC! WHAT WERE YOU DOING AT A JUICE SHOP?",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 20.28,
+   "end": 22.34,
+   "text": "THAT WASN'T ME... THAT WAS MY TWIN!",
+   "anchor": "lower_mid",
+   "style": "normal"
+  }
+ ],
+ "sfx": [],
+ "extra_sfx": [],
+ "beds": [],
+ "voices": [
+  {
+   "start": 0.25,
+   "end": 2.05,
+   "who": "uncle",
+   "text": "டேய் பாலா! நீ இங்க என்ன பண்ற?",
+   "style": "delighted to have caught somebody"
+  },
+  {
+   "start": 2.6,
+   "end": 4.94,
+   "who": "hero",
+   "text": "நான் பாலா இல்ல அங்கிள்... அவனோட ட்வின்!",
+   "style": "first idea in his head, regrets it halfway"
+  },
+  {
+   "start": 5.49,
+   "end": 7.0,
+   "who": "divya",
+   "text": "அண்ணா, இந்த சேர் காலியா?",
+   "style": "sudden polite stranger, sweet and cold"
+  },
+  {
+   "start": 7.55,
+   "end": 9.64,
+   "who": "appa",
+   "text": "வாடா! லைப்ரரி எப்படி இருந்துச்சு?",
+   "style": "much too friendly"
+  },
+  {
+   "start": 10.19,
+   "end": 12.13,
+   "who": "hero",
+   "text": "ரொம்ப அமைதியா இருந்துச்சுப்பா!",
+   "style": "confident, thinks he is safe"
+  },
+  {
+   "start": 12.68,
+   "end": 15.64,
+   "who": "appa",
+   "text": "லைப்ரரில ஒரு ஜூஸுக்கு ரெண்டு ஸ்ட்ரா குடுக்குறாங்களா?",
+   "style": "slow, each word a nail"
+  },
+  {
+   "start": 16.19,
+   "end": 19.73,
+   "who": "amma",
+   "text": "மணி அண்ணே, உங்களுக்கு சுகர் ஆச்சே! ஜூஸ் கடையில என்ன பண்ணீங்க?",
+   "style": "sweet at first, then the trap shuts"
+  },
+  {
+   "start": 20.28,
+   "end": 22.04,
+   "who": "uncle",
+   "text": "அது நான் இல்லம்மா... என் ட்வின்!",
+   "style": "caught, very small voice"
+  }
+ ]
+}

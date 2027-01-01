@@ -1,0 +1,116 @@
+{
+ "episode_id": "missed_calls",
+ "title": "27 Missed Calls",
+ "fps": 30,
+ "duration_sec": 20.8,
+ "preview_timestamps": [
+  1.0,
+  10.4,
+  18.8
+ ],
+ "captions": [
+  {
+   "start": 0.25,
+   "end": 3.36,
+   "text": "AMMA! WHAT HAPPENED? I'M RUNNING HOME!",
+   "anchor": "top_hook",
+   "style": "wtf_yellow"
+  },
+  {
+   "start": 3.61,
+   "end": 6.72,
+   "text": "NOTHING. BRING CORIANDER.",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 6.97,
+   "end": 9.21,
+   "text": "27 MISSED CALLS FOR THIS?",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 9.46,
+   "end": 11.23,
+   "text": "THIS IS MINT!",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 11.48,
+   "end": 14.3,
+   "text": "WHAT HAPPENED? I GOT 27 CALLS TOO!",
+   "anchor": "lower_mid",
+   "style": "boss_red"
+  },
+  {
+   "start": 14.55,
+   "end": 16.07,
+   "text": "THIS IS MINT TOO!",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 16.32,
+   "end": 18.96,
+   "text": "OH... THE CORIANDER WAS HERE ALL ALONG",
+   "anchor": "lower_mid",
+   "style": "normal"
+  }
+ ],
+ "sfx": [],
+ "extra_sfx": [],
+ "beds": [],
+ "voices": [
+  {
+   "start": 0.25,
+   "end": 3.06,
+   "who": "hero",
+   "text": "அம்மா! யாருக்கு என்ன ஆச்சு? ஓடி வந்துட்டு இருக்கேன்!",
+   "style": "running, out of breath, terrified"
+  },
+  {
+   "start": 3.61,
+   "end": 6.42,
+   "who": "amma",
+   "text": "ஒண்ணும் இல்லடா. வரும்போது கொத்தமல்லி வாங்கிட்டு வா.",
+   "style": "perfectly calm, stirring something"
+  },
+  {
+   "start": 6.97,
+   "end": 8.91,
+   "who": "hero",
+   "text": "இதுக்கா இருபத்தேழு மிஸ்டு கால்?",
+   "style": "stops dead, cannot believe it"
+  },
+  {
+   "start": 9.46,
+   "end": 10.93,
+   "who": "amma",
+   "text": "டேய்... இது புதினா!",
+   "style": "sniffs, deeply disappointed"
+  },
+  {
+   "start": 11.48,
+   "end": 14.0,
+   "who": "appa",
+   "text": "என்ன ஆச்சு? எனக்கும் இருபத்தேழு மிஸ்டு கால்!",
+   "style": "panting, alarmed for the first time in his life"
+  },
+  {
+   "start": 14.55,
+   "end": 15.77,
+   "who": "amma",
+   "text": "இதுவும் புதினா!",
+   "style": "sniffs the second bunch, tired of these men"
+  },
+  {
+   "start": 16.32,
+   "end": 18.66,
+   "who": "amma",
+   "text": "அட... கொத்தமல்லி இங்கயே இருக்கு!",
+   "style": "small surprised voice, not sorry at all"
+  }
+ ]
+}

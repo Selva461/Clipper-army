@@ -1,0 +1,130 @@
+{
+ "episode_id": "street_statue",
+ "title": "The Second Statue",
+ "fps": 30,
+ "duration_sec": 24.0,
+ "preview_timestamps": [
+  1.0,
+  12.0,
+  22.0
+ ],
+ "captions": [
+  {
+   "start": 0.25,
+   "end": 2.06,
+   "text": "HEY KID! GET DOWN!",
+   "anchor": "top_hook",
+   "style": "wtf_yellow"
+  },
+  {
+   "start": 2.31,
+   "end": 4.51,
+   "text": "I'M NOT A KID. I'M A STATUE!",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 4.76,
+   "end": 7.15,
+   "text": "SINCE WHEN DO STATUES TALK?",
+   "anchor": "lower_mid",
+   "style": "boss_red"
+  },
+  {
+   "start": 7.4,
+   "end": 11.2,
+   "text": "I SAID I'M STUDYING AT GUNA'S. APPA IS RIGHT THERE!",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 11.45,
+   "end": 13.98,
+   "text": "THEN THE STATUE HAS TO GO",
+   "anchor": "lower_mid",
+   "style": "boss_red"
+  },
+  {
+   "start": 14.23,
+   "end": 16.33,
+   "text": "CAREFUL! THE STATUE WILL BREAK!",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 16.58,
+   "end": 19.22,
+   "text": "MR STATUE... KNOW THE WAY HOME?",
+   "anchor": "lower_mid",
+   "style": "boss_red"
+  },
+  {
+   "start": 19.47,
+   "end": 22.15,
+   "text": "WALK! FOR A MONTH YOU'RE A STATUE AT HOME!",
+   "anchor": "lower_mid",
+   "style": "boss_red"
+  }
+ ],
+ "sfx": [],
+ "extra_sfx": [],
+ "beds": [],
+ "voices": [
+  {
+   "start": 0.25,
+   "end": 1.76,
+   "who": "police",
+   "text": "டேய் தம்பி! கீழே இறங்கு!",
+   "style": "shouting up from the ground, stern and tired"
+  },
+  {
+   "start": 2.31,
+   "end": 4.21,
+   "who": "hero",
+   "text": "சார், நான் தம்பி இல்ல... நான் சிலை!",
+   "style": "through closed teeth, trying not to move his lips, completely serious"
+  },
+  {
+   "start": 4.76,
+   "end": 6.85,
+   "who": "police",
+   "text": "சிலை எப்படா பேச ஆரம்பிச்சுது?",
+   "style": "dry, hands on hips, really wants to know"
+  },
+  {
+   "start": 7.4,
+   "end": 10.9,
+   "who": "hero",
+   "text": "சார், குணா வீட்ல படிக்கிறேன்னு சொன்னேன்... அப்பா அங்க நிக்கிறாரு!",
+   "style": "panicked whisper, confessing, begging"
+  },
+  {
+   "start": 11.45,
+   "end": 13.68,
+   "who": "police",
+   "text": "அப்போ சிலைய தூக்கிட வேண்டியது தான்!",
+   "style": "decides, official and loud, to his colleague"
+  },
+  {
+   "start": 14.23,
+   "end": 16.03,
+   "who": "hero",
+   "text": "மெதுவா சார்! சிலை உடைஞ்சிடும்!",
+   "style": "being carried, worried like the owner of an expensive vase"
+  },
+  {
+   "start": 16.58,
+   "end": 18.92,
+   "who": "appa",
+   "text": "சிலை சார்... வீட்டுக்கு வழி தெரியுமா?",
+   "style": "terribly polite, dangerous calm"
+  },
+  {
+   "start": 19.47,
+   "end": 21.85,
+   "who": "appa",
+   "text": "நட! இன்னும் ஒரு மாசம், நீ வீட்ல தான் சிலை!",
+   "style": "the order first, then the sentence like a judge"
+  }
+ ]
+}

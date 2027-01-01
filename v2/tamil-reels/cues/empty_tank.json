@@ -1,0 +1,116 @@
+{
+ "episode_id": "empty_tank",
+ "title": "Only to the Corner",
+ "fps": 30,
+ "duration_sec": 20.4,
+ "preview_timestamps": [
+  1.0,
+  10.2,
+  18.4
+ ],
+ "captions": [
+  {
+   "start": 0.25,
+   "end": 2.35,
+   "text": "WHO TOOK THE BIKE YESTERDAY?",
+   "anchor": "top_hook",
+   "style": "wtf_yellow"
+  },
+  {
+   "start": 2.6,
+   "end": 5.09,
+   "text": "ME, PA... ONLY TO THE STREET CORNER!",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 5.34,
+   "end": 8.31,
+   "text": "WHEN DID PONDICHERRY BEACH MOVE TO OUR CORNER?",
+   "anchor": "lower_mid",
+   "style": "boss_red"
+  },
+  {
+   "start": 8.56,
+   "end": 11.05,
+   "text": "PA... I LEFT SOME PETROL!",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 11.3,
+   "end": 13.94,
+   "text": "YES... ONLY THE SMELL IS LEFT!",
+   "anchor": "lower_mid",
+   "style": "boss_red"
+  },
+  {
+   "start": 14.19,
+   "end": 16.54,
+   "text": "PA... HOW FAR IS THE OFFICE?",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 16.79,
+   "end": 18.6,
+   "text": "ONLY TO THE STREET CORNER!",
+   "anchor": "lower_mid",
+   "style": "boss_red"
+  }
+ ],
+ "sfx": [],
+ "extra_sfx": [],
+ "beds": [],
+ "voices": [
+  {
+   "start": 0.25,
+   "end": 2.05,
+   "who": "appa",
+   "text": "நேத்து வண்டி எடுத்தது யாரு?",
+   "style": "out of breath from pushing, quiet anger"
+  },
+  {
+   "start": 2.6,
+   "end": 4.79,
+   "who": "hero",
+   "text": "நான் தான்பா... தெரு முனை வரைக்கும் தான்!",
+   "style": "innocent, too quick"
+  },
+  {
+   "start": 5.34,
+   "end": 8.01,
+   "who": "appa",
+   "text": "தெரு முனைக்கு எப்போடா பாண்டிச்சேரி பீச் வந்துச்சு?",
+   "style": "reads a parking ticket, dry as dust"
+  },
+  {
+   "start": 8.56,
+   "end": 10.75,
+   "who": "hero",
+   "text": "அப்பா... பெட்ரோல் கொஞ்சம் மிச்சம் வெச்சேனே!",
+   "style": "offers it like a good deed"
+  },
+  {
+   "start": 11.3,
+   "end": 13.64,
+   "who": "appa",
+   "text": "ஆமா... வாசனை மட்டும் மிச்சம் இருக்கு!",
+   "style": "slow nod, sniffs"
+  },
+  {
+   "start": 14.19,
+   "end": 16.24,
+   "who": "hero",
+   "text": "அப்பா... ஆஃபீஸ் இன்னும் எவ்ளோ தூரம்?",
+   "style": "pushing a heavy bike, nearly dead"
+  },
+  {
+   "start": 16.79,
+   "end": 18.3,
+   "who": "appa",
+   "text": "தெரு முனை வரைக்கும் தான்!",
+   "style": "cheerful, enjoying the ride, his son's own words"
+  }
+ ]
+}
