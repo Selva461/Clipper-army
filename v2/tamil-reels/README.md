@@ -16,6 +16,8 @@ Without a graphics card set `INVENT_SOFTWARE=1` (10 to 15 minutes a Reel with fo
 | `web/set.js` | hall, doorway, bedroom, props, bedsheet, dome, the endless hall |
 | `web/outside.js`, `web/night.js` | front of the house with a kolam, ECR, bike, beach, night sky; fireworks |
 | `web/rooms.js` | the office behind a video call, the gym, the kitchen at night, and what belongs in them |
+| `web/apps.js`, `web/things.js` | a phone big enough to read (alarms, invented food app, bill, stars); household things, how somebody lies in bed, a plain bright room |
+| `noises.py` | sounds of a house: alarm, snoring, steel plate, doorbell, stomach |
 | `web/people.js` | hero, Appa, Amma, the friend, the laundry; faces and poses |
 | `web/stage.js`, `web/fx.js`, `web/overlay.js` | light moods and camera; boom, sparks, sweat, wind; glow, speed lines, captions |
 | `web/life.js` | what bodies do by themselves: springs for hair, hands, strings and cloth, stretch at speed, blinks |

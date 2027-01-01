@@ -2,7 +2,7 @@
  "episode_id": "one_book",
  "title": "One Book a Week",
  "fps": 30,
- "duration_sec": 14,
+ "duration_sec": 15.0,
  "preview_timestamps": [
   1.2,
   3.5,
@@ -35,15 +35,137 @@
   },
   {
    "start": 11.3,
-   "end": 14,
+   "end": 15,
    "text": "IT WORKS ON APPA TOO",
    "anchor": "lower_mid",
    "style": "normal"
   }
  ],
- "sfx": [],
- "extra_sfx": [],
- "beds": [],
+ "sfx": [
+  {
+   "time": 7.86,
+   "tag": "book_falls",
+   "volume": 1.0,
+   "fallback_synth": "heavy_thud"
+  },
+  {
+   "time": 8.5,
+   "tag": "snore",
+   "volume": 0.7,
+   "fallback_synth": "snore"
+  }
+ ],
+ "extra_sfx": [
+  {
+   "time": 1.45,
+   "tag": "poke",
+   "volume": 0.4,
+   "fallback_synth": "boing"
+  },
+  {
+   "time": 2.75,
+   "tag": "pat",
+   "volume": 0.4,
+   "fallback_synth": "cloth_snap"
+  },
+  {
+   "time": 3.15,
+   "tag": "pat",
+   "volume": 0.4,
+   "fallback_synth": "cloth_snap"
+  },
+  {
+   "time": 3.3,
+   "tag": "tower",
+   "volume": 0.5,
+   "fallback_synth": "creak"
+  },
+  {
+   "time": 4.3,
+   "tag": "joke_record_scratch",
+   "volume": 0.6,
+   "fallback_synth": "record_scratch"
+  },
+  {
+   "time": 5.55,
+   "tag": "nod",
+   "volume": 0.25,
+   "fallback_synth": "slide_down"
+  },
+  {
+   "time": 8.15,
+   "tag": "joke_sad_trombone",
+   "volume": 0.3,
+   "fallback_synth": "sad_trombone"
+  },
+  {
+   "time": 10.9,
+   "tag": "joke_rimshot",
+   "volume": 0.4,
+   "fallback_synth": "rimshot"
+  },
+  {
+   "time": 11.25,
+   "tag": "book_up",
+   "volume": 0.4,
+   "fallback_synth": "cloth_snap"
+  },
+  {
+   "time": 12.0,
+   "tag": "asleep",
+   "volume": 0.4,
+   "fallback_synth": "slide_down"
+  },
+  {
+   "time": 13.0,
+   "tag": "snore",
+   "volume": 0.8,
+   "fallback_synth": "snore"
+  },
+  {
+   "time": 13.95,
+   "tag": "snore",
+   "volume": 0.8,
+   "fallback_synth": "snore"
+  }
+ ],
+ "beds": [
+  {
+   "start": 0.0,
+   "end": 4.2,
+   "kind": "mass",
+   "volume": 0.6,
+   "tune": 1
+  },
+  {
+   "start": 4.4,
+   "end": 7.6,
+   "kind": "sad",
+   "volume": 0.5,
+   "tune": 0
+  },
+  {
+   "start": 9.0,
+   "end": 11.1,
+   "kind": "dream",
+   "volume": 0.5,
+   "tune": 0
+  },
+  {
+   "start": 11.3,
+   "end": 12.8,
+   "kind": "sly",
+   "volume": 0.5,
+   "tune": 1
+  },
+  {
+   "start": 13.1,
+   "end": 15.0,
+   "kind": "dream",
+   "volume": 0.4,
+   "tune": 0
+  }
+ ],
  "voices": [
   {
    "start": 0.2,

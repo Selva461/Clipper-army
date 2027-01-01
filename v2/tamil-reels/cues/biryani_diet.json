@@ -48,9 +48,138 @@
    "style": "normal"
   }
  ],
- "sfx": [],
- "extra_sfx": [],
- "beds": [],
+ "sfx": [
+  {
+   "time": 1.75,
+   "tag": "chips_land",
+   "volume": 0.5,
+   "fallback_synth": "heavy_thud"
+  },
+  {
+   "time": 15.57,
+   "tag": "caught",
+   "volume": 0.8,
+   "fallback_synth": "horror_sting"
+  }
+ ],
+ "extra_sfx": [
+  {
+   "time": 1.15,
+   "tag": "throw",
+   "volume": 0.6,
+   "fallback_synth": "whoosh"
+  },
+  {
+   "time": 3.5,
+   "tag": "joke_rimshot",
+   "volume": 0.4,
+   "fallback_synth": "rimshot"
+  },
+  {
+   "time": 4.55,
+   "tag": "side_eye",
+   "volume": 0.3,
+   "fallback_synth": "creak"
+  },
+  {
+   "time": 5.9,
+   "tag": "lid",
+   "volume": 0.25,
+   "fallback_synth": "plate_clang"
+  },
+  {
+   "time": 7.25,
+   "tag": "lid_opens",
+   "volume": 0.9,
+   "fallback_synth": "magic_shield"
+  },
+  {
+   "time": 8.5,
+   "tag": "nila",
+   "volume": 0.4,
+   "fallback_synth": "slide_up"
+  },
+  {
+   "time": 9.32,
+   "tag": "plate",
+   "volume": 0.6,
+   "fallback_synth": "plate_clang"
+  },
+  {
+   "time": 9.3,
+   "tag": "dash",
+   "volume": 0.5,
+   "fallback_synth": "cartoon_sprint"
+  },
+  {
+   "time": 12.55,
+   "tag": "jab",
+   "volume": 0.3,
+   "fallback_synth": "sharp_click"
+  },
+  {
+   "time": 14.25,
+   "tag": "joke_record_scratch",
+   "volume": 0.6,
+   "fallback_synth": "record_scratch"
+  },
+  {
+   "time": 15.6,
+   "tag": "joke_dun_dun_dun",
+   "volume": 0.5,
+   "fallback_synth": "dun_dun_dun"
+  },
+  {
+   "time": 16.5,
+   "tag": "joke_crickets",
+   "volume": 0.3,
+   "fallback_synth": "crickets"
+  }
+ ],
+ "beds": [
+  {
+   "start": 0.0,
+   "end": 3.4,
+   "kind": "mass",
+   "volume": 0.62,
+   "tune": 0
+  },
+  {
+   "start": 3.7,
+   "end": 7.1,
+   "kind": "sly",
+   "volume": 0.52,
+   "tune": 0
+  },
+  {
+   "start": 7.3,
+   "end": 9.2,
+   "kind": "glow",
+   "volume": 0.7,
+   "tune": 0
+  },
+  {
+   "start": 9.5,
+   "end": 14.1,
+   "kind": "kuthu",
+   "volume": 0.62,
+   "tune": 1
+  },
+  {
+   "start": 14.6,
+   "end": 15.5,
+   "kind": "sly",
+   "volume": 0.4,
+   "tune": 1
+  },
+  {
+   "start": 16.0,
+   "end": 17.0,
+   "kind": "sad",
+   "volume": 0.4,
+   "tune": 0
+  }
+ ],
  "voices": [
   {
    "start": 0.2,
