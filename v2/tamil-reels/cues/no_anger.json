@@ -30,21 +30,21 @@
    "start": 4.8,
    "end": 7.1,
    "text": "IT JUST TURNED GREEN!",
-   "anchor": "lower_mid",
+   "anchor": "top_hook",
    "style": "normal"
   },
   {
    "start": 7.3,
    "end": 9.6,
    "text": "IN A HURRY? THEN FLY!",
-   "anchor": "lower_mid",
+   "anchor": "top_hook",
    "style": "normal"
   },
   {
    "start": 10.48,
    "end": 13.23,
    "text": "APPA: \"SHOULD I FLY?\"",
-   "anchor": "lower_mid",
+   "anchor": "top_hook",
    "style": "normal"
   },
   {
