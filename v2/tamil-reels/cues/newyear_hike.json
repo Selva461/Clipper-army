@@ -197,7 +197,16 @@
    "who": "hero",
    "text": "சார்... மூணா? முப்பதா?",
    "style": "careful, hopeful",
-   "take": []
+   "take": [
+    [
+     0.0,
+     0.49
+    ],
+    [
+     0.74,
+     2.04
+    ]
+   ]
   },
   {
    "start": 4.7,
@@ -213,7 +222,12 @@
    "who": "hero",
    "text": "என்ன லிஸ்ட் சார்?",
    "style": "smiling, still hopeful",
-   "take": []
+   "take": [
+    [
+     2.44,
+     3.35
+    ]
+   ]
   },
   {
    "start": 8.7,
@@ -229,7 +243,16 @@
    "who": "appa",
    "text": "மூணா? டீக்கு கூட பத்தாது!",
    "style": "dry contempt, holding a glass of tea",
-   "take": []
+   "take": [
+    [
+     0.0,
+     0.61
+    ],
+    [
+     1.35,
+     2.53
+    ]
+   ]
   },
   {
    "start": 13.1,
@@ -237,7 +260,20 @@
    "who": "hero",
    "text": "அப்பா... வேலையே போச்சு!",
    "style": "tiny broken voice",
-   "take": []
+   "take": [
+    [
+     3.75,
+     3.93
+    ],
+    [
+     4.31,
+     4.73
+    ],
+    [
+     5.15,
+     6.24
+    ]
+   ]
   },
   {
    "start": 15.0,
@@ -245,7 +281,20 @@
    "who": "appa",
    "text": "வீட்ல வேலை இருக்கு. ஹைக்... மூணு பர்சன்ட்.",
    "style": "kind but hiding it, businesslike",
-   "take": []
+   "take": [
+    [
+     2.93,
+     3.97
+    ],
+    [
+     4.52,
+     4.9
+    ],
+    [
+     5.3,
+     6.1
+    ]
+   ]
   },
   {
    "start": 17.6,
@@ -253,7 +302,12 @@
    "who": "hero",
    "text": "கேள்வியே இல்ல சார்!",
    "style": "instant soldier, has learned his lesson",
-   "take": []
+   "take": [
+    [
+     6.64,
+     7.7
+    ]
+   ]
   }
  ]
 }

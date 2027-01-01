@@ -204,12 +204,25 @@
  ],
  "voices": [
   {
-   "start": 0.2,
-   "end": 3.7,
+   "start": 0.08,
+   "end": 3.8,
    "who": "hero",
    "text": "இன்னைக்கு ஃப்ரைடே! ஃப்ரைடேல ஸ்டார்ட் பண்ணா ஃப்ளோ வராது!",
    "style": "expert on habits, very sure of himself",
-   "take": []
+   "take": [
+    [
+     0.0,
+     1.96
+    ],
+    [
+     2.11,
+     2.25
+    ],
+    [
+     2.42,
+     4.69
+    ]
+   ]
   },
   {
    "start": 3.9,
@@ -217,15 +230,29 @@
    "who": "friend",
    "text": "அப்போ சாட்டர்டே?",
    "style": "innocent question",
-   "take": []
+   "take": [
+    [
+     0.0,
+     0.65
+    ]
+   ]
   },
   {
    "start": 5.2,
-   "end": 7.7,
+   "end": 7.8,
    "who": "hero",
    "text": "வீக்கெண்ட்ல யாராவது கஷ்டப்படுவாங்களா?",
    "style": "shocked by the idea",
-   "take": []
+   "take": [
+    [
+     5.55,
+     6.22
+    ],
+    [
+     6.38,
+     8.59
+    ]
+   ]
   },
   {
    "start": 7.9,
@@ -233,7 +260,12 @@
    "who": "friend",
    "text": "அப்போ சண்டே?",
    "style": "still innocent",
-   "take": []
+   "take": [
+    [
+     1.05,
+     1.8
+    ]
+   ]
   },
   {
    "start": 9.1,
@@ -241,7 +273,16 @@
    "who": "hero",
    "text": "சண்டே சிக்கன் சாப்பிடாம எப்படி?",
    "style": "as if quoting the law",
-   "take": []
+   "take": [
+    [
+     8.99,
+     9.84
+    ],
+    [
+     9.99,
+     10.87
+    ]
+   ]
   },
   {
    "start": 11.6,
@@ -249,7 +290,16 @@
    "who": "hero",
    "text": "கரெக்டா மண்டேல இருந்து ஸ்டார்ட்!",
    "style": "heroic vow",
-   "take": []
+   "take": [
+    [
+     11.27,
+     11.68
+    ],
+    [
+     11.87,
+     13.21
+    ]
+   ]
   },
   {
    "start": 14.2,
@@ -257,23 +307,46 @@
    "who": "friend",
    "text": "டேய், மண்டே வந்துருச்சு!",
    "style": "cheerful alarm",
-   "take": []
+   "take": [
+    [
+     2.21,
+     2.6
+    ],
+    [
+     2.92,
+     3.99
+    ]
+   ]
   },
   {
    "start": 16.0,
-   "end": 18.4,
+   "end": 18.7,
    "who": "hero",
    "text": "மண்டே பிசி டா... பிப்ரவரி ஒண்ணு, பக்கா!",
    "style": "slippery, already leaving",
-   "take": []
+   "take": [
+    [
+     13.61,
+     16.75
+    ],
+    [
+     17.51,
+     17.6
+    ]
+   ]
   },
   {
    "start": 18.8,
-   "end": 21.1,
+   "end": 21.25,
    "who": "appa",
    "text": "பிப்ரவரி ஒண்ணும்... மண்டே தான் டா.",
    "style": "dry as dust, holding the calendar",
-   "take": []
+   "take": [
+    [
+     0.0,
+     2.7
+    ]
+   ]
   }
  ]
 }

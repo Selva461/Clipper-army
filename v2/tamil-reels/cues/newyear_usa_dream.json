@@ -171,52 +171,106 @@
  ],
  "voices": [
   {
-   "start": 0.15,
-   "end": 5.75,
+   "start": 0.08,
+   "end": 5.8,
    "who": "hero",
    "text": "ஐடி கைஸ்! யூரோப், அமெரிக்கா போய் ஐடில வேலை பார்க்கணும்னு நினைச்சிட்டு இருக்கிறவங்கெல்லாம்... நல்லா கேட்டுக்கோங்க!",
    "style": "grand press conference, a fast and proud salesman of dreams",
-   "take": []
+   "take": [
+    [
+     0.0,
+     7.45
+    ]
+   ]
   },
   {
    "start": 5.9,
-   "end": 10.4,
+   "end": 10.6,
    "who": "hero",
    "text": "உங்களுக்கு இந்தியாவிலேயே அமெரிக்கா வெஸ்டர்ன் வாழ்க்கை வாழ ஒரு சந்தர்ப்பம் கிடைச்சிருக்கு!",
    "style": "announcing the best news of the year, voice rising",
-   "take": []
+   "take": [
+    [
+     7.85,
+     13.12
+    ]
+   ]
   },
   {
-   "start": 10.7,
-   "end": 12.9,
+   "start": 10.68,
+   "end": 13.0,
    "who": "hero",
    "text": "ட்வென்டி ட்வென்டி செவன்ல... தண்ணி கிடையாது!",
    "style": "same proud smile, as if no water were the first prize",
-   "take": []
+   "take": [
+    [
+     13.52,
+     15.24
+    ],
+    [
+     15.69,
+     16.98
+    ]
+   ]
   },
   {
    "start": 13.1,
-   "end": 16.6,
+   "end": 16.8,
    "who": "hero",
    "text": "ஸோ... எல்லாரும் ரெடியா இருங்க... வித் டிஷ்யூ பேப்பர், இன் த டாய்லெட்!",
    "style": "heroic slogan, last words in proud English",
-   "take": []
+   "take": [
+    [
+     17.37,
+     18.06
+    ],
+    [
+     18.3,
+     20.1
+    ],
+    [
+     20.35,
+     22.33
+    ]
+   ]
   },
   {
-   "start": 16.9,
-   "end": 19.1,
+   "start": 16.88,
+   "end": 19.4,
    "who": "appa",
    "text": "டேய்! ஒரு ஆளுக்கு... ஒரே ஒரு ஷீட் தான்!",
    "style": "strict, counting every sheet",
-   "take": []
+   "take": [
+    [
+     0.0,
+     0.2
+    ],
+    [
+     0.92,
+     2.04
+    ],
+    [
+     2.41,
+     4.11
+    ]
+   ]
   },
   {
    "start": 19.5,
-   "end": 21.7,
+   "end": 22.25,
    "who": "hero",
    "text": "அமெரிக்கா வேணாம்... ஒரு மக் தண்ணி போதும்!",
    "style": "sobbing, honest",
-   "take": []
+   "take": [
+    [
+     23.0,
+     24.18
+    ],
+    [
+     24.44,
+     26.4
+    ]
+   ]
   }
  ]
 }

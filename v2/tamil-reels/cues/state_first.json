@@ -214,7 +214,16 @@
    "who": "hero",
    "text": "அப்பா! இந்த வருஷம் நான் தான் ஸ்டேட் ஃபர்ஸ்ட்!",
    "style": "film hero oath, hand on a thick book",
-   "take": []
+   "take": [
+    [
+     0.0,
+     0.44
+    ],
+    [
+     0.71,
+     2.73
+    ]
+   ]
   },
   {
    "start": 2.9,
@@ -222,7 +231,12 @@
    "who": "appa",
    "text": "மொதல்ல மேத்ஸ்ல முப்பத்தஞ்சு எடு.",
    "style": "calm, sipping filter coffee",
-   "take": []
+   "take": [
+    [
+     0.0,
+     1.97
+    ]
+   ]
   },
   {
    "start": 5.4,
@@ -230,7 +244,12 @@
    "who": "hero",
    "text": "நான் சீரியஸா சொல்றேன் பா!",
    "style": "wounded pride",
-   "take": []
+   "take": [
+    [
+     3.13,
+     4.8
+    ]
+   ]
   },
   {
    "start": 7.3,
@@ -238,7 +257,12 @@
    "who": "appa",
    "text": "போன வருஷமும் இதே டயலாக் தான்.",
    "style": "bored, he knows it by heart",
-   "take": []
+   "take": [
+    [
+     2.37,
+     4.34
+    ]
+   ]
   },
   {
    "start": 9.8,
@@ -246,15 +270,25 @@
    "who": "appa",
    "text": "ரிசல்ட் அன்னைக்கு டிவி ரிமோட்ட ஒளிச்சுட்டு ஓடுனியே!",
    "style": "slowly enjoying the evidence",
-   "take": []
+   "take": [
+    [
+     4.74,
+     7.94
+    ]
+   ]
   },
   {
    "start": 13.4,
-   "end": 14.9,
+   "end": 15.05,
    "who": "hero",
    "text": "அது... ஸ்ட்ராட்டஜி பா.",
    "style": "caught, tiny",
-   "take": []
+   "take": [
+    [
+     5.2,
+     7.02
+    ]
+   ]
   },
   {
    "start": 15.3,
@@ -262,7 +296,16 @@
    "who": "appa",
    "text": "போ! போய் பால் வாங்கிட்டு வா.",
    "style": "end of the discussion",
-   "take": []
+   "take": [
+    [
+     8.34,
+     8.57
+    ],
+    [
+     8.9,
+     9.71
+    ]
+   ]
   },
   {
    "start": 18.0,
@@ -270,7 +313,12 @@
    "who": "hero",
    "text": "அப்பா! க்யூல நான் தான் ஃபர்ஸ்ட்!",
    "style": "bursting with pride, milk packet as a trophy",
-   "take": []
+   "take": [
+    [
+     7.42,
+     9.62
+    ]
+   ]
   }
  ]
 }

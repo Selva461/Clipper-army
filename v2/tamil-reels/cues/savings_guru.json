@@ -220,15 +220,29 @@
    "who": "hero",
    "text": "இனிமே ஒரு ரூபா கூட வேஸ்ட் பண்ண மாட்டேன்!",
    "style": "motivational speaker, burning eyes",
-   "take": []
+   "take": [
+    [
+     0.0,
+     2.58
+    ]
+   ]
   },
   {
    "start": 3.4,
-   "end": 5.8,
+   "end": 5.94,
    "who": "hero",
    "text": "ஃபுல் சேவிங்ஸ்! மில்லியனர் மைண்ட்செட்!",
    "style": "louder, fist in the air",
-   "take": []
+   "take": [
+    [
+     2.98,
+     4.12
+    ],
+    [
+     4.43,
+     6.01
+    ]
+   ]
   },
   {
    "start": 6.2,
@@ -236,7 +250,24 @@
    "who": "hero",
    "text": "சிக்ஸ்டி பர்சன்ட்... ஆஃப்!",
    "style": "weak whisper, in love with his phone",
-   "take": []
+   "take": [
+    [
+     6.41,
+     6.63
+    ],
+    [
+     6.88,
+     7.08
+    ],
+    [
+     7.59,
+     8.04
+    ],
+    [
+     9.01,
+     9.45
+    ]
+   ]
   },
   {
    "start": 8.3,
@@ -244,7 +275,16 @@
    "who": "hero",
    "text": "ஆஃபர்ல வாங்குனா... அதுவும் சேவிங்ஸ் தானே?",
    "style": "convincing himself",
-   "take": []
+   "take": [
+    [
+     9.85,
+     11.29
+    ],
+    [
+     11.55,
+     13.21
+    ]
+   ]
   },
   {
    "start": 11.8,
@@ -252,7 +292,16 @@
    "who": "appa",
    "text": "மில்லியனர் சார்... பார்சல்!",
    "style": "mock respect of a butler",
-   "take": []
+   "take": [
+    [
+     0.0,
+     1.15
+    ],
+    [
+     1.71,
+     2.17
+    ]
+   ]
   },
   {
    "start": 14.0,
@@ -260,15 +309,29 @@
    "who": "appa",
    "text": "எவ்ளோ சேவ் பண்ண?",
    "style": "innocent question, it is a trap",
-   "take": []
+   "take": [
+    [
+     2.57,
+     3.87
+    ]
+   ]
   },
   {
    "start": 15.5,
-   "end": 17.0,
+   "end": 17.12,
    "who": "hero",
    "text": "நூத்தி இருபது பா!",
    "style": "proud",
-   "take": []
+   "take": [
+    [
+     13.61,
+     13.94
+    ],
+    [
+     14.18,
+     15.56
+    ]
+   ]
   },
   {
    "start": 17.4,
@@ -276,7 +339,20 @@
    "who": "appa",
    "text": "அப்போ... அந்த நூத்தி இருபத குடு!",
    "style": "hand out, cheerful tax collector",
-   "take": []
+   "take": [
+    [
+     4.26,
+     4.4
+    ],
+    [
+     4.55,
+     5.01
+    ],
+    [
+     5.54,
+     6.82
+    ]
+   ]
   }
  ]
 }

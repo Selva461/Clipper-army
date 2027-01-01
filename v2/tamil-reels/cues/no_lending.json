@@ -156,7 +156,12 @@
    "who": "hero",
    "text": "இனிமே யாருக்கும் கடன் தர மாட்டேன்!",
    "style": "boxer before the fight, to the mirror",
-   "take": []
+   "take": [
+    [
+     0.0,
+     1.96
+    ]
+   ]
   },
   {
    "start": 3.0,
@@ -164,7 +169,16 @@
    "who": "hero",
    "text": "நோ! நோ! நோ சொல்லணும்!",
    "style": "training",
-   "take": []
+   "take": [
+    [
+     2.36,
+     2.86
+    ],
+    [
+     3.2,
+     4.01
+    ]
+   ]
   },
   {
    "start": 5.6,
@@ -172,7 +186,12 @@
    "who": "friend",
    "text": "மச்சான், பெட்ரோல் பங்க்ல மாட்டிக்கிட்டேன். ஒரு ஐநூறு!",
    "style": "on the phone, tragic",
-   "take": []
+   "take": [
+    [
+     0.0,
+     2.57
+    ]
+   ]
   },
   {
    "start": 8.7,
@@ -180,7 +199,12 @@
    "who": "friend",
    "text": "நைட்டே தரேன் டா!",
    "style": "the oldest lie in the world",
-   "take": []
+   "take": [
+    [
+     2.97,
+     3.99
+    ]
+   ]
   },
   {
    "start": 10.5,
@@ -188,7 +212,16 @@
    "who": "hero",
    "text": "உனக்கு இல்லாத காசா டா? அனுப்பிட்டேன்!",
    "style": "melts like butter",
-   "take": []
+   "take": [
+    [
+     4.41,
+     5.91
+    ],
+    [
+     6.24,
+     6.79
+    ]
+   ]
   },
   {
    "start": 13.1,
@@ -196,7 +229,12 @@
    "who": "hero",
    "text": "ச்சே!",
    "style": "slaps his own forehead",
-   "take": []
+   "take": [
+    [
+     7.18,
+     8.08
+    ]
+   ]
   },
   {
    "start": 14.7,
@@ -204,7 +242,16 @@
    "who": "appa",
    "text": "சரி... என் ஐநூறு எப்போ தருவ?",
    "style": "standing behind him in the mirror, very calm",
-   "take": []
+   "take": [
+    [
+     0.0,
+     0.47
+    ],
+    [
+     0.85,
+     2.05
+    ]
+   ]
   }
  ]
 }

@@ -194,15 +194,29 @@
    "who": "friend",
    "text": "டேய், ஜிம் போலயா?",
    "style": "in full gym dress with a headband",
-   "take": []
+   "take": [
+    [
+     0.0,
+     0.23
+    ],
+    [
+     0.44,
+     1.29
+    ]
+   ]
   },
   {
    "start": 2.1,
-   "end": 4.6,
+   "end": 4.8,
    "who": "hero",
    "text": "ஷோல்டர் புடிச்சிக்கிச்சு. டாக்டர் ரெஸ்ட் சொன்னாரு.",
    "style": "suffering beautifully in bed",
-   "take": []
+   "take": [
+    [
+     0.0,
+     3.06
+    ]
+   ]
   },
   {
    "start": 4.9,
@@ -210,7 +224,12 @@
    "who": "friend",
    "text": "எந்த டாக்டர்?",
    "style": "suspicious",
-   "take": []
+   "take": [
+    [
+     1.69,
+     2.4
+    ]
+   ]
   },
   {
    "start": 6.5,
@@ -218,7 +237,12 @@
    "who": "hero",
    "text": "என் மனசாட்சி தான் டாக்டர்!",
    "style": "solemn",
-   "take": []
+   "take": [
+    [
+     3.46,
+     5.02
+    ]
+   ]
   },
   {
    "start": 8.8,
@@ -226,7 +250,16 @@
    "who": "friend",
    "text": "அட! எனக்கும் அதே டாக்டர் தான்!",
    "style": "delighted, drops onto the bed",
-   "take": []
+   "take": [
+    [
+     2.81,
+     3.13
+    ],
+    [
+     3.32,
+     4.48
+    ]
+   ]
   },
   {
    "start": 11.3,
@@ -234,7 +267,16 @@
    "who": "amma",
    "text": "அதே டாக்டர் தான்... கஷாயம் குடுக்க சொன்னாரு!",
    "style": "sweet, unstoppable",
-   "take": []
+   "take": [
+    [
+     0.0,
+     1.42
+    ],
+    [
+     1.61,
+     3.07
+    ]
+   ]
   }
  ]
 }

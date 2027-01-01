@@ -191,11 +191,20 @@
  "voices": [
   {
    "start": 0.2,
-   "end": 2.3,
+   "end": 2.5,
    "who": "friend",
    "text": "மச்சான்! போலீஸே பயந்துட்டாங்க டா!",
    "style": "shouting over the wind on a bike, thrilled and very wrong",
-   "take": []
+   "take": [
+    [
+     0.0,
+     0.73
+    ],
+    [
+     0.99,
+     2.84
+    ]
+   ]
   },
   {
    "start": 2.6,
@@ -216,15 +225,41 @@
    "who": "police",
    "text": "சூப்பர் வீடியோ... தம்பி.",
    "style": "quiet, delighted, dangerous",
-   "take": []
+   "take": [
+    [
+     0.0,
+     0.46
+    ],
+    [
+     0.75,
+     1.63
+    ],
+    [
+     2.54,
+     2.87
+    ]
+   ]
   },
   {
    "start": 7.4,
-   "end": 9.3,
+   "end": 9.7,
    "who": "police",
    "text": "இன்னொரு வீடியோ எடுக்கலாமா?",
    "style": "far too friendly, smiling at the door",
-   "take": []
+   "take": [
+    [
+     3.81,
+     4.91
+    ],
+    [
+     5.07,
+     5.31
+    ],
+    [
+     5.53,
+     6.64
+    ]
+   ]
   },
   {
    "start": 9.8,
@@ -244,12 +279,29 @@
    ]
   },
   {
-   "start": 12.5,
-   "end": 14.3,
+   "start": 12.3,
+   "end": 14.5,
    "who": "appa",
    "text": "கட்! அழுகை பத்தல!",
    "style": "film director shouting, very disappointed",
-   "take": []
+   "take": [
+    [
+     0.0,
+     0.62
+    ],
+    [
+     0.93,
+     1.74
+    ],
+    [
+     1.98,
+     2.3
+    ],
+    [
+     2.98,
+     3.67
+    ]
+   ]
   },
   {
    "start": 14.6,
@@ -257,15 +309,33 @@
    "who": "friend",
    "text": "இன்னொரு டேக்கா?",
    "style": "exhausted and crying",
-   "take": []
+   "take": [
+    [
+     3.24,
+     3.34
+    ],
+    [
+     3.7,
+     4.91
+    ]
+   ]
   },
   {
    "start": 16.4,
-   "end": 18.6,
+   "end": 18.72,
    "who": "appa",
    "text": "பாத்தியா? அழுதா தான் வைரல்!",
    "style": "proud director, dry as dust",
-   "take": []
+   "take": [
+    [
+     4.07,
+     5.24
+    ],
+    [
+     5.66,
+     6.97
+    ]
+   ]
   }
  ]
 }

@@ -160,11 +160,20 @@
  "voices": [
   {
    "start": 0.2,
-   "end": 2.0,
+   "end": 2.11,
    "who": "friend",
    "text": "முறுக்கு டா! பர்ன் அவுட் பண்ணு!",
    "style": "screaming with excitement",
-   "take": []
+   "take": [
+    [
+     0.0,
+     0.95
+    ],
+    [
+     1.17,
+     2.25
+    ]
+   ]
   },
   {
    "start": 2.3,
@@ -172,7 +181,12 @@
    "who": "hero",
    "text": "ஊரே காணாம போயிடும் டா!",
    "style": "boasting like a film hero",
-   "take": []
+   "take": [
+    [
+     0.0,
+     1.85
+    ]
+   ]
   },
   {
    "start": 6.9,
@@ -180,7 +194,12 @@
    "who": "friend",
    "text": "டயர் வெடிச்சிருச்சு டா!",
    "style": "panicked, coughing",
-   "take": []
+   "take": [
+    [
+     2.65,
+     4.1
+    ]
+   ]
   },
   {
    "start": 9.2,
@@ -188,15 +207,37 @@
    "who": "appa",
    "text": "புது டயர்... நேத்து தான் போட்டேன்.",
    "style": "quiet voice out of the smoke, deadly calm",
-   "take": []
+   "take": [
+    [
+     0.0,
+     0.79
+    ],
+    [
+     1.38,
+     2.58
+    ]
+   ]
   },
   {
    "start": 11.5,
-   "end": 13.0,
+   "end": 13.3,
    "who": "hero",
    "text": "அப்பா... எப்ப வந்தீங்க?",
    "style": "tiny frightened squeak",
-   "take": []
+   "take": [
+    [
+     2.25,
+     3.09
+    ],
+    [
+     3.24,
+     3.64
+    ],
+    [
+     3.8,
+     4.54
+    ]
+   ]
   },
   {
    "start": 13.4,
@@ -204,15 +245,33 @@
    "who": "appa",
    "text": "புகை வேணுமா? கொசு மருந்து அடி!",
    "style": "generous offer that is really a sentence",
-   "take": []
+   "take": [
+    [
+     2.98,
+     4.12
+    ],
+    [
+     4.91,
+     5.81
+    ]
+   ]
   },
   {
    "start": 16.2,
-   "end": 18.4,
+   "end": 18.7,
    "who": "friend",
    "text": "மச்சான்... நெஜமாவே ஊரே காணோம் டா!",
    "style": "coughing, amazed that his friend was right",
-   "take": []
+   "take": [
+    [
+     4.5,
+     4.91
+    ],
+    [
+     6.38,
+     8.65
+    ]
+   ]
   }
  ]
 }

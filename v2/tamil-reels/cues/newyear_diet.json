@@ -189,7 +189,16 @@
    "who": "appa",
    "text": "டயட் ஸ்டார்ட்! இனிமே வடையே வேணாம்!",
    "style": "solemn public vow, hand on his belly",
-   "take": []
+   "take": [
+    [
+     0.0,
+     1.17
+    ],
+    [
+     1.54,
+     2.73
+    ]
+   ]
   },
   {
    "start": 2.6,
@@ -197,7 +206,16 @@
    "who": "amma",
    "text": "பாக்கலாம்... பாக்கலாம்.",
    "style": "does not believe one word, sing-song",
-   "take": []
+   "take": [
+    [
+     0.0,
+     0.87
+    ],
+    [
+     1.16,
+     1.75
+    ]
+   ]
   },
   {
    "start": 4.7,
@@ -205,7 +223,16 @@
    "who": "hero",
    "text": "அம்மா! வீட்ல எலி!",
    "style": "frightened whisper in the dark",
-   "take": []
+   "take": [
+    [
+     0.0,
+     0.51
+    ],
+    [
+     0.66,
+     1.39
+    ]
+   ]
   },
   {
    "start": 8.5,
@@ -213,7 +240,16 @@
    "who": "hero",
    "text": "அப்பா?!",
    "style": "total disbelief",
-   "take": []
+   "take": [
+    [
+     1.79,
+     1.94
+    ],
+    [
+     2.21,
+     2.56
+    ]
+   ]
   },
   {
    "start": 9.8,
@@ -221,7 +257,12 @@
    "who": "appa",
    "text": "வடை கெட்டு போச்சான்னு பாத்தேன்.",
    "style": "mouth full, very dignified",
-   "take": []
+   "take": [
+    [
+     3.13,
+     4.72
+    ]
+   ]
   },
   {
    "start": 12.0,
@@ -229,7 +270,12 @@
    "who": "hero",
    "text": "பத்து வடையுமா?",
    "style": "deeply suspicious",
-   "take": []
+   "take": [
+    [
+     2.96,
+     4.08
+    ]
+   ]
   },
   {
    "start": 14.0,
@@ -237,15 +283,33 @@
    "who": "appa",
    "text": "நூறு ரூபா... அம்மா கிட்ட சொல்லாத!",
    "style": "secret deal, whispering fast",
-   "take": []
+   "take": [
+    [
+     5.11,
+     5.8
+    ],
+    [
+     6.08,
+     7.09
+    ]
+   ]
   },
   {
    "start": 16.5,
-   "end": 18.5,
+   "end": 18.75,
    "who": "amma",
    "text": "ரெண்டு பேருக்கும்... ஒரு மாசம் கஞ்சி!",
    "style": "voice of a judge out of the dark",
-   "take": []
+   "take": [
+    [
+     2.15,
+     3.07
+    ],
+    [
+     3.38,
+     4.88
+    ]
+   ]
   }
  ]
 }

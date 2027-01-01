@@ -169,7 +169,16 @@
    "who": "friend",
    "text": "மச்சி! இந்த வருஷம் கோவா கன்ஃபார்ம்!",
    "style": "explorer announcing an expedition",
-   "take": []
+   "take": [
+    [
+     0.0,
+     0.44
+    ],
+    [
+     0.63,
+     1.97
+    ]
+   ]
   },
   {
    "start": 2.6,
@@ -177,7 +186,12 @@
    "who": "hero",
    "text": "நான் லீவ் அப்ளை பண்றேன்!",
    "style": "on fire",
-   "take": []
+   "take": [
+    [
+     0.0,
+     1.2
+    ]
+   ]
   },
   {
    "start": 4.5,
@@ -185,7 +199,12 @@
    "who": "friend",
    "text": "நான் டிக்கெட் போடுறேன்!",
    "style": "on fire too",
-   "take": []
+   "take": [
+    [
+     2.37,
+     3.25
+    ]
+   ]
   },
   {
    "start": 6.7,
@@ -193,7 +212,16 @@
    "who": "hero",
    "text": "டேய்... எங்க அம்மா...",
    "style": "the blood leaves his face",
-   "take": []
+   "take": [
+    [
+     1.6,
+     1.84
+    ],
+    [
+     2.14,
+     3.02
+    ]
+   ]
   },
   {
    "start": 8.4,
@@ -201,7 +229,16 @@
    "who": "amma",
    "text": "கோவால மழை பெய்யுமாம். வீட்ல இரு!",
    "style": "sweet voice message, final verdict",
-   "take": []
+   "take": [
+    [
+     0.0,
+     1.58
+    ],
+    [
+     2.14,
+     3.1
+    ]
+   ]
   },
   {
    "start": 11.4,
@@ -209,7 +246,16 @@
    "who": "friend",
    "text": "சரி விடு... நெக்ஸ்ட் இயர் போலாம்.",
    "style": "instantly gives up, no pain at all",
-   "take": []
+   "take": [
+    [
+     3.65,
+     4.24
+    ],
+    [
+     4.49,
+     5.22
+    ]
+   ]
   },
   {
    "start": 13.7,
@@ -217,7 +263,16 @@
    "who": "friend",
    "text": "அண்ணா! இன்னொரு ரெண்டு டீ!",
    "style": "happy again",
-   "take": []
+   "take": [
+    [
+     5.62,
+     5.99
+    ],
+    [
+     6.15,
+     6.92
+    ]
+   ]
   },
   {
    "start": 16.2,
@@ -225,7 +280,16 @@
    "who": "appa",
    "text": "நாங்களும் நெக்ஸ்ட் இயர் தான் டா போறோம்... தொண்ணூத்தஞ்சுல இருந்து!",
    "style": "from behind a newspaper, dreamy, 30 years of the same plan",
-   "take": []
+   "take": [
+    [
+     0.0,
+     1.65
+    ],
+    [
+     2.03,
+     3.14
+    ]
+   ]
   }
  ]
 }

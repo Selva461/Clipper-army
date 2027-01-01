@@ -41,3 +41,21 @@ def test_a_line_spelled_another_way_is_still_found():
 def test_a_skipped_line_stops_the_work():
     with pytest.raises(RuntimeError, match="wanted"):
         unbatch.cut(*reading([LINES[0], "xyz qqq", LINES[2]]), PLAN)
+
+
+def test_a_reading_is_brought_to_the_usual_height():
+    t = np.arange(4 * SR) / SR
+    low = sum(np.sin(2 * np.pi * 120 * k * t) / k for k in (1, 2, 3)).astype(np.float32) * 0.3 * (t % 1 < 0.7)
+    low = low.astype(np.float32)
+    up = unbatch.moved(low, unbatch.to_move(low, "hero"))
+    assert unbatch.to_move(low, "hero") == unbatch.MOST_MOVED and unbatch.height(up) == pytest.approx(120 * 2 ** (5 / 12), rel=0.03)
+    quiet = [(a / SR, b / SR) for a, b in voices.gemini_voice.silences(up)][1:3]
+    assert quiet and all(abs(a % 1 - 0.7) < 0.06 for a, _ in quiet)                       # the pauses stay where the words were timed
+    assert unbatch.to_move(low, "appa") == 0 and unbatch.moved(low, 0) is low
+
+
+def test_clear_pauses_are_enough_when_the_words_are_not_understood():
+    wav, _ = reading(LINES)
+    assert [len(v) for v in unbatch.by_pauses(wav, PLAN).values()] == [2, 1]
+    with pytest.raises(RuntimeError, match="pauses"):
+        unbatch.by_pauses(wav, PLAN[:2])

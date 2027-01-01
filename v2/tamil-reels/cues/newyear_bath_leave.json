@@ -177,7 +177,16 @@
    "who": "news",
    "text": "தண்ணி பஞ்சம்! வீட்லயே வேலை பாருங்க!",
    "style": "dramatic late night newsreader",
-   "take": []
+   "take": [
+    [
+     0.0,
+     0.7
+    ],
+    [
+     1.32,
+     2.77
+    ]
+   ]
   },
   {
    "start": 2.8,
@@ -185,7 +194,20 @@
    "who": "hero",
    "text": "அப்போ... குளிக்க வேணாம்!",
    "style": "the happiest day of his life",
-   "take": []
+   "take": [
+    [
+     0.0,
+     0.14
+    ],
+    [
+     0.31,
+     0.49
+    ],
+    [
+     0.95,
+     1.95
+    ]
+   ]
   },
   {
    "start": 5.2,
@@ -193,7 +215,16 @@
    "who": "hero",
    "text": "ஊருக்காக தண்ணி சேவ் பண்றேன்!",
    "style": "proud public servant",
-   "take": []
+   "take": [
+    [
+     2.35,
+     3.15
+    ],
+    [
+     3.31,
+     4.39
+    ]
+   ]
   },
   {
    "start": 8.8,
@@ -201,7 +232,20 @@
    "who": "amma",
    "text": "பக்கத்து வீட்ல இருந்து கம்ப்ளைன்ட்!",
    "style": "furious, speaking with her nose pinched shut",
-   "take": []
+   "take": [
+    [
+     0.0,
+     0.13
+    ],
+    [
+     0.33,
+     1.13
+    ],
+    [
+     1.32,
+     2.3
+    ]
+   ]
   },
   {
    "start": 11.3,
@@ -209,15 +253,29 @@
    "who": "hero",
    "text": "கேமரால நாத்தம் வராது மா!",
    "style": "smug, he has thought of everything",
-   "take": []
+   "take": [
+    [
+     5.02,
+     6.85
+    ]
+   ]
   },
   {
    "start": 13.3,
-   "end": 15.7,
+   "end": 16.1,
    "who": "news",
    "text": "நாத்தம் தாங்காம... மேகமே அழுதுருச்சு!",
    "style": "sensational, choking a little",
-   "take": []
+   "take": [
+    [
+     3.17,
+     4.63
+    ],
+    [
+     4.84,
+     6.52
+    ]
+   ]
   },
   {
    "start": 16.3,
@@ -225,7 +283,16 @@
    "who": "amma",
    "text": "மழை வந்தாச்சு... இப்போ குளி டா!",
    "style": "triumphant order, laughing in the rain",
-   "take": []
+   "take": [
+    [
+     2.7,
+     3.7
+    ],
+    [
+     4.15,
+     4.91
+    ]
+   ]
   }
  ]
 }

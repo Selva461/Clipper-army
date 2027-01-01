@@ -240,15 +240,37 @@
    "who": "amma",
    "text": "டேய்! மணி பத்து ஆகுது, எந்திரி!",
    "style": "shouting from the kitchen",
-   "take": []
+   "take": [
+    [
+     0.0,
+     0.44
+    ],
+    [
+     1.0,
+     1.62
+    ],
+    [
+     1.78,
+     2.18
+    ],
+    [
+     2.5,
+     2.97
+    ]
+   ]
   },
   {
-   "start": 2.5,
-   "end": 4.3,
+   "start": 2.25,
+   "end": 4.5,
    "who": "hero",
    "text": "இன்னைக்கு நியூ இயர் ரெஸ்ட் மா...",
    "style": "half asleep, face in the pillow",
-   "take": []
+   "take": [
+    [
+     0.0,
+     2.57
+    ]
+   ]
   },
   {
    "start": 4.6,
@@ -256,7 +278,12 @@
    "who": "hero",
    "text": "நாளைக்கு அஞ்சு மணிக்கு எந்திரிப்பேன்!",
    "style": "sleepy but solemn promise",
-   "take": []
+   "take": [
+    [
+     2.97,
+     5.41
+    ]
+   ]
   },
   {
    "start": 7.4,
@@ -264,7 +291,20 @@
    "who": "amma",
    "text": "அப்போ அஞ்சு மணி அலாரம் எதுக்கு?",
    "style": "dangerous calm",
-   "take": []
+   "take": [
+    [
+     3.37,
+     3.71
+    ],
+    [
+     4.15,
+     5.65
+    ],
+    [
+     6.01,
+     6.6
+    ]
+   ]
   },
   {
    "start": 9.6,
@@ -272,7 +312,12 @@
    "who": "amma",
    "text": "என்ன எழுப்பி விடவா?",
    "style": "exhausted, she has been up since five",
-   "take": []
+   "take": [
+    [
+     7.0,
+     8.68
+    ]
+   ]
   },
   {
    "start": 11.7,
@@ -280,7 +325,16 @@
    "who": "hero",
    "text": "பதினஞ்சு வெச்சேன்... ஒண்ணு கூட கேக்கல!",
    "style": "honestly surprised",
-   "take": []
+   "take": [
+    [
+     5.81,
+     6.74
+    ],
+    [
+     7.21,
+     8.42
+    ]
+   ]
   },
   {
    "start": 14.2,
@@ -288,7 +342,16 @@
    "who": "appa",
    "text": "எனக்கு... பதினஞ்சும் கேட்டுச்சு.",
    "style": "a man who has not slept, hollow voice",
-   "take": []
+   "take": [
+    [
+     0.0,
+     0.66
+    ],
+    [
+     1.64,
+     2.98
+    ]
+   ]
   },
   {
    "start": 17.2,
@@ -296,7 +359,16 @@
    "who": "appa",
    "text": "பதினாறாவது அலாரம்... நான் தான் டா!",
    "style": "triumphant revenge at dawn",
-   "take": []
+   "take": [
+    [
+     3.38,
+     4.97
+    ],
+    [
+     5.54,
+     6.28
+    ]
+   ]
   }
  ]
 }
