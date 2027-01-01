@@ -22,14 +22,14 @@ Drawn by: A = thread with branch claude/project-thread-4o0fq8, B = branch claude
 | 10 | 10 | No more lending money | no_lending | 2 Jan | A | finished |
 | 11 | 16 | The clean room illusion | clean_room | 2 Jan | B | finished |
 | 12 | 9 | Screen-time limit | screen_time | 3 Jan | A | finished |
-| 13 | 15 | The haircut disaster | haircut | 3 Jan | B | scene |
+| 13 | 15 | The haircut disaster | haircut | 3 Jan | B | finished |
 | 14 | 14 | No anger | no_anger | 3 Jan | A | finished |
-| 15 | 12 | The skincare glow-up | skincare | 3 Jan | B | scene |
+| 15 | 12 | The skincare glow-up | skincare | 3 Jan | B | finished |
 | 16 | 17 | The future content creator | creator | 3 Jan | A | finished |
 | 17 | 18 | Horoscope against arranged marriage | horoscope | 3 Jan | B | scene |
 | 18 | 13 | The upskill course | upskill | 3 Jan | A | finished |
-| 19 | 7 | One book a week | one_book | 3 Jan | B | scene |
-| 20 | 4 | Nila's salad diet against Amma's biryani | biryani_diet | 3 Jan | B | scene |
+| 19 | 7 | One book a week | one_book | 3 Jan | B | finished |
+| 20 | 4 | Nila's salad diet against Amma's biryani | biryani_diet | 3 Jan | A | done |
 
 ## The scripts as Avles wrote them
 
