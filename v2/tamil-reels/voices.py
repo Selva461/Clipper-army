@@ -35,6 +35,7 @@ CAST = {                                         # stock voice, and who is speak
     "manager": ("Sadaltager", "A cheerful Chennai office manager in a comedy sketch, everyday spoken Tamil with office English, his smile never stops, whatever he says"),
     "thangachi": ("Leda", "A clever, dramatic 12-year-old Chennai girl in a comedy sketch, everyday spoken Tamil with English words, sweet when she wants something"),
     "divya": ("Aoede", "A quick-witted 22-year-old Chennai woman in a comedy sketch, everyday spoken Tamil, cool when everybody else panics"),
+    "paati": ("Gacrux", "A tiny 78-year-old Tamil grandmother in a comedy sketch, everyday spoken Tamil, slow, sweet and shaky, and enjoying the trouble she starts"),
     "uncle": ("Schedar", "A bored middle-aged Chennai man behind a counter in a comedy sketch, everyday spoken Tamil, has seen everything twice"),
 }
 PAUSE = "<long pause>"
@@ -47,6 +48,7 @@ COMIC = {                                        # what makes a stock voice a ca
     "thangachi": (1.5, "highpass=f=140,acompressor=threshold=-20dB:ratio=3:attack=4:release=100"),
     "uncle": (-0.5, "highpass=f=100,acompressor=threshold=-20dB:ratio=3:attack=5:release=120"),
     "divya": (0.5, "highpass=f=130,acompressor=threshold=-20dB:ratio=3:attack=4:release=100"),
+    "paati": (1.0, "highpass=f=130,acompressor=threshold=-20dB:ratio=3:attack=5:release=120"),
     "news": (0.0, "highpass=f=320,lowpass=f=3600,acompressor=threshold=-22dB:ratio=5:attack=3:release=80"),        # out of a small TV
     "manager": (1.0, "highpass=f=240,lowpass=f=5200,acompressor=threshold=-22dB:ratio=5:attack=3:release=80"),     # over a video call
     "monster": (-3.5, "bass=g=5:f=140,aecho=0.8:0.6:55|110:0.32|0.18,acompressor=threshold=-20dB:ratio=3"),
