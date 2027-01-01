@@ -58,7 +58,7 @@
   {
    "time": 13.0,
    "tag": "photo",
-   "volume": 0.7,
+   "volume": 0.32,
    "fallback_synth": "sharp_click"
   }
  ],
@@ -66,7 +66,7 @@
   {
    "time": 0.1,
    "tag": "phone_up",
-   "volume": 0.35,
+   "volume": 0.16,
    "fallback_synth": "slide_up"
   },
   {
@@ -162,7 +162,7 @@
   {
    "time": 12.62,
    "tag": "chair_turns",
-   "volume": 0.6,
+   "volume": 0.27,
    "fallback_synth": "creak"
   },
   {

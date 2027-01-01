@@ -66,7 +66,7 @@
   {
    "time": 0.05,
    "tag": "love",
-   "volume": 0.4,
+   "volume": 0.18,
    "fallback_synth": "magic_shield"
   },
   {
@@ -102,7 +102,7 @@
   {
    "time": 8.55,
    "tag": "joke_dun_dun_dun",
-   "volume": 0.5,
+   "volume": 0.23,
    "fallback_synth": "dun_dun_dun"
   },
   {
@@ -203,7 +203,7 @@
   },
   {
    "start": 8.9,
-   "end": 11.1,
+   "end": 11.0,
    "who": "hero",
    "text": "அம்மா, நான் இன்னும் செட்டில் ஆகல!",
    "style": "last defence",
