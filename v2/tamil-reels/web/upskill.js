@@ -18,10 +18,11 @@ export const JOKES = [[6.25, 7.25, 'float', 'the lesson fills the picture']];   
 export default function (S, ui) {
   const home = buildHome(NEW_YEAR), hero = person('hero'), appa = person('appa'), fx = [buildFx(), buildFx()], desk = table(1.3, .6, .68), lap = laptop(), sign = neon(), plate = fruit(), big = screen(960, 640), page = group(slab(1.3, .88, .04, tone(0x1b1d24, .4), [0, 0, 0], undefined, .02)), face = new THREE.Mesh(new THREE.PlaneGeometry(1.24, .826), big.material), cast = [hero, appa], things = [desk, lap.g, sign, plate, page]; face.position.z = .022; page.add(face); S.scene.add(home.g, ...things, ...cast.map(w => w.root), ...fx.map(f => f.g));
   const seat = (more, hands) => { hero.root.visible = true; return hero.at(0, 0, 2.62, 0).pose({ ...STAND, hip: [0, .56, 0], lf: [.16, .05, .42], rf: [-.16, .05, .42], lk: [.2, .5, 1], rk: [-.2, .5, 1], ...more }, hands); };
-  const room = (open = 1) => { put(desk, [0, 0, 3.15]); put(lap.g, [0, .705, 3.16], [0, Math.PI, 0], 1.15); lap.open(open); put(sign, [-.15, 2.47, .13], [0, 0, 0], .7); };
+  const room = (open, lit) => {       // the sign hangs where the first caption stands, so it comes with the second shot
+    put(desk, [0, 0, 3.15]); put(lap.g, [0, .705, 3.16], [0, Math.PI, 0], 1.15); lap.open(open); put(sign, [-.15, 2.47, .13], [0, 0, 0], .7); sign.visible = lit; };
 
   return t => {
-    home.reset(); fx.forEach(f => f.reset()); clear(cast, things); home.phone.g.visible = home.chair.visible = home.clock.g.visible = false; home.fan.set(t * 3); home.lights(1); ui.glow = .5; ui.dark = .28; S.mood('HALL_TUBE_ON', [0, 0, 3]); room(t < 7.9 ? 1 : 1 - .955 * ease(t, 7.9, 8.1));
+    home.reset(); fx.forEach(f => f.reset()); clear(cast, things); home.phone.g.visible = home.chair.visible = home.clock.g.visible = false; home.fan.set(t * 3); home.lights(1); ui.glow = .5; ui.dark = .28; S.mood('HALL_TUBE_ON', [0, 0, 3]); room(t < 7.9 ? 1 : 1 - .955 * ease(t, 7.9, 8.1), t >= 3.25);
 
     if (t < 3.25) {                                                // the siren
       const k = ramp(t, 0, 3.25), bang = pulse(t, 1.9, .25), sh = Math.sin(t * 22); seat({ hip: [0, .66, .02], chest: [.1, 0, .02 * sh], rh: [-.4, 1.52 + .04 * sh - .7 * bang, .2 + .2 * bang], re: [-1, 0, -.1], lh: [.4, 1.52 - .04 * sh - .7 * bang, .2 + .2 * bang], le: [1, 0, -.1], head: [-.06, 0, .03 * sh] }).face([1.4, .5, -.1, .08, .2, .6, .5, -.9], [0, -.05]); fx[0].sweat([0, 1.5, 2.7], t * 1.4, 1); S.cam([.2 - .15 * k, 1.4, 5.9 - .5 * k], [0, 1.28, 2.8], 41, -.03); S.shake(.1 + .8 * decay(t, 1.95, .25), t); ui.speed(t, .6, [540, 800], '255,90,90');
