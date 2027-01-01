@@ -5,7 +5,7 @@ import { person, STAND, SIT, sprint, sprintFeet, walk, mixFace } from './people.
 import { buildHome, wall, NEW_YEAR } from './set.js';
 import { buildFx } from './fx.js';
 import { buildFront } from './outside.js';
-import { clear, put, inHand, betweenHands, label, words } from './props.js';
+import { clear, put, inHand, offHand, betweenHands, label, words } from './props.js';
 import { book, remote, milk, page, schoolBag, tumbler, steamCloud } from './things.js';
 
 export const HITS = [], CUTS = [2.75, 5.25, 7.15, 9.7, 11.55, 13.25, 15.1, 17.5, 19.35];
@@ -34,7 +34,7 @@ export default function (S, ui) {
     } else if (t < 11.55) {                                        // result day, last year
       const k = ramp(t, 9.7, 11.55), run = sprint(t, 3.0); S.mood('DAWN', [0, 0, 1]); S.scene.background.set(0xd9b98a); hero.root.visible = appa.root.visible = true; front.draw(0, 0, '2026'); hero.at(mix(.2, -.3, k), 0, mix(-.9, 2.4, k), -.15).pose({ ...run, lh: [.02, 1.12, .34], le: [1, -.3, 0] }, sprintFeet(t, 3.0)).face('panicked', [.6 * Math.sin(t * 5), 0]); inHand(zap, hero, 'l', [0, .05, .06], [0, 0, 1.1]); zap.scale.setScalar(1.9); const come = ease(t, 10.3, 10.9); appa.at(.95, .14, mix(-2.1, -1.7, come), -.1).pose({ ...STAND, rh: [-.42, 1.72 + .05 * Math.sin(t * 12), .2], re: [-1, -.2, 0], chest: [.1, 0, 0], head: [-.05, 0, .07 * Math.sin(t * 11)] }).face('angry', [-.3, 0]); inHand(sheet, appa, 'r', [0, -.18, .04], [0, 0, .1]); sheet.scale.setScalar(.9); fx[0].dust([hero.root.position.x, 0, hero.root.position.z - .5], (t * 1.5) % .8, .7); S.cam([-.5, .95, 5.5 - .1 * k], [.18, 1.25, 0], 42, -.05 + .04 * Math.sin(t * 9)); ui.after.push(g => { g.fillStyle = 'rgba(150,96,30,.26)'; g.fillRect(0, 0, ui.w, ui.h); g.fillStyle = '#14100c'; g.fillRect(0, 0, ui.w, 120); g.fillRect(0, ui.h - 120, ui.w, 120); });
     } else if (t < 13.25) {                                        // the document
-      const k = ramp(t, 11.55, 13.25); throne({ lh: [.2, 1.2, .44], le: [1, -.4, 0], head: [.02, .06, .06 * Math.sin(t * 3)] }, mixFace('smug', 'relieved', .4), [.1, -.2]); inHand(sheet, appa, 'l', [.0, .12, .05], [-.05, Math.PI / 2, .05 * Math.sin(t * 4)]); sheet.position.z -= .13; sheet.position.y += .1; sheet.scale.setScalar(.86); appa.head.specs('#fff', .6 * pulse(t, 12.1, .6)); S.cam([1.0 - .25 * k, 1.35, 3.08], [-1.95, 1.14, 3.1], 37, .04);
+      const k = ramp(t, 11.55, 13.25); throne({ lh: [.4, 1.06, .38], le: [1, -.4, 0], head: [.02, .06, .06 * Math.sin(t * 3)] }, mixFace('smug', 'relieved', .4), [.1, -.2]); offHand(sheet, appa, 'l', [.0, .205, -.135], [-.05, Math.PI / 2, .03 * Math.sin(t * 4)]); sheet.scale.setScalar(.86); appa.head.specs('#fff', .6 * pulse(t, 12.1, .6)); S.cam([1.0 - .25 * k, 1.35, 3.05], [-1.95, 1.14, 3.06], 37, .04);
     } else if (t < 15.1) {                                         // he was taller a minute ago
       const k = ramp(t, 13.25, 15.1), small = mix(1, .62, ease(t, 13.3, 13.8)); hero.root.visible = true; hero.at(0, 0, 2.9, -.1).pose({ ...STAND, lh: [.23, .98, .38], rh: [-.23, .98, .38], le: [1, -.4, 0], re: [-1, -.4, 0], chest: [.16, 0, 0], head: [.1, .2 * Math.sin(t * 1.9), .1] }).face([1.25, .9, .1, .1, -.5, .6, .05, .1], [.7 * Math.sin(t * 2.6), .1]); hero.root.scale.setScalar(small); betweenHands(tome, hero, [0, .02, 0], [.04, -.1, 0]); tome.scale.setScalar(small); fx[0].sweat([0, 1.55 * small, 2.95], t, 1); S.cam([.1, 2.1, 5.9 - .4 * k], [0, .95, 2.9], 38, .05);
     } else if (t < 17.5) {                                         // the syllabus begins
