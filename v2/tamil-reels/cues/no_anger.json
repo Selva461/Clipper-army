@@ -45,64 +45,64 @@
   {
    "time": 4.3,
    "tag": "honk",
-   "volume": "air_horn",
-   "fallback_synth": 0.9
+   "volume": 0.9,
+   "fallback_synth": "air_horn"
   },
   {
    "time": 4.55,
    "tag": "volcano",
-   "volume": "sonic_boom",
-   "fallback_synth": 0.7
+   "volume": 0.7,
+   "fallback_synth": "sonic_boom"
   },
   {
    "time": 9.65,
    "tag": "his_voice",
-   "volume": "record_scratch",
-   "fallback_synth": 0.8
+   "volume": 0.8,
+   "fallback_synth": "record_scratch"
   },
   {
    "time": 14.15,
    "tag": "honk_again",
-   "volume": "air_horn",
-   "fallback_synth": 0.9
+   "volume": 0.9,
+   "fallback_synth": "air_horn"
   }
  ],
  "extra_sfx": [
   {
    "time": 0.3,
    "tag": "calm",
-   "volume": "magic_shield",
-   "fallback_synth": 0.4
+   "volume": 0.4,
+   "fallback_synth": "magic_shield"
   },
   {
    "time": 4.1,
    "tag": "green",
-   "volume": "sharp_click",
-   "fallback_synth": 0.5
+   "volume": 0.5,
+   "fallback_synth": "sharp_click"
   },
   {
    "time": 6.95,
    "tag": "louder",
-   "volume": "heavy_thud",
-   "fallback_synth": 0.7
+   "volume": 0.7,
+   "fallback_synth": "heavy_thud"
   },
   {
    "time": 10.2,
    "tag": "glasses",
-   "volume": "dun_dun_dun",
-   "fallback_synth": 0.6
+   "volume": 0.6,
+   "fallback_synth": "dun_dun_dun"
   },
   {
    "time": 11.8,
    "tag": "folded",
-   "volume": "cloth_snap",
-   "fallback_synth": 0.6
+   "volume": 0.6,
+   "fallback_synth": "cloth_snap"
   },
   {
    "time": 13.0,
    "tag": "one_eye",
-   "volume": "slide_up",
-   "fallback_synth": 0.35
+   "volume": 0.35,
+   "fallback_synth": "slide_up"
   }
  ],
  "beds": [

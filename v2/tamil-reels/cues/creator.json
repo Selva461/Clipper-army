@@ -42,7 +42,7 @@
   },
   {
    "start": 11.9,
-   "end": 14.1,
+   "end": 12.9,
    "text": "SOMEBODY LEFT THE CAMERA ON",
    "anchor": "lower_mid",
    "style": "normal"
@@ -59,76 +59,76 @@
   {
    "time": 2.0,
    "tag": "clap",
-   "volume": "sharp_click",
-   "fallback_synth": 0.8
+   "volume": 0.8,
+   "fallback_synth": "sharp_click"
   },
   {
    "time": 4.5,
    "tag": "own_voice",
-   "volume": "record_scratch",
-   "fallback_synth": 0.7
+   "volume": 0.7,
+   "fallback_synth": "record_scratch"
   },
   {
    "time": 11.85,
    "tag": "guna",
-   "volume": "heavy_thud",
-   "fallback_synth": 0.8
+   "volume": 0.8,
+   "fallback_synth": "heavy_thud"
   },
   {
    "time": 16.7,
    "tag": "the_star",
-   "volume": "rimshot",
-   "fallback_synth": 0.5
+   "volume": 0.5,
+   "fallback_synth": "rimshot"
   }
  ],
  "extra_sfx": [
   {
    "time": 0.3,
    "tag": "light_on",
-   "volume": "power_up",
-   "fallback_synth": 0.5
+   "volume": 0.5,
+   "fallback_synth": "power_up"
   },
   {
    "time": 3.2,
    "tag": "rec_1",
-   "volume": "radar_ping",
-   "fallback_synth": 0.4
+   "volume": 0.4,
+   "fallback_synth": "radar_ping"
   },
   {
    "time": 6.6,
    "tag": "rec_8",
-   "volume": "radar_ping",
-   "fallback_synth": 0.4
+   "volume": 0.4,
+   "fallback_synth": "radar_ping"
   },
   {
    "time": 7.0,
    "tag": "nose",
-   "volume": "boing",
-   "fallback_synth": 0.6
+   "volume": 0.6,
+   "fallback_synth": "boing"
   },
   {
    "time": 9.9,
    "tag": "rec_15",
-   "volume": "radar_ping",
-   "fallback_synth": 0.35
+   "volume": 0.35,
+   "fallback_synth": "radar_ping"
   },
   {
    "time": 10.3,
    "tag": "gives_up",
-   "volume": "sad_trombone",
-   "fallback_synth": 0.6
+   "volume": 0.6,
+   "fallback_synth": "sad_trombone"
   },
   {
    "time": 12.9,
    "tag": "what",
-   "volume": "boing",
-   "fallback_synth": 0.4
+   "volume": 0.4,
+   "fallback_synth": "boing"
   },
   {
    "time": 14.3,
    "tag": "rec_appa",
-   "volume": "radar_ping",
-   "fallback_synth": 0.45
+   "volume": 0.45,
+   "fallback_synth": "radar_ping"
   }
  ],
  "beds": [

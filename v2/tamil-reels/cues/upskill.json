@@ -59,70 +59,70 @@
   {
    "time": 1.95,
    "tag": "bang",
-   "volume": "heavy_thud",
-   "fallback_synth": 0.8
+   "volume": 0.8,
+   "fallback_synth": "heavy_thud"
   },
   {
    "time": 7.15,
    "tag": "one_minute",
-   "volume": "magic_shield",
-   "fallback_synth": 0.6
+   "volume": 0.6,
+   "fallback_synth": "magic_shield"
   },
   {
    "time": 8.08,
    "tag": "laptop_shut",
-   "volume": "sharp_click",
-   "fallback_synth": 0.9
+   "volume": 0.9,
+   "fallback_synth": "sharp_click"
   },
   {
    "time": 14.5,
    "tag": "hope_dies",
-   "volume": "record_scratch",
-   "fallback_synth": 0.8
+   "volume": 0.8,
+   "fallback_synth": "record_scratch"
   }
  ],
  "extra_sfx": [
   {
    "time": 0.25,
    "tag": "alarm",
-   "volume": "alarm",
-   "fallback_synth": 0.5
+   "volume": 0.5,
+   "fallback_synth": "alarm"
   },
   {
    "time": 3.9,
    "tag": "knuckles",
-   "volume": "creak",
-   "fallback_synth": 0.5
+   "volume": 0.5,
+   "fallback_synth": "creak"
   },
   {
    "time": 6.3,
    "tag": "page",
-   "volume": "whoosh",
-   "fallback_synth": 0.5
+   "volume": 0.5,
+   "fallback_synth": "whoosh"
   },
   {
    "time": 9.3,
    "tag": "stretch",
-   "volume": "slide_up",
-   "fallback_synth": 0.5
+   "volume": 0.5,
+   "fallback_synth": "slide_up"
   },
   {
    "time": 10.8,
    "tag": "feet_up",
-   "volume": "heavy_thud",
-   "fallback_synth": 0.5
+   "volume": 0.5,
+   "fallback_synth": "heavy_thud"
   },
   {
    "time": 11.9,
    "tag": "appa_comes",
-   "volume": "cloth_snap",
-   "fallback_synth": 0.4
+   "volume": 0.4,
+   "fallback_synth": "cloth_snap"
   },
   {
    "time": 15.15,
    "tag": "fruit_leaves",
-   "volume": "slide_down",
-   "fallback_synth": 0.6
+   "volume": 0.6,
+   "fallback_synth": "slide_down"
   }
  ],
  "beds": [
