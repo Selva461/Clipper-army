@@ -108,7 +108,7 @@
    "fallback_synth": "phone_ping"
   },
   {
-   "time": 8.406,
+   "time": 8.9,
    "tag": "stomach",
    "volume": 0.9,
    "fallback_synth": "stomach"
@@ -245,8 +245,8 @@
    ]
   },
   {
-   "start": 6.933,
-   "end": 8.458,
+   "start": 7.3,
+   "end": 8.825,
    "who": "hero",
    "text": "சிக்ஸ்டி பர்சன்ட்... ஆஃப்!",
    "style": "weak whisper, in love with his phone",
