@@ -63,3 +63,11 @@ Every new Reel goes through these two steps (asked for by Avles, 1 January 2027)
    words change only where the language is wrong.
 2. **Film review, before the file is sent.** Look at one frame of every shot, check that each joke sound sits on its joke and that
    the music has stopped before it, and measure length and loudness.
+
+## Moving to another place over the map
+
+When a story really moves to another place, the scene can fly there: up over the roof in three steps, across our own map, down into the next place (`web/mapzoom.js`). One line in the scene file, at a time that is one of its `CUTS`:
+
+    export const MAP = { at: 6.85, from: 'home', to: 'stall' };
+
+Places: `home`, `stall`, `pump`, `bank`, `goa`; a new one is one line in `PLACES` and one `roof(...)`. The scene keeps its own times. In the cue file everything behind `at` moves by 1.5 s (`duration_sec`, captions, voices, beds, sounds), and the music of the trip is the cue `map_zoom` at `at`. With `back: true` the trip stops above the target and is pulled home (2.02 s, cue `map_trip`, and a `record_scratch` 1.7 s in).

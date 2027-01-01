@@ -1,0 +1,39 @@
+// The change of place: up over the roof in three steps, across our own map, down in three steps. Any Reel can use it:
+//   export const MAP = { at: 6.85, from: 'home', to: 'stall' };          // at a cut, in the scene's own time
+// main.js puts LENGTH seconds of map there and lets the scene run on afterwards, so a scene keeps its own times. In the cue file everything
+// behind `at` moves by the same length, and the sound is the cue `map_zoom`. With `back` the trip ends above the target and is pulled home.
+import * as THREE from 'three';
+import { group, mesh, slab, rod, ball, tone, rng } from './kit.js';
+import { mix, ramp, ease, outBack, decay, wob } from './moves.js';
+import { words } from './props.js';
+
+const UP = [0, .22, .44], SLIDE = [.62, .95], DOWN = [.98, 1.2], LAND = 1.5, HIGH = [1.7, 5.2, 15, 34], HOVER = .5, PULL = .32;
+export const lengthOf = m => m.back ? DOWN[1] + HOVER + PULL : LAND;
+const PLACES = { home: [0, 0, 'வீடு'], stall: [7, -5, 'டீ கடை'], pump: [-8, 6, 'பெட்ரோல் பங்க்'], bank: [6, 8, 'பேங்க்'], goa: [-34, -13, 'கோவா'] };
+
+const land = () => { const s = 2048, c = Object.assign(document.createElement('canvas'), { width: s, height: s }), g = c.getContext('2d'), r = rng(11), at = (x, z) => [(x + 60) / 90 * s, (z + 45) / 90 * s], k = s / 90;
+  g.fillStyle = '#7fa35a'; g.fillRect(0, 0, s, s); for (let i = 0; i < 420; i++) { g.fillStyle = ['#8fb565', '#6c9650', '#b9b268', '#9a8a58', '#5f8d4c'][i % 5]; const [x, y] = [r() * s, r() * s]; g.globalAlpha = .55; g.fillRect(x, y, 30 + r() * 90, 24 + r() * 60); } g.globalAlpha = 1;
+  g.fillStyle = '#d9cfae'; g.beginPath(); g.ellipse(...at(-1, 0), 17 * k, 15 * k, 0, 0, 7); g.fill();                                            // the town
+  const sea = (edge, side) => { for (const [off, color] of [[0, '#ecd9a0'], [1.1, '#58c6c9'], [2.6, '#2b8fb8'], [5, '#1f6f9f']]) { g.fillStyle = color; g.beginPath(); g.moveTo(side > 0 ? s : 0, 0); for (let z = -45; z <= 45; z += 1.5) g.lineTo(...at(edge + side * off + Math.sin(z * .35) * .9, z)); g.lineTo(side > 0 ? s : 0, s); g.fill(); } }; sea(19, 1); sea(-38, -1);
+  const road = (w, ...p) => { for (const [lw, color, dash] of [[w, '#4b4f58', []], [w * .07, '#f4e9b0', [w * .5, w * .4]]]) { g.lineWidth = lw * k; g.strokeStyle = color; g.setLineDash(dash.map(d => d * k)); g.beginPath(); p.forEach((q, i) => g[i ? 'lineTo' : 'moveTo'](...at(...q))); g.stroke(); } }; for (let i = -3; i < 4; i++) { road(.7, [-16, i * 4 + 2], [15, i * 4 + 2]); road(.7, [i * 4 + 2, -14], [i * 4 + 2, 14]); } road(1.3, [14, 2], [-16, 2], [-24, -7], [-36, -10]); return c; };
+
+export function mapZoom(S, ui, m) {
+  const map = new THREE.CanvasTexture(land()); map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 8; const world = group(), ground = mesh(new THREE.PlaneGeometry(90, 90), new THREE.MeshStandardMaterial({ map, roughness: 1 }), [-15, 0, 0], [-Math.PI / 2, 0, 0]); world.add(ground); world.visible = false;
+  const r = rng(5), box = new THREE.BoxGeometry(1, 1, 1), many = (geo, color, n, put) => { const q = new THREE.InstancedMesh(geo, tone(color, .85), n), o = new THREE.Object3D(); for (let i = 0; i < n; i++) { put(o, i); o.updateMatrix(); q.setMatrixAt(i, o.matrix); } q.frustumCulled = false; world.add(q); }, lots = []; for (let i = -4; i < 4; i++) for (let j = -4; j < 4; j++) for (let a = 0; a < 2; a++) for (let b = 0; b < 2; b++) { const x = i * 4 + 3.1 + a * 1.75, z = j * 4 + 3.1 + b * 1.75; if (Math.hypot(x + 1, z) < 15.5 && !Object.values(PLACES).some(p => Math.hypot(p[0] - x, p[1] - z) < 1.5)) lots.push([x, z, 1 + r() * .45, 1 + r() * .45, .5 + r() * 1.1, r()]); }
+  [0xe9b98a, 0xd98f7a, 0x9cc7b8, 0xe8dcb4, 0xb8a8d4].forEach((color, c) => { const mine = lots.filter((_, i) => i % 5 === c); many(box, color, mine.length, (o, i) => { const [x, z, w, d, h] = mine[i]; o.position.set(x, h / 2, z); o.scale.set(w, h, d); }); });
+  many(new THREE.CylinderGeometry(.13, .13, .24, 14), 0x1c1e24, lots.length, (o, i) => { const [x, z, w, d, h] = lots[i]; o.position.set(x - w * .28, h + .12, z - d * .25); }); many(box, 0xa84a3a, lots.length, (o, i) => { const [x, z, w, d, h, q] = lots[i]; o.position.set(x + w * .2, h + .12, z + d * .2); o.scale.set(.4, .24 + .1 * q, .36); });      // a black water tank and a stair head on every roof
+  many(new THREE.SphereGeometry(.34, 10, 8), 0x3f7d3a, 260, (o, i) => { const far = i > 90, a = r() * 6.28, d = far ? 0 : 3 + r() * 13; o.position.set(far ? -36 + r() * 20 : Math.round(Math.cos(a) * d / 4) * 4 + 1.45, .3, far ? -26 + r() * 40 : Math.sin(a) * d); o.scale.setScalar(.6 + r() * .7); });
+  many(box, 0xffc21a, 34, (o, i) => { const across = i % 2, lane = (i % 7 - 3) * 4 + 2; o.position.set(across ? lane + .15 : -14 + r() * 27, .1, across ? -12 + r() * 24 : lane + .15); o.scale.set(across ? .2 : .36, .2, across ? .36 : .2); });                                    // autos
+  const roof = (name, ...parts) => { const [x, z] = PLACES[name], g = group(...parts); g.position.set(x, 0, z); world.add(g); }, flat = (w, h, d, color, p) => slab(w, h, d, tone(color, .8), p, undefined, .02);
+  roof('home', flat(1.7, .9, 1.6, 0x2f8c7a, [0, .45, 0]), flat(1.82, .08, 1.72, 0xb5533c, [0, .94, 0]), rod(.17, .3, tone(0x1c1e24, .6), [-.55, 1.13, -.5], undefined, 20), ...[0xd8226a, 0xffc21a, 0x2f7de0].map((c, i) => flat(.3, .01, .42, c, [-.25 + i * .4, 1.1, .35])), rod(.008, 1.3, tone(0xf4f1e8, .8), [.15, 1.18, .15], [0, 0, Math.PI / 2], 6));          // washing on the roof
+  roof('stall', ...[...Array(8)].map((_, i) => flat(.2, .06, 1.2, i % 2 ? 0xf4f1e8 : 0xd9352c, [-.7 + i * .2, .8, 0])), flat(1.5, .7, .9, 0x3f7fa8, [0, .36, -.1]), flat(1.1, .1, .22, 0x7a4a2c, [0, .2, .95]));
+  roof('pump', flat(2, .14, 1.5, 0xd9352c, [0, 1.0, 0]), flat(1.5, .15, 1.0, 0xf4f1e8, [0, 1.02, 0]), flat(.3, .6, .25, 0xffc21a, [-.5, .3, 1]), flat(.3, .6, .25, 0xffc21a, [.5, .3, 1])); roof('bank', flat(2, 1.1, 1.6, 0xe8dcb4, [0, .55, 0]), flat(1.6, .1, 1.2, 0x2a4a8a, [0, 1.14, 0]));
+  roof('goa', ...[...Array(7)].flatMap((_, i) => { const c = [0xff4d6d, 0xffd23f, 0x2f9fe0][i % 3], x = -3.6 - (i % 2) * .7, z = -2.7 + i * .95; return [mesh(new THREE.ConeGeometry(.42, .2, 10), tone(c, .7), [x, .6, z]), flat(.22, .05, .6, 0xfdf6e0, [x + .5, .06, z])]; }), flat(1.5, .5, 1, 0xff9a4a, [-1.2, .25, 0]), flat(1.6, .06, 1.1, 0xfff3d0, [-1.2, .53, 0]), ball(.3, tone(0x3f9d4a, .8), [-.2, .5, 1.4]));
+  const [ax, az, from] = PLACES[m.from], [bx, bz, to] = PLACES[m.to], aim = m.to === 'goa' ? [bx - 3, bz] : [bx, bz]; S.scene.add(world);
+  const way = u => { const step = (a, b, t0) => mix(a, b, ease(u, t0, t0 + .07)), drift = 1 + .05 * u; let h = HIGH[0]; UP.forEach((t0, i) => { h = step(h, HIGH[i + 1], t0); }); h = step(h, HIGH[2], DOWN[0]); h = step(h, m.back ? 7 : HIGH[1], DOWN[1]); const s = ease(u, ...SLIDE); return [mix(ax, aim[0], s), mix(az, aim[1], s), h * drift]; };
+  return { world, draw(u) {
+    const home = u - DOWN[1] - HOVER, pulled = m.back && home > 0, v = pulled ? DOWN[1] * (1 - ramp(home, 0, PULL)) : m.back ? Math.min(u, DOWN[1] + HOVER) : u, [x, z, h] = way(v); world.visible = true; S.mood('DAY_BRIGHT', [x, 0, z]); S.key.intensity = 0; S.side.intensity = 2.3; S.side.position.set(x - 6, 12, z + 5); S.side.target.position.set(x, 0, z); S.scene.background.set(0x1f6f9f); ui.glow = .25; ui.dark = .45;
+    S.cam([x, h, z + h * .22], [x, 0, z], 50, .02 * wob(u, 1)); for (const t0 of [...UP, ...DOWN]) { const k = decay(v, t0, .12); S.shake(.35 * k, u); if (!pulled) ui.flash('#ffffff', .28 * k); } const sliding = v > SLIDE[0] && v < SLIDE[1]; if (sliding || pulled) ui.streaks(u, .8); else if (v < UP[2] + .1 || v > DOWN[0]) ui.speed(u, .5, [540, 960]);
+    const there = v > SLIDE[1], show = there ? outBack(ramp(v, SLIDE[1], SLIDE[1] + .15)) : 1; if (!pulled && !sliding) ui.sticker(there ? to : from, [540, 620], Math.min(there ? 150 : 100, 1500 / (there ? to : from).length) * show, there ? '#ffe500' : '#ffffff', -.04);
+  } };
+}
