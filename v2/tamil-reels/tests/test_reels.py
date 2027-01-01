@@ -11,6 +11,7 @@ import reel  # noqa: E402  (puts v2/invent on the path)
 import sfx  # noqa: E402
 import voices  # noqa: E402
 
+LONGEST = 32                                     # Avles, 1 January 2027: every line is finished, even if the Reel gets longer
 EPISODES = sorted(f.stem for f in (ROOT / "cues").glob("*.json"))
 ANCHORS = {"top_hook", "lower_mid", "center_impact"}
 STYLES = {"normal", "wtf_yellow", "boss_red"}
@@ -20,7 +21,7 @@ STYLES = {"normal", "wtf_yellow", "boss_red"}
 def test_cues_fit_the_video_and_name_real_things(name):
     ep = reel.episode(name)
     assert ep["episode_id"] == name and (ROOT / "web" / f"{name}.js").is_file()
-    assert ep["fps"] == 30 and (ep["duration_sec"] == 24 if name.startswith("pilot") else 15 <= ep["duration_sec"] <= 32) and len(ep["preview_timestamps"]) == 6
+    assert ep["fps"] == 30 and (ep["duration_sec"] == 24 if name.startswith("pilot") else 15 <= ep["duration_sec"] <= LONGEST) and len(ep["preview_timestamps"]) == 6
     for c in ep["captions"]:
         assert 0 <= c["start"] < c["end"] <= ep["duration_sec"] and c["anchor"] in ANCHORS and c["style"] in STYLES
     for a, b in zip(ep["captions"], ep["captions"][1:]):
@@ -42,7 +43,11 @@ def test_every_shot_change_is_listed(name):
     """Motion blur and springs stop at CUTS; a scene that switches at an unlisted time would smear over the change."""
     js = (ROOT / "web" / f"{name}.js").read_text(encoding="utf-8")
     cuts = [float(c) for c in re.search(r"CUTS = \[(.*?)\]", js)[1].split(",")]
-    assert cuts == sorted(set(cuts)) and 0 < cuts[0] and cuts[-1] < 24
+    assert cuts == sorted(set(cuts)) and 0 < cuts[0] and cuts[-1] < LONGEST
+    if "const SHOTS = [" in js:                      # shots named by letters, on a clock of their own: one branch for each, the last one is the else
+        shots = re.findall(r"^    (?:\} else )?if \(t < ([A-Z])\) \{", js, re.M)
+        assert len(cuts) >= 5 and len(shots) == len(cuts) and shots == sorted(set(shots))
+        return
     scenes = {float(a or b) for a, b in re.findall(r"(?:^|\} |    )(?:else )?if \(t < ([\d.]+)\) \{ {2,}|^    (?:\} else )?if \(t < ([\d.]+)\) ", js, re.M)}
     scenes |= {float(c) for c in re.findall(r"(?:near|late|mine|inside) = t (?:<|>=?) ([\d.]+)", js)}        # two shots that share one branch
     assert len(scenes) > 5 and scenes - {20.6} <= set(cuts), "20.6 in pilot 1 is one camera move, not a cut"
@@ -66,7 +71,7 @@ def test_a_recording_replaces_the_made_sound_and_a_missing_one_does_not_stop_the
 def test_nobody_speaks_over_anybody_and_every_line_has_a_place(name):
     said = reel.episode(name)["voices"]
     for v in said:
-        assert v["who"] in voices.CAST and v["text"].strip() and v["style"].strip() and 0 <= v["start"] < v["end"] <= 24
+        assert v["who"] in voices.CAST and v["text"].strip() and v["style"].strip() and 0 <= v["start"] < v["end"] <= LONGEST
     for a, b in zip(said, said[1:]):
         assert a["end"] <= b["start"], f"two voices at {b['start']}"
 

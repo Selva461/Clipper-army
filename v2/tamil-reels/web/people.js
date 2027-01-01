@@ -7,7 +7,7 @@ import { clamp, mix, lerp3 } from './moves.js';
 import { Life, blink, dart } from './life.js';
 import { skinOf, clothOf } from './cloth.js';
 
-const SPEAKS = { hero: 'hero', appa: 'appa', laundry: 'monster', friend: 'friend', amma: 'amma', police: 'police', traffic: 'police', manager: 'manager', speaker: 'hero', thangachi: 'thangachi', uncle: 'uncle', barber: 'uncle' };        // the names in cues/<episode>.json
+const SPEAKS = { hero: 'hero', appa: 'appa', laundry: 'monster', friend: 'friend', amma: 'amma', police: 'police', traffic: 'police', manager: 'manager', speaker: 'hero', thangachi: 'thangachi', uncle: 'uncle', barber: 'uncle', divya: 'divya' };        // the names in cues/<episode>.json
 export const cast = [];                // everybody on this set
 
 const canvas = (w, h, draw) => { const c = Object.assign(document.createElement('canvas'), { width: w, height: h }); draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; return t; };
@@ -25,6 +25,7 @@ export const LOOKS = {
   speaker: { skin: 0xa8683c, shirt: 0x23376e, sleeve: 0x23376e, bare: true, leg: 'lungi', hair: 'mop', slippers: 0x2f7de0, tie: 0xd8221e },        // Bala dressed for the camera, from the waist up
   manager: { skin: 0xb07a4e, shirt: 0xbfd6ee, sleeve: 0xbfd6ee, bare: true, leg: 'jeans', trousers: 0x2a2f3a, hair: 'mop', slippers: 0x1c1613, wide: 1.1, glasses: true, tie: 0x7a1f3a },
   thangachi: { skin: 0xb0723f, shirt: 0xf4f1e8, sleeve: 0xf4f1e8, bare: true, leg: 'skirt', trousers: 0x24427c, hair: 'plaits', slippers: 0xd8226a, size: .8, tie: 0x24427c },
+  divya: { skin: 0xb97d4e, shirt: 0xe9a02c, sleeve: 0xe9a02c, bare: true, leg: 'jeans', trousers: 0x2c4a7a, hair: 'long', slippers: 0xd8226a, size: .97, wide: .94 },
   uncle: { skin: 0x8a5532, shirt: 0x9db7a4, sleeve: 0x9db7a4, bare: true, leg: 'jeans', trousers: 0x4a4038, hair: 'bald', slippers: 0x2a1c14, wide: 1.18, belly: true, moustache: true, glasses: true },
   barber: { skin: 0xb5794a, shirt: 0x2f6f9e, sleeve: 0x2f6f9e, bare: true, leg: 'jeans', trousers: 0x4a4038, hair: 'bald', slippers: 0x2a1c14, wide: 1.12, belly: true, whiskers: true },        // not a second Appa: no spectacles, white twirled whiskers
   laundry: { skin: null, shirt: 0x4b4f63, sleeve: 0x4b4f63, bare: false, leg: 'jeans', hair: 'hood' },
@@ -72,6 +73,10 @@ function head(look) {
   else if (look.hair === 'bun') {
     const cap = mesh(new THREE.SphereGeometry(.288, 32, 20, 0, TAU, 0, Math.PI * .5), dark, [0, .05, -.03], [-.5, 0, 0]), knot = mesh(new THREE.SphereGeometry(.13, 22, 16), dark, [0, .03, -.33]); knot.scale.z = .8; g.add(cap, knot, mesh(new THREE.SphereGeometry(.024, 14, 10), tone(0xc4161c, .5), [0, .135, .262]));
     for (let i = 0; i < 13; i++) { const a = i / 12 * Math.PI; g.add(ball(.032, tone(0xfffdf0, .8), [Math.cos(a) * .165, .06 + Math.sin(a) * .15, -.29])); } for (const x of [-1, 1]) g.add(ball(.03, tone(0xe0a92a, .25, .8), [x * .278, -.1, .0]));       // jasmine, and the good earrings
+  }
+  else if (look.hair === 'long') {
+    const cap = mesh(new THREE.SphereGeometry(.288, 32, 20, 0, TAU, 0, Math.PI * .5), dark, [0, .05, -.03], [-.5, 0, 0]), back = mesh(new THREE.SphereGeometry(.27, 28, 20), dark, [0, -.17, -.12]); back.scale.set(.98, 1.35, .62); g.add(cap, back, ball(.013, tone(0x9a1030, .4), [0, .125, .268]));
+    for (const x of [-1, 1]) { const lock = mesh(new THREE.CapsuleGeometry(.045, .3, 8, 16), dark, [x * .262, -.13, .02], [.08, 0, x * .1]); g.add(lock, ring(.03, .006, tone(0xe0a92a, .25, .8), [x * .285, -.14, .09], [0, .4, 0])); }
   }
   else if (look.hair === 'plaits') {
     const cap = mesh(new THREE.SphereGeometry(.286, 32, 20, 0, TAU, 0, Math.PI * .5), dark, [0, .05, -.03], [-.52, 0, 0]), red = tone(0xe0182c, .5); g.add(cap, ball(.014, tone(0x8a0f2a, .4), [0, .13, .268]));
