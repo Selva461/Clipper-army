@@ -21,15 +21,29 @@
   },
   {
    "start": 3.4,
+   "end": 4.5,
+   "text": "1 HOUR LATER",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 4.6,
+   "end": 6.8,
+   "text": "IT JUST TURNED GREEN!",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 7.0,
    "end": 9.3,
-   "text": "1 HOUR LATER, GREEN LIGHT",
+   "text": "IN A HURRY? THEN FLY!",
    "anchor": "lower_mid",
    "style": "normal"
   },
   {
    "start": 10,
    "end": 11.6,
-   "text": "GUESS WHO",
+   "text": "APPA: \"SHOULD I FLY?\"",
    "anchor": "lower_mid",
    "style": "normal"
   },

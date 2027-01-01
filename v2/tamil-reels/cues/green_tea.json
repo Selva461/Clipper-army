@@ -28,8 +28,15 @@
   },
   {
    "start": 8.5,
-   "end": 13.2,
+   "end": 11.2,
    "text": "5 MINUTES LATER",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 11.3,
+   "end": 13.2,
+   "text": "MY TONGUE DIED",
    "anchor": "lower_mid",
    "style": "normal"
   },

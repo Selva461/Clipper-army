@@ -28,21 +28,28 @@
   },
   {
    "start": 7.0,
+   "end": 10.0,
+   "text": "STUCK AT THE PUMP. SEND ₹500.",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 10.1,
    "end": 11.7,
-   "text": "FIRST CALLER",
+   "text": "I'LL PAY TONIGHT",
    "anchor": "lower_mid",
    "style": "normal"
   },
   {
    "start": 12.0,
-   "end": 15.7,
+   "end": 14.4,
    "text": "THE BANK IS OPEN",
    "anchor": "lower_mid",
    "style": "normal"
   },
   {
    "start": 16.2,
-   "end": 18.3,
+   "end": 17.9,
    "text": "THE BANK ALSO HAS A LOAN",
    "anchor": "lower_mid",
    "style": "normal"
@@ -106,7 +113,7 @@
    "fallback_synth": "whoosh"
   },
   {
-   "time": 18.5,
+   "time": 18.0,
    "tag": "the_book",
    "volume": 0.6,
    "fallback_synth": "cloth_snap"

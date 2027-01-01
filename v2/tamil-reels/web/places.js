@@ -29,13 +29,13 @@ export function cheque(w = .5) {
 }
 
 // ---- the tea stall: a blue hut, a steel boiler that never sleeps, jars of biscuits, two benches and the plant that hears everything
-export function buildTeaStall() {
+export function buildTeaStall({ signY = 2.66, signSize = 1 } = {}) {
   const g = group(), blue = tone(0x1f7fa8, .6), dark = tone(0x15506c, .7), r = rng(21);
   const earth = mesh(new THREE.PlaneGeometry(40, 40), tone(0xa9784f, .95), [0, 0, 0], [-Math.PI / 2, 0, 0]); earth.castShadow = false; g.add(earth);
   const back = mesh(new THREE.PlaneGeometry(60, 24), new THREE.MeshBasicMaterial({ color: 0xf6c590, toneMapped: false }), [0, 9, -12]); back.castShadow = false; g.add(back);
   for (let i = 0; i < 9; i++) g.add(slab(1.2 + r(), 2 + r() * 2.4, .6, tone([0xe0a878, 0xd99070, 0xc9a890, 0xe8c090][i % 4], .95), [(i - 4) * 1.7, 1.2, -9.5 - r()], undefined, .02));
   g.add(slab(3.4, 3.0, .08, blue, [0, 1.5, -1.5], undefined, .01), slab(.08, 3.0, 1.5, dark, [-1.66, 1.5, -.8], undefined, .01), slab(.08, 3.0, 1.5, dark, [1.66, 1.5, -.8], undefined, .01)); for (let i = 0; i < 12; i++) g.add(slab(.34, .05, 2.4, tone(i % 2 ? 0xd9382e : 0xf7efdc, .7), [(i - 5.5) * .34, 3.02, -.3], [.14, 0, 0], .01));
-  g.add(slab(3.1, .95, .5, tone(0xd9a441, .7), [0, .47, -.45], undefined, .02), slab(3.2, .05, .6, tone(0x5a3a24, .4), [0, .97, -.45], undefined, .01)); const sign = board(2.1, .46, [['அண்ணா டீ கடை', 170, '#fff6d8']], '#b3261e', '#ffd22e'); sign.position.set(0, 2.66, -.05); g.add(sign);
+  g.add(slab(3.1, .95, .5, tone(0xd9a441, .7), [0, .47, -.45], undefined, .02), slab(3.2, .05, .6, tone(0x5a3a24, .4), [0, .97, -.45], undefined, .01)); const sign = board(2.1, .46, [['அண்ணா டீ கடை', 170, '#fff6d8']], '#b3261e', '#ffd22e'); sign.position.set(0, signY, -.05); sign.scale.setScalar(signSize); g.add(sign);
   g.add(rod(.17, .42, STEEL, [-.95, 1.21, -.5], undefined, 36), mesh(new THREE.SphereGeometry(.17, 30, 12, 0, TAU, 0, Math.PI / 2), STEEL, [-.95, 1.42, -.5]), rod(.02, .1, tone(0x2a2a2e, .4), [-.95, 1.14, -.3], [Math.PI / 2, 0, 0]), ball(.03, tone(0x2a2a2e, .4), [-.95, 1.61, -.5]));
   for (let i = 0; i < 4; i++) { const jar = glass([0xc98a3a, 0x8a4a2a, 0xe0b060, 0xd9742e][i]); jar.scale.setScalar(2.6); jar.position.set(.1 + i * .36, 1.12, -.55); g.add(jar, rod(.1, .03, tone(0xc4261c, .4), [.1 + i * .36, 1.3, -.55], undefined, 26)); }
   for (const [y, x0] of [[1.72, -1.2]]) { g.add(slab(3.1, .04, .28, tone(0x5a3a24, .5), [0, y, -1.32], undefined, .008)); for (let i = 0; i < 9; i++) g.add(slab(.2, .26, .14, tone([0xe0a52a, 0xc4261c, 0x2f8c7a, 0x6a4bb0][i % 4], .6), [x0 + i * .3, y + .15, -1.32], [0, 0, (r() - .5) * .1], .015)); }
@@ -52,9 +52,9 @@ export function pottedPlant() {
 export function samosa() { const m = mesh(new THREE.ConeGeometry(.085, .12, 3), tone(0xc98432, .75), [0, 0, 0], [0, .5, 0]); return group(m); }
 
 // ---- the petrol pump
-export function buildPump() {
+export function buildPump({ signAt = [0, 2.25, 0], signSize = 1 } = {}) {
   const g = group(), earth = mesh(new THREE.PlaneGeometry(40, 40), tone(0x6a6f78, .95), [0, 0, 0], [-Math.PI / 2, 0, 0]), back = mesh(new THREE.PlaneGeometry(60, 24), new THREE.MeshBasicMaterial({ color: 0x9fd4f2, toneMapped: false }), [0, 9, -12]); earth.castShadow = back.castShadow = false; g.add(earth, back);
   const red = tone(0xd9382e, .4), white = tone(0xf4f1e8, .5), face = board(.5, .42, [['₹ 0.00', 90, '#7dff8a'], ['0.00 L', 90, '#7dff8a']], '#10141c', '#3a4250'); g.add(slab(.72, 1.75, .5, red, [0, .87, 0], undefined, .05), slab(.66, .5, .52, white, [0, .6, .0], undefined, .03)); face.position.set(0, 1.32, .27); g.add(face, slab(.06, .18, .1, tone(0x1a1c22, .5), [.41, 1.1, .08], undefined, .015)); const hose = mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([[.38, 1.5, .1], [.62, 1.0, .2], [.56, .35, .2], [.42, 1.0, .12]].map(q => new THREE.Vector3(...q))), 40, .022, 10), tone(0x15161a, .6)); g.add(hose);
-  const top = board(1.5, .36, [['பெட்ரோல்', 150, '#fff']], '#d9382e', '#ffd22e'); top.position.set(0, 2.25, 0); g.add(top, slab(5, .16, 3, white, [0, 3.35, -.4], undefined, .03), slab(5.06, .22, 3.06, red, [0, 3.5, -.4], undefined, .03)); for (const x of [-2.1, 2.1]) g.add(rod(.1, 3.3, white, [x, 1.65, -1.2], undefined, 24));
+  const top = board(1.5, .36, [['பெட்ரோல்', 150, '#fff']], '#d9382e', '#ffd22e'); top.position.set(...signAt); top.scale.setScalar(signSize); g.add(top, slab(5, .16, 3, white, [0, 3.35, -.4], undefined, .03), slab(5.06, .22, 3.06, red, [0, 3.5, -.4], undefined, .03)); for (const x of [-2.1, 2.1]) g.add(rod(.1, 3.3, white, [x, 1.65, -1.2], undefined, 24));
   return g;
 }
