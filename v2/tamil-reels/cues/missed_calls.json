@@ -68,49 +68,127 @@
    "end": 3.06,
    "who": "hero",
    "text": "அம்மா! யாருக்கு என்ன ஆச்சு? ஓடி வந்துட்டு இருக்கேன்!",
-   "style": "running, out of breath, terrified"
+   "style": "running, out of breath, terrified",
+   "take": [
+    [
+     0.0,
+     0.31
+    ],
+    [
+     0.48,
+     0.62
+    ],
+    [
+     0.91,
+     1.6
+    ],
+    [
+     2.11,
+     3.06
+    ]
+   ]
   },
   {
    "start": 3.61,
    "end": 6.42,
    "who": "amma",
    "text": "ஒண்ணும் இல்லடா. வரும்போது கொத்தமல்லி வாங்கிட்டு வா.",
-   "style": "perfectly calm, stirring something"
+   "style": "perfectly calm, stirring something",
+   "take": [
+    [
+     0.0,
+     1.09
+    ],
+    [
+     1.56,
+     2.5
+    ],
+    [
+     2.84,
+     3.88
+    ]
+   ]
   },
   {
    "start": 6.97,
    "end": 8.91,
    "who": "hero",
    "text": "இதுக்கா இருபத்தேழு மிஸ்டு கால்?",
-   "style": "stops dead, cannot believe it"
+   "style": "stops dead, cannot believe it",
+   "take": [
+    [
+     3.46,
+     5.26
+    ]
+   ]
   },
   {
    "start": 9.46,
    "end": 10.93,
    "who": "amma",
    "text": "டேய்... இது புதினா!",
-   "style": "sniffs, deeply disappointed"
+   "style": "sniffs, deeply disappointed",
+   "take": [
+    [
+     4.68,
+     5.07
+    ],
+    [
+     5.67,
+     5.94
+    ],
+    [
+     6.14,
+     6.96
+    ]
+   ]
   },
   {
    "start": 11.48,
    "end": 14.0,
    "who": "appa",
    "text": "என்ன ஆச்சு? எனக்கும் இருபத்தேழு மிஸ்டு கால்!",
-   "style": "panting, alarmed for the first time in his life"
+   "style": "panting, alarmed for the first time in his life",
+   "take": [
+    [
+     0.0,
+     0.49
+    ],
+    [
+     1.34,
+     2.84
+    ]
+   ]
   },
   {
    "start": 14.55,
    "end": 15.77,
    "who": "amma",
    "text": "இதுவும் புதினா!",
-   "style": "sniffs the second bunch, tired of these men"
+   "style": "sniffs the second bunch, tired of these men",
+   "take": [
+    [
+     7.37,
+     8.82
+    ]
+   ]
   },
   {
    "start": 16.32,
    "end": 18.66,
    "who": "amma",
    "text": "அட... கொத்தமல்லி இங்கயே இருக்கு!",
-   "style": "small surprised voice, not sorry at all"
+   "style": "small surprised voice, not sorry at all",
+   "take": [
+    [
+     9.22,
+     10.03
+    ],
+    [
+     10.61,
+     12.17
+    ]
+   ]
   }
  ]
 }

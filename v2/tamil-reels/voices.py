@@ -86,8 +86,10 @@ def pieces(wav, sr=gemini_voice.SR):
     return [(round(a, 2), round(b, 2)) for a, b in zip(edges[::2], edges[1::2]) if b - a > 0.09]
 
 
-def taken(wav, take, sr=gemini_voice.SR, lift=()):
-    """One line: its pieces of the reading, joined with a short breath instead of the reader's long pauses. `lift` makes single pieces louder, in dB."""
+def taken(wav, take, sr=gemini_voice.SR, lift=(), breath=BREATH):
+    """One line: its pieces of the reading, joined with a short breath instead of the reader's long pauses.
+
+    `breath` is the longest pause that stays between two pieces, `lift` makes single pieces louder, in dB."""
     out = []
     for i, (a, b) in enumerate(take):
         x = wav[int(a * sr):int(b * sr)] * np.float32(10 ** ((lift[i] if i < len(lift) else 0) / 20))
@@ -96,7 +98,8 @@ def taken(wav, take, sr=gemini_voice.SR, lift=()):
         edge = min(len(x) // 2, sr // 200)
         x[:edge] *= np.linspace(0, 1, edge)
         x[-edge:] *= np.linspace(1, 0, edge)
-        out += [x, np.zeros(int(BREATH * sr), np.float32)]
+        pause = min(breath, take[i + 1][0] - b) if i + 1 < len(take) else 0
+        out += [x, np.zeros(int(pause * sr), np.float32)]
     return np.concatenate(out[:-1])
 
 
@@ -133,7 +136,7 @@ def spoken(name):
             wav, sr = sf.read(f, dtype="float32")
             if sr != gemini_voice.SR:
                 raise RuntimeError(f"{f.name} is at {sr} Hz, not {gemini_voice.SR}")
-            out += [(v, played(taken(wav, v["take"], lift=v.get("lift", ())), who, v["end"] - v["start"])) for v in said]
+            out += [(v, played(taken(wav, v["take"], lift=v.get("lift", ()), breath=v.get("breath", BREATH)), who, v["end"] - v["start"])) for v in said]
     return sorted(out, key=lambda q: q[0]["start"])
 
 

@@ -84,4 +84,15 @@ def map_trip(rng):
     return map_notes(STEPS, 1.7, rng, 0)
 
 
-NOISES = {f.__name__: f for f in (alarm, snore, plate_clang, doorbell, stomach, map_zoom, map_trip)}
+def caw(rng):
+    """Two rough calls of a crow that has found a good statue."""
+    t = clock(0.85)
+    out = np.zeros(len(t))
+    for at, f in ((0.0, 560), (0.42, 520)):
+        k = np.clip((t - at) / 0.3, 0, 1)
+        voice = np.sign(np.sin(2 * np.pi * f * (1 + 0.12 * np.sin(np.pi * k)) * (t - at))) * (0.6 + 0.4 * np.sin(2 * np.pi * 62 * t))
+        out += voice * np.sin(np.pi * k) ** 0.6 * (t >= at)
+    return sound.band(out + 0.25 * rng.normal(0, 1, len(t)) * np.abs(out), 700, 3600)
+
+
+NOISES = {f.__name__: f for f in (caw, alarm, snore, plate_clang, doorbell, stomach, map_zoom, map_trip)}

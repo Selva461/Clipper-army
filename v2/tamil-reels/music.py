@@ -257,7 +257,53 @@ def sad(dur, which=0):
     return finish(out + reed((7, "-", "-", "-", 6, "-", 5, "-", 4, "-", "-", "-", "-", "-", 3, 2, 4, "-", "-", "-", 2, "-", 1, "-", 0, "-", "-", "-", "-", "-", None, None), step, dur, 0) * .4)
 
 
-BEDS = {f.__name__: f for f in (kuthu, mass, sly, news, dream, sad)}
+OLD = (                                                          # steps of a bright five-note scale, six to a bar; written here, no film song
+    ((0, 2), (1, 1), (2, 3), (4, 2), (3, 1), (2, 3), (3, 2), (4, 1), (5, 4), (4, 2), (3, 2), (2, 1), (1, 2), (0, 1), (1, 3), (-1, 3)),
+    ((5, 3), (4, 1), (5, 2), (7, 4), (6, 2), (5, 2), (4, 1), (3, 3), (4, 2), (2, 1), (3, 3), (1, 2), (2, 1), (0, 4), (-1, 2)),
+)
+
+
+def oldies(dur, which=0):
+    """A sad, proud tune the way films sounded sixty years ago: a wailing reed that slides into every note, trembling strings, tabla, a worn record."""
+    t, step, five = clock(dur), .185, (0, 2, 4, 7, 9)
+    song = OLD[which % len(OLD)]
+    note = lambda s: ROOT * 2 * 2 ** ((five[s % 5] + 12 * (s // 5)) / 12)
+    f, loud, at, i = np.zeros(len(t)), np.zeros(len(t)), 0.0, 0
+    while at < dur:
+        s, n = song[i % len(song)]
+        on = (t >= at) & (t < at + n * step)
+        k = t[on] - at
+        if s >= 0:
+            f[on] = note(s) * (1 - .11 * np.exp(-k * 22)) * (1 + .016 * np.sin(2 * np.pi * 5.6 * k) * np.minimum(1, k / .25))
+            loud[on] = np.minimum(1, k / .03) * np.minimum(1, (n * step - k) / .03) * (.75 + .25 * np.exp(-k * 5))
+        at, i = at + n * step, i + 1
+    lead = waves(2 * np.pi * np.cumsum(f) / SR, (.7, 1, .8, .5, .42, .25, .18, .1)) * loud
+    bars = np.floor(t / (step * 12)).astype(int) % 4
+    root = ROOT * np.array([1, 1, 2 ** (-3 / 12), 2 ** (-5 / 12)])[bars]
+    strings = sum(waves(2 * np.pi * np.cumsum(root * m * (1 + .004 * np.sin(2 * np.pi * 6.3 * t + m))) / SR, (1, .5, .35, .25, .15)) for m in (1, 1.5, 2)) * (.72 + .28 * np.sin(2 * np.pi * 7.5 * t))
+    drums = np.zeros(len(t) + SR)
+    for j in range(int(dur / step) + 1):
+        hit, level = {0: (tabla(True), 1), 2: (tabla(False), .5), 3: (tabla(False), .8), 4: (tabla(True), .45), 5: (tabla(False), .6)}.get(j % 6, (None, 0))
+        if level:
+            a = int(j * step * SR)
+            drums[a:a + len(hit)] += hit * level
+    r = np.random.default_rng(1960)
+    dust = np.zeros(len(t))
+    dust[r.integers(0, len(t), int(dur * 9))] = r.uniform(-1, 1, int(dur * 9))
+    record = sound.band(lead * .5 + strings * .1 + drums[:len(t)] * .5, 190, 3600)
+    return finish(np.tanh(1.5 * record) + sound.band(dust, 900, 6000) * .5 + noise(dur, 300, 4000, 9) * .006)
+
+
+@lru_cache(None)
+def tabla(deep):
+    """The left drum bends upwards under the palm, the right one rings."""
+    t = clock(.3)
+    if deep:
+        return np.sin(2 * np.pi * np.cumsum(82 + 46 * np.minimum(1, t / .16)) / SR) * np.exp(-t * 10)
+    return (np.sin(2 * np.pi * 392 * t) + .45 * np.sin(2 * np.pi * 784 * t)) * np.exp(-t * 17) * .6 + noise(.3, 1500, 5000, 4) * np.exp(-t * 130) * .5
+
+
+BEDS = {f.__name__: f for f in (oldies, kuthu, mass, sly, news, dream, sad)}
 
 
 if __name__ == "__main__":

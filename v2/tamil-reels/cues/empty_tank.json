@@ -68,49 +68,111 @@
    "end": 2.05,
    "who": "appa",
    "text": "நேத்து வண்டி எடுத்தது யாரு?",
-   "style": "out of breath from pushing, quiet anger"
+   "style": "out of breath from pushing, quiet anger",
+   "take": [
+    [
+     0.0,
+     1.28
+    ]
+   ]
   },
   {
    "start": 2.6,
    "end": 4.79,
    "who": "hero",
    "text": "நான் தான்பா... தெரு முனை வரைக்கும் தான்!",
-   "style": "innocent, too quick"
+   "style": "innocent, too quick",
+   "take": [
+    [
+     0.0,
+     0.72
+    ],
+    [
+     1.4,
+     2.51
+    ]
+   ]
   },
   {
    "start": 5.34,
    "end": 8.01,
    "who": "appa",
    "text": "தெரு முனைக்கு எப்போடா பாண்டிச்சேரி பீச் வந்துச்சு?",
-   "style": "reads a parking ticket, dry as dust"
+   "style": "reads a parking ticket, dry as dust",
+   "take": [
+    [
+     1.68,
+     4.21
+    ]
+   ]
   },
   {
    "start": 8.56,
    "end": 10.75,
    "who": "hero",
    "text": "அப்பா... பெட்ரோல் கொஞ்சம் மிச்சம் வெச்சேனே!",
-   "style": "offers it like a good deed"
+   "style": "offers it like a good deed",
+   "take": [
+    [
+     2.91,
+     3.14
+    ],
+    [
+     3.67,
+     5.08
+    ]
+   ]
   },
   {
    "start": 11.3,
    "end": 13.64,
    "who": "appa",
    "text": "ஆமா... வாசனை மட்டும் மிச்சம் இருக்கு!",
-   "style": "slow nod, sniffs"
+   "style": "slow nod, sniffs",
+   "take": [
+    [
+     4.61,
+     5.3
+    ],
+    [
+     6.12,
+     6.79
+    ],
+    [
+     6.94,
+     7.65
+    ]
+   ]
   },
   {
    "start": 14.19,
    "end": 16.24,
    "who": "hero",
    "text": "அப்பா... ஆஃபீஸ் இன்னும் எவ்ளோ தூரம்?",
-   "style": "pushing a heavy bike, nearly dead"
+   "style": "pushing a heavy bike, nearly dead",
+   "take": [
+    [
+     5.48,
+     5.84
+    ],
+    [
+     6.06,
+     7.56
+    ]
+   ]
   },
   {
    "start": 16.79,
    "end": 18.3,
    "who": "appa",
    "text": "தெரு முனை வரைக்கும் தான்!",
-   "style": "cheerful, enjoying the ride, his son's own words"
+   "style": "cheerful, enjoying the ride, his son's own words",
+   "take": [
+    [
+     8.05,
+     9.03
+    ]
+   ]
   }
  ]
 }

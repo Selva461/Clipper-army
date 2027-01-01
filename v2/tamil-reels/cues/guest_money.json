@@ -68,49 +68,123 @@
    "end": 2.05,
    "who": "uncle",
    "text": "இந்தாப்பா, செலவுக்கு வெச்சுக்கோ!",
-   "style": "generous guest at the door"
+   "style": "generous guest at the door",
+   "take": [
+    [
+     0.0,
+     1.36
+    ]
+   ]
   },
   {
    "start": 2.6,
    "end": 4.98,
    "who": "hero",
    "text": "ஐயோ வேண்டாம் அங்கிள்! எதுக்கு அங்கிள் இதெல்லாம்!",
-   "style": "overacted politeness, hoping to lose"
+   "style": "overacted politeness, hoping to lose",
+   "take": [
+    [
+     0.0,
+     1.42
+    ],
+    [
+     1.63,
+     2.72
+    ]
+   ]
   },
   {
    "start": 5.53,
    "end": 7.18,
    "who": "uncle",
    "text": "வேண்டாமா? சரி, நல்ல பையன்!",
-   "style": "believes him, pleased to save the money"
+   "style": "believes him, pleased to save the money",
+   "take": [
+    [
+     1.76,
+     2.38
+    ],
+    [
+     2.91,
+     3.12
+    ],
+    [
+     3.49,
+     4.1
+    ]
+   ]
   },
   {
    "start": 7.73,
    "end": 11.08,
    "who": "hero",
    "text": "அங்கிள்! வேண்டாம்னு சொன்னா பாக்கெட்ல வெக்கணும்... அது தானே முறை!",
-   "style": "alarmed, explaining the law to a beginner"
+   "style": "alarmed, explaining the law to a beginner",
+   "take": [
+    [
+     3.12,
+     3.39
+    ],
+    [
+     3.61,
+     5.12
+    ],
+    [
+     5.29,
+     6.06
+    ]
+   ]
   },
   {
    "start": 11.63,
    "end": 13.57,
    "who": "amma",
    "text": "குடு. நான் பத்திரமா வெச்சுக்கிறேன்.",
-   "style": "soft, unavoidable"
+   "style": "soft, unavoidable",
+   "take": [
+    [
+     0.0,
+     0.32
+    ],
+    [
+     0.66,
+     1.8
+    ]
+   ]
   },
   {
    "start": 14.12,
    "end": 18.49,
    "who": "hero",
    "text": "அம்மா... நாலு வயசுல இருந்து எல்லாம் உன்கிட்ட தானே இருக்கு! எங்கம்மா அது?",
-   "style": "nineteen years of pain"
+   "style": "nineteen years of pain",
+   "take": [
+    [
+     6.46,
+     6.7
+    ],
+    [
+     7.27,
+     9.13
+    ],
+    [
+     9.51,
+     10.14
+    ]
+   ]
   },
   {
    "start": 19.04,
    "end": 22.14,
    "who": "amma",
    "text": "அதையெல்லாம் சாப்பிட்டு தானேடா இப்படி வளர்ந்து நிக்கிற!",
-   "style": "looks him up and down, case closed"
+   "style": "looks him up and down, case closed",
+   "take": [
+    [
+     2.2,
+     4.62
+    ]
+   ]
   }
  ]
 }

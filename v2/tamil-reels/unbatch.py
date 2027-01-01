@@ -3,6 +3,7 @@
     python unbatch.py            cuts every batch reading and writes the `take` of every line into its cue file
     python unbatch.py today      only the readings of that set
     python unbatch.py second --pauses batch-second-hero-2      that reading by its pauses alone, when Whisper took Tamil for English
+    python unbatch.py second --at batch-second-hero-2 3.9,9.4  that reading at these times, one in the pause behind each line but the last
 
 It goes by the .heard.json that listen.py puts beside a reading (the words with their times): a line ends where the next one
 starts. A line is found by its words, not by its place alone, so a reading that skipped a line stops here instead of in the film.
@@ -120,6 +121,17 @@ def by_pauses(wav, plan):
     return out
 
 
+def by_hand(wav, plan, ends):
+    """{episode: [sound of a line, ...]}, when neither the words nor the pauses decide: `ends` says in which pause each line but the last is over."""
+    sounds = voices.pieces(wav)
+    if len(ends) != len(plan) - 1 or any(a < at < b for at in ends for a, b in sounds):
+        raise ValueError(f"{len(plan)} lines need {len(plan) - 1} times, each inside a pause: {ends}")
+    edges, out = [0.0, *ends, len(wav) / SR], {}
+    for p, start, end in zip(plan, edges, edges[1:]):
+        out.setdefault(p["episode"], []).append(wav[int(start * SR):int(end * SR)])
+    return out
+
+
 def cut(wav, words, plan):
     """{episode: [sound of a line, ...]} from one batch reading; every line with the silence around it.
 
@@ -158,7 +170,9 @@ if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     cli.add_argument("set", nargs="?", default="*")
     cli.add_argument("--pauses", nargs="*", default=[], metavar="READING")
+    cli.add_argument("--at", nargs=2, action="append", default=[], metavar=("READING", "TIMES"), help="the lines end at these seconds: 3.9,9.4")
     args = cli.parse_args()
+    hand = {name: [float(x) for x in times.split(",")] for name, times in args.at}
     for f in sorted(voices.READINGS.glob(f"batch-{args.set}-*.plan.json")):
         base = f.name.removesuffix(".plan.json")
         who = base.split("-")[2]
@@ -166,7 +180,9 @@ if __name__ == "__main__":
         wav = sf.read(f.with_name(f"{base}.wav"), dtype="float32")[0]
         semitones = to_move(wav, who)
         print(f"{base}: {height(wav):.0f} Hz, moved by {semitones:+.1f} semitones", flush=True)
-        if base in args.pauses:
+        if base in hand:
+            found = by_hand(wav, plan, hand[base])
+        elif base in args.pauses:
             found = by_pauses(wav, plan)
         else:
             found = cut(wav, json.loads(f.with_name(f"{base}.heard.json").read_text(encoding="utf-8")), plan)

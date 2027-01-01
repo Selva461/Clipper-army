@@ -7,7 +7,7 @@ import { clamp, mix, lerp3 } from './moves.js';
 import { Life, blink, dart } from './life.js';
 import { skinOf, clothOf } from './cloth.js';
 
-const SPEAKS = { hero: 'hero', appa: 'appa', laundry: 'monster', friend: 'friend', amma: 'amma', police: 'police', manager: 'manager', speaker: 'hero', thangachi: 'thangachi', uncle: 'uncle', barber: 'uncle' };        // the names in cues/<episode>.json
+const SPEAKS = { hero: 'hero', appa: 'appa', laundry: 'monster', friend: 'friend', amma: 'amma', police: 'police', traffic: 'police', manager: 'manager', speaker: 'hero', thangachi: 'thangachi', uncle: 'uncle', barber: 'uncle' };        // the names in cues/<episode>.json
 export const cast = [];                // everybody on this set
 
 const canvas = (w, h, draw) => { const c = Object.assign(document.createElement('canvas'), { width: w, height: h }); draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; return t; };
@@ -21,6 +21,7 @@ export const LOOKS = {
   friend: { skin: 0x7d4a2a, shirt: 0x1f9e96, sleeve: 0x1f9e96, bare: true, leg: 'lungi', hair: 'mop', slippers: 0xd8a12a, wide: 1.12 },
   amma: { skin: 0xa3663b, shirt: 0x8e1f4f, sleeve: 0x8e1f4f, bare: true, leg: 'veshti', drape: 0x1f8a5b, hair: 'bun', slippers: 0x7a2f1d, wide: 1.08, pallu: true },
   police: { skin: 0x8f5734, shirt: 0xb08d57, sleeve: 0xb08d57, bare: true, leg: 'jeans', trousers: 0x8a6d42, hair: 'bald', slippers: 0x2a1c14, wide: 1.2, belly: true, moustache: true, cap: true },
+  traffic: { skin: 0x9a6238, shirt: 0xeae4d2, sleeve: 0xeae4d2, bare: true, leg: 'jeans', trousers: 0x8a6d42, hair: 'bald', slippers: 0x2a1c14, wide: 1.06, moustache: true, cap: true },        // the slim one in white, from the traffic branch
   speaker: { skin: 0xa8683c, shirt: 0x23376e, sleeve: 0x23376e, bare: true, leg: 'lungi', hair: 'mop', slippers: 0x2f7de0, tie: 0xd8221e },        // Bala dressed for the camera, from the waist up
   manager: { skin: 0xb07a4e, shirt: 0xbfd6ee, sleeve: 0xbfd6ee, bare: true, leg: 'jeans', trousers: 0x2a2f3a, hair: 'mop', slippers: 0x1c1613, wide: 1.1, glasses: true, tie: 0x7a1f3a },
   thangachi: { skin: 0xb0723f, shirt: 0xf4f1e8, sleeve: 0xf4f1e8, bare: true, leg: 'skirt', trousers: 0x24427c, hair: 'plaits', slippers: 0xd8226a, size: .8, tie: 0x24427c },
@@ -42,11 +43,18 @@ class Limb {                           // two segments and an end, placed by the
     this.end.position.copy(target); if (turn) this.end.rotation.set(...turn); else this.end.quaternion.copy(this.low.quaternion);
   }
 }
-const sleeve = (r0, r1, len, material, over = .02) => { const g = new THREE.CapsuleGeometry(1, 1, 8, 18), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const y = p.getY(i), k = clamp((y + .5)), r = mix(r1, r0, k); p.setXYZ(i, p.getX(i) * r, y > .5 ? (y - .5) * r0 : y < -.5 ? -len + (y + .5) * r1 : (y - .5) * len, p.getZ(i) * r); } g.computeVertexNormals(); return mesh(g, material, [0, over, 0]); };
+// `muscle` swells a limb in its upper half, the way an arm or a calf does.
+const sleeve = (r0, r1, len, material, over = .02, muscle = 0) => { const g = new THREE.CapsuleGeometry(1, 1, 8, 18), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const y = p.getY(i), k = clamp((y + .5)), r = mix(r1, r0, k) * (1 + muscle * Math.sin(Math.PI * k ** 1.5)); p.setXYZ(i, p.getX(i) * r, y > .5 ? (y - .5) * r0 : y < -.5 ? -len + (y + .5) * r1 : (y - .5) * len, p.getZ(i) * r); } g.computeVertexNormals(); return mesh(g, material, [0, over, 0]); };
 
 // An empty sleeve or trouser leg: open at the bottom, dark inside.
 const hollow = (r0, r1, len, color) => { const m = clothOf(color, { side: THREE.DoubleSide }), hem = ring(r1, .012, m, [0, -len, 0], [Math.PI / 2, 0, 0]), dark = mesh(new THREE.CircleGeometry(r1 * .98, 20), new THREE.MeshBasicMaterial({ color: 0x07070c, side: THREE.DoubleSide }), [0, -len + .02, 0], [Math.PI / 2, 0, 0]); return group(lathe([[.001, r0 * .9], [r0 * .7, r0 * .65], [r0, 0], [mix(r0, r1, .5) * .95, -len * .5], [r1, -len]], m), hem, dark); };
-function hand(skin) { const s = skinOf(skin), g = group(mesh(new THREE.SphereGeometry(.062, 18, 14), s, [0, -.03, 0])); g.children[0].scale.set(1, 1.15, .62); const f = [-1, 0, 1].map(i => { const q = group(mesh(new THREE.CapsuleGeometry(.017, .05, 5, 10), s, [0, -.035, 0])); q.position.set(i * .032, -.075, .004); g.add(q); return q; }), th = mesh(new THREE.CapsuleGeometry(.018, .035, 5, 10), s, [.062, -.03, .012], [0, 0, .7]); g.add(th); g.fingers = f; return g; }
+// Palm, thumb and four fingers with two joints each, from the forefinger to the little one. At rest they hang a little curled.
+const REST = i => -.16 - .09 * i;
+function hand(skin) {
+  const s = skinOf(skin), nail = tone(0xe2b295, .35), g = group(slab(.112, .1, .046, s, [.002, -.045, 0], undefined, .022), ball(.043, s, [0, -.004, 0]), mesh(new THREE.SphereGeometry(.03, 16, 12), s, [.036, -.035, .014])), bone = (radius, long) => mesh(new THREE.CapsuleGeometry(radius, long, 6, 12), s, [0, -long / 2, 0]);
+  const fingers = [[.042, .04, .0165], [.014, .046, .0172], [-.014, .042, .0165], [-.04, .032, .0148]].map(([x, long, radius], i) => { const tip = group(bone(radius * .95, long * .8), mesh(new THREE.SphereGeometry(radius * .62, 10, 8), nail, [0, -long * .8, -radius * .62])), q = group(bone(radius, long), tip); tip.position.y = -long; tip.rotation.x = -.22; q.position.set(x, -.088 + (i === 3 ? .008 : 0), .002); q.rotation.set(REST(i), 0, (i - 1.5) * -.05); q.tip = tip; g.add(q); return q; });
+  const end = group(bone(.0175, .03)), thumb = group(bone(.0195, .036), end); end.position.y = -.036; end.rotation.z = -.35; thumb.position.set(.05, -.03, .012); thumb.rotation.set(-.25, 0, .75); g.add(thumb); g.fingers = fingers; return g;
+}
 export function chappal(color = 0x2f7de0) { const g = group(slab(.13, .3, .035, tone(color, .6), [0, .018, .045], [Math.PI / 2, 0, 0], .055), slab(.115, .285, .012, tone(0xf3f1ea, .7), [0, .04, .045], [Math.PI / 2, 0, 0], .05)); const strap = tone(color, .5); for (const x of [-1, 1]) g.add(mesh(new THREE.TubeGeometry(new THREE.QuadraticBezierCurve3(V(0, .045, .15), V(x * .055, .115, .09), V(x * .055, .04, -.01)), 12, .011, 8), strap)); return g; }
 
 function head(look) {
@@ -105,13 +113,13 @@ export function person(kind) {
   else if (kind === 'hero') chest.add(ring(.088, .014, tone(0xf2d14a, .7), [0, .475, 0], [Math.PI / 2 - .1, 0, 0]));
   const legs = {}, arms = {}, slip = {};
   for (const [side, x] of [['l', 1], ['r', -1]]) {
-    const armR = empty ? .072 : .05, cloth = look.sleeve === null ? skin : clothOf(look.sleeve), up = group(sleeve(armR * 1.02, armR * .92, .27, look.bare ? skin : cloth)), low = group(empty ? hollow(armR * .97, armR * .86, .3, look.sleeve) : sleeve(armR * .95, look.bare ? armR * .8 : armR * 1.02, .26, look.bare ? skin : cloth)); if (look.bare && look.sleeve !== null) up.add(sleeve(.078, .083, .15, cloth, .015));
+    const armR = empty ? .072 : .057, swell = empty ? 0 : .16, cloth = look.sleeve === null ? skin : clothOf(look.sleeve), up = group(sleeve(armR * 1.02, armR * .9, .27, look.bare ? skin : cloth, .02, swell)), low = group(empty ? hollow(armR * .97, armR * .86, .3, look.sleeve) : sleeve(armR * .95, look.bare ? armR * .72 : armR * 1.02, .26, look.bare ? skin : cloth, .02, look.bare ? swell * 1.4 : 0)); if (look.bare && look.sleeve !== null) up.add(sleeve(.084, .09, .15, cloth, .015), ring(.0905, .0075, cloth, [0, -.148, 0], [Math.PI / 2, 0, 0]));
     let end; if (empty) end = group(); else end = hand(look.skin); if (x < 0 && !empty) end.scale.x = -1;
     arms[side] = new Limb(body, .27, .27, { up, low, end });
-    const denim = clothOf(look.trousers ?? 0x2f4e7e), lm = look.leg === 'jeans' ? denim : skin, lu = group(sleeve(look.leg === 'jeans' ? .1 : .078, look.leg === 'jeans' ? .085 : .06, .37, lm)), ll = group(empty ? hollow(.088, .1, .37, 0x2f4e7e) : sleeve(.06, .044, .35, lm)), foot = group(); foot.end = true;
+    const denim = clothOf(look.trousers ?? 0x2f4e7e), lm = look.leg === 'jeans' ? denim : skin, lu = group(sleeve(look.leg === 'jeans' ? .1 : .088, look.leg === 'jeans' ? .085 : .066, .37, lm, .02, look.leg === 'jeans' ? 0 : .1)), ll = group(empty ? hollow(.088, .1, .37, 0x2f4e7e) : look.leg === 'jeans' ? sleeve(.082, .072, .35, lm) : sleeve(.064, .043, .35, lm, .02, .34)), foot = group(); foot.end = true;
     if (look.leg === 'lungi') { const m = new THREE.MeshStandardMaterial({ map: checks('#2456b8', '#16357e', '#f4f1e6'), roughness: .85, side: THREE.DoubleSide }); m.map.repeat.set(3, 1.4); lu.add(lathe([[.001, .05], [.09, .045], [.118, 0], [.128, -.12], [.142, -.25], [.13, -.252]], m)); }
     if (look.leg === 'veshti') for (const m of [...lu.children, ...ll.children]) m.visible = false;          // knees must not poke through the cloth
-    if (!empty) { const f = mesh(new THREE.SphereGeometry(.062, 18, 12), skin, [0, .055, .05]); f.scale.set(.88, .6, 1.75); foot.add(f); slip[side] = chappal(look.slippers); foot.add(slip[side]); if (look.cap) { const boot = mesh(new THREE.SphereGeometry(.075, 22, 16), tone(0x2a1710, .3), [0, .05, .05]), shaft = rod(.062, .16, tone(0x2a1710, .35), [0, .11, -.01]); boot.scale.set(.95, .72, 1.75); slip[side].visible = f.visible = false; foot.add(boot, shaft); } }
+    if (!empty) { const f = mesh(new THREE.SphereGeometry(.062, 18, 12), skin, [0, .055, .05]); f.scale.set(.88, .6, 1.5); foot.add(f, mesh(new THREE.SphereGeometry(.046, 16, 12), skin, [0, .085, -.012]), mesh(new THREE.SphereGeometry(.043, 16, 12), skin, [0, .055, -.045])); const toes = [[.034, .021, .142], [.008, .0165, .15], [-.014, .0155, .145], [-.034, .0145, .134], [-.052, .013, .118]].map(([tx, radius, tz]) => { const toe = mesh(new THREE.SphereGeometry(radius, 12, 10), skin, [-x * tx, .05, tz]); toe.scale.z = 1.35; return toe; }); foot.add(...toes); slip[side] = chappal(look.slippers); foot.add(slip[side]); if (look.cap) { const boot = mesh(new THREE.SphereGeometry(.075, 22, 16), tone(0x2a1710, .3), [0, .05, .05]), shaft = rod(.062, .16, tone(0x2a1710, .35), [0, .11, -.01]); boot.scale.set(.95, .72, 1.75); slip[side].visible = f.visible = false; toes.forEach(q => { q.visible = false; }); foot.add(boot, shaft); } }
     legs[side] = new Limb(body, .38, .36, { up: lu, low: ll, end: foot });
   }
   const flap = group(), drape = group(); hips.add(drape);
@@ -135,7 +143,8 @@ export function person(kind) {
     },
     face(f, look2 = [0, 0]) { const t = self.clock, q = [...(typeof f === 'string' ? FACES[f] : f)], [dx, dy] = dart(t, seed); if (q[2] < .9 && q[0] < 1.4) q[2] = Math.max(q[2], blink(t, seed)); if (q[0] > 1.4) q[1] *= 1 + .09 * Math.sin(t * 61); if (self.talk !== null) { q[6] = .05 + .58 * self.talk; q[5] = mix(q[5], .72, .5); q[7] *= .6; } else if (q[6] > .15) q[6] *= 1 + .12 * Math.sin(t * 27); H.face(q); H.eyes(look2[0] + dx, look2[1] + dy); const wind = q[0] > 1.4 ? .022 * Math.sin(t * 15) : .012 * Math.sin(t * 3.1 + seed); torso.scale.x = 1 + wind; torso.scale.z = depth * (1 + wind * 1.4); return self; },
     limp(k) { H.g.scale.set(1 - .1 * k, 1 - .42 * k, 1 - .3 * k); H.g.position.y = .27 - .13 * k; chest.scale.set(1 + .08 * k, 1 - .16 * k, 1 - .3 * k); return self; },       // washing, with nobody in it
-    point(side, k = 1) { const h = arms[side].end; h.fingers?.forEach((q, i) => { q.rotation.x = i === 1 ? 0 : -1.9 * k; }); return self; },
+    point(side, k = 1) { const h = arms[side].end; h.fingers?.forEach((q, i) => { q.rotation.x = mix(REST(i), i ? -1.6 : 0, k); q.tip.rotation.x = mix(-.22, i ? -1.5 : 0, k); }); return self; },
+    grip(side, k = 1) { arms[side].end.fingers?.forEach((q, i) => { q.rotation.x = mix(REST(i), -1.15, k); q.tip.rotation.x = mix(-.22, -1.1, k); }); return self; },
   };
   self.pose(STAND); self.face('calm'); H.glow(0); self.life = new Life(self); cast.push(self); return self;
 }
