@@ -24,7 +24,7 @@ export default function (S, ui) {
     const flip = ease(t, at + .1, at + .42), chew = Math.abs(Math.sin(t * 9)); friend.root.visible = hero.root.visible = true;
     friend.at(.12, 0, 3.0, .05).pose({ ...STAND, lh: [.34, 1.62, .34], le: [1, -.4, 0], rh: flip < 1 ? [mix(-.1, .2, flip), mix(1.2, 1.75, flip), .42] : [-.26, 1.28 + .05 * chew, .34], re: [-1, -.3, 0], head: [0, .18, .12 * ease(t, at + .4, at + .7)] }).face(mixFace('calm', 'relieved', .3), [.35, 0]);
     leaf.set(now, was, flip); hold(friend, 0, .05 * decay(t, at + .4, .4) * Math.sin(t * 40)); leaf.g.scale.setScalar(1.1); leaf.g.position.x += .16; inHand(fruit.g, friend, 'r', [0, -.06, .03]); fruit.bend[3].visible = now !== DAYS.sun;
-    hero.at(-.62, 0, 2.75, .45).pose({ ...STAND, rh: [-.16, 1.18, .34], lh: [.2, 1.02, .24], head: [0, .45, 0] }).face('focused', [.8, 0]); S.cam([.2, 1.45, 6.5 - .3 * ramp(t, at, at + 1.2)], [.15, 1.35, 3], 40, .02); S.shake(decay(t, at + .4, .2) * .35, t);
+    hero.at(-.62, 0, 2.75, .45).pose({ ...STAND, rh: [-.16, 1.18, .34], lh: [.2, 1.02, .24], head: [0, .45, 0] }).face('focused', [.8, 0]); S.cam([.36, 1.45, 6.6 - .3 * ramp(t, at, at + 1.2)], [.33, 1.35, 3], 40, .02); S.shake(decay(t, at + .4, .2) * .35, t);
   };
 
   return t => {
