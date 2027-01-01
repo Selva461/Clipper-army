@@ -9,6 +9,7 @@ import { buildBank, stamp, cheque } from './places.js';
 export const HITS = [], CUTS = [1.05, 1.95, 3.9, 5.3, 6.65, 7.95, 9.2, 11.25, 13.2, 14.35, 15.75];
 const pen = () => group(rod(.008, .16, tone(0x1746d8, .3), [0, 0, 0], undefined, 12), rod(.009, .03, tone(0xf4f4f4, .4), [0, -.085, 0], undefined, 12));
 
+export const JOKES = [[0, 17, 'float', 'the slip in close-up']];        // rules of physics.js that are broken on purpose, in scene time
 export default function (S, ui) {
   const bank = buildBank(), hero = person('hero'), clerk = person('uncle'), friend = person('friend'), fx = [buildFx(), buildFx()], paper = cheque(.46), seal = stamp(), ink = pen(), cast = [hero, clerk, friend], things = [paper.g, seal, ink];
   S.scene.add(bank, ...things, ...cast.map(w => w.root), ...fx.map(f => f.g)); const AT = { clerk: [.72, 0, -.1, -1.0], hero: [-.52, 0, .1, 1.0] };

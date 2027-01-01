@@ -16,6 +16,7 @@ function limitPhone() {
     words(c, '9:35', 40, 50, 40, '#22252e'); c.fillStyle = '#e0182c'; c.beginPath(); c.arc(w / 2, 330, 110, 0, 7); c.fill(); words(c, '30', w / 2, 340, 130, '#fff', 'center'); words(c, 'TIME LIMIT', w / 2, 540, 88, '#22252e', 'center', w - 50); words(c, 'REACHED', w / 2, 640, 100, '#e0182c', 'center', w - 50); const k = 1 - .07 * press; c.fillStyle = press ? '#1746d8' : '#3a6bff'; c.beginPath(); c.roundRect(w / 2 - 225 * k, 800 - 62 * k, 450 * k, 124 * k, 60); c.fill(); words(c, 'IGNORE', w / 2, 806, 70 * k, '#fff', 'center'); words(c, 'for today', w / 2, 920, 46, '#6a7080', 'center'); }); } };
 }
 
+export const JOKES = [[0, 5.8, 'float', 'the phone fills the picture']];        // rules of physics.js that are broken on purpose, in scene time
 export default function (S, ui) {
   const home = buildHome(NEW_YEAR), hero = person('hero'), amma = person('amma'), fx = [buildFx(), buildFx()], big = limitPhone(), phone = smartphone(), phone2 = smartphone(), pillow = group(slab(.66, .3, .2, tone(0xf1ede2, .95), [0, 0, 0], undefined, .09)), cast = [hero, amma], things = [big.g, phone.g, phone2.g, pillow];
   const red = [-1, 1].map(x => { const m = mesh(new THREE.TorusGeometry(.082, .006, 8, 26), tone(0xe0404a, .5), [x * .105, .035, .262]); m.castShadow = false; return m; }); hero.head.g.add(...red);

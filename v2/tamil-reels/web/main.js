@@ -34,7 +34,7 @@ window.draw = raw => {
 };
 
 // The same moment in numbers, for `reel.py --physics`: [kind, who, centimetres] for everything that breaks a rule and is no joke.
-window.physics = film => { scene(film); const t = along(film, 0, 1), roots = cast.map(p => p.root); return !film || MAP && t >= MAP.at && t < MAP.at + long ? [] : measure(stage, cast, stage.scene.children.filter(o => !roots.includes(o))).filter(([kind]) => !JOKES.some(([a, b, what]) => what === kind && t >= a && t < b)); };
+window.physics = film => { scene(film); const at = along(film, 0, 1), t = late(at) ? at - long : at, roots = cast.map(p => p.root); return !film || late(at) && at < MAP.at + long ? [] : measure(stage, cast, stage.scene.children.filter(o => !roots.includes(o))).filter(([kind]) => !JOKES.some(([a, b, what]) => what === kind && t >= a && t < b)); };
 
 if (location.search.includes('farm')) {
   const post = (u, b) => fetch(u, { method: 'POST', body: b }); let sent = Promise.resolve();
