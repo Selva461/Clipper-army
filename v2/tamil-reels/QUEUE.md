@@ -20,7 +20,7 @@ Drawn by: A = thread with branch claude/project-thread-4o0fq8, B = branch claude
 | 8 | 11 | The green tea betrayal | green_tea | 2 Jan | A | scene |
 | 9 | 2 | Gym on day 4: "my conscience is the doctor" | gym_day4 | 2 Jan | B | finished |
 | 10 | 10 | No more lending money | no_lending | 2 Jan | A | scene |
-| 11 | 16 | The clean room illusion | clean_room | 2 Jan | B | scene |
+| 11 | 16 | The clean room illusion | clean_room | 2 Jan | B | finished |
 | 12 | 9 | Screen-time limit | screen_time | 3 Jan | A | scene |
 | 13 | 15 | The haircut disaster | haircut | 3 Jan | B | scene |
 | 14 | 14 | No anger | no_anger | 3 Jan | A | scene |
