@@ -2,25 +2,25 @@
  "episode_id": "no_lending",
  "title": "No More Lending",
  "fps": 30,
- "duration_sec": 19.5,
+ "duration_sec": 19.767,
  "preview_timestamps": [
   1.5,
   4.5,
-  9.0,
-  12.0,
-  15.0,
-  18.0
+  9.02,
+  12.03,
+  15.15,
+  18.25
  ],
  "captions": [
   {
-   "start": 0,
+   "start": 0.0,
    "end": 2.8,
    "text": "NO MORE LOANS. BANK CLOSED.",
    "anchor": "top_hook",
    "style": "wtf_yellow"
   },
   {
-   "start": 3,
+   "start": 3.0,
    "end": 4.9,
    "text": "HE PRACTISED 'NO'",
    "anchor": "lower_mid",
@@ -28,28 +28,28 @@
   },
   {
    "start": 7.0,
-   "end": 10.0,
+   "end": 10.02,
    "text": "STUCK AT THE PUMP. SEND ₹500.",
    "anchor": "lower_mid",
    "style": "normal"
   },
   {
-   "start": 10.1,
-   "end": 11.7,
+   "start": 10.12,
+   "end": 11.9,
    "text": "I'LL PAY TONIGHT",
    "anchor": "lower_mid",
    "style": "normal"
   },
   {
-   "start": 12.0,
-   "end": 14.4,
+   "start": 12.03,
+   "end": 14.5,
    "text": "THE BANK IS OPEN",
    "anchor": "lower_mid",
    "style": "normal"
   },
   {
-   "start": 16.2,
-   "end": 17.9,
+   "start": 16.45,
+   "end": 18.67,
    "text": "THE BANK ALSO HAS A LOAN",
    "anchor": "lower_mid",
    "style": "normal"
@@ -57,13 +57,13 @@
  ],
  "sfx": [
   {
-   "time": 14.72,
+   "time": 14.84,
    "tag": "forehead",
    "volume": 0.9,
    "fallback_synth": "heavy_thud"
   },
   {
-   "time": 16.4,
+   "time": 16.65,
    "tag": "appa_in_the_mirror",
    "volume": 0.8,
    "fallback_synth": "dun_dun_dun"
@@ -101,25 +101,25 @@
    "fallback_synth": "phone_ping"
   },
   {
-   "time": 11.85,
+   "time": 11.87,
    "tag": "melts",
    "volume": 0.6,
    "fallback_synth": "slide_down"
   },
   {
-   "time": 13.45,
+   "time": 13.52,
    "tag": "money_gone",
    "volume": 0.7,
    "fallback_synth": "whoosh"
   },
   {
-   "time": 18.0,
+   "time": 18.25,
    "tag": "the_book",
    "volume": 0.6,
    "fallback_synth": "cloth_snap"
   },
   {
-   "time": 18.95,
+   "time": 19.2,
    "tag": "joke_rimshot",
    "volume": 0.6,
    "fallback_synth": "rimshot"
@@ -127,7 +127,7 @@
  ],
  "beds": [
   {
-   "start": 0,
+   "start": 0.0,
    "end": 4.9,
    "kind": "mass",
    "volume": 0.65,
@@ -135,28 +135,28 @@
   },
   {
    "start": 6.85,
-   "end": 10.05,
+   "end": 10.07,
    "kind": "sad",
    "volume": 0.55,
    "tune": 0
   },
   {
-   "start": 10.1,
-   "end": 11.7,
+   "start": 10.12,
+   "end": 11.72,
    "kind": "sly",
    "volume": 0.5,
    "tune": 1
   },
   {
-   "start": 11.85,
-   "end": 14.4,
+   "start": 11.87,
+   "end": 14.5,
    "kind": "kuthu",
    "volume": 0.5,
    "tune": 1
   },
   {
-   "start": 16.7,
-   "end": 18.9,
+   "start": 16.95,
+   "end": 19.15,
    "kind": "sly",
    "volume": 0.5,
    "tune": 0
@@ -165,7 +165,7 @@
  "voices": [
   {
    "start": 0.2,
-   "end": 2.8,
+   "end": 2.18,
    "who": "hero",
    "text": "இனிமே யாருக்கும் கடன் தர மாட்டேன்!",
    "style": "boxer before the fight, to the mirror",
@@ -178,7 +178,7 @@
   },
   {
    "start": 3.0,
-   "end": 4.8,
+   "end": 4.4,
    "who": "hero",
    "text": "நோ! நோ! நோ சொல்லணும்!",
    "style": "training",
@@ -195,7 +195,7 @@
   },
   {
    "start": 7.1,
-   "end": 10.0,
+   "end": 9.69,
    "who": "friend",
    "text": "மச்சான், பெட்ரோல் பங்க்ல மாட்டிக்கிட்டேன். ஒரு ஐநூறு!",
    "style": "on the phone, tragic",
@@ -207,8 +207,8 @@
    ]
   },
   {
-   "start": 10.2,
-   "end": 11.6,
+   "start": 10.22,
+   "end": 11.26,
    "who": "friend",
    "text": "நைட்டே தரேன் டா!",
    "style": "the oldest lie in the world",
@@ -220,8 +220,8 @@
    ]
   },
   {
-   "start": 12.0,
-   "end": 14.4,
+   "start": 12.03,
+   "end": 14.17,
    "who": "hero",
    "text": "உனக்கு இல்லாத காசா டா? அனுப்பிட்டேன்!",
    "style": "melts like butter",
@@ -237,8 +237,8 @@
    ]
   },
   {
-   "start": 14.6,
-   "end": 15.6,
+   "start": 14.71,
+   "end": 15.63,
    "who": "hero",
    "text": "ச்சே!",
    "style": "slaps his own forehead",
@@ -250,8 +250,8 @@
    ]
   },
   {
-   "start": 16.2,
-   "end": 18.7,
+   "start": 16.45,
+   "end": 18.21,
    "who": "appa",
    "text": "சரி... என் ஐநூறு எப்போ தருவ?",
    "style": "standing behind him in the mirror, very calm",
@@ -266,5 +266,43 @@
     ]
    ]
   }
+ ],
+ "pace": [
+  [
+   0.0,
+   0.0
+  ],
+  [
+   2.9,
+   2.9
+  ],
+  [
+   5.3,
+   5.3
+  ],
+  [
+   6.8,
+   6.8
+  ],
+  [
+   10.123,
+   10.1
+  ],
+  [
+   11.823,
+   11.8
+  ],
+  [
+   14.599,
+   14.5
+  ],
+  [
+   16.099,
+   15.85
+  ],
+  [
+   19.767,
+   19.5
+  ]
  ]
 }

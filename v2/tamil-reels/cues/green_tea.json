@@ -2,18 +2,18 @@
  "episode_id": "green_tea",
  "title": "The Green Tea Betrayal",
  "fps": 30,
- "duration_sec": 16.5,
+ "duration_sec": 17.133,
  "preview_timestamps": [
   1.2,
   3.8,
   6.2,
   10.3,
-  12.7,
-  15.3
+  13.02,
+  15.93
  ],
  "captions": [
   {
-   "start": 0,
+   "start": 0.0,
    "end": 3.1,
    "text": "ONLY GREEN TEA NOW. ONLY.",
    "anchor": "top_hook",
@@ -34,15 +34,15 @@
    "style": "normal"
   },
   {
-   "start": 11.3,
-   "end": 13.2,
+   "start": 11.32,
+   "end": 13.63,
    "text": "MY TONGUE DIED",
    "anchor": "lower_mid",
    "style": "normal"
   },
   {
-   "start": 14.3,
-   "end": 16.5,
+   "start": 14.88,
+   "end": 17.13,
    "text": "EVEN THE PLANT QUIT",
    "anchor": "lower_mid",
    "style": "normal"
@@ -82,25 +82,25 @@
    "fallback_synth": "sad_trombone"
   },
   {
-   "time": 11.35,
+   "time": 11.38,
    "tag": "gulp",
    "volume": 0.6,
    "fallback_synth": "slurp"
   },
   {
-   "time": 13.6,
+   "time": 14.1,
    "tag": "pours",
    "volume": 0.5,
    "fallback_synth": "slurp"
   },
   {
-   "time": 14.3,
+   "time": 14.88,
    "tag": "plant_dies",
    "volume": 0.8,
    "fallback_synth": "slide_down"
   },
   {
-   "time": 16.05,
+   "time": 16.68,
    "tag": "joke_rimshot",
    "volume": 0.7,
    "fallback_synth": "rimshot"
@@ -108,7 +108,7 @@
  ],
  "beds": [
   {
-   "start": 0,
+   "start": 0.0,
    "end": 4.05,
    "kind": "dream",
    "volume": 0.6,
@@ -123,21 +123,21 @@
   },
   {
    "start": 8.4,
-   "end": 13.4,
+   "end": 13.87,
    "kind": "kuthu",
    "volume": 0.6,
    "tune": 1
   },
   {
-   "start": 13.5,
-   "end": 14.25,
+   "start": 13.99,
+   "end": 14.82,
    "kind": "sly",
    "volume": 0.5,
    "tune": 0
   },
   {
-   "start": 14.8,
-   "end": 16.0,
+   "start": 15.43,
+   "end": 16.63,
    "kind": "sad",
    "volume": 0.45,
    "tune": 0
@@ -146,7 +146,7 @@
  "voices": [
   {
    "start": 0.2,
-   "end": 3.0,
+   "end": 2.67,
    "who": "hero",
    "text": "பால் டீக்கு குட் பை! ஒன்லி க்ரீன் டீ!",
    "style": "monk on a mountain",
@@ -163,7 +163,7 @@
   },
   {
    "start": 5.2,
-   "end": 6.5,
+   "end": 6.36,
    "who": "hero",
    "text": "ம்ம்... ஹெல்தி.",
    "style": "strangled, eyes watering",
@@ -176,7 +176,7 @@
   },
   {
    "start": 8.5,
-   "end": 11.1,
+   "end": 10.46,
    "who": "hero",
    "text": "அண்ணா! ஒரு இஞ்சி டீ, ரெண்டு சமோசா!",
    "style": "begging, out of breath",
@@ -188,8 +188,8 @@
    ]
   },
   {
-   "start": 11.3,
-   "end": 13.2,
+   "start": 11.32,
+   "end": 13.5,
    "who": "hero",
    "text": "சீக்கிரம்... நாக்கு செத்துப் போச்சு!",
    "style": "dying patient",
@@ -201,8 +201,8 @@
    ]
   },
   {
-   "start": 13.9,
-   "end": 15.9,
+   "start": 14.43,
+   "end": 16.16,
    "who": "hero",
    "text": "அண்ணா... செடியும் செத்துப் போச்சு!",
    "style": "horrified discovery",
@@ -217,5 +217,43 @@
     ]
    ]
   }
+ ],
+ "pace": [
+  [
+   0.0,
+   0.0
+  ],
+  [
+   3.15,
+   3.15
+  ],
+  [
+   5.0,
+   5.0
+  ],
+  [
+   6.85,
+   6.85
+  ],
+  [
+   8.35,
+   8.35
+  ],
+  [
+   11.2,
+   11.2
+  ],
+  [
+   13.931,
+   13.45
+  ],
+  [
+   15.431,
+   14.8
+  ],
+  [
+   17.133,
+   16.5
+  ]
  ]
 }

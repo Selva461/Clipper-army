@@ -98,6 +98,11 @@ def taken(wav, take, sr=gemini_voice.SR, lift=()):
     return np.concatenate(out[:-1])
 
 
+def taken_length(take):
+    """Seconds such a line lasts at the reader's own speed."""
+    return sum(b - a for a, b in take) + BREATH * (len(take) - 1)
+
+
 def played(wav, who, room):
     """One line in its cartoon voice, sped up only as far as its place in the film needs."""
     speed = max(1.0, len(wav) / gemini_voice.SR / room)
