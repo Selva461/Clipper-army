@@ -24,7 +24,8 @@ CLEAR = 1.3                                      # the shortest pause between li
 ALIKE = 0.3                                      # Whisper spells spoken Tamil its own way: the worst true match so far was 0.41
 LOANS = {"friday": "ஃப்ரைடே", "monday": "மண்டே", "flow": "ஃப்ளோ", "february": "பிப்ரவரி", "busy": "பிசி", "full": "ஃபுல்", "savings": "சேவிங்ஸ்",
          "millionaire": "மில்லியனர்", "mindset": "மைண்ட்செட்", "offer": "ஆஃபர்", "off": "ஆஃப்", "fake": "ஃபேக்", "friend": "ஃப்ரெண்ட்",
-         "120": "நூத்தி இருபது", "60": "சிக்ஸ்டி", "%": "பர்சன்ட்"}             # what Whisper writes in English letters or digits
+         "120": "நூத்தி இருபது", "60": "சிக்ஸ்டி", "%": "பர்சன்ட்", "pure": "பியோர்", "calm": "காம்",
+         "small": "ஸ்மால்", "habits": "ஹேபிட்ஸ்", "create": "க்ரியேட்", "big": "பிக்"}             # what Whisper writes in English letters or digits
 SOUNDS = str.maketrans({c: tamil for tamil, row in zip("கசடதப", ("कखगघ", "चछजझ", "टठडढ", "तथदध", "पफबभ")) for c in row})
 
 # Middle pitch in Hz of each character in the first Reels. Another model, or another day, reads the same voice much higher or lower;

@@ -216,7 +216,12 @@
    "who": "hero",
    "text": "அண்ணா! இதே மாதிரி டெக்ஸ்சர்ட் ஃபேடு!",
    "style": "shows the phone like a treasure map",
-   "take": []
+   "take": [
+    [
+     0.0,
+     1.99
+    ]
+   ]
   },
   {
    "start": 3.0,
@@ -240,15 +245,37 @@
    "who": "hero",
    "text": "ரொம்ப... சூப்பர்ணா...",
    "style": "smiling, one tear",
-   "take": []
+   "take": [
+    [
+     2.39,
+     3.66
+    ]
+   ]
   },
   {
    "start": 12.8,
-   "end": 15.4,
+   "end": 15.54,
    "who": "appa",
    "text": "இப்ப தான் டா என் புள்ள மாதிரி இருக்க!",
    "style": "deeply moved, first compliment in years",
-   "take": []
+   "take": [
+    [
+     0.0,
+     0.45
+    ],
+    [
+     1.2,
+     1.4
+    ],
+    [
+     1.65,
+     2.28
+    ],
+    [
+     2.57,
+     4.09
+    ]
+   ]
   }
  ]
 }
