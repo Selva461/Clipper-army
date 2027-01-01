@@ -29,7 +29,7 @@ function belongings(n = 110) {
     return chappal(hue[Math.floor(r() * hue.length)]);
   };
   const all = [...Array(n)].map((_, i) => { const o = make(i), a = r() * TAU, d = Math.sqrt(r()), x = Math.cos(a) * d * 1.05, z = Math.sin(a) * d * .75, y = .1 + (1 - d * .92) * .82 * (.35 + .65 * r()); return { o, in: [(r() - .5) * .95, .2 + 1.8 * (i / n), (r() - .5) * .3], to: [x, y, z], at: (1 - i / n) * .5 + r() * .22, spin: [r() * 6, r() * 6, r() * 6], up: .25 + r() * .5 }; });
-  const willow = tone(0xe2c48c, .6), bat = group(slab(.11, .56, .05, willow, [0, .1, 0], undefined, .02), rod(.018, .3, tone(0x2456b8, .7), [0, .52, 0])); all.push({ o: bat, in: [.3, 1.1, 0], to: [.52, .72, .28], at: .5, spin: [.3, .2, 2.6], up: .6 }); const g = group(...all.map(q => q.o));
+  const willow = tone(0xe2c48c, .6), bat = group(slab(.11, .56, .05, willow, [0, .1, 0], undefined, .02), rod(.018, .3, tone(0x2456b8, .7), [0, .52, 0])); all.push({ o: bat, in: [.3, 1.1, 0], to: [.52, .55, .28], at: .5, spin: [.3, .2, 2.6], up: .6 }); const g = group(...all.map(q => q.o));
   // `age` since the doors opened, `c` where the cupboard stands, `h` the middle of the heap; `lift` shakes the top.
   return { g, set(age, c, h, lift = 0, t = 0) { g.visible = true; all.forEach(({ o, in: a, to: b, at, spin, up }, i) => { const k = clamp((age - at) / .5), j = lift * b[1] * .07 * Math.sin(t * 21 + i); o.position.set(mix(c[0] + a[0], h[0] + b[0], k), mix(a[1], b[1], k * k) + up * Math.sin(k * Math.PI) * .6 + j, mix(c[2] + a[2], h[2] + b[2], k)); o.rotation.set(spin[0] * (k ** .6) + .3 * spin[2], spin[1] * k, spin[2] * (.3 + k)); }); } };
 }
