@@ -15,14 +15,21 @@
   {
    "start": 0,
    "end": 1.9,
-   "text": "JANUARY PROBLEM",
+   "text": "HE WROTE 2026. AGAIN.",
    "anchor": "top_hook",
    "style": "wtf_yellow"
   },
   {
    "start": 2.1,
+   "end": 3.7,
+   "text": "CONFIDENCE: 100%",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 4.0,
    "end": 6.5,
-   "text": "HE IS STILL IN 2026",
+   "text": "IT IS 2027, THAMBI.",
    "anchor": "lower_mid",
    "style": "normal"
   },
@@ -41,7 +48,7 @@
    "style": "normal"
   },
   {
-   "start": 13.8,
+   "start": 14.4,
    "end": 17,
    "text": "READ THE STAMP",
    "anchor": "lower_mid",
@@ -64,7 +71,7 @@
  ],
  "extra_sfx": [
   {
-   "time": 0.3,
+   "time": 1.1,
    "tag": "paper",
    "volume": 0.5,
    "fallback_synth": "cloth_snap"
@@ -94,7 +101,7 @@
    "fallback_synth": "sad_trombone"
   },
   {
-   "time": 15.35,
+   "time": 15.15,
    "tag": "own_date",
    "volume": 0.7,
    "fallback_synth": "radar_ping"
@@ -104,6 +111,12 @@
    "tag": "joke_air_horn",
    "volume": 0.5,
    "fallback_synth": "air_horn"
+  },
+  {
+   "time": 0.75,
+   "tag": "circle_first",
+   "volume": 0.6,
+   "fallback_synth": "dun_dun_dun"
   }
  ],
  "beds": [

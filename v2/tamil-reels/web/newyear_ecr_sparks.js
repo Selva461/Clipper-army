@@ -3,7 +3,7 @@ import { V } from './kit.js';
 import { mix, ramp, ease, outBack, pulse, decay, wob, clamp } from './moves.js';
 import { person, STAND, mixFace, walk } from './people.js';
 import { buildFx } from './fx.js';
-import { nightSky, buildRoad, buildBike } from './outside.js';
+import { nightSky, buildRoad, buildBike, helmet } from './outside.js';
 import { smartphone } from './set.js';
 
 export const HITS = [], CUTS = [2.55, 3.4, 4.3, 6.7, 8.0, 10.05, 13.05, 15.3, 17.4];
@@ -11,7 +11,7 @@ const X = -.7, FALL = 6.75, SPEED = 14, SLOW = 1.1;
 const gone = t => t < 6.8 ? t * SPEED : 6.8 * SPEED + SPEED * .5 * (1 - (1 - ramp(t, 6.8, 7.8)) ** 2) + SLOW * (Math.max(0, Math.min(t, 13.05) - 10.05) + Math.max(0, t - 17.4));
 
 export default function (S, ui) {
-  const road = buildRoad(), sky = nightSky([1.0, 4.6, 6.0, 11.0, 14.2, 18.4], Math.PI - .15), bike = buildBike(), hero = person('hero'), friend = person('friend'), appa = person('appa'), fire = [buildFx(), buildFx(), buildFx()], phone = smartphone(); S.scene.add(sky.g, road.g, bike.g, hero.root, friend.root, appa.root, phone.g, ...fire.map(f => f.g));
+  const road = buildRoad(), sky = nightSky([1.0, 4.6, 6.0, 11.0, 14.2, 18.4], Math.PI - .15), bike = buildBike(), hero = person('hero'), friend = person('friend'), appa = person('appa'), fire = [buildFx(), buildFx(), buildFx()], phone = smartphone(); S.scene.add(sky.g, road.g, bike.g, hero.root, friend.root, appa.root, phone.g, ...fire.map(f => f.g)); hero.head.g.add(helmet(0xf2b51d)); friend.head.g.add(helmet(0xd8344a));
   const seat = (who, z, more, hands) => who.at(X, bike.g.position.y, z, 0).pose({ hip: [0, .97, 0], hipR: [.12, 0, 0], chest: [.1, 0, 0], lf: [.2, .33, .26], rf: [-.2, .33, .26], lk: [.5, .2, 1], rk: [-.5, .2, 1], ...more }, hands);
   const grips = () => ({ lh: V(X + .35, bike.g.position.y + 1.12, .28), rh: V(X - .35, bike.g.position.y + 1.12, .28) });
   const wind = (who, t, k) => { who.flap.rotation.x = k * (.5 + .3 * Math.sin(t * 31)); who.head.sway?.(-.5 * k + .12 * k * Math.sin(t * 27), .08 * k * Math.sin(t * 23)); };
@@ -43,7 +43,7 @@ export default function (S, ui) {
       const see = ease(t, 8.3, 8.7); bike.stand.visible = false; seat(hero, -.12, { lf: [.42, .02, .15], rf: [-.42, .02, .15], hip: [0, .95, 0], head: [.02, 0, .04 * wob(t * 2, 1)], chest: [-.04, 0, 0] }, grips()).face(mixFace('horrified', 'panicked', .3 + .3 * Math.sin(t * 9) * see), [0, .1]); seat(friend, -.56, { hip: [0, 1.0, 0], chest: [0, .15, .12], head: [0, -.3, .1] }, { lh: V(X + .2, 1.55, -.15), rh: V(X - .2, 1.55, -.15) }).face('horrified', [-.5, -.1]); fire[0].sweat([X, 1.85, -.1], t, 1);
       S.cam([X + .35, 1.55, 3.6 - .5 * ramp(t, 8, 10.05)], [X + .03, 1.62, -.1], 38, .03);
     } else if (t < 13.05) {                                        // thirty kilometres
-      const k = ramp(t, 10.05, 13.05); bike.stand.visible = false; road.stone.visible = true; road.stone.position.set(-2.3, 0, 1.25 - (t - 10.05) * SLOW * .5); road.stone.rotation.y = -.55; push(hero, t, [X + .5, 0, -.12], 0, { head: [-.4, .55, .05 * Math.sin(t * 7.8)] }, { rh: V(X - .02 + .34, 1.1, .28), lh: V(X + .42, 1.12, .3) }); hero.face(mixFace('horrified', 'relieved', .35), [.3, .3]); push(friend, t + .4, [X - .05, 0, -1.42], 0, { head: [-.5, .5, .1 * Math.sin(t * 6)] }, { rh: V(X - .13, .92, -.84), lh: V(X + .13, .92, -.84) }); friend.face(mixFace('horrified', 'bliss', .3), [.3, .3]); fire[0].sweat([X + .5, 1.7, 0], t, 1); fire[1].sweat([X, 1.6, -1.1], t + .3, 1);
+      const k = ramp(t, 10.05, 13.05); bike.stand.visible = false; road.stone.visible = true; road.stone.position.set(-2.3, 0, 1.25 - (t - 10.05) * SLOW * .5); road.stone.rotation.y = -.55; push(hero, t, [X + .56, 0, -.5], 0, { head: [-.4, .55, .05 * Math.sin(t * 7.8)] }, { rh: V(X + .08, .98, -.3), lh: V(X + .38, 1.13, .26) }); hero.face(mixFace('horrified', 'relieved', .35), [.3, .3]); push(friend, t + .4, [X - .05, 0, -1.55], 0, { head: [-.5, .5, .1 * Math.sin(t * 6)] }, { rh: V(X - .13, .92, -.84), lh: V(X + .13, .92, -.84) }); friend.face(mixFace('horrified', 'bliss', .3), [.3, .3]); fire[0].sweat([X + .5, 1.7, 0], t, 1); fire[1].sweat([X, 1.6, -1.1], t + .3, 1);
       S.cam([2.5 - .3 * k, 1.3, 2.9], [X + .02, 1.02, -.35], 44, -.02);
     } else if (t < 15.3) {                                         // he saw the status
       const k = ramp(t, 13.05, 15.3), show = outBack(ramp(t, 13.5, 13.8)); hero.root.visible = friend.root.visible = bike.g.visible = false; appa.at(X, 0, 2.2, Math.PI).pose({ rh: V(X + .3, mix(.9, 1.42, show), 1.78), re: [-1, -.6, 0], lh: [.24, 1.05, -.1], le: [1, 0, -.4], head: [.04, .1 * Math.sin(t * 1.3), 0] }).face('deadpan', [0, -.05]); hold(appa, [0, Math.PI, 0], 'feed'); appa.head.specs('#ffffff', .8 * pulse(t, 14.3, .6)); S.key.position.set(X + 1.4, 4.4, -1.4); S.key.target.position.set(X, 1.2, 2.2); S.cam([X + .1, 1.35, -1.9 + .7 * k], [X, 1.45, 2.2], 36, 0); ui.dark = .5;

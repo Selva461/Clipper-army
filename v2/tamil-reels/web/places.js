@@ -10,7 +10,7 @@ const board = (w, h, lines, back, ink) => { const s = label(w, h, Math.round(w *
 // ---- the bank: people on the left, the clerk on the right, a counter between them, and paper from 1986
 export function buildBank() {
   const g = group(floor(8, 7, [0, 0, 1.5]), wall(8, [0, 0, -1.3], 0, 4.2)), desk = group(slab(.5, 1.02, 1.5, tone(0x8a5a34, .5), [0, .51, 0], undefined, .02), slab(.6, .06, 1.6, tone(0x3a3f4a, .25), [0, 1.05, 0], undefined, .015)); desk.position.set(.1, 0, -.1); g.add(desk);
-  const sign = board(1.5, .42, [['மக்கள் வங்கி', 120, '#ffd22e'], ['COUNTER 1', 84, '#fff']], '#17308a', '#ffd22e'); sign.position.set(.05, 2.42, -1.24); g.add(sign);
+  const sign = board(1.5, .42, [['மக்கள் வங்கி', 84, '#ffd22e'], ['COUNTER 1', 66, '#fff']], '#17308a', '#ffd22e'); sign.position.set(.05, 2.42, -1.24); g.add(sign);
   const rack = group(slab(1.5, 1.8, .3, tone(0x8d959c, .5, .4), [0, .9, 0], undefined, .02)), r = rng(8), hue = [0xc98a4a, 0xb5743a, 0xd9a866, 0x8a5c36]; for (let y = 0; y < 3; y++) for (let i = 0; i < 9; i++) rack.add(slab(.1 + r() * .04, .38 + r() * .08, .24, tone(hue[Math.floor(r() * 4)], .9), [-.62 + i * .155, .3 + y * .55, .06], [0, 0, (r() - .5) * .14], .006)); rack.position.set(1.35, 0, -1.1); g.add(rack);
   const notice = board(.62, .5, [['அமைதி!', 92, '#c3141c'], ['வரிசையில் நிற்கவும்', 46, '#1b1d26']], '#fff8e6', '#c3141c'); notice.position.set(-1.0, 1.95, -1.24); g.add(notice);
   const pad = group(slab(.14, .03, .1, tone(0x1f2430, .4), [0, 0, 0], undefined, .01), slab(.12, .012, .08, tone(0x8a1420, .8), [0, .018, 0], undefined, .004)); pad.position.set(.16, 1.1, .35); g.add(pad);
