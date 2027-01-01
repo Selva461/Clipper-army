@@ -39,7 +39,7 @@ export function buildRoad() {
   for (let i = 0; i < 12; i++) { const o = palm([i % 2 ? 4.6 + (i % 3) : -4.4 - (i % 3) * 1.1, 0, 0], 4 + (i % 4) * .7, i % 2 ? -.7 : .8, i + 3); put(o, i * 4.2, 50.4); }
   for (let i = 0; i < 16; i++) { const o = group(slab(.2, .55, .2, tone(0xf2efe4, .8), [0, .27, 0], undefined, .03), slab(.205, .14, .205, tone(0x17181c, .7), [0, .4, 0], undefined, .02)); o.position.x = i % 2 ? 2.85 : -2.85; put(o, Math.floor(i / 2) * 5, 40); }
   const sign = paint(256, 300, (c, w, h) => { c.fillStyle = '#ffd34a'; c.fillRect(0, 0, w, 110); c.fillStyle = '#f7f4ea'; c.fillRect(0, 110, w, h); c.fillStyle = '#111'; c.textAlign = 'center'; c.font = '800 52px Anek'; c.fillText('வீடு', w / 2, 74); c.font = '800 110px Anek'; c.fillText('30', w / 2, 222); c.font = '800 44px Anek'; c.fillText('km', w / 2, 274); }), stone = group(slab(.72, .9, .2, tone(0xf7f4ea, .8), [0, .45, 0], undefined, .1)), face = new THREE.Mesh(new THREE.PlaneGeometry(.62, .74), new THREE.MeshStandardMaterial({ map: sign, roughness: .8, emissiveMap: sign, emissive: 0xffffff, emissiveIntensity: .25 })); face.position.set(0, .47, .106); stone.add(face); g.add(stone);
-  return { g, stone, scroll(d, t = 0) { tar.offset.y = d / 6; water.flow(t); for (const q of things) q.o.position.z = ((q.z - d) % q.every + q.every) % q.every - q.every / 2 + 4; } };
+  return { g, stone, scroll(d, t = 0) { tar.offset.y = -d / 6; water.flow(t); for (const q of things) q.o.position.z = ((q.z - d) % q.every + q.every) % q.every - q.every / 2 + 4; } };
 }
 
 // A hundred-cc commuter, nose to +z. `stand` hangs under the engine; `spin` turns the wheels.
