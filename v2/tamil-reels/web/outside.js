@@ -78,10 +78,10 @@ export function buildFront(wall) {
   const FILL = ['#ff4f79', '#ffb52e', '#29b6a8', '#8a5cff'];
   return { g, kolam,
     // `done` 0 to 1: how much of the flower exists; `smear` 0 to 1: what a foot did to it.
-    draw(done, smear = 0) {
+    draw(done, smear = 0, year = '2027') {
       k.clearRect(0, 0, 1024, 1024); k.save(); k.translate(512, 512); k.lineCap = k.lineJoin = 'round';
       for (let i = 0; i < 8; i++) { const part = clamp(done * 8 - i); if (!part) continue; k.save(); k.rotate(i / 8 * TAU); k.beginPath(); k.moveTo(0, -150); k.bezierCurveTo(150, -230, 130, -390, 0, -470); k.bezierCurveTo(-130, -390, -150, -230, 0, -150); k.globalAlpha = clamp(part * 1.5 - .5); k.fillStyle = FILL[i % 4]; k.fill(); k.globalAlpha = 1; k.strokeStyle = '#fffdf5'; k.lineWidth = 15; k.setLineDash([1400 * part, 2000]); k.stroke(); k.setLineDash([]); k.fillStyle = '#fffdf5'; for (const y of [-250, -320, -390]) { k.beginPath(); k.arc(0, y, 11 * part, 0, 7); k.fill(); } k.rotate(TAU / 16); k.beginPath(); k.arc(0, -420, 24 * part, 0, 7); k.fill(); k.restore(); }
-      k.beginPath(); k.arc(0, 0, 150, 0, 7); k.fillStyle = '#fff2c4'; k.fill(); k.strokeStyle = '#fffdf5'; k.lineWidth = 16; k.stroke(); k.fillStyle = '#c4161c'; k.textAlign = 'center'; k.textBaseline = 'middle'; k.font = '800 118px Anek'; k.fillText('2027', 0, 8);
+      k.beginPath(); k.arc(0, 0, 150, 0, 7); k.fillStyle = '#fff2c4'; k.fill(); k.strokeStyle = '#fffdf5'; k.lineWidth = 16; k.stroke(); k.fillStyle = '#c4161c'; k.textAlign = 'center'; k.textBaseline = 'middle'; k.font = '800 118px Anek'; k.fillText(year, 0, 8);
       if (smear) { const r = rng(8); k.translate(250, -300); k.rotate(.5); for (let i = 0; i < 60; i++) { k.globalAlpha = .55 * smear; k.fillStyle = FILL[i % 4]; k.beginPath(); k.ellipse((r() - .5) * 190 + 60 * r(), (r() - .5) * 230, 14 + r() * 42, 8 + r() * 16, r() * 3, 0, 7); k.fill(); } k.globalAlpha = smear; k.fillStyle = '#7d3f2d'; k.beginPath(); k.ellipse(0, -44, 50, 78, 0, 0, 7); k.ellipse(0, 74, 38, 46, 0, 0, 7); k.fill(); }
       k.restore(); map.needsUpdate = true;
     } };

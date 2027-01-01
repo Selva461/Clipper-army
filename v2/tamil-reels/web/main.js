@@ -4,6 +4,9 @@ import { Overlay } from './overlay.js';
 import { cast } from './people.js';
 import { stop } from './moves.js';
 
+addEventListener('unhandledrejection', e => fetch('/error', { method: 'POST', body: String(e.reason?.stack || e.reason) }));       // a scene that cannot be built says why
+addEventListener('error', e => fetch('/error', { method: 'POST', body: `${e.message} ${e.filename}:${e.lineno}` }));
+
 const { timeline: T, w: W, h: H, fps: FPS } = await (await fetch('/job.json')).json();
 await Promise.all([document.fonts.load('800 40px Anek', 'அ'), document.fonts.load('800 40px Anek', 'A')]);
 const stage = new Stage(W, H), ui = new Overlay(W, H, T.captions); document.body.appendChild(ui.c);
