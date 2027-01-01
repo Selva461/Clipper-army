@@ -62,9 +62,151 @@
    "style": "normal"
   }
  ],
- "sfx": [],
- "extra_sfx": [],
- "beds": [],
+ "sfx": [
+  {
+   "time": 0.05,
+   "tag": "wind",
+   "volume": 0.6,
+   "fallback_synth": "whoosh"
+  },
+  {
+   "time": 2.75,
+   "tag": "switch",
+   "volume": 1.0,
+   "fallback_synth": "sharp_click"
+  }
+ ],
+ "extra_sfx": [
+  {
+   "time": 1.25,
+   "tag": "book_up",
+   "volume": 0.6,
+   "fallback_synth": "sonic_boom"
+  },
+  {
+   "time": 2.78,
+   "tag": "joke_record_scratch",
+   "volume": 0.7,
+   "fallback_synth": "record_scratch"
+  },
+  {
+   "time": 4.6,
+   "tag": "coffee_sip",
+   "volume": 0.7,
+   "fallback_synth": "slurp"
+  },
+  {
+   "time": 6.05,
+   "tag": "stamp",
+   "volume": 0.6,
+   "fallback_synth": "heavy_thud"
+  },
+  {
+   "time": 9.72,
+   "tag": "flashback",
+   "volume": 0.6,
+   "fallback_synth": "whoosh"
+  },
+  {
+   "time": 9.85,
+   "tag": "run",
+   "volume": 0.7,
+   "fallback_synth": "cartoon_sprint"
+  },
+  {
+   "time": 11.6,
+   "tag": "joke_dun_dun_dun",
+   "volume": 0.5,
+   "fallback_synth": "dun_dun_dun"
+  },
+  {
+   "time": 13.35,
+   "tag": "shrinks",
+   "volume": 0.5,
+   "fallback_synth": "slide_down"
+  },
+  {
+   "time": 14.95,
+   "tag": "joke_crickets",
+   "volume": 0.3,
+   "fallback_synth": "crickets"
+  },
+  {
+   "time": 15.3,
+   "tag": "appa",
+   "volume": 0.35,
+   "fallback_synth": "horror_sting"
+  },
+  {
+   "time": 16.8,
+   "tag": "tumbler",
+   "volume": 0.3,
+   "fallback_synth": "plate_clang"
+  },
+  {
+   "time": 17.85,
+   "tag": "milk",
+   "volume": 0.45,
+   "fallback_synth": "air_horn"
+  },
+  {
+   "time": 20.75,
+   "tag": "paper",
+   "volume": 0.5,
+   "fallback_synth": "cloth_snap"
+  }
+ ],
+ "beds": [
+  {
+   "start": 0.0,
+   "end": 2.7,
+   "kind": "mass",
+   "volume": 0.75,
+   "tune": 1
+  },
+  {
+   "start": 2.95,
+   "end": 9.6,
+   "kind": "sly",
+   "volume": 0.55,
+   "tune": 0
+  },
+  {
+   "start": 9.75,
+   "end": 11.5,
+   "kind": "kuthu",
+   "volume": 0.6,
+   "tune": 1
+  },
+  {
+   "start": 11.65,
+   "end": 13.1,
+   "kind": "sly",
+   "volume": 0.5,
+   "tune": 1
+  },
+  {
+   "start": 15.2,
+   "end": 17.4,
+   "kind": "sly",
+   "volume": 0.5,
+   "tune": 0
+  },
+  {
+   "start": 17.6,
+   "end": 19.3,
+   "kind": "kuthu",
+   "volume": 0.72,
+   "tune": 0
+  },
+  {
+   "start": 19.4,
+   "end": 21.0,
+   "kind": "dream",
+   "volume": 0.55,
+   "tune": 0
+  }
+ ],
  "voices": [
   {
    "start": 0.2,

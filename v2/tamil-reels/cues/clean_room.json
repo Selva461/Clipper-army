@@ -15,7 +15,7 @@
   {
    "start": 0,
    "end": 2.6,
-   "text": "MINIMALISM: DAY 1",
+   "text": "MINIMALISM, DAY ONE",
    "anchor": "top_hook",
    "style": "wtf_yellow"
   },
@@ -48,9 +48,162 @@
    "style": "normal"
   }
  ],
- "sfx": [],
- "extra_sfx": [],
- "beds": [],
+ "sfx": [
+  {
+   "time": 8.48,
+   "tag": "doors",
+   "volume": 0.9,
+   "fallback_synth": "sonic_boom"
+  },
+  {
+   "time": 8.62,
+   "tag": "avalanche",
+   "volume": 1.0,
+   "fallback_synth": "heavy_thud"
+  }
+ ],
+ "extra_sfx": [
+  {
+   "time": 0.3,
+   "tag": "sparkle",
+   "volume": 0.3,
+   "fallback_synth": "magic_shield"
+  },
+  {
+   "time": 1.75,
+   "tag": "cupboard",
+   "volume": 0.4,
+   "fallback_synth": "creak"
+  },
+  {
+   "time": 4.35,
+   "tag": "cupboard",
+   "volume": 0.5,
+   "fallback_synth": "creak"
+  },
+  {
+   "time": 5.4,
+   "tag": "cupboard",
+   "volume": 0.6,
+   "fallback_synth": "creak"
+  },
+  {
+   "time": 6.3,
+   "tag": "cupboard",
+   "volume": 0.7,
+   "fallback_synth": "creak"
+  },
+  {
+   "time": 7.0,
+   "tag": "panic",
+   "volume": 0.4,
+   "fallback_synth": "cartoon_sprint"
+  },
+  {
+   "time": 8.9,
+   "tag": "falls",
+   "volume": 0.8,
+   "fallback_synth": "heavy_thud"
+  },
+  {
+   "time": 9.15,
+   "tag": "falls",
+   "volume": 0.8,
+   "fallback_synth": "cloth_snap"
+  },
+  {
+   "time": 9.4,
+   "tag": "bat",
+   "volume": 0.5,
+   "fallback_synth": "plate_clang"
+  },
+  {
+   "time": 9.75,
+   "tag": "joke_boing",
+   "volume": 0.6,
+   "fallback_synth": "boing"
+  },
+  {
+   "time": 10.0,
+   "tag": "joke_crickets",
+   "volume": 0.4,
+   "fallback_synth": "crickets"
+  },
+  {
+   "time": 13.05,
+   "tag": "hand",
+   "volume": 0.7,
+   "fallback_synth": "horror_sting"
+  },
+  {
+   "time": 12.75,
+   "tag": "joke_dun_dun_dun",
+   "volume": 0.45,
+   "fallback_synth": "dun_dun_dun"
+  },
+  {
+   "time": 14.25,
+   "tag": "run",
+   "volume": 0.8,
+   "fallback_synth": "cartoon_sprint"
+  },
+  {
+   "time": 14.55,
+   "tag": "chappal",
+   "volume": 0.6,
+   "fallback_synth": "whoosh"
+  },
+  {
+   "time": 15.1,
+   "tag": "chappal_hits",
+   "volume": 0.9,
+   "fallback_synth": "boing"
+  }
+ ],
+ "beds": [
+  {
+   "start": 0.0,
+   "end": 2.7,
+   "kind": "dream",
+   "volume": 0.62,
+   "tune": 0
+  },
+  {
+   "start": 2.9,
+   "end": 5.0,
+   "kind": "dream",
+   "volume": 0.55,
+   "tune": 0
+  },
+  {
+   "start": 5.2,
+   "end": 6.9,
+   "kind": "drone",
+   "volume": 0.6,
+   "tune": 0
+  },
+  {
+   "start": 7.0,
+   "end": 8.4,
+   "kind": "kuthu",
+   "volume": 0.55,
+   "tune": 1
+  },
+  {
+   "start": 10.3,
+   "end": 12.5,
+   "kind": "sly",
+   "volume": 0.58,
+   "tune": 0
+  },
+  {
+   "start": 14.25,
+   "end": 15.5,
+   "kind": "kuthu",
+   "volume": 0.72,
+   "tune": 0
+  }
+ ],
  "voices": [
   {
    "start": 0.2,
