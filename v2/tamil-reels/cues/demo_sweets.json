@@ -36,19 +36,62 @@
   {
    "start": 11.3,
    "end": 14.899999999999999,
-   "text": "IT'S MEESAI SWEETS! THAT'S WHY I BOUGHT TWO!",
+   "text": "MEESAI SWEETS! THAT'S WHY I BOUGHT TWO!",
    "anchor": "lower_mid",
    "style": "normal"
   },
   {
    "start": 15.2,
    "end": 18.599999999999998,
-   "text": "ONE FOR THE GUESTS... ONE FOR THE MOUSTACHE!",
-   "anchor": "lower_mid",
+   "text": "ONE FOR THE GUESTS, ONE FOR THE MOUSTACHE!",
+   "anchor": "top_hook",
    "style": "normal"
   }
  ],
- "sfx": [],
+ "sfx": [
+  {
+   "time": 0.12,
+   "tag": "lid",
+   "fallback_synth": "slide_up",
+   "volume": 0.3
+  },
+  {
+   "time": 3.65,
+   "tag": "paper_down",
+   "fallback_synth": "cloth_snap",
+   "volume": 0.6
+  },
+  {
+   "time": 6.1,
+   "tag": "caught",
+   "fallback_synth": "dun_dun_dun",
+   "volume": 0.3
+  },
+  {
+   "time": 8.3,
+   "tag": "stick",
+   "fallback_synth": "glide",
+   "volume": 0.3
+  },
+  {
+   "time": 8.95,
+   "tag": "crumb",
+   "fallback_synth": "boing",
+   "volume": 0.35
+  },
+  {
+   "time": 10.5,
+   "tag": "doorbell",
+   "fallback_synth": "doorbell",
+   "volume": 0.55
+  },
+  {
+   "time": 12.1,
+   "tag": "plan",
+   "fallback_synth": "record_scratch",
+   "volume": 0.3
+  }
+ ],
  "voices": [
   {
    "start": 0.4,
@@ -84,6 +127,55 @@
    "who": "paati",
    "text": "மீசை ஸ்வீட்ஸ்! ஒண்ணு கெஸ்ட்டுக்கு... ஒண்ணு மீசைக்கு!",
    "style": "warm and clear like the last line of an advertisement, a cheeky smile on the last word"
+  }
+ ],
+ "extra_sfx": [
+  {
+   "time": 11.02,
+   "tag": "gulp",
+   "fallback_synth": "slurp",
+   "volume": 0.4
+  },
+  {
+   "time": 12.5,
+   "tag": "box_open",
+   "fallback_synth": "magic_shield",
+   "volume": 0.25
+  },
+  {
+   "time": 18.75,
+   "tag": "steal",
+   "fallback_synth": "slide_down",
+   "volume": 0.35
+  },
+  {
+   "time": 19.3,
+   "tag": "joke",
+   "fallback_synth": "rimshot",
+   "volume": 0.5
+  }
+ ],
+ "beds": [
+  {
+   "start": 0,
+   "end": 6.4,
+   "kind": "sly",
+   "volume": 0.45,
+   "tune": 0
+  },
+  {
+   "start": 6.5,
+   "end": 10.4,
+   "kind": "sly",
+   "volume": 0.35,
+   "tune": 1
+  },
+  {
+   "start": 15,
+   "end": 20,
+   "kind": "kuthu",
+   "volume": 0.5,
+   "tune": 0
   }
  ]
 }

@@ -7,7 +7,7 @@ import { clamp, mix, lerp3 } from './moves.js';
 import { Life, blink, dart } from './life.js';
 import { skinOf, clothOf } from './cloth.js';
 
-const SPEAKS = { hero: 'hero', appa: 'appa', laundry: 'monster', friend: 'friend', amma: 'amma', police: 'police', traffic: 'police', manager: 'manager', speaker: 'hero', thangachi: 'thangachi', uncle: 'uncle', barber: 'uncle', divya: 'divya' };        // the names in cues/<episode>.json
+const SPEAKS = { hero: 'hero', appa: 'appa', laundry: 'monster', friend: 'friend', amma: 'amma', police: 'police', traffic: 'police', manager: 'manager', speaker: 'hero', thangachi: 'thangachi', uncle: 'uncle', barber: 'uncle', divya: 'divya', paati: 'paati' };        // the names in cues/<episode>.json
 export const cast = [];                // everybody on this set
 
 const canvas = (w, h, draw) => { const c = Object.assign(document.createElement('canvas'), { width: w, height: h }); draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; return t; };
@@ -28,6 +28,7 @@ export const LOOKS = {
   divya: { skin: 0xb97d4e, shirt: 0xe9a02c, sleeve: 0xe9a02c, bare: true, leg: 'jeans', trousers: 0x2c4a7a, hair: 'long', slippers: 0xd8226a, size: .97, wide: .94 },
   uncle: { skin: 0x8a5532, shirt: 0x9db7a4, sleeve: 0x9db7a4, bare: true, leg: 'jeans', trousers: 0x4a4038, hair: 'bald', slippers: 0x2a1c14, wide: 1.18, belly: true, moustache: true, glasses: true },
   barber: { skin: 0xb5794a, shirt: 0x2f6f9e, sleeve: 0x2f6f9e, bare: true, leg: 'jeans', trousers: 0x4a4038, hair: 'bald', slippers: 0x2a1c14, wide: 1.12, belly: true, whiskers: true },        // not a second Appa: no spectacles, white twirled whiskers
+  paati: { skin: 0x9a6238, shirt: 0xd9b36a, sleeve: 0xd9b36a, bare: true, leg: 'veshti', drape: 0x7c1a34, hair: 'bun', hairColor: 0xe9e6df, slippers: 0x5a2f1d, size: .8, pallu: true },        // 78, and stands a little bent: lean her chest in the pose
   laundry: { skin: null, shirt: 0x4b4f63, sleeve: 0x4b4f63, bare: false, leg: 'jeans', hair: 'hood' },
 };
 export const FACES = {                 // eye size, pupil size, lids 0 open to 1 shut, brow height and tilt (+ is angry), mouth: width, opening, smile
@@ -68,7 +69,7 @@ function head(look) {
     return { g, sway: (x, z) => { strings.forEach(q => { q.rotation.x -= x * 1.1; q.rotation.z -= z * 1.1; }); }, glow: k => { eyes.forEach(e => { e.visible = k > .02; e.scale.set(1.35 * k, .62 * k, .5); }); lamp.intensity = k * .7; }, face: () => {}, eyes: () => {} };
   }
   const skull = mesh(new THREE.SphereGeometry(.27, 36, 28), s); { const q = skull.geometry.attributes.position; for (let i = 0; i < q.count; i++) { const y = q.getY(i) / .27, low = Math.max(0, -y); q.setXYZ(i, q.getX(i) * (.97 + .16 * low * (1 - low * .6)), q.getY(i) * 1.04, q.getZ(i) * (.94 + .14 * low * (1 - low * .5))); } skull.geometry.computeVertexNormals(); } g.add(skull, mesh(new THREE.SphereGeometry(.043, 16, 12), s, [0, -.05, .275])); for (const x of [-1, 1]) { const e = ball(.062, s, [x * .262, -.02, -.01]); e.scale.x = .5; g.add(e); }
-  const tufts = [], tuft = (geo, at, turn, h) => { geo.translate(0, h / 2, 0); const m = mesh(geo, dark, at, turn); m.position.addScaledVector(V(0, 1, 0).applyEuler(m.rotation), -h / 2); m.userData.turn = m.quaternion.clone(); tufts.push(m); g.add(m); }, dark = tone(0x14100f, .5), grey = tone(0x3a3634, .7), r = rng(12);
+  const tufts = [], tuft = (geo, at, turn, h) => { geo.translate(0, h / 2, 0); const m = mesh(geo, dark, at, turn); m.position.addScaledVector(V(0, 1, 0).applyEuler(m.rotation), -h / 2); m.userData.turn = m.quaternion.clone(); tufts.push(m); g.add(m); }, dark = tone(look.hairColor ?? 0x14100f, .5), grey = tone(0x3a3634, .7), r = rng(12);
   if (look.hair === 'mop') { const cap = mesh(new THREE.SphereGeometry(.287, 32, 20, 0, TAU, 0, Math.PI * .5), dark, [0, .06, -.035], [-.62, 0, 0]); g.add(cap); for (let i = 0; i < 22; i++) { const a = i / 22 * TAU * 2.6, d = .06 + .19 * (i / 22), at = [Math.cos(a) * d, .29 - d * .42 + r() * .02, Math.sin(a) * d - .02]; tuft(new THREE.ConeGeometry(.066, .2, 9), at, [Math.sin(a) * 1.0 + (r() - .5) * .5 + .35, 0, -Math.cos(a) * 1.0 + (r() - .5) * .5], .2); } for (let i = 0; i < 5; i++) tuft(new THREE.ConeGeometry(.055, .17, 9), [(i - 2) * .075, .262 + (i % 2) * .02, .17 - Math.abs(i - 2) * .018], [1.95, 0, (i - 2) * -.22], .17); }
   else if (look.hair === 'bun') {
     const cap = mesh(new THREE.SphereGeometry(.288, 32, 20, 0, TAU, 0, Math.PI * .5), dark, [0, .05, -.03], [-.5, 0, 0]), knot = mesh(new THREE.SphereGeometry(.13, 22, 16), dark, [0, .03, -.33]); knot.scale.z = .8; g.add(cap, knot, mesh(new THREE.SphereGeometry(.024, 14, 10), tone(0xc4161c, .5), [0, .135, .262]));
@@ -100,7 +101,7 @@ function head(look) {
     face(f) { const [size, pupil, lid, by, tilt, mw, open, smile] = now.f = f; for (const q of eyes) { q.e.scale.setScalar(size); q.look3.scale.setScalar(pupil); q.lid.rotation.x = mix(-1.15, .3, lid); q.lid.visible = lid > .03; q.under.rotation.x = mix(.9, .28, lid); q.under.visible = lid > .03; q.look3.visible = lid < .85; q.brow.position.y = .165 + by + (size - 1) * .075; q.brow.position.z = .262 + (size - 1) * .02; q.brow.rotation.z = q.x * tilt; }
       const isOpen = open > .08; inside.visible = teeth.visible = tongue.visible = isOpen; line.visible = !isOpen; inside.scale.set(mw * 1.1, .25 + open * 1.05, .72); inside.position.y = -.17 - open * .035; teeth.scale.x = mw * 1.15; teeth.position.y = -.17 + open * .025; tongue.position.y = -.18 - open * .075; tongue.scale.x = mw;
       if (!isOpen) { const key = `${mw.toFixed(2)},${smile.toFixed(2)}`; if (key !== bend) { bend = key; const w = .072 * mw; line.geometry.dispose(); line.geometry = new THREE.TubeGeometry(new THREE.QuadraticBezierCurve3(V(-w, -.175 + smile * .022, .222), V(0, -.175 - smile * .034, .258), V(w, -.175 + smile * .022, .222)), 14, .0105, 8); } } },
-    eyes(x, y, open = 0) { for (const q of eyes) { q.look3.position.x = x * .042; q.look3.position.y = y * .038; } }, specs(color, k) { for (const l of specs) { l.material.color.set(color).multiplyScalar(1 + k); l.material.opacity = k; } }, glow: () => {} };
+    eyes(x, y, cross = 0) { for (const q of eyes) { q.look3.position.x = x * .042 - q.x * cross * .034; q.look3.position.y = y * .038; } }, specs(color, k) { for (const l of specs) { l.material.color.set(color).multiplyScalar(1 + k); l.material.opacity = k; } }, glow: () => {} };
 }
 
 export const STAND = { hip: [0, .8, 0], hipR: [0, 0, 0], chest: [.02, 0, 0], head: [0, 0, 0], lh: [.31, .74, .06], rh: [-.31, .74, .06], lf: [.11, 0, 0], rf: [-.11, 0, 0], le: [.6, -.1, -1], re: [-.6, -.1, -1], lk: [.15, 0, 1], rk: [-.15, 0, 1] };
