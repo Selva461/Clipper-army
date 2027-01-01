@@ -30,19 +30,19 @@
    "start": 5.9,
    "end": 8.71,
    "text": "IT IS 2027, THAMBI.",
-   "anchor": "lower_mid",
+   "anchor": "top_hook",
    "style": "normal"
   },
   {
    "start": 9.05,
    "end": 11.76,
    "text": "PROBLEM SOLVED",
-   "anchor": "lower_mid",
+   "anchor": "top_hook",
    "style": "normal"
   },
   {
-   "start": 12.09,
-   "end": 16.45,
+   "start": 12.72,
+   "end": 16.1,
    "text": "REJECTED",
    "anchor": "lower_mid",
    "style": "normal"

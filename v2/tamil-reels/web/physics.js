@@ -9,6 +9,8 @@ const P = new THREE.Vector3(), Q = new THREE.Vector3(), AXLE = new THREE.Vector3
 const shown = o => { for (; o; o = o.parent) if (!o.visible) return false; return true; };
 const under = (o, root) => { for (; o; o = o.parent) if (o === root) return true; return false; };
 
+// What falls and lies on the road lies on it, not in it.
+export const onRoad = o => { o.updateWorldMatrix(true, true); const low = box.setFromObject(o).min.y; if (low < .004) o.position.y += .004 - low; };
 // Tyres stay on the road while the bike above them bounces: within the travel of a spring the wheel moves, not the road.
 export const grip = () => { for (const t of tyres) if (shown(t.o)) { t.o.updateWorldMatrix(true, false); const low = lowest(t); if (Math.abs(low) < .08) { t.o.parent.worldToLocal(t.o.getWorldPosition(P).setY(P.y - low)); t.o.position.copy(P); } } };
 const lowest = t => { t.o.getWorldPosition(P); AXLE.set(1, 0, 0).transformDirection(t.o.matrixWorld); return P.y - t.r * Math.sqrt(Math.max(0, 1 - AXLE.y * AXLE.y)) - t.tube; };

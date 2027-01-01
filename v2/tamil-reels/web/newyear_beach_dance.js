@@ -11,7 +11,7 @@ const BEAT = 2.8, OFF = 10.9;
 // Street dance: knees pumping, shoulders rolling, one arm up at a time. `wild` 0 to 1.
 const kuthu = (t, wild = 1, flip = 1) => { const b = t * BEAT * Math.PI, s = Math.sin(b) * flip, hop = Math.abs(Math.sin(b)), up = s > 0 ? 1 : 0, w = mix(.55, 1, wild); return { hip: [.09 * s * w, .72 + .07 * hop, 0], hipR: [.1, .35 * s * w, .16 * s * w], chest: [.12 - .3 * hop * w, -.4 * s * w, -.22 * s * w], head: [-.12 + .16 * hop, .25 * s, .18 * s * w], lh: [.42, mix(1.15, 1.85, clamp(.5 + s)) , .3 * w], rh: [-.42, mix(1.15, 1.85, clamp(.5 - s)), .3 * w], lf: [.2, .24 * clamp(s) * w, .12 * s], rf: [-.2, .24 * clamp(-s) * w, -.12 * s], le: [1, -.3, -.2], re: [-1, -.3, -.2], lk: [.5, 0, 1], rk: [-.5, 0, 1], up }; };
 
-const feet = p => ({ ...p, lf: [.14, p.lf[1] * .4, 0], rf: [-.14, p.rf[1] * .4, 0], lk: [.1, 0, 1], rk: [-.1, 0, 1] });       // small steps, so they stay under the veshti
+const feet = p => ({ ...p, hipR: [0, p.hipR[1], -.3 * p.hipR[2]], lf: [.12, p.lf[1] * .3, -.04], rf: [-.12, p.rf[1] * .3, -.04], lk: [.1, 0, 1], rk: [-.1, 0, 1] });       // small steps, and the hem stays over them while the hips swing
 
 export default function (S, ui) {
   const beach = buildBeach(), sky = nightSky([.6, 2.6, 5.0, 8.6, 13.6, 16.3], Math.PI), hero = person('hero'), friend = person('friend'), appa = person('appa'), fx = buildFx(); S.scene.add(sky.g, beach.g, hero.root, friend.root, appa.root, fx.g);
@@ -41,7 +41,7 @@ export default function (S, ui) {
     } else if (t < 16.2) {                                         // a treaty
       const k = ramp(t, 13, 16.2), glance = pulse(t, 13.3, .7) + pulse(t, 14.9, .7); friend.root.visible = false; appa.at(-.4, 0, 0, .12).pose({ ...STAND, chest: [-.06, 0, 0], head: [0, .35 * glance, 0], lh: [.3, .74, .02], rh: [-.32, .74, .02] }).face('deadpan', [.7 * glance, 0]); hero.at(.42, 0, 0, -.12).pose({ ...STAND, head: [.12 * pulse(t, 14.2, .4) + .12 * pulse(t, 15.7, .4), 0, 0], hip: [0, .79, 0] }).face(mixFace('horrified', 'deadpan', .5), [0, 0]); fx.sweat([.42, 1.6, 0], t, 1); fx.sweat([.42, 1.6, 0], t, 1); S.cam([0, 1.5, 4.3 - .35 * k], [0, 1.42, 0], 39, 0);
     } else {                                                       // then the drums start again
-      const hush = 1 - ease(t, 17.15, 17.35), k = ramp(t, 16.2, 18); friend.at(0, 0, -1.25, 0).pose(kuthu(t, .8, -1)).face('smug'); hero.at(.48, 0, 0, -.05).pose(kuthu(t, .85)).face('smug', [0, 0]); const d = feet(kuthu(t, .95)); appa.at(-.46, 0, 0, mix(.05, .35, hush)).pose({ ...d, lh: hush > .02 ? [mix(d.lh[0], .05, hush), mix(d.lh[1], 1.5, hush), mix(d.lh[2], .4, hush)] : d.lh, head: [0, .3 * hush, d.head[2]] }).face(mixFace('deadpan', 'smug', 1 - hush), [.7 * hush, 0]); appa.point('l', hush); S.cam([.1 - .2 * k, 1.0, 4.9], [0, 1.4, 0], 42, .04 * Math.sin(t * 4)); 
+      const hush = 1 - ease(t, 17.15, 17.35), k = ramp(t, 16.2, 18); friend.at(1.0, 0, -1.25, -.2).pose(kuthu(t, .8, -1)).face('smug'); hero.at(.48, 0, 0, -.05).pose(kuthu(t, .85)).face('smug', [0, 0]); const d = feet(kuthu(t, .95)); appa.at(-.46, 0, 0, mix(.05, .35, hush)).pose({ ...d, lh: hush > .02 ? [mix(d.lh[0], .2, hush), mix(d.lh[1], 1.36, hush), mix(d.lh[2], .36, hush)] : d.lh, head: [0, .3 * hush, d.head[2]] }).face(mixFace('deadpan', 'smug', 1 - hush), [.7 * hush, 0]); appa.point('l', hush); S.cam([.1 - .2 * k, 1.0, 4.9], [0, 1.4, 0], 42, .04 * Math.sin(t * 4)); 
     }
     place();
   };

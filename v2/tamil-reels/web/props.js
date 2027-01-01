@@ -7,6 +7,12 @@ import { Bits } from './home.js';
 export const screen = (w, h, unlit = true) => { const c = Object.assign(document.createElement('canvas'), { width: w, height: h }), map = new THREE.CanvasTexture(c); map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 8; const material = unlit ? new THREE.MeshBasicMaterial({ map, toneMapped: false }) : new THREE.MeshStandardMaterial({ map, roughness: .6 }); return { map, material, draw(f) { const g = c.getContext('2d'); g.save(); g.clearRect(0, 0, w, h); f(g, w, h); g.restore(); map.needsUpdate = true; } }; };
 export const label = (w, h, pw, ph, draw, unlit = false) => { const s = screen(pw, ph, unlit); s.draw(draw); const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), s.material); m.material.side = THREE.DoubleSide; return m; };
 export const inHand = (o, who, side, at = [0, -.1, .03], turn = [0, 0, 0]) => { const h = who.arms[side].end; h.updateWorldMatrix(true, false); o.visible = true; h.localToWorld(o.position.set(...at)); o.rotation.set(...turn); };
+// A telephone call: the phone lies flat against the ear, screen to the cheek, however the head is turned; call it after pose(). The palm lies on its back, the fingers round its edge.
+export const atEar = (o, who, side, pole = [side === 'l' ? 1 : -1, -.5, .2], out = .3, turn = .3) => {
+  const h = who.head.g, s = side === 'l' ? 1 : -1, arm = who.arms[side]; h.updateWorldMatrix(true, false); o.visible = true; h.localToWorld(o.position.set(s * out, -.05, .05));
+  o.quaternion.setFromRotationMatrix(new THREE.Matrix4().extractRotation(h.matrixWorld)).multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(0, -s * Math.PI / 2, s * turn)));
+  const palm = who.body.worldToLocal(h.localToWorld(new THREE.Vector3(s * (out + .045), -.1, .02))); arm.set(arm.up.position.clone(), palm, new THREE.Vector3(...pole)); arm.end.fingers?.forEach(f => { f.rotation.x = -.5; });
+};
 // A picture, a phone: its place is measured from the hand in the directions of the room, however the hand is turned.
 export const offHand = (o, who, side, off, turn = [0, 0, 0]) => { const h = who.arms[side].end; h.updateWorldMatrix(true, false); o.visible = true; h.localToWorld(o.position.set(0, -.05, 0)).add(new THREE.Vector3(...off)); o.rotation.set(...turn); };
 // A stick held with both hands: it runs from the lower hand through the upper one; `down` is how far its middle lies below the lower hand.
