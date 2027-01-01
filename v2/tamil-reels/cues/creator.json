@@ -234,7 +234,12 @@
    "who": "friend",
    "text": "டேய்! உங்க அப்பா வைரல் டா!",
    "style": "bursting in with a phone",
-   "take": []
+   "take": [
+    [
+     0.0,
+     2.15
+    ]
+   ]
   },
   {
    "start": 14.2,

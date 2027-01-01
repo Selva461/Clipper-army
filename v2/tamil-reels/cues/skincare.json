@@ -203,7 +203,12 @@
    "who": "amma",
    "text": "எவ்ளோ செலவு?",
    "style": "already knows it is bad",
-   "take": []
+   "take": [
+    [
+     0.0,
+     0.91
+    ]
+   ]
   },
   {
    "start": 5.2,
@@ -224,7 +229,12 @@
    "who": "amma",
    "text": "அவ்ளோ காசுக்கு மூஞ்சில ஆசிடா?!",
    "style": "outraged",
-   "take": []
+   "take": [
+    [
+     1.31,
+     3.24
+    ]
+   ]
   },
   {
    "start": 11.0,
@@ -232,7 +242,16 @@
    "who": "amma",
    "text": "கடல மாவு பூசிட்டு போய் படு!",
    "style": "order from a doctor",
-   "take": []
+   "take": [
+    [
+     3.63,
+     4.63
+    ],
+    [
+     4.79,
+     5.07
+    ]
+   ]
   },
   {
    "start": 14.0,

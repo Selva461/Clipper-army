@@ -191,7 +191,16 @@
    "who": "amma",
    "text": "ராசிய விடு. பதினாலு ஜாதகம் வந்துருக்கு.",
    "style": "businesswoman with a folder",
-   "take": []
+   "take": [
+    [
+     0.0,
+     0.73
+    ],
+    [
+     1.41,
+     2.7
+    ]
+   ]
   },
   {
    "start": 6.6,
@@ -199,11 +208,16 @@
    "who": "amma",
    "text": "சண்டே பொண்ணு பாக்க போறோம்!",
    "style": "it is already decided",
-   "take": []
+   "take": [
+    [
+     3.1,
+     4.46
+    ]
+   ]
   },
   {
    "start": 8.9,
-   "end": 11.0,
+   "end": 11.1,
    "who": "hero",
    "text": "அம்மா, நான் இன்னும் செட்டில் ஆகல!",
    "style": "last defence",
@@ -224,7 +238,12 @@
    "who": "amma",
    "text": "கல்யாணம் பண்ணா தானா செட்டில் ஆயிடுவ!",
    "style": "the law of every mother",
-   "take": []
+   "take": [
+    [
+     4.86,
+     6.5
+    ]
+   ]
   },
   {
    "start": 14.4,

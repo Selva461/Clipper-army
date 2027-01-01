@@ -194,7 +194,20 @@
    "who": "thangachi",
    "text": "ஸீரோ ஆயில்! ஸீரோ கார்ப்ஸ்! எனக்கு சாதம் வேணாம்!",
    "style": "princess renouncing the throne",
-   "take": []
+   "take": [
+    [
+     0.0,
+     0.98
+    ],
+    [
+     1.54,
+     2.43
+    ],
+    [
+     2.75,
+     3.6
+    ]
+   ]
   },
   {
    "start": 3.8,
@@ -202,7 +215,16 @@
    "who": "amma",
    "text": "சரி மா... உன் இஷ்டம்.",
    "style": "suspiciously kind",
-   "take": []
+   "take": [
+    [
+     0.0,
+     0.54
+    ],
+    [
+     1.01,
+     1.46
+    ]
+   ]
   },
   {
    "start": 5.7,
@@ -210,23 +232,54 @@
    "who": "amma",
    "text": "சும்மா சின்ன லெவல்ல... மட்டன் பிரியாணி செஞ்சேன்.",
    "style": "opens the lid slowly, she knows exactly what she does",
-   "take": []
+   "take": [
+    [
+     1.86,
+     2.7
+    ],
+    [
+     3.07,
+     4.35
+    ],
+    [
+     4.8,
+     5.88
+    ]
+   ]
   },
   {
    "start": 9.6,
-   "end": 11.9,
+   "end": 12.0,
    "who": "thangachi",
    "text": "அம்மா... டயட் மண்டே தான் ஸ்டார்ட்னு போட்ருக்கு!",
    "style": "already holding a plate",
-   "take": []
+   "take": [
+    [
+     4.0,
+     4.4
+    ],
+    [
+     4.69,
+     6.89
+    ]
+   ]
   },
   {
    "start": 12.1,
-   "end": 13.9,
+   "end": 14.02,
    "who": "thangachi",
    "text": "அந்த லெக் பீஸ் போடு மா!",
    "style": "hungry hunter",
-   "take": []
+   "take": [
+    [
+     7.29,
+     7.83
+    ],
+    [
+     8.26,
+     9.76
+    ]
+   ]
   },
   {
    "start": 14.6,
@@ -234,7 +287,16 @@
    "who": "amma",
    "text": "அது... அப்பா எடுத்துட்டாரு.",
    "style": "looks sideways",
-   "take": []
+   "take": [
+    [
+     6.28,
+     7.15
+    ],
+    [
+     7.88,
+     8.62
+    ]
+   ]
   }
  ]
 }

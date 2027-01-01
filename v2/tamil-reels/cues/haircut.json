@@ -225,11 +225,20 @@
   },
   {
    "start": 3.0,
-   "end": 5.5,
+   "end": 5.85,
    "who": "uncle",
    "text": "கவலைப்படாத தம்பி, சாலிடா பண்ணிடலாம்!",
    "style": "cheerful barber who did not look at the photo",
-   "take": []
+   "take": [
+    [
+     0.0,
+     2.93
+    ],
+    [
+     3.4,
+     3.57
+    ]
+   ]
   },
   {
    "start": 7.8,
@@ -237,7 +246,12 @@
    "who": "uncle",
    "text": "சூப்பரா இருக்குல்ல?",
    "style": "proud artist",
-   "take": []
+   "take": [
+    [
+     4.22,
+     5.16
+    ]
+   ]
   },
   {
    "start": 9.8,
