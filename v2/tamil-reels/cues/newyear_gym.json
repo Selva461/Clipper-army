@@ -2,7 +2,7 @@
  "episode_id": "newyear_gym",
  "title": "Gym, Day 1",
  "fps": 30,
- "duration_sec": 19.0,
+ "duration_sec": 19.6,
  "preview_timestamps": [
   1,
   3.5,
@@ -49,7 +49,7 @@
   },
   {
    "start": 16.8,
-   "end": 19,
+   "end": 19.6,
    "text": "HOME GYM",
    "anchor": "lower_mid",
    "style": "wtf_yellow"
@@ -137,7 +137,7 @@
    "fallback_synth": "dun_dun_dun"
   },
   {
-   "time": 18.4,
+   "time": 18.85,
    "tag": "joke_rimshot",
    "volume": 0.5,
    "fallback_synth": "rimshot"
@@ -181,7 +181,7 @@
   },
   {
    "start": 16.8,
-   "end": 19,
+   "end": 19.6,
    "kind": "kuthu",
    "volume": 0.72,
    "tune": 2

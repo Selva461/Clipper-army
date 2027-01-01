@@ -27,7 +27,7 @@
    "style": "normal"
   },
   {
-   "start": 5.4,
+   "start": 7.2,
    "end": 9.6,
    "text": "HE KNOWS THIS SPEECH",
    "anchor": "lower_mid",
@@ -122,7 +122,7 @@
   {
    "time": 13.35,
    "tag": "shrinks",
-   "volume": 0.25,
+   "volume": 0.15,
    "fallback_synth": "slide_down"
   },
   {
