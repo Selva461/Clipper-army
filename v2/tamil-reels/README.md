@@ -1,6 +1,6 @@
 # Tamil comedy Reels
 
-Short 3D comedies about one Tamil family: 17 to 24 s, 1080x1920, 30 frames a second, comic Tamil voices, big captions, our own sounds.
+Short 3D comedies about one Tamil family: 17 to 31 s, 1080x1920, 30 frames a second, comic Tamil voices, big captions, our own sounds.
 They come from the handoff pack in the Gemini chat "Tamil 3D Reel Prompts" (31 Dec 2026). Nothing here posts.
 
     python reel.py pilot01_hall_sprint --preview-frames     six check pictures on one sheet
@@ -43,6 +43,13 @@ Before a new episode: read `FAMILY.md`. Only the family, their relatives and fri
 one small hint at somebody's secret.
 
 New episode: one cue file and one scene file of the same name. Poses are lists of points in metres, see the top of `people.js`.
+
+## Calm timing and real physics (Avles, 1 January 2027: standing rules)
+
+1. **Every line finishes.** `python pace.py <episode>` runs after the voices are cut: every line at the reader's own speed, at least 0.45 s of silence before the cut, 0.3 s between two lines, 0.7 s at the end, no shot under 1.5 s, captions on screen long enough to read. The scene keeps its own times; where a shot needs longer its clock runs slower, and `pace` in the cue file holds the pairs [film time, scene time]. Falls, throws and hits keep their real speed when they are listed first in the cue file: `"quick": [[6.5, 7.9]]`, in scene time. Afterwards all times in the cue file are film times. It can be run again at any time.
+2. **Nothing sinks, floats or stretches.** `python reel.py <episode> --physics` measures six moments a second in a few seconds: tyres on the road, soles on the floor, people and things that hang in the air, arms and legs pulled too long, hands inside a head or a body. Fix what it prints. A joke that breaks a rule on purpose goes into the scene with its reason: `export const JOKES = [[0, 3.2, 'float', 'he levitates']]`. Whoever builds a wheel adds it to `tyres` (web/physics.js); main.js then keeps it on the road while the bike above it bounces.
+3. **Watch movement, not only stills**: eight pictures over the second around every cut, and every shot in which something falls, rides or is thrown.
+4. **Every post invites an answer**: a friend to tag, a question to reply to.
 
 Where it differs from the pack: captions are drawn with the picture, not burned in by FFmpeg, so the check pictures show
 exactly what the video shows and no font has to be installed. They are at most 680 px wide, because 820 px centred would

@@ -1,3 +1,4 @@
+import json
 import re
 import sys
 from pathlib import Path
@@ -8,6 +9,7 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 import reel  # noqa: E402  (puts v2/invent on the path)
+import pace  # noqa: E402
 import sfx  # noqa: E402
 import voices  # noqa: E402
 
@@ -30,6 +32,37 @@ def test_cues_fit_the_video_and_name_real_things(name):
         assert 0 <= s["time"] < ep["duration_sec"] and s["fallback_synth"] in sfx.SYNTHS
     for b in ep["beds"]:
         assert 0 <= b["start"] < b["end"] <= ep["duration_sec"] and b["kind"] in {**sfx.BEDS, **sfx.music.BEDS}
+
+
+PACED = [n for n in EPISODES if "pace" in json.loads((ROOT / "cues" / f"{n}.json").read_text(encoding="utf-8"))]
+
+
+@pytest.mark.parametrize("name", PACED)
+def test_every_line_is_spoken_calmly_and_ends_before_the_picture_changes(name):
+    ep, cuts, said = pace.report(name)
+    assert said and ep["pace"][0] == [0, 0] and ep["pace"][-1][0] == ep["duration_sec"]
+    assert all(a[0] < b[0] and a[1] < b[1] for a, b in zip(ep["pace"], ep["pace"][1:])), "the clock of a scene never stops"
+    for line, fast, pause in said:
+        assert fast < 1.08 and pause > pace.AFTER - 0.06, f"{line['text']}: {fast:.2f} times as fast, {pause:.2f} s of silence before the cut"
+        assert not any(line["end"] - pace.TAIL + 0.03 < c < line["end"] for c in cuts), f"{line['text']}: a cut bites its end"
+    for (a, _, _), (b, _, _) in zip(said, said[1:]):
+        assert b["start"] - a["end"] > pace.BETWEEN - 0.05
+
+
+def test_a_line_that_needs_more_time_gets_it_and_a_fall_keeps_its_speed():
+    pairs, starts = pace.plan([0, 2, 4, 6], None, [[2.5, 3.5]], [(0.2, 1.9, 2.4), (2.2, 3.9, 2.0)])
+    film = [pace.along(pairs, t, back=True) for t in (2, 2.5, 3.5, 4)]
+    assert film[0] >= 0.2 + 2.4 + pace.AFTER - 0.01 and film[2] - film[1] == pytest.approx(1, abs=0.01)
+    assert film[3] >= starts[1] + 2.0 + pace.AFTER - 0.01
+    assert pace.along(pairs, pace.along(pairs, 3.1, back=True)) == pytest.approx(3.1, abs=0.01)
+
+
+@pytest.mark.skipif(not reel.render.shutil.which("chromium") and not Path("/opt/pw-browsers/chromium").is_file(), reason="measured in a browser")
+@pytest.mark.parametrize("name", PACED)
+def test_nothing_sinks_floats_or_stretches(name, monkeypatch):
+    monkeypatch.setenv("INVENT_SOFTWARE", "1")
+    wrong = [w for w in reel.physics(name) if w[0] in ("wheel", "foot", "through") or w[0] == "limb" and w[4] > 10 or w[0] == "float" and w[3] - w[2] > 0.5]
+    assert not wrong
 
 
 def test_scenes_depend_on_time_alone():
@@ -69,9 +102,10 @@ def test_a_recording_replaces_the_made_sound_and_a_missing_one_does_not_stop_the
 
 @pytest.mark.parametrize("name", EPISODES)
 def test_nobody_speaks_over_anybody_and_every_line_has_a_place(name):
-    said = reel.episode(name)["voices"]
+    ep = reel.episode(name)
+    said, ep_end = ep["voices"], ep["duration_sec"]
     for v in said:
-        assert v["who"] in voices.CAST and v["text"].strip() and v["style"].strip() and 0 <= v["start"] < v["end"] <= LONGEST
+        assert v["who"] in voices.CAST and v["text"].strip() and v["style"].strip() and 0 <= v["start"] < v["end"] <= ep_end
     for a, b in zip(said, said[1:]):
         assert a["end"] <= b["start"], f"two voices at {b['start']}"
 

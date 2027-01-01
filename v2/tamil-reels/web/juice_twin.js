@@ -22,7 +22,7 @@ export default function (S, ui) {
   const sofaSeat = (who, x, more, turn = 0) => seated(who, x, 2.35, turn, { hip: [0, .55, 0], lf: [.15, 0, .46], rf: [-.15, 0, .46], ...more });
   const sofa = () => { home.sofa.position.set(0, 0, 2.3); home.sofa.rotation.y = -Math.PI / 2; };
   // Both hands on the two edges of the paper; `down` 0 hides the reader, 1 shows all of the face.
-  const reading = (who, down, x, z, turn = 0) => { const y = mix(1.42, .98, down), c = Math.cos(turn), s = Math.sin(turn), ahead = .46, at = V(x + s * ahead, y, z + c * ahead); put(paper, at.toArray(), [-.12 - .5 * down, turn, 0]); return { lh: V(at.x + c * .37, y - .02, at.z - s * .37), rh: V(at.x - c * .37, y - .02, at.z + s * .37) }; };
+  const reading = (who, down, x, z, turn = 0) => { const y = mix(1.42, .98, down), c = Math.cos(turn), s = Math.sin(turn), ahead = .41, at = V(x + s * ahead, y, z + c * ahead); put(paper, at.toArray(), [-.12 - .5 * down, turn, 0]); return { lh: V(at.x + c * .37, y - .02, at.z - s * .37), rh: V(at.x - c * .37, y - .02, at.z + s * .37) }; };
   const atStall = t => { stall.visible = true; home.g.visible = false; put(desk, [-.1, 0, 1.55]); put(chairs[0], [-.62, 0, 1.25], [0, .55, 0]); put(seat, [-.08, 0, .2], [0, 0, 0]); S.mood('DAY_BRIGHT', [0, 0, 1.2]); ui.glow = .3; ui.dark = .2; put(juice, [-.1, .84, 1.58]); };
   const hall = t => { stall.visible = false; home.g.visible = true; home.reset(); home.fan.set(t * 6); home.lights(0); home.phone.g.visible = home.chair.visible = false; home.clock.set(6, 40); sofa(); S.mood('DAY_BRIGHT', [0, 0, 3]); ui.glow = .32; ui.dark = .24; };
 
