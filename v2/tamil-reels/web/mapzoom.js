@@ -9,7 +9,7 @@ import { words } from './props.js';
 
 const UP = [0, .22, .44], SLIDE = [.62, .95], DOWN = [.98, 1.2], LAND = 1.5, HIGH = [1.7, 5.2, 15, 34], HOVER = .5, PULL = .32;
 export const lengthOf = m => m.back ? DOWN[1] + HOVER + PULL : LAND;
-const PLACES = { home: [0, 0, 'வீடு'], stall: [7, -5, 'டீ கடை'], pump: [-8, 6, 'பெட்ரோல் பங்க்'], bank: [6, 8, 'பேங்க்'], goa: [-34, -13, 'கோவா'] };
+const PLACES = { home: [0, 0, 'வீடு'], stall: [7, -5, 'டீ கடை'], pump: [-8, 6, 'பெட்ரோல் பங்க்'], bank: [6, 8, 'பேங்க்'], milk: [7, 2.9, 'பால் பூத்'], goa: [-34, -13, 'கோவா'] };
 
 const land = () => { const s = 2048, c = Object.assign(document.createElement('canvas'), { width: s, height: s }), g = c.getContext('2d'), r = rng(11), at = (x, z) => [(x + 60) / 90 * s, (z + 45) / 90 * s], k = s / 90;
   g.fillStyle = '#7fa35a'; g.fillRect(0, 0, s, s); for (let i = 0; i < 420; i++) { g.fillStyle = ['#8fb565', '#6c9650', '#b9b268', '#9a8a58', '#5f8d4c'][i % 5]; const [x, y] = [r() * s, r() * s]; g.globalAlpha = .55; g.fillRect(x, y, 30 + r() * 90, 24 + r() * 60); } g.globalAlpha = 1;
@@ -28,6 +28,7 @@ export function mapZoom(S, ui, m) {
   roof('home', flat(1.7, .9, 1.6, 0x2f8c7a, [0, .45, 0]), flat(1.82, .08, 1.72, 0xb5533c, [0, .94, 0]), rod(.17, .3, tone(0x1c1e24, .6), [-.55, 1.13, -.5], undefined, 20), ...[0xd8226a, 0xffc21a, 0x2f7de0].map((c, i) => flat(.3, .01, .42, c, [-.25 + i * .4, 1.1, .35])), rod(.008, 1.3, tone(0xf4f1e8, .8), [.15, 1.18, .15], [0, 0, Math.PI / 2], 6));          // washing on the roof
   roof('stall', ...[...Array(8)].map((_, i) => flat(.2, .06, 1.2, i % 2 ? 0xf4f1e8 : 0xd9352c, [-.7 + i * .2, .8, 0])), flat(1.5, .7, .9, 0x3f7fa8, [0, .36, -.1]), flat(1.1, .1, .22, 0x7a4a2c, [0, .2, .95]));
   roof('pump', flat(2, .14, 1.5, 0xd9352c, [0, 1.0, 0]), flat(1.5, .15, 1.0, 0xf4f1e8, [0, 1.02, 0]), flat(.3, .6, .25, 0xffc21a, [-.5, .3, 1]), flat(.3, .6, .25, 0xffc21a, [.5, .3, 1])); roof('bank', flat(2, 1.1, 1.6, 0xe8dcb4, [0, .55, 0]), flat(1.6, .1, 1.2, 0x2a4a8a, [0, 1.14, 0]));
+  roof('milk', flat(1.4, .8, 1.1, 0xf4f7fb, [0, .4, 0]), flat(1.6, .08, 1.3, 0x1d6fd8, [0, .84, 0]), flat(.34, .5, .34, 0xfdfdfb, [0, 1.12, -.2]), flat(.36, .16, .36, 0x1d6fd8, [0, 1.12, -.2]), ...[0, 1, 2, 3].map(i => ball(.13, tone([0xd9352c, 0xffc21a, 0x2f8c7a, 0x8a4ac0][i], .7), [-.45 + i * .3, .13, .95])));          // four heads in the queue
   roof('goa', ...[...Array(7)].flatMap((_, i) => { const c = [0xff4d6d, 0xffd23f, 0x2f9fe0][i % 3], x = -3.6 - (i % 2) * .7, z = -2.7 + i * .95; return [mesh(new THREE.ConeGeometry(.42, .2, 10), tone(c, .7), [x, .6, z]), flat(.22, .05, .6, 0xfdf6e0, [x + .5, .06, z])]; }), flat(1.5, .5, 1, 0xff9a4a, [-1.2, .25, 0]), flat(1.6, .06, 1.1, 0xfff3d0, [-1.2, .53, 0]), ball(.3, tone(0x3f9d4a, .8), [-.2, .5, 1.4]));
   const [ax, az, from] = PLACES[m.from], [bx, bz, to] = PLACES[m.to], aim = m.to === 'goa' ? [bx - 3, bz] : [bx, bz]; S.scene.add(world);
   const way = u => { const step = (a, b, t0) => mix(a, b, ease(u, t0, t0 + .07)), drift = 1 + .05 * u; let h = HIGH[0]; UP.forEach((t0, i) => { h = step(h, HIGH[i + 1], t0); }); h = step(h, HIGH[2], DOWN[0]); h = step(h, m.back ? 7 : HIGH[1], DOWN[1]); const s = ease(u, ...SLIDE); return [mix(ax, aim[0], s), mix(az, aim[1], s), h * drift]; };

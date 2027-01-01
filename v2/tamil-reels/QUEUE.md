@@ -11,8 +11,8 @@ Drawn by: A = thread with branch claude/project-thread-4o0fq8, B = branch claude
 | order | nr | Reel | episode | out | drawn by | state |
 |---|---|---|---|---|---|---|
 | 1 | 19 | The "next Monday" trap (1 January is a Friday, 1 February a Monday again) | next_monday | 1 Jan | A | scene (calendar in the Saturday and Sunday shots is still cut at the right edge) |
-| 2 | 5 | The financial guru | savings_guru | 1 Jan | B | scene |
-| 3 | 3 | The 5 AM club | five_am | 1 Jan | B | scene |
+| 2 | 5 | The financial guru | savings_guru | 1 Jan | B | finished |
+| 3 | 3 | The 5 AM club | five_am | 1 Jan | B | finished |
 | 4 | 8 | Toxic people detox (Nila) | toxic_detox | 1 Jan | A | scene |
 | 5 | 20 | The wrong year (moved to 2 January, a bank day) | wrong_year | 2 Jan | A | scene |
 | 6 | 6 | The eternal Goa plan | goa_plan | 2 Jan | A | scene |

@@ -103,7 +103,7 @@
   {
    "time": 7.0,
    "tag": "strain",
-   "volume": 0.5,
+   "volume": 0.35,
    "fallback_synth": "creak"
   },
   {
@@ -155,7 +155,7 @@
    "start": 6.6,
    "end": 8.4,
    "kind": "sly",
-   "volume": 0.5,
+   "volume": 0.4,
    "tune": 0
   },
   {

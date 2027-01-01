@@ -9,6 +9,7 @@ import { clear, put, inHand, label, words } from './props.js';
 import { book, remote, milk, page, schoolBag, tumbler, steamCloud } from './things.js';
 
 export const HITS = [], CUTS = [2.75, 5.25, 7.15, 9.7, 11.55, 13.25, 15.1, 17.5, 19.35];
+export const MAP = { at: 17.5, from: 'home', to: 'milk' };
 
 export default function (S, ui) {
   const home = buildHome(NEW_YEAR), front = buildFront(wall), hero = person('hero'), appa = person('appa'), friend = person('friend'), amma = person('amma'), uncle = person('uncle'), fx = [buildFx(), buildFx()], tome = book(['MATHS', '1200', 'PAGES'], 0x8f1c24), zap = remote(), packet = milk(), cup = tumbler(), steam = steamCloud(), bag = schoolBag(), can = tumbler(); hero.chest.add(bag);

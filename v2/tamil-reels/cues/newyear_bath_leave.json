@@ -105,13 +105,13 @@
   {
    "time": 12.95,
    "tag": "laptop_shuts",
-   "volume": 0.8,
+   "volume": 0.6,
    "fallback_synth": "heavy_thud"
   },
   {
    "time": 2.5,
    "tag": "joke_air_horn",
-   "volume": 0.5,
+   "volume": 0.4,
    "fallback_synth": "air_horn"
   },
   {
@@ -123,7 +123,7 @@
   {
    "time": 12.95,
    "tag": "joke_slide_down",
-   "volume": 0.5,
+   "volume": 0.32,
    "fallback_synth": "slide_down"
   },
   {

@@ -2,14 +2,14 @@
  "episode_id": "state_first",
  "title": "State First",
  "fps": 30,
- "duration_sec": 21,
+ "duration_sec": 22.5,
  "preview_timestamps": [
   1.8,
   5.2,
   8.8,
   12.2,
   15.8,
-  19.2
+  20.7
  ],
  "captions": [
   {
@@ -55,8 +55,8 @@
    "style": "normal"
   },
   {
-   "start": 17.8,
-   "end": 21,
+   "start": 19.3,
+   "end": 22.5,
    "text": "FIRST. AT LAST.",
    "anchor": "lower_mid",
    "style": "normal"
@@ -110,19 +110,19 @@
   {
    "time": 9.85,
    "tag": "run",
-   "volume": 0.7,
+   "volume": 0.5,
    "fallback_synth": "cartoon_sprint"
   },
   {
    "time": 11.6,
    "tag": "joke_dun_dun_dun",
-   "volume": 0.5,
+   "volume": 0.35,
    "fallback_synth": "dun_dun_dun"
   },
   {
    "time": 13.35,
    "tag": "shrinks",
-   "volume": 0.5,
+   "volume": 0.25,
    "fallback_synth": "slide_down"
   },
   {
@@ -144,16 +144,22 @@
    "fallback_synth": "plate_clang"
   },
   {
-   "time": 17.85,
+   "time": 19.35,
    "tag": "milk",
    "volume": 0.45,
    "fallback_synth": "air_horn"
   },
   {
-   "time": 20.75,
+   "time": 22.25,
    "tag": "paper",
    "volume": 0.5,
    "fallback_synth": "cloth_snap"
+  },
+  {
+   "time": 17.5,
+   "tag": "map_zoom",
+   "volume": 0.9,
+   "fallback_synth": "map_zoom"
   }
  ],
  "beds": [
@@ -175,7 +181,7 @@
    "start": 9.75,
    "end": 11.5,
    "kind": "kuthu",
-   "volume": 0.6,
+   "volume": 0.5,
    "tune": 1
   },
   {
@@ -193,15 +199,15 @@
    "tune": 0
   },
   {
-   "start": 17.6,
-   "end": 19.3,
+   "start": 19.1,
+   "end": 20.8,
    "kind": "kuthu",
    "volume": 0.72,
    "tune": 0
   },
   {
-   "start": 19.4,
-   "end": 21.0,
+   "start": 20.9,
+   "end": 22.5,
    "kind": "dream",
    "volume": 0.55,
    "tune": 0
@@ -308,8 +314,8 @@
    ]
   },
   {
-   "start": 18.0,
-   "end": 20.2,
+   "start": 19.5,
+   "end": 21.7,
    "who": "hero",
    "text": "அப்பா! க்யூல நான் தான் ஃபர்ஸ்ட்!",
    "style": "bursting with pride, milk packet as a trophy",
