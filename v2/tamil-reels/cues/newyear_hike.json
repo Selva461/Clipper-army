@@ -185,11 +185,20 @@
  "voices": [
   {
    "start": 0.2,
-   "end": 2.4,
+   "end": 2.6,
    "who": "manager",
    "text": "ஹாப்பி நியூ இயர்! மூணு பர்சன்ட் ஹைக்!",
    "style": "announcing a tiny gift as if it were a palace",
-   "take": []
+   "take": [
+    [
+     0.0,
+     1.43
+    ],
+    [
+     1.76,
+     3.04
+    ]
+   ]
   },
   {
    "start": 2.7,
@@ -210,11 +219,20 @@
   },
   {
    "start": 4.7,
-   "end": 6.6,
+   "end": 6.75,
    "who": "manager",
    "text": "நல்ல கேள்வி! பேர லிஸ்ட்ல சேத்துட்டேன்.",
    "style": "bright and friendly, writing something down",
-   "take": []
+   "take": [
+    [
+     3.44,
+     4.42
+    ],
+    [
+     5.0,
+     6.21
+    ]
+   ]
   },
   {
    "start": 7.0,
@@ -235,7 +253,12 @@
    "who": "manager",
    "text": "லேஆஃப் லிஸ்ட்!",
    "style": "just as bright and friendly",
-   "take": []
+   "take": [
+    [
+     6.61,
+     7.65
+    ]
+   ]
   },
   {
    "start": 10.8,
