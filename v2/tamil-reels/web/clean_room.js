@@ -9,6 +9,7 @@ import { bundle } from './home.js';
 import { table, clear, put, inHand, label, words } from './props.js';
 import { buildRoom } from './things.js';
 
+export const JOKES = [[9.0, 20, 'foot', 'Amma lies under the heap'], [12, 20, 'float', 'Amma lies under the heap']];
 export const HITS = [], CUTS = [2.8, 5.1, 6.95, 8.45, 10.05, 12.65, 14.2];
 
 // A steel cupboard with two doors. open 0 to 1, full 0 to 1 pushes the doors out.
