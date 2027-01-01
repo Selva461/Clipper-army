@@ -11,6 +11,7 @@ import { buildPump } from './places.js';
 import { note } from './rooms.js';
 
 export const HITS = [], CUTS = [2.9, 5.3, 8.6, 10.3, 13.0, 14.35];
+export const MAP = { at: 5.3, from: 'home', to: 'pump' };
 const NO = [3.05, 3.6, 4.15];
 
 export default function (S, ui) {

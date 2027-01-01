@@ -9,6 +9,7 @@ import { glass, label, table, words, clear, put, inHand } from './props.js';
 import { buildTeaStall, stallBench, pottedPlant, samosa } from './places.js';
 
 export const HITS = [], CUTS = [3.15, 5.0, 6.85, 9.7, 11.95, 13.3];
+export const MAP = { at: 6.85, from: 'home', to: 'stall' };
 export const LOTUS = { hip: [0, .2, 0], hipR: [0, 0, 0], chest: [0, 0, 0], lf: [-.16, .05, .3], rf: [.16, .07, .36], lk: [1, .25, .5], rk: [-1, .25, .5] };
 
 export default function (S, ui) {

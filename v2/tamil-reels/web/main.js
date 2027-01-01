@@ -3,6 +3,7 @@ import { Stage } from './stage.js';
 import { Overlay } from './overlay.js';
 import { cast } from './people.js';
 import { stop } from './moves.js';
+import { mapZoom, lengthOf } from './mapzoom.js';
 
 addEventListener('unhandledrejection', e => fetch('/error', { method: 'POST', body: String(e.reason?.stack || e.reason) }));       // a scene that cannot be built says why
 addEventListener('error', e => fetch('/error', { method: 'POST', body: `${e.message} ${e.filename}:${e.lineno}` }));
@@ -10,7 +11,10 @@ addEventListener('error', e => fetch('/error', { method: 'POST', body: `${e.mess
 const { timeline: T, w: W, h: H, fps: FPS } = await (await fetch('/job.json')).json();
 await Promise.all([document.fonts.load('800 40px Anek', 'அ'), document.fonts.load('800 40px Anek', 'A')]);
 const stage = new Stage(W, H), ui = new Overlay(W, H, T.captions); document.body.appendChild(ui.c);
-const { default: episode, CUTS = [], HITS = [] } = await import(`./${T.episode_id}.js`), draw = episode(stage, ui); stage.settle();
+const { default: episode, CUTS: cuts = [], HITS = [], MAP } = await import(`./${T.episode_id}.js`), play = episode(stage, ui);
+// A trip over the map stands between two shots: the scene keeps its own times and goes on where it stopped.
+const trip = MAP && mapZoom(stage, ui, MAP), long = MAP ? lengthOf(MAP) : 0, late = t => MAP && t >= MAP.at; if (MAP && (HITS.length || !cuts.includes(MAP.at))) throw new Error('MAP.at must be one of CUTS, in a scene without HITS'); stage.settle();
+const CUTS = cuts.flatMap(c => MAP && c === MAP.at ? [c, c + long] : [late(c) ? c + long : c]), draw = raw => { if (late(raw) && raw < MAP.at + long) { stage.scene.children.forEach(o => { if (!o.isLight && !o.target) o.visible = o === trip.world; }); trip.draw(raw - MAP.at); } else play(late(raw) ? raw - long : raw); };
 
 
 const SHUTTER = .5 / FPS, PAST = 20, shotAt = raw => { const t = stop(raw, HITS); return CUTS.filter(c => t >= c).length; };

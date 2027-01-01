@@ -52,4 +52,36 @@ def stomach(rng):
     return (sound.band(body, 60, 700) + sound.band(rng.normal(0, 1, len(t)), 100, 420) * 0.4) * np.sin(np.pi * t / 1.15) ** 0.6
 
 
-NOISES = {f.__name__: f for f in (alarm, snore, plate_clang, doorbell, stomach)}
+STEPS = (0, 0.22, 0.44, 0.98, 1.2)                # when the camera of web/mapzoom.js jumps: three times up, twice down
+SLIDE = (0.55, 0.95)
+
+
+def map_notes(steps, dur, rng, land):
+    """The music of the map: a drum and a brighter chord for every jump up, a rush of air across, and the chords back down."""
+    t, out = clock(dur), np.zeros(int(dur * SR))
+    for i, at in enumerate(steps):
+        k = np.maximum(t - at, 0)
+        on = t >= at
+        root = 220 * 2 ** ((0, 3, 7, 7, 3)[i] / 12)
+        out += on * np.sin(2 * np.pi * (48 * k + 9 * (1 - np.exp(-k * 28)) / 2.8)) * np.exp(-k * 13) * 1.0                                       # the drum
+        out += on * sum(np.sin(2 * np.pi * root * m * k) / m for m in (1, 1.5, 2, 3)) * np.exp(-k * 7) * np.minimum(1, k / 0.004) * 0.3          # the chord
+        out += on * sound.band(rng.normal(0, 1, len(t)), 2500, 9000) * np.exp(-k * 40) * 0.35                                                     # the jump itself
+    air = np.exp(-(((t - sum(SLIDE) / 2) / 0.16) ** 2))
+    out += sound.band(rng.normal(0, 1, len(t)), 400, 3200) * air * 0.9
+    if land:
+        k = np.maximum(t - land, 0)
+        out += (t >= land) * (np.sin(2 * np.pi * (42 * k + 4 * (1 - np.exp(-k * 20)))) * 1.3 + sum(np.sin(2 * np.pi * f * k) for f in (220, 330, 440, 660)) * 0.16) * np.exp(-k * 6)
+    return out * np.minimum(1, (dur - t) / 0.03)
+
+
+def map_zoom(rng):
+    """Up over the town, across, and down into the next place, where it lands."""
+    return map_notes(STEPS, 2.1, rng, 1.5)
+
+
+def map_trip(rng):
+    """The trip that is called back: it hangs over the target and never lands."""
+    return map_notes(STEPS, 1.7, rng, 0)
+
+
+NOISES = {f.__name__: f for f in (alarm, snore, plate_clang, doorbell, stomach, map_zoom, map_trip)}
