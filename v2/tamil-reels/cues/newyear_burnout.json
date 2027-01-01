@@ -2,54 +2,54 @@
  "episode_id": "newyear_burnout",
  "title": "The Burnout",
  "fps": 30,
- "duration_sec": 19.0,
+ "duration_sec": 22.267,
  "preview_timestamps": [
-  1,
-  4.8,
-  7.3,
-  10,
-  13.8,
-  17.5
+  1.27,
+  5.88,
+  8.38,
+  11.22,
+  16.22,
+  20.4
  ],
  "captions": [
   {
-   "start": 0,
-   "end": 2.1,
+   "start": 0.0,
+   "end": 2.68,
    "text": "NEW YEAR BURNOUT",
    "anchor": "top_hook",
    "style": "wtf_yellow"
   },
   {
-   "start": 2.3,
-   "end": 4.0,
+   "start": 2.93,
+   "end": 5.04,
    "text": "'THE CITY WILL VANISH'",
    "anchor": "lower_mid",
    "style": "normal"
   },
   {
-   "start": 6.8,
-   "end": 8.4,
+   "start": 7.88,
+   "end": 9.48,
    "text": "RIP TYRE",
    "anchor": "lower_mid",
    "style": "boss_red"
   },
   {
-   "start": 9.1,
-   "end": 11.1,
+   "start": 10.18,
+   "end": 12.56,
    "text": "NEW TYRE. BOUGHT YESTERDAY.",
    "anchor": "lower_mid",
    "style": "boss_red"
   },
   {
-   "start": 13.3,
-   "end": 15.5,
+   "start": 15.7,
+   "end": 18.0,
    "text": "APPA HAS A JOB FOR THEM",
    "anchor": "lower_mid",
    "style": "normal"
   },
   {
-   "start": 15.9,
-   "end": 19,
+   "start": 18.42,
+   "end": 22.24,
    "text": "HE WAS RIGHT. THE CITY VANISHED.",
    "anchor": "lower_mid",
    "style": "wtf_yellow"
@@ -57,13 +57,13 @@
  ],
  "sfx": [
   {
-   "time": 3.9,
+   "time": 4.92,
    "tag": "tyre_spins",
    "volume": 0.9,
    "fallback_synth": "helicopter_roar"
   },
   {
-   "time": 6.3,
+   "time": 7.38,
    "tag": "tyre_bursts",
    "volume": 1,
    "fallback_synth": "heavy_thud"
@@ -71,43 +71,43 @@
  ],
  "extra_sfx": [
   {
-   "time": 0.1,
+   "time": 0.13,
    "tag": "rev",
    "volume": 0.4,
    "fallback_synth": "helicopter_roar"
   },
   {
-   "time": 8.9,
+   "time": 9.98,
    "tag": "appa_in_smoke",
    "volume": 0.8,
    "fallback_synth": "horror_sting"
   },
   {
-   "time": 15.8,
+   "time": 18.31,
    "tag": "fogger",
    "volume": 0.5,
    "fallback_synth": "helicopter_roar"
   },
   {
-   "time": 6.75,
+   "time": 7.83,
    "tag": "joke_crickets",
    "volume": 0.35,
    "fallback_synth": "crickets"
   },
   {
-   "time": 8.9,
+   "time": 9.98,
    "tag": "joke_dun_dun_dun",
    "volume": 0.6,
    "fallback_synth": "dun_dun_dun"
   },
   {
-   "time": 13.05,
+   "time": 15.37,
    "tag": "joke_record_scratch",
    "volume": 0.6,
    "fallback_synth": "record_scratch"
   },
   {
-   "time": 17.7,
+   "time": 20.64,
    "tag": "joke_rimshot",
    "volume": 0.6,
    "fallback_synth": "rimshot"
@@ -115,43 +115,43 @@
  ],
  "beds": [
   {
-   "start": 0,
-   "end": 6.2,
+   "start": 0.0,
+   "end": 7.28,
    "kind": "kuthu",
    "volume": 0.72,
    "tune": 2
   },
   {
-   "start": 6.9,
-   "end": 8.8,
+   "start": 7.98,
+   "end": 9.88,
    "kind": "sad",
    "volume": 0.43,
    "tune": 0
   },
   {
-   "start": 9.2,
-   "end": 11.3,
+   "start": 10.29,
+   "end": 12.74,
    "kind": "mass",
    "volume": 0.65,
    "tune": 0
   },
   {
-   "start": 11.4,
-   "end": 13.0,
+   "start": 12.87,
+   "end": 15.29,
    "kind": "sly",
    "volume": 0.5,
    "tune": 0
   },
   {
-   "start": 13.3,
-   "end": 15.7,
+   "start": 15.7,
+   "end": 18.21,
    "kind": "mass",
    "volume": 0.61,
    "tune": 0
   },
   {
-   "start": 15.9,
-   "end": 19,
+   "start": 18.42,
+   "end": 22.24,
    "kind": "kuthu",
    "volume": 0.68,
    "tune": 2
@@ -159,8 +159,8 @@
  ],
  "voices": [
   {
-   "start": 0.2,
-   "end": 2.11,
+   "start": 0.26,
+   "end": 2.38,
    "who": "friend",
    "text": "முறுக்கு டா! பர்ன் அவுட் பண்ணு!",
    "style": "screaming with excitement",
@@ -176,8 +176,8 @@
    ]
   },
   {
-   "start": 2.3,
-   "end": 4.0,
+   "start": 2.93,
+   "end": 4.8,
    "who": "hero",
    "text": "ஊரே காணாம போயிடும் டா!",
    "style": "boasting like a film hero",
@@ -189,8 +189,8 @@
    ]
   },
   {
-   "start": 6.9,
-   "end": 8.4,
+   "start": 7.98,
+   "end": 9.45,
    "who": "friend",
    "text": "டயர் வெடிச்சிருச்சு டா!",
    "style": "panicked, coughing",
@@ -202,8 +202,8 @@
    ]
   },
   {
-   "start": 9.2,
-   "end": 11.1,
+   "start": 10.29,
+   "end": 12.37,
    "who": "appa",
    "text": "புது டயர்... நேத்து தான் போட்டேன்.",
    "style": "quiet voice out of the smoke, deadly calm",
@@ -219,8 +219,8 @@
    ]
   },
   {
-   "start": 11.5,
-   "end": 13.3,
+   "start": 13.02,
+   "end": 15.16,
    "who": "hero",
    "text": "அப்பா... எப்ப வந்தீங்க?",
    "style": "tiny frightened squeak",
@@ -240,8 +240,8 @@
    ]
   },
   {
-   "start": 13.4,
-   "end": 15.5,
+   "start": 15.8,
+   "end": 17.93,
    "who": "appa",
    "text": "புகை வேணுமா? கொசு மருந்து அடி!",
    "style": "generous offer that is really a sentence",
@@ -257,8 +257,8 @@
    ]
   },
   {
-   "start": 16.2,
-   "end": 18.7,
+   "start": 18.79,
+   "end": 21.56,
    "who": "friend",
    "text": "மச்சான்... நெஜமாவே ஊரே காணோம் டா!",
    "style": "coughing, amazed that his friend was right",
@@ -273,5 +273,43 @@
     ]
    ]
   }
+ ],
+ "pace": [
+  [
+   0.0,
+   0.0
+  ],
+  [
+   2.805,
+   2.2
+  ],
+  [
+   5.229,
+   4.15
+  ],
+  [
+   7.829,
+   6.75
+  ],
+  [
+   10.229,
+   9.15
+  ],
+  [
+   12.796,
+   11.35
+  ],
+  [
+   15.593,
+   13.2
+  ],
+  [
+   18.362,
+   15.85
+  ],
+  [
+   22.267,
+   19.0
+  ]
  ]
 }

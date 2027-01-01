@@ -2,61 +2,61 @@
  "episode_id": "newyear_barricade",
  "title": "The Barricade Reel",
  "fps": 30,
- "duration_sec": 19.0,
+ "duration_sec": 23.8,
  "preview_timestamps": [
-  1,
-  3.5,
-  5.8,
-  8,
-  11,
-  17
+  1.35,
+  4.49,
+  7.04,
+  9.99,
+  13.83,
+  21.3
  ],
  "captions": [
   {
-   "start": 0,
-   "end": 2.4,
+   "start": 0.0,
+   "end": 3.24,
    "text": "THEY 'BORROWED' A BARRICADE",
    "anchor": "top_hook",
    "style": "wtf_yellow"
   },
   {
-   "start": 2.6,
-   "end": 4.4,
+   "start": 3.48,
+   "end": 5.5,
    "text": "AND POSTED IT.",
    "anchor": "lower_mid",
    "style": "normal"
   },
   {
-   "start": 4.7,
-   "end": 6.7,
+   "start": 5.83,
+   "end": 8.05,
    "text": "FIRST VIEWER: THE POLICE",
    "anchor": "lower_mid",
    "style": "boss_red"
   },
   {
-   "start": 6.95,
-   "end": 9.3,
+   "start": 8.35,
+   "end": 12.02,
    "text": "NEXT MORNING",
    "anchor": "lower_mid",
    "style": "normal"
   },
   {
-   "start": 9.8,
-   "end": 12.2,
+   "start": 12.63,
+   "end": 15.03,
    "text": "REEL NUMBER 2",
    "anchor": "lower_mid",
    "style": "normal"
   },
   {
-   "start": 12.4,
-   "end": 14.4,
+   "start": 15.26,
+   "end": 18.38,
    "text": "DIRECTOR: APPA",
    "anchor": "lower_mid",
    "style": "wtf_yellow"
   },
   {
-   "start": 16.3,
-   "end": 19,
+   "start": 20.42,
+   "end": 23.8,
    "text": "REEL 1: 12 VIEWS. REEL 2: 12 MILLION.",
    "anchor": "lower_mid",
    "style": "wtf_yellow"
@@ -64,13 +64,13 @@
  ],
  "sfx": [
   {
-   "time": 4.6,
+   "time": 5.72,
    "tag": "police_sees_it",
    "volume": 0.8,
    "fallback_synth": "horror_sting"
   },
   {
-   "time": 6.95,
+   "time": 8.35,
    "tag": "door",
    "volume": 0.9,
    "fallback_synth": "heavy_thud"
@@ -78,67 +78,67 @@
  ],
  "extra_sfx": [
   {
-   "time": 0,
+   "time": 0.0,
    "tag": "engine",
    "volume": 0.4,
    "fallback_synth": "helicopter_roar"
   },
   {
-   "time": 0.1,
+   "time": 0.13,
    "tag": "scrape",
    "volume": 0.7,
    "fallback_synth": "electric_spark"
   },
   {
-   "time": 0.52,
+   "time": 0.7,
    "tag": "scrape",
    "volume": 0.7,
    "fallback_synth": "electric_spark"
   },
   {
-   "time": 0.94,
+   "time": 1.27,
    "tag": "scrape",
    "volume": 0.7,
    "fallback_synth": "electric_spark"
   },
   {
-   "time": 1.36,
+   "time": 1.83,
    "tag": "scrape",
    "volume": 0.7,
    "fallback_synth": "electric_spark"
   },
   {
-   "time": 1.78,
+   "time": 2.4,
    "tag": "scrape",
    "volume": 0.7,
    "fallback_synth": "electric_spark"
   },
   {
-   "time": 2.2,
+   "time": 2.97,
    "tag": "scrape",
    "volume": 0.7,
    "fallback_synth": "electric_spark"
   },
   {
-   "time": 12.35,
+   "time": 15.18,
    "tag": "clap",
    "volume": 0.9,
    "fallback_synth": "heavy_thud"
   },
   {
-   "time": 4.5,
+   "time": 5.61,
    "tag": "joke_record_scratch",
    "volume": 0.7,
    "fallback_synth": "record_scratch"
   },
   {
-   "time": 9.4,
+   "time": 12.17,
    "tag": "joke_dun_dun_dun",
    "volume": 0.5,
    "fallback_synth": "dun_dun_dun"
   },
   {
-   "time": 12.3,
+   "time": 15.13,
    "tag": "joke_record_scratch",
    "volume": 0.6,
    "fallback_synth": "record_scratch"
@@ -146,43 +146,43 @@
  ],
  "beds": [
   {
-   "start": 0,
-   "end": 4.5,
+   "start": 0.0,
+   "end": 5.61,
    "kind": "kuthu",
    "volume": 0.68,
    "tune": 0
   },
   {
-   "start": 4.9,
-   "end": 6.85,
+   "start": 6.05,
+   "end": 8.2,
    "kind": "mass",
    "volume": 0.5,
    "tune": 1
   },
   {
-   "start": 6.95,
-   "end": 9.4,
+   "start": 8.35,
+   "end": 12.17,
    "kind": "sly",
    "volume": 0.58,
    "tune": 0
   },
   {
-   "start": 9.5,
-   "end": 12.2,
+   "start": 12.33,
+   "end": 15.03,
    "kind": "sad",
    "volume": 0.54,
    "tune": 0
   },
   {
-   "start": 12.45,
-   "end": 16.2,
+   "start": 15.33,
+   "end": 20.31,
    "kind": "mass",
    "volume": 0.61,
    "tune": 0
   },
   {
-   "start": 16.35,
-   "end": 19,
+   "start": 20.48,
+   "end": 23.8,
    "kind": "kuthu",
    "volume": 0.72,
    "tune": 0
@@ -190,8 +190,8 @@
  ],
  "voices": [
   {
-   "start": 0.2,
-   "end": 2.5,
+   "start": 0.27,
+   "end": 2.94,
    "who": "friend",
    "text": "மச்சான்! போலீஸே பயந்துட்டாங்க டா!",
    "style": "shouting over the wind on a bike, thrilled and very wrong",
@@ -207,8 +207,8 @@
    ]
   },
   {
-   "start": 2.6,
-   "end": 4.3,
+   "start": 3.48,
+   "end": 5.23,
    "who": "hero",
    "text": "இத இன்ஸ்டால போடு டா!",
    "style": "cocky, sure he will be famous",
@@ -220,8 +220,8 @@
    ]
   },
   {
-   "start": 4.8,
-   "end": 6.7,
+   "start": 5.94,
+   "end": 7.77,
    "who": "police",
    "text": "சூப்பர் வீடியோ... தம்பி.",
    "style": "quiet, delighted, dangerous",
@@ -241,8 +241,8 @@
    ]
   },
   {
-   "start": 7.8,
-   "end": 9.7,
+   "start": 9.68,
+   "end": 11.9,
    "who": "police",
    "text": "இன்னொரு வீடியோ எடுக்கலாமா?",
    "style": "far too friendly, smiling at the door",
@@ -263,8 +263,8 @@
    "gain": 1.3
   },
   {
-   "start": 9.8,
-   "end": 12.2,
+   "start": 12.63,
+   "end": 14.48,
    "who": "hero",
    "text": "இனிமே... இப்படி பண்ண மாட்டோம்.",
    "style": "reading an apology like a hostage, ashamed",
@@ -280,8 +280,8 @@
    ]
   },
   {
-   "start": 12.3,
-   "end": 14.5,
+   "start": 15.28,
+   "end": 17.95,
    "who": "appa",
    "text": "கட்! அழுகை பத்தல!",
    "style": "film director shouting, very disappointed",
@@ -305,8 +305,8 @@
    ]
   },
   {
-   "start": 14.6,
-   "end": 16.1,
+   "start": 18.59,
+   "end": 19.99,
    "who": "friend",
    "text": "இன்னொரு டேக்கா?",
    "style": "exhausted and crying",
@@ -322,8 +322,8 @@
    ]
   },
   {
-   "start": 16.4,
-   "end": 18.72,
+   "start": 20.55,
+   "end": 23.12,
    "who": "appa",
    "text": "பாத்தியா? அழுதா தான் வைரல்!",
    "style": "proud director, dry as dust",
@@ -338,5 +338,43 @@
     ]
    ]
   }
+ ],
+ "pace": [
+  [
+   0.0,
+   0.0
+  ],
+  [
+   3.37,
+   2.5
+  ],
+  [
+   5.663,
+   4.55
+  ],
+  [
+   8.198,
+   6.85
+  ],
+  [
+   12.327,
+   9.5
+  ],
+  [
+   15.177,
+   12.35
+  ],
+  [
+   18.377,
+   14.4
+  ],
+  [
+   20.422,
+   16.3
+  ],
+  [
+   23.8,
+   19.0
+  ]
  ]
 }

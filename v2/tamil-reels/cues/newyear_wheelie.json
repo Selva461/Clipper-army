@@ -2,61 +2,61 @@
  "episode_id": "newyear_wheelie",
  "title": "Our Son Is on the News",
  "fps": 30,
- "duration_sec": 20.0,
+ "duration_sec": 23.933,
  "preview_timestamps": [
-  1,
-  5,
-  7.5,
-  9.9,
-  12,
-  18
+  1.0,
+  5.7,
+  8.2,
+  11.04,
+  13.56,
+  20.08
  ],
  "captions": [
   {
-   "start": 0,
-   "end": 2.3,
+   "start": 0.0,
+   "end": 2.33,
    "text": "ONE WHEEL. ONE BRAIN CELL.",
    "anchor": "top_hook",
    "style": "wtf_yellow"
   },
   {
-   "start": 3.9,
-   "end": 6.3,
+   "start": 4.27,
+   "end": 7.0,
    "text": "MEANWHILE, AT HOME",
    "anchor": "lower_mid",
    "style": "normal"
   },
   {
-   "start": 6.6,
-   "end": 8.4,
+   "start": 7.3,
+   "end": 9.44,
    "text": "APPA FEELS SORRY FOR HIS PARENTS",
    "anchor": "lower_mid",
    "style": "normal"
   },
   {
-   "start": 8.7,
-   "end": 10.8,
+   "start": 9.44,
+   "end": 12.21,
    "text": "AMMA KNOWS THAT LUNGI",
    "anchor": "lower_mid",
    "style": "boss_red"
   },
   {
-   "start": 11.1,
-   "end": 13.0,
+   "start": 12.57,
+   "end": 14.79,
    "text": "NATIONAL TV. ZERO SHAME.",
    "anchor": "lower_mid",
    "style": "wtf_yellow"
   },
   {
-   "start": 13.9,
-   "end": 16.1,
+   "start": 15.6,
+   "end": 17.8,
    "text": "12:47 AM",
    "anchor": "lower_mid",
    "style": "normal"
   },
   {
-   "start": 16.4,
-   "end": 20,
+   "start": 18.13,
+   "end": 23.93,
    "text": "BREAKING NEWS: AMMA NEVER MISSES",
    "anchor": "lower_mid",
    "style": "boss_red"
@@ -64,13 +64,13 @@
  ],
  "sfx": [
   {
-   "time": 2.5,
+   "time": 2.54,
    "tag": "wheel_up",
    "volume": 0.8,
    "fallback_synth": "whoosh"
   },
   {
-   "time": 12.75,
+   "time": 14.39,
    "tag": "bala_lands",
    "volume": 1,
    "fallback_synth": "heavy_thud"
@@ -78,61 +78,61 @@
  ],
  "extra_sfx": [
   {
-   "time": 0,
+   "time": 0.0,
    "tag": "engine",
    "volume": 0.4,
    "fallback_synth": "helicopter_roar"
   },
   {
-   "time": 3.85,
+   "time": 4.2,
    "tag": "news_opens",
    "volume": 0.7,
    "fallback_synth": "heavy_thud"
   },
   {
-   "time": 9.0,
+   "time": 9.84,
    "tag": "it_is_him",
    "volume": 0.7,
    "fallback_synth": "horror_sting"
   },
   {
-   "time": 13.5,
+   "time": 15.2,
    "tag": "door",
    "volume": 0.6,
    "fallback_synth": "creak"
   },
   {
-   "time": 18.75,
+   "time": 21.07,
    "tag": "chappal",
    "volume": 0.8,
    "fallback_synth": "whoosh"
   },
   {
-   "time": 19.05,
+   "time": 21.89,
    "tag": "chappal_hits",
    "volume": 1,
    "fallback_synth": "heavy_thud"
   },
   {
-   "time": 8.55,
+   "time": 9.25,
    "tag": "joke_dun_dun_dun",
    "volume": 0.7,
    "fallback_synth": "dun_dun_dun"
   },
   {
-   "time": 12.75,
+   "time": 14.39,
    "tag": "joke_boing",
    "volume": 0.8,
    "fallback_synth": "boing"
   },
   {
-   "time": 13.0,
+   "time": 14.67,
    "tag": "joke_sad_trombone",
    "volume": 0.35,
    "fallback_synth": "sad_trombone"
   },
   {
-   "time": 19.3,
+   "time": 22.53,
    "tag": "joke_rimshot",
    "volume": 0.7,
    "fallback_synth": "rimshot"
@@ -140,57 +140,57 @@
  ],
  "beds": [
   {
-   "start": 0,
-   "end": 3.8,
+   "start": 0.0,
+   "end": 4.14,
    "kind": "kuthu",
    "volume": 0.68,
    "tune": 1
   },
   {
-   "start": 3.85,
-   "end": 6.4,
+   "start": 4.2,
+   "end": 7.1,
    "kind": "news",
    "volume": 0.54,
    "tune": 0
   },
   {
-   "start": 6.5,
-   "end": 8.5,
+   "start": 7.2,
+   "end": 9.2,
    "kind": "sly",
    "volume": 0.54,
    "tune": 1
   },
   {
-   "start": 9.0,
-   "end": 10.2,
+   "start": 9.84,
+   "end": 11.43,
    "kind": "mass",
    "volume": 0.58,
    "tune": 1
   },
   {
-   "start": 10.95,
-   "end": 12.7,
+   "start": 12.4,
+   "end": 14.34,
    "kind": "kuthu",
    "volume": 0.72,
    "tune": 1
   },
   {
-   "start": 13.3,
-   "end": 16.1,
+   "start": 15.0,
+   "end": 17.8,
    "kind": "mass",
    "volume": 0.61,
    "tune": 1
   },
   {
-   "start": 16.25,
-   "end": 18.6,
+   "start": 17.95,
+   "end": 20.81,
    "kind": "sly",
    "volume": 0.61,
    "tune": 1
   },
   {
-   "start": 19.25,
-   "end": 20,
+   "start": 22.43,
+   "end": 23.93,
    "kind": "news",
    "volume": 0.65,
    "tune": 0
@@ -199,7 +199,7 @@
  "voices": [
   {
    "start": 0.2,
-   "end": 2.2,
+   "end": 1.84,
    "who": "hero",
    "text": "ஒரே வீல்ல போறேன், வீடியோ எடு!",
    "style": "cocky film hero giving orders over the wind",
@@ -215,8 +215,8 @@
    ]
   },
   {
-   "start": 2.4,
-   "end": 3.7,
+   "start": 2.41,
+   "end": 3.77,
    "who": "friend",
    "text": "தூக்கு டா மச்சான்!",
    "style": "screaming encouragement",
@@ -228,8 +228,8 @@
    ]
   },
   {
-   "start": 4.1,
-   "end": 6.3,
+   "start": 4.53,
+   "end": 6.77,
    "who": "news",
    "text": "இது... யாரு பெத்த புள்ளையோ?",
    "style": "dramatic late night newsreader, sorrowful",
@@ -249,8 +249,8 @@
    ]
   },
   {
-   "start": 6.6,
-   "end": 8.4,
+   "start": 7.3,
+   "end": 8.81,
    "who": "appa",
    "text": "பாவம்... அந்த அப்பா அம்மா!",
    "style": "smug, enjoying somebody else's trouble",
@@ -270,8 +270,8 @@
    ]
   },
   {
-   "start": 8.8,
-   "end": 10.96,
+   "start": 9.57,
+   "end": 11.97,
    "who": "amma",
    "text": "ஏங்க... அது நம்ம வீட்டு லுங்கி!",
    "style": "slow, terrible realisation",
@@ -287,8 +287,8 @@
    ]
   },
   {
-   "start": 11.1,
-   "end": 12.85,
+   "start": 12.57,
+   "end": 14.52,
    "who": "hero",
    "text": "ஹாய் அம்மா! ஹாய் அப்பா!",
    "style": "overjoyed to be on television, shouting and waving",
@@ -300,8 +300,8 @@
    ]
   },
   {
-   "start": 14.0,
-   "end": 16.1,
+   "start": 15.7,
+   "end": 17.17,
    "who": "appa",
    "text": "வாங்க... டிவி ஸ்டார்.",
    "style": "soft welcome in the dark, deadly",
@@ -317,8 +317,8 @@
    ]
   },
   {
-   "start": 16.5,
-   "end": 18.5,
+   "start": 18.25,
+   "end": 20.5,
    "who": "amma",
    "text": "ஆட்டோகிராஃப் வேணுமா... முதுகுல?",
    "style": "sweet request that is really a threat",
@@ -337,5 +337,59 @@
     ]
    ]
   }
+ ],
+ "pace": [
+  [
+   0.0,
+   0.0
+  ],
+  [
+   2.35,
+   2.35
+  ],
+  [
+   4.201,
+   3.85
+  ],
+  [
+   5.701,
+   5.0
+  ],
+  [
+   7.201,
+   6.5
+  ],
+  [
+   9.301,
+   8.6
+  ],
+  [
+   10.85,
+   9.75
+  ],
+  [
+   12.401,
+   10.95
+  ],
+  [
+   14.947,
+   13.25
+  ],
+  [
+   17.947,
+   16.25
+  ],
+  [
+   20.932,
+   18.7
+  ],
+  [
+   22.432,
+   19.25
+  ],
+  [
+   23.933,
+   20.0
+  ]
  ]
 }
