@@ -2,68 +2,68 @@
  "episode_id": "newyear_diet",
  "title": "Appa's Diet",
  "fps": 30,
- "duration_sec": 19.6,
+ "duration_sec": 21.4333,
  "preview_timestamps": [
-  1,
-  3.5,
-  7,
-  9,
-  13,
-  17.5
+  1.24,
+  4.29,
+  7.96,
+  10.05,
+  14.12,
+  18.85
  ],
  "captions": [
   {
-   "start": 0,
-   "end": 2.4,
+   "start": 0.0,
+   "end": 2.976,
    "text": "APPA'S NEW YEAR DIET",
    "anchor": "top_hook",
    "style": "wtf_yellow"
   },
   {
-   "start": 2.6,
-   "end": 4.2,
+   "start": 3.219,
+   "end": 5.506,
    "text": "AMMA HAS HEARD THIS BEFORE",
    "anchor": "lower_mid",
    "style": "normal"
   },
   {
-   "start": 4.6,
-   "end": 6.3,
+   "start": 5.536,
+   "end": 7.326,
    "text": "2 AM. CRUNCH.",
    "anchor": "lower_mid",
    "style": "normal"
   },
   {
-   "start": 8.3,
-   "end": 9.5,
+   "start": 9.277,
+   "end": 10.887,
    "text": "THAT IS A BIG RAT",
    "anchor": "lower_mid",
    "style": "boss_red"
   },
   {
-   "start": 9.8,
-   "end": 11.7,
+   "start": 10.917,
+   "end": 12.817,
    "text": "'QUALITY CHECK'",
    "anchor": "lower_mid",
    "style": "normal"
   },
   {
-   "start": 14.0,
-   "end": 16.1,
+   "start": 15.117,
+   "end": 17.217,
    "text": "BUSINESS OFFER",
    "anchor": "lower_mid",
    "style": "wtf_yellow"
   },
   {
-   "start": 16.4,
-   "end": 17.55,
+   "start": 17.544,
+   "end": 18.998,
    "text": "THE JUDGE WAS AWAKE",
    "anchor": "lower_mid",
    "style": "boss_red"
   },
   {
-   "start": 17.65,
-   "end": 19.6,
+   "start": 19.028,
+   "end": 21.433,
    "text": "1 MONTH. ONLY KANJI.",
    "anchor": "lower_mid",
    "style": "wtf_yellow"
@@ -71,13 +71,13 @@
  ],
  "sfx": [
   {
-   "time": 4.35,
+   "time": 5.284,
    "tag": "crunch",
    "volume": 0.8,
    "fallback_synth": "cloth_snap"
   },
   {
-   "time": 8.25,
+   "time": 9.222,
    "tag": "light_on",
    "volume": 0.9,
    "fallback_synth": "horror_sting"
@@ -85,61 +85,61 @@
  ],
  "extra_sfx": [
   {
-   "time": 5.6,
+   "time": 6.543,
    "tag": "crunch",
    "volume": 0.6,
    "fallback_synth": "cloth_snap"
   },
   {
-   "time": 6.9,
+   "time": 7.854,
    "tag": "crunch",
    "volume": 0.6,
    "fallback_synth": "cloth_snap"
   },
   {
-   "time": 7.6,
+   "time": 8.561,
    "tag": "crunch",
    "volume": 0.6,
    "fallback_synth": "cloth_snap"
   },
   {
-   "time": 8.2,
+   "time": 9.167,
    "tag": "switch",
    "volume": 0.8,
    "fallback_synth": "sharp_click"
   },
   {
-   "time": 16.3,
+   "time": 17.426,
    "tag": "amma",
    "volume": 0.8,
    "fallback_synth": "horror_sting"
   },
   {
-   "time": 2.35,
+   "time": 2.914,
    "tag": "joke_rimshot",
    "volume": 0.45,
    "fallback_synth": "rimshot"
   },
   {
-   "time": 8.25,
+   "time": 9.222,
    "tag": "joke_record_scratch",
    "volume": 0.7,
    "fallback_synth": "record_scratch"
   },
   {
-   "time": 11.55,
+   "time": 12.667,
    "tag": "joke_crickets",
    "volume": 0.35,
    "fallback_synth": "crickets"
   },
   {
-   "time": 16.2,
+   "time": 17.317,
    "tag": "joke_dun_dun_dun",
    "volume": 0.6,
    "fallback_synth": "dun_dun_dun"
   },
   {
-   "time": 18.78,
+   "time": 20.422,
    "tag": "joke_sad_trombone",
    "volume": 0.4,
    "fallback_synth": "sad_trombone"
@@ -147,43 +147,43 @@
  ],
  "beds": [
   {
-   "start": 0,
-   "end": 2.4,
+   "start": 0.0,
+   "end": 2.976,
    "kind": "mass",
    "volume": 0.65,
    "tune": 0
   },
   {
-   "start": 2.5,
-   "end": 4.2,
+   "start": 3.1,
+   "end": 5.115,
    "kind": "sly",
    "volume": 0.58,
    "tune": 0
   },
   {
-   "start": 4.5,
-   "end": 8.1,
+   "start": 5.435,
+   "end": 9.066,
    "kind": "sly",
    "volume": 0.4,
    "tune": 1
   },
   {
-   "start": 9.7,
-   "end": 11.8,
+   "start": 10.817,
+   "end": 12.917,
    "kind": "mass",
    "volume": 0.58,
    "tune": 1
   },
   {
-   "start": 11.9,
-   "end": 16.0,
+   "start": 13.017,
+   "end": 17.117,
    "kind": "sly",
    "volume": 0.58,
    "tune": 1
   },
   {
-   "start": 16.5,
-   "end": 19.6,
+   "start": 17.663,
+   "end": 21.433,
    "kind": "kuthu",
    "volume": 0.68,
    "tune": 1
@@ -192,7 +192,7 @@
  "voices": [
   {
    "start": 0.2,
-   "end": 2.4,
+   "end": 2.635,
    "who": "appa",
    "text": "டயட் ஸ்டார்ட்! இனிமே வடையே வேணாம்!",
    "style": "solemn public vow, hand on his belly",
@@ -208,8 +208,8 @@
    ]
   },
   {
-   "start": 2.6,
-   "end": 4.1,
+   "start": 3.22,
+   "end": 4.755,
    "who": "amma",
    "text": "பாக்கலாம்... பாக்கலாம்.",
    "style": "does not believe one word, sing-song",
@@ -225,8 +225,8 @@
    ]
   },
   {
-   "start": 4.7,
-   "end": 6.3,
+   "start": 5.633,
+   "end": 6.948,
    "who": "hero",
    "text": "அம்மா! வீட்ல எலி!",
    "style": "frightened whisper in the dark",
@@ -242,8 +242,8 @@
    ]
   },
   {
-   "start": 8.5,
-   "end": 9.4,
+   "start": 9.467,
+   "end": 10.042,
    "who": "hero",
    "text": "அப்பா?!",
    "style": "total disbelief",
@@ -259,8 +259,8 @@
    ]
   },
   {
-   "start": 9.8,
-   "end": 11.7,
+   "start": 10.917,
+   "end": 12.512,
    "who": "appa",
    "text": "வடை கெட்டு போச்சான்னு பாத்தேன்.",
    "style": "mouth full, very dignified",
@@ -272,8 +272,8 @@
    ]
   },
   {
-   "start": 12.0,
-   "end": 13.6,
+   "start": 13.117,
+   "end": 14.242,
    "who": "hero",
    "text": "பத்து வடையுமா?",
    "style": "deeply suspicious",
@@ -285,8 +285,8 @@
    ]
   },
   {
-   "start": 14.0,
-   "end": 16.1,
+   "start": 15.117,
+   "end": 16.892,
    "who": "appa",
    "text": "நூறு ரூபா... அம்மா கிட்ட சொல்லாத!",
    "style": "secret deal, whispering fast",
@@ -302,8 +302,8 @@
    ]
   },
   {
-   "start": 16.5,
-   "end": 18.75,
+   "start": 17.617,
+   "end": 20.112,
    "who": "amma",
    "text": "ரெண்டு பேருக்கும்... ஒரு மாசம் கஞ்சி!",
    "style": "voice of a judge out of the dark",
@@ -318,5 +318,51 @@
     ]
    ]
   }
+ ],
+ "pace": [
+  [
+   0.0,
+   0.0
+  ],
+  [
+   3.1,
+   2.5
+  ],
+  [
+   5.2333,
+   4.3
+  ],
+  [
+   7.4,
+   6.45
+  ],
+  [
+   9.1667,
+   8.2
+  ],
+  [
+   10.7667,
+   9.65
+  ],
+  [
+   12.9667,
+   11.85
+  ],
+  [
+   14.9667,
+   13.85
+  ],
+  [
+   17.3667,
+   16.25
+  ],
+  [
+   18.9667,
+   17.6
+  ],
+  [
+   21.4333,
+   19.6
+  ]
  ]
 }

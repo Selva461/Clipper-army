@@ -2,40 +2,40 @@
  "episode_id": "one_book",
  "title": "One Book a Week",
  "fps": 30,
- "duration_sec": 15.0,
+ "duration_sec": 16.2,
  "preview_timestamps": [
   1.2,
   3.5,
-  5.8,
-  8.2,
-  10.5,
-  12.8
+  6.14,
+  9.22,
+  11.66,
+  13.98
  ],
  "captions": [
   {
-   "start": 0,
+   "start": 0.0,
    "end": 4.1,
    "text": "52 BOOKS THIS YEAR",
    "anchor": "top_hook",
    "style": "wtf_yellow"
   },
   {
-   "start": 4.5,
-   "end": 7.8,
+   "start": 4.546,
+   "end": 8.621,
    "text": "7 MINUTES LATER. PAGE 2.",
    "anchor": "lower_mid",
    "style": "normal"
   },
   {
-   "start": 9,
-   "end": 11,
+   "start": 10.153,
+   "end": 12.165,
    "text": "AMMA IS PROUD",
    "anchor": "lower_mid",
    "style": "normal"
   },
   {
-   "start": 13.0,
-   "end": 15,
+   "start": 14.184,
+   "end": 16.2,
    "text": "IT WORKS ON APPA TOO",
    "anchor": "lower_mid",
    "style": "normal"
@@ -43,13 +43,13 @@
  ],
  "sfx": [
   {
-   "time": 7.86,
+   "time": 8.711,
    "tag": "book_falls",
    "volume": 1.0,
    "fallback_synth": "heavy_thud"
   },
   {
-   "time": 8.5,
+   "time": 9.65,
    "tag": "snore",
    "volume": 0.7,
    "fallback_synth": "snore"
@@ -87,43 +87,43 @@
    "fallback_synth": "record_scratch"
   },
   {
-   "time": 5.55,
+   "time": 5.835,
    "tag": "nod",
    "volume": 0.11,
    "fallback_synth": "slide_down"
   },
   {
-   "time": 8.15,
+   "time": 9.148,
    "tag": "joke_sad_trombone",
    "volume": 0.3,
    "fallback_synth": "sad_trombone"
   },
   {
-   "time": 10.9,
+   "time": 12.065,
    "tag": "joke_rimshot",
    "volume": 0.4,
    "fallback_synth": "rimshot"
   },
   {
-   "time": 11.25,
+   "time": 12.417,
    "tag": "book_up",
    "volume": 0.4,
    "fallback_synth": "cloth_snap"
   },
   {
-   "time": 12.0,
+   "time": 13.174,
    "tag": "asleep",
    "volume": 0.4,
    "fallback_synth": "slide_down"
   },
   {
-   "time": 13.0,
+   "time": 14.184,
    "tag": "snore",
    "volume": 0.8,
    "fallback_synth": "snore"
   },
   {
-   "time": 13.95,
+   "time": 15.141,
    "tag": "snore",
    "volume": 0.8,
    "fallback_synth": "snore"
@@ -138,29 +138,29 @@
    "tune": 1
   },
   {
-   "start": 4.4,
-   "end": 7.6,
+   "start": 4.423,
+   "end": 8.353,
    "kind": "sad",
    "volume": 0.5,
    "tune": 0
   },
   {
-   "start": 9.0,
-   "end": 11.1,
+   "start": 10.153,
+   "end": 12.266,
    "kind": "dream",
    "volume": 0.5,
    "tune": 0
   },
   {
-   "start": 11.3,
-   "end": 12.8,
+   "start": 12.468,
+   "end": 13.982,
    "kind": "sly",
    "volume": 0.5,
    "tune": 1
   },
   {
-   "start": 13.1,
-   "end": 15.0,
+   "start": 14.285,
+   "end": 16.2,
    "kind": "dream",
    "volume": 0.4,
    "tune": 0
@@ -169,7 +169,7 @@
  "voices": [
   {
    "start": 0.2,
-   "end": 4.0,
+   "end": 3.755,
    "who": "hero",
    "text": "ரீல்ஸ் போதும்! வருஷத்துக்கு அம்பத்திரண்டு புக்!",
    "style": "new intellectual, fake deep voice",
@@ -197,7 +197,7 @@
   },
   {
    "start": 4.6,
-   "end": 7.6,
+   "end": 8.045,
    "who": "hero",
    "text": "ஸ்மால் ஹேபிட்ஸ்... க்ரியேட்... பிக்...",
    "style": "falling asleep word by word",
@@ -217,8 +217,8 @@
    ]
   },
   {
-   "start": 8.6,
-   "end": 11.0,
+   "start": 9.75,
+   "end": 11.245,
    "who": "amma",
    "text": "பரவால்லையே... ஒரு பக்கம் முடிச்சிட்டான்!",
    "style": "honestly impressed whisper",
@@ -233,5 +233,39 @@
     ]
    ]
   }
+ ],
+ "pace": [
+  [
+   0.0,
+   0.0
+  ],
+  [
+   2.3,
+   2.3
+  ],
+  [
+   4.3,
+   4.3
+  ],
+  [
+   8.5,
+   7.72
+  ],
+  [
+   9.6,
+   8.45
+  ],
+  [
+   12.3667,
+   11.2
+  ],
+  [
+   14.1333,
+   12.95
+  ],
+  [
+   16.2,
+   15.0
+  ]
  ]
 }

@@ -2,47 +2,47 @@
  "episode_id": "haircut",
  "title": "The Haircut Disaster",
  "fps": 30,
- "duration_sec": 16,
+ "duration_sec": 18.1,
  "preview_timestamps": [
   1.3,
-  4.0,
-  6.7,
-  9.3,
-  12.0,
-  14.7
+  4.39,
+  7.63,
+  10.25,
+  12.96,
+  16.06
  ],
  "captions": [
   {
-   "start": 0,
+   "start": 0.0,
    "end": 2.6,
    "text": "JUST LIKE THIS PHOTO",
    "anchor": "top_hook",
    "style": "wtf_yellow"
   },
   {
-   "start": 3,
-   "end": 5.6,
+   "start": 3.064,
+   "end": 6.501,
    "text": "FAMOUS LAST WORDS",
    "anchor": "lower_mid",
    "style": "normal"
   },
   {
-   "start": 7.6,
-   "end": 9.35,
+   "start": 8.533,
+   "end": 10.323,
    "text": "15 MINUTES LATER",
    "anchor": "lower_mid",
    "style": "normal"
   },
   {
-   "start": 9.7,
-   "end": 12.1,
+   "start": 10.651,
+   "end": 13.064,
    "text": "EVERY SALON'S BIGGEST LIE",
    "anchor": "lower_mid",
    "style": "normal"
   },
   {
-   "start": 12.7,
-   "end": 16,
+   "start": 13.676,
+   "end": 18.1,
    "text": "APPA'S SCHOOL PHOTO, 1985",
    "anchor": "lower_mid",
    "style": "normal"
@@ -50,13 +50,13 @@
  ],
  "sfx": [
   {
-   "time": 7.55,
+   "time": 8.483,
    "tag": "masterpiece",
    "volume": 0.7,
    "fallback_synth": "record_scratch"
   },
   {
-   "time": 13.0,
+   "time": 14.006,
    "tag": "photo",
    "volume": 0.32,
    "fallback_synth": "sharp_click"
@@ -70,103 +70,103 @@
    "fallback_synth": "slide_up"
   },
   {
-   "time": 2.9,
+   "time": 2.932,
    "tag": "snip",
    "volume": 0.4,
    "fallback_synth": "sharp_click"
   },
   {
-   "time": 3.4,
+   "time": 3.593,
    "tag": "snip",
    "volume": 0.4,
    "fallback_synth": "sharp_click"
   },
   {
-   "time": 4.0,
+   "time": 4.386,
    "tag": "snip",
    "volume": 0.4,
    "fallback_synth": "sharp_click"
   },
   {
-   "time": 4.85,
+   "time": 5.509,
    "tag": "glint",
    "volume": 0.4,
    "fallback_synth": "magic_shield"
   },
   {
-   "time": 5.68,
+   "time": 6.597,
    "tag": "spin",
    "volume": 0.8,
    "fallback_synth": "whoosh"
   },
   {
-   "time": 5.9,
+   "time": 6.819,
    "tag": "snip",
    "volume": 0.6,
    "fallback_synth": "sharp_click"
   },
   {
-   "time": 6.1,
+   "time": 7.021,
    "tag": "snip",
    "volume": 0.6,
    "fallback_synth": "sharp_click"
   },
   {
-   "time": 6.3,
+   "time": 7.222,
    "tag": "snip",
    "volume": 0.6,
    "fallback_synth": "sharp_click"
   },
   {
-   "time": 6.5,
+   "time": 7.424,
    "tag": "snip",
    "volume": 0.6,
    "fallback_synth": "sharp_click"
   },
   {
-   "time": 6.7,
+   "time": 7.626,
    "tag": "snip",
    "volume": 0.6,
    "fallback_synth": "sharp_click"
   },
   {
-   "time": 6.9,
+   "time": 7.827,
    "tag": "snip",
    "volume": 0.6,
    "fallback_synth": "sharp_click"
   },
   {
-   "time": 7.1,
+   "time": 8.029,
    "tag": "snip",
    "volume": 0.6,
    "fallback_synth": "sharp_click"
   },
   {
-   "time": 9.5,
+   "time": 10.45,
    "tag": "joke_crickets",
    "volume": 0.3,
    "fallback_synth": "crickets"
   },
   {
-   "time": 10.95,
+   "time": 11.908,
    "tag": "tear",
    "volume": 0.25,
    "fallback_synth": "slide_down"
   },
   {
-   "time": 12.0,
+   "time": 12.963,
    "tag": "joke_sad_trombone",
    "volume": 0.4,
    "fallback_synth": "sad_trombone"
   },
   {
-   "time": 12.62,
+   "time": 13.589,
    "tag": "chair_turns",
    "volume": 0.27,
    "fallback_synth": "creak"
   },
   {
-   "time": 15.3,
+   "time": 17.002,
    "tag": "joke_rimshot",
    "volume": 0.4,
    "fallback_synth": "rimshot"
@@ -181,29 +181,29 @@
    "tune": 0
   },
   {
-   "start": 2.9,
-   "end": 5.6,
+   "start": 2.932,
+   "end": 6.501,
    "kind": "sly",
    "volume": 0.52,
    "tune": 0
   },
   {
-   "start": 5.7,
-   "end": 7.5,
+   "start": 6.617,
+   "end": 8.432,
    "kind": "kuthu",
    "volume": 0.78,
    "tune": 1
   },
   {
-   "start": 9.8,
-   "end": 11.9,
+   "start": 10.751,
+   "end": 12.863,
    "kind": "sad",
    "volume": 0.5,
    "tune": 0
   },
   {
-   "start": 12.8,
-   "end": 16.0,
+   "start": 13.786,
+   "end": 18.1,
    "kind": "dream",
    "volume": 0.55,
    "tune": 0
@@ -212,7 +212,7 @@
  "voices": [
   {
    "start": 0.2,
-   "end": 2.6,
+   "end": 2.195,
    "who": "hero",
    "text": "அண்ணா! இதே மாதிரி டெக்ஸ்சர்ட் ஃபேடு!",
    "style": "shows the phone like a treasure map",
@@ -224,8 +224,8 @@
    ]
   },
   {
-   "start": 2.84,
-   "end": 5.6,
+   "start": 2.92,
+   "end": 6.095,
    "who": "uncle",
    "text": "கவலைப்படாத தம்பி, சாலிடா பண்ணிடலாம்!",
    "style": "cheerful barber who did not look at the photo",
@@ -241,8 +241,8 @@
    ]
   },
   {
-   "start": 7.8,
-   "end": 9.3,
+   "start": 8.733,
+   "end": 9.678,
    "who": "uncle",
    "text": "சூப்பரா இருக்குல்ல?",
    "style": "proud artist",
@@ -254,8 +254,8 @@
    ]
   },
   {
-   "start": 9.8,
-   "end": 11.9,
+   "start": 10.75,
+   "end": 12.025,
    "who": "hero",
    "text": "ரொம்ப... சூப்பர்ணா...",
    "style": "smiling, one tear",
@@ -267,8 +267,8 @@
    ]
   },
   {
-   "start": 12.8,
-   "end": 15.54,
+   "start": 13.767,
+   "end": 16.782,
    "who": "appa",
    "text": "இப்ப தான் டா என் புள்ள மாதிரி இருக்க!",
    "style": "deeply moved, first compliment in years",
@@ -291,5 +291,39 @@
     ]
    ]
   }
+ ],
+ "pace": [
+  [
+   0.0,
+   0.0
+  ],
+  [
+   2.8,
+   2.8
+  ],
+  [
+   6.5667,
+   5.65
+  ],
+  [
+   8.5333,
+   7.6
+  ],
+  [
+   10.5,
+   9.55
+  ],
+  [
+   13.5667,
+   12.6
+  ],
+  [
+   15.4333,
+   14.3
+  ],
+  [
+   18.1,
+   16
+  ]
  ]
 }

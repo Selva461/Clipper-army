@@ -2,54 +2,54 @@
  "episode_id": "gym_day4",
  "title": "Doctor Conscience",
  "fps": 30,
- "duration_sec": 15.0,
+ "duration_sec": 16.5,
  "preview_timestamps": [
-  1.2,
-  3.6,
-  6.0,
-  8.5,
-  10.9,
-  13.3
+  1.21,
+  4.13,
+  6.92,
+  9.43,
+  11.83,
+  14.48
  ],
  "captions": [
   {
-   "start": 0,
-   "end": 1.9,
+   "start": 0.0,
+   "end": 1.916,
    "text": "GYM: DAY 4",
    "anchor": "top_hook",
    "style": "wtf_yellow"
   },
   {
-   "start": 2.1,
-   "end": 4.7,
+   "start": 2.163,
+   "end": 5.568,
    "text": "MEDICAL REASONS",
    "anchor": "lower_mid",
    "style": "normal"
   },
   {
-   "start": 4.9,
-   "end": 6.25,
+   "start": 5.788,
+   "end": 7.248,
    "text": "WHICH DOCTOR?",
    "anchor": "lower_mid",
    "style": "normal"
   },
   {
-   "start": 6.4,
-   "end": 8.5,
+   "start": 7.333,
+   "end": 9.433,
    "text": "DR. CONSCIENCE",
    "anchor": "lower_mid",
    "style": "wtf_yellow"
   },
   {
-   "start": 8.8,
-   "end": 10.8,
+   "start": 9.733,
+   "end": 11.733,
    "text": "SAME DOCTOR",
    "anchor": "lower_mid",
    "style": "normal"
   },
   {
-   "start": 11.2,
-   "end": 15,
+   "start": 12.152,
+   "end": 16.5,
    "text": "SAME DOCTOR. NEW PRESCRIPTION.",
    "anchor": "lower_mid",
    "style": "normal"
@@ -63,7 +63,7 @@
    "fallback_synth": "heavy_thud"
   },
   {
-   "time": 9.02,
+   "time": 9.953,
    "tag": "dumbbell",
    "volume": 0.35,
    "fallback_synth": "heavy_thud"
@@ -71,73 +71,73 @@
  ],
  "extra_sfx": [
   {
-   "time": 0.3,
+   "time": 0.303,
    "tag": "bounce",
    "volume": 0.12,
    "fallback_synth": "boing"
   },
   {
-   "time": 1.55,
+   "time": 1.563,
    "tag": "joke_slide_down",
    "volume": 0.3,
    "fallback_synth": "slide_down"
   },
   {
-   "time": 4.7,
+   "time": 5.568,
    "tag": "eyebrow",
    "volume": 0.4,
    "fallback_synth": "creak"
   },
   {
-   "time": 6.78,
+   "time": 7.713,
    "tag": "doctor",
    "volume": 0.25,
    "fallback_synth": "magic_shield"
   },
   {
-   "time": 8.4,
+   "time": 9.333,
    "tag": "joke_rimshot",
    "volume": 0.35,
    "fallback_synth": "rimshot"
   },
   {
-   "time": 8.95,
+   "time": 9.883,
    "tag": "jump",
    "volume": 0.12,
    "fallback_synth": "slide_up"
   },
   {
-   "time": 9.32,
+   "time": 10.253,
    "tag": "bed",
    "volume": 0.3,
    "fallback_synth": "boing"
   },
   {
-   "time": 10.85,
+   "time": 11.783,
    "tag": "joke_crickets",
    "volume": 0.25,
    "fallback_synth": "crickets"
   },
   {
-   "time": 11.05,
+   "time": 11.988,
    "tag": "amma",
    "volume": 0.55,
    "fallback_synth": "dun_dun_dun"
   },
   {
-   "time": 13.0,
+   "time": 14.126,
    "tag": "joke_record_scratch",
    "volume": 0.6,
    "fallback_synth": "record_scratch"
   },
   {
-   "time": 14.0,
+   "time": 15.313,
    "tag": "doctor_runs",
    "volume": 0.6,
    "fallback_synth": "cartoon_sprint"
   },
   {
-   "time": 14.3,
+   "time": 15.669,
    "tag": "joke_sad_trombone",
    "volume": 0.4,
    "fallback_synth": "sad_trombone"
@@ -146,49 +146,49 @@
  "beds": [
   {
    "start": 0.0,
-   "end": 1.9,
+   "end": 1.916,
    "kind": "mass",
    "volume": 0.5,
    "tune": 0
   },
   {
-   "start": 2.1,
-   "end": 4.7,
+   "start": 2.163,
+   "end": 5.568,
    "kind": "sad",
    "volume": 0.3,
    "tune": 0
   },
   {
-   "start": 4.9,
-   "end": 6.2,
+   "start": 5.788,
+   "end": 7.13,
    "kind": "sly",
    "volume": 0.35,
    "tune": 0
   },
   {
-   "start": 6.8,
-   "end": 8.4,
+   "start": 7.733,
+   "end": 9.333,
    "kind": "dream",
    "volume": 0.3,
    "tune": 0
   },
   {
-   "start": 9.4,
-   "end": 10.9,
+   "start": 10.333,
+   "end": 11.833,
    "kind": "kuthu",
    "volume": 0.4,
    "tune": 0
   },
   {
-   "start": 11.3,
-   "end": 12.9,
+   "start": 12.262,
+   "end": 14.012,
    "kind": "sly",
    "volume": 0.4,
    "tune": 1
   },
   {
-   "start": 13.1,
-   "end": 14.3,
+   "start": 14.245,
+   "end": 15.669,
    "kind": "kuthu",
    "volume": 0.6,
    "tune": 1
@@ -197,7 +197,7 @@
  "voices": [
   {
    "start": 0.2,
-   "end": 1.7,
+   "end": 1.355,
    "who": "friend",
    "text": "டேய், ஜிம் போலயா?",
    "style": "in full gym dress with a headband",
@@ -213,8 +213,8 @@
    ]
   },
   {
-   "start": 2.1,
-   "end": 4.8,
+   "start": 2.117,
+   "end": 5.182,
    "who": "hero",
    "text": "ஷோல்டர் புடிச்சிக்கிச்சு. டாக்டர் ரெஸ்ட் சொன்னாரு.",
    "style": "suffering beautifully in bed",
@@ -226,8 +226,8 @@
    ]
   },
   {
-   "start": 4.9,
-   "end": 6.1,
+   "start": 5.783,
+   "end": 6.498,
    "who": "friend",
    "text": "எந்த டாக்டர்?",
    "style": "suspicious",
@@ -239,8 +239,8 @@
    ]
   },
   {
-   "start": 6.5,
-   "end": 8.4,
+   "start": 7.433,
+   "end": 8.998,
    "who": "hero",
    "text": "என் மனசாட்சி தான் டாக்டர்!",
    "style": "solemn",
@@ -252,8 +252,8 @@
    ]
   },
   {
-   "start": 8.8,
-   "end": 10.7,
+   "start": 9.733,
+   "end": 11.368,
    "who": "friend",
    "text": "அட! எனக்கும் அதே டாக்டர் தான்!",
    "style": "delighted, drops onto the bed",
@@ -269,8 +269,8 @@
    ]
   },
   {
-   "start": 11.3,
-   "end": 14.0,
+   "start": 12.233,
+   "end": 15.188,
    "who": "amma",
    "text": "அதே டாக்டர் தான்... கஷாயம் குடுக்க சொன்னாரு!",
    "style": "sweet, unstoppable",
@@ -285,5 +285,39 @@
     ]
    ]
   }
+ ],
+ "pace": [
+  [
+   0.0,
+   0.0
+  ],
+  [
+   1.9667,
+   1.95
+  ],
+  [
+   5.6333,
+   4.75
+  ],
+  [
+   7.2333,
+   6.3
+  ],
+  [
+   9.5333,
+   8.6
+  ],
+  [
+   11.9333,
+   11.0
+  ],
+  [
+   14.0667,
+   12.95
+  ],
+  [
+   16.5,
+   15.0
+  ]
  ]
 }

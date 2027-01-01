@@ -2,47 +2,47 @@
  "episode_id": "horoscope",
  "title": "Love Marriage Confirmed",
  "fps": 30,
- "duration_sec": 18.0,
+ "duration_sec": 20.3333,
  "preview_timestamps": [
-  1.4,
-  4.2,
-  7.1,
-  9.9,
-  12.8,
-  17.3
+  1.58,
+  4.68,
+  7.59,
+  10.78,
+  14.06,
+  19.63
  ],
  "captions": [
   {
-   "start": 0,
-   "end": 3.2,
+   "start": 0.0,
+   "end": 3.644,
    "text": "BALA AT 27. THE STARS SAID LOVE.",
    "anchor": "top_hook",
    "style": "wtf_yellow"
   },
   {
-   "start": 3.6,
-   "end": 6.4,
+   "start": 4.083,
+   "end": 6.883,
    "text": "AMMA HAS 14 OTHER STARS",
    "anchor": "lower_mid",
    "style": "normal"
   },
   {
-   "start": 6.6,
-   "end": 8.6,
+   "start": 7.084,
+   "end": 9.099,
    "text": "SUNDAY. WHITE SHIRT.",
    "anchor": "lower_mid",
    "style": "normal"
   },
   {
-   "start": 11.2,
-   "end": 13.8,
+   "start": 12.451,
+   "end": 15.066,
    "text": "THE OLDEST LOGIC",
    "anchor": "lower_mid",
    "style": "normal"
   },
   {
-   "start": 14.4,
-   "end": 18,
+   "start": 15.852,
+   "end": 20.333,
    "text": "STILL WAITING TO SETTLE",
    "anchor": "lower_mid",
    "style": "normal"
@@ -50,13 +50,13 @@
  ],
  "sfx": [
   {
-   "time": 3.72,
+   "time": 4.203,
    "tag": "folder",
    "volume": 1.0,
    "fallback_synth": "heavy_thud"
   },
   {
-   "time": 10.45,
+   "time": 11.509,
    "tag": "shirt",
    "volume": 0.8,
    "fallback_synth": "cloth_snap"
@@ -64,67 +64,67 @@
  ],
  "extra_sfx": [
   {
-   "time": 0.05,
+   "time": 0.056,
    "tag": "love",
    "volume": 0.18,
    "fallback_synth": "magic_shield"
   },
   {
-   "time": 2.9,
+   "time": 3.298,
    "tag": "love_full",
    "volume": 0.7,
    "fallback_synth": "phone_ping"
   },
   {
-   "time": 3.45,
+   "time": 3.933,
    "tag": "joke_record_scratch",
    "volume": 0.7,
    "fallback_synth": "record_scratch"
   },
   {
-   "time": 7.0,
+   "time": 7.487,
    "tag": "pen",
    "volume": 0.4,
    "fallback_synth": "creak"
   },
   {
-   "time": 7.9,
+   "time": 8.394,
    "tag": "tap",
    "volume": 0.6,
    "fallback_synth": "sharp_click"
   },
   {
-   "time": 8.2,
+   "time": 8.696,
    "tag": "tap",
    "volume": 0.6,
    "fallback_synth": "sharp_click"
   },
   {
-   "time": 8.55,
+   "time": 9.049,
    "tag": "joke_dun_dun_dun",
    "volume": 0.23,
    "fallback_synth": "dun_dun_dun"
   },
   {
-   "time": 10.9,
+   "time": 12.102,
    "tag": "joke_crickets",
    "volume": 0.25,
    "fallback_synth": "crickets"
   },
   {
-   "time": 14.02,
+   "time": 15.296,
    "tag": "appa",
    "volume": 0.35,
    "fallback_synth": "slide_down"
   },
   {
-   "time": 16.75,
+   "time": 19.083,
    "tag": "one_more",
    "volume": 0.5,
    "fallback_synth": "heavy_thud"
   },
   {
-   "time": 17.0,
+   "time": 19.333,
    "tag": "joke_sad_trombone",
    "volume": 0.45,
    "fallback_synth": "sad_trombone"
@@ -133,35 +133,35 @@
  "beds": [
   {
    "start": 0.0,
-   "end": 3.4,
+   "end": 3.876,
    "kind": "dream",
    "volume": 0.7,
    "tune": 0
   },
   {
-   "start": 3.9,
-   "end": 8.5,
+   "start": 4.383,
+   "end": 8.999,
    "kind": "mass",
    "volume": 0.58,
    "tune": 0
   },
   {
-   "start": 8.8,
-   "end": 10.3,
+   "start": 9.332,
+   "end": 11.311,
    "kind": "sad",
    "volume": 0.5,
    "tune": 0
   },
   {
-   "start": 11.1,
-   "end": 13.8,
+   "start": 12.35,
+   "end": 15.066,
    "kind": "news",
    "volume": 0.5,
    "tune": 0
   },
   {
-   "start": 14.3,
-   "end": 18.0,
+   "start": 15.706,
+   "end": 20.333,
    "kind": "sad",
    "volume": 0.55,
    "tune": 0
@@ -170,7 +170,7 @@
  "voices": [
   {
    "start": 0.2,
-   "end": 3.1,
+   "end": 3.465,
    "who": "hero",
    "text": "எனக்கு லவ் மேரேஜ் தான்! என் ராசிலயே இருக்கு!",
    "style": "dreamy, hearts in his eyes",
@@ -186,8 +186,8 @@
    ]
   },
   {
-   "start": 3.6,
-   "end": 6.3,
+   "start": 4.083,
+   "end": 6.178,
    "who": "amma",
    "text": "ராசிய விடு. பதினாலு ஜாதகம் வந்துருக்கு.",
    "style": "businesswoman with a folder",
@@ -203,8 +203,8 @@
    ]
   },
   {
-   "start": 6.6,
-   "end": 8.5,
+   "start": 7.083,
+   "end": 8.448,
    "who": "amma",
    "text": "சண்டே பொண்ணு பாக்க போறோம்!",
    "style": "it is already decided",
@@ -216,8 +216,8 @@
    ]
   },
   {
-   "start": 8.9,
-   "end": 11.1,
+   "start": 9.4,
+   "end": 11.855,
    "who": "hero",
    "text": "அம்மா, நான் இன்னும் செட்டில் ஆகல!",
    "style": "last defence",
@@ -233,8 +233,8 @@
    ]
   },
   {
-   "start": 11.2,
-   "end": 13.7,
+   "start": 12.45,
+   "end": 14.095,
    "who": "amma",
    "text": "கல்யாணம் பண்ணா தானா செட்டில் ஆயிடுவ!",
    "style": "the law of every mother",
@@ -246,8 +246,8 @@
    ]
   },
   {
-   "start": 14.4,
-   "end": 16.6,
+   "start": 15.667,
+   "end": 18.172,
    "who": "appa",
    "text": "என் கிட்டயும்... அதான் சொன்னாங்க.",
    "style": "quietly, thirty years later",
@@ -266,5 +266,43 @@
     ]
    ]
   }
+ ],
+ "pace": [
+  [
+   0.0,
+   0.0
+  ],
+  [
+   2.2,
+   1.95
+  ],
+  [
+   3.9333,
+   3.45
+  ],
+  [
+   6.9333,
+   6.45
+  ],
+  [
+   9.2,
+   8.7
+  ],
+  [
+   12.3,
+   11.05
+  ],
+  [
+   15.2667,
+   14.0
+  ],
+  [
+   18.6333,
+   16.3
+  ],
+  [
+   20.3333,
+   18.0
+  ]
  ]
 }

@@ -2,61 +2,61 @@
  "episode_id": "savings_guru",
  "title": "The Savings Guru",
  "fps": 30,
- "duration_sec": 20,
+ "duration_sec": 24.1,
  "preview_timestamps": [
-  1.7,
-  5.0,
-  8.3,
-  11.7,
-  15.0,
-  18.3
+  1.75,
+  5.49,
+  10.1,
+  14.04,
+  17.7,
+  21.7
  ],
  "captions": [
   {
-   "start": 0,
-   "end": 3.2,
+   "start": 0.0,
+   "end": 3.266,
    "text": "NOT ONE RUPEE. WATCH ME.",
    "anchor": "top_hook",
    "style": "wtf_yellow"
   },
   {
-   "start": 3.4,
-   "end": 5.8,
+   "start": 3.491,
+   "end": 6.484,
    "text": "MILLIONAIRE MINDSET",
    "anchor": "lower_mid",
    "style": "normal"
   },
   {
-   "start": 6.2,
-   "end": 8.0,
+   "start": 7.038,
+   "end": 9.715,
    "text": "NEXT DAY, 8 PM",
    "anchor": "lower_mid",
    "style": "normal"
   },
   {
-   "start": 8.3,
-   "end": 11.2,
+   "start": 10.103,
+   "end": 13.49,
    "text": "SPENDING = SAVING",
    "anchor": "lower_mid",
    "style": "normal"
   },
   {
-   "start": 11.7,
-   "end": 13.8,
+   "start": 14.044,
+   "end": 16.215,
    "text": "DELIVERY FOR THE MILLIONAIRE",
    "anchor": "lower_mid",
    "style": "normal"
   },
   {
-   "start": 14.0,
-   "end": 17.1,
+   "start": 16.454,
+   "end": 20.435,
    "text": "HOW MUCH DID YOU SAVE?",
    "anchor": "lower_mid",
    "style": "normal"
   },
   {
-   "start": 17.4,
-   "end": 20,
+   "start": 20.773,
+   "end": 24.1,
    "text": "SAVINGS, COLLECTED",
    "anchor": "lower_mid",
    "style": "normal"
@@ -64,13 +64,13 @@
  ],
  "sfx": [
   {
-   "time": 2.0,
+   "time": 2.054,
    "tag": "thumb",
    "volume": 0.7,
    "fallback_synth": "sonic_boom"
   },
   {
-   "time": 11.42,
+   "time": 13.754,
    "tag": "doorbell",
    "volume": 0.6,
    "fallback_synth": "doorbell"
@@ -78,85 +78,85 @@
  ],
  "extra_sfx": [
   {
-   "time": 0.05,
+   "time": 0.052,
    "tag": "speech",
    "volume": 0.25,
    "fallback_synth": "cartoon_sprint"
   },
   {
-   "time": 2.62,
+   "time": 2.68,
    "tag": "thumb",
    "volume": 0.7,
    "fallback_synth": "sonic_boom"
   },
   {
-   "time": 5.28,
+   "time": 5.836,
    "tag": "coin",
    "volume": 0.5,
    "fallback_synth": "phone_ping"
   },
   {
-   "time": 5.85,
+   "time": 6.546,
    "tag": "joke_record_scratch",
    "volume": 0.6,
    "fallback_synth": "record_scratch"
   },
   {
-   "time": 6.2,
+   "time": 7.038,
    "tag": "offer",
    "volume": 0.9,
    "fallback_synth": "phone_ping"
   },
   {
-   "time": 7.1,
+   "time": 8.406,
    "tag": "stomach",
    "volume": 0.9,
    "fallback_synth": "stomach"
   },
   {
-   "time": 10.22,
+   "time": 12.296,
    "tag": "tap",
    "volume": 0.8,
    "fallback_synth": "sharp_click"
   },
   {
-   "time": 10.72,
+   "time": 12.905,
    "tag": "order",
    "volume": 0.6,
    "fallback_synth": "phone_ping"
   },
   {
-   "time": 11.1,
+   "time": 13.368,
    "tag": "saved",
    "volume": 0.5,
    "fallback_synth": "rimshot"
   },
   {
-   "time": 13.72,
+   "time": 16.132,
    "tag": "joke_dun_dun_dun",
    "volume": 0.22,
    "fallback_synth": "dun_dun_dun"
   },
   {
-   "time": 15.5,
+   "time": 18.331,
    "tag": "phone_up",
    "volume": 0.15,
    "fallback_synth": "slide_up"
   },
   {
-   "time": 17.5,
+   "time": 20.876,
    "tag": "hand",
    "volume": 0.35,
    "fallback_synth": "horror_sting"
   },
   {
-   "time": 18.78,
+   "time": 22.213,
    "tag": "joke_sad_trombone",
    "volume": 0.4,
    "fallback_synth": "sad_trombone"
   },
   {
-   "time": 19.05,
+   "time": 22.631,
    "tag": "stomach",
    "volume": 0.7,
    "fallback_synth": "stomach"
@@ -165,49 +165,49 @@
  "beds": [
   {
    "start": 0.0,
-   "end": 1.9,
+   "end": 1.953,
    "kind": "mass",
    "volume": 0.68,
    "tune": 0
   },
   {
-   "start": 3.35,
-   "end": 5.8,
+   "start": 3.429,
+   "end": 6.484,
    "kind": "dream",
    "volume": 0.7,
    "tune": 0
   },
   {
-   "start": 6.1,
-   "end": 8.1,
+   "start": 6.886,
+   "end": 9.861,
    "kind": "sad",
    "volume": 0.5,
    "tune": 0
   },
   {
-   "start": 8.2,
-   "end": 9.9,
+   "start": 9.99,
+   "end": 11.91,
    "kind": "sly",
    "volume": 0.55,
    "tune": 0
   },
   {
-   "start": 11.9,
-   "end": 13.7,
+   "start": 14.25,
+   "end": 16.112,
    "kind": "sly",
    "volume": 0.55,
    "tune": 1
   },
   {
-   "start": 14.0,
-   "end": 17.1,
+   "start": 16.454,
+   "end": 20.435,
    "kind": "sly",
    "volume": 0.5,
    "tune": 0
   },
   {
-   "start": 17.25,
-   "end": 20.0,
+   "start": 20.618,
+   "end": 24.1,
    "kind": "kuthu",
    "volume": 0.68,
    "tune": 0
@@ -216,7 +216,7 @@
  "voices": [
   {
    "start": 0.2,
-   "end": 3.2,
+   "end": 2.785,
    "who": "hero",
    "text": "இனிமே ஒரு ரூபா கூட வேஸ்ட் பண்ண மாட்டேன்!",
    "style": "motivational speaker, burning eyes",
@@ -228,8 +228,8 @@
    ]
   },
   {
-   "start": 3.4,
-   "end": 5.94,
+   "start": 3.487,
+   "end": 6.282,
    "who": "hero",
    "text": "ஃபுல் சேவிங்ஸ்! மில்லியனர் மைண்ட்செட்!",
    "style": "louder, fist in the air",
@@ -245,8 +245,8 @@
    ]
   },
   {
-   "start": 6.2,
-   "end": 8.0,
+   "start": 6.933,
+   "end": 8.458,
    "who": "hero",
    "text": "சிக்ஸ்டி பர்சன்ட்... ஆஃப்!",
    "style": "weak whisper, in love with his phone",
@@ -270,8 +270,8 @@
    ]
   },
   {
-   "start": 8.3,
-   "end": 11.1,
+   "start": 10.083,
+   "end": 13.258,
    "who": "hero",
    "text": "ஆஃபர்ல வாங்குனா... அதுவும் சேவிங்ஸ் தானே?",
    "style": "convincing himself",
@@ -287,8 +287,8 @@
    ]
   },
   {
-   "start": 11.8,
-   "end": 13.7,
+   "start": 14.133,
+   "end": 15.818,
    "who": "appa",
    "text": "மில்லியனர் சார்... பார்சல்!",
    "style": "mock respect of a butler",
@@ -304,8 +304,8 @@
    ]
   },
   {
-   "start": 14.0,
-   "end": 15.3,
+   "start": 16.417,
+   "end": 17.722,
    "who": "appa",
    "text": "எவ்ளோ சேவ் பண்ண?",
    "style": "innocent question, it is a trap",
@@ -317,8 +317,8 @@
    ]
   },
   {
-   "start": 15.5,
-   "end": 17.12,
+   "start": 18.32,
+   "end": 20.105,
    "who": "hero",
    "text": "நூத்தி இருபது பா!",
    "style": "proud",
@@ -334,8 +334,8 @@
    ]
   },
   {
-   "start": 17.4,
-   "end": 19.6,
+   "start": 20.767,
+   "end": 22.792,
    "who": "appa",
    "text": "அப்போ... அந்த நூத்தி இருபத குடு!",
    "style": "hand out, cheerful tax collector",
@@ -354,5 +354,59 @@
     ]
    ]
   }
+ ],
+ "pace": [
+  [
+   0.0,
+   0.0
+  ],
+  [
+   1.6,
+   1.55
+  ],
+  [
+   3.3667,
+   3.3
+  ],
+  [
+   6.7333,
+   6.0
+  ],
+  [
+   8.3333,
+   7.05
+  ],
+  [
+   9.9333,
+   8.15
+  ],
+  [
+   11.9667,
+   9.95
+  ],
+  [
+   13.7333,
+   11.4
+  ],
+  [
+   16.2667,
+   13.85
+  ],
+  [
+   18.2,
+   15.4
+  ],
+  [
+   20.5667,
+   17.2
+  ],
+  [
+   22.1667,
+   18.75
+  ],
+  [
+   24.1,
+   20
+  ]
  ]
 }

@@ -17,8 +17,12 @@ const trip = MAP && mapZoom(stage, ui, MAP), long = MAP ? lengthOf(MAP) : 0, lat
 const CUTS = cuts.flatMap(c => MAP && c === MAP.at ? [c, c + long] : [late(c) ? c + long : c]), draw = raw => { if (late(raw) && raw < MAP.at + long) { stage.scene.children.forEach(o => { if (!o.isLight && !o.target) o.visible = o === trip.world; }); trip.draw(raw - MAP.at); } else play(late(raw) ? raw - long : raw); };
 
 
-const SHUTTER = .5 / FPS, PAST = 20, shotAt = raw => { const t = stop(raw, HITS); return CUTS.filter(c => t >= c).length; };
-const scene = raw => { stage.reset(); ui.reset(); cast.forEach(p => { p.clock = raw; p.talk = T.talk[p.voice]?.[Math.round(raw * 60)] ?? null; }); draw(raw); };
+// `pace` in the cue file gives single shots more time than the scene was written for: [second in the film, second in the scene], straight lines between.
+// Voices, mouths and captions already stand at film times; only what moves in the picture runs through this.
+const PACE = T.pace; if (PACE && HITS.length) throw new Error('pace works only in a scene without HITS');
+const told = raw => { if (!PACE) return raw; let i = 1; while (i < PACE.length - 1 && raw >= PACE[i][0]) i++; const [[a, x], [b, y]] = [PACE[i - 1], PACE[i]]; return x + (raw - a) * (y - x) / (b - a); };
+const SHUTTER = .5 / FPS, PAST = 20, shotAt = raw => { const t = stop(told(raw) + (PACE ? 1e-4 : 0), HITS); return CUTS.filter(c => t >= c).length; };
+const scene = raw => { stage.reset(); ui.reset(); cast.forEach(p => { p.clock = raw; p.talk = T.talk[p.voice]?.[Math.round(raw * 60)] ?? null; }); draw(told(raw) + (PACE ? 1e-4 : 0)); };
 const act = raw => { scene(raw); cast.forEach(p => p.life.watch(raw, stop(raw, HITS))); };
 // One picture: play the shot's last third of a second for the springs, then expose as many moments of the open shutter as the movement needs.
 window.draw = raw => {

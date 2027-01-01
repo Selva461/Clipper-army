@@ -2,47 +2,47 @@
  "episode_id": "skincare",
  "title": "Korean Glass Skin",
  "fps": 30,
- "duration_sec": 17.5,
+ "duration_sec": 18.1333,
  "preview_timestamps": [
-  1.5,
-  4.4,
-  7.3,
-  10.2,
-  13.1,
-  16.0
+  1.62,
+  4.93,
+  7.91,
+  10.82,
+  13.72,
+  16.63
  ],
  "captions": [
   {
-   "start": 0,
-   "end": 3.4,
+   "start": 0.0,
+   "end": 3.853,
    "text": "GLASS SKIN: LOADING",
    "anchor": "top_hook",
    "style": "wtf_yellow"
   },
   {
-   "start": 3.8,
-   "end": 7.8,
+   "start": 4.297,
+   "end": 8.414,
    "text": "THE PRICE OF BEAUTY",
    "anchor": "lower_mid",
    "style": "normal"
   },
   {
-   "start": 8.1,
-   "end": 10.8,
+   "start": 8.717,
+   "end": 11.417,
    "text": "AMMA READ THE LABEL",
    "anchor": "lower_mid",
    "style": "normal"
   },
   {
-   "start": 11,
-   "end": 13.2,
+   "start": 11.617,
+   "end": 14.397,
    "text": "AMMA HAS A 10 RUPEE VERSION",
    "anchor": "lower_mid",
    "style": "normal"
   },
   {
-   "start": 14,
-   "end": 17.5,
+   "start": 14.62,
+   "end": 18.133,
    "text": "SOMEBODY ELSE GLOWS",
    "anchor": "lower_mid",
    "style": "normal"
@@ -50,13 +50,13 @@
  ],
  "sfx": [
   {
-   "time": 11.45,
+   "time": 12.067,
    "tag": "paste",
    "volume": 1.0,
    "fallback_synth": "cloth_snap"
   },
   {
-   "time": 13.6,
+   "time": 14.217,
    "tag": "glow",
    "volume": 0.8,
    "fallback_synth": "magic_shield"
@@ -64,79 +64,79 @@
  ],
  "extra_sfx": [
   {
-   "time": 0.1,
+   "time": 0.108,
    "tag": "sparkle",
    "volume": 0.4,
    "fallback_synth": "magic_shield"
   },
   {
-   "time": 2.1,
+   "time": 2.287,
    "tag": "bottle",
    "volume": 0.25,
    "fallback_synth": "phone_ping"
   },
   {
-   "time": 2.4,
+   "time": 2.648,
    "tag": "bottle",
    "volume": 0.25,
    "fallback_synth": "phone_ping"
   },
   {
-   "time": 2.7,
+   "time": 3.01,
    "tag": "bottle",
    "volume": 0.25,
    "fallback_synth": "phone_ping"
   },
   {
-   "time": 3.5,
+   "time": 3.973,
    "tag": "joke_record_scratch",
    "volume": 0.6,
    "fallback_synth": "record_scratch"
   },
   {
-   "time": 6.55,
+   "time": 7.142,
    "tag": "bill",
    "volume": 0.6,
    "fallback_synth": "cloth_snap"
   },
   {
-   "time": 7.75,
+   "time": 8.363,
    "tag": "joke_slide_down",
    "volume": 0.35,
    "fallback_synth": "slide_down"
   },
   {
-   "time": 8.0,
+   "time": 8.617,
    "tag": "amma",
    "volume": 0.6,
    "fallback_synth": "horror_sting"
   },
   {
-   "time": 10.0,
+   "time": 10.617,
    "tag": "joke_dun_dun_dun",
    "volume": 0.35,
    "fallback_synth": "dun_dun_dun"
   },
   {
-   "time": 11.5,
+   "time": 12.117,
    "tag": "joke_boing",
    "volume": 0.6,
    "fallback_synth": "boing"
   },
   {
-   "time": 14.9,
+   "time": 15.528,
    "tag": "tap",
    "volume": 0.5,
    "fallback_synth": "sharp_click"
   },
   {
-   "time": 15.2,
+   "time": 15.83,
    "tag": "tap",
    "volume": 0.5,
    "fallback_synth": "sharp_click"
   },
   {
-   "time": 16.7,
+   "time": 17.333,
    "tag": "joke_rimshot",
    "volume": 0.45,
    "fallback_synth": "rimshot"
@@ -145,35 +145,35 @@
  "beds": [
   {
    "start": 0.0,
-   "end": 3.4,
+   "end": 3.853,
    "kind": "dream",
    "volume": 0.68,
    "tune": 0
   },
   {
-   "start": 3.7,
-   "end": 7.9,
+   "start": 4.191,
+   "end": 8.516,
    "kind": "sly",
    "volume": 0.55,
    "tune": 0
   },
   {
-   "start": 8.1,
-   "end": 10.8,
+   "start": 8.717,
+   "end": 11.417,
    "kind": "mass",
    "volume": 0.5,
    "tune": 1
   },
   {
-   "start": 11.6,
-   "end": 13.4,
+   "start": 12.217,
+   "end": 14.017,
    "kind": "kuthu",
    "volume": 0.6,
    "tune": 1
   },
   {
-   "start": 13.9,
-   "end": 17.5,
+   "start": 14.52,
+   "end": 18.133,
    "kind": "sly",
    "volume": 0.58,
    "tune": 1
@@ -182,7 +182,7 @@
  "voices": [
   {
    "start": 0.2,
-   "end": 3.3,
+   "end": 3.585,
    "who": "hero",
    "text": "ஹயலுரானிக் ஆசிட்! விட்டமின் சி! கொரியன் கிளாஸ் ஸ்கின்!",
    "style": "beauty commercial",
@@ -198,8 +198,8 @@
    ]
   },
   {
-   "start": 3.8,
-   "end": 5.0,
+   "start": 4.283,
+   "end": 5.198,
    "who": "amma",
    "text": "எவ்ளோ செலவு?",
    "style": "already knows it is bad",
@@ -211,8 +211,8 @@
    ]
   },
   {
-   "start": 5.2,
-   "end": 7.7,
+   "start": 5.787,
+   "end": 8.122,
    "who": "hero",
    "text": "கம்மி தான் மா... நாலாயிரத்தி ஐநூறு.",
    "style": "getting quieter",
@@ -224,8 +224,8 @@
    ]
   },
   {
-   "start": 8.1,
-   "end": 10.7,
+   "start": 8.717,
+   "end": 10.652,
    "who": "amma",
    "text": "அவ்ளோ காசுக்கு மூஞ்சில ஆசிடா?!",
    "style": "outraged",
@@ -237,8 +237,8 @@
    ]
   },
   {
-   "start": 11.0,
-   "end": 13.1,
+   "start": 11.617,
+   "end": 12.972,
    "who": "amma",
    "text": "கடல மாவு பூசிட்டு போய் படு!",
    "style": "order from a doctor",
@@ -254,8 +254,8 @@
    ]
   },
   {
-   "start": 14.0,
-   "end": 16.4,
+   "start": 14.617,
+   "end": 16.732,
    "who": "appa",
    "text": "டேய்... அந்த கிரீம் காலி. இன்னொண்ணு வாங்கு.",
    "style": "whispering, vain, shining like a mirror",
@@ -274,5 +274,43 @@
     ]
    ]
   }
+ ],
+ "pace": [
+  [
+   0.0,
+   0.0
+  ],
+  [
+   2.1667,
+   2.0
+  ],
+  [
+   4.0333,
+   3.55
+  ],
+  [
+   5.6667,
+   5.1
+  ],
+  [
+   8.5667,
+   7.95
+  ],
+  [
+   11.4667,
+   10.85
+  ],
+  [
+   14.1667,
+   13.55
+  ],
+  [
+   16.2333,
+   15.6
+  ],
+  [
+   18.1333,
+   17.5
+  ]
  ]
 }

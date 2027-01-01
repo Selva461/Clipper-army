@@ -17,19 +17,19 @@ Drawn by: A = thread with branch claude/project-thread-4o0fq8, B = branch claude
 | 5 | 20 | The wrong year (moved to 2 January, a bank day) | wrong_year | 2 Jan | A | done |
 | 6 | 6 | The eternal Goa plan | goa_plan | 2 Jan | A | done |
 | 7 | 1 | The "State First" ambition | state_first | 2 Jan | B | finished |
-| 8 | 11 | The green tea betrayal | green_tea | 2 Jan | A | scene |
+| 8 | 11 | The green tea betrayal | green_tea | 2 Jan | A | finished |
 | 9 | 2 | Gym on day 4: "my conscience is the doctor" | gym_day4 | 2 Jan | B | finished |
-| 10 | 10 | No more lending money | no_lending | 2 Jan | A | scene |
+| 10 | 10 | No more lending money | no_lending | 2 Jan | A | finished |
 | 11 | 16 | The clean room illusion | clean_room | 2 Jan | B | finished |
-| 12 | 9 | Screen-time limit | screen_time | 3 Jan | A | scene |
+| 12 | 9 | Screen-time limit | screen_time | 3 Jan | A | finished |
 | 13 | 15 | The haircut disaster | haircut | 3 Jan | B | finished |
-| 14 | 14 | No anger | no_anger | 3 Jan | A | scene |
+| 14 | 14 | No anger | no_anger | 3 Jan | A | finished |
 | 15 | 12 | The skincare glow-up | skincare | 3 Jan | B | finished |
-| 16 | 17 | The future content creator | creator | 3 Jan | A | scene |
+| 16 | 17 | The future content creator | creator | 3 Jan | A | finished |
 | 17 | 18 | Horoscope against arranged marriage | horoscope | 3 Jan | B | finished |
-| 18 | 13 | The upskill course | upskill | 3 Jan | A | scene |
+| 18 | 13 | The upskill course | upskill | 3 Jan | A | finished |
 | 19 | 7 | One book a week | one_book | 3 Jan | B | finished |
-| 20 | 4 | Nila's salad diet against Amma's biryani | biryani_diet | 3 Jan | B | scene |
+| 20 | 4 | Nila's salad diet against Amma's biryani | biryani_diet | 3 Jan | A | done |
 
 ## The scripts as Avles wrote them
 
