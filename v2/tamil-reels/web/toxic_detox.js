@@ -7,7 +7,7 @@ import { buildHome, smartphone, NEW_YEAR } from './set.js';
 import { lathe } from './home.js';
 import { clothOf } from './cloth.js';
 import { buildFx } from './fx.js';
-import { table, label, words, clear, put, inHand, atEar } from './props.js';
+import { table, label, words, clear, put, inHand, offHand, atEar } from './props.js';
 
 export const HITS = [], CUTS = [3.75, 6.6, 8.45, 11.1, 13.2, 15.85];
 const SOFA = [-1.98, 0, 0], FACING = Math.PI / 2;
@@ -39,7 +39,7 @@ export default function (S, ui) {
       const k = ramp(t, 8.45, 11.1), slow = ease(t, 8.6, 9.1); nila.root.visible = hero.root.visible = true; sits(3.02, .35, { lh: [.4, 1.46, .0], le: [1, -.5, .2], rh: [-.2, 1.1, .3], head: [0, mix(-.1, -.5, ease(t, 10.3, 10.6)), -.1] }).face(t < 10.3 ? 'bliss' : mixFace('panicked', 'angry', .4), [t < 10.3 ? 0 : -.7, 0]); atEar(phone.g, nila, 'l');
       onSofa(3.82, -.1, { lh: [.16, .98, .34], rh: [mix(-.16, -.36, slow), mix(.98, 1.3, slow), .46], re: [-1, -.3, 0], head: [.02, mix(0, .42, slow), .12 * slow] }).face(mixFace('calm', 'focused', slow), [.6 * slow, 0]); hero.point('r', slow); inHand(phone2.g, hero, 'l', [.06, -.1, .03], [-.5, FACING, 0]); S.cam([1.35 - .3 * k, 1.35, 3.4], [-1.95, 1.15, 3.36], 42, .02);
     } else if (t < 13.2) {                                         // shh!
-      const jab = outBack(ramp(t, 11.15, 11.4)), horn = Math.max(pulse(t, 11.95, .25), pulse(t, 12.3, .4)); nila.root.visible = hero.root.visible = true; sits(3.3, .42, { hipR: [.12, 0, 0], rh: [mix(-.3, -.1, jab), mix(.95, 1.16, jab), .42], re: [-.5, -1, .2], lh: [.2, 1.12, .36], le: [1, -.3, 0], head: [.06, -.1, .04 * wob(t * 2, 1)] }).face(mixFace('angry', 'panicked', .3), [-.3, 0]); nila.point('r', jab); inHand(phone.g, nila, 'l', [.06, -.1, .03], [0, FACING, 0]);
+      const jab = outBack(ramp(t, 11.15, 11.4)), horn = Math.max(pulse(t, 11.95, .25), pulse(t, 12.3, .4)); nila.root.visible = hero.root.visible = true; sits(3.3, .42, { hipR: [.12, 0, 0], rh: [mix(-.3, -.1, jab), mix(.95, 1.16, jab), .42], re: [-.5, -1, .2], lh: [.36, 1.06, .32], le: [1, -.3, 0], head: [.06, -.1, .04 * wob(t * 2, 1)] }).face(mixFace('angry', 'panicked', .3), [-.3, 0]); nila.point('r', jab); offHand(phone.g, nila, 'l', [-.03, .05, .07], [0, FACING, 0]);
       onSofa(3.92, -.35, { lh: [.34, 1.1, .2], rh: [-.34, 1.1, .2], head: [-.12, .45, 0], hipR: [-.2 * jab, 0, 0] }).face('panicked', [.5, 0]); S.cam([1.1 - .15 * ramp(t, 11.1, 13.2), 1.4, 3.5], [-1.95, 1.2, 3.53], 42, -.05); S.side.color.set(0xfff0c0); S.side.intensity += 3.5 * horn; S.shake(decay(t, 11.15, .25) * .6 + .15 * horn, t); ui.flash('#fff3c8', .28 * horn);
     } else if (t < 15.85) {                                        // the philosophy
       const k = ramp(t, 13.2, 15.85), on = outBack(ramp(t, 13.95, 14.2)), up = outBack(ramp(t, 14.4, 14.65)); nila.root.visible = true; cool.visible = on > .02; cool.position.y = .5 * (1 - on); nila.at(0, 0, 3, .05).pose({ ...STAND, rh: [mix(-.3, -.38, up), mix(1.0, 1.66, up), .25], re: [-1, -.3, 0], lh: [.28, 1.0, .02], le: [1, 0, -.4], chest: [-.06, .1 * Math.sin(t * 2.4), 0], head: [-.05, 0, .09 * Math.sin(t * 4)] }).face(mixFace('smug', 'relieved', .25), [0, 0]);  S.cam([.2 - .25 * k, 1.1, 5.6 - .4 * k], [0, 1.3, 3], 38, .04 * (1 - k)); S.shake(decay(t, 14.15, .2) * .5, t); ui.glow = .6; ui.speed(t, .4 * decay(t, 14.4, 1), [540, 760], '255,220,140');
