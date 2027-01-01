@@ -13,7 +13,7 @@ export function moneyPot() {                                       // the clay m
 }
 export const coin = () => mesh(new THREE.CylinderGeometry(.035, .035, .008, 28), tone(0xe8b73a, .25, .8), [0, 0, 0]);
 export function foodBag() {                                        // brown paper, the orange sign of an app that does not exist
-  const paper = tone(0xc99b62, .95), g = group(slab(.27, .33, .16, paper, [0, .165, 0], undefined, .012), slab(.27, .05, .012, paper, [0, .345, .07], [.35, 0, 0], .004), slab(.27, .05, .012, paper, [0, .345, -.07], [-.35, 0, 0], .004)), sign = label(.2, .15, 400, 300, (c, w, h) => { c.fillStyle = PASI.color; c.beginPath(); c.roundRect(0, 0, w, h, 40); c.fill(); words(c, 'பசி', w / 2, 120, 170, '#fff', 'center'); words(c, '60% OFF', w / 2, 244, 66, '#fff', 'center'); });
+  const paper = tone(0xc99b62, .95), g = group(slab(.27, .33, .16, paper, [0, .165, 0], undefined, .012), slab(.27, .05, .012, paper, [0, .345, .07], [.35, 0, 0], .004), slab(.27, .05, .012, paper, [0, .345, -.07], [-.35, 0, 0], .004)), sign = label(.2, .15, 400, 300, (c, w, h) => { c.fillStyle = PASI.color; c.fillRect(0, 0, w, h); words(c, 'பசி', w / 2, 120, 170, '#fff', 'center'); words(c, '60% OFF', w / 2, 244, 66, '#fff', 'center'); });
   sign.position.set(0, .17, .083); g.add(sign); return g;
 }
 export function snot() {                                           // the bubble at a sleeper's nose; k 0 to 1

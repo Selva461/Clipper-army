@@ -1,7 +1,9 @@
 // A phone big enough to read: the alarm list, the home screen, an offer, the shop and the bill.
 import { group, slab, tone } from './kit.js';
 import { clamp } from './moves.js';
-import { screen, label, words } from './props.js';
+import { screen, label, words as write } from './props.js';
+
+const words = (g, s, x, y, px, color, align = 'center', most) => write(g, s, x, y, px, color, align, most);
 
 const W = 540, H = 1120;
 export const PASI = { name: 'பசி', color: '#ff7a1a' }, SORU = { name: 'SORU', color: '#d9202c' }, SIP = { name: 'SIP குரு', color: '#0f9d58' };      // no such apps: hunger, rice, savings
@@ -29,7 +31,7 @@ export const SCREENS = {
   },
   // The app shop. `k` fills the download, `press` pushes the button in.
   shop(g, { k = 0, press = 0, t = 0 } = {}) {
-    back(g, '#ffffff', '#eef1f6'); bar(g, '8:00', '#22252e'); icon(g, PASI, W / 2, 330, 260, .05 * Math.sin(t * 9) * (k >= 1)); words(g, 'பசி', W / 2, 536, 100, '#22252e'); words(g, 'Welcome back!', W / 2, 630, 50, '#8a90a0'); const wide = (W - 100) * (1 - .06 * press); box(g, (W - wide) / 2, 740, wide, 140, 70, k > 0 ? '#c9d2de' : '#0f9d58'); if (k > 0) { g.save(); g.beginPath(); g.roundRect((W - wide) / 2, 740, wide, 140, 70); g.clip(); g.fillStyle = '#0f9d58'; g.fillRect((W - wide) / 2, 740, wide * clamp(k), 140); g.restore(); } words(g, k >= 1 ? 'OPEN' : k > 0 ? `${Math.floor(clamp(k) * 100)}%` : 'REINSTALL', W / 2, 814, 74, '#fff');
+    back(g, '#ffffff', '#eef1f6'); bar(g, '8:00', '#22252e'); icon(g, PASI, W / 2, 262, 230, .05 * Math.sin(t * 9) * (k >= 1)); words(g, 'பசி', W / 2, 440, 96, '#22252e'); words(g, 'Welcome back!', W / 2, 530, 50, '#4a5060'); const wide = (W - 100) * (1 - .06 * press); box(g, (W - wide) / 2, 600, wide, 140, 70, k > 0 ? '#c9d2de' : '#0f9d58'); if (k > 0) { g.save(); g.beginPath(); g.roundRect((W - wide) / 2, 600, wide, 140, 70); g.clip(); g.fillStyle = '#0f9d58'; g.fillRect((W - wide) / 2, 740, wide * clamp(k), 140); g.restore(); } words(g, k >= 1 ? 'OPEN' : k > 0 ? `${Math.floor(clamp(k) * 100)}%` : 'REINSTALL', W / 2, 674, 74, '#fff');
   },
   // The bill of an offer: line by line, then what was "saved".
   cart(g, { rows = 5, saved = 0 } = {}) {

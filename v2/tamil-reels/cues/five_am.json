@@ -69,9 +69,170 @@
    "style": "normal"
   }
  ],
- "sfx": [],
- "extra_sfx": [],
- "beds": [],
+ "sfx": [
+  {
+   "time": 0.0,
+   "tag": "alarm_rings",
+   "volume": 0.6,
+   "fallback_synth": "alarm"
+  },
+  {
+   "time": 18.36,
+   "tag": "plate_hit",
+   "volume": 1.0,
+   "fallback_synth": "plate_clang"
+  }
+ ],
+ "extra_sfx": [
+  {
+   "time": 1.2,
+   "tag": "sleeper",
+   "volume": 0.8,
+   "fallback_synth": "snore"
+  },
+  {
+   "time": 2.32,
+   "tag": "bubble_pops",
+   "volume": 0.4,
+   "fallback_synth": "boing"
+  },
+  {
+   "time": 6.92,
+   "tag": "pillow_flop",
+   "volume": 0.5,
+   "fallback_synth": "heavy_thud"
+  },
+  {
+   "time": 7.0,
+   "tag": "joke_rimshot",
+   "volume": 0.4,
+   "fallback_synth": "rimshot"
+  },
+  {
+   "time": 9.5,
+   "tag": "ladle_taps",
+   "volume": 0.3,
+   "fallback_synth": "cloth_snap"
+  },
+  {
+   "time": 13.95,
+   "tag": "joke_crickets",
+   "volume": 0.3,
+   "fallback_synth": "crickets"
+  },
+  {
+   "time": 14.07,
+   "tag": "appa",
+   "volume": 0.7,
+   "fallback_synth": "horror_sting"
+  },
+  {
+   "time": 14.1,
+   "tag": "joke_dun_dun_dun",
+   "volume": 0.5,
+   "fallback_synth": "dun_dun_dun"
+  },
+  {
+   "time": 16.65,
+   "tag": "sleeper",
+   "volume": 0.6,
+   "fallback_synth": "snore"
+  },
+  {
+   "time": 18.3,
+   "tag": "joke_record_scratch",
+   "volume": 0.5,
+   "fallback_synth": "record_scratch"
+  },
+  {
+   "time": 18.72,
+   "tag": "plate_hit",
+   "volume": 0.9,
+   "fallback_synth": "plate_clang"
+  },
+  {
+   "time": 19.08,
+   "tag": "plate_hit",
+   "volume": 0.8,
+   "fallback_synth": "plate_clang"
+  },
+  {
+   "time": 19.44,
+   "tag": "plate_hit",
+   "volume": 0.8,
+   "fallback_synth": "plate_clang"
+  },
+  {
+   "time": 19.8,
+   "tag": "plate_hit",
+   "volume": 0.9,
+   "fallback_synth": "plate_clang"
+  },
+  {
+   "time": 20.16,
+   "tag": "plate_hit",
+   "volume": 0.9,
+   "fallback_synth": "plate_clang"
+  }
+ ],
+ "beds": [
+  {
+   "start": 0.0,
+   "end": 1.15,
+   "kind": "mass",
+   "volume": 0.5,
+   "tune": 1
+  },
+  {
+   "start": 2.35,
+   "end": 4.4,
+   "kind": "dream",
+   "volume": 0.4,
+   "tune": 0
+  },
+  {
+   "start": 4.5,
+   "end": 6.7,
+   "kind": "mass",
+   "volume": 0.58,
+   "tune": 0
+  },
+  {
+   "start": 7.25,
+   "end": 11.4,
+   "kind": "sly",
+   "volume": 0.55,
+   "tune": 0
+  },
+  {
+   "start": 11.6,
+   "end": 13.9,
+   "kind": "sly",
+   "volume": 0.5,
+   "tune": 1
+  },
+  {
+   "start": 14.9,
+   "end": 16.5,
+   "kind": "sad",
+   "volume": 0.5,
+   "tune": 0
+  },
+  {
+   "start": 16.7,
+   "end": 18.2,
+   "kind": "drone",
+   "volume": 0.5,
+   "tune": 0
+  },
+  {
+   "start": 18.4,
+   "end": 20.5,
+   "kind": "kuthu",
+   "volume": 0.72,
+   "tune": 1
+  }
+ ],
  "voices": [
   {
    "start": 0.2,
