@@ -28,8 +28,15 @@
   },
   {
    "start": 7.6,
-   "end": 12,
+   "end": 9.35,
    "text": "15 MINUTES LATER",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 9.7,
+   "end": 12.1,
+   "text": "EVERY SALON'S BIGGEST LIE",
    "anchor": "lower_mid",
    "style": "normal"
   },
@@ -207,7 +214,7 @@
    "start": 0.2,
    "end": 2.6,
    "who": "hero",
-   "text": "அண்ணா! இதே மாதிரி டெக்ஸ்சர்ட் ஃபேட்!",
+   "text": "அண்ணா! இதே மாதிரி டெக்ஸ்சர்ட் ஃபேடு!",
    "style": "shows the phone like a treasure map",
    "take": []
   },

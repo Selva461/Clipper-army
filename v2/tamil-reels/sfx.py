@@ -324,7 +324,7 @@ def mix(ep, folder):
     t = clock(0.5)
     room = rng.normal(0, 1, (len(t), 2)) * np.exp(-t * 11)[:, None]          # a small tiled hall
     said, talking = speech(ep)
-    others = hits * (1 - 0.65 * talking) + beds * (1 - 0.6 * talking)
+    others = hits * (1 - 0.8 * talking) + beds * (1 - 0.8 * talking)
     dry = others + said * 1.4
     wet = np.stack([fftconvolve(others + said * 0.5, room[:, c])[: len(dry)] for c in (0, 1)], axis=1)
     out = np.tanh((dry[:, None] + wet / np.abs(wet).max() * 0.16) * 1.1)

@@ -2,14 +2,14 @@
  "episode_id": "biryani_diet",
  "title": "Zero Oil, Zero Carbs",
  "fps": 30,
- "duration_sec": 17,
+ "duration_sec": 18.0,
  "preview_timestamps": [
   1.4,
   4.2,
   7.1,
   9.9,
   12.8,
-  15.6
+  16.6
  ],
  "captions": [
   {
@@ -35,14 +35,21 @@
   },
   {
    "start": 9.5,
-   "end": 14,
+   "end": 12.0,
    "text": "NEW YEAR STARTS MONDAY",
    "anchor": "lower_mid",
    "style": "normal"
   },
   {
-   "start": 14.6,
-   "end": 17,
+   "start": 12.1,
+   "end": 14.1,
+   "text": "ONE LEG PIECE, PLEASE",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 15.75,
+   "end": 18,
    "text": "APPA ATE THE EVIDENCE",
    "anchor": "lower_mid",
    "style": "normal"
@@ -174,7 +181,7 @@
   },
   {
    "start": 16.0,
-   "end": 17.0,
+   "end": 18.0,
    "kind": "sad",
    "volume": 0.4,
    "tune": 0

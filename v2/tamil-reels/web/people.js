@@ -7,7 +7,7 @@ import { clamp, mix, lerp3 } from './moves.js';
 import { Life, blink, dart } from './life.js';
 import { skinOf, clothOf } from './cloth.js';
 
-const SPEAKS = { hero: 'hero', appa: 'appa', laundry: 'monster', friend: 'friend', amma: 'amma', police: 'police', manager: 'manager', speaker: 'hero', thangachi: 'thangachi', uncle: 'uncle' };        // the names in cues/<episode>.json
+const SPEAKS = { hero: 'hero', appa: 'appa', laundry: 'monster', friend: 'friend', amma: 'amma', police: 'police', manager: 'manager', speaker: 'hero', thangachi: 'thangachi', uncle: 'uncle', barber: 'uncle' };        // the names in cues/<episode>.json
 export const cast = [];                // everybody on this set
 
 const canvas = (w, h, draw) => { const c = Object.assign(document.createElement('canvas'), { width: w, height: h }); draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; return t; };
@@ -25,6 +25,7 @@ export const LOOKS = {
   manager: { skin: 0xb07a4e, shirt: 0xbfd6ee, sleeve: 0xbfd6ee, bare: true, leg: 'jeans', trousers: 0x2a2f3a, hair: 'mop', slippers: 0x1c1613, wide: 1.1, glasses: true, tie: 0x7a1f3a },
   thangachi: { skin: 0xb0723f, shirt: 0xf4f1e8, sleeve: 0xf4f1e8, bare: true, leg: 'skirt', trousers: 0x24427c, hair: 'plaits', slippers: 0xd8226a, size: .8, tie: 0x24427c },
   uncle: { skin: 0x8a5532, shirt: 0x9db7a4, sleeve: 0x9db7a4, bare: true, leg: 'jeans', trousers: 0x4a4038, hair: 'bald', slippers: 0x2a1c14, wide: 1.18, belly: true, moustache: true, glasses: true },
+  barber: { skin: 0xb5794a, shirt: 0x2f6f9e, sleeve: 0x2f6f9e, bare: true, leg: 'jeans', trousers: 0x4a4038, hair: 'bald', slippers: 0x2a1c14, wide: 1.12, belly: true, whiskers: true },        // not a second Appa: no spectacles, white twirled whiskers
   laundry: { skin: null, shirt: 0x4b4f63, sleeve: 0x4b4f63, bare: false, leg: 'jeans', hair: 'hood' },
 };
 export const FACES = {                 // eye size, pupil size, lids 0 open to 1 shut, brow height and tilt (+ is angry), mouth: width, opening, smile
@@ -77,6 +78,7 @@ function head(look) {
   const inside = mesh(new THREE.SphereGeometry(.07, 22, 16), new THREE.MeshBasicMaterial({ color: 0x3a0a0c }), [0, -.185, .2]), teeth = slab(.09, .02, .02, tone(0xffffff, .3), [0, -.155, .245], undefined, .008), tongue = mesh(new THREE.SphereGeometry(.036, 14, 10), tone(0xd8524e, .5), [0, -.215, .235]), line = new THREE.Mesh(new THREE.BufferGeometry(), tone(0x3a1512, .6)); tongue.scale.y = .5; g.add(inside, teeth, tongue, line); let bend = null;
   const specs = [], worn = group();
   if (look.moustache) { for (const x of [-1, 1]) { const m = mesh(new THREE.CapsuleGeometry(.032, .09, 6, 14), dark, [x * .062, -.115, .258], [0, x * .35, x * 1.32]); g.add(m); } }
+  if (look.whiskers) for (const x of [-1, 1]) { const white = tone(0xf1efe8, .8); g.add(mesh(new THREE.CapsuleGeometry(.03, .1, 6, 14), white, [x * .06, -.112, .262], [0, x * .35, x * 1.35]), mesh(new THREE.CapsuleGeometry(.022, .07, 6, 14), white, [x * .155, -.088, .235], [0, x * .5, x * -.75])); }
   if (look.glasses) { const wire = tone(0x1b1b20, .4, .5); g.add(worn); for (const x of [-1, 1]) { const lens = mesh(new THREE.CircleGeometry(.1, 32), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0 }), [x * .115, .03, .298]); lens.castShadow = false; specs.push(lens); worn.add(ring(.104, .011, wire, [x * .115, .03, .295]), lens, rod(.007, .24, wire, [x * .235, .04, .18], [Math.PI / 2, 0, 0], 8)); } worn.add(rod(.008, .05, wire, [0, .04, .3], [0, 0, Math.PI / 2], 8)); }
   if (look.cap) { const khaki = tone(0x9c7a48, .85), peak = mesh(new THREE.CylinderGeometry(.2, .22, .022, 32, 1, false, -Math.PI / 2, Math.PI), tone(0x1b1613, .3), [0, .2, .13], [.28, 0, 0]); g.add(mesh(new THREE.CylinderGeometry(.268, .272, .1, 40), tone(0x4a2a1a, .5), [0, .235, -.02]), mesh(new THREE.CylinderGeometry(.35, .275, .12, 40), khaki, [0, .335, -.02]), mesh(new THREE.SphereGeometry(.35, 36, 12, 0, TAU, 0, Math.PI / 2), khaki, [0, .39, -.02]), peak, ball(.03, tone(0xe6c04a, .25, .8), [0, .3, .3])); g.children.at(-3).scale.y = .18; }
   const now = { f: FACES.calm };

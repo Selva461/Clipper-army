@@ -2,7 +2,7 @@
  "episode_id": "newyear_diet",
  "title": "Appa's Diet",
  "fps": 30,
- "duration_sec": 19.0,
+ "duration_sec": 19.6,
  "preview_timestamps": [
   1,
   3.5,
@@ -56,10 +56,17 @@
   },
   {
    "start": 16.4,
-   "end": 19,
+   "end": 17.55,
    "text": "THE JUDGE WAS AWAKE",
    "anchor": "lower_mid",
    "style": "boss_red"
+  },
+  {
+   "start": 17.65,
+   "end": 19.6,
+   "text": "1 MONTH. ONLY KANJI.",
+   "anchor": "lower_mid",
+   "style": "wtf_yellow"
   }
  ],
  "sfx": [
@@ -132,7 +139,7 @@
    "fallback_synth": "dun_dun_dun"
   },
   {
-   "time": 18.2,
+   "time": 18.78,
    "tag": "joke_sad_trombone",
    "volume": 0.4,
    "fallback_synth": "sad_trombone"
@@ -176,7 +183,7 @@
   },
   {
    "start": 16.5,
-   "end": 19,
+   "end": 19.6,
    "kind": "kuthu",
    "volume": 0.68,
    "tune": 1
