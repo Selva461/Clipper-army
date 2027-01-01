@@ -28,10 +28,17 @@
   },
   {
    "start": 4.9,
-   "end": 8.5,
+   "end": 6.25,
    "text": "WHICH DOCTOR?",
    "anchor": "lower_mid",
    "style": "normal"
+  },
+  {
+   "start": 6.4,
+   "end": 8.5,
+   "text": "DR. CONSCIENCE",
+   "anchor": "lower_mid",
+   "style": "wtf_yellow"
   },
   {
    "start": 8.8,
@@ -70,9 +77,9 @@
    "fallback_synth": "boing"
   },
   {
-   "time": 1.7,
+   "time": 1.55,
    "tag": "joke_slide_down",
-   "volume": 0.5,
+   "volume": 0.3,
    "fallback_synth": "slide_down"
   },
   {
