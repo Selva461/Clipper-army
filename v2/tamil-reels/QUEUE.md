@@ -22,7 +22,7 @@ Drawn by: A = thread with branch claude/project-thread-4o0fq8, B = branch claude
 | 10 | 10 | No more lending money | no_lending | 2 Jan | A | scene |
 | 11 | 16 | The clean room illusion | clean_room | 2 Jan | B | finished |
 | 12 | 9 | Screen-time limit | screen_time | 3 Jan | A | scene |
-| 13 | 15 | The haircut disaster | haircut | 3 Jan | B | scene |
+| 13 | 15 | The haircut disaster | haircut | 3 Jan | B | finished |
 | 14 | 14 | No anger | no_anger | 3 Jan | A | scene |
 | 15 | 12 | The skincare glow-up | skincare | 3 Jan | B | scene |
 | 16 | 17 | The future content creator | creator | 3 Jan | A | scene |
