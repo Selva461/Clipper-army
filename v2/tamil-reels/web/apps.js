@@ -44,6 +44,6 @@ export const SCREENS = {
 };
 // The phone itself, `size` metres high. show(name, state) draws one of the SCREENS.
 export function bigPhone(size = 1) {
-  const s = screen(W, H), h = size, w = size * .5, g = group(slab(w, h, .05 * size, tone(0x14161c, .3, .4), [0, 0, 0], undefined, .04 * size)), glass = label(w * .9, h * .935, W, H, () => {}, true); g.add(glass); glass.position.z = .027 * size; glass.material = s.material; glass.castShadow = false;
+  const s = screen(W, H), h = size, w = size * .5, g = group(slab(w, h, .03 * size, tone(0x14161c, .3, .4), [0, 0, 0], undefined, .04 * size)), glass = label(w * .9, h * .935, W, H, () => {}, true); g.add(glass); glass.position.z = .017 * size; glass.material = s.material; glass.castShadow = false;
   return { g, show(name, state) { g.visible = true; s.draw((c, a, b) => { c.clearRect(0, 0, a, b); SCREENS[name](c, state); }); } };
 }
