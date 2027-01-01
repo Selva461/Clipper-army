@@ -55,9 +55,113 @@
    "style": "normal"
   }
  ],
- "sfx": [],
- "extra_sfx": [],
- "beds": [],
+ "sfx": [
+  {
+   "time": 0.95,
+   "tag": "cheers",
+   "volume": 0.7,
+   "fallback_synth": "magic_shield"
+  },
+  {
+   "time": 16.5,
+   "tag": "paper_sinks",
+   "volume": 0.7,
+   "fallback_synth": "slide_down"
+  }
+ ],
+ "extra_sfx": [
+  {
+   "time": 2.5,
+   "tag": "up_1",
+   "volume": 0.5,
+   "fallback_synth": "power_up"
+  },
+  {
+   "time": 4.45,
+   "tag": "up_2",
+   "volume": 0.5,
+   "fallback_synth": "power_up"
+  },
+  {
+   "time": 6.4,
+   "tag": "message",
+   "volume": 0.8,
+   "fallback_synth": "phone_ping"
+  },
+  {
+   "time": 6.7,
+   "tag": "music_stops",
+   "volume": 0.7,
+   "fallback_synth": "record_scratch"
+  },
+  {
+   "time": 7.2,
+   "tag": "truth",
+   "volume": 0.5,
+   "fallback_synth": "dun_dun_dun"
+  },
+  {
+   "time": 11.5,
+   "tag": "joke_trombone",
+   "volume": 0.35,
+   "fallback_synth": "sad_trombone"
+  },
+  {
+   "time": 14.9,
+   "tag": "tea",
+   "volume": 0.5,
+   "fallback_synth": "slurp"
+  },
+  {
+   "time": 18.3,
+   "tag": "old_bag",
+   "volume": 0.9,
+   "fallback_synth": "heavy_thud"
+  },
+  {
+   "time": 20.25,
+   "tag": "joke_rimshot",
+   "volume": 0.7,
+   "fallback_synth": "rimshot"
+  }
+ ],
+ "beds": [
+  {
+   "start": 0,
+   "end": 6.35,
+   "kind": "kuthu",
+   "volume": 0.62,
+   "tune": 0
+  },
+  {
+   "start": 8.3,
+   "end": 11.1,
+   "kind": "sad",
+   "volume": 0.5,
+   "tune": 0
+  },
+  {
+   "start": 13.5,
+   "end": 15.7,
+   "kind": "kuthu",
+   "volume": 0.55,
+   "tune": 1
+  },
+  {
+   "start": 15.85,
+   "end": 18.1,
+   "kind": "sly",
+   "volume": 0.5,
+   "tune": 0
+  },
+  {
+   "start": 18.4,
+   "end": 20.9,
+   "kind": "dream",
+   "volume": 0.6,
+   "tune": 0
+  }
+ ],
  "voices": [
   {
    "start": 0.2,

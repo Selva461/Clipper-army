@@ -48,9 +48,101 @@
    "style": "normal"
   }
  ],
- "sfx": [],
- "extra_sfx": [],
- "beds": [],
+ "sfx": [
+  {
+   "time": 9.95,
+   "tag": "rejected",
+   "volume": 1,
+   "fallback_synth": "heavy_thud"
+  },
+  {
+   "time": 13.5,
+   "tag": "sees_it",
+   "volume": 0.8,
+   "fallback_synth": "record_scratch"
+  }
+ ],
+ "extra_sfx": [
+  {
+   "time": 0.3,
+   "tag": "paper",
+   "volume": 0.5,
+   "fallback_synth": "cloth_snap"
+  },
+  {
+   "time": 5.95,
+   "tag": "circle",
+   "volume": 0.5,
+   "fallback_synth": "dun_dun_dun"
+  },
+  {
+   "time": 6.95,
+   "tag": "scribble",
+   "volume": 0.6,
+   "fallback_synth": "creak"
+  },
+  {
+   "time": 8.0,
+   "tag": "adjust",
+   "volume": 0.6,
+   "fallback_synth": "slide_up"
+  },
+  {
+   "time": 10.1,
+   "tag": "joke_sad_trombone",
+   "volume": 0.35,
+   "fallback_synth": "sad_trombone"
+  },
+  {
+   "time": 15.35,
+   "tag": "own_date",
+   "volume": 0.7,
+   "fallback_synth": "radar_ping"
+  },
+  {
+   "time": 16.35,
+   "tag": "joke_air_horn",
+   "volume": 0.5,
+   "fallback_synth": "air_horn"
+  }
+ ],
+ "beds": [
+  {
+   "start": 0,
+   "end": 3.8,
+   "kind": "sly",
+   "volume": 0.55,
+   "tune": 0
+  },
+  {
+   "start": 3.95,
+   "end": 6.4,
+   "kind": "sly",
+   "volume": 0.5,
+   "tune": 1
+  },
+  {
+   "start": 6.7,
+   "end": 9.3,
+   "kind": "kuthu",
+   "volume": 0.55,
+   "tune": 0
+  },
+  {
+   "start": 11.3,
+   "end": 13.1,
+   "kind": "sad",
+   "volume": 0.55,
+   "tune": 0
+  },
+  {
+   "start": 13.9,
+   "end": 16.3,
+   "kind": "mass",
+   "volume": 0.6,
+   "tune": 1
+  }
+ ],
  "voices": [
   {
    "start": 0.2,

@@ -41,9 +41,95 @@
    "style": "normal"
   }
  ],
- "sfx": [],
- "extra_sfx": [],
- "beds": [],
+ "sfx": [
+  {
+   "time": 4.1,
+   "tag": "taste",
+   "volume": 0.9,
+   "fallback_synth": "record_scratch"
+  },
+  {
+   "time": 7.1,
+   "tag": "arrives",
+   "volume": 0.9,
+   "fallback_synth": "cartoon_sprint"
+  }
+ ],
+ "extra_sfx": [
+  {
+   "time": 3.35,
+   "tag": "sip",
+   "volume": 0.7,
+   "fallback_synth": "slurp"
+  },
+  {
+   "time": 4.45,
+   "tag": "joke_trombone",
+   "volume": 0.35,
+   "fallback_synth": "sad_trombone"
+  },
+  {
+   "time": 9.85,
+   "tag": "gulp",
+   "volume": 0.6,
+   "fallback_synth": "slurp"
+  },
+  {
+   "time": 12.1,
+   "tag": "pours",
+   "volume": 0.5,
+   "fallback_synth": "slurp"
+  },
+  {
+   "time": 12.8,
+   "tag": "plant_dies",
+   "volume": 0.8,
+   "fallback_synth": "slide_down"
+  },
+  {
+   "time": 14.55,
+   "tag": "joke_rimshot",
+   "volume": 0.7,
+   "fallback_synth": "rimshot"
+  }
+ ],
+ "beds": [
+  {
+   "start": 0,
+   "end": 4.05,
+   "kind": "dream",
+   "volume": 0.6,
+   "tune": 0
+  },
+  {
+   "start": 5.0,
+   "end": 6.8,
+   "kind": "sad",
+   "volume": 0.45,
+   "tune": 0
+  },
+  {
+   "start": 6.9,
+   "end": 11.9,
+   "kind": "kuthu",
+   "volume": 0.6,
+   "tune": 1
+  },
+  {
+   "start": 12.0,
+   "end": 12.75,
+   "kind": "sly",
+   "volume": 0.5,
+   "tune": 0
+  },
+  {
+   "start": 13.3,
+   "end": 14.5,
+   "kind": "sad",
+   "volume": 0.45,
+   "tune": 0
+  }
+ ],
  "voices": [
   {
    "start": 0.2,
