@@ -1,7 +1,9 @@
 // Queue 20: the cheque is from last year. So is the stamp that says so.
-import { group, slab, rod, tone } from './kit.js';
+import * as THREE from 'three';
+import { group, mesh, slab, rod, tone } from './kit.js';
+import { skinOf } from './cloth.js';
 import { mix, ramp, ease, outBack, pulse, decay, wob } from './moves.js';
-import { person, STAND, mixFace } from './people.js';
+import { person, STAND, LOOKS, mixFace } from './people.js';
 import { buildFx } from './fx.js';
 import { clear, put, inHand } from './props.js';
 import { buildBank, stamp, cheque } from './places.js';
@@ -9,15 +11,17 @@ import { buildBank, stamp, cheque } from './places.js';
 export const HITS = [], CUTS = [1.05, 1.95, 3.9, 5.3, 6.65, 7.95, 9.2, 11.25, 13.2, 14.35, 15.75];
 const pen = () => group(rod(.008, .16, tone(0x1746d8, .3), [0, 0, 0], undefined, 12), rod(.009, .03, tone(0xf4f4f4, .4), [0, -.085, 0], undefined, 12));
 
-export const JOKES = [[0, 17, 'float', 'the slip in close-up']];        // rules of physics.js that are broken on purpose, in scene time
 export default function (S, ui) {
   const bank = buildBank(), hero = person('hero'), clerk = person('uncle'), friend = person('friend'), fx = [buildFx(), buildFx()], paper = cheque(.46), seal = stamp(), ink = pen(), cast = [hero, clerk, friend], things = [paper.g, seal, ink];
   S.scene.add(bank, ...things, ...cast.map(w => w.root), ...fx.map(f => f.g)); const AT = { clerk: [.72, 0, -.1, -1.0], hero: [-.52, 0, .1, 1.0] };
   const places = () => { hero.root.visible = clerk.root.visible = true; hero.at(...AT.hero); clerk.at(...AT.clerk); };
-  const close = (k, t, lift = 0, x = .2, size = 1.65) => { put(paper.g, [0, 1.5, 2.2], [-.05, 0, .02 * wob(t, 2)], size); S.cam([x, 1.5 + lift, 3.45 - .12 * k], [x, 1.5 + lift, 2.2], 42, .03); };       // the cheque fills the picture
+  // In close-up somebody holds the slip: a fore-arm from below, the fingers behind the paper, the thumb in front of it.
+  const grip = who => { const palm = who.arms.r.end.clone(true), arm = who.arms.r.low.clone(true); palm.position.set(0, 0, 0); palm.rotation.set(0, 0, Math.PI); arm.position.set(0, -.02, 0); arm.quaternion.identity(); arm.scale.set(1, 2, 1); const g = group(palm, arm, mesh(new THREE.CapsuleGeometry(.02, .05, 6, 12), skinOf(LOOKS[who === hero ? 'hero' : 'uncle'].skin), [.02, .03, .1], [0, 0, -.25])); S.scene.add(g); return g; };
+  const grips = [grip(clerk), grip(hero)];
+  const close = (k, t, lift = 0, x = .2, size = 1.65) => { put(paper.g, [0, 1.5, 2.2], [-.05, 0, .02 * wob(t, 2)], size); put(grips[t < 6.65 ? 0 : 1], [size > 1.2 ? .06 : .03, 1.475 - .121 * size, 2.1], [0, 0, .02 * wob(t, 2)], 1.25); S.cam([x, 1.5 + lift, 3.45 - .12 * k], [x, 1.5 + lift, 2.2], 42, .03); };       // the cheque fills the picture
 
   return t => {
-    fx.forEach(f => f.reset()); clear(cast, things); paper.g.scale.setScalar(1); S.mood('HALL_TUBE_ON', [0, 0, .2]); ui.glow = .35; ui.dark = .28; paper.set({ seven: t < 6.65 ? 0 : ease(t, 6.95, 7.6), no: t > 9.95 ? 1 : 0 });
+    fx.forEach(f => f.reset()); clear(cast, things); grips.forEach(g => { g.visible = false; }); paper.g.scale.setScalar(1); S.mood('HALL_TUBE_ON', [0, 0, .2]); ui.glow = .35; ui.dark = .28; paper.set({ seven: t < 6.65 ? 0 : ease(t, 6.95, 7.6), no: t > 9.95 ? 1 : 0 });
 
     if (t < 1.05) { paper.set({ year: ease(t, .3, .75) }); close(ramp(t, 0, 1.05), t, .1); S.shake(decay(t, .75, .2) * .4, t); }          // the problem itself
     else if (t < 1.95) {                                           // over the glasses
