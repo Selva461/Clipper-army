@@ -27,7 +27,7 @@ export class Overlay {
   caption(t) {
     const c = this.captions.find(q => t >= q.start - 1e-6 && t < q.end); if (!c) return;
     const g = this.g, [color, size] = STYLE[c.style], a = (t - c.start) / .12, k = c.start === 0 ? 1 : a < .6 ? mix(.85, 1.06, a / .6) : a < 1 ? mix(1.06, 1, (a - .6) / .4) : 1, lines = this.wrap(c.text, size);
-    g.save(); g.translate(540, ANCHOR[c.anchor]); g.scale(k, k); lines.forEach((l, i) => this.letters(g, l, 0, (i - (lines.length - 1) / 2) * size * 1.04, size, color)); g.restore();
+    g.save(); g.translate(540, ANCHOR[c.anchor] + (c.drop ?? 0)); g.scale(k, k); lines.forEach((l, i) => this.letters(g, l, 0, (i - (lines.length - 1) / 2) * size * 1.04, size, color)); g.restore();
   }
   paint(picture, t) {
     const g = this.g, { w, h } = this, s = this.small.getContext('2d'); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.drawImage(picture, 0, 0, w, h);
