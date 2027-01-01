@@ -1,5 +1,6 @@
 // New Year's night outside: the ECR beside the sea, a commuter bike, and a beach party.
 import * as THREE from 'three';
+import { tyres } from './physics.js';
 import { tone, glow, group, mesh, slab, rod, ring, ball, V, TAU, rng } from './kit.js';
 import { clamp, outExpo } from './moves.js';
 
@@ -44,7 +45,7 @@ export function buildRoad() {
 // A hundred-cc commuter, nose to +z. `stand` hangs under the engine; `spin` turns the wheels.
 export function buildBike(color = 0xb3141c) {
   const g = group(), body = group(), steel = tone(0xc8ccd2, .25, .9), dark = tone(0x1c1d22, .6), red = tone(color, .25, .2); g.add(body);
-  const wheel = z => { const w = group(mesh(new THREE.TorusGeometry(.27, .05, 14, 40), dark, [0, 0, 0], [0, Math.PI / 2, 0]), ring(.225, .014, steel, [0, 0, 0], [0, Math.PI / 2, 0]), rod(.045, .14, steel, [0, 0, 0], [0, 0, Math.PI / 2])); for (let i = 0; i < 7; i++) w.add(rod(.006, .45, steel, [0, 0, 0], [i / 7 * Math.PI, 0, 0], 6)); w.position.set(0, .32, z); body.add(w); return w; };
+  const wheel = z => { const w = group(mesh(new THREE.TorusGeometry(.27, .05, 14, 40), dark, [0, 0, 0], [0, Math.PI / 2, 0]), ring(.225, .014, steel, [0, 0, 0], [0, Math.PI / 2, 0]), rod(.045, .14, steel, [0, 0, 0], [0, 0, Math.PI / 2])); for (let i = 0; i < 7; i++) w.add(rod(.006, .45, steel, [0, 0, 0], [i / 7 * Math.PI, 0, 0], 6)); w.position.set(0, .32, z); body.add(w); tyres.push({ o: w, r: .27, tube: .05 }); return w; };
   const wheels = [wheel(-.62), wheel(.66)], tank = mesh(new THREE.SphereGeometry(.2, 28, 18), red, [0, .83, .2]); tank.scale.set(.82, .72, 1.45);
   body.add(tank, slab(.25, .1, .78, dark, [0, .84, -.42], [-.03, 0, 0], .045), slab(.16, .2, .46, red, [0, .7, -.4], undefined, .05), slab(.24, .28, .3, tone(0x8d939b, .4, .7), [0, .42, .06], undefined, .05), slab(.2, .16, .2, steel, [0, .6, .14], undefined, .03));
   body.add(rod(.022, .62, steel, [0, .52, -.28], [.75, 0, 0]), rod(.024, .7, steel, [0, .56, .36], [-1.15, 0, 0]), rod(.045, .68, steel, [.15, .33, -.42], [Math.PI / 2 - .06, 0, 0]));

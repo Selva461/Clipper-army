@@ -2,6 +2,7 @@
 
     python reel.py pilot01_hall_sprint --preview-frames      six pictures on one sheet, build/<episode>/qa_contact.png
     python reel.py pilot01_hall_sprint --stills 1,4.5        pictures at those seconds, build/<episode>/stills
+    python reel.py pilot01_hall_sprint --physics             wheels off the road, feet in the floor, things nobody holds: with times and centimetres
     python reel.py pilot01_hall_sprint --workers 4           the finished Reel, build/<episode>/<episode>.mp4
 """
 import argparse
@@ -62,6 +63,25 @@ def contact(name, workers=1):
     return out
 
 
+def physics(name, workers=1, rate=6):
+    """What breaks a rule of web/physics.js, as (kind, who, from, to, worst in cm), measured `rate` times a second."""
+    ep, seen = dict(episode(name), measure=True), {}
+    every = ep["fps"] // rate
+    render.draw(ep, range(0, round(ep["duration_sec"] * ep["fps"]), every), lambda f, body: [seen.setdefault((kind, who), []).append((f, cm, at)) for kind, who, cm, at in json.loads(body)], workers, WEB)
+    out = []
+    for (kind, who), marks in seen.items():
+        runs = []
+        if kind == "float":                      # what jumps or is thrown moves; what hangs in the air is the fault
+            marks = [m for i, m in enumerate(marks) if any(abs(o[0] - m[0]) == every and max(abs(p - q) for p, q in zip(o[2], m[2])) < 3 for o in marks[max(0, i - 1):i + 2])]
+        for f, cm, _ in marks:
+            if runs and f - runs[-1][-1][0] <= every:
+                runs[-1].append((f, cm))
+            else:
+                runs.append([(f, cm)])
+        out += [(kind, who, round(r[0][0] / ep["fps"], 2), round(r[-1][0] / ep["fps"], 2), max((cm for _, cm in r), key=abs)) for r in runs]
+    return sorted(out, key=lambda q: q[2])
+
+
 def reel(name, workers=1):
     ep, folder = episode(name), HERE / "build" / name
     folder.mkdir(parents=True, exist_ok=True)
@@ -74,6 +94,11 @@ if __name__ == "__main__":
     ap.add_argument("episode")
     ap.add_argument("--preview-frames", action="store_true")
     ap.add_argument("--stills")
+    ap.add_argument("--physics", action="store_true", help="wheels, feet, held things and hands, measured")
     ap.add_argument("--workers", type=int, default=1)
     a = ap.parse_args()
+    if a.physics:
+        for kind, who, start, end, cm in physics(a.episode, a.workers):
+            print(f"{start:6.2f}-{end:5.2f}  {kind:8} {cm:6.1f} cm  {who}")
+        sys.exit()
     print(contact(a.episode, a.workers) if a.preview_frames else stills(a.episode, [float(s) for s in a.stills.split(",")], a.workers) if a.stills else reel(a.episode, a.workers))

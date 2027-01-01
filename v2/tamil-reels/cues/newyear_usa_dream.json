@@ -2,61 +2,61 @@
  "episode_id": "newyear_usa_dream",
  "title": "The USA Dream",
  "fps": 30,
- "duration_sec": 22.5,
+ "duration_sec": 30.7,
  "preview_timestamps": [
-  1.22,
-  4.36,
-  7.9,
-  11.49,
-  15.8,
-  20.5
+  1.69,
+  6.02,
+  10.59,
+  15.27,
+  21.45,
+  28.07
  ],
  "captions": [
   {
    "start": 0.0,
-   "end": 2.82,
+   "end": 3.9,
    "text": "ATTENTION, IT GUYS",
    "anchor": "top_hook",
    "style": "wtf_yellow"
   },
   {
-   "start": 3.07,
-   "end": 5.66,
+   "start": 4.24,
+   "end": 7.82,
    "text": "STILL WAITING FOR A VISA?",
    "anchor": "lower_mid",
    "style": "normal"
   },
   {
-   "start": 6.01,
-   "end": 10.3,
+   "start": 8.27,
+   "end": 13.55,
    "text": "USA LIFE. IN INDIA. FREE.",
    "anchor": "lower_mid",
    "style": "wtf_yellow"
   },
   {
-   "start": 10.65,
-   "end": 12.74,
+   "start": 14.0,
+   "end": 17.18,
    "text": "2027: NO WATER",
    "anchor": "lower_mid",
    "style": "boss_red"
   },
   {
-   "start": 13.16,
-   "end": 16.49,
+   "start": 17.79,
+   "end": 22.41,
    "text": "WELCOME TO THE USA",
    "anchor": "lower_mid",
    "style": "normal"
   },
   {
-   "start": 16.99,
-   "end": 19.16,
+   "start": 23.12,
+   "end": 26.29,
    "text": "ONE PERSON. ONE SHEET.",
    "anchor": "lower_mid",
    "style": "normal"
   },
   {
-   "start": 19.57,
-   "end": 22.5,
+   "start": 26.86,
+   "end": 30.66,
    "text": "VISA CANCELLED. BY HIMSELF.",
    "anchor": "lower_mid",
    "style": "normal"
@@ -64,13 +64,13 @@
  ],
  "sfx": [
   {
-   "time": 5.96,
+   "time": 8.21,
    "tag": "america",
    "volume": 0.8,
    "fallback_synth": "power_up"
   },
   {
-   "time": 11.85,
+   "time": 15.82,
    "tag": "tap_coughs",
    "volume": 0.8,
    "fallback_synth": "creak"
@@ -78,55 +78,55 @@
  ],
  "extra_sfx": [
   {
-   "time": 0.06,
+   "time": 0.08,
    "tag": "mic_tap",
    "volume": 0.5,
    "fallback_synth": "boing"
   },
   {
-   "time": 12.32,
+   "time": 16.54,
    "tag": "tap_coughs",
    "volume": 0.5,
    "fallback_synth": "creak"
   },
   {
-   "time": 14.55,
+   "time": 19.72,
    "tag": "roll",
    "volume": 0.7,
    "fallback_synth": "whoosh"
   },
   {
-   "time": 17.84,
+   "time": 24.36,
    "tag": "one_sheet",
    "volume": 0.7,
    "fallback_synth": "whoosh"
   },
   {
-   "time": 21.88,
+   "time": 29.87,
    "tag": "one_drop",
    "volume": 0.8,
    "fallback_synth": "boing"
   },
   {
-   "time": 10.49,
+   "time": 13.78,
    "tag": "joke_record_scratch",
    "volume": 0.7,
    "fallback_synth": "record_scratch"
   },
   {
-   "time": 12.11,
+   "time": 16.22,
    "tag": "joke_crickets",
    "volume": 0.3,
    "fallback_synth": "crickets"
   },
   {
-   "time": 16.7,
+   "time": 22.7,
    "tag": "joke_record_scratch",
    "volume": 0.7,
    "fallback_synth": "record_scratch"
   },
   {
-   "time": 19.07,
+   "time": 26.16,
    "tag": "joke_sad_trombone",
    "volume": 0.45,
    "fallback_synth": "sad_trombone"
@@ -135,35 +135,35 @@
  "beds": [
   {
    "start": 0.0,
-   "end": 5.73,
+   "end": 7.91,
    "kind": "news",
    "volume": 0.54,
    "tune": 0
   },
   {
-   "start": 5.9,
-   "end": 10.55,
+   "start": 8.13,
+   "end": 13.85,
    "kind": "dream",
    "volume": 0.68,
    "tune": 0
   },
   {
-   "start": 13.0,
-   "end": 16.7,
+   "start": 17.57,
+   "end": 22.7,
    "kind": "kuthu",
    "volume": 0.65,
    "tune": 3
   },
   {
-   "start": 16.89,
-   "end": 19.26,
+   "start": 22.97,
+   "end": 26.44,
    "kind": "mass",
    "volume": 0.61,
    "tune": 1
   },
   {
-   "start": 19.52,
-   "end": 21.77,
+   "start": 26.79,
+   "end": 29.72,
    "kind": "sad",
    "volume": 0.65,
    "tune": 0
@@ -171,8 +171,8 @@
  ],
  "voices": [
   {
-   "start": 0.08,
-   "end": 5.8,
+   "start": 0.11,
+   "end": 7.58,
    "who": "hero",
    "text": "ஐடி கைஸ்! யூரோப், அமெரிக்கா போய் ஐடில வேலை பார்க்கணும்னு நினைச்சிட்டு இருக்கிறவங்கெல்லாம்... நல்லா கேட்டுக்கோங்க!",
    "style": "grand press conference, a fast and proud salesman of dreams",
@@ -184,8 +184,8 @@
    ]
   },
   {
-   "start": 5.9,
-   "end": 10.6,
+   "start": 8.13,
+   "end": 13.42,
    "who": "hero",
    "text": "உங்களுக்கு இந்தியாவிலேயே அமெரிக்கா வெஸ்டர்ன் வாழ்க்கை வாழ ஒரு சந்தர்ப்பம் கிடைச்சிருக்கு!",
    "style": "announcing the best news of the year, voice rising",
@@ -197,8 +197,8 @@
    ]
   },
   {
-   "start": 10.68,
-   "end": 13.0,
+   "start": 14.04,
+   "end": 17.14,
    "who": "hero",
    "text": "ட்வென்டி ட்வென்டி செவன்ல... தண்ணி கிடையாது!",
    "style": "same proud smile, as if no water were the first prize",
@@ -214,8 +214,8 @@
    ]
   },
   {
-   "start": 13.1,
-   "end": 16.8,
+   "start": 17.71,
+   "end": 22.34,
    "who": "hero",
    "text": "ஸோ... எல்லாரும் ரெடியா இருங்க... வித் டிஷ்யூ பேப்பர், இன் த டாய்லெட்!",
    "style": "heroic slogan, last words in proud English",
@@ -235,8 +235,8 @@
    ]
   },
   {
-   "start": 16.88,
-   "end": 19.4,
+   "start": 22.96,
+   "end": 26.14,
    "who": "appa",
    "text": "டேய்! ஒரு ஆளுக்கு... ஒரே ஒரு ஷீட் தான்!",
    "style": "strict, counting every sheet",
@@ -256,8 +256,8 @@
    ]
   },
   {
-   "start": 19.5,
-   "end": 22.25,
+   "start": 26.77,
+   "end": 30.0,
    "who": "hero",
    "text": "அமெரிக்கா வேணாம்... ஒரு மக் தண்ணி போதும்!",
    "style": "sobbing, honest",
@@ -272,5 +272,47 @@
     ]
    ]
   }
+ ],
+ "pace": [
+  [
+   0.0,
+   0.0
+  ],
+  [
+   4.143,
+   3.0
+  ],
+  [
+   8.01,
+   5.8
+  ],
+  [
+   10.715,
+   8.0
+  ],
+  [
+   13.849,
+   10.55
+  ],
+  [
+   17.575,
+   13.0
+  ],
+  [
+   19.793,
+   14.6
+  ],
+  [
+   22.774,
+   16.75
+  ],
+  [
+   26.574,
+   19.35
+  ],
+  [
+   30.7,
+   22.5
+  ]
  ]
 }

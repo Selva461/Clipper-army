@@ -2,54 +2,54 @@
  "episode_id": "wrong_year",
  "title": "The Wrong Year",
  "fps": 30,
- "duration_sec": 17,
+ "duration_sec": 21.3,
  "preview_timestamps": [
-  1.4,
-  4.2,
-  7.1,
-  9.9,
-  12.8,
-  15.6
+  2.92,
+  6.12,
+  9.4,
+  12.63,
+  15.85,
+  19.44
  ],
  "captions": [
   {
-   "start": 0,
-   "end": 1.9,
+   "start": 0.0,
+   "end": 3.76,
    "text": "HE WROTE 2026. AGAIN.",
    "anchor": "top_hook",
    "style": "wtf_yellow"
   },
   {
-   "start": 2.1,
-   "end": 3.7,
+   "start": 3.99,
+   "end": 5.77,
    "text": "CONFIDENCE: 100%",
    "anchor": "lower_mid",
    "style": "normal"
   },
   {
-   "start": 4.0,
-   "end": 6.5,
+   "start": 5.9,
+   "end": 8.71,
    "text": "IT IS 2027, THAMBI.",
    "anchor": "lower_mid",
    "style": "normal"
   },
   {
-   "start": 6.8,
-   "end": 9.1,
+   "start": 9.05,
+   "end": 11.76,
    "text": "PROBLEM SOLVED",
    "anchor": "lower_mid",
    "style": "normal"
   },
   {
-   "start": 9.4,
-   "end": 13.3,
+   "start": 12.09,
+   "end": 16.45,
    "text": "REJECTED",
    "anchor": "lower_mid",
    "style": "normal"
   },
   {
-   "start": 14.4,
-   "end": 17,
+   "start": 18.01,
+   "end": 21.27,
    "text": "READ THE STAMP",
    "anchor": "lower_mid",
    "style": "normal"
@@ -57,13 +57,13 @@
  ],
  "sfx": [
   {
-   "time": 9.95,
+   "time": 12.68,
    "tag": "rejected",
    "volume": 1,
    "fallback_synth": "heavy_thud"
   },
   {
-   "time": 13.5,
+   "time": 16.73,
    "tag": "sees_it",
    "volume": 0.8,
    "fallback_synth": "record_scratch"
@@ -71,49 +71,49 @@
  ],
  "extra_sfx": [
   {
-   "time": 1.1,
+   "time": 2.42,
    "tag": "paper",
    "volume": 0.5,
    "fallback_synth": "cloth_snap"
   },
   {
-   "time": 5.95,
+   "time": 8.08,
    "tag": "circle",
    "volume": 0.5,
    "fallback_synth": "dun_dun_dun"
   },
   {
-   "time": 6.95,
+   "time": 9.23,
    "tag": "scribble",
    "volume": 0.6,
    "fallback_synth": "creak"
   },
   {
-   "time": 8.0,
+   "time": 10.44,
    "tag": "adjust",
    "volume": 0.6,
    "fallback_synth": "slide_up"
   },
   {
-   "time": 10.1,
+   "time": 12.84,
    "tag": "joke_sad_trombone",
    "volume": 0.35,
    "fallback_synth": "sad_trombone"
   },
   {
-   "time": 15.15,
+   "time": 18.9,
    "tag": "own_date",
    "volume": 0.7,
    "fallback_synth": "radar_ping"
   },
   {
-   "time": 16.35,
+   "time": 20.41,
    "tag": "joke_air_horn",
    "volume": 0.5,
    "fallback_synth": "air_horn"
   },
   {
-   "time": 0.75,
+   "time": 1.67,
    "tag": "circle_first",
    "volume": 0.6,
    "fallback_synth": "dun_dun_dun"
@@ -121,36 +121,36 @@
  ],
  "beds": [
   {
-   "start": 0,
-   "end": 3.8,
+   "start": 0.0,
+   "end": 5.69,
    "kind": "sly",
    "volume": 0.55,
    "tune": 0
   },
   {
-   "start": 3.95,
-   "end": 6.4,
+   "start": 5.85,
+   "end": 8.59,
    "kind": "sly",
    "volume": 0.5,
    "tune": 1
   },
   {
-   "start": 6.7,
-   "end": 9.3,
+   "start": 8.94,
+   "end": 11.99,
    "kind": "kuthu",
    "volume": 0.55,
    "tune": 0
   },
   {
-   "start": 11.3,
-   "end": 13.1,
+   "start": 14.13,
+   "end": 16.19,
    "kind": "sad",
    "volume": 0.55,
    "tune": 0
   },
   {
-   "start": 13.9,
-   "end": 16.3,
+   "start": 17.3,
+   "end": 20.35,
    "kind": "mass",
    "volume": 0.6,
    "tune": 1
@@ -158,8 +158,8 @@
  ],
  "voices": [
   {
-   "start": 0.2,
-   "end": 1.7,
+   "start": 0.45,
+   "end": 1.91,
    "who": "uncle",
    "text": "தம்பி, டேட்ட பாரு.",
    "style": "bored bank clerk over his glasses",
@@ -175,8 +175,8 @@
    ]
   },
   {
-   "start": 2.1,
-   "end": 3.8,
+   "start": 3.99,
+   "end": 5.36,
    "who": "hero",
    "text": "கரெக்டா தான் சார் இருக்கு!",
    "style": "confident",
@@ -192,8 +192,8 @@
    ]
   },
   {
-   "start": 4.0,
-   "end": 6.5,
+   "start": 5.9,
+   "end": 8.45,
    "who": "uncle",
    "text": "போன வருஷ டேட்! நியூ இயர் வந்தாச்சு பா!",
    "style": "tired of the whole world",
@@ -209,8 +209,8 @@
    ]
   },
   {
-   "start": 6.8,
-   "end": 9.0,
+   "start": 9.05,
+   "end": 10.92,
    "who": "hero",
    "text": "ஓவர்ரைட் பண்ணிட்டேன் சார், அட்ஜஸ்ட்!",
    "style": "salesman smile",
@@ -222,8 +222,8 @@
    ]
   },
   {
-   "start": 9.4,
-   "end": 11.1,
+   "start": 12.09,
+   "end": 13.64,
    "who": "uncle",
    "text": "ஓவர்ரைட்டிங் நாட் அலவுட்!",
    "style": "stamp comes down",
@@ -235,8 +235,8 @@
    ]
   },
   {
-   "start": 11.4,
-   "end": 13.0,
+   "start": 14.25,
+   "end": 15.88,
    "who": "uncle",
    "text": "கவுன்ட்டர் நாலுக்கு போ!",
    "style": "next!",
@@ -252,8 +252,8 @@
    ]
   },
   {
-   "start": 13.8,
-   "end": 16.75,
+   "start": 17.16,
+   "end": 20.59,
    "who": "hero",
    "text": "சார்... சீல்ல போன வருஷம்! நாட் அலவுட்!",
    "style": "slow, delighted discovery",
@@ -268,5 +268,59 @@
     ]
    ]
   }
+ ],
+ "pace": [
+  [
+   0.0,
+   0.0
+  ],
+  [
+   2.343,
+   1.05
+  ],
+  [
+   3.843,
+   1.95
+  ],
+  [
+   5.793,
+   3.9
+  ],
+  [
+   7.339,
+   5.3
+  ],
+  [
+   8.883,
+   6.65
+  ],
+  [
+   10.383,
+   7.95
+  ],
+  [
+   11.883,
+   9.2
+  ],
+  [
+   14.073,
+   11.25
+  ],
+  [
+   16.308,
+   13.2
+  ],
+  [
+   17.948,
+   14.35
+  ],
+  [
+   19.619,
+   15.75
+  ],
+  [
+   21.3,
+   17
+  ]
  ]
 }

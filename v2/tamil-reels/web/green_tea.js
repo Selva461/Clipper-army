@@ -12,6 +12,7 @@ export const HITS = [], CUTS = [3.15, 5.0, 6.85, 9.7, 11.95, 13.3];
 export const MAP = { at: 6.85, from: 'home', to: 'stall' };
 export const LOTUS = { hip: [0, .2, 0], hipR: [0, 0, 0], chest: [0, 0, 0], lf: [-.16, .05, .3], rf: [.16, .07, .36], lk: [1, .25, .5], rk: [-1, .25, .5] };
 
+export const JOKES = [[0, 3.15, 'float', 'he levitates'], [6.85, 9.7, 'float', 'the menu hangs on the stall']];        // rules of physics.js that are broken on purpose, in scene time
 export default function (S, ui) {
   const home = buildHome(NEW_YEAR), stall = buildTeaStall({ signY: 2.42, signSize: .7 }), hero = person('hero'), fx = [buildFx(), buildFx()], china = tone(0x9ccf52, .35, 0, { side: THREE.DoubleSide }), cup = group(mesh(new THREE.CylinderGeometry(.078, .055, .11, 30, 1, true), china), rod(.055, .01, china, [0, -.05, 0], undefined, 26)), tea = glass(), plant = pottedPlant(), bites = [samosa(), samosa()], seat = stallBench(1.3), robe = group(), cast = [hero];
   cup.add(rod(.072, .006, tone(0x7fc02a, .2, 0, { emissive: 0x4a8a10, emissiveIntensity: .5 }), [0, .045, 0], undefined, 24), ring(.032, .009, china, [.095, 0, 0])); const saffron = tone(0xf08a1a, .9), beads = group(); for (let i = 0; i < 17; i++) { const a = i / 16 * Math.PI * 1.3 - Math.PI * 1.15; beads.add(ball(.022, tone(0x5a2a14, .5), [Math.cos(a) * .13, .4 + Math.sin(a) * .2, .165])); }

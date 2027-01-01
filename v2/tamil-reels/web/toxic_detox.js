@@ -14,6 +14,7 @@ const SOFA = [-1.98, 0, 0], FACING = Math.PI / 2;
 
 export function shades() { const black = tone(0x0d0e12, .15, .4), g = group(slab(.07, .022, .02, black, [0, .05, .31], undefined, .006)); for (const x of [-1, 1]) g.add(slab(.19, .13, .022, black, [x * .118, .03, .305], [0, 0, x * -.06], .045), slab(.012, .018, .26, black, [x * .262, .05, .18], undefined, .004)); return g; }
 
+export const JOKES = [[0, 3.75, 'float', 'her post as big as a board']];        // rules of physics.js that are broken on purpose, in scene time
 export default function (S, ui) {
   const home = buildHome(NEW_YEAR), nila = person('thangachi'), hero = person('hero'), fx = [buildFx(), buildFx()], phone = smartphone('4:02'), phone2 = smartphone('4:02'), cool = shades(), cool2 = shades(), cast = [nila, hero];
   const candle = group(rod(.035, .16, tone(0xf4ead2, .7), [0, .08, 0]), rod(.07, .015, tone(0xc89a2a, .3, .7), [0, .005, 0])), flame = mesh(new THREE.SphereGeometry(.026, 14, 12), glow(0xffb03a, 3), [0, .2, 0]), light = new THREE.PointLight(0xffa04a, 1.6, 4, 1.4); light.position.set(0, .3, .1); candle.add(flame, light);

@@ -14,6 +14,7 @@ const SHOTS = [0, 2.45, 4.4, 6.5, 8.5, 10.85, 12.35, 14.45, 17.2, 20], ENDS = [0
 const clock = t => { const i = Math.max(1, ENDS.findIndex(e => t < e)); return ENDS.at(-1) <= t ? SHOTS.at(-1) : mix(SHOTS[i - 1], SHOTS[i], ramp(t, ENDS[i - 1], ENDS[i])); };
 const GOLD = tone(0xf1c232, .3, .6);
 
+export const JOKES = [[13, 14.6, 'float', 'paper rolls in the air']];        // rules of physics.js that are broken on purpose, in scene time
 export default function (S, ui) {
   const front = buildFront(wall), hero = person('speaker'), appa = person('appa'), fx = [buildFx(), buildFx()], party = confetti(150), pipe = tap(), desk = group(), sheet = new THREE.Mesh(new THREE.PlaneGeometry(.17, .2, 6, 6), new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: .95, side: THREE.DoubleSide })), rolls = [...Array(9)].map(roll), torch = roll(), stream = ribbon(), sign = group(), crown = group(ring(.27, .035, GOLD, [0, 0, 0], [Math.PI / 2, 0, 0])), lock = group(slab(.09, .08, .04, GOLD, [0, 0, 0], undefined, .012), ring(.032, .01, tone(0xb8bcc2, .3, .8), [0, .05, 0]));
   for (let i = 0; i < 7; i++) { const a = (i - 3) * .42; crown.add(mesh(new THREE.ConeGeometry(.035, .26, 12), GOLD, [Math.sin(a) * .3, .12 + .06 * Math.cos(a), Math.cos(a) * .22 - .02], [.25, 0, -a * .75])); } crown.position.set(0, .2, 0); hero.head.g.add(crown);

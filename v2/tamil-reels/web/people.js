@@ -94,6 +94,7 @@ function head(look) {
 }
 
 export const STAND = { hip: [0, .8, 0], hipR: [0, 0, 0], chest: [.02, 0, 0], head: [0, 0, 0], lh: [.31, .74, .06], rh: [-.31, .74, .06], lf: [.11, 0, 0], rf: [-.11, 0, 0], le: [.6, -.1, -1], re: [-.6, -.1, -1], lk: [.15, 0, 1], rk: [-.15, 0, 1] };
+const REACH = .54 * 1.08;              // an arm in a pose ends where an arm ends; only a hand that holds a point of the room may be pulled further
 export const blend = (a, b, k) => { const o = {}; for (const key of Object.keys(STAND)) o[key] = lerp3(a[key] ?? STAND[key], b[key] ?? STAND[key], k); return o; };
 export const mixFace = (a, b, k) => lerp3(FACES[a], FACES[b], k);
 
@@ -133,7 +134,7 @@ export function person(kind) {
     pose(p, more = {}) {
       const q = { ...STAND, ...p }; hips.position.set(...q.hip); hips.rotation.set(...q.hipR); chest.position.set(...q.hip).add(V(0, .1, 0).applyEuler(hips.rotation)); chest.rotation.set(q.hipR[0] + q.chest[0], q.hipR[1] + q.chest[1], q.hipR[2] + q.chest[2]); neck.rotation.set(...q.head);
       root.updateWorldMatrix(true, true); const place = v => v.isVector3 ? body.worldToLocal(v.clone()) : V(...v);
-      for (const [s, x] of [['l', 1], ['r', -1]]) { const sh = V(x * .19 * wide, .39, 0).applyEuler(chest.rotation).add(chest.position), hp = V(x * .095, -.05, 0).applyEuler(hips.rotation).add(hips.position); arms[s].set(sh, place(more[`${s}h`] ?? q[`${s}h`]), V(...q[`${s}e`]), more[`${s}hR`]); const foot = V(...q[`${s}f`]); legs[s].set(hp, foot.clone().add(V(0, .06, 0)), V(...q[`${s}k`]), more[`${s}fR`] ?? [0, 0, 0]); legs[s].end.position.copy(foot); }
+      for (const [s, x] of [['l', 1], ['r', -1]]) { const sh = V(x * .19 * wide, .39, 0).applyEuler(chest.rotation).add(chest.position), hp = V(x * .095, -.05, 0).applyEuler(hips.rotation).add(hips.position); const to = more[`${s}h`] ?? q[`${s}h`], hand = place(to), far = hand.distanceTo(sh); if (!to.isVector3 && far > REACH) hand.sub(sh).multiplyScalar(REACH / far).add(sh); arms[s].set(sh, hand, V(...q[`${s}e`]), more[`${s}hR`]); const foot = V(...q[`${s}f`]); legs[s].set(hp, foot.clone().add(V(0, .06, 0)), V(...q[`${s}k`]), more[`${s}fR`] ?? [0, 0, 0]); legs[s].end.position.copy(foot); }
       return self;
     },
     face(f, look2 = [0, 0]) { const t = self.clock, q = [...(typeof f === 'string' ? FACES[f] : f)], [dx, dy] = dart(t, seed); if (q[2] < .9 && q[0] < 1.4) q[2] = Math.max(q[2], blink(t, seed)); if (q[0] > 1.4) q[1] *= 1 + .09 * Math.sin(t * 61); if (self.talk !== null) { q[6] = .05 + .58 * self.talk; q[5] = mix(q[5], .72, .5); q[7] *= .6; } else if (q[6] > .15) q[6] *= 1 + .12 * Math.sin(t * 27); H.face(q); H.eyes(look2[0] + dx, look2[1] + dy); const wind = q[0] > 1.4 ? .022 * Math.sin(t * 15) : .012 * Math.sin(t * 3.1 + seed); torso.scale.x = 1 + wind; torso.scale.z = depth * (1 + wind * 1.4); return self; },
