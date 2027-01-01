@@ -14,6 +14,7 @@ from pathlib import Path
 
 import numpy as np
 import soundfile as sf
+from scipy.signal import fftconvolve
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "invent"))
@@ -108,7 +109,15 @@ def played(wav, who, room):
                          input=wav.astype(np.float32).tobytes(), stdout=subprocess.PIPE, check=True).stdout
     x = np.frombuffer(raw, np.float32).astype(float)
     loud = np.abs(x) > 0.1 * np.abs(x).max()
-    return x / np.sqrt(np.mean(x[loud] ** 2)) * 0.2
+    return even(x / np.sqrt(np.mean(x[loud] ** 2)) * 0.2)
+
+
+def even(x):
+    """Lifts the quiet words of a line, up to three times, so that the music cannot cover them. Breath and silence stay as they are."""
+    soft = np.hanning(int(0.15 * SR))
+    level = np.sqrt(np.maximum(fftconvolve(x ** 2, soft / soft.sum(), mode="same"), 1e-12))
+    lift = np.where(level > 0.01, np.clip((0.15 / level) ** 0.7, 1, 3), 1)
+    return x * np.clip(fftconvolve(lift, soft / soft.sum(), mode="same"), 1, 3)
 
 
 @lru_cache(None)
