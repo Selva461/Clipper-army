@@ -79,7 +79,7 @@
   {
    "time": 22.504,
    "tag": "plate_hit",
-   "volume": 1.0,
+   "volume": 0.3,
    "fallback_synth": "plate_clang"
   }
  ],
@@ -141,37 +141,37 @@
   {
    "time": 22.433,
    "tag": "joke_record_scratch",
-   "volume": 0.5,
+   "volume": 0.2,
    "fallback_synth": "record_scratch"
   },
   {
    "time": 22.93,
    "tag": "plate_hit",
-   "volume": 0.9,
+   "volume": 0.3,
    "fallback_synth": "plate_clang"
   },
   {
    "time": 23.355,
    "tag": "plate_hit",
-   "volume": 0.8,
+   "volume": 0.3,
    "fallback_synth": "plate_clang"
   },
   {
    "time": 23.781,
    "tag": "plate_hit",
-   "volume": 0.8,
+   "volume": 0.6,
    "fallback_synth": "plate_clang"
   },
   {
    "time": 24.206,
    "tag": "plate_hit",
-   "volume": 0.9,
+   "volume": 0.6,
    "fallback_synth": "plate_clang"
   },
   {
    "time": 24.632,
    "tag": "plate_hit",
-   "volume": 0.9,
+   "volume": 0.6,
    "fallback_synth": "plate_clang"
   }
  ],
@@ -229,7 +229,7 @@
    "start": 22.552,
    "end": 25.033,
    "kind": "kuthu",
-   "volume": 0.72,
+   "volume": 0.4,
    "tune": 1
   }
  ],
@@ -368,7 +368,8 @@
      5.54,
      6.28
     ]
-   ]
+   ],
+   "gain": 1.5
   }
  ],
  "pace": [
