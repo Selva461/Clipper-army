@@ -2,14 +2,14 @@
  "episode_id": "newyear_hike",
  "title": "The 3% Hike",
  "fps": 30,
- "duration_sec": 24.1,
+ "duration_sec": 24.2,
  "preview_timestamps": [
   1.37,
   4.67,
   9.99,
-  12.63,
-  16.1,
-  22.09
+  12.73,
+  16.2,
+  22.19
  ],
  "captions": [
   {
@@ -34,29 +34,29 @@
    "style": "normal"
   },
   {
-   "start": 10.778,
-   "end": 13.094,
+   "start": 10.7954,
+   "end": 13.194,
    "text": "LAID OFF.",
    "anchor": "lower_mid",
    "style": "boss_red"
   },
   {
-   "start": 13.722,
-   "end": 15.872,
+   "start": 13.822,
+   "end": 15.972,
    "text": "APPA DID THE MATHS",
    "anchor": "lower_mid",
    "style": "normal"
   },
   {
-   "start": 18.645,
-   "end": 21.255,
+   "start": 18.745,
+   "end": 21.355,
    "text": "NEW JOB. SAME HIKE.",
    "anchor": "lower_mid",
    "style": "wtf_yellow"
   },
   {
-   "start": 21.584,
-   "end": 24.1,
+   "start": 21.684,
+   "end": 24.2,
    "text": "LESSON LEARNED",
    "anchor": "lower_mid",
    "style": "normal"
@@ -70,13 +70,13 @@
    "fallback_synth": "power_up"
   },
   {
-   "time": 10.709,
+   "time": 10.7221,
    "tag": "laid_off",
    "volume": 0.9,
    "fallback_synth": "horror_sting"
   },
   {
-   "time": 12.176,
+   "time": 12.276,
    "tag": "laptop_dies",
    "volume": 0.8,
    "fallback_synth": "power_down"
@@ -96,13 +96,13 @@
    "fallback_synth": "sharp_click"
   },
   {
-   "time": 13.4,
+   "time": 13.5,
    "tag": "door",
    "volume": 0.5,
    "fallback_synth": "creak"
   },
   {
-   "time": 19.357,
+   "time": 19.457,
    "tag": "broom",
    "volume": 0.7,
    "fallback_synth": "whoosh"
@@ -114,25 +114,25 @@
    "fallback_synth": "slide_down"
   },
   {
-   "time": 10.639,
+   "time": 10.6477,
    "tag": "joke_sonic_boom",
    "volume": 0.7,
    "fallback_synth": "sonic_boom"
   },
   {
-   "time": 12.329,
+   "time": 12.429,
    "tag": "joke_crickets",
    "volume": 0.45,
    "fallback_synth": "crickets"
   },
   {
-   "time": 15.818,
+   "time": 15.918,
    "tag": "joke_sad_trombone",
    "volume": 0.4,
    "fallback_synth": "sad_trombone"
   },
   {
-   "time": 23.295,
+   "time": 23.395,
    "tag": "joke_rimshot",
    "volume": 0.65,
    "fallback_synth": "rimshot"
@@ -154,29 +154,29 @@
    "tune": 1
   },
   {
-   "start": 13.4,
-   "end": 15.98,
+   "start": 13.5,
+   "end": 16.08,
    "kind": "mass",
    "volume": 0.61,
    "tune": 0
   },
   {
-   "start": 16.097,
-   "end": 18.403,
+   "start": 16.197,
+   "end": 18.503,
    "kind": "sad",
    "volume": 0.65,
    "tune": 0
   },
   {
-   "start": 18.585,
-   "end": 21.374,
+   "start": 18.685,
+   "end": 21.474,
    "kind": "mass",
    "volume": 0.58,
    "tune": 0
   },
   {
-   "start": 21.534,
-   "end": 24.1,
+   "start": 21.634,
+   "end": 24.2,
    "kind": "kuthu",
    "volume": 0.68,
    "tune": 0
@@ -261,8 +261,8 @@
    ]
   },
   {
-   "start": 13.7,
-   "end": 15.565,
+   "start": 13.8,
+   "end": 15.665,
    "who": "appa",
    "text": "மூணா? டீக்கு கூட பத்தாது!",
    "style": "dry contempt, holding a glass of tea",
@@ -278,8 +278,8 @@
    ]
   },
   {
-   "start": 16.183,
-   "end": 18.018,
+   "start": 16.283,
+   "end": 18.118,
    "who": "hero",
    "text": "அப்பா... வேலையே போச்சு!",
    "style": "tiny broken voice",
@@ -299,8 +299,8 @@
    ]
   },
   {
-   "start": 18.617,
-   "end": 20.982,
+   "start": 18.717,
+   "end": 21.082,
    "who": "appa",
    "text": "வீட்ல வேலை இருக்கு. ஹைக்... மூணு பர்சன்ட்.",
    "style": "kind but hiding it, businesslike",
@@ -320,8 +320,8 @@
    ]
   },
   {
-   "start": 21.683,
-   "end": 22.748,
+   "start": 21.783,
+   "end": 22.848,
    "who": "hero",
    "text": "கேள்வியே இல்ல சார்!",
    "style": "instant soldier, has learned his lesson",
@@ -355,27 +355,27 @@
    8.5
   ],
   [
-   12.1,
+   12.2,
    9.65
   ],
   [
-   13.4,
+   13.5,
    10.5
   ],
   [
-   16.0333,
+   16.1333,
    12.95
   ],
   [
-   18.4667,
+   18.5667,
    14.85
   ],
   [
-   21.4333,
+   21.5333,
    17.35
   ],
   [
-   24.1,
+   24.2,
    20.0
   ]
  ]

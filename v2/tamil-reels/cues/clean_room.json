@@ -2,14 +2,14 @@
  "episode_id": "clean_room",
  "title": "The Clean Room",
  "fps": 30,
- "duration_sec": 17.4,
+ "duration_sec": 17.7333,
  "preview_timestamps": [
   1.52,
   4.46,
   7.28,
   9.92,
   12.54,
-  15.2
+  15.5333
  ],
  "captions": [
   {
@@ -41,15 +41,15 @@
    "style": "normal"
   },
   {
-   "start": 13.755,
-   "end": 16.0,
+   "start": 13.7873,
+   "end": 16.3333,
    "text": "SHE IS ALIVE. RUN.",
    "anchor": "lower_mid",
    "style": "normal"
   },
   {
-   "start": 16.2,
-   "end": 17.4,
+   "start": 16.5333,
+   "end": 17.7333,
    "text": "DIRECT HIT",
    "anchor": "lower_mid",
    "style": "boss_red"
@@ -137,43 +137,43 @@
    "fallback_synth": "crickets"
   },
   {
-   "time": 14.013,
+   "time": 14.099,
    "tag": "hand",
    "volume": 0.7,
    "fallback_synth": "horror_sting"
   },
   {
-   "time": 13.703,
+   "time": 13.7245,
    "tag": "joke_dun_dun_dun",
    "volume": 0.45,
    "fallback_synth": "dun_dun_dun"
   },
   {
-   "time": 15.25,
+   "time": 15.5833,
    "tag": "run",
    "volume": 0.8,
    "fallback_synth": "cartoon_sprint"
   },
   {
-   "time": 15.55,
+   "time": 15.8833,
    "tag": "chappal",
    "volume": 0.6,
    "fallback_synth": "whoosh"
   },
   {
-   "time": 16.1,
+   "time": 16.4333,
    "tag": "chappal_hits",
    "volume": 0.9,
    "fallback_synth": "boing"
   },
   {
-   "time": 16.46,
+   "time": 16.7933,
    "tag": "falls",
    "volume": 0.8,
    "fallback_synth": "heavy_thud"
   },
   {
-   "time": 16.7,
+   "time": 17.0333,
    "tag": "joke_rimshot",
    "volume": 0.45,
    "fallback_synth": "rimshot"
@@ -216,8 +216,8 @@
    "tune": 0
   },
   {
-   "start": 15.25,
-   "end": 16.1,
+   "start": 15.5833,
+   "end": 16.4333,
    "kind": "kuthu",
    "volume": 0.72,
    "tune": 0
@@ -345,11 +345,11 @@
    12.65
   ],
   [
-   15.2,
+   15.5333,
    14.2
   ],
   [
-   17.4,
+   17.7333,
    16.4
   ]
  ]
