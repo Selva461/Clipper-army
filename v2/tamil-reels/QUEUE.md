@@ -100,10 +100,13 @@ Situations everybody knows, each with a tag line at the end. Scripts: scripts/ev
 | file | Reel | state |
 |---|---|---|
 | 31-second-statue | street_statue | posted 1 January |
-| 32-the-twin | juice_twin | handed over |
+| 32-the-twin | juice_twin | posted on Instagram and Facebook |
+| 32-the-twin-v2 | juice_twin | for YouTube: uncle's shirt covers the shoulders, white captions |
 | 33-27-missed-calls-v2 | missed_calls | handed over for 2 January |
-| 34-guest-500-v2 | guest_money | being drawn |
+| 34-guest-500-v3 | guest_money | handed over for 2 January |
 | 35-empty-tank-v2 | empty_tank | handed over for 2 January |
-| 28-biryani-diet-v2 | biryani_diet | being drawn: paced, Nila stands on the floor |
-| 2-fan-speed-5-v2 | pilot02_fan_speed | being drawn: resting hands clear of the faces |
-| demo-ad-meesai-sweets | demo_sweets | being drawn; shown to businesses, never posted without Avles |
+| 28-biryani-diet-v3 | biryani_diet | handed over for 3 January |
+| 2-fan-speed-5-v2 | pilot02_fan_speed | handed over for 2 January |
+| demo-ad-meesai-sweets | demo_sweets | done; in tamil-reels/demo-ad/, shown to businesses, never posted without Avles |
+
+Open: `test_every_shot_change_is_listed[demo_sweets]` fails. The ad has five shots and the test expects at least six; its four cuts are listed correctly. The test was left as it is.

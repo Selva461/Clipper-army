@@ -10,8 +10,8 @@ import { bucket, roll, ribbon, tap, confetti, label, words, clear, put, inHand }
 
 export const HITS = [], CUTS = [3.0, 5.8, 8.0, 10.55, 13.0, 14.6, 16.75, 19.35];
 // The shots are written on a 20 second clock; Avles's words need 22.5. Every shot is stretched to the length its words take.
-const SHOTS = [0, 2.45, 4.4, 6.5, 8.5, 10.85, 12.35, 14.45, 17.2, 20], ENDS = [0, ...CUTS, 22.5];
-const clock = t => { const i = Math.max(1, ENDS.findIndex(e => t < e)); return ENDS.at(-1) <= t ? SHOTS.at(-1) : mix(SHOTS[i - 1], SHOTS[i], ramp(t, ENDS[i - 1], ENDS[i])); };
+const ACTED = [0, 2.45, 4.4, 6.5, 8.5, 10.85, 12.35, 14.45, 17.2, 20], ENDS = [0, ...CUTS, 22.5];
+const clock = t => { const i = Math.max(1, ENDS.findIndex(e => t < e)); return ENDS.at(-1) <= t ? ACTED.at(-1) : mix(ACTED[i - 1], ACTED[i], ramp(t, ENDS[i - 1], ENDS[i])); };
 const GOLD = tone(0xf1c232, .3, .6);
 
 export const JOKES = [[13, 14.6, 'float', 'paper rolls in the air']];        // rules of physics.js that are broken on purpose, in scene time
