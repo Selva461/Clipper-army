@@ -90,3 +90,7 @@ Places: `home`, `stall`, `pump`, `bank`, `goa`; a new one is one line in `PLACES
 ## Many lines from one reading
 
 `python unbatch.py <set> [--pauses READING ...]` cuts the readings of a set into lines, writes the takes and levels the pitch of each character. It looks for the words that Whisper heard; `--pauses` names a reading that is better cut at its silences.
+
+`--at READING 3.9,9.4` cuts a reading at times you give, one in the pause behind each line but the last. `breath` in a line of the cue file is the longest pause kept inside that line (seconds; 0.07 unless given). A Reel may last at most 32 s (`LONGEST`).
+
+Bodies: `who.fold()` after `at()` tucks a veshti up to the knees for riding and pushing; sitting down needs nothing, the cloth then lies over the thighs by itself. Paati (`paati`, voice Gacrux) has a body since the demo ad. `head.eyes(x, y, cross)` can squint at the nose.
