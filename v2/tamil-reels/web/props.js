@@ -14,7 +14,7 @@ export const inBothHands = (o, who, upper, lower, down = 0, at = [0, -.07, .04])
 // A book, a newspaper: held at its left and right edge, its middle between the two hands.
 export const betweenHands = (o, who, at = [0, 0, 0], turn = [0, 0, 0]) => { const [l, r] = ['l', 'r'].map(side => { const h = who.arms[side].end; h.updateWorldMatrix(true, false); return h.localToWorld(new THREE.Vector3(0, -.06, 0)); }); o.visible = true; o.position.copy(l.add(r).multiplyScalar(.5)).add(new THREE.Vector3(...at)); o.rotation.set(...turn); };
 // Everybody hidden, upright and with empty hands; an episode shows whom it needs.
-export const clear = (people, things) => { for (const w of people) { w.root.visible = false; w.root.rotation.set(0, 0, 0); w.root.scale.setScalar(1); w.squash(1); w.flap.rotation.x = 0; w.point('r', 0); w.point('l', 0); w.head.specs?.('#fff', 0); } for (const o of things) o.visible = false; };
+export const clear = (people, things) => { for (const w of people) { w.root.visible = false; w.root.rotation.set(0, 0, 0); w.root.scale.setScalar(1); w.squash(1); w.fold(false); w.flap.rotation.x = 0; w.point('r', 0); w.point('l', 0); w.head.specs?.('#fff', 0); } for (const o of things) o.visible = false; };
 export const put = (o, at, turn = [0, 0, 0], size) => { o.visible = true; o.position.set(...at); o.rotation.set(...turn); if (size) o.scale.setScalar(size); return o; };
 
 // ---- the news channel that has nothing to do: "Vetti News". It exists only here.

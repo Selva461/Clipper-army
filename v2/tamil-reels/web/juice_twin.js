@@ -15,7 +15,7 @@ const straw = color => rod(.0075, .24, tone(color, .5), [0, 0, 0], undefined, 12
 function mango() { const g = group(glass(0xf29a1f)), a = straw(0xd8344a), b = straw(0x2f7de0); g.children[0].scale.setScalar(1.75); a.position.set(-.035, .13, 0); a.rotation.z = .24; b.position.set(.035, .13, 0); b.rotation.z = -.24; g.add(a, b); return g; }
 
 export default function (S, ui) {
-  const stall = buildTeaStall({ signY: 2.3, signSize: .78 }), home = buildHome(NEW_YEAR), hero = person('hero'), divya = person('divya'), uncle = person('uncle'), appa = person('appa'), amma = person('amma'), cast = [hero, divya, uncle, appa, amma], fx = [buildFx(), buildFx()];
+  const stall = buildTeaStall({ signY: 2.2, signSize: .78, name: 'அண்ணா ஜூஸ் கடை' }), home = buildHome(NEW_YEAR), hero = person('hero'), divya = person('divya'), uncle = person('uncle'), appa = person('appa'), amma = person('amma'), cast = [hero, divya, uncle, appa, amma], fx = [buildFx(), buildFx()];
   const desk = table(.8, .6, .72), juice = mango(), his = glass(0xf29a1f), chairs = [plasticChair(), plasticChair(), plasticChair()], seat = stallBench(1.3), paper = newspaper(), notes = book(['PHYSICS'], 0x1c3f8f, 300), proof = group(straw(0xd8344a), straw(0x2f7de0)), tray = group(rod(.21, .018, tone(0xd5dade, .2, .85), [0, 0, 0], undefined, 40)), cup = glass(0x6a3a1c); proof.children[0].position.x = -.018; proof.children[1].position.x = .018; proof.children[0].rotation.z = .12; proof.children[1].rotation.z = -.12; cup.position.y = .065; tray.add(cup);
   const things = [desk, juice, his, ...chairs, seat, paper, notes, proof, tray]; S.scene.add(stall, home.g, ...things, ...cast.map(w => w.root), ...fx.map(f => f.g));
   const seated = (who, x, z, turn, more) => { who.root.visible = true; return who.at(x, 0, z, turn).pose({ ...SIT, hip: [0, .52, .02], ...more }); };
@@ -27,7 +27,7 @@ export default function (S, ui) {
   const hall = t => { stall.visible = false; home.g.visible = true; home.reset(); home.fan.set(t * 6); home.lights(0); home.phone.g.visible = home.chair.visible = false; home.clock.set(6, 40); sofa(); S.mood('DAY_BRIGHT', [0, 0, 3]); ui.glow = .32; ui.dark = .24; };
 
   return t => {
-    fx.forEach(f => f.reset()); clear(cast, things); cast.forEach(w => { w.point('r', 0); w.point('l', 0); }); appa.head.specs('#fff', 0);
+    fx.forEach(f => f.reset()); clear(cast, things); cast.forEach(w => { w.point('r', 0); w.point('l', 0); }); appa.head.specs('#fff', 0); appa.fold();
 
     if (t < 2.55) {                                                // two straws, one glass, one newspaper too many
       const k = ramp(t, 0, 2.55), down = ease(t, .12, .5), caught = ease(t, .55, .75), love = 1 - caught; atStall(t); put(chairs[1], [.44, 0, 1.25], [0, -.5, 0]); const hold = reading(uncle, down, -.08, .22, 0);
