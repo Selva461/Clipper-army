@@ -9,6 +9,7 @@ import soundfile as sf
 from scipy.signal import fftconvolve, resample_poly
 
 import music                                    # modern kuthu, trap and club beds
+import noises                                   # the house: alarm, snoring, steel plate, doorbell, stomach
 import sound                                    # v2/invent: filters, plucked string and hand drum
 import voices
 
@@ -228,7 +229,7 @@ def slide_down(rng):
 
 MEMES = (record_scratch, sad_trombone, dun_dun_dun, crickets, rimshot, air_horn, slide_up, slide_down)
 SYNTHS = {f.__name__: f for f in (sharp_click, heavy_thud, horror_sting, sonic_boom, cartoon_sprint, magic_shield, electric_spark, phone_ping, radar_ping, helicopter_roar, lightsaber_hum, power_down,
-                                  power_up, whoosh, boing, cloth_snap, creak, glide, slurp, plate_spin, *MEMES)}
+                                  power_up, whoosh, boing, cloth_snap, creak, glide, slurp, plate_spin, *MEMES)} | noises.NOISES
 
 
 # ---- music beds, all ours
