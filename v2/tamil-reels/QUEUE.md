@@ -26,7 +26,7 @@ Drawn by: A = thread with branch claude/project-thread-4o0fq8, B = branch claude
 | 14 | 14 | No anger | no_anger | 3 Jan | A | scene |
 | 15 | 12 | The skincare glow-up | skincare | 3 Jan | B | finished |
 | 16 | 17 | The future content creator | creator | 3 Jan | A | scene |
-| 17 | 18 | Horoscope against arranged marriage | horoscope | 3 Jan | B | scene |
+| 17 | 18 | Horoscope against arranged marriage | horoscope | 3 Jan | B | finished |
 | 18 | 13 | The upskill course | upskill | 3 Jan | A | scene |
 | 19 | 7 | One book a week | one_book | 3 Jan | B | finished |
 | 20 | 4 | Nila's salad diet against Amma's biryani | biryani_diet | 3 Jan | B | scene |
