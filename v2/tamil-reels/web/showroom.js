@@ -1,7 +1,7 @@
 // A car shop that exists only here, its red toy car (front towards +z, its wheels on the floor at y = 0), and a cake in three floors.
 import * as THREE from 'three';
 import { V, TAU, group, mesh, slab, rod, ring, ball, tone, glow, wire, rng } from './kit.js';
-import { label, words } from './props.js';
+import { label, screen, words } from './props.js';
 import { pottedPlant } from './places.js';
 import { tyres } from './physics.js';
 
@@ -53,8 +53,8 @@ export function trolley() {
   const steel = tone(0xc8cfd5, .22, .85), g = group(slab(.66, .03, .6, steel, [0, .72, 0], undefined, .012), slab(.66, .03, .6, steel, [0, .26, 0], undefined, .012)), wheels = []; for (const x of [-.29, .29]) for (const z of [-.26, .26]) { g.add(rod(.016, .64, steel, [x, .4, z], undefined, 14)); const w = rod(.045, .03, DARK, [x, .045, z], [0, 0, Math.PI / 2], 20); g.add(w); wheels.push(w); }
   g.add(rod(.016, .6, steel, [.0, .96, -.33], [0, 0, Math.PI / 2], 14), rod(.016, .25, steel, [.29, .84, -.3], [-.2, 0, 0], 14), rod(.016, .25, steel, [-.29, .84, -.3], [-.2, 0, 0], 14)); return g;
 }
-// The knife that comes with every cake: pink handle, blunt blue blade, a bow at the handle. The hand holds it at the origin, the blade points along +y.
-export const cakeKnife = () => { const pink = tone(0xff5f9a, .35), white = tone(0x25b7c9, .22); return group(slab(.034, .15, .024, pink, [0, 0, 0], undefined, .011), slab(.05, .26, .01, white, [0, .2, 0], undefined, .004), ...[-1, 1].map(x => ball(.02, tone(0xffd23f, .4), [x * .024, .075, .012]))); };
+// The knife that comes with every cake: pink handle with a bow, a broad white blade with a round tip. The hand holds it at the origin, the blade points along +y.
+export const cakeKnife = () => { const pink = tone(0xff5f9a, .35), white = tone(0xf4f7f9, .2, .15), shape = new THREE.Shape([[-.022, .07], [.022, .07], [.036, .2], [.034, .32], [.018, .375], [-.01, .39], [-.022, .37]].map(q => new THREE.Vector2(...q))), geo = new THREE.ExtrudeGeometry(shape, { depth: .006, bevelEnabled: true, bevelSize: .004, bevelThickness: .003, bevelSegments: 3 }); geo.translate(0, 0, -.003); return group(slab(.036, .16, .026, pink, [0, 0, 0], undefined, .012), mesh(geo, white, [0, 0, 0]), ...[-1, 1].map(x => ball(.024, tone(0xffd23f, .4), [x * .028, .08, .012]))); };
 export const rolledMat = (len = .62, color = 0x3a3d46) => { const m = tone(color, .95), g = group(rod(.085, len, m, [0, 0, 0], [0, 0, Math.PI / 2], 36)); for (const x of [-1, 1]) g.add(...[.062, .04, .018].map(r => ring(r, .006, tone(0x6d727d, .9), [x * (len / 2 + .002), 0, 0], [0, Math.PI / 2, 0])), ring(.088, .01, tone(0xffd23f, .5), [x * len * .25, 0, 0], [0, Math.PI / 2, 0])); return g; };
 export const perfume = () => group(slab(.1, .13, .06, tone(0x7fd0c0, .1, 0, { transparent: true, opacity: .85 }), [0, .065, 0], undefined, .02), rod(.022, .04, tone(0xe8b73a, .25, .8), [0, .15, 0]));
 export const lemon = () => { const m = ball(.05, tone(0xffd91f, .4), [0, .045, 0]); m.scale.set(1, .9, 1.25); return group(m); };
@@ -68,6 +68,22 @@ export function goldStar(r = .15) {
 }
 // The gift that costs nothing: a card with a wish on it.
 export const wishCard = () => { const g = group(slab(.56, .4, .012, tone(0xffffff, .6), [0, 0, 0], undefined, .005)), m = label(.53, .37, 1060, 740, (c, w, h) => { c.fillStyle = '#16418f'; c.fillRect(0, 0, w, h); c.strokeStyle = '#ffd23f'; c.lineWidth = 22; c.strokeRect(26, 26, w - 52, h - 52); words(c, 'HAPPY', w / 2, 170, 190, '#ffe27a', 'center'); words(c, 'NEW YEAR', w / 2, 370, 190, '#ffffff', 'center', w * .84); words(c, '100% FREE', w / 2, 580, 130, '#ff8f5a', 'center'); }); m.position.z = .0075; g.add(m); return g; };
-// A phone with a page that exists only here: one star is lit, four are not.
-export const ratingPhone = () => { const g = group(slab(.2, .4, .02, tone(0x15161c, .3, .4), [0, 0, 0], undefined, .018)), m = label(.18, .37, 540, 1110, (c, w, h) => { const star = (x, y, r, color) => { c.fillStyle = color; c.beginPath(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * TAU / 10, d = i % 2 ? r * .45 : r; c.lineTo(x + Math.cos(a) * d, y + Math.sin(a) * d); } c.fill(); }; c.fillStyle = '#fffdf6'; c.fillRect(0, 0, w, h); c.fillStyle = '#1f5f8a'; c.fillRect(0, 0, w, 170); words(c, 'கார் கடை', w / 2, 92, 110, '#ffe27a', 'center', w * .9); star(w / 2, 480, 220, '#ffb400'); for (let i = 0; i < 5; i++) star(70 + i * 100, 840, 46, i ? '#c9ccd2' : '#ffb400'); words(c, '1.0', w / 2, 1000, 130, '#22252e', 'center'); }, true); m.position.z = .0115; g.add(m); return g; };
+// The day of the sale: the price on a board, a bill over the New Year one, and the key with its big red tag.
+export const priceBoard = () => { const g = group(slab(.66, .4, .014, tone(0xffffff, .6), [0, 0, 0], undefined, .005)), m = label(.63, .37, 1260, 740, (c, w, h) => { c.fillStyle = '#ffd84a'; c.fillRect(0, 0, w, h); c.strokeStyle = '#c4261c'; c.lineWidth = 24; c.strokeRect(26, 26, w - 52, h - 52); words(c, '₹ 12,00,000', w / 2, 270, 210, '#c4261c', 'center', w * .86); words(c, '12 லட்சம்', w / 2, 530, 150, '#1b1d26', 'center', w * .46); }); m.position.z = .0085; g.add(m); return g; };
+export const saleBill = () => label(.94, 1.24, 564, 744, (c, w, h) => { c.fillStyle = '#1f5f8a'; c.fillRect(0, 0, w, h); c.strokeStyle = '#ffd23f'; c.lineWidth = 16; c.strokeRect(18, 18, w - 36, h - 36); words(c, 'புது', w / 2, 200, 170, '#ffe27a', 'center'); words(c, 'கார்!', w / 2, 400, 170, '#ffe27a', 'center'); words(c, 'NEW CAR', w / 2, 600, 96, '#ffffff', 'center'); });
+export const carKey = () => group(slab(.07, .11, .03, DARK, [0, 0, 0], undefined, .012), slab(.022, .12, .01, CHROME, [0, .1, 0], undefined, .003), ring(.024, .005, CHROME, [0, -.07, 0]), slab(.07, .09, .008, tone(0xe0352a, .5), [0, -.13, 0], undefined, .004));
+// A phone that tells what the video did, in pages that exist only here: first the video with its counter, then the shop's stars, going out one by one. `show(s)` takes the seconds since it began.
+export function viralPhone() {
+  const s = screen(540, 1110), face = new THREE.Mesh(new THREE.PlaneGeometry(.18, .37), s.material), g = group(slab(.2, .4, .02, tone(0x15161c, .3, .4), [0, 0, 0], undefined, .018)); face.position.z = .0115; g.add(face);
+  const star = (c, x, y, r, color) => { c.fillStyle = color; c.beginPath(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * TAU / 10, d = i % 2 ? r * .45 : r; c.lineTo(x + Math.cos(a) * d, y + Math.sin(a) * d); } c.fill(); };
+  const dot = (c, x, y, rx, ry, color) => { c.fillStyle = color; c.beginPath(); c.ellipse(x, y, rx, ry, 0, 0, TAU); c.fill(); };
+  g.show = t => s.draw((c, w, h) => {
+    if (t < 1.9) {                                                 // the crying face, the hearts, the number
+      c.fillStyle = '#39495c'; c.fillRect(0, 0, w, h); dot(c, w / 2, 900, 230, 250, '#f08a24'); dot(c, w / 2, 500, 165, 190, '#a8683c'); for (const x of [-62, 62]) { dot(c, w / 2 + x, 460, 42, 48, '#fff'); dot(c, w / 2 + x, 470, 17, 20, '#15161c'); dot(c, w / 2 + x, 545 + (t * 160 + x + 62) % 90, 13, 22, '#7fd4ff'); } dot(c, w / 2, 600, 78, 17, '#1b1512'); dot(c, w / 2, 645, 40, 17, '#5a1f1a');
+      for (let i = 0; i < 6; i++) { const y = 1000 - (t * 420 + i * 170) % 900; c.fillStyle = '#ff4d6d'; c.beginPath(); c.arc(452 + 24 * Math.sin(y / 60 + i), y, 24, 0, TAU); c.arc(486 + 24 * Math.sin(y / 60 + i), y, 24, 0, TAU); c.fill(); c.beginPath(); c.moveTo(430 + 24 * Math.sin(y / 60 + i), y + 9); c.lineTo(508 + 24 * Math.sin(y / 60 + i), y + 9); c.lineTo(469 + 24 * Math.sin(y / 60 + i), y + 54); c.fill(); }
+      c.fillStyle = 'rgba(0,0,0,.55)'; c.fillRect(0, 50, w, 190); words(c, 'VIRAL!', w / 2, 148, 170, '#ffe27a', 'center', w * .9);
+    } else { const lit = Math.max(1, 5 - Math.floor(Math.max(0, t - 2.3) / .42)); c.fillStyle = '#fffdf6'; c.fillRect(0, 0, w, h); c.fillStyle = '#1f5f8a'; c.fillRect(0, 0, w, 170); words(c, 'கார் கடை', w / 2, 92, 110, '#ffe27a', 'center', w * .9); words(c, `${lit}.0`, w / 2, 400, 300, lit < 2 ? '#c4261c' : '#22252e', 'center'); for (let i = 0; i < 5; i++) star(c, 74 + i * 98, 680, 50, i < lit ? '#ffb400' : '#c9ccd2'); words(c, 'கேக் குடுங்க!', w / 2, 880, 100, '#22252e', 'center', w * .9); words(c, 'GIVE THE CAKE!', w / 2, 1000, 72, '#6b7280', 'center', w * .9); }
+  });
+  return g;
+}
 export const idli = () => { const white = tone(0xfbf8ee, .85), one = (x, z, y = 0) => { const m = mesh(new THREE.SphereGeometry(.1, 30, 20), white, [x, y + .03, z]); m.scale.set(1, .42, 1); return m; }, fire = mesh(new THREE.SphereGeometry(.016, 14, 12), glow(0xffb02e, 2.2), [0, .215, 0]); fire.castShadow = false; const g = group(one(0, 0), rod(.011, .13, tone(0xff5f9a, .5), [0, .135, 0]), fire); g.flame = t => { fire.scale.set(1, 1.9 + .35 * Math.sin(t * 17), 1); }; return g; };

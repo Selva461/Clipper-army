@@ -13,7 +13,7 @@ import pace  # noqa: E402
 import sfx  # noqa: E402
 import voices  # noqa: E402
 
-LONGEST = 32                                     # Avles, 1 January 2027: every line is finished, even if the Reel gets longer
+LONGEST = 75                                     # Avles, 1 January 2027: every line is finished, even if the Reel gets longer; 2 January: long enough for a stranger to follow the whole story
 EPISODES = sorted(f.stem for f in (ROOT / "cues").glob("*.json"))
 ANCHORS = {"top_hook", "lower_mid", "center_impact"}
 STYLES = {"normal", "wtf_yellow", "boss_red"}
@@ -77,6 +77,11 @@ def test_every_shot_change_is_listed(name):
     js = (ROOT / "web" / f"{name}.js").read_text(encoding="utf-8")
     cuts = [float(c) for c in re.search(r"CUTS = \[(.*?)\]", js)[1].split(",")]
     assert cuts == sorted(set(cuts)) and 0 < cuts[0] and cuts[-1] < LONGEST
+    if "const CLOCK = [" in js:                      # shots named by number, each on its own stretch of the acting clock: one branch and one stretch for each
+        shots = [int(n) for n in re.findall(r"^    (?:\} else )?if \(shot === (\d+)\) \{", js, re.M)]
+        clock = json.loads(re.search(r"const CLOCK = (\[\[.*?\]\])", js).group(1))
+        assert len(cuts) >= 5 and shots == list(range(len(cuts) + 1)) and len(clock) == len(shots) and all(a < b for a, b in clock)
+        return
     if "const SHOTS = [" in js:                      # shots named by letters, on a clock of their own: one branch for each, the last one is the else
         shots = re.findall(r"^    (?:\} else )?if \(t < ([A-Z])\) \{", js, re.M)
         assert len(cuts) >= 5 and len(shots) == len(cuts) and shots == sorted(set(shots))
