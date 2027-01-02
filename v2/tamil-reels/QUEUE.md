@@ -108,7 +108,7 @@ Situations everybody knows, each with a tag line at the end. Scripts: scripts/ev
 | 28-biryani-diet-v3 | biryani_diet | handed over for 3 January |
 | 2-fan-speed-5-v2 | pilot02_fan_speed | handed over for 2 January |
 | 36-where-is-the-cake | car_cake | live on Instagram and Facebook since 2 January 4:16 PM IST, stays up; never to YouTube |
-| 37-billa-mama-story | billa_story | 66 s, the same news told completely with Billa Mama; being drawn, then out at once on all three platforms |
+| 37-billa-mama-story | billa_story | 66 s, the same news told completely with Billa Mama; finished and handed over on 2 January 5:25 PM IST, to post at once on all three platforms |
 | demo-ad-meesai-sweets | demo_sweets | done; in tamil-reels/demo-ad/, shown to businesses, never posted without Avles |
 
 Open: `test_every_shot_change_is_listed[demo_sweets]` fails. The ad has five shots and the test expects at least six; its four cuts are listed correctly. The test was left as it is.
