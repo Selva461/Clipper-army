@@ -1,0 +1,270 @@
+{
+ "episode_id": "horoscope",
+ "title": "Love Marriage Confirmed",
+ "fps": 30,
+ "duration_sec": 18.0,
+ "preview_timestamps": [
+  1.4,
+  4.2,
+  7.1,
+  9.9,
+  12.8,
+  17.3
+ ],
+ "captions": [
+  {
+   "start": 0,
+   "end": 3.2,
+   "text": "BALA AT 27. THE STARS SAID LOVE.",
+   "anchor": "top_hook",
+   "style": "wtf_yellow"
+  },
+  {
+   "start": 3.6,
+   "end": 6.4,
+   "text": "AMMA HAS 14 OTHER STARS",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 6.6,
+   "end": 8.6,
+   "text": "SUNDAY. WHITE SHIRT.",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 11.2,
+   "end": 13.8,
+   "text": "THE OLDEST LOGIC",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 14.4,
+   "end": 18,
+   "text": "STILL WAITING TO SETTLE",
+   "anchor": "lower_mid",
+   "style": "normal"
+  }
+ ],
+ "sfx": [
+  {
+   "time": 3.72,
+   "tag": "folder",
+   "volume": 1.0,
+   "fallback_synth": "heavy_thud"
+  },
+  {
+   "time": 10.45,
+   "tag": "shirt",
+   "volume": 0.8,
+   "fallback_synth": "cloth_snap"
+  }
+ ],
+ "extra_sfx": [
+  {
+   "time": 0.05,
+   "tag": "love",
+   "volume": 0.18,
+   "fallback_synth": "magic_shield"
+  },
+  {
+   "time": 2.9,
+   "tag": "love_full",
+   "volume": 0.7,
+   "fallback_synth": "phone_ping"
+  },
+  {
+   "time": 3.45,
+   "tag": "joke_record_scratch",
+   "volume": 0.7,
+   "fallback_synth": "record_scratch"
+  },
+  {
+   "time": 7.0,
+   "tag": "pen",
+   "volume": 0.4,
+   "fallback_synth": "creak"
+  },
+  {
+   "time": 7.9,
+   "tag": "tap",
+   "volume": 0.6,
+   "fallback_synth": "sharp_click"
+  },
+  {
+   "time": 8.2,
+   "tag": "tap",
+   "volume": 0.6,
+   "fallback_synth": "sharp_click"
+  },
+  {
+   "time": 8.55,
+   "tag": "joke_dun_dun_dun",
+   "volume": 0.23,
+   "fallback_synth": "dun_dun_dun"
+  },
+  {
+   "time": 10.9,
+   "tag": "joke_crickets",
+   "volume": 0.25,
+   "fallback_synth": "crickets"
+  },
+  {
+   "time": 14.02,
+   "tag": "appa",
+   "volume": 0.35,
+   "fallback_synth": "slide_down"
+  },
+  {
+   "time": 16.75,
+   "tag": "one_more",
+   "volume": 0.5,
+   "fallback_synth": "heavy_thud"
+  },
+  {
+   "time": 17.0,
+   "tag": "joke_sad_trombone",
+   "volume": 0.45,
+   "fallback_synth": "sad_trombone"
+  }
+ ],
+ "beds": [
+  {
+   "start": 0.0,
+   "end": 3.4,
+   "kind": "dream",
+   "volume": 0.7,
+   "tune": 0
+  },
+  {
+   "start": 3.9,
+   "end": 8.5,
+   "kind": "mass",
+   "volume": 0.58,
+   "tune": 0
+  },
+  {
+   "start": 8.8,
+   "end": 10.3,
+   "kind": "sad",
+   "volume": 0.5,
+   "tune": 0
+  },
+  {
+   "start": 11.1,
+   "end": 13.8,
+   "kind": "news",
+   "volume": 0.5,
+   "tune": 0
+  },
+  {
+   "start": 14.3,
+   "end": 18.0,
+   "kind": "sad",
+   "volume": 0.55,
+   "tune": 0
+  }
+ ],
+ "voices": [
+  {
+   "start": 0.2,
+   "end": 3.1,
+   "who": "hero",
+   "text": "எனக்கு லவ் மேரேஜ் தான்! என் ராசிலயே இருக்கு!",
+   "style": "dreamy, hearts in his eyes",
+   "take": [
+    [
+     0.0,
+     1.72
+    ],
+    [
+     1.98,
+     3.45
+    ]
+   ]
+  },
+  {
+   "start": 3.6,
+   "end": 6.3,
+   "who": "amma",
+   "text": "ராசிய விடு. பதினாலு ஜாதகம் வந்துருக்கு.",
+   "style": "businesswoman with a folder",
+   "take": [
+    [
+     0.0,
+     0.73
+    ],
+    [
+     1.41,
+     2.7
+    ]
+   ]
+  },
+  {
+   "start": 6.6,
+   "end": 8.5,
+   "who": "amma",
+   "text": "சண்டே பொண்ணு பாக்க போறோம்!",
+   "style": "it is already decided",
+   "take": [
+    [
+     3.1,
+     4.46
+    ]
+   ]
+  },
+  {
+   "start": 8.9,
+   "end": 11.1,
+   "who": "hero",
+   "text": "அம்மா, நான் இன்னும் செட்டில் ஆகல!",
+   "style": "last defence",
+   "take": [
+    [
+     3.85,
+     5.51
+    ],
+    [
+     5.71,
+     6.43
+    ]
+   ]
+  },
+  {
+   "start": 11.2,
+   "end": 13.7,
+   "who": "amma",
+   "text": "கல்யாணம் பண்ணா தானா செட்டில் ஆயிடுவ!",
+   "style": "the law of every mother",
+   "take": [
+    [
+     4.86,
+     6.5
+    ]
+   ]
+  },
+  {
+   "start": 14.4,
+   "end": 16.6,
+   "who": "appa",
+   "text": "என் கிட்டயும்... அதான் சொன்னாங்க.",
+   "style": "quietly, thirty years later",
+   "take": [
+    [
+     0.0,
+     0.31
+    ],
+    [
+     1.42,
+     2.42
+    ],
+    [
+     3.1,
+     4.15
+    ]
+   ]
+  }
+ ]
+}

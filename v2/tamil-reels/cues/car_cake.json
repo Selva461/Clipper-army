@@ -1,0 +1,329 @@
+{
+ "episode_id": "car_cake",
+ "title": "Where Is the Cake?",
+ "fps": 30,
+ "duration_sec": 31.36,
+ "preview_timestamps": [
+  1.33,
+  6.08,
+  10.11,
+  14.9,
+  21.31,
+  30.5
+ ],
+ "captions": [
+  {
+   "start": 0,
+   "end": 4.73,
+   "text": "I PAID 12 LAKHS FOR THIS CAR... WHERE'S THE CAKE?",
+   "anchor": "lower_mid",
+   "style": "wtf_yellow"
+  },
+  {
+   "start": 5.18,
+   "end": 7.55,
+   "text": "SIR... FLOOR MATS FREE, PERFUME FREE!",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 8.0,
+   "end": 11.71,
+   "text": "SO... SHALL I CUT THE MAT AND FEED YOU A PIECE?",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 12.16,
+   "end": 15.77,
+   "text": "PA... WHAT DID YOU SAY WHEN I ASKED FOR A BIRTHDAY CAKE?",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 16.22,
+   "end": 19.85,
+   "text": "UM... CAKE ISN'T GOOD FOR HEALTH!",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 22.1,
+   "end": 24.4,
+   "text": "PA... THEN WHAT ABOUT US?",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 24.55,
+   "end": 28.71,
+   "text": "THE CAKE WILL GET SQUASHED... TAKE THE BUS, IT'S GOOD FOR HEALTH!",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 28.91,
+   "end": 31.36,
+   "text": "CAKE WITH A NEW CAR: YES OR NO? COMMENT!",
+   "anchor": "lower_mid",
+   "style": "wtf_yellow"
+  }
+ ],
+ "sfx": [
+  {
+   "time": 3.46,
+   "tag": "no_cake",
+   "fallback_synth": "record_scratch",
+   "volume": 0.35
+  },
+  {
+   "time": 5.59,
+   "tag": "free_mat",
+   "fallback_synth": "slide_up",
+   "volume": 0.2
+  },
+  {
+   "time": 8.24,
+   "tag": "knife_up",
+   "fallback_synth": "whoosh",
+   "volume": 0.35
+  },
+  {
+   "time": 13.64,
+   "tag": "idli",
+   "fallback_synth": "dun_dun_dun",
+   "volume": 0.35
+  },
+  {
+   "time": 16.28,
+   "tag": "hide_knife",
+   "fallback_synth": "slide_down",
+   "volume": 0.2
+  },
+  {
+   "time": 20.15,
+   "tag": "trolley",
+   "fallback_synth": "creak",
+   "volume": 0.25
+  },
+  {
+   "time": 20.73,
+   "tag": "cake_here",
+   "fallback_synth": "air_horn",
+   "volume": 0.3
+  }
+ ],
+ "voices": [
+  {
+   "start": 0.3,
+   "end": 4.48,
+   "who": "appa",
+   "text": "பன்னெண்டு லட்சம் குடுத்து கார் வாங்கிருக்கேன்... கேக் எங்க?",
+   "style": "proud at first, then a short pause and a deadly serious question",
+   "take": [
+    [
+     0,
+     1.93
+    ],
+    [
+     2.28,
+     3.14
+    ],
+    [
+     4.21,
+     5.21
+    ]
+   ],
+   "breath": 0.35
+  },
+  {
+   "start": 5.18,
+   "end": 7.3,
+   "who": "seller",
+   "text": "சார்... ஃப்ளோர் மேட் ஃப்ரீ, பெர்ஃப்யூம் ஃப்ரீ!",
+   "style": "nervous first word, then a bright sales voice, lists the gifts like treasures",
+   "take": [
+    [
+     0,
+     0.23
+    ],
+    [
+     0.66,
+     1.27
+    ],
+    [
+     1.56,
+     2.18
+    ]
+   ],
+   "breath": 0.35
+  },
+  {
+   "start": 8.0,
+   "end": 11.46,
+   "who": "appa",
+   "text": "அப்போ... மேட்ட வெட்டி உனக்கு ஊட்டி விடவா?",
+   "style": "quiet, dry sarcasm, looks at a rolled floor mat with a cake knife in his hand",
+   "take": [
+    [
+     6.37,
+     7.33
+    ],
+    [
+     7.9,
+     10.31
+    ]
+   ],
+   "breath": 0.35
+  },
+  {
+   "start": 12.16,
+   "end": 15.52,
+   "who": "hero",
+   "text": "அப்பா... என் பர்த்டேக்கு கேக் கேட்டப்போ என்ன சொன்னீங்க?",
+   "style": "innocent, slow, he knows exactly that he has caught his father",
+   "take": [
+    [
+     0,
+     0.34
+    ],
+    [
+     0.91,
+     3.56
+    ]
+   ],
+   "breath": 0.35
+  },
+  {
+   "start": 16.22,
+   "end": 19.6,
+   "who": "appa",
+   "text": "அது... கேக் உடம்புக்கு நல்லதில்லடா!",
+   "style": "caught, a long first word while he looks for an excuse, then far too firm",
+   "take": [
+    [
+     11.12,
+     12.41
+    ],
+    [
+     12.65,
+     14.75
+    ]
+   ],
+   "breath": 0.35
+  },
+  {
+   "start": 22.1,
+   "end": 24.15,
+   "who": "hero",
+   "text": "அப்பா... அப்போ நாங்க?",
+   "style": "standing outside the full car, small and worried",
+   "take": [
+    [
+     5.17,
+     7.2
+    ]
+   ],
+   "breath": 0.35
+  },
+  {
+   "start": 24.55,
+   "end": 28.46,
+   "who": "appa",
+   "text": "கேக் நசுங்கிடும்... நீங்க பஸ்ல வாங்க, உடம்புக்கு நல்லது!",
+   "style": "happy behind the wheel, caring about the cake only, the last two words are cheeky and clear",
+   "take": [
+    [
+     15.59,
+     16.73
+    ],
+    [
+     17.36,
+     18.67
+    ],
+    [
+     19.04,
+     20.01
+    ]
+   ],
+   "breath": 0.35
+  }
+ ],
+ "extra_sfx": [
+  {
+   "time": 6.69,
+   "tag": "sniff",
+   "fallback_synth": "slurp",
+   "volume": 0.2
+  },
+  {
+   "time": 28.72,
+   "tag": "engine",
+   "fallback_synth": "power_up",
+   "volume": 0.3
+  },
+  {
+   "time": 29.52,
+   "tag": "lemons",
+   "fallback_synth": "boing",
+   "volume": 0.5
+  },
+  {
+   "time": 29.4,
+   "tag": "joke",
+   "fallback_synth": "rimshot",
+   "volume": 0.45
+  }
+ ],
+ "beds": [
+  {
+   "start": 0,
+   "end": 3.4,
+   "kind": "mass",
+   "volume": 0.4,
+   "tune": 0
+  },
+  {
+   "start": 4.97,
+   "end": 11.77,
+   "kind": "sly",
+   "volume": 0.42,
+   "tune": 0
+  },
+  {
+   "start": 11.97,
+   "end": 13.58,
+   "kind": "sly",
+   "volume": 0.38,
+   "tune": -2
+  },
+  {
+   "start": 16.05,
+   "end": 19.97,
+   "kind": "sly",
+   "volume": 0.38,
+   "tune": 1
+  },
+  {
+   "start": 20.63,
+   "end": 21.75,
+   "kind": "kuthu",
+   "volume": 0.55,
+   "tune": 0
+  },
+  {
+   "start": 21.86,
+   "end": 24.5,
+   "kind": "sad",
+   "volume": 0.36,
+   "tune": 0
+  },
+  {
+   "start": 24.62,
+   "end": 31.36,
+   "kind": "kuthu",
+   "volume": 0.4,
+   "tune": 0
+  }
+ ]
+}

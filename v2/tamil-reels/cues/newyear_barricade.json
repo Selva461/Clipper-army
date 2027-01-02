@@ -1,0 +1,342 @@
+{
+ "episode_id": "newyear_barricade",
+ "title": "The Barricade Reel",
+ "fps": 30,
+ "duration_sec": 19.0,
+ "preview_timestamps": [
+  1,
+  3.5,
+  5.8,
+  8,
+  11,
+  17
+ ],
+ "captions": [
+  {
+   "start": 0,
+   "end": 2.4,
+   "text": "THEY 'BORROWED' A BARRICADE",
+   "anchor": "top_hook",
+   "style": "wtf_yellow"
+  },
+  {
+   "start": 2.6,
+   "end": 4.4,
+   "text": "AND POSTED IT.",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 4.7,
+   "end": 6.7,
+   "text": "FIRST VIEWER: THE POLICE",
+   "anchor": "lower_mid",
+   "style": "boss_red"
+  },
+  {
+   "start": 6.95,
+   "end": 9.3,
+   "text": "NEXT MORNING",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 9.8,
+   "end": 12.2,
+   "text": "REEL NUMBER 2",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 12.4,
+   "end": 14.4,
+   "text": "DIRECTOR: APPA",
+   "anchor": "lower_mid",
+   "style": "wtf_yellow"
+  },
+  {
+   "start": 16.3,
+   "end": 19,
+   "text": "REEL 1: 12 VIEWS. REEL 2: 12 MILLION.",
+   "anchor": "lower_mid",
+   "style": "wtf_yellow"
+  }
+ ],
+ "sfx": [
+  {
+   "time": 4.6,
+   "tag": "police_sees_it",
+   "volume": 0.8,
+   "fallback_synth": "horror_sting"
+  },
+  {
+   "time": 6.95,
+   "tag": "door",
+   "volume": 0.9,
+   "fallback_synth": "heavy_thud"
+  }
+ ],
+ "extra_sfx": [
+  {
+   "time": 0,
+   "tag": "engine",
+   "volume": 0.4,
+   "fallback_synth": "helicopter_roar"
+  },
+  {
+   "time": 0.1,
+   "tag": "scrape",
+   "volume": 0.7,
+   "fallback_synth": "electric_spark"
+  },
+  {
+   "time": 0.52,
+   "tag": "scrape",
+   "volume": 0.7,
+   "fallback_synth": "electric_spark"
+  },
+  {
+   "time": 0.94,
+   "tag": "scrape",
+   "volume": 0.7,
+   "fallback_synth": "electric_spark"
+  },
+  {
+   "time": 1.36,
+   "tag": "scrape",
+   "volume": 0.7,
+   "fallback_synth": "electric_spark"
+  },
+  {
+   "time": 1.78,
+   "tag": "scrape",
+   "volume": 0.7,
+   "fallback_synth": "electric_spark"
+  },
+  {
+   "time": 2.2,
+   "tag": "scrape",
+   "volume": 0.7,
+   "fallback_synth": "electric_spark"
+  },
+  {
+   "time": 12.35,
+   "tag": "clap",
+   "volume": 0.9,
+   "fallback_synth": "heavy_thud"
+  },
+  {
+   "time": 4.5,
+   "tag": "joke_record_scratch",
+   "volume": 0.7,
+   "fallback_synth": "record_scratch"
+  },
+  {
+   "time": 9.4,
+   "tag": "joke_dun_dun_dun",
+   "volume": 0.5,
+   "fallback_synth": "dun_dun_dun"
+  },
+  {
+   "time": 12.3,
+   "tag": "joke_record_scratch",
+   "volume": 0.6,
+   "fallback_synth": "record_scratch"
+  }
+ ],
+ "beds": [
+  {
+   "start": 0,
+   "end": 4.5,
+   "kind": "kuthu",
+   "volume": 0.68,
+   "tune": 0
+  },
+  {
+   "start": 4.9,
+   "end": 6.85,
+   "kind": "mass",
+   "volume": 0.5,
+   "tune": 1
+  },
+  {
+   "start": 6.95,
+   "end": 9.4,
+   "kind": "sly",
+   "volume": 0.58,
+   "tune": 0
+  },
+  {
+   "start": 9.5,
+   "end": 12.2,
+   "kind": "sad",
+   "volume": 0.54,
+   "tune": 0
+  },
+  {
+   "start": 12.45,
+   "end": 16.2,
+   "kind": "mass",
+   "volume": 0.61,
+   "tune": 0
+  },
+  {
+   "start": 16.35,
+   "end": 19,
+   "kind": "kuthu",
+   "volume": 0.72,
+   "tune": 0
+  }
+ ],
+ "voices": [
+  {
+   "start": 0.2,
+   "end": 2.5,
+   "who": "friend",
+   "text": "மச்சான்! போலீஸே பயந்துட்டாங்க டா!",
+   "style": "shouting over the wind on a bike, thrilled and very wrong",
+   "take": [
+    [
+     0.0,
+     0.73
+    ],
+    [
+     0.99,
+     2.84
+    ]
+   ]
+  },
+  {
+   "start": 2.6,
+   "end": 4.3,
+   "who": "hero",
+   "text": "இத இன்ஸ்டால போடு டா!",
+   "style": "cocky, sure he will be famous",
+   "take": [
+    [
+     0,
+     1.73
+    ]
+   ]
+  },
+  {
+   "start": 4.8,
+   "end": 6.7,
+   "who": "police",
+   "text": "சூப்பர் வீடியோ... தம்பி.",
+   "style": "quiet, delighted, dangerous",
+   "take": [
+    [
+     0.0,
+     0.46
+    ],
+    [
+     0.75,
+     1.63
+    ],
+    [
+     2.54,
+     2.87
+    ]
+   ]
+  },
+  {
+   "start": 7.8,
+   "end": 9.7,
+   "who": "police",
+   "text": "இன்னொரு வீடியோ எடுக்கலாமா?",
+   "style": "far too friendly, smiling at the door",
+   "take": [
+    [
+     4.2,
+     4.91
+    ],
+    [
+     5.07,
+     5.31
+    ],
+    [
+     5.53,
+     6.64
+    ]
+   ],
+   "gain": 1.3
+  },
+  {
+   "start": 9.8,
+   "end": 12.2,
+   "who": "hero",
+   "text": "இனிமே... இப்படி பண்ண மாட்டோம்.",
+   "style": "reading an apology like a hostage, ashamed",
+   "take": [
+    [
+     2.38,
+     3.03
+    ],
+    [
+     4.57,
+     5.68
+    ]
+   ]
+  },
+  {
+   "start": 12.3,
+   "end": 14.5,
+   "who": "appa",
+   "text": "கட்! அழுகை பத்தல!",
+   "style": "film director shouting, very disappointed",
+   "take": [
+    [
+     0.0,
+     0.62
+    ],
+    [
+     0.93,
+     1.74
+    ],
+    [
+     1.98,
+     2.3
+    ],
+    [
+     2.98,
+     3.67
+    ]
+   ]
+  },
+  {
+   "start": 14.6,
+   "end": 16.1,
+   "who": "friend",
+   "text": "இன்னொரு டேக்கா?",
+   "style": "exhausted and crying",
+   "take": [
+    [
+     3.24,
+     3.34
+    ],
+    [
+     3.7,
+     4.91
+    ]
+   ]
+  },
+  {
+   "start": 16.4,
+   "end": 18.72,
+   "who": "appa",
+   "text": "பாத்தியா? அழுதா தான் வைரல்!",
+   "style": "proud director, dry as dust",
+   "take": [
+    [
+     4.07,
+     5.24
+    ],
+    [
+     5.66,
+     6.97
+    ]
+   ]
+  }
+ ]
+}

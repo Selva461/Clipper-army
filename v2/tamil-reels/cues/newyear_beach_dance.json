@@ -1,0 +1,246 @@
+{
+ "episode_id": "newyear_beach_dance",
+ "title": "The Mystery Dancer",
+ "fps": 30,
+ "duration_sec": 19.367,
+ "preview_timestamps": [
+  1.0,
+  3.5,
+  7.0,
+  10.42,
+  12.83,
+  15.97
+ ],
+ "captions": [
+  {
+   "start": 0.0,
+   "end": 2.66,
+   "text": "BEACH PARTY. APPA MUST NOT KNOW.",
+   "anchor": "top_hook",
+   "style": "wtf_yellow"
+  },
+  {
+   "start": 5.2,
+   "end": 8.3,
+   "text": "WHO IS THAT DANCER?!",
+   "anchor": "lower_mid",
+   "style": "wtf_yellow"
+  },
+  {
+   "start": 12.11,
+   "end": 13.63,
+   "text": "WAIT.",
+   "anchor": "lower_mid",
+   "style": "wtf_yellow"
+  },
+  {
+   "start": 13.93,
+   "end": 17.04,
+   "text": "NOBODY SAW ANYBODY.",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 17.25,
+   "end": 19.35,
+   "text": "AMMA MUST NOT KNOW.",
+   "anchor": "lower_mid",
+   "style": "wtf_yellow"
+  }
+ ],
+ "sfx": [
+  {
+   "time": 11.59,
+   "tag": "hat_falls",
+   "volume": 0.8,
+   "fallback_synth": "sonic_boom"
+  },
+  {
+   "time": 2.5,
+   "tag": "firework_1",
+   "volume": 0.6,
+   "fallback_synth": "sonic_boom"
+  }
+ ],
+ "extra_sfx": [
+  {
+   "time": 4.6,
+   "tag": "crowd_gap",
+   "volume": 0.7,
+   "fallback_synth": "whoosh"
+  },
+  {
+   "time": 8.65,
+   "tag": "firework_2",
+   "volume": 0.5,
+   "fallback_synth": "sonic_boom"
+  },
+  {
+   "time": 17.25,
+   "tag": "firework_3",
+   "volume": 0.5,
+   "fallback_synth": "sonic_boom"
+  }
+ ],
+ "beds": [
+  {
+   "start": 0.0,
+   "end": 11.59,
+   "kind": "chase",
+   "volume": 1
+  },
+  {
+   "start": 17.37,
+   "end": 19.35,
+   "kind": "chase",
+   "volume": 1
+  }
+ ],
+ "voices": [
+  {
+   "start": 0.15,
+   "end": 1.8,
+   "who": "hero",
+   "text": "அப்பா தூங்கிட்டாரு டா! ஆடலாம்!",
+   "style": "excited loud whisper that becomes a shout",
+   "take": [
+    [
+     0,
+     1.06
+    ],
+    [
+     1.47,
+     1.97
+    ]
+   ]
+  },
+  {
+   "start": 2.6,
+   "end": 3.95,
+   "who": "friend",
+   "text": "ஹேப்பி நியூ இயர் மச்சான்!",
+   "style": "shouting at a party",
+   "take": [
+    [
+     0,
+     1.33
+    ]
+   ]
+  },
+  {
+   "start": 6.3,
+   "end": 7.88,
+   "who": "friend",
+   "text": "டேய்... யாருடா அந்த டான்சர்?",
+   "style": "amazed, impressed",
+   "take": [
+    [
+     1.95,
+     3.51
+    ]
+   ]
+  },
+  {
+   "start": 8.53,
+   "end": 10.25,
+   "who": "hero",
+   "text": "செம்ம ஆட்டம் டா!",
+   "style": "a true fan, thrilled",
+   "take": [
+    [
+     2.78,
+     4.48
+    ]
+   ]
+  },
+  {
+   "start": 12.43,
+   "end": 12.99,
+   "who": "hero",
+   "text": "அ... அப்பா?!",
+   "style": "voice cracks, total shock",
+   "take": [
+    [
+     8.56,
+     8.75
+    ],
+    [
+     8.94,
+     9.22
+    ]
+   ]
+  },
+  {
+   "start": 13.93,
+   "end": 16.82,
+   "who": "appa",
+   "text": "நீ என்னை பார்க்கல. நான் உன்னை பார்க்கல.",
+   "style": "stiff, quiet, embarrassed, making a secret deal",
+   "take": [
+    [
+     0,
+     1.7
+    ],
+    [
+     2.08,
+     3.18
+    ]
+   ]
+  },
+  {
+   "start": 17.37,
+   "end": 18.67,
+   "who": "appa",
+   "text": "அம்மாகிட்ட சொல்லாத!",
+   "style": "urgent whisper, scared of his wife",
+   "take": [
+    [
+     4.08,
+     5.36
+    ]
+   ]
+  }
+ ],
+ "pace": [
+  [
+   0.0,
+   0.0
+  ],
+  [
+   2.5,
+   2.5
+  ],
+  [
+   4.55,
+   4.55
+  ],
+  [
+   6.2,
+   6.2
+  ],
+  [
+   8.4,
+   8.4
+  ],
+  [
+   10.677,
+   10.2
+  ],
+  [
+   12.177,
+   11.35
+  ],
+  [
+   13.827,
+   13.0
+  ],
+  [
+   17.254,
+   16.2
+  ],
+  [
+   19.367,
+   18.0
+  ]
+ ]
+}

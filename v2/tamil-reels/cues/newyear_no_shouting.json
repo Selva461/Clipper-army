@@ -1,0 +1,284 @@
+{
+ "episode_id": "newyear_no_shouting",
+ "title": "Appa Promised Not To Shout",
+ "fps": 30,
+ "duration_sec": 18.0,
+ "preview_timestamps": [
+  1,
+  4,
+  6,
+  9.5,
+  14,
+  17
+ ],
+ "captions": [
+  {
+   "start": 0,
+   "end": 2.9,
+   "text": "APPA PROMISED: NO SHOUTING THIS YEAR",
+   "anchor": "top_hook",
+   "style": "wtf_yellow"
+  },
+  {
+   "start": 3.2,
+   "end": 4.7,
+   "text": "BALA: TIME TO TEST IT.",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 5,
+   "end": 7.4,
+   "text": "APPA IS CALM.",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 9.1,
+   "end": 10.6,
+   "text": "VERY CALM.",
+   "anchor": "lower_mid",
+   "style": "boss_red"
+  },
+  {
+   "start": 13.4,
+   "end": 15.9,
+   "text": "THE PROMISE LASTED 1 MINUTE",
+   "anchor": "lower_mid",
+   "style": "boss_red"
+  },
+  {
+   "start": 16.2,
+   "end": 18,
+   "text": "WORTH IT.",
+   "anchor": "lower_mid",
+   "style": "wtf_yellow"
+  }
+ ],
+ "sfx": [
+  {
+   "time": 3.9,
+   "tag": "regulator_click_5",
+   "volume": 1,
+   "fallback_synth": "sharp_click"
+  },
+  {
+   "time": 13.3,
+   "tag": "appa_erupts",
+   "volume": 1,
+   "fallback_synth": "sonic_boom"
+  }
+ ],
+ "extra_sfx": [
+  {
+   "time": 8.65,
+   "tag": "light_click",
+   "volume": 1,
+   "fallback_synth": "sharp_click"
+  },
+  {
+   "time": 5.2,
+   "tag": "twitch",
+   "volume": 0.6,
+   "fallback_synth": "radar_ping"
+  },
+  {
+   "time": 9.2,
+   "tag": "twitch",
+   "volume": 0.8,
+   "fallback_synth": "radar_ping"
+  },
+  {
+   "time": 9.9,
+   "tag": "twitch",
+   "volume": 0.8,
+   "fallback_synth": "radar_ping"
+  },
+  {
+   "time": 12.4,
+   "tag": "silence_ping",
+   "volume": 0.5,
+   "fallback_synth": "creak"
+  },
+  {
+   "time": 14.0,
+   "tag": "wind",
+   "volume": 0.35,
+   "fallback_synth": "helicopter_roar"
+  }
+ ],
+ "beds": [
+  {
+   "start": 0,
+   "end": 3.1,
+   "kind": "glow",
+   "volume": 0.5
+  },
+  {
+   "start": 3.1,
+   "end": 12.1,
+   "kind": "sneak",
+   "volume": 0.7
+  },
+  {
+   "start": 13.4,
+   "end": 16,
+   "kind": "chase",
+   "volume": 0.6
+  }
+ ],
+ "voices": [
+  {
+   "start": 0.1,
+   "end": 2.9,
+   "who": "appa",
+   "text": "இந்த வருஷம்... நான் கத்தவே மாட்டேன்.",
+   "style": "peaceful, holy, very pleased with himself",
+   "take": [
+    [
+     0,
+     1.45
+    ],
+    [
+     2.12,
+     2.66
+    ],
+    [
+     2.95,
+     3.56
+    ]
+   ]
+  },
+  {
+   "start": 3.2,
+   "end": 4.7,
+   "who": "hero",
+   "text": "அப்போ... ஃபேன் அஞ்சு!",
+   "style": "sly, testing his luck, cheeky",
+   "take": [
+    [
+     0,
+     0.55
+    ],
+    [
+     0.76,
+     1.81
+    ]
+   ]
+  },
+  {
+   "start": 5.0,
+   "end": 7.4,
+   "who": "appa",
+   "text": "நான்... அமைதியா... இருக்கேன்.",
+   "style": "through clenched teeth, forcing himself to stay calm",
+   "take": [
+    [
+     5.15,
+     5.45
+    ],
+    [
+     5.75,
+     6.25
+    ],
+    [
+     6.9,
+     7.88
+    ],
+    [
+     8.47,
+     9.03
+    ]
+   ]
+  },
+  {
+   "start": 7.6,
+   "end": 9.0,
+   "who": "hero",
+   "text": "ஹால் லைட்டும் ஆன்!",
+   "style": "even cheekier, singing it",
+   "take": [
+    [
+     2.48,
+     2.79
+    ],
+    [
+     3.48,
+     4.96
+    ]
+   ]
+  },
+  {
+   "start": 9.1,
+   "end": 10.7,
+   "who": "appa",
+   "text": "அமைதி... அமைதி...",
+   "style": "trembling whisper, about to explode",
+   "take": [
+    [
+     12.93,
+     13.36
+    ],
+    [
+     14.49,
+     14.93
+    ]
+   ]
+  },
+  {
+   "start": 10.8,
+   "end": 12.2,
+   "who": "hero",
+   "text": "ஏசி வாங்கலாமா பா?",
+   "style": "innocent, sweet, one step too far",
+   "take": [
+    [
+     6.04,
+     6.41
+    ],
+    [
+     6.67,
+     7.93
+    ]
+   ]
+  },
+  {
+   "start": 13.3,
+   "end": 15.8,
+   "who": "appa",
+   "text": "டேய்ய்ய்! எல்லாத்தையும் ஆஃப் பண்ணுடா!",
+   "style": "enormous sudden roar of an angry father",
+   "take": [
+    [
+     19.84,
+     20.19
+    ],
+    [
+     21.14,
+     21.64
+    ],
+    [
+     22.62,
+     22.91
+    ],
+    [
+     23.6,
+     24.37
+    ]
+   ]
+  },
+  {
+   "start": 16.1,
+   "end": 17.8,
+   "who": "hero",
+   "text": "ஹேப்பி நியூ இயர் பா...",
+   "style": "dazed, tiny, blown over by the shout",
+   "take": [
+    [
+     8.87,
+     9.95
+    ]
+   ]
+  }
+ ]
+}

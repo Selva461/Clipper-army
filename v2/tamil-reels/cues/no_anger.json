@@ -1,0 +1,273 @@
+{
+ "episode_id": "no_anger",
+ "title": "Pure Calm",
+ "fps": 30,
+ "duration_sec": 17.6,
+ "preview_timestamps": [
+  1.2,
+  3.89,
+  6.47,
+  9.1,
+  12.22,
+  15.71
+ ],
+ "captions": [
+  {
+   "start": 0.0,
+   "end": 3.1,
+   "text": "PURE CALM. DAY 1.",
+   "anchor": "top_hook",
+   "style": "wtf_yellow"
+  },
+  {
+   "start": 3.43,
+   "end": 4.8,
+   "text": "1 HOUR LATER",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 4.8,
+   "end": 7.1,
+   "text": "IT JUST TURNED GREEN!",
+   "anchor": "top_hook",
+   "style": "normal"
+  },
+  {
+   "start": 7.3,
+   "end": 9.6,
+   "text": "IN A HURRY? THEN FLY!",
+   "anchor": "top_hook",
+   "style": "normal"
+  },
+  {
+   "start": 10.48,
+   "end": 13.23,
+   "text": "APPA: \"SHOULD I FLY?\"",
+   "anchor": "top_hook",
+   "style": "normal"
+  },
+  {
+   "start": 13.37,
+   "end": 17.6,
+   "text": "PURE CALM IS BACK",
+   "anchor": "lower_mid",
+   "style": "normal"
+  }
+ ],
+ "sfx": [
+  {
+   "time": 4.47,
+   "tag": "honk",
+   "volume": 0.9,
+   "fallback_synth": "air_horn"
+  },
+  {
+   "time": 4.75,
+   "tag": "volcano",
+   "volume": 0.7,
+   "fallback_synth": "sonic_boom"
+  },
+  {
+   "time": 9.98,
+   "tag": "his_voice",
+   "volume": 0.8,
+   "fallback_synth": "record_scratch"
+  },
+  {
+   "time": 16.18,
+   "tag": "honk_again",
+   "volume": 0.9,
+   "fallback_synth": "air_horn"
+  }
+ ],
+ "extra_sfx": [
+  {
+   "time": 0.3,
+   "tag": "calm",
+   "volume": 0.4,
+   "fallback_synth": "magic_shield"
+  },
+  {
+   "time": 4.24,
+   "tag": "green",
+   "volume": 0.5,
+   "fallback_synth": "sharp_click"
+  },
+  {
+   "time": 7.25,
+   "tag": "louder",
+   "volume": 0.7,
+   "fallback_synth": "heavy_thud"
+  },
+  {
+   "time": 10.77,
+   "tag": "glasses",
+   "volume": 0.3,
+   "fallback_synth": "dun_dun_dun"
+  },
+  {
+   "time": 13.37,
+   "tag": "folded",
+   "volume": 0.6,
+   "fallback_synth": "cloth_snap"
+  },
+  {
+   "time": 14.67,
+   "tag": "one_eye",
+   "volume": 0.35,
+   "fallback_synth": "slide_up"
+  }
+ ],
+ "beds": [
+  {
+   "start": 0.0,
+   "end": 3.1,
+   "kind": "dream",
+   "volume": 0.6,
+   "tune": 0
+  },
+  {
+   "start": 3.2,
+   "end": 4.35,
+   "kind": "dream",
+   "volume": 0.5,
+   "tune": 0
+  },
+  {
+   "start": 4.91,
+   "end": 9.8,
+   "kind": "mass",
+   "volume": 0.6,
+   "tune": 1
+  },
+  {
+   "start": 13.09,
+   "end": 15.97,
+   "kind": "dream",
+   "volume": 0.5,
+   "tune": 0
+  }
+ ],
+ "voices": [
+  {
+   "start": 0.2,
+   "end": 2.72,
+   "who": "hero",
+   "text": "கோவமா? எனக்கா? Pure calm.",
+   "style": "yoga teacher",
+   "take": [
+    [
+     0.0,
+     1.5
+    ],
+    [
+     1.7,
+     2.63
+    ]
+   ]
+  },
+  {
+   "start": 4.8,
+   "end": 6.77,
+   "who": "hero",
+   "text": "யோவ்! இப்ப தானே பச்ச விழுந்துச்சு!",
+   "style": "volcano",
+   "take": [
+    [
+     3.03,
+     3.48
+    ],
+    [
+     3.69,
+     5.12
+    ]
+   ]
+  },
+  {
+   "start": 7.3,
+   "end": 8.94,
+   "who": "hero",
+   "text": "அவசரம்னா... பறந்து போ யா!",
+   "style": "volcano, second eruption",
+   "take": [
+    [
+     5.52,
+     7.14
+    ]
+   ]
+  },
+  {
+   "start": 10.48,
+   "end": 12.87,
+   "who": "appa",
+   "text": "பறக்கணுமா?",
+   "style": "quiet question from the scooter behind",
+   "take": [
+    [
+     0.0,
+     0.82
+    ],
+    [
+     1.62,
+     2.76
+    ],
+    [
+     6.37,
+     6.64
+    ]
+   ]
+  },
+  {
+   "start": 13.37,
+   "end": 15.67,
+   "who": "hero",
+   "text": "Pure calm பா... pure calm.",
+   "style": "back on the yoga mat in his head, trembling",
+   "take": [
+    [
+     7.54,
+     8.8
+    ],
+    [
+     8.99,
+     9.94
+    ]
+   ]
+  }
+ ],
+ "pace": [
+  [
+   0.0,
+   0.0
+  ],
+  [
+   3.2,
+   3.2
+  ],
+  [
+   4.7,
+   4.5
+  ],
+  [
+   7.204,
+   6.9
+  ],
+  [
+   9.904,
+   9.6
+  ],
+  [
+   13.302,
+   11.95
+  ],
+  [
+   16.097,
+   14.1
+  ],
+  [
+   17.6,
+   15
+  ]
+ ]
+}

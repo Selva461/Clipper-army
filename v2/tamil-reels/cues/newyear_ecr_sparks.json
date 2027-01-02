@@ -1,0 +1,383 @@
+{
+ "episode_id": "newyear_ecr_sparks",
+ "title": "ECR Sparks",
+ "fps": 30,
+ "quick": [
+  [
+   3.45,
+   3.8
+  ],
+  [
+   6.5,
+   7.9
+  ]
+ ],
+ "duration_sec": 24.7,
+ "preview_timestamps": [
+  1.43,
+  8.46,
+  10.42,
+  12.02,
+  15.41,
+  23.22
+ ],
+ "captions": [
+  {
+   "start": 0.0,
+   "end": 3.78,
+   "text": "NEW YEAR NIGHT ON ECR",
+   "anchor": "top_hook",
+   "style": "wtf_yellow"
+  },
+  {
+   "start": 7.51,
+   "end": 9.62,
+   "text": "SPARKS = MASS",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 11.12,
+   "end": 13.02,
+   "text": "IT IS APPA'S BIKE.",
+   "anchor": "lower_mid",
+   "style": "boss_red"
+  },
+  {
+   "start": 13.37,
+   "end": 16.61,
+   "text": "30 KM. PUSHING.",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 17.31,
+   "end": 21.86,
+   "text": "WHO PUT IT ON STATUS?",
+   "anchor": "lower_mid",
+   "style": "wtf_yellow"
+  },
+  {
+   "start": 22.38,
+   "end": 24.68,
+   "text": "NEXT STOP: MECHANIC",
+   "anchor": "lower_mid",
+   "style": "boss_red"
+  }
+ ],
+ "sfx": [
+  {
+   "time": 5.94,
+   "tag": "stand_down",
+   "volume": 0.7,
+   "fallback_synth": "heavy_thud"
+  },
+  {
+   "time": 9.77,
+   "tag": "stand_breaks",
+   "volume": 1,
+   "fallback_synth": "plate_spin"
+  }
+ ],
+ "extra_sfx": [
+  {
+   "time": 0.0,
+   "tag": "engine",
+   "volume": 0.45,
+   "fallback_synth": "helicopter_roar"
+  },
+  {
+   "time": 6.35,
+   "tag": "scrape",
+   "volume": 0.8,
+   "fallback_synth": "electric_spark"
+  },
+  {
+   "time": 7.3,
+   "tag": "scrape",
+   "volume": 0.8,
+   "fallback_synth": "electric_spark"
+  },
+  {
+   "time": 7.83,
+   "tag": "scrape",
+   "volume": 0.8,
+   "fallback_synth": "electric_spark"
+  },
+  {
+   "time": 8.35,
+   "tag": "scrape",
+   "volume": 0.9,
+   "fallback_synth": "electric_spark"
+  },
+  {
+   "time": 8.88,
+   "tag": "scrape",
+   "volume": 1,
+   "fallback_synth": "electric_spark"
+  },
+  {
+   "time": 9.36,
+   "tag": "scrape",
+   "volume": 1,
+   "fallback_synth": "electric_spark"
+  },
+  {
+   "time": 10.22,
+   "tag": "engine_dies",
+   "volume": 0.9,
+   "fallback_synth": "power_down"
+  },
+  {
+   "time": 13.49,
+   "tag": "push",
+   "volume": 0.5,
+   "fallback_synth": "creak"
+  },
+  {
+   "time": 14.93,
+   "tag": "push",
+   "volume": 0.5,
+   "fallback_synth": "creak"
+  },
+  {
+   "time": 16.67,
+   "tag": "appa",
+   "volume": 0.7,
+   "fallback_synth": "horror_sting"
+  },
+  {
+   "time": 22.59,
+   "tag": "push",
+   "volume": 0.6,
+   "fallback_synth": "creak"
+  },
+  {
+   "time": 23.63,
+   "tag": "push",
+   "volume": 0.6,
+   "fallback_synth": "creak"
+  }
+ ],
+ "beds": [
+  {
+   "start": 0.0,
+   "end": 9.72,
+   "kind": "chase",
+   "volume": 0.6
+  },
+  {
+   "start": 13.25,
+   "end": 16.61,
+   "kind": "sneak",
+   "volume": 0.7
+  },
+  {
+   "start": 22.06,
+   "end": 24.68,
+   "kind": "sneak",
+   "volume": 0.8
+  }
+ ],
+ "voices": [
+  {
+   "start": 0.29,
+   "end": 2.15,
+   "who": "friend",
+   "text": "மச்சான்! ஸ்பார்க் விடு டா!",
+   "style": "shouting over the wind on a bike, thrilled",
+   "take": [
+    [
+     0,
+     1.84
+    ]
+   ]
+  },
+  {
+   "start": 3.79,
+   "end": 5.26,
+   "who": "hero",
+   "text": "இப்போ பாரு டா!",
+   "style": "cocky film hero, shouting over the wind",
+   "take": [
+    [
+     0,
+     1.45
+    ]
+   ]
+  },
+  {
+   "start": 7.72,
+   "end": 9.29,
+   "who": "friend",
+   "text": "மாஸ் டா மச்சான்!",
+   "style": "screaming with joy",
+   "take": [
+    [
+     2.37,
+     3.92
+    ]
+   ]
+  },
+  {
+   "start": 11.12,
+   "end": 12.63,
+   "who": "hero",
+   "text": "டேய்... இது அப்பா வண்டி டா!",
+   "style": "slow horrified realisation",
+   "take": [
+    [
+     2.52,
+     2.81
+    ],
+    [
+     3.65,
+     3.96
+    ],
+    [
+     4.14,
+     4.89
+    ]
+   ]
+  },
+  {
+   "start": 13.37,
+   "end": 14.78,
+   "who": "friend",
+   "text": "வீடு எவ்வளவு தூரம்?",
+   "style": "exhausted, panting",
+   "take": [
+    [
+     9.51,
+     10.9
+    ]
+   ]
+  },
+  {
+   "start": 15.06,
+   "end": 16.24,
+   "who": "hero",
+   "text": "முப்பது கிலோமீட்டர்!",
+   "style": "exhausted, near tears",
+   "take": [
+    [
+     6.22,
+     7.38
+    ]
+   ]
+  },
+  {
+   "start": 17.31,
+   "end": 19.43,
+   "who": "appa",
+   "text": "உன் ஸ்டேட்டஸ் பார்த்தேன்.",
+   "style": "quiet, polite, deadly",
+   "take": [
+    [
+     0,
+     0.75
+    ],
+    [
+     0.99,
+     2.27
+    ]
+   ]
+  },
+  {
+   "start": 19.96,
+   "end": 21.32,
+   "who": "appa",
+   "text": "ஸ்பார்க்... நல்லா இருந்துச்சு.",
+   "style": "deadpan compliment that is really a threat",
+   "take": [
+    [
+     4.24,
+     4.85
+    ],
+    [
+     6.66,
+     7.32
+    ]
+   ]
+  },
+  {
+   "start": 22.27,
+   "end": 24.01,
+   "who": "appa",
+   "text": "தள்ளுங்க... நேரா மெக்கானிக் கடைக்கு!",
+   "style": "calm order of a king on his throne",
+   "take": [
+    [
+     9.03,
+     9.37
+    ],
+    [
+     10.48,
+     11.79
+    ]
+   ]
+  }
+ ],
+ "pace": [
+  [
+   0.0,
+   0.0
+  ],
+  [
+   3.654,
+   2.55
+  ],
+  [
+   5.689,
+   3.4
+  ],
+  [
+   5.794,
+   3.45
+  ],
+  [
+   6.144,
+   3.8
+  ],
+  [
+   7.189,
+   4.3
+  ],
+  [
+   9.519,
+   6.5
+  ],
+  [
+   9.719,
+   6.7
+  ],
+  [
+   10.919,
+   7.9
+  ],
+  [
+   11.019,
+   8.0
+  ],
+  [
+   13.069,
+   10.05
+  ],
+  [
+   16.671,
+   13.05
+  ],
+  [
+   19.861,
+   15.3
+  ],
+  [
+   21.961,
+   17.4
+  ],
+  [
+   24.7,
+   20.0
+  ]
+ ]
+}

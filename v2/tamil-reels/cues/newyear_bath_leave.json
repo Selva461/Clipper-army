@@ -1,0 +1,298 @@
+{
+ "episode_id": "newyear_bath_leave",
+ "title": "Bath Leave",
+ "fps": 30,
+ "duration_sec": 19.5,
+ "preview_timestamps": [
+  1,
+  3.5,
+  7,
+  9.8,
+  12,
+  17.5
+ ],
+ "captions": [
+  {
+   "start": 0,
+   "end": 2.5,
+   "text": "NO WATER = WORK FROM HOME",
+   "anchor": "top_hook",
+   "style": "wtf_yellow"
+  },
+  {
+   "start": 2.7,
+   "end": 4.6,
+   "text": "NO OFFICE = NO BATH",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 5.0,
+   "end": 6.0,
+   "text": "DAY 1",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 6.0,
+   "end": 7.1,
+   "text": "DAY 4",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 7.1,
+   "end": 8.4,
+   "text": "DAY 9",
+   "anchor": "lower_mid",
+   "style": "boss_red"
+  },
+  {
+   "start": 8.8,
+   "end": 10.9,
+   "text": "THE NEIGHBOURS CALLED",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 13.3,
+   "end": 15.7,
+   "text": "EVEN THE SKY HAS A NOSE",
+   "anchor": "lower_mid",
+   "style": "boss_red"
+  },
+  {
+   "start": 16.1,
+   "end": 19.5,
+   "text": "HE SAVED THE CITY",
+   "anchor": "lower_mid",
+   "style": "wtf_yellow"
+  }
+ ],
+ "sfx": [
+  {
+   "time": 8.45,
+   "tag": "door",
+   "volume": 0.8,
+   "fallback_synth": "heavy_thud"
+  },
+  {
+   "time": 15.75,
+   "tag": "thunder",
+   "volume": 1,
+   "fallback_synth": "sonic_boom"
+  }
+ ],
+ "extra_sfx": [
+  {
+   "time": 5.0,
+   "tag": "day",
+   "volume": 0.6,
+   "fallback_synth": "sharp_click"
+  },
+  {
+   "time": 6.0,
+   "tag": "day",
+   "volume": 0.6,
+   "fallback_synth": "sharp_click"
+  },
+  {
+   "time": 7.1,
+   "tag": "day",
+   "volume": 0.8,
+   "fallback_synth": "horror_sting"
+  },
+  {
+   "time": 12.95,
+   "tag": "laptop_shuts",
+   "volume": 0.6,
+   "fallback_synth": "heavy_thud"
+  },
+  {
+   "time": 2.5,
+   "tag": "joke_air_horn",
+   "volume": 0.4,
+   "fallback_synth": "air_horn"
+  },
+  {
+   "time": 8.5,
+   "tag": "joke_record_scratch",
+   "volume": 0.6,
+   "fallback_synth": "record_scratch"
+  },
+  {
+   "time": 12.95,
+   "tag": "joke_slide_down",
+   "volume": 0.32,
+   "fallback_synth": "slide_down"
+  },
+  {
+   "time": 18.3,
+   "tag": "joke_rimshot",
+   "volume": 0.6,
+   "fallback_synth": "rimshot"
+  }
+ ],
+ "beds": [
+  {
+   "start": 0,
+   "end": 2.5,
+   "kind": "news",
+   "volume": 0.58,
+   "tune": 1
+  },
+  {
+   "start": 2.65,
+   "end": 8.4,
+   "kind": "kuthu",
+   "volume": 0.68,
+   "tune": 3
+  },
+  {
+   "start": 8.6,
+   "end": 12.9,
+   "kind": "sly",
+   "volume": 0.58,
+   "tune": 0
+  },
+  {
+   "start": 13.1,
+   "end": 15.7,
+   "kind": "news",
+   "volume": 0.58,
+   "tune": 1
+  },
+  {
+   "start": 16.0,
+   "end": 19.5,
+   "kind": "kuthu",
+   "volume": 0.72,
+   "tune": 3
+  }
+ ],
+ "voices": [
+  {
+   "start": 0.2,
+   "end": 2.5,
+   "who": "news",
+   "text": "தண்ணி பஞ்சம்! வீட்லயே வேலை பாருங்க!",
+   "style": "dramatic late night newsreader",
+   "take": [
+    [
+     0.0,
+     0.7
+    ],
+    [
+     1.32,
+     2.77
+    ]
+   ]
+  },
+  {
+   "start": 2.8,
+   "end": 4.6,
+   "who": "hero",
+   "text": "அப்போ... குளிக்க வேணாம்!",
+   "style": "the happiest day of his life",
+   "take": [
+    [
+     0.0,
+     0.14
+    ],
+    [
+     0.31,
+     0.49
+    ],
+    [
+     0.95,
+     1.95
+    ]
+   ]
+  },
+  {
+   "start": 5.2,
+   "end": 7.0,
+   "who": "hero",
+   "text": "ஊருக்காக தண்ணி சேவ் பண்றேன்!",
+   "style": "proud public servant",
+   "take": [
+    [
+     2.35,
+     3.15
+    ],
+    [
+     3.31,
+     4.39
+    ]
+   ]
+  },
+  {
+   "start": 8.8,
+   "end": 10.9,
+   "who": "amma",
+   "text": "பக்கத்து வீட்ல இருந்து கம்ப்ளைன்ட்!",
+   "style": "furious, speaking with her nose pinched shut",
+   "take": [
+    [
+     0.0,
+     0.13
+    ],
+    [
+     0.33,
+     1.13
+    ],
+    [
+     1.32,
+     2.3
+    ]
+   ]
+  },
+  {
+   "start": 11.3,
+   "end": 12.9,
+   "who": "hero",
+   "text": "கேமரால நாத்தம் வராது மா!",
+   "style": "smug, he has thought of everything",
+   "take": [
+    [
+     5.02,
+     6.85
+    ]
+   ]
+  },
+  {
+   "start": 13.3,
+   "end": 16.1,
+   "who": "news",
+   "text": "நாத்தம் தாங்காம... மேகமே அழுதுருச்சு!",
+   "style": "sensational, choking a little",
+   "take": [
+    [
+     3.17,
+     4.63
+    ],
+    [
+     4.84,
+     6.52
+    ]
+   ]
+  },
+  {
+   "start": 16.3,
+   "end": 18.6,
+   "who": "amma",
+   "text": "மழை வந்தாச்சு... இப்போ குளி டா!",
+   "style": "triumphant order, laughing in the rain",
+   "take": [
+    [
+     2.7,
+     3.7
+    ],
+    [
+     4.15,
+     4.91
+    ]
+   ]
+  }
+ ]
+}

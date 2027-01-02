@@ -1,0 +1,710 @@
+{
+ "episode_id": "billa_story",
+ "title": "Billa Mama and the Cake: the whole story",
+ "fps": 30,
+ "duration_sec": 65.86,
+ "preview_timestamps": [
+  1,
+  6.58,
+  15.21,
+  35.64,
+  42.07,
+  63.06
+ ],
+ "captions": [
+  {
+   "start": 0,
+   "end": 1.76,
+   "text": "THIS IS OUR BILLA MAMA...",
+   "anchor": "lower_mid",
+   "style": "wtf_yellow"
+  },
+  {
+   "start": 1.76,
+   "end": 4.85,
+   "text": "FOR ONE CAKE, HE SHOOK THE WHOLE TOWN!",
+   "anchor": "lower_mid",
+   "style": "wtf_yellow"
+  },
+  {
+   "start": 5.3,
+   "end": 7.26,
+   "text": "A WHILE AGO WE BOUGHT A 12 LAKH CAR",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 7.26,
+   "end": 9.31,
+   "text": "FROM THIS SHOWROOM",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 9.76,
+   "end": 13.48,
+   "text": "HAPPY NEW YEAR! WHERE'S MY NEW YEAR CAKE?",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 13.93,
+   "end": 17.89,
+   "text": "CAKE? SIR... WE SELL CARS, NOT CAKES!",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 18.34,
+   "end": 22.31,
+   "text": "A 12 LAKH RUPEE CAR... AND NOT EVEN ONE CAKE?",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 22.76,
+   "end": 25.24,
+   "text": "SIR... ONLY THE \"HAPPY NEW YEAR\" IS FREE!",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 25.69,
+   "end": 28.64,
+   "text": "FRIENDS... I HAVE 12 LAKH FOLLOWERS!",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 28.64,
+   "end": 31.41,
+   "text": "AM I NOT WORTH ONE CAKE?",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 31.86,
+   "end": 33.16,
+   "text": "THE VIDEO WENT VIRAL!",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 33.16,
+   "end": 36.93,
+   "text": "ANGRY FOLLOWERS GAVE THE SHOP ONE STAR!",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 37.63,
+   "end": 40.07,
+   "text": "OH NO... OUR STARS ARE FALLING, SIR!",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 40.92,
+   "end": 44.81,
+   "text": "BROTHER... SHOULDN'T THE BUYER GIVE THE CAKE?",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 45.63,
+   "end": 48.82,
+   "text": "SISTER... WHOSE SIDE ARE YOU ON?",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 49.82,
+   "end": 51.53,
+   "text": "BROTHER-IN-LAW... HERE'S YOUR CAKE!",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 51.98,
+   "end": 53.94,
+   "text": "BROTHER-IN-LAW... THIS IS AN IDLI!",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 54.51,
+   "end": 57.92,
+   "text": "IF IT HAS A CANDLE... IT'S A CAKE!",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 58.37,
+   "end": 62.56,
+   "text": "FRIENDS... THIS CAKE CAME WITHOUT SAMBAR!",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 63.31,
+   "end": 65.86,
+   "text": "WHO GIVES THE CAKE: BUYER OR SHOWROOM? COMMENT!",
+   "anchor": "lower_mid",
+   "style": "wtf_yellow"
+  }
+ ],
+ "sfx": [
+  {
+   "time": 9.66,
+   "tag": "new_year",
+   "fallback_synth": "doorbell",
+   "volume": 0.2
+  },
+  {
+   "time": 17.69,
+   "tag": "no_cake",
+   "fallback_synth": "record_scratch",
+   "volume": 0.3
+  },
+  {
+   "time": 23.32,
+   "tag": "card",
+   "fallback_synth": "slide_up",
+   "volume": 0.2
+  },
+  {
+   "time": 40.06,
+   "tag": "one_left",
+   "fallback_synth": "sad_trombone",
+   "volume": 0.3
+  },
+  {
+   "time": 48.62,
+   "tag": "sister",
+   "fallback_synth": "crickets",
+   "volume": 0.3
+  },
+  {
+   "time": 53.74,
+   "tag": "its_idli",
+   "fallback_synth": "dun_dun_dun",
+   "volume": 0.3
+  },
+  {
+   "time": 62.76,
+   "tag": "bonk",
+   "fallback_synth": "boing",
+   "volume": 0.5
+  },
+  {
+   "time": 63.26,
+   "tag": "joke",
+   "fallback_synth": "rimshot",
+   "volume": 0.45
+  }
+ ],
+ "voices": [
+  {
+   "start": 0.3,
+   "end": 4.6,
+   "who": "hero",
+   "text": "இவர் தான் எங்க பில்லா மாமா... ஒரே ஒரு கேக்குக்காக, ஊரையே கலக்கிட்டாரு!",
+   "style": "proud like a presenter on a stage, introducing a legend, giggling a little",
+   "take": [
+    [
+     0,
+     1.5
+    ],
+    [
+     1.58,
+     3.34
+    ],
+    [
+     3.42,
+     4.54
+    ]
+   ],
+   "breath": 0.3
+  },
+  {
+   "start": 5.3,
+   "end": 9.06,
+   "who": "hero",
+   "text": "கொஞ்ச நாள் முன்னாடி, இந்த ஷோரூம்ல பன்னெண்டு லட்சத்துக்கு கார் வாங்குனோம்.",
+   "style": "telling a story calmly and clearly, as if it began long ago",
+   "take": [
+    [
+     5.64,
+     6.64
+    ],
+    [
+     6.72,
+     7.94
+    ],
+    [
+     8.02,
+     9.57
+    ]
+   ],
+   "breath": 0.3
+  },
+  {
+   "start": 9.76,
+   "end": 13.23,
+   "who": "mama",
+   "text": "ஹேப்பி நியூ இயர்! என் நியூ இயர் கேக் எங்க?",
+   "style": "bursting in, hugely happy, then the question as if the answer were obvious",
+   "take": [
+    [
+     0,
+     3.45
+    ]
+   ],
+   "breath": 0.3
+  },
+  {
+   "start": 13.93,
+   "end": 17.64,
+   "who": "seller",
+   "text": "கேக்கா? சார்... நாங்க கார் விக்கிறோம், கேக் இல்ல!",
+   "style": "confused, looks around, then very polite, each word clear",
+   "take": [
+    [
+     0,
+     0.8
+    ],
+    [
+     1.43,
+     4.15
+    ]
+   ],
+   "breath": 0.35
+  },
+  {
+   "start": 18.34,
+   "end": 22.06,
+   "who": "mama",
+   "text": "பன்னெண்டு லட்ச ரூபா கார்... ஒரு கேக் கூட இல்லையா?",
+   "style": "offended and loud, then a short pause and real heartbreak on the word cake",
+   "take": [
+    [
+     3.98,
+     4.24
+    ],
+    [
+     4.72,
+     6.18
+    ],
+    [
+     6.54,
+     6.84
+    ],
+    [
+     6.96,
+     8.3
+    ]
+   ],
+   "breath": 0.26
+  },
+  {
+   "start": 22.76,
+   "end": 24.99,
+   "who": "seller",
+   "text": "சார்... ஹேப்பி நியூ இயர் மட்டும் தான் ஃப்ரீ!",
+   "style": "very polite, proud of a gift that is no gift",
+   "take": [
+    [
+     5.62,
+     5.93
+    ],
+    [
+     6.55,
+     8.15
+    ]
+   ],
+   "breath": 0.3
+  },
+  {
+   "start": 25.69,
+   "end": 31.16,
+   "who": "mama",
+   "text": "மக்களே... எனக்கு பன்னெண்டு லட்சம் ஃபாலோவர்ஸ்! ஒரு கேக்குக்கு கூட நான் வொர்த் இல்லையா?",
+   "style": "close to tears, speaking into a phone to all followers, first proud of the number, then a small sob",
+   "take": [
+    [
+     8.82,
+     10.03
+    ],
+    [
+     10.1,
+     10.48
+    ],
+    [
+     10.59,
+     11.95
+    ],
+    [
+     12.32,
+     12.8
+    ],
+    [
+     12.9,
+     14.73
+    ]
+   ],
+   "breath": 0.35
+  },
+  {
+   "start": 31.86,
+   "end": 36.68,
+   "who": "hero",
+   "text": "வீடியோ வைரல்! கோவத்துல ஃபாலோவர்ஸ், ஷோரூமுக்கு ஒத்த ஸ்டாரா குடுத்து தள்ளிட்டாங்க!",
+   "style": "excited like a cricket commentator, fast but every word clear",
+   "take": [
+    [
+     10.3,
+     11.44
+    ],
+    [
+     11.82,
+     14.15
+    ],
+    [
+     14.23,
+     15.42
+    ]
+   ],
+   "breath": 0.35
+  },
+  {
+   "start": 37.63,
+   "end": 39.82,
+   "who": "seller",
+   "text": "ஐயோ... ஸ்டார் எல்லாம் கொட்டுது சார்!",
+   "style": "pure panic, things are crashing down around him",
+   "take": [
+    [
+     9.12,
+     11.29
+    ]
+   ],
+   "breath": 0.1
+  },
+  {
+   "start": 40.92,
+   "end": 44.56,
+   "who": "amma",
+   "text": "டேய் தம்பி... கார் வாங்குனவங்க தானே கேக் குடுக்கணும்?",
+   "style": "calm and sharp, an elder sister who has found the mistake",
+   "take": [
+    [
+     0,
+     0.41
+    ],
+    [
+     0.6,
+     1.11
+    ],
+    [
+     1.62,
+     3.78
+    ]
+   ],
+   "breath": 0.35
+  },
+  {
+   "start": 45.63,
+   "end": 48.57,
+   "who": "mama",
+   "text": "அக்கா... நீ யார் பக்கம்?",
+   "style": "deeply betrayed, slowly",
+   "take": [
+    [
+     15.22,
+     15.61
+    ],
+    [
+     15.74,
+     16.49
+    ],
+    [
+     16.7,
+     17.78
+    ],
+    [
+     17.95,
+     18.14
+    ]
+   ],
+   "breath": 0.3
+  },
+  {
+   "start": 49.82,
+   "end": 51.28,
+   "who": "appa",
+   "text": "மச்சான்... இந்தா கேக்!",
+   "style": "proud, like a man who has solved everything",
+   "take": [
+    [
+     0,
+     0.6
+    ],
+    [
+     1.58,
+     2.02
+    ]
+   ],
+   "breath": 0.4
+  },
+  {
+   "start": 51.98,
+   "end": 53.69,
+   "who": "mama",
+   "text": "மச்சான்... இது இட்லி!",
+   "style": "flat disbelief after a pause",
+   "take": [
+    [
+     18.47,
+     19.08
+    ],
+    [
+     19.47,
+     20.16
+    ]
+   ],
+   "breath": 0.45
+  },
+  {
+   "start": 54.51,
+   "end": 57.67,
+   "who": "appa",
+   "text": "மெழுகுவத்தி இருந்தா... கேக் தான்!",
+   "style": "calm and final, a law of nature, dry as dust",
+   "take": [
+    [
+     3.14,
+     3.67
+    ],
+    [
+     6.41,
+     7.61
+    ],
+    [
+     8.34,
+     8.85
+    ]
+   ],
+   "breath": 0.45
+  },
+  {
+   "start": 58.37,
+   "end": 62.31,
+   "who": "mama",
+   "text": "மக்களே... இந்த கேக்குக்கு சாம்பார் கூட தரல!",
+   "style": "close to tears again, the same voice as in the first video, a complaint to all followers",
+   "take": [
+    [
+     20.8,
+     21.41
+    ],
+    [
+     21.57,
+     22.19
+    ],
+    [
+     22.36,
+     22.56
+    ],
+    [
+     22.7,
+     24.84
+    ]
+   ],
+   "breath": 0.4
+  }
+ ],
+ "extra_sfx": [
+  {
+   "time": 0.9,
+   "tag": "rain0",
+   "fallback_synth": "phone_ping",
+   "volume": 0.13
+  },
+  {
+   "time": 1.32,
+   "tag": "rain1",
+   "fallback_synth": "phone_ping",
+   "volume": 0.13
+  },
+  {
+   "time": 1.74,
+   "tag": "rain2",
+   "fallback_synth": "phone_ping",
+   "volume": 0.13
+  },
+  {
+   "time": 2.16,
+   "tag": "rain3",
+   "fallback_synth": "phone_ping",
+   "volume": 0.13
+  },
+  {
+   "time": 2.58,
+   "tag": "rain4",
+   "fallback_synth": "phone_ping",
+   "volume": 0.13
+  },
+  {
+   "time": 3.0,
+   "tag": "rain5",
+   "fallback_synth": "phone_ping",
+   "volume": 0.13
+  },
+  {
+   "time": 3.42,
+   "tag": "rain6",
+   "fallback_synth": "phone_ping",
+   "volume": 0.13
+  },
+  {
+   "time": 3.84,
+   "tag": "rain7",
+   "fallback_synth": "phone_ping",
+   "volume": 0.13
+  },
+  {
+   "time": 34.71,
+   "tag": "rate0",
+   "fallback_synth": "phone_ping",
+   "volume": 0.2
+  },
+  {
+   "time": 35.18,
+   "tag": "rate1",
+   "fallback_synth": "phone_ping",
+   "volume": 0.2
+  },
+  {
+   "time": 35.66,
+   "tag": "rate2",
+   "fallback_synth": "phone_ping",
+   "volume": 0.2
+  },
+  {
+   "time": 36.13,
+   "tag": "rate3",
+   "fallback_synth": "phone_ping",
+   "volume": 0.2
+  },
+  {
+   "time": 38.4,
+   "tag": "star0",
+   "fallback_synth": "phone_ping",
+   "volume": 0.24
+  },
+  {
+   "time": 38.92,
+   "tag": "star1",
+   "fallback_synth": "phone_ping",
+   "volume": 0.24
+  },
+  {
+   "time": 39.34,
+   "tag": "star2",
+   "fallback_synth": "phone_ping",
+   "volume": 0.24
+  },
+  {
+   "time": 39.76,
+   "tag": "star3",
+   "fallback_synth": "phone_ping",
+   "volume": 0.24
+  }
+ ],
+ "beds": [
+  {
+   "start": 0,
+   "end": 5.03,
+   "kind": "mass",
+   "volume": 0.42,
+   "tune": 0
+  },
+  {
+   "start": 5.08,
+   "end": 9.49,
+   "kind": "sly",
+   "volume": 0.38,
+   "tune": 1
+  },
+  {
+   "start": 9.54,
+   "end": 17.64,
+   "kind": "kuthu",
+   "volume": 0.4,
+   "tune": 0
+  },
+  {
+   "start": 18.12,
+   "end": 22.49,
+   "kind": "sad",
+   "volume": 0.38,
+   "tune": 0
+  },
+  {
+   "start": 22.54,
+   "end": 25.42,
+   "kind": "sly",
+   "volume": 0.4,
+   "tune": 0
+  },
+  {
+   "start": 25.47,
+   "end": 31.59,
+   "kind": "sad",
+   "volume": 0.42,
+   "tune": 0
+  },
+  {
+   "start": 31.64,
+   "end": 39.96,
+   "kind": "kuthu",
+   "volume": 0.48,
+   "tune": 0
+  },
+  {
+   "start": 40.57,
+   "end": 48.57,
+   "kind": "sly",
+   "volume": 0.38,
+   "tune": -2
+  },
+  {
+   "start": 49.27,
+   "end": 53.69,
+   "kind": "mass",
+   "volume": 0.38,
+   "tune": 1
+  },
+  {
+   "start": 54.29,
+   "end": 58.1,
+   "kind": "sly",
+   "volume": 0.36,
+   "tune": 1
+  },
+  {
+   "start": 58.15,
+   "end": 62.31,
+   "kind": "sad",
+   "volume": 0.4,
+   "tune": 0
+  },
+  {
+   "start": 63.66,
+   "end": 65.86,
+   "kind": "kuthu",
+   "volume": 0.5,
+   "tune": 0
+  }
+ ]
+}

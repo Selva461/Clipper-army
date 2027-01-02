@@ -1,0 +1,330 @@
+{
+ "episode_id": "state_first",
+ "title": "State First",
+ "fps": 30,
+ "duration_sec": 22.5,
+ "preview_timestamps": [
+  1.8,
+  5.2,
+  8.8,
+  12.2,
+  15.8,
+  20.7
+ ],
+ "captions": [
+  {
+   "start": 0,
+   "end": 2.6,
+   "text": "SCHOOL DAYS. FUTURE TOPPER.",
+   "anchor": "top_hook",
+   "style": "wtf_yellow"
+  },
+  {
+   "start": 2.9,
+   "end": 5.2,
+   "text": "APPA HAS A SMALLER DREAM",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 7.2,
+   "end": 9.6,
+   "text": "HE KNOWS THIS SPEECH",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 9.8,
+   "end": 13.1,
+   "text": "RESULT DAY: HE HID THE REMOTE",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 13.4,
+   "end": 15.0,
+   "text": "STRATEGY",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 15.2,
+   "end": 17.3,
+   "text": "FIRST SUBJECT: MILK",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 19.3,
+   "end": 22.5,
+   "text": "FIRST. AT LAST.",
+   "anchor": "lower_mid",
+   "style": "normal"
+  }
+ ],
+ "sfx": [
+  {
+   "time": 0.05,
+   "tag": "wind",
+   "volume": 0.6,
+   "fallback_synth": "whoosh"
+  },
+  {
+   "time": 2.75,
+   "tag": "switch",
+   "volume": 1.0,
+   "fallback_synth": "sharp_click"
+  }
+ ],
+ "extra_sfx": [
+  {
+   "time": 1.25,
+   "tag": "book_up",
+   "volume": 0.6,
+   "fallback_synth": "sonic_boom"
+  },
+  {
+   "time": 2.78,
+   "tag": "joke_record_scratch",
+   "volume": 0.7,
+   "fallback_synth": "record_scratch"
+  },
+  {
+   "time": 4.6,
+   "tag": "coffee_sip",
+   "volume": 0.7,
+   "fallback_synth": "slurp"
+  },
+  {
+   "time": 6.05,
+   "tag": "stamp",
+   "volume": 0.6,
+   "fallback_synth": "heavy_thud"
+  },
+  {
+   "time": 9.72,
+   "tag": "flashback",
+   "volume": 0.6,
+   "fallback_synth": "whoosh"
+  },
+  {
+   "time": 9.85,
+   "tag": "run",
+   "volume": 0.5,
+   "fallback_synth": "cartoon_sprint"
+  },
+  {
+   "time": 11.6,
+   "tag": "joke_dun_dun_dun",
+   "volume": 0.35,
+   "fallback_synth": "dun_dun_dun"
+  },
+  {
+   "time": 13.35,
+   "tag": "shrinks",
+   "volume": 0.15,
+   "fallback_synth": "slide_down"
+  },
+  {
+   "time": 14.95,
+   "tag": "joke_crickets",
+   "volume": 0.3,
+   "fallback_synth": "crickets"
+  },
+  {
+   "time": 15.3,
+   "tag": "appa",
+   "volume": 0.35,
+   "fallback_synth": "horror_sting"
+  },
+  {
+   "time": 16.8,
+   "tag": "tumbler",
+   "volume": 0.3,
+   "fallback_synth": "plate_clang"
+  },
+  {
+   "time": 19.35,
+   "tag": "milk",
+   "volume": 0.45,
+   "fallback_synth": "air_horn"
+  },
+  {
+   "time": 22.25,
+   "tag": "paper",
+   "volume": 0.5,
+   "fallback_synth": "cloth_snap"
+  },
+  {
+   "time": 17.5,
+   "tag": "map_zoom",
+   "volume": 0.9,
+   "fallback_synth": "map_zoom"
+  }
+ ],
+ "beds": [
+  {
+   "start": 0.0,
+   "end": 2.7,
+   "kind": "mass",
+   "volume": 0.75,
+   "tune": 1
+  },
+  {
+   "start": 2.95,
+   "end": 9.6,
+   "kind": "sly",
+   "volume": 0.55,
+   "tune": 0
+  },
+  {
+   "start": 9.75,
+   "end": 11.5,
+   "kind": "kuthu",
+   "volume": 0.5,
+   "tune": 1
+  },
+  {
+   "start": 11.65,
+   "end": 13.1,
+   "kind": "sly",
+   "volume": 0.5,
+   "tune": 1
+  },
+  {
+   "start": 15.2,
+   "end": 17.4,
+   "kind": "sly",
+   "volume": 0.5,
+   "tune": 0
+  },
+  {
+   "start": 19.1,
+   "end": 20.8,
+   "kind": "kuthu",
+   "volume": 0.72,
+   "tune": 0
+  },
+  {
+   "start": 20.9,
+   "end": 22.5,
+   "kind": "dream",
+   "volume": 0.55,
+   "tune": 0
+  }
+ ],
+ "voices": [
+  {
+   "start": 0.2,
+   "end": 2.6,
+   "who": "hero",
+   "text": "அப்பா! இந்த வருஷம் நான் தான் ஸ்டேட் ஃபர்ஸ்ட்!",
+   "style": "film hero oath, hand on a thick book",
+   "take": [
+    [
+     0.0,
+     0.44
+    ],
+    [
+     0.71,
+     2.73
+    ]
+   ]
+  },
+  {
+   "start": 2.9,
+   "end": 5.1,
+   "who": "appa",
+   "text": "மொதல்ல மேத்ஸ்ல முப்பத்தஞ்சு எடு.",
+   "style": "calm, sipping filter coffee",
+   "take": [
+    [
+     0.0,
+     1.97
+    ]
+   ]
+  },
+  {
+   "start": 5.4,
+   "end": 7.0,
+   "who": "hero",
+   "text": "நான் சீரியஸா சொல்றேன் பா!",
+   "style": "wounded pride",
+   "take": [
+    [
+     3.13,
+     4.8
+    ]
+   ]
+  },
+  {
+   "start": 7.3,
+   "end": 9.6,
+   "who": "appa",
+   "text": "போன வருஷமும் இதே டயலாக் தான்.",
+   "style": "bored, he knows it by heart",
+   "take": [
+    [
+     2.37,
+     4.34
+    ]
+   ]
+  },
+  {
+   "start": 9.8,
+   "end": 13.1,
+   "who": "appa",
+   "text": "ரிசல்ட் அன்னைக்கு டிவி ரிமோட்ட ஒளிச்சுட்டு ஓடுனியே!",
+   "style": "slowly enjoying the evidence",
+   "take": [
+    [
+     4.74,
+     7.94
+    ]
+   ]
+  },
+  {
+   "start": 13.4,
+   "end": 15.05,
+   "who": "hero",
+   "text": "அது... ஸ்ட்ராட்டஜி பா.",
+   "style": "caught, tiny",
+   "take": [
+    [
+     5.2,
+     7.02
+    ]
+   ]
+  },
+  {
+   "start": 15.3,
+   "end": 17.2,
+   "who": "appa",
+   "text": "போ! போய் பால் வாங்கிட்டு வா.",
+   "style": "end of the discussion",
+   "take": [
+    [
+     8.34,
+     8.57
+    ],
+    [
+     8.9,
+     9.71
+    ]
+   ]
+  },
+  {
+   "start": 19.5,
+   "end": 21.7,
+   "who": "hero",
+   "text": "அப்பா! க்யூல நான் தான் ஃபர்ஸ்ட்!",
+   "style": "bursting with pride, milk packet as a trophy",
+   "take": [
+    [
+     7.42,
+     9.62
+    ]
+   ]
+  }
+ ]
+}

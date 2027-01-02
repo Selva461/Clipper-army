@@ -1,0 +1,340 @@
+{
+ "episode_id": "biryani_diet",
+ "title": "Zero Oil, Zero Carbs",
+ "fps": 30,
+ "duration_sec": 19.667,
+ "preview_timestamps": [
+  1.4,
+  4.2,
+  7.18,
+  10.28,
+  13.96,
+  18.24
+ ],
+ "captions": [
+  {
+   "start": 0.0,
+   "end": 3.4,
+   "text": "NEW YEAR. NO RICE.",
+   "anchor": "top_hook",
+   "style": "wtf_yellow"
+  },
+  {
+   "start": 3.8,
+   "end": 5.69,
+   "text": "OK DEAR, AS YOU WISH",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 5.71,
+   "end": 9.18,
+   "text": "I MADE JUST A LITTLE... MUTTON BIRYANI",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 9.76,
+   "end": 13.01,
+   "text": "AMMA, THE DIET ONLY STARTS ON MONDAY!",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 13.13,
+   "end": 15.51,
+   "text": "GIVE ME THAT LEG PIECE!",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 16.09,
+   "end": 19.64,
+   "text": "UM... APPA TOOK IT",
+   "anchor": "lower_mid",
+   "style": "normal"
+  }
+ ],
+ "sfx": [
+  {
+   "time": 1.75,
+   "tag": "chips_land",
+   "volume": 0.5,
+   "fallback_synth": "heavy_thud"
+  },
+  {
+   "time": 17.21,
+   "tag": "caught",
+   "volume": 0.8,
+   "fallback_synth": "horror_sting"
+  }
+ ],
+ "extra_sfx": [
+  {
+   "time": 1.15,
+   "tag": "throw",
+   "volume": 0.6,
+   "fallback_synth": "whoosh"
+  },
+  {
+   "time": 3.5,
+   "tag": "joke_rimshot",
+   "volume": 0.4,
+   "fallback_synth": "rimshot"
+  },
+  {
+   "time": 4.55,
+   "tag": "side_eye",
+   "volume": 0.3,
+   "fallback_synth": "creak"
+  },
+  {
+   "time": 5.92,
+   "tag": "lid",
+   "volume": 0.25,
+   "fallback_synth": "plate_clang"
+  },
+  {
+   "time": 7.34,
+   "tag": "lid_opens",
+   "volume": 0.9,
+   "fallback_synth": "magic_shield"
+  },
+  {
+   "time": 8.66,
+   "tag": "nila",
+   "volume": 0.4,
+   "fallback_synth": "slide_up"
+  },
+  {
+   "time": 9.53,
+   "tag": "plate",
+   "volume": 0.6,
+   "fallback_synth": "plate_clang"
+  },
+  {
+   "time": 9.5,
+   "tag": "dash",
+   "volume": 0.5,
+   "fallback_synth": "cartoon_sprint"
+  },
+  {
+   "time": 13.66,
+   "tag": "jab",
+   "volume": 0.3,
+   "fallback_synth": "sharp_click"
+  },
+  {
+   "time": 15.69,
+   "tag": "joke_record_scratch",
+   "volume": 0.6,
+   "fallback_synth": "record_scratch"
+  },
+  {
+   "time": 17.24,
+   "tag": "joke_dun_dun_dun",
+   "volume": 0.5,
+   "fallback_synth": "dun_dun_dun"
+  },
+  {
+   "time": 18.14,
+   "tag": "joke_crickets",
+   "volume": 0.3,
+   "fallback_synth": "crickets"
+  }
+ ],
+ "beds": [
+  {
+   "start": 0.0,
+   "end": 3.4,
+   "kind": "mass",
+   "volume": 0.62,
+   "tune": 0
+  },
+  {
+   "start": 3.7,
+   "end": 7.18,
+   "kind": "sly",
+   "volume": 0.52,
+   "tune": 0
+  },
+  {
+   "start": 7.39,
+   "end": 9.39,
+   "kind": "glow",
+   "volume": 0.7,
+   "tune": 0
+  },
+  {
+   "start": 9.76,
+   "end": 15.51,
+   "kind": "kuthu",
+   "volume": 0.62,
+   "tune": 1
+  },
+  {
+   "start": 16.09,
+   "end": 17.13,
+   "kind": "sly",
+   "volume": 0.4,
+   "tune": 1
+  },
+  {
+   "start": 17.64,
+   "end": 19.64,
+   "kind": "sad",
+   "volume": 0.4,
+   "tune": 0
+  }
+ ],
+ "voices": [
+  {
+   "start": 0.2,
+   "end": 3.08,
+   "who": "thangachi",
+   "text": "ஸீரோ ஆயில்! ஸீரோ கார்ப்ஸ்! எனக்கு சாதம் வேணாம்!",
+   "style": "princess renouncing the throne",
+   "take": [
+    [
+     0.0,
+     0.98
+    ],
+    [
+     1.54,
+     2.43
+    ],
+    [
+     2.75,
+     3.6
+    ]
+   ]
+  },
+  {
+   "start": 3.8,
+   "end": 4.88,
+   "who": "amma",
+   "text": "சரி மா... உன் இஷ்டம்.",
+   "style": "suspiciously kind",
+   "take": [
+    [
+     0.0,
+     0.54
+    ],
+    [
+     1.01,
+     1.46
+    ]
+   ]
+  },
+  {
+   "start": 5.71,
+   "end": 9.07,
+   "who": "amma",
+   "text": "சும்மா சின்ன லெவல்ல... மட்டன் பிரியாணி செஞ்சேன்.",
+   "style": "opens the lid slowly, she knows exactly what she does",
+   "take": [
+    [
+     1.86,
+     2.7
+    ],
+    [
+     3.07,
+     4.35
+    ],
+    [
+     4.8,
+     5.88
+    ]
+   ]
+  },
+  {
+   "start": 9.89,
+   "end": 12.58,
+   "who": "thangachi",
+   "text": "அம்மா... டயட் மண்டே தான் ஸ்டார்ட்னு போட்ருக்கு!",
+   "style": "already holding a plate",
+   "take": [
+    [
+     4.0,
+     4.4
+    ],
+    [
+     4.69,
+     6.89
+    ]
+   ]
+  },
+  {
+   "start": 13.13,
+   "end": 15.26,
+   "who": "thangachi",
+   "text": "அந்த லெக் பீஸ் போடு மா!",
+   "style": "hungry hunter",
+   "take": [
+    [
+     7.29,
+     7.83
+    ],
+    [
+     8.26,
+     9.76
+    ]
+   ]
+  },
+  {
+   "start": 16.09,
+   "end": 17.79,
+   "who": "amma",
+   "text": "அது... அப்பா எடுத்துட்டாரு.",
+   "style": "looks sideways",
+   "take": [
+    [
+     6.28,
+     7.15
+    ],
+    [
+     7.88,
+     8.62
+    ]
+   ]
+  }
+ ],
+ "pace": [
+  [
+   0.0,
+   0.0
+  ],
+  [
+   3.55,
+   3.55
+  ],
+  [
+   5.5,
+   5.5
+  ],
+  [
+   7.342,
+   7.25
+  ],
+  [
+   9.5,
+   9.3
+  ],
+  [
+   13.01,
+   12.0
+  ],
+  [
+   15.689,
+   14.25
+  ],
+  [
+   17.189,
+   15.55
+  ],
+  [
+   19.667,
+   18.0
+  ]
+ ]
+}

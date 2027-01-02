@@ -1,0 +1,276 @@
+{
+ "episode_id": "newyear_kolam",
+ "title": "5:30 AM, New Year Morning",
+ "fps": 30,
+ "duration_sec": 18.0,
+ "preview_timestamps": [
+  1,
+  4,
+  8,
+  12.2,
+  14,
+  17
+ ],
+ "captions": [
+  {
+   "start": 0,
+   "end": 2.6,
+   "text": "5:30 AM. SNEAKING HOME.",
+   "anchor": "top_hook",
+   "style": "wtf_yellow"
+  },
+  {
+   "start": 2.9,
+   "end": 4.8,
+   "text": "AMMA IS ALREADY AWAKE.",
+   "anchor": "lower_mid",
+   "style": "boss_red"
+  },
+  {
+   "start": 6.9,
+   "end": 9.2,
+   "text": "'MORNING WALK'",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 12.0,
+   "end": 13.2,
+   "text": "OH NO.",
+   "anchor": "lower_mid",
+   "style": "boss_red"
+  },
+  {
+   "start": 13.4,
+   "end": 15.4,
+   "text": "NEW YEAR. SAME OLD CHAPPAL.",
+   "anchor": "lower_mid",
+   "style": "wtf_yellow"
+  },
+  {
+   "start": 16.0,
+   "end": 18,
+   "text": "HIS FIRST JOB OF THE YEAR",
+   "anchor": "lower_mid",
+   "style": "normal"
+  }
+ ],
+ "sfx": [
+  {
+   "time": 11.95,
+   "tag": "squish",
+   "volume": 1,
+   "fallback_synth": "slurp"
+  },
+  {
+   "time": 13.3,
+   "tag": "amma_rises",
+   "volume": 0.8,
+   "fallback_synth": "horror_sting"
+  }
+ ],
+ "extra_sfx": [
+  {
+   "time": 0.5,
+   "tag": "tiptoe",
+   "volume": 0.25,
+   "fallback_synth": "boing"
+  },
+  {
+   "time": 1.1,
+   "tag": "tiptoe",
+   "volume": 0.25,
+   "fallback_synth": "boing"
+  },
+  {
+   "time": 1.7,
+   "tag": "tiptoe",
+   "volume": 0.25,
+   "fallback_synth": "boing"
+  },
+  {
+   "time": 2.8,
+   "tag": "freeze",
+   "volume": 0.35,
+   "fallback_synth": "plate_spin"
+  },
+  {
+   "time": 4.0,
+   "tag": "tiptoe",
+   "volume": 0.2,
+   "fallback_synth": "boing"
+  },
+  {
+   "time": 9.4,
+   "tag": "turn",
+   "volume": 0.5,
+   "fallback_synth": "whoosh"
+  },
+  {
+   "time": 15.45,
+   "tag": "throw",
+   "volume": 0.9,
+   "fallback_synth": "whoosh"
+  },
+  {
+   "time": 15.75,
+   "tag": "hit",
+   "volume": 0.8,
+   "fallback_synth": "heavy_thud"
+  }
+ ],
+ "beds": [
+  {
+   "start": 0,
+   "end": 4.9,
+   "kind": "sneak",
+   "volume": 0.8
+  },
+  {
+   "start": 7,
+   "end": 11.8,
+   "kind": "sneak",
+   "volume": 0.6
+  },
+  {
+   "start": 15.9,
+   "end": 18,
+   "kind": "sneak",
+   "volume": 0.8
+  }
+ ],
+ "voices": [
+  {
+   "start": 0.2,
+   "end": 2.5,
+   "who": "hero",
+   "text": "சத்தம் போடாம... உள்ள போயிடலாம்!",
+   "style": "sneaky excited whisper, tiptoeing",
+   "take": [
+    [
+     0,
+     0.91
+    ],
+    [
+     1.49,
+     2.0
+    ]
+   ]
+  },
+  {
+   "start": 5.0,
+   "end": 6.7,
+   "who": "amma",
+   "text": "கோலத்த மிதிக்காத.",
+   "style": "completely calm, without looking up, terrifying",
+   "take": [
+    [
+     0,
+     1.18
+    ]
+   ]
+  },
+  {
+   "start": 6.9,
+   "end": 9.2,
+   "who": "hero",
+   "text": "அம்மா! நான்... வாக்கிங் போனேன் மா!",
+   "style": "caught, voice cracking, terrible liar",
+   "take": [
+    [
+     4.2,
+     4.62
+    ],
+    [
+     5.0,
+     5.46
+    ],
+    [
+     5.73,
+     6.07
+    ],
+    [
+     6.53,
+     7.4
+    ]
+   ]
+  },
+  {
+   "start": 9.45,
+   "end": 11.6,
+   "who": "amma",
+   "text": "தலைல தொப்பியோட வாக்கிங்கா?",
+   "style": "slow, sweet, sarcastic",
+   "take": [
+    [
+     1.9,
+     2.17
+    ],
+    [
+     3.19,
+     3.89
+    ],
+    [
+     4.06,
+     5.21
+    ]
+   ]
+  },
+  {
+   "start": 12.2,
+   "end": 13.1,
+   "who": "hero",
+   "text": "ஐயோ...",
+   "style": "tiny horrified whisper",
+   "take": [
+    [
+     9.41,
+     9.84
+    ]
+   ]
+  },
+  {
+   "start": 13.4,
+   "end": 15.4,
+   "who": "amma",
+   "text": "புது வருஷம்... பழைய அடி!",
+   "style": "starts quiet and ends as a battle cry",
+   "take": [
+    [
+     6.39,
+     7.19
+    ],
+    [
+     7.55,
+     8.47
+    ]
+   ]
+  },
+  {
+   "start": 16.1,
+   "end": 17.0,
+   "who": "amma",
+   "text": "புள்ளி வைடா!",
+   "style": "strict teacher, enjoying it",
+   "take": [
+    [
+     9.38,
+     10.29
+    ]
+   ]
+  },
+  {
+   "start": 17.05,
+   "end": 17.9,
+   "who": "hero",
+   "text": "சரி மா...",
+   "style": "defeated, sniffling",
+   "take": [
+    [
+     10.67,
+     11.4
+    ]
+   ]
+  }
+ ]
+}

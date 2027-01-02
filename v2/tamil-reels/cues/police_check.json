@@ -1,0 +1,281 @@
+{
+ "episode_id": "police_check",
+ "title": "Police Check, with Appa",
+ "fps": 30,
+ "duration_sec": 20.0,
+ "preview_timestamps": [
+  1,
+  3.5,
+  6.5,
+  11,
+  14,
+  18.5
+ ],
+ "captions": [
+  {
+   "start": 0,
+   "end": 2.6,
+   "text": "POLICE CHECK. WITH APPA.",
+   "anchor": "top_hook",
+   "style": "wtf_yellow"
+  },
+  {
+   "start": 4.8,
+   "end": 7.6,
+   "text": "WRONG ANSWER, APPA.",
+   "anchor": "lower_mid",
+   "style": "boss_red"
+  },
+  {
+   "start": 7.9,
+   "end": 9.6,
+   "text": "HE ALWAYS CARRIES IT.",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 9.8,
+   "end": 12.2,
+   "text": "APPA IS NOT FINISHED",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 12.6,
+   "end": 14.8,
+   "text": "JAIL IS BETTER.",
+   "anchor": "lower_mid",
+   "style": "wtf_yellow"
+  },
+  {
+   "start": 15.2,
+   "end": 17.0,
+   "text": "EVEN THE POLICE FEEL SORRY",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 17.4,
+   "end": 20,
+   "text": "PART 2 OF 40",
+   "anchor": "lower_mid",
+   "style": "wtf_yellow"
+  }
+ ],
+ "sfx": [
+  {
+   "time": 2.7,
+   "tag": "whistle",
+   "volume": 0.8,
+   "fallback_synth": "electric_spark"
+  },
+  {
+   "time": 4.6,
+   "tag": "appa_leans_in",
+   "volume": 0.8,
+   "fallback_synth": "heavy_thud"
+  }
+ ],
+ "extra_sfx": [
+  {
+   "time": 0,
+   "tag": "engine",
+   "volume": 0.4,
+   "fallback_synth": "helicopter_roar"
+  },
+  {
+   "time": 2.75,
+   "tag": "brake",
+   "volume": 0.6,
+   "fallback_synth": "creak"
+  },
+  {
+   "time": 17.1,
+   "tag": "engine",
+   "volume": 0.3,
+   "fallback_synth": "helicopter_roar"
+  }
+ ],
+ "beds": [
+  {
+   "start": 0,
+   "end": 2.7,
+   "kind": "sneak",
+   "volume": 0.7
+  },
+  {
+   "start": 9.6,
+   "end": 12.4,
+   "kind": "sneak",
+   "volume": 0.6
+  },
+  {
+   "start": 17.1,
+   "end": 20,
+   "kind": "chase",
+   "volume": 0.5
+  }
+ ],
+ "voices": [
+  {
+   "start": 0.2,
+   "end": 2.4,
+   "who": "hero",
+   "text": "அப்பா... நீங்க மட்டும் பேசாதீங்க!",
+   "style": "urgent begging whisper over the shoulder",
+   "take": [
+    [
+     0,
+     0.52
+    ],
+    [
+     0.69,
+     1.68
+    ]
+   ]
+  },
+  {
+   "start": 2.95,
+   "end": 4.4,
+   "who": "police",
+   "text": "தம்பி, லைசென்ஸ் எடு!",
+   "style": "stern routine order",
+   "take": [
+    [
+     0,
+     0.36
+    ],
+    [
+     0.93,
+     1.62
+    ]
+   ]
+  },
+  {
+   "start": 4.8,
+   "end": 7.6,
+   "who": "appa",
+   "text": "சார்! இவன் கணக்குல முப்பத்தஞ்சு மார்க்கு!",
+   "style": "proud to have found somebody to complain to, reporting a crime",
+   "take": [
+    [
+     0,
+     0.46
+    ],
+    [
+     1.04,
+     1.3
+    ],
+    [
+     1.46,
+     2.37
+    ],
+    [
+     2.56,
+     3.64
+    ],
+    [
+     4.05,
+     4.83
+    ]
+   ]
+  },
+  {
+   "start": 8.0,
+   "end": 9.5,
+   "who": "police",
+   "text": "சார்... லைசென்ஸ் மட்டும் போதும்.",
+   "style": "confused, polite",
+   "take": [
+    [
+     3.27,
+     3.51
+    ],
+    [
+     4.34,
+     4.67
+    ],
+    [
+     5.9,
+     6.87
+    ]
+   ]
+  },
+  {
+   "start": 9.8,
+   "end": 12.2,
+   "who": "appa",
+   "text": "பத்து மணிக்கு தான் எந்திரிப்பான் சார்!",
+   "style": "second charge in a long list, warming up",
+   "take": [
+    [
+     5.36,
+     5.78
+    ],
+    [
+     6.58,
+     6.71
+    ],
+    [
+     6.92,
+     8.38
+    ]
+   ]
+  },
+  {
+   "start": 12.6,
+   "end": 14.8,
+   "who": "hero",
+   "text": "சார், என்ன அரெஸ்ட் பண்ணிடுங்க!",
+   "style": "desperate plea, nearly crying",
+   "take": [
+    [
+     2.38,
+     4.44
+    ]
+   ]
+  },
+  {
+   "start": 15.2,
+   "end": 17.0,
+   "who": "police",
+   "text": "பாவம் பா நீ... கிளம்பு!",
+   "style": "moved to tears, soft and full of pity",
+   "take": [
+    [
+     8.03,
+     8.45
+    ],
+    [
+     9.55,
+     10.13
+    ],
+    [
+     10.97,
+     11.45
+    ]
+   ]
+  },
+  {
+   "start": 17.4,
+   "end": 19.6,
+   "who": "appa",
+   "text": "இருங்க சார், இன்னும் முடியல!",
+   "style": "shouting back while being driven away, offended",
+   "take": [
+    [
+     8.89,
+     9.12
+    ],
+    [
+     9.43,
+     9.83
+    ],
+    [
+     10.17,
+     10.86
+    ]
+   ]
+  }
+ ]
+}

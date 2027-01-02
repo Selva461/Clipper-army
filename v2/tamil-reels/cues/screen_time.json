@@ -1,0 +1,314 @@
+{
+ "episode_id": "screen_time",
+ "title": "30 Minutes a Day",
+ "fps": 30,
+ "duration_sec": 17.433,
+ "preview_timestamps": [
+  1.3,
+  4.04,
+  6.8,
+  9.71,
+  12.76,
+  15.56
+ ],
+ "captions": [
+  {
+   "start": 0.0,
+   "end": 2.6,
+   "text": "LIMIT: 30 MINUTES",
+   "anchor": "top_hook",
+   "style": "wtf_yellow"
+  },
+  {
+   "start": 3.32,
+   "end": 5.69,
+   "text": "9:35 AM. LIMIT REACHED.",
+   "anchor": "top_hook",
+   "style": "normal"
+  },
+  {
+   "start": 6.1,
+   "end": 7.5,
+   "text": "LAST REEL",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 7.93,
+   "end": 10.07,
+   "text": "11 PM. LAST REEL.",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 10.53,
+   "end": 14.02,
+   "text": "2 AM. AMMA IS AWAKE.",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 15.0,
+   "end": 17.41,
+   "text": "AMMA: \"LAST REEL...\"",
+   "anchor": "lower_mid",
+   "style": "normal"
+  }
+ ],
+ "sfx": [
+  {
+   "time": 0.35,
+   "tag": "limit_on",
+   "volume": 0.5,
+   "fallback_synth": "power_up"
+  },
+  {
+   "time": 5.26,
+   "tag": "ignore",
+   "volume": 0.8,
+   "fallback_synth": "sharp_click"
+  },
+  {
+   "time": 10.36,
+   "tag": "amma_in_the_door",
+   "volume": 0.8,
+   "fallback_synth": "horror_sting"
+  },
+  {
+   "time": 14.95,
+   "tag": "she_too",
+   "volume": 0.8,
+   "fallback_synth": "record_scratch"
+  }
+ ],
+ "extra_sfx": [
+  {
+   "time": 2.02,
+   "tag": "tap",
+   "volume": 0.6,
+   "fallback_synth": "sharp_click"
+  },
+  {
+   "time": 2.9,
+   "tag": "limit_over",
+   "volume": 0.6,
+   "fallback_synth": "phone_ping"
+  },
+  {
+   "time": 6.7,
+   "tag": "swipe_1",
+   "volume": 0.3,
+   "fallback_synth": "whoosh"
+  },
+  {
+   "time": 7.75,
+   "tag": "night",
+   "volume": 0.5,
+   "fallback_synth": "slide_down"
+  },
+  {
+   "time": 8.64,
+   "tag": "swipe_2",
+   "volume": 0.3,
+   "fallback_synth": "whoosh"
+  },
+  {
+   "time": 9.35,
+   "tag": "swipe_3",
+   "volume": 0.3,
+   "fallback_synth": "whoosh"
+  },
+  {
+   "time": 14.28,
+   "tag": "caught",
+   "volume": 0.5,
+   "fallback_synth": "boing"
+  },
+  {
+   "time": 16.64,
+   "tag": "proud",
+   "volume": 0.5,
+   "fallback_synth": "rimshot"
+  }
+ ],
+ "beds": [
+  {
+   "start": 0.0,
+   "end": 2.8,
+   "kind": "mass",
+   "volume": 0.6,
+   "tune": 0
+  },
+  {
+   "start": 2.9,
+   "end": 7.7,
+   "kind": "kuthu",
+   "volume": 0.5,
+   "tune": 0
+  },
+  {
+   "start": 7.81,
+   "end": 10.25,
+   "kind": "dream",
+   "volume": 0.5,
+   "tune": 0
+  },
+  {
+   "start": 12.34,
+   "end": 14.18,
+   "kind": "sly",
+   "volume": 0.5,
+   "tune": 1
+  },
+  {
+   "start": 15.36,
+   "end": 16.9,
+   "kind": "sly",
+   "volume": 0.55,
+   "tune": 0
+  }
+ ],
+ "voices": [
+  {
+   "start": 0.2,
+   "end": 2.14,
+   "who": "hero",
+   "text": "ஒரு நாளைக்கு முப்பது நிமிஷம் தான்!",
+   "style": "iron discipline",
+   "take": [
+    [
+     0.0,
+     1.92
+    ]
+   ]
+  },
+  {
+   "start": 3.42,
+   "end": 5.47,
+   "who": "hero",
+   "text": "ஓ, முடிஞ்சுருச்சா? செம டிசிப்ளின்!",
+   "style": "praises himself and taps ignore",
+   "take": [
+    [
+     2.32,
+     4.35
+    ]
+   ]
+  },
+  {
+   "start": 6.1,
+   "end": 7.12,
+   "who": "hero",
+   "text": "இது லாஸ்ட் ரீல்.",
+   "style": "sure",
+   "take": [
+    [
+     4.74,
+     5.74
+    ]
+   ]
+  },
+  {
+   "start": 8.05,
+   "end": 9.88,
+   "who": "hero",
+   "text": "சத்தியமா... இது தான் லாஸ்ட்.",
+   "style": "darker, eyes red",
+   "take": [
+    [
+     6.15,
+     6.44
+    ],
+    [
+     6.73,
+     7.12
+    ],
+    [
+     7.3,
+     8.29
+    ]
+   ]
+  },
+  {
+   "start": 10.53,
+   "end": 11.86,
+   "who": "amma",
+   "text": "டேய்! மணி ரெண்டு!",
+   "style": "thunder in the doorway",
+   "take": [
+    [
+     0.0,
+     0.33
+    ],
+    [
+     0.78,
+     1.69
+    ]
+   ]
+  },
+  {
+   "start": 12.45,
+   "end": 13.8,
+   "who": "hero",
+   "text": "நீ ஏன் மா முழிச்சிருக்க?",
+   "style": "innocent detective",
+   "take": [
+    [
+     8.69,
+     10.02
+    ]
+   ]
+  },
+  {
+   "start": 14.43,
+   "end": 16.73,
+   "who": "amma",
+   "text": "இது... லாஸ்ட் ரீல் டா.",
+   "style": "caught, phone behind her back",
+   "take": [
+    [
+     2.09,
+     3.28
+    ],
+    [
+     3.93,
+     4.95
+    ]
+   ]
+  }
+ ],
+ "pace": [
+  [
+   0.0,
+   0.0
+  ],
+  [
+   2.85,
+   2.85
+  ],
+  [
+   5.899,
+   5.8
+  ],
+  [
+   7.749,
+   7.65
+  ],
+  [
+   10.306,
+   9.8
+  ],
+  [
+   12.292,
+   11.55
+  ],
+  [
+   14.228,
+   13.4
+  ],
+  [
+   17.433,
+   16.5
+  ]
+ ]
+}

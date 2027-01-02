@@ -1,0 +1,262 @@
+{
+ "episode_id": "empty_tank",
+ "title": "Only to the Corner",
+ "fps": 30,
+ "duration_sec": 21.5,
+ "preview_timestamps": [
+  1,
+  4,
+  7,
+  12,
+  16,
+  20
+ ],
+ "captions": [
+  {
+   "start": 0,
+   "end": 1.91,
+   "text": "WHO TOOK THE BIKE YESTERDAY?",
+   "anchor": "top_hook",
+   "style": "wtf_yellow"
+  },
+  {
+   "start": 2.31,
+   "end": 4.77,
+   "text": "ME, PA... ONLY TO THE STREET CORNER!",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 5.17,
+   "end": 8.03,
+   "text": "WHEN DID PONDICHERRY BEACH MOVE TO OUR CORNER?",
+   "anchor": "lower_mid",
+   "style": "boss_red"
+  },
+  {
+   "start": 8.43,
+   "end": 10.7,
+   "text": "PA... I LEFT SOME PETROL!",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 11.1,
+   "end": 13.95,
+   "text": "YES... ONLY THE SMELL IS LEFT!",
+   "anchor": "lower_mid",
+   "style": "boss_red"
+  },
+  {
+   "start": 14.55,
+   "end": 16.96,
+   "text": "PA... HOW FAR IS THE OFFICE?",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 17.46,
+   "end": 18.77,
+   "text": "ONLY TO THE STREET CORNER!",
+   "anchor": "lower_mid",
+   "style": "boss_red"
+  },
+  {
+   "start": 19.2,
+   "end": 21.5,
+   "text": "TAG THE ONE WHO RETURNS IT EMPTY",
+   "anchor": "top_hook",
+   "style": "wtf_yellow"
+  }
+ ],
+ "sfx": [
+  {
+   "time": 5.55,
+   "tag": "ticket",
+   "fallback_synth": "dun_dun_dun",
+   "volume": 0.35
+  },
+  {
+   "time": 10.5,
+   "tag": "good_deed",
+   "fallback_synth": "slide_up",
+   "volume": 0.25
+  },
+  {
+   "time": 13.8,
+   "tag": "smell",
+   "fallback_synth": "sad_trombone",
+   "volume": 0.35
+  },
+  {
+   "time": 19.6,
+   "tag": "the_stone",
+   "fallback_synth": "horror_sting",
+   "volume": 0.4
+  }
+ ],
+ "extra_sfx": [
+  {
+   "time": 4.9,
+   "tag": "brake",
+   "fallback_synth": "creak",
+   "volume": 0.35
+  },
+  {
+   "time": 20.4,
+   "tag": "joke",
+   "fallback_synth": "rimshot",
+   "volume": 0.5
+  }
+ ],
+ "beds": [
+  {
+   "start": 0,
+   "end": 4.8,
+   "kind": "sly",
+   "volume": 0.45,
+   "tune": 0
+  },
+  {
+   "start": 5.9,
+   "end": 10.6,
+   "kind": "sly",
+   "volume": 0.4,
+   "tune": -2
+  },
+  {
+   "start": 14.1,
+   "end": 17.0,
+   "kind": "sad",
+   "volume": 0.45,
+   "tune": 0
+  },
+  {
+   "start": 17.1,
+   "end": 21.5,
+   "kind": "oldies",
+   "volume": 0.34,
+   "tune": 1
+  }
+ ],
+ "voices": [
+  {
+   "start": 0.3,
+   "end": 1.61,
+   "who": "appa",
+   "text": "நேத்து வண்டி எடுத்தது யாரு?",
+   "style": "out of breath from pushing, quiet anger",
+   "take": [
+    [
+     0.0,
+     1.28
+    ]
+   ],
+   "breath": 0.3
+  },
+  {
+   "start": 2.31,
+   "end": 4.47,
+   "who": "hero",
+   "text": "நான் தான்பா... தெரு முனை வரைக்கும் தான்!",
+   "style": "innocent, too quick",
+   "take": [
+    [
+     0.0,
+     0.72
+    ],
+    [
+     1.4,
+     2.51
+    ]
+   ],
+   "breath": 0.3
+  },
+  {
+   "start": 5.17,
+   "end": 7.73,
+   "who": "appa",
+   "text": "தெரு முனைக்கு எப்போடா பாண்டிச்சேரி பீச் வந்துச்சு?",
+   "style": "reads a parking ticket, dry as dust",
+   "take": [
+    [
+     1.68,
+     4.21
+    ]
+   ],
+   "breath": 0.3
+  },
+  {
+   "start": 8.43,
+   "end": 10.4,
+   "who": "hero",
+   "text": "அப்பா... பெட்ரோல் கொஞ்சம் மிச்சம் வெச்சேனே!",
+   "style": "offers it like a good deed",
+   "take": [
+    [
+     2.91,
+     3.14
+    ],
+    [
+     3.67,
+     5.08
+    ]
+   ],
+   "breath": 0.3
+  },
+  {
+   "start": 11.1,
+   "end": 13.65,
+   "who": "appa",
+   "text": "ஆமா... வாசனை மட்டும் மிச்சம் இருக்கு!",
+   "style": "slow nod, sniffs",
+   "take": [
+    [
+     4.61,
+     5.3
+    ],
+    [
+     6.12,
+     6.79
+    ],
+    [
+     6.94,
+     7.65
+    ]
+   ],
+   "breath": 0.3
+  },
+  {
+   "start": 14.55,
+   "end": 16.66,
+   "who": "hero",
+   "text": "அப்பா... ஆஃபீஸ் இன்னும் எவ்ளோ தூரம்?",
+   "style": "pushing a heavy bike, nearly dead",
+   "take": [
+    [
+     5.48,
+     5.84
+    ],
+    [
+     6.06,
+     7.56
+    ]
+   ],
+   "breath": 0.3
+  },
+  {
+   "start": 17.46,
+   "end": 18.47,
+   "who": "appa",
+   "text": "தெரு முனை வரைக்கும் தான்!",
+   "style": "cheerful, enjoying the ride, his son's own words",
+   "take": [
+    [
+     8.05,
+     9.03
+    ]
+   ],
+   "breath": 0.3
+  }
+ ]
+}

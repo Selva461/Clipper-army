@@ -1,0 +1,58 @@
+{
+  "episode_id": "pilot03_clothes_chair",
+  "title": "3 AM Clothes-Chair Monster (The Laundry Fights Back)",
+  "fps": 30,
+  "duration_sec": 24.0,
+  "preview_timestamps": [1.2, 5.5, 10.5, 15.0, 20.2, 23.2],
+  "captions": [
+    {"start": 0, "end": 2.5, "text": "NEVER PILE CLOTHES ON A CHAIR AT 3 AM", "anchor": "top_hook", "style": "wtf_yellow"},
+    {"start": 4.2, "end": 8.2, "text": "BRO WHO IS STANDING IN MY CORNER?!", "anchor": "lower_mid", "style": "boss_red"},
+    {"start": 8.8, "end": 13.2, "text": "CHAPPAL ARMED. FLASHLIGHT ON.", "anchor": "lower_mid", "style": "wtf_yellow"},
+    {"start": 13.8, "end": 17.8, "text": "OH... JUST MY LAUNDRY.", "anchor": "lower_mid", "style": "normal"},
+    {"start": 19.4, "end": 21.3, "text": "WAIT A SECOND...", "anchor": "center_impact", "style": "boss_red"},
+    {"start": 21.4, "end": 24.0, "text": "BRO TOOK MY CHAPPAL AND SALUTED ME?!", "anchor": "lower_mid", "style": "wtf_yellow"}
+  ],
+  "sfx": [
+    {"time": 0.4, "tag": "clock_3am_chime", "volume": 0.8, "fallback_synth": "radar_ping"},
+    {"time": 4.5, "tag": "horror_corner_drone", "volume": 0.9, "fallback_synth": "horror_sting"},
+    {"time": 9.2, "tag": "chappal_lightsaber_on", "volume": 1, "fallback_synth": "lightsaber_hum"},
+    {"time": 13.4, "tag": "flashlight_click", "volume": 1, "fallback_synth": "sharp_click"},
+    {"time": 14.5, "tag": "chappal_power_down", "volume": 0.8, "fallback_synth": "power_down"},
+    {"time": 18.0, "tag": "flashlight_off", "volume": 0.9, "fallback_synth": "sharp_click"},
+    {"time": 19.6, "tag": "laundry_stands_up", "volume": 0.95, "fallback_synth": "horror_sting"},
+    {"time": 22.0, "tag": "salute_wtf_slam", "volume": 1, "fallback_synth": "sonic_boom"}
+  ],
+  "extra_sfx": [
+    {"time": 0.12, "tag": "eyes_pop", "volume": 0.7, "fallback_synth": "boing"},
+    {"time": 1.9, "tag": "head_creak", "volume": 0.7, "fallback_synth": "creak"},
+    {"time": 5.6, "tag": "heartbeat_tense", "volume": 0.7, "fallback_synth": "heavy_thud"},
+    {"time": 6.3, "tag": "heartbeat_tense", "volume": 0.75, "fallback_synth": "heavy_thud"},
+    {"time": 6.9, "tag": "heartbeat_tense", "volume": 0.85, "fallback_synth": "heavy_thud"},
+    {"time": 7.4, "tag": "heartbeat_tense", "volume": 0.95, "fallback_synth": "heavy_thud"},
+    {"time": 11.0, "tag": "saber_swing", "volume": 0.7, "fallback_synth": "whoosh"},
+    {"time": 11.6, "tag": "saber_swing", "volume": 0.7, "fallback_synth": "whoosh"},
+    {"time": 16.6, "tag": "chappal_drop", "volume": 0.7, "fallback_synth": "heavy_thud"},
+    {"time": 17.4, "tag": "pillow_flop", "volume": 0.7, "fallback_synth": "cloth_snap"},
+    {"time": 20.8, "tag": "appa_glide", "volume": 0.5, "fallback_synth": "glide"},
+    {"time": 21.6, "tag": "chappal_slip_on", "volume": 0.8, "fallback_synth": "cloth_snap"}
+  ],
+  "beds": [
+    {"start": 1.2, "end": 4.2, "kind": "sneak", "volume": 0.4},
+    {"start": 4.4, "end": 8.5, "kind": "drone", "volume": 0.6},
+    {"start": 9.4, "end": 13.3, "kind": "chase", "volume": 0.45},
+    {"start": 14.6, "end": 18.0, "kind": "sneak", "volume": 0.45},
+    {"start": 22.6, "end": 23.7, "kind": "sneak", "volume": 0.5}
+  ],
+  "voices": [
+    {"start": 0.9, "end": 3.7, "who": "hero", "text": "யாரோ... என்னையே பாக்குற மாதிரி இருக்கே...", "style": "sleepy, uneasy whisper", "take": [[0, 0.61], [0.92, 1.55], [1.82, 2.98]]},
+    {"start": 4.95, "end": 7.15, "who": "hero", "text": "யாருடா அது... மூலைல நிக்கிறது?", "style": "trembling whisper, teeth chattering", "take": [[4.62, 5.89], [6.34, 7.21]]},
+    {"start": 7.3, "end": 8.65, "who": "hero", "text": "எனக்கு பயமே இல்ல!", "style": "pretending to be brave, but the voice shakes and cracks", "take": [[8.3, 8.76], [8.96, 9.13], [9.28, 9.96]]},
+    {"start": 9.5, "end": 11.35, "who": "hero", "text": "இது அம்மாவோட செருப்பு டா!", "style": "over-dramatic film hero announcing his legendary weapon", "take": [[10.41, 10.8], [11.12, 12.43]]},
+    {"start": 11.55, "end": 13.3, "who": "hero", "text": "வாடா! வந்து பாரு டா!", "style": "loud shaky challenge", "take": [[13.27, 13.97], [14.21, 15.15]]},
+    {"start": 14.7, "end": 16.4, "who": "hero", "text": "ச்சே... என் துணிதானா?", "style": "flat, embarrassed, let down", "take": [[16.19, 16.67], [17.2, 18.18]]},
+    {"start": 16.5, "end": 18.25, "who": "hero", "text": "நாளைக்கு துவைக்கிறேன்...", "style": "lazy, yawning, falling asleep", "take": [[19.36, 20.74], [21.1, 21.71]]},
+    {"start": 19.9, "end": 21.9, "who": "monster", "text": "ஒரு மாசமா... நாளைக்கா?", "style": "deep, deeply hurt and fed up, like a disappointed relative", "take": [[0, 1.61], [2.58, 3.62]]},
+    {"start": 21.93, "end": 23.2, "who": "monster", "text": "நானே துவைச்சுக்கறேன்!", "style": "dignified, offended soldier reporting for duty", "take": [[4.53, 6.14]]},
+    {"start": 23.22, "end": 24.0, "who": "hero", "text": "அம்மாஆ!", "style": "high-pitched scream", "take": [[22.69, 23.6]]}
+  ]
+}

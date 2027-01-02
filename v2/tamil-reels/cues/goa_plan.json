@@ -1,0 +1,359 @@
+{
+ "episode_id": "goa_plan",
+ "title": "The Eternal Goa Plan",
+ "fps": 30,
+ "duration_sec": 23.533,
+ "preview_timestamps": [
+  1.84,
+  5.25,
+  11.05,
+  14.71,
+  18.31,
+  21.71
+ ],
+ "captions": [
+  {
+   "start": 0.0,
+   "end": 2.45,
+   "text": "GOA. 100% CONFIRMED.",
+   "anchor": "lower_mid",
+   "style": "wtf_yellow"
+  },
+  {
+   "start": 2.65,
+   "end": 6.25,
+   "text": "LEAVE! TICKETS! GO!",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 8.69,
+   "end": 10.41,
+   "text": "ONE NEW MESSAGE",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 10.6,
+   "end": 13.49,
+   "text": "AMMA: RAIN IN GOA. STAY HOME.",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 13.91,
+   "end": 18.11,
+   "text": "GOA. NEXT YEAR. CONFIRMED.",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 20.71,
+   "end": 23.51,
+   "text": "SAME PLAN SINCE 1995",
+   "anchor": "lower_mid",
+   "style": "normal"
+  }
+ ],
+ "sfx": [
+  {
+   "time": 0.97,
+   "tag": "cheers",
+   "volume": 0.7,
+   "fallback_synth": "magic_shield"
+  },
+  {
+   "time": 19.01,
+   "tag": "paper_sinks",
+   "volume": 0.7,
+   "fallback_synth": "slide_down"
+  },
+  {
+   "time": 6.4,
+   "tag": "map_zoom",
+   "volume": 0.9,
+   "fallback_synth": "map_trip"
+  },
+  {
+   "time": 8.1,
+   "tag": "map_pulled_back",
+   "volume": 0.8,
+   "fallback_synth": "record_scratch"
+  },
+  {
+   "time": 7.77,
+   "tag": "amma_calls",
+   "volume": 0.7,
+   "fallback_synth": "phone_ping"
+  }
+ ],
+ "extra_sfx": [
+  {
+   "time": 2.55,
+   "tag": "up_1",
+   "volume": 0.5,
+   "fallback_synth": "power_up"
+  },
+  {
+   "time": 4.5,
+   "tag": "up_2",
+   "volume": 0.5,
+   "fallback_synth": "power_up"
+  },
+  {
+   "time": 8.48,
+   "tag": "message",
+   "volume": 0.8,
+   "fallback_synth": "phone_ping"
+  },
+  {
+   "time": 8.79,
+   "tag": "music_stops",
+   "volume": 0.7,
+   "fallback_synth": "record_scratch"
+  },
+  {
+   "time": 9.32,
+   "tag": "truth",
+   "volume": 0.5,
+   "fallback_synth": "dun_dun_dun"
+  },
+  {
+   "time": 14.01,
+   "tag": "joke_trombone",
+   "volume": 0.35,
+   "fallback_synth": "sad_trombone"
+  },
+  {
+   "time": 17.41,
+   "tag": "tea",
+   "volume": 0.5,
+   "fallback_synth": "slurp"
+  },
+  {
+   "time": 20.81,
+   "tag": "old_bag",
+   "volume": 0.9,
+   "fallback_synth": "heavy_thud"
+  },
+  {
+   "time": 22.76,
+   "tag": "joke_rimshot",
+   "volume": 0.7,
+   "fallback_synth": "rimshot"
+  }
+ ],
+ "beds": [
+  {
+   "start": 0.0,
+   "end": 6.4,
+   "kind": "kuthu",
+   "volume": 0.62,
+   "tune": 0
+  },
+  {
+   "start": 10.49,
+   "end": 13.6,
+   "kind": "sad",
+   "volume": 0.5,
+   "tune": 0
+  },
+  {
+   "start": 16.01,
+   "end": 18.21,
+   "kind": "kuthu",
+   "volume": 0.55,
+   "tune": 1
+  },
+  {
+   "start": 18.36,
+   "end": 20.61,
+   "kind": "sly",
+   "volume": 0.5,
+   "tune": 0
+  },
+  {
+   "start": 20.91,
+   "end": 23.41,
+   "kind": "dream",
+   "volume": 0.6,
+   "tune": 0
+  }
+ ],
+ "voices": [
+  {
+   "start": 0.2,
+   "end": 2.07,
+   "who": "friend",
+   "text": "மச்சி! இந்த வருஷம் கோவா கன்ஃபார்ம்!",
+   "style": "explorer announcing an expedition",
+   "take": [
+    [
+     0.0,
+     0.44
+    ],
+    [
+     0.63,
+     1.97
+    ]
+   ]
+  },
+  {
+   "start": 2.65,
+   "end": 3.87,
+   "who": "hero",
+   "text": "நான் லீவ் அப்ளை பண்றேன்!",
+   "style": "on fire",
+   "take": [
+    [
+     0.0,
+     1.2
+    ]
+   ]
+  },
+  {
+   "start": 4.55,
+   "end": 5.45,
+   "who": "friend",
+   "text": "நான் டிக்கெட் போடுறேன்!",
+   "style": "on fire too",
+   "take": [
+    [
+     2.37,
+     3.25
+    ]
+   ]
+  },
+  {
+   "start": 8.79,
+   "end": 10.0,
+   "who": "hero",
+   "text": "டேய்... எங்க அம்மா...",
+   "style": "the blood leaves his face",
+   "take": [
+    [
+     1.6,
+     1.84
+    ],
+    [
+     2.14,
+     3.02
+    ]
+   ]
+  },
+  {
+   "start": 10.6,
+   "end": 13.23,
+   "who": "amma",
+   "text": "கோவால மழை பெய்யுமாம். வீட்ல இரு!",
+   "style": "sweet voice message, final verdict",
+   "take": [
+    [
+     0.0,
+     1.58
+    ],
+    [
+     2.14,
+     3.1
+    ]
+   ]
+  },
+  {
+   "start": 13.91,
+   "end": 15.32,
+   "who": "friend",
+   "text": "சரி விடு... நெக்ஸ்ட் இயர் போலாம்.",
+   "style": "instantly gives up, no pain at all",
+   "take": [
+    [
+     3.65,
+     4.24
+    ],
+    [
+     4.49,
+     5.22
+    ]
+   ]
+  },
+  {
+   "start": 16.21,
+   "end": 17.44,
+   "who": "friend",
+   "text": "அண்ணா! இன்னொரு ரெண்டு டீ!",
+   "style": "happy again",
+   "take": [
+    [
+     5.62,
+     5.99
+    ],
+    [
+     6.15,
+     6.92
+    ]
+   ]
+  },
+  {
+   "start": 18.71,
+   "end": 21.56,
+   "who": "appa",
+   "text": "நாங்களும் நெக்ஸ்ட் இயர் தான் டா போறோம்... தொண்ணூத்தஞ்சுல இருந்து!",
+   "style": "from behind a newspaper, dreamy, 30 years of the same plan",
+   "take": [
+    [
+     0.0,
+     1.65
+    ],
+    [
+     2.03,
+     3.14
+    ]
+   ]
+  }
+ ],
+ "pace": [
+  [
+   0.0,
+   0.0
+  ],
+  [
+   2.504,
+   2.45
+  ],
+  [
+   4.454,
+   4.4
+  ],
+  [
+   6.404,
+   6.35
+  ],
+  [
+   8.424,
+   8.37
+  ],
+  [
+   10.434,
+   10.27
+  ],
+  [
+   13.66,
+   13.17
+  ],
+  [
+   16.01,
+   15.52
+  ],
+  [
+   18.31,
+   17.82
+  ],
+  [
+   20.51,
+   20.02
+  ],
+  [
+   23.533,
+   23.02
+  ]
+ ]
+}

@@ -1,0 +1,318 @@
+{
+ "episode_id": "toxic_detox",
+ "title": "Toxic People Detox",
+ "fps": 30,
+ "duration_sec": 21.133,
+ "preview_timestamps": [
+  1.5,
+  4.79,
+  8.9,
+  12.36,
+  16.08,
+  19.48
+ ],
+ "captions": [
+  {
+   "start": 0.0,
+   "end": 3.51,
+   "text": "12:01 AM. NO MORE FAKE PEOPLE.",
+   "anchor": "top_hook",
+   "style": "wtf_yellow"
+  },
+  {
+   "start": 3.96,
+   "end": 9.87,
+   "text": "SAME DAY, 4 PM",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 10.37,
+   "end": 12.77,
+   "text": "WAIT. IS THAT HER?",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 13.11,
+   "end": 18.47,
+   "text": "PEACE HAS A PRICE",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 18.92,
+   "end": 21.13,
+   "text": "BALA HAS NO PRINCIPLES EITHER",
+   "anchor": "lower_mid",
+   "style": "normal"
+  }
+ ],
+ "sfx": [
+  {
+   "time": 1.85,
+   "tag": "posted",
+   "volume": 0.8,
+   "fallback_synth": "heavy_thud"
+  },
+  {
+   "time": 16.82,
+   "tag": "shades",
+   "volume": 0.8,
+   "fallback_synth": "power_up"
+  }
+ ],
+ "extra_sfx": [
+  {
+   "time": 1.75,
+   "tag": "send",
+   "volume": 0.6,
+   "fallback_synth": "whoosh"
+  },
+  {
+   "time": 3.8,
+   "tag": "sixteen_hours_later",
+   "volume": 0.7,
+   "fallback_synth": "record_scratch"
+  },
+  {
+   "time": 10.27,
+   "tag": "wait_what",
+   "volume": 0.5,
+   "fallback_synth": "dun_dun_dun"
+  },
+  {
+   "time": 12.2,
+   "tag": "caught",
+   "volume": 0.5,
+   "fallback_synth": "slide_down"
+  },
+  {
+   "time": 13.05,
+   "tag": "shh",
+   "volume": 0.6,
+   "fallback_synth": "whoosh"
+  },
+  {
+   "time": 14.1,
+   "tag": "car_outside",
+   "volume": 0.45,
+   "fallback_synth": "air_horn"
+  },
+  {
+   "time": 18.79,
+   "tag": "bala_slides_in",
+   "volume": 0.7,
+   "fallback_synth": "cartoon_sprint"
+  },
+  {
+   "time": 20.47,
+   "tag": "joke_rimshot",
+   "volume": 0.6,
+   "fallback_synth": "rimshot"
+  }
+ ],
+ "beds": [
+  {
+   "start": 0.0,
+   "end": 3.71,
+   "kind": "mass",
+   "volume": 0.6,
+   "tune": 1
+  },
+  {
+   "start": 4.03,
+   "end": 10.15,
+   "kind": "kuthu",
+   "volume": 0.5,
+   "tune": 1
+  },
+  {
+   "start": 11.0,
+   "end": 12.88,
+   "kind": "sly",
+   "volume": 0.55,
+   "tune": 0
+  },
+  {
+   "start": 13.11,
+   "end": 15.61,
+   "kind": "sly",
+   "volume": 0.5,
+   "tune": 1
+  },
+  {
+   "start": 15.74,
+   "end": 18.7,
+   "kind": "mass",
+   "volume": 0.6,
+   "tune": 0
+  },
+  {
+   "start": 18.87,
+   "end": 21.02,
+   "kind": "kuthu",
+   "volume": 0.65,
+   "tune": 0
+  }
+ ],
+ "voices": [
+  {
+   "start": 0.2,
+   "end": 3.33,
+   "who": "thangachi",
+   "text": "ஃபேக் பீப்பிள் எல்லாம் அவுட்! என் பீஸ் தான் முக்கியம்!",
+   "style": "queen signing a law",
+   "take": [
+    [
+     0.0,
+     1.18
+    ],
+    [
+     1.36,
+     1.75
+    ],
+    [
+     2.06,
+     2.38
+    ],
+    [
+     2.56,
+     3.57
+    ]
+   ]
+  },
+  {
+   "start": 3.96,
+   "end": 7.22,
+   "who": "thangachi",
+   "text": "ஹேய்! உன்ன தவிர எனக்கு யாரு இருக்கா?",
+   "style": "sugar sweet, giggling on the phone",
+   "take": [
+    [
+     3.97,
+     7.21
+    ]
+   ]
+  },
+  {
+   "start": 7.79,
+   "end": 9.78,
+   "who": "thangachi",
+   "text": "வா, மாலுக்கு போலாம்!",
+   "style": "even sweeter",
+   "take": [
+    [
+     7.61,
+     9.58
+    ]
+   ]
+  },
+  {
+   "start": 10.37,
+   "end": 12.55,
+   "who": "hero",
+   "text": "இது அந்த ஃபேக் ஃப்ரெண்ட் தானே?",
+   "style": "suspicious big brother",
+   "take": [
+    [
+     0.0,
+     0.57
+    ],
+    [
+     0.8,
+     1.18
+    ],
+    [
+     1.33,
+     2.4
+    ]
+   ]
+  },
+  {
+   "start": 13.11,
+   "end": 15.31,
+   "who": "thangachi",
+   "text": "ஷ்ஷ்! அவ அப்பா கார்ல வரா!",
+   "style": "sharp whisper",
+   "take": [
+    [
+     10.33,
+     11.04
+    ],
+    [
+     11.2,
+     12.6
+    ]
+   ]
+  },
+  {
+   "start": 15.86,
+   "end": 18.33,
+   "who": "thangachi",
+   "text": "பீஸ் எல்லாம் அப்புறம்... ஃப்ரீ பெட்ரோல் முக்கியம்!",
+   "style": "wise conclusion",
+   "take": [
+    [
+     13.68,
+     14.62
+    ],
+    [
+     14.96,
+     16.4
+    ]
+   ]
+  },
+  {
+   "start": 18.92,
+   "end": 20.45,
+   "who": "hero",
+   "text": "மாலுக்கா? எனக்கும் சீட் இருக்கா?",
+   "style": "instantly friendly",
+   "take": [
+    [
+     2.8,
+     3.43
+    ],
+    [
+     3.95,
+     4.76
+    ]
+   ]
+  }
+ ],
+ "pace": [
+  [
+   0.0,
+   0.0
+  ],
+  [
+   3.76,
+   3.75
+  ],
+  [
+   7.655,
+   6.6
+  ],
+  [
+   10.215,
+   8.45
+  ],
+  [
+   12.982,
+   11.1
+  ],
+  [
+   15.742,
+   13.2
+  ],
+  [
+   18.757,
+   15.85
+  ],
+  [
+   21.133,
+   18
+  ]
+ ]
+}

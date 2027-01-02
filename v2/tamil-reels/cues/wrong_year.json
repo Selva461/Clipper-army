@@ -1,0 +1,326 @@
+{
+ "episode_id": "wrong_year",
+ "title": "The Wrong Year",
+ "fps": 30,
+ "duration_sec": 21.3,
+ "preview_timestamps": [
+  2.92,
+  6.12,
+  9.4,
+  12.63,
+  15.85,
+  19.44
+ ],
+ "captions": [
+  {
+   "start": 0.0,
+   "end": 3.76,
+   "text": "HE WROTE 2026. AGAIN.",
+   "anchor": "top_hook",
+   "style": "wtf_yellow"
+  },
+  {
+   "start": 3.99,
+   "end": 5.77,
+   "text": "CONFIDENCE: 100%",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 5.9,
+   "end": 8.71,
+   "text": "IT IS 2027, THAMBI.",
+   "anchor": "top_hook",
+   "style": "normal"
+  },
+  {
+   "start": 9.05,
+   "end": 11.76,
+   "text": "PROBLEM SOLVED",
+   "anchor": "top_hook",
+   "style": "normal"
+  },
+  {
+   "start": 12.72,
+   "end": 16.1,
+   "text": "REJECTED",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 18.01,
+   "end": 21.27,
+   "text": "READ THE STAMP",
+   "anchor": "lower_mid",
+   "style": "normal"
+  }
+ ],
+ "sfx": [
+  {
+   "time": 12.68,
+   "tag": "rejected",
+   "volume": 1,
+   "fallback_synth": "heavy_thud"
+  },
+  {
+   "time": 16.73,
+   "tag": "sees_it",
+   "volume": 0.8,
+   "fallback_synth": "record_scratch"
+  }
+ ],
+ "extra_sfx": [
+  {
+   "time": 2.42,
+   "tag": "paper",
+   "volume": 0.5,
+   "fallback_synth": "cloth_snap"
+  },
+  {
+   "time": 8.08,
+   "tag": "circle",
+   "volume": 0.5,
+   "fallback_synth": "dun_dun_dun"
+  },
+  {
+   "time": 9.23,
+   "tag": "scribble",
+   "volume": 0.6,
+   "fallback_synth": "creak"
+  },
+  {
+   "time": 10.44,
+   "tag": "adjust",
+   "volume": 0.6,
+   "fallback_synth": "slide_up"
+  },
+  {
+   "time": 12.84,
+   "tag": "joke_sad_trombone",
+   "volume": 0.35,
+   "fallback_synth": "sad_trombone"
+  },
+  {
+   "time": 18.9,
+   "tag": "own_date",
+   "volume": 0.7,
+   "fallback_synth": "radar_ping"
+  },
+  {
+   "time": 20.41,
+   "tag": "joke_air_horn",
+   "volume": 0.5,
+   "fallback_synth": "air_horn"
+  },
+  {
+   "time": 1.67,
+   "tag": "circle_first",
+   "volume": 0.6,
+   "fallback_synth": "dun_dun_dun"
+  }
+ ],
+ "beds": [
+  {
+   "start": 0.0,
+   "end": 5.69,
+   "kind": "sly",
+   "volume": 0.55,
+   "tune": 0
+  },
+  {
+   "start": 5.85,
+   "end": 8.59,
+   "kind": "sly",
+   "volume": 0.5,
+   "tune": 1
+  },
+  {
+   "start": 8.94,
+   "end": 11.99,
+   "kind": "kuthu",
+   "volume": 0.55,
+   "tune": 0
+  },
+  {
+   "start": 14.13,
+   "end": 16.19,
+   "kind": "sad",
+   "volume": 0.55,
+   "tune": 0
+  },
+  {
+   "start": 17.3,
+   "end": 20.35,
+   "kind": "mass",
+   "volume": 0.6,
+   "tune": 1
+  }
+ ],
+ "voices": [
+  {
+   "start": 0.45,
+   "end": 1.91,
+   "who": "uncle",
+   "text": "தம்பி, டேட்ட பாரு.",
+   "style": "bored bank clerk over his glasses",
+   "take": [
+    [
+     0.26,
+     0.75
+    ],
+    [
+     1.07,
+     1.95
+    ]
+   ]
+  },
+  {
+   "start": 3.99,
+   "end": 5.36,
+   "who": "hero",
+   "text": "கரெக்டா தான் சார் இருக்கு!",
+   "style": "confident",
+   "take": [
+    [
+     0.0,
+     0.23
+    ],
+    [
+     0.38,
+     1.43
+    ]
+   ]
+  },
+  {
+   "start": 5.9,
+   "end": 8.45,
+   "who": "uncle",
+   "text": "போன வருஷ டேட்! நியூ இயர் வந்தாச்சு பா!",
+   "style": "tired of the whole world",
+   "take": [
+    [
+     2.35,
+     3.53
+    ],
+    [
+     4.01,
+     5.29
+    ]
+   ]
+  },
+  {
+   "start": 9.05,
+   "end": 10.92,
+   "who": "hero",
+   "text": "ஓவர்ரைட் பண்ணிட்டேன் சார், அட்ஜஸ்ட்!",
+   "style": "salesman smile",
+   "take": [
+    [
+     1.83,
+     3.68
+    ]
+   ]
+  },
+  {
+   "start": 12.09,
+   "end": 13.64,
+   "who": "uncle",
+   "text": "ஓவர்ரைட்டிங் நாட் அலவுட்!",
+   "style": "stamp comes down",
+   "take": [
+    [
+     5.69,
+     7.22
+    ]
+   ]
+  },
+  {
+   "start": 14.25,
+   "end": 15.88,
+   "who": "uncle",
+   "text": "கவுன்ட்டர் நாலுக்கு போ!",
+   "style": "next!",
+   "take": [
+    [
+     7.63,
+     8.1
+    ],
+    [
+     9.64,
+     10.71
+    ]
+   ]
+  },
+  {
+   "start": 17.16,
+   "end": 20.59,
+   "who": "hero",
+   "text": "சார்... சீல்ல போன வருஷம்! நாட் அலவுட்!",
+   "style": "slow, delighted discovery",
+   "take": [
+    [
+     4.07,
+     4.71
+    ],
+    [
+     5.04,
+     7.74
+    ]
+   ]
+  }
+ ],
+ "pace": [
+  [
+   0.0,
+   0.0
+  ],
+  [
+   2.343,
+   1.05
+  ],
+  [
+   3.843,
+   1.95
+  ],
+  [
+   5.793,
+   3.9
+  ],
+  [
+   7.339,
+   5.3
+  ],
+  [
+   8.883,
+   6.65
+  ],
+  [
+   10.383,
+   7.95
+  ],
+  [
+   11.883,
+   9.2
+  ],
+  [
+   14.073,
+   11.25
+  ],
+  [
+   16.308,
+   13.2
+  ],
+  [
+   17.948,
+   14.35
+  ],
+  [
+   19.619,
+   15.75
+  ],
+  [
+   21.3,
+   17
+  ]
+ ]
+}

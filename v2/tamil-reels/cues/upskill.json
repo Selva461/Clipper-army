@@ -1,0 +1,306 @@
+{
+ "episode_id": "upskill",
+ "title": "40 Hours of Upskilling",
+ "fps": 30,
+ "duration_sec": 17.5,
+ "preview_timestamps": [
+  1.3,
+  4.03,
+  7.06,
+  10.8,
+  13.5,
+  16.2
+ ],
+ "captions": [
+  {
+   "start": 0.0,
+   "end": 3.2,
+   "text": "UPDATE OR BE DELETED",
+   "anchor": "top_hook",
+   "style": "wtf_yellow"
+  },
+  {
+   "start": 3.41,
+   "end": 6.33,
+   "text": "40 HOURS. EASY.",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 7.81,
+   "end": 10.45,
+   "text": "1 MINUTE LATER",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 10.7,
+   "end": 13.08,
+   "text": "3-HOUR BREAK. HE EARNED IT.",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 13.5,
+   "end": 15.3,
+   "text": "PROGRESS REPORT",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 15.5,
+   "end": 17.5,
+   "text": "39 HOURS 59 MINUTES LEFT",
+   "anchor": "lower_mid",
+   "style": "normal"
+  }
+ ],
+ "sfx": [
+  {
+   "time": 1.95,
+   "tag": "bang",
+   "volume": 0.8,
+   "fallback_synth": "heavy_thud"
+  },
+  {
+   "time": 7.74,
+   "tag": "one_minute",
+   "volume": 0.6,
+   "fallback_synth": "magic_shield"
+  },
+  {
+   "time": 9.1,
+   "tag": "laptop_shut",
+   "volume": 0.9,
+   "fallback_synth": "sharp_click"
+  },
+  {
+   "time": 16.0,
+   "tag": "hope_dies",
+   "volume": 0.8,
+   "fallback_synth": "record_scratch"
+  }
+ ],
+ "extra_sfx": [
+  {
+   "time": 0.25,
+   "tag": "alarm",
+   "volume": 0.5,
+   "fallback_synth": "alarm"
+  },
+  {
+   "time": 3.93,
+   "tag": "knuckles",
+   "volume": 0.5,
+   "fallback_synth": "creak"
+  },
+  {
+   "time": 6.46,
+   "tag": "page",
+   "volume": 0.5,
+   "fallback_synth": "whoosh"
+  },
+  {
+   "time": 10.8,
+   "tag": "stretch",
+   "volume": 0.5,
+   "fallback_synth": "slide_up"
+  },
+  {
+   "time": 12.3,
+   "tag": "feet_up",
+   "volume": 0.5,
+   "fallback_synth": "heavy_thud"
+  },
+  {
+   "time": 13.4,
+   "tag": "appa_comes",
+   "volume": 0.4,
+   "fallback_synth": "cloth_snap"
+  },
+  {
+   "time": 16.65,
+   "tag": "fruit_leaves",
+   "volume": 0.6,
+   "fallback_synth": "slide_down"
+  }
+ ],
+ "beds": [
+  {
+   "start": 0.0,
+   "end": 3.1,
+   "kind": "mass",
+   "volume": 0.6,
+   "tune": 1
+  },
+  {
+   "start": 3.3,
+   "end": 6.33,
+   "kind": "mass",
+   "volume": 0.65,
+   "tune": 0
+  },
+  {
+   "start": 7.96,
+   "end": 10.45,
+   "kind": "dream",
+   "volume": 0.5,
+   "tune": 0
+  },
+  {
+   "start": 10.65,
+   "end": 13.0,
+   "kind": "sly",
+   "volume": 0.5,
+   "tune": 1
+  },
+  {
+   "start": 13.2,
+   "end": 15.1,
+   "kind": "sly",
+   "volume": 0.4,
+   "tune": 0
+  },
+  {
+   "start": 16.8,
+   "end": 17.5,
+   "kind": "sad",
+   "volume": 0.5,
+   "tune": 0
+  }
+ ],
+ "voices": [
+  {
+   "start": 0.2,
+   "end": 2.54,
+   "who": "hero",
+   "text": "ஏஐ வந்துருச்சு! அப்டேட் ஆகலேனா காலி!",
+   "style": "alarm siren of a man",
+   "take": [
+    [
+     0.0,
+     0.93
+    ],
+    [
+     1.42,
+     2.74
+    ]
+   ]
+  },
+  {
+   "start": 3.41,
+   "end": 5.96,
+   "who": "hero",
+   "text": "பைத்தான், டேட்டா சயின்ஸ்... எல்லாம் முடிச்சிடுவேன்!",
+   "style": "cracks his knuckles",
+   "take": [
+    [
+     3.14,
+     3.66
+    ],
+    [
+     3.86,
+     4.6
+    ],
+    [
+     4.8,
+     5.93
+    ]
+   ]
+  },
+  {
+   "start": 8.11,
+   "end": 10.17,
+   "who": "hero",
+   "text": "சூப்பரா படிச்சிட்டேன்!",
+   "style": "deeply satisfied",
+   "take": [
+    [
+     6.33,
+     6.86
+    ],
+    [
+     7.05,
+     7.63
+    ],
+    [
+     11.33,
+     12.12
+    ]
+   ]
+  },
+  {
+   "start": 10.7,
+   "end": 12.66,
+   "who": "hero",
+   "text": "இதுக்கு மூணு மணி நேரம் பிரேக்!",
+   "style": "stretching, he deserves it",
+   "take": [
+    [
+     12.53,
+     14.47
+    ]
+   ]
+  },
+  {
+   "start": 13.5,
+   "end": 14.71,
+   "who": "appa",
+   "text": "எவ்ளோ டா முடிச்ச?",
+   "style": "hopeful for once",
+   "take": [
+    [
+     0.0,
+     1.19
+    ]
+   ]
+  },
+  {
+   "start": 15.5,
+   "end": 16.73,
+   "who": "hero",
+   "text": "வெல்கம் வீடியோ பா!",
+   "style": "pure pride",
+   "take": [
+    [
+     14.86,
+     16.07
+    ]
+   ]
+  }
+ ],
+ "pace": [
+  [
+   0.0,
+   0.0
+  ],
+  [
+   3.25,
+   3.25
+  ],
+  [
+   6.386,
+   6.25
+  ],
+  [
+   7.886,
+   7.25
+  ],
+  [
+   10.597,
+   9.1
+  ],
+  [
+   13.147,
+   11.65
+  ],
+  [
+   15.197,
+   13.7
+  ],
+  [
+   17.5,
+   16
+  ]
+ ]
+}

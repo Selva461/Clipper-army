@@ -1,0 +1,280 @@
+{
+ "episode_id": "guest_money",
+ "title": "The Guest's 500 Rupees",
+ "fps": 30,
+ "duration_sec": 24.4,
+ "preview_timestamps": [
+  1,
+  4,
+  7.5,
+  13,
+  17,
+  23.5
+ ],
+ "captions": [
+  {
+   "start": 0,
+   "end": 1.99,
+   "text": "HERE, KEEP THIS!",
+   "anchor": "top_hook",
+   "style": "wtf_yellow"
+  },
+  {
+   "start": 2.29,
+   "end": 5.34,
+   "text": "NO NO, UNCLE! WHY ALL THIS!",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 5.74,
+   "end": 8.11,
+   "text": "NO? OK, GOOD BOY!",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 8.56,
+   "end": 11.83,
+   "text": "WHEN I SAY NO, YOU PUT IT IN MY POCKET. THAT'S THE RULE!",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 12.33,
+   "end": 14.42,
+   "text": "GIVE. I'LL KEEP IT SAFE.",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 14.92,
+   "end": 18.58,
+   "text": "YOU HAVE ALL OF IT SINCE I WAS FOUR! WHERE IS IT?",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 18.98,
+   "end": 21.75,
+   "text": "YOU ATE IT. THAT'S HOW YOU GOT THIS BIG!",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 21.95,
+   "end": 24.4,
+   "text": "TAG THE ONE WHOSE AMMA KEEPS IT SAFE",
+   "anchor": "top_hook",
+   "style": "wtf_yellow"
+  }
+ ],
+ "sfx": [
+  {
+   "time": 0.02,
+   "tag": "note",
+   "fallback_synth": "whoosh",
+   "volume": 0.35
+  },
+  {
+   "time": 6.6,
+   "tag": "note_goes_home",
+   "fallback_synth": "record_scratch",
+   "volume": 0.5
+  },
+  {
+   "time": 12.1,
+   "tag": "the_hand",
+   "fallback_synth": "dun_dun_dun",
+   "volume": 0.35
+  },
+  {
+   "time": 23.05,
+   "tag": "gone",
+   "fallback_synth": "cloth_snap",
+   "volume": 0.5
+  }
+ ],
+ "extra_sfx": [
+  {
+   "time": 14.15,
+   "tag": "hand_over",
+   "fallback_synth": "slide_up",
+   "volume": 0.3
+  },
+  {
+   "time": 21.5,
+   "tag": "case_closed",
+   "fallback_synth": "sad_trombone",
+   "volume": 0.35
+  },
+  {
+   "time": 23.5,
+   "tag": "joke",
+   "fallback_synth": "rimshot",
+   "volume": 0.5
+  }
+ ],
+ "beds": [
+  {
+   "start": 0,
+   "end": 6.5,
+   "kind": "sly",
+   "volume": 0.45,
+   "tune": 0
+  },
+  {
+   "start": 8.3,
+   "end": 11.9,
+   "kind": "news",
+   "volume": 0.35,
+   "tune": 0
+  },
+  {
+   "start": 14.6,
+   "end": 18.6,
+   "kind": "sad",
+   "volume": 0.45,
+   "tune": 0
+  },
+  {
+   "start": 21.9,
+   "end": 24.4,
+   "kind": "kuthu",
+   "volume": 0.45,
+   "tune": 0
+  }
+ ],
+ "voices": [
+  {
+   "start": 0.3,
+   "end": 1.69,
+   "who": "uncle",
+   "text": "இந்தாப்பா, செலவுக்கு வெச்சுக்கோ!",
+   "style": "generous guest at the door",
+   "take": [
+    [
+     0.0,
+     1.36
+    ]
+   ],
+   "breath": 0.3
+  },
+  {
+   "start": 2.29,
+   "end": 5.04,
+   "who": "hero",
+   "text": "ஐயோ வேண்டாம் அங்கிள்! எதுக்கு அங்கிள் இதெல்லாம்!",
+   "style": "overacted politeness, hoping to lose",
+   "take": [
+    [
+     0.0,
+     1.42
+    ],
+    [
+     1.63,
+     2.72
+    ]
+   ],
+   "breath": 0.3
+  },
+  {
+   "start": 5.74,
+   "end": 7.81,
+   "who": "uncle",
+   "text": "வேண்டாமா? சரி, நல்ல பையன்!",
+   "style": "believes him, pleased to save the money",
+   "take": [
+    [
+     1.76,
+     2.38
+    ],
+    [
+     2.91,
+     3.12
+    ],
+    [
+     3.49,
+     4.1
+    ]
+   ],
+   "breath": 0.3
+  },
+  {
+   "start": 8.56,
+   "end": 11.53,
+   "who": "hero",
+   "text": "அங்கிள்! வேண்டாம்னு சொன்னா பாக்கெட்ல வெக்கணும்... அது தானே முறை!",
+   "style": "alarmed, explaining the law to a beginner",
+   "take": [
+    [
+     3.12,
+     3.39
+    ],
+    [
+     3.61,
+     5.12
+    ],
+    [
+     5.29,
+     6.06
+    ]
+   ],
+   "breath": 0.3
+  },
+  {
+   "start": 12.33,
+   "end": 14.12,
+   "who": "amma",
+   "text": "குடு. நான் பத்திரமா வெச்சுக்கிறேன்.",
+   "style": "soft, unavoidable",
+   "take": [
+    [
+     0.0,
+     0.32
+    ],
+    [
+     0.66,
+     1.8
+    ]
+   ],
+   "breath": 0.3
+  },
+  {
+   "start": 14.92,
+   "end": 18.28,
+   "who": "hero",
+   "text": "அம்மா... நாலு வயசுல இருந்து எல்லாம் உன்கிட்ட தானே இருக்கு! எங்கம்மா அது?",
+   "style": "nineteen years of pain",
+   "take": [
+    [
+     6.46,
+     6.7
+    ],
+    [
+     7.27,
+     9.13
+    ],
+    [
+     9.51,
+     10.14
+    ]
+   ],
+   "breath": 0.3
+  },
+  {
+   "start": 18.98,
+   "end": 21.43,
+   "who": "amma",
+   "text": "அதையெல்லாம் சாப்பிட்டு தானேடா இப்படி வளர்ந்து நிக்கிற!",
+   "style": "looks him up and down, case closed",
+   "take": [
+    [
+     2.2,
+     4.62
+    ]
+   ],
+   "breath": 0.3
+  }
+ ]
+}
