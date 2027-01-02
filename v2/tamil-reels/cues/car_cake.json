@@ -1,0 +1,117 @@
+{
+ "episode_id": "car_cake",
+ "title": "Where Is the Cake?",
+ "fps": 30,
+ "duration_sec": 26.5,
+ "preview_timestamps": [
+  1,
+  5,
+  9,
+  13,
+  17,
+  23
+ ],
+ "captions": [
+  {
+   "start": 0,
+   "end": 3.3,
+   "text": "I PAID 12 LAKHS FOR THIS CAR... WHERE'S THE CAKE?",
+   "anchor": "lower_mid",
+   "style": "wtf_yellow"
+  },
+  {
+   "start": 3.7,
+   "end": 6.7,
+   "text": "SIR... FLOOR MATS FREE, PERFUME FREE!",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 7.1,
+   "end": 10.1,
+   "text": "SO... SHALL I CUT THE MAT AND FEED YOU A PIECE?",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 10.5,
+   "end": 13.5,
+   "text": "PA... WHAT DID YOU SAY WHEN I ASKED FOR A BIRTHDAY CAKE?",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 13.9,
+   "end": 16.9,
+   "text": "UM... CAKE ISN'T GOOD FOR HEALTH!",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 17.3,
+   "end": 20.3,
+   "text": "PA... THEN WHAT ABOUT US?",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 20.7,
+   "end": 23.7,
+   "text": "THE CAKE WILL GET SQUASHED... TAKE THE BUS, IT'S GOOD FOR HEALTH!",
+   "anchor": "lower_mid",
+   "style": "normal"
+  }
+ ],
+ "sfx": [],
+ "voices": [
+  {
+   "start": 0.3,
+   "end": 3.3,
+   "who": "appa",
+   "text": "பன்னெண்டு லட்சம் குடுத்து கார் வாங்கிருக்கேன்... கேக் எங்க?",
+   "style": "proud at first, then a short pause and a deadly serious question"
+  },
+  {
+   "start": 3.7,
+   "end": 6.7,
+   "who": "seller",
+   "text": "சார்... ஃப்ளோர் மேட் ஃப்ரீ, பெர்ஃப்யூம் ஃப்ரீ!",
+   "style": "nervous first word, then a bright sales voice, lists the gifts like treasures"
+  },
+  {
+   "start": 7.1,
+   "end": 10.1,
+   "who": "appa",
+   "text": "அப்போ... மேட்ட வெட்டி உனக்கு ஊட்டி விடவா?",
+   "style": "quiet, dry sarcasm, looks at a rolled floor mat with a cake knife in his hand"
+  },
+  {
+   "start": 10.5,
+   "end": 13.5,
+   "who": "hero",
+   "text": "அப்பா... என் பர்த்டேக்கு கேக் கேட்டப்போ என்ன சொன்னீங்க?",
+   "style": "innocent, slow, he knows exactly that he has caught his father"
+  },
+  {
+   "start": 13.9,
+   "end": 16.9,
+   "who": "appa",
+   "text": "அது... கேக் உடம்புக்கு நல்லதில்லடா!",
+   "style": "caught, a long first word while he looks for an excuse, then far too firm"
+  },
+  {
+   "start": 17.3,
+   "end": 20.3,
+   "who": "hero",
+   "text": "அப்பா... அப்போ நாங்க?",
+   "style": "standing outside the full car, small and worried"
+  },
+  {
+   "start": 20.7,
+   "end": 23.7,
+   "who": "appa",
+   "text": "கேக் நசுங்கிடும்... நீங்க பஸ்ல வாங்க, உடம்புக்கு நல்லது!",
+   "style": "happy behind the wheel, caring about the cake only, the last two words are cheeky and clear"
+  }
+ ]
+}

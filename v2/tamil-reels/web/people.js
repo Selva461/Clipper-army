@@ -7,7 +7,7 @@ import { clamp, mix, lerp3 } from './moves.js';
 import { Life, blink, dart } from './life.js';
 import { skinOf, clothOf } from './cloth.js';
 
-const SPEAKS = { hero: 'hero', appa: 'appa', laundry: 'monster', friend: 'friend', amma: 'amma', police: 'police', traffic: 'police', manager: 'manager', speaker: 'hero', thangachi: 'thangachi', uncle: 'uncle', barber: 'uncle', divya: 'divya', paati: 'paati' };        // the names in cues/<episode>.json
+const SPEAKS = { hero: 'hero', appa: 'appa', laundry: 'monster', friend: 'friend', amma: 'amma', police: 'police', traffic: 'police', manager: 'manager', speaker: 'hero', thangachi: 'thangachi', uncle: 'uncle', barber: 'uncle', divya: 'divya', paati: 'paati', seller: 'seller' };        // the names in cues/<episode>.json
 export const cast = [];                // everybody on this set
 
 const canvas = (w, h, draw) => { const c = Object.assign(document.createElement('canvas'), { width: w, height: h }); draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; return t; };
@@ -27,6 +27,7 @@ export const LOOKS = {
   thangachi: { skin: 0xb0723f, shirt: 0xf4f1e8, sleeve: 0xf4f1e8, bare: true, leg: 'skirt', trousers: 0x24427c, hair: 'plaits', slippers: 0xd8226a, size: .8, tie: 0x24427c },
   divya: { skin: 0xb97d4e, shirt: 0xe9a02c, sleeve: 0xe9a02c, bare: true, leg: 'jeans', trousers: 0x2c4a7a, hair: 'long', slippers: 0xd8226a, size: .97, wide: .94 },
   uncle: { skin: 0x8a5532, shirt: 0x9db7a4, sleeve: 0x9db7a4, bare: true, leg: 'jeans', trousers: 0x4a4038, hair: 'bald', slippers: 0x2a1c14, wide: 1.18, belly: true, moustache: true, glasses: true },
+  seller: { skin: 0xb5794a, shirt: 0xf3f4f6, sleeve: 0xf3f4f6, bare: true, leg: 'jeans', trousers: 0x1f2a4a, hair: 'mop', slippers: 0x1c1613, wide: .95, size: .98, glasses: true, tie: 0x1f6fa8 },
   barber: { skin: 0xb5794a, shirt: 0x2f6f9e, sleeve: 0x2f6f9e, bare: true, leg: 'jeans', trousers: 0x4a4038, hair: 'bald', slippers: 0x2a1c14, wide: 1.12, belly: true, whiskers: true },        // not a second Appa: no spectacles, white twirled whiskers
   paati: { skin: 0x9a6238, shirt: 0xd9b36a, sleeve: 0xd9b36a, bare: true, leg: 'veshti', drape: 0x7c1a34, hair: 'bun', hairColor: 0xe9e6df, slippers: 0x5a2f1d, size: .8, pallu: true },        // 78, and stands a little bent: lean her chest in the pose
   laundry: { skin: null, shirt: 0x4b4f63, sleeve: 0x4b4f63, bare: false, leg: 'jeans', hair: 'hood' },
