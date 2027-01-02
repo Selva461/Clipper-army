@@ -1,0 +1,144 @@
+{
+ "episode_id": "billa_mama",
+ "title": "Billa Mama and the Cake",
+ "fps": 30,
+ "duration_sec": 31,
+ "preview_timestamps": [
+  1,
+  5,
+  9
+ ],
+ "captions": [
+  {
+   "start": 0.3,
+   "end": 2.3,
+   "text": "A 12 LAKH CAR... AND NOT EVEN ONE CAKE?",
+   "anchor": "lower_mid",
+   "style": "wtf_yellow"
+  },
+  {
+   "start": 3.8,
+   "end": 5.8,
+   "text": "SIR... ONLY THE \"HAPPY NEW YEAR\" IS FREE!",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 6.8,
+   "end": 8.8,
+   "text": "FRIENDS... AM I NOT WORTH ONE CAKE?",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 10.3,
+   "end": 12.3,
+   "text": "OH NO... OUR STARS ARE FALLING, SIR!",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 13.8,
+   "end": 15.8,
+   "text": "BILLA MAMA... YOU ASKED FOR ONE CAKE, THE WHOLE TOWN GAVE ONE STAR!",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 17.8,
+   "end": 19.8,
+   "text": "I DIDN'T ASK FOR STARS... I ASKED FOR CAKE!",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 21.3,
+   "end": 23.3,
+   "text": "BROTHER-IN-LAW... HERE'S YOUR CAKE!",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 23.8,
+   "end": 25.8,
+   "text": "BROTHER-IN-LAW... THIS IS AN IDLI!",
+   "anchor": "lower_mid",
+   "style": "normal"
+  },
+  {
+   "start": 26.3,
+   "end": 28.3,
+   "text": "IF IT HAS A CANDLE... IT'S A CAKE!",
+   "anchor": "lower_mid",
+   "style": "normal"
+  }
+ ],
+ "sfx": [],
+ "voices": [
+  {
+   "start": 0.3,
+   "end": 2.3,
+   "who": "mama",
+   "text": "பன்னெண்டு லட்சம் கார்... ஒரு கேக் கூட இல்லையா?",
+   "style": "offended and loud, then a short pause and real heartbreak on the word cake"
+  },
+  {
+   "start": 3.8,
+   "end": 5.8,
+   "who": "seller",
+   "text": "சார்... ஹேப்பி நியூ இயர் மட்டும் தான் ஃப்ரீ!",
+   "style": "very polite, proud of a gift that is no gift"
+  },
+  {
+   "start": 6.8,
+   "end": 8.8,
+   "who": "mama",
+   "text": "மக்களே... ஒரு கேக்குக்கு கூட நான் வொர்த் இல்லையா?",
+   "style": "close to tears, speaking into a phone to all followers, a small sob"
+  },
+  {
+   "start": 10.3,
+   "end": 12.3,
+   "who": "seller",
+   "text": "ஐயோ... ஸ்டார் எல்லாம் கொட்டுது சார்!",
+   "style": "pure panic, things are crashing down around him"
+  },
+  {
+   "start": 13.8,
+   "end": 15.8,
+   "who": "hero",
+   "text": "பில்லா மாமா... நீங்க ஒரு கேக் கேட்டீங்க, ஊரே ஒத்த ஸ்டார் குடுத்துடுச்சு!",
+   "style": "impressed and giggling, showing something on a phone"
+  },
+  {
+   "start": 17.8,
+   "end": 19.8,
+   "who": "mama",
+   "text": "டேய்... நான் ஸ்டார் கேக்கல, கேக் தான் கேட்டேன்!",
+   "style": "offended, slowly, stressing the two nouns as if to a child"
+  },
+  {
+   "start": 21.3,
+   "end": 23.3,
+   "who": "appa",
+   "text": "மச்சான்... இந்தா கேக்!",
+   "style": "proud, like a man who has solved everything"
+  },
+  {
+   "start": 23.8,
+   "end": 25.8,
+   "who": "mama",
+   "text": "மச்சான்... இது இட்லி!",
+   "style": "flat disbelief after a pause"
+  },
+  {
+   "start": 26.3,
+   "end": 28.3,
+   "who": "appa",
+   "text": "மெழுகுவத்தி இருந்தா... கேக் தான்!",
+   "style": "calm and final, a law of nature, dry as dust"
+  }
+ ],
+ "extra_sfx": [],
+ "beds": []
+}

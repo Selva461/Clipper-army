@@ -37,6 +37,7 @@ CAST = {                                         # stock voice, and who is speak
     "divya": ("Aoede", "A quick-witted 22-year-old Chennai woman in a comedy sketch, everyday spoken Tamil, cool when everybody else panics"),
     "paati": ("Gacrux", "A tiny 78-year-old Tamil grandmother in a comedy sketch, everyday spoken Tamil, slow, sweet and shaky, and enjoying the trouble she starts"),
     "seller": ("Sadaltager", "A young Chennai car salesman in a comedy sketch, everyday spoken Tamil with English words, very polite, proud of his free gifts, nervous in front of this customer"),
+    "mama": ("Orus", "A loud, warm 40-year-old Tamil uncle in a comedy sketch, everyday spoken Tamil, takes every small thing very personally and is easily hurt"),
     "uncle": ("Schedar", "A bored middle-aged Chennai man behind a counter in a comedy sketch, everyday spoken Tamil, has seen everything twice"),
 }
 PAUSE = "<long pause>"
@@ -47,6 +48,7 @@ COMIC = {                                        # what makes a stock voice a ca
     "appa": (-1.0, "highpass=f=80,acompressor=threshold=-20dB:ratio=3:attack=5:release=120"),
     "police": (-0.5, "highpass=f=100,acompressor=threshold=-20dB:ratio=3:attack=5:release=120"),
     "thangachi": (1.5, "highpass=f=140,acompressor=threshold=-20dB:ratio=3:attack=4:release=100"),
+    "mama": (0.5, "highpass=f=110,acompressor=threshold=-20dB:ratio=3:attack=5:release=120"),
     "uncle": (-0.5, "highpass=f=100,acompressor=threshold=-20dB:ratio=3:attack=5:release=120"),
     "divya": (0.5, "highpass=f=130,acompressor=threshold=-20dB:ratio=3:attack=4:release=100"),
     "paati": (1.0, "highpass=f=130,acompressor=threshold=-20dB:ratio=3:attack=5:release=120"),
