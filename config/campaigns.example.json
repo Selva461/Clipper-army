@@ -1,0 +1,196 @@
+{
+ "_note": "Copy to campaigns.json. Snapshot of OPEN campaigns on 28 Nov 2026 (Content Rewards on Whop + clipping.net). Budgets drop hourly: open each link and read the brief before you cut. Paid clips are ads: #ad stays in must_include. Submit each link within 30 min of posting. 10% creator fee; paid in 10-day rounds. 'footage' = the ONLY footage the brief allows; clips from other streams get rejected.",
+ "campaigns": [
+  {
+   "name": "expedia-x-speed",
+   "streamers": [
+    "ishowspeed"
+   ],
+   "rate_per_1k": 1.0,
+   "cap_per_clip": 500,
+   "min_views": 10000,
+   "platforms": [
+    "instagram",
+    "youtube"
+   ],
+   "footage": "Speed stream 6 Nov 2026, from 2:46:29 to the end ONLY",
+   "where": "Content Rewards (Whop): search 'Expedia x IShowSpeed'",
+   "formats": [
+    "seam_block",
+    "meme_box",
+    "karaoke"
+   ],
+   "guidelines": {
+    "must_include": [
+     "#ad"
+    ],
+    "banned_words": [
+     "leaked",
+     "official"
+    ],
+    "do": [
+     "name Speed in the first 5 words",
+     "open on the peak, cut the warm-up"
+    ],
+    "dont": [
+     "footage from other streams",
+     "X/Twitter (views don't count)"
+    ]
+   },
+   "accounts": [
+    "yt_speed",
+    "ig_speed"
+   ],
+   "auto": false
+  },
+  {
+   "name": "n3on-r3born-ep2",
+   "streamers": [
+    "n3on"
+   ],
+   "rate_per_1k": 1.0,
+   "cap_per_clip": 150,
+   "platforms": [
+    "instagram",
+    "youtube"
+   ],
+   "footage": "R3born Episode 2 only",
+   "where": "Content Rewards (Whop): 'N3on R3born x ClipFarm'",
+   "formats": [
+    "seam_block",
+    "karaoke",
+    "meme_box"
+   ],
+   "guidelines": {
+    "must_include": [
+     "#ad"
+    ],
+    "banned_words": []
+   },
+   "accounts": [
+    "ig_n3on"
+   ],
+   "auto": false
+  },
+  {
+   "name": "sketch-x-clipping-pool",
+   "streamers": [
+    "sketch"
+   ],
+   "rate_per_1k": 0,
+   "pool_usd": 5000,
+   "min_views": 300000,
+   "ends": "2026-11-30",
+   "platforms": [
+    "instagram",
+    "youtube"
+   ],
+   "where": "clipping.net: 'Sketch x Clipping'",
+   "formats": [
+    "seam_block",
+    "meme_box",
+    "karaoke"
+   ],
+   "guidelines": {
+    "must_include": [
+     "#ad"
+    ],
+    "banned_words": []
+   },
+   "accounts": [
+    "ig_sketch"
+   ]
+  },
+  {
+   "name": "lacy-gta6-pool",
+   "streamers": [
+    "lacy"
+   ],
+   "rate_per_1k": 0,
+   "pool_usd": 12500,
+   "min_views": 750000,
+   "platforms": [
+    "instagram",
+    "youtube"
+   ],
+   "footage": "Lacy's GTA 6 marathon",
+   "where": "Content Rewards: 'Lacy GTA 6'",
+   "formats": [
+    "seam_block",
+    "meme_box",
+    "karaoke"
+   ],
+   "guidelines": {
+    "must_include": [
+     "#ad"
+    ],
+    "banned_words": []
+   },
+   "accounts": [
+    "ig_lacy"
+   ],
+   "auto": false
+  },
+  {
+   "name": "sypherpk",
+   "streamers": [
+    "sypherpk"
+   ],
+   "rate_per_1k": 2.0,
+   "cap_per_clip": 500,
+   "platforms": [
+    "instagram",
+    "youtube"
+   ],
+   "where": "Content Rewards: 'SypherPK'",
+   "formats": [
+    "seam_block",
+    "karaoke",
+    "meme_box"
+   ],
+   "guidelines": {
+    "must_include": [
+     "#ad"
+    ],
+    "banned_words": []
+   },
+   "accounts": [
+    "ig_sypherpk"
+   ]
+  },
+  {
+   "name": "gta6-arthurtv",
+   "streamers": [
+    "arthurtv"
+   ],
+   "rate_per_1k": 1.5,
+   "platforms": [
+    "instagram",
+    "youtube"
+   ],
+   "where": "Content Rewards GTA VI row: 'ArthurTV GTA Clips' ($5K budget). Also BrettLiftsXP $2/1K, Bobby Van Riper $1.5/1K",
+   "formats": [
+    "seam_block",
+    "meme_box",
+    "karaoke"
+   ],
+   "guidelines": {
+    "must_include": [
+     "#ad"
+    ],
+    "banned_words": []
+   },
+   "accounts": [
+    "ig_gta_rp"
+   ]
+  }
+ ],
+ "_no_campaign_found_28_nov": [
+  "kaicenat (GTA 6 pool closed 24 Nov; watch for the next one)",
+  "xqc",
+  "adinross (try clipping.net 'Kick Clipping', private, $10-300 per 100K)",
+  "dukedennis (Grillz campaign $1.5/1K seen 7 Nov, may be spent)",
+  "caseoh",
+  "jynxzi"
+ ]
+}

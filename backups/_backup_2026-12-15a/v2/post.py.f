@@ -1,0 +1,101 @@
+"""Upload v2 story videos. Each channel has its own login file inside v2/data and its own stories, so no video
+is posted on two channels.
+  python v2/post.py login story|story_b|chatclipit   browser sign-in for that channel's YouTube (once)
+  python v2/post.py run story|story_b|chatclipit [max]
+      YouTube: schedules the next videos, 3 h apart, from 30 min from now.
+      chatclipit also posts each of those videos as an Instagram Reel right away (Instagram's API can't schedule).
+"""
+from __future__ import annotations
+
+import json
+import sys
+from datetime import datetime, timedelta, timezone
+
+from core import DATA, WORK
+from clipper import publish_youtube as yt
+
+DIRS = {"story": WORK / "stories", "story_b": WORK / "stories_b", "chatclipit": WORK / "stories_c"}
+# Avles 15 Dec: Instagram paused until each Kokoro-voice Reel carries the AI label (API can't set it, see notes)
+IG_ON = False
+MIN_S = 60  # Avles 15 Dec: "make the videos longer"; the earlier ~45 s batch stays unposted
+
+
+def use(channel: str) -> None:
+    # point the old uploader at this channel's own files, so the old app's login and pause file are never touched
+    yt.TOKEN = DATA / f"yt_{channel}.json"
+    yt.PAUSE = DATA / f"yt_{channel}_pause.json"
+
+
+def queue(channel: str) -> list:
+    """What to post, in order: part series first (part 1, 2, 3 ... then the full-story video), then singles."""
+    from core import dur
+
+    def key(f):
+        m = json.loads(f.read_text(encoding="utf-8"))
+        return (m.get("series", ""), m.get("kind") == "long", m.get("part", 0))
+    series = sorted((WORK / f"{DIRS[channel].name}_series").glob("*/*/meta.json"), key=key)
+    singles = [f for f in sorted(DIRS[channel].glob("*/meta.json")) if dur(f.parent / "final.mp4") >= MIN_S]
+    return series + singles
+
+
+def run(channel: str, most: int = 4) -> None:
+    """YouTube: the next `most` videos, scheduled 3 h apart. Instagram (chatclipit only): ONE reel per run, since
+    its API posts immediately and a burst of reels looks like spam."""
+    when = datetime.now(timezone.utc) + timedelta(minutes=30)
+    ig_done = False
+    for meta_f in queue(channel):
+        m = json.loads(meta_f.read_text(encoding="utf-8"))
+        if m.get("status") != "ready":
+            continue
+        video = meta_f.parent / "final.mp4"
+        if not m.get("youtube") and most > 0:
+            if yt.paused():
+                print(yt.paused()["msg"])
+                return
+            try:
+                m["youtube"] = yt.upload_short(video, m["title"], m["description"], publish_at=when,
+                                               tags=["storytime"] + (["shorts"] if m.get("kind") != "long" else []),
+                                               category="24")
+            except yt.UploadLimit as e:
+                print(e)
+                return
+            meta_f.write_text(json.dumps(m, indent=1, ensure_ascii=False), encoding="utf-8")  # saved before IG
+            print(f"  YouTube: {m['title']} -> {m['youtube']['url']} at {when:%H:%M} UTC")
+            when += timedelta(hours=3)
+            most -= 1
+        if IG_ON and channel == "chatclipit" and m.get("youtube") and not m.get("instagram") and not ig_done:
+            from clipper.common import ClipperError
+            from clipper.publish_instagram import publish_reel
+            from core import run as sh
+            ig = meta_f.parent / "ig.mp4"  # Instagram failed to process the NVENC file (15 Dec): libx264 copy
+            if not ig.exists():
+                sh(["ffmpeg", "-y", "-v", "error", "-i", video, "-c:v", "libx264", "-preset", "veryfast", "-crf", "21",
+                    "-profile:v", "high", "-level", "4.1", "-pix_fmt", "yuv420p", "-r", "30", "-c:a", "aac",
+                    "-b:a", "128k", "-ar", "44100", "-movflags", "+faststart", ig])
+            ig_done = True
+            try:
+                m["instagram"] = publish_reel(ig, m["description"])
+                print(f"  Instagram: {m['title']} -> {m['instagram'].get('permalink')}")
+            except ClipperError as e:  # YouTube keeps going; this reel is retried on the next run
+                print(f"  Instagram failed for {m['title']}: {e}")
+        if m.get("youtube") and (channel != "chatclipit" or not IG_ON or m.get("instagram")):
+            m["status"] = "posted"
+        meta_f.write_text(json.dumps(m, indent=1, ensure_ascii=False), encoding="utf-8")
+        if most <= 0 and (channel != "chatclipit" or not IG_ON or ig_done):
+            break
+
+
+if __name__ == "__main__":
+    cmd, ch = sys.argv[1], sys.argv[2]
+    if ch not in DIRS:
+        sys.exit(f"unknown channel {ch!r}; use one of {', '.join(DIRS)}")
+    use(ch)
+    if cmd == "login":
+        import webbrowser
+        _open = webbrowser.open  # always show Google's account chooser, so the right channel's account gets picked
+        hint = {"story": "<channel-email>", "story_b": "<channel-email>"}.get(ch)
+        webbrowser.open = lambda url, *a, **k: _open(url.replace("prompt=consent", "prompt=select_account+consent")
+                                                      + (f"&login_hint={hint}" if hint else ""), *a, **k)
+        yt.login()
+    else:
+        run(ch, int(sys.argv[3]) if len(sys.argv) > 3 else 4)

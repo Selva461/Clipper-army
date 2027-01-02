@@ -1,0 +1,4 @@
+# captions + transcripts (local Whisper; first run downloads a model, ~500 MB for "small")
+faster-whisper>=1.0
+# tests
+pytest>=8

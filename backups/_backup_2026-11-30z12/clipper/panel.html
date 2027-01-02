@@ -1,0 +1,222 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clipper Army</title><style>
+:root{--bg:#0f1115;--card:#181b22;--line:#2a2f3a;--txt:#e8eaf0;--mut:#9aa3b2;--acc:#3dff5a;--warn:#ffcc33;--bad:#ff5c5c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.4 system-ui,Segoe UI,sans-serif}
+header{padding:16px 20px;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+h1{font-size:20px;margin:0 12px 0 0}.chip{padding:4px 10px;border-radius:99px;font-size:13px;border:1px solid var(--line)}
+.ok{color:var(--acc);border-color:#2c6b36}.bad{color:var(--bad);border-color:#6b2c2c}
+#ytbanner{display:none;background:#3a3014;border:1px solid #6b5a2c;color:#ffe9b0;padding:12px 16px;border-radius:10px;margin:12px 16px 0}#igbanner{display:none;background:#3a1414;border:1px solid var(--bad);color:#ffd6d6;padding:12px 16px;border-radius:10px;margin:12px 16px 0}.no{color:var(--warn);border-color:#6b5a2c}
+main{max-width:1100px;margin:auto;padding:16px}section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:16px}
+h2{font-size:16px;margin:0 0 12px}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button{background:#232836;color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:14px;cursor:pointer}
+button:hover{border-color:var(--acc)}button.big{background:var(--acc);color:#071;font-weight:700;border:0;font-size:16px;padding:14px 20px}
+button.small{padding:6px 10px;font-size:13px}button.red{color:var(--bad)}
+pre{background:#0a0c10;border-radius:8px;padding:10px;max-height:260px;overflow:auto;font-size:12px;white-space:pre-wrap;margin:10px 0 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.clip{border:1px solid var(--line);border-radius:10px;padding:10px;background:#12151b}
+video{width:100%;max-height:420px;background:#000;border-radius:8px}
+textarea{width:100%;background:#0a0c10;color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:6px;font:13px system-ui;resize:vertical}
+.mut{color:var(--mut);font-size:13px}.warn{color:var(--warn);font-size:12px}.st{font-weight:700}
+.published{color:#3dff5a}.queued{color:#ffd400}.posting{color:#ff9a1f}.failed{color:#ff4d4d}.approved{color:#7fd3ff}button:disabled{opacity:.5;cursor:wait}.skipped{color:var(--mut)}.failed{color:var(--bad)}.approved{color:#7fd3ff}
+input[type=text]{background:#0a0c10;color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:8px;width:150px}
+a{color:#7fd3ff}.tabs button.on,.tabs2 button.on{border-color:var(--acc)}
+.cal{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}.cal .day{border:1px solid var(--line);border-radius:10px;padding:8px}
+.cal .ev{border-left:4px solid #7fd3ff;background:#141821;border-radius:6px;padding:6px 8px;margin:6px 0;font-size:13px}.cal .ev.instagram{border-color:#ff4fa3}.cal .ev.fixed{opacity:.6}
+</style></head><body>
+<header><h1>Clipper Army</h1><span class="mut" id="ver"></span><span id="chips" class="row"></span></header><div id="igbanner"></div><div id="ytbanner"></div><main>
+<section><h2>1. Make clips</h2><div class="row">
+<button class="big" onclick="run('run_today')">Run today (make + post what's due)</button>
+<button onclick="run('make')">Make today's clips only</button>
+<button onclick="run('preview')">Preview moments only</button>
+<button onclick="run('doctor')">Check setup</button>
+<button class="red" onclick="run('stop')">Stop all</button></div>
+<div class="mut" id="jobname"></div><pre id="log">Nothing running.</pre></section>
+<section><h2>2. Review &amp; post</h2><div class="row">
+<button class="big" onclick="run('post_next')">Post next clip now</button>
+<button onclick="run('scoreboard')">48-hour scoreboard</button>
+<button onclick="run('schedule_ahead')">Upload YouTube backlog (posts by itself, laptop can be off)</button>
+<label class="row mut"><input type="checkbox" id="appr" onchange="saveSettings(false)"> Only post clips I approve <span id="apprlock" style="display:none">(locked ON until the nudity check is trusted)</span></label></div>
+<p class="mut">Each clip: watch it, fix the title if needed, then Approve (posts at the next slot), Skip (never posts) or Post now.</p>
+<div class="row tabs" style="margin-bottom:10px"><button class="small on" onclick="filt('all',this)">All</button><button class="small" onclick="filt('new',this)">New</button><button class="small" onclick="filt('old',this)">Old classics</button></div>
+<div class="row tabs2" style="margin-bottom:10px"><button class="small on" onclick="sfilt('todo',this)">To do</button><button class="small" onclick="sfilt('mine',this)">Left for me on YouTube <span id="minen"></span></button><button class="small" onclick="sfilt('posted',this)">Posted</button><button class="small" onclick="sfilt('every',this)">All</button>
+<select id="dayf" onchange="DAY=this.value;applyFilt()" style="width:auto;background:#1b1f27;color:#e8e8e8;border:1px solid #3a4150;border-radius:8px;padding:6px 8px"><option value="">Any date</option></select></div>
+<div class="grid" id="clips"></div><p class="mut" id="nofilt" style="display:none">No clips match this filter.</p></section>
+<section><h2>Calendar: what posts when</h2>
+<p class="mut">Approved clips in posting order (laptop time, posts go out when the laptop is on). Post now takes a clip out and the next one moves up. Grey = YouTube upload already scheduled.</p>
+<div class="cal" id="cal"></div></section>
+<section><h2>3. Accounts</h2><div class="row">
+<button onclick="run('connect_youtube')">Connect YouTube</button>
+<button onclick="run('check_instagram')">Check Instagram</button></div>
+<p class="mut" id="acct"></p></section>
+<section><h2>4. Autopilot schedule</h2><div class="row">
+<label>Make clips daily at <input type="text" id="make_at"></label>
+<label>YouTube posts at <input type="text" id="slots_youtube"></label>
+<label>Instagram posts at <input type="text" id="slots_instagram"></label>
+<button class="big" onclick="saveSettings(true)">Save &amp; turn on autopilot</button></div>
+<p class="mut">Times are 24-hour on this laptop's clock, comma-separated. The laptop must be on (sleep is OK if it wakes) at those times.</p></section>
+<section><h2>5. Problems <span class="mut" id="pcount"></span></h2>
+<p class="mut">Every error lands here and in <b>posts\_problems.log</b>. Tell Claude "check problems" and it reads that file and fixes the cause.</p>
+<div class="row"><button onclick="copyProblems()">Copy problems</button><button onclick="clearProblems()">Mark all as fixed</button></div>
+<div id="problems"></div></section>
+</main><div id="whym" style="display:none;position:fixed;inset:0;background:#000a;z-index:9">
+<div style="max-width:520px;margin:60px auto;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px">
+<h2>Why skip this one? <span class="mut">(optional, it teaches the app)</span></h2><div class="row" id="whyr"></div>
+<textarea id="whyt" rows="2" placeholder="Anything else (optional)"></textarea>
+<div class="row" style="margin-top:10px"><button class="big" onclick="skipGo()">Skip it</button><button onclick="document.getElementById('whym').style.display='none';typing=false">Cancel</button></div></div></div>
+</main><div id="modal" style="display:none;position:fixed;inset:0;background:#000a;z-index:8;overflow:auto">
+<div style="max-width:720px;margin:30px auto;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px">
+<h2 id="mtitle">Edit on-screen text</h2>
+<label class="mut">Context box (top of the video)</label><textarea id="mhook" rows="2"></textarea>
+<p class="mut" id="mnote"></p><div id="mitems"></div>
+<div class="row" style="margin-top:12px"><button class="big" onclick="saveCaps()">Save &amp; re-render video</button><button onclick="closeCaps()">Cancel</button></div>
+<p class="mut">Re-rendering takes about a minute (watch section 1). Your original video is kept as a .bak copy.</p></div></div>
+<script>
+const T="__TOKEN__";let S={};let typing=false;let lastClips="";
+const api=(p,b)=>fetch(p,{method:b?"POST":"GET",headers:{"X-Token":T,"Content-Type":"application/json"},body:b?JSON.stringify(b):undefined}).then(r=>r.json());
+function esc(s){return (s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+async function run(a,extra){const r=await api("/api/run",Object.assign({action:a},extra||{}));if(r.error)toast(r.error);else if(a!=="stop")toast("Added to queue");refresh()}
+function toast(t){const d=document.createElement("div");d.textContent=t;d.style.cssText="position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#232836;border:1px solid #3dff5a;padding:10px 16px;border-radius:10px;z-index:9";document.body.appendChild(d);setTimeout(()=>d.remove(),1800)}
+
+async function saveText(day,folder,platform,id){await api("/api/clip",{day,folder,platform,text:document.getElementById(id).value});typing=false;toast("Text saved");refresh()}
+async function saveSettings(install){const b={require_approval:document.getElementById("appr").checked,install};
+ for(const k of ["make_at","slots_youtube","slots_instagram"])b[k]=document.getElementById(k).value.trim();
+ await api("/api/settings",b);if(install)alert("Turning on autopilot - watch the log in section 1.");refresh()}
+function chips(c){const ch=(ok,t)=>`<span class="chip ${ok?"ok":"no"}">${t}</span>`;
+ return ch(c.youtube,"YouTube "+(c.youtube?"connected":"not connected"))+igchip(c)+ch(c.ai!=="off (signals only)","AI: "+c.ai)}
+function igchip(c){const g=c.ig||{},s=g.state;
+ if(!c.instagram)return `<span class="chip no">Instagram not connected</span>`;
+ if(s=="expired")return `<span class="chip bad">Instagram: LOGIN EXPIRED</span>`;
+ if(s=="soon")return `<span class="chip no">Instagram: expires in ${Math.round(g.days)} days</span>`;
+ if(s=="unchecked")return `<span class="chip no">Instagram: press Check Instagram</span>`;
+ return `<span class="chip ok">Instagram connected${g.days?" ("+g.days+" days left)":g.kind?" (no expiry)":""}</span>`}
+function igbanner(c){const g=c.ig||{},b=document.getElementById("igbanner");const on=g.state=="expired"||g.state=="soon";
+ b.style.display=on?"block":"none";if(on&&b.textContent!==g.msg)b.textContent=(g.state=="expired"?"🔴 Instagram posting STOPPED. ":"🟡 ")+g.msg}
+function ytbanner(c){const p=c.yt_pause,b=document.getElementById("ytbanner");b.style.display=p?"block":"none";
+ if(p&&b.textContent!=="🟡 "+p.msg)b.textContent="🟡 "+p.msg}
+function rid(c,p){return (c.folder+p).replace(/\W/g,"")}
+function cid(c){return c.folder.replace(/\W/g,"")}
+function warns(x){return x.warnings.map(w=>`<div class="warn">• ${esc(w)}</div>`).join("")}
+function vsrc(c){const x=c.platforms.youtube||c.platforms.instagram||{};return x.video?`/media?t=${T}&p=${encodeURIComponent(x.video)}&v=${x.v||0}`:""}
+const LABEL={ready:"ready to post",approved:"approved - posts at next slot",skipped:"skipped - will not post",
+ queued:"🟡 in queue",scheduled:"🕒 scheduled",posting:"🟠 posting now...",published:"🟢 PUBLISHED",failed:"🔴 error - will retry"};
+function rowState(c,p,x){const id=rid(c,p);
+ if(x.rendering)return [`<span class="st posting">${p}: re-rendering with your new text... (updates by itself)</span>`,""];
+ let h=`<span class="st ${x.status}">${p}: ${LABEL[x.status]||x.status}</span>${x.qa?"":" <span class='warn'>failed quality check, won't post</span>"}`;
+ if(x.url)h+=` · <a href="${esc(x.url.split(" ")[0])}" target="_blank">open</a>`;
+ if(x.views)h+=` · ${esc(x.views)} views at 48h`;
+ if(x.error&&x.status=="failed")h+=`<div class="warn">${esc(x.error)}</div>`;
+ if(x.nsfw)h+=x.override?`<div class="mut">Nudity check overridden by you (logged). It posts only after Approve.</div>`:
+  `<div class="warn">Nudity check FAILED: ${esc(x.nsfw)}. Default: Skip. <button class="small red" onclick="overrideNsfw(this,'${c.day}','${c.folder}')">Override nudity check</button></div>`;
+ if(x.status=="scheduled"&&x.at)h+=` · goes public ${esc(new Date(x.at).toLocaleString([], {weekday:"short",hour:"2-digit",minute:"2-digit"}))}`;
+ const can=!["published","posting","queued","scheduled"].includes(x.status);
+ const b=`<div class="row" style="margin-top:4px"><button class="small" onclick="saveText('${c.day}','${c.folder}','${p}','${id}')">Save text</button>`+
+  (can?`<button class="small" onclick="editCaps('${c.day}','${c.folder}','${p}')">Edit on-screen text</button>`:"")+
+  (can?`<button class="small" onclick="act(this,'${c.day}','${c.folder}','${p}','approved')">Approve</button>
+  <button class="small" onclick="skipWhy('${c.day}','${c.folder}','${p}')">Skip</button>
+  <button class="small" onclick="postNow(this,'${c.day}','${c.folder}','${p}')">Post now</button>`:"")+
+  (can?`<button class="small" onclick="copyText('${id}','${p=="youtube"?"title":"caption"}')">Copy ${p=="youtube"?"title":"caption"}</button>`+
+   (p=="youtube"?`<button class="small" onclick="copyDesc('${c.day}','${c.folder}')">Copy description</button>`:"")+
+   `<button class="small" onclick="postedByMe(this,'${c.day}','${c.folder}','${p}')">Posted by me</button>`:"")+`</div>`;
+ return [h,b]}
+function clipCard(c){let h=`<div class="clip" data-age="${c.age}" id="card-${c.folder.replace(/\W/g,"")}"><div class="mut"><b style="color:${c.age=="old"?"#c9a0ff":"#3dff5a"}">${c.age=="old"?"OLD CLASSIC":"NEW"}</b> · ${esc(c.day)} · ${esc(c.style)}${c.harmony!=null?" · action score "+c.harmony:""}</div><b id="ttl-${cid(c)}">${esc(c.hook||c.folder)}</b>`;
+ const v=vsrc(c);if(v)h+=`<video id="vid-${cid(c)}" controls preload="none" src="${v}"></video>`;
+ const iv=c.platforms.instagram,yv=c.platforms.youtube;
+ if(iv&&yv&&iv.video){if(!c.cut_shared)h+=`<div class="mut" style="margin-top:4px">Instagram cut:</div><video controls preload="none" src="/media?t=${T}&p=${encodeURIComponent(iv.video)}&v=${iv.v||0}"></video>`;
+  h+=`<div class="row" style="margin-top:4px">`+(c.cut_shared?`<span class="mut">${c.cut_shared=="instagram"?"Instagram":"YouTube"} cut used on both</span> <button class="small" onclick="useCut(this,'${c.day}','${c.folder}','own')">Back to own cuts</button>`:
+   `<button class="small" onclick="useCut(this,'${c.day}','${c.folder}','instagram')">Use Insta cut for both</button><button class="small" onclick="useCut(this,'${c.day}','${c.folder}','youtube')">Use YouTube cut for both</button>`)+`</div>`}
+ h+=`<div class="row" style="margin-top:4px"><button class="small" onclick="takeOpen(this,'${c.day}','${c.folder}')">Your take (mic)</button>${c.voice?` <span class="mut">your voice is on</span> <button class="small" onclick="takeSend(this,'${c.day}','${c.folder}',null)">Remove take</button>`:""}</div><div id="take-${cid(c)}"></div>`;
+ for(const [p,x] of Object.entries(c.platforms)){const id=rid(c,p);const [st,bt]=rowState(c,p,x);
+  h+=`<div style="margin-top:8px"><div id="st-${id}">${st}</div>
+  <textarea id="${id}" rows="${p=="youtube"?2:3}" onfocus="typing=true" onblur="setTimeout(()=>typing=false,300)">${esc(x.text)}</textarea>
+  <div id="wr-${id}">${warns(x)}</div><div id="bt-${id}">${bt}</div></div>`}
+ return h+"</div>"}
+function patchClips(cl){for(const c of cl){
+  const t=document.getElementById("ttl-"+cid(c));if(t&&t.textContent!==(c.hook||c.folder))t.textContent=c.hook||c.folder;
+  const vd=document.getElementById("vid-"+cid(c)),ns=vsrc(c);
+  const xr=(c.platforms.youtube||c.platforms.instagram||{}).rendering;
+  if(vd&&ns&&!xr&&vd.getAttribute("src")!==ns&&vd.paused){vd.setAttribute("src",ns);vd.load();toast("Video updated: "+(c.hook||c.folder).slice(0,40))}}
+ for(const c of cl)for(const [p,x] of Object.entries(c.platforms)){const id=rid(c,p);const [st,bt]=rowState(c,p,x);
+  const w=document.getElementById("wr-"+id);if(w&&w.innerHTML!==warns(x))w.innerHTML=warns(x);
+  const a=document.getElementById("st-"+id),b=document.getElementById("bt-"+id);if(a&&a.innerHTML!==st)a.innerHTML=st;if(b&&b.innerHTML!==bt)b.innerHTML=bt;
+  const t=document.getElementById(id);if(t&&document.activeElement!==t&&t.value!==x.text)t.value=x.text}}
+function busy(btn,txt){const row=btn.parentElement;row.querySelectorAll("button").forEach(b=>b.disabled=true);btn.textContent=txt}
+async function overrideNsfw(btn,day,folder){if(!confirm("Override the nudity check for this clip? Only do this if you checked the video yourself and it has no nudity. It will still need Approve."))return;
+ busy(btn,"Saving...");const r=await api("/api/nudity_override",{day,folder});toast(r.msg||"Done");refresh()}
+async function act(btn,day,folder,platform,status){busy(btn,status=="skipped"?"Skipping...":"Approving...");await api("/api/clip",{day,folder,platform,status});toast(status=="skipped"?"Skipped - it will not post":"Approved");refresh()}
+const WHY=["boring / no payoff","too short","too long","bad caption / hook","bad framing","audio bad","nudity / unsafe","already posted / repost","wrong streamer"];let SK=null,WR="";
+function skipWhy(day,folder,platform){SK={day,folder,platform};WR="";typing=true;document.getElementById("whyt").value="";
+ document.getElementById("whyr").innerHTML=WHY.map(w=>`<button class="small" onclick="WR=this.textContent;document.querySelectorAll('#whyr button').forEach(b=>b.classList.remove('on'));this.classList.add('on')">${w}</button>`).join("");
+ document.getElementById("whym").style.display="block"}
+async function skipGo(){const t=document.getElementById("whyt").value.trim(),reason=[WR,t].filter(Boolean).join(": ");
+ document.getElementById("whym").style.display="none";typing=false;await api("/api/clip",Object.assign({status:"skipped",reason},SK));toast("Skipped - it will not post");refresh()}
+function copyText(id,what){const el=document.getElementById(id);navigator.clipboard.writeText(el?el.value:"").then(()=>toast("Copied "+what))}
+function copyDesc(day,folder){const c=(S&&S.clips||[]).find(x=>x.day==day&&x.folder==folder);navigator.clipboard.writeText(c?c.platforms.youtube.desc:"").then(()=>toast("Copied description"))}
+let REC=null;
+async function takeOpen(btn,day,folder){const box=document.getElementById("take-"+folder.replace(/\W/g,""));box.innerHTML="<div class='mut'>Asking the AI for 3 lines...</div>";
+ const r=await api("/api/take_lines",{day,folder});
+ box.innerHTML=`<div class="mut">Say one of these (or your own words) in 3-5 seconds. Your voice plays at the start; the stream gets quieter under it.</div>`+
+  (r.lines||[]).map(l=>`<div>• ${esc(l)}</div>`).join("")+(r.error?`<div class="warn">${esc(r.error)}</div>`:"")+
+  `<div class="row" style="margin-top:4px"><button class="small" onclick="takeRec(this,'${day}','${folder}')">Record</button><button class="small" onclick="this.closest('[id^=take-]').innerHTML=''">Skip</button></div>`}
+async function takeRec(btn,day,folder){
+ if(REC){REC.stop();return}
+ let st;try{st=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){toast("Microphone blocked: allow it in the browser");return}
+ const parts=[];REC=new MediaRecorder(st);REC.ondataavailable=e=>parts.push(e.data);
+ REC.onstop=async()=>{st.getTracks().forEach(t=>t.stop());REC=null;const b=new Blob(parts,{type:"audio/webm"});
+  const audio=await new Promise(ok=>{const f=new FileReader();f.onload=()=>ok(f.result);f.readAsDataURL(b)});
+  btn.textContent="Mixing...";await takeSend(btn,day,folder,audio)};
+ REC.start();btn.textContent="Stop";setTimeout(()=>{if(REC&&REC.state=="recording")REC.stop()},8000)}
+async function useCut(btn,day,folder,source){busy(btn,"Copying...");const r=await api("/api/use_cut",{day,folder,source});toast(r.msg||r.error);lastClips="";refresh()}
+async function takeSend(btn,day,folder,audio){busy(btn,audio?"Mixing...":"Removing...");const r=await api("/api/voice",{day,folder,audio});toast(r.msg||r.error);lastClips="";refresh()}
+async function postedByMe(btn,day,folder,platform){const url=prompt("You posted this on "+platform+" yourself? Paste its link (optional), then OK. The app will never post it.","");if(url===null)return;
+ busy(btn,"Marking...");const r=await api("/api/posted",{day,folder,platform,url});toast(r.msg||r.error);refresh()}
+async function postNow(btn,day,folder,platform){busy(btn,"Queued...");const r=await api("/api/run",{action:"post_clip",day,folder,platform});toast(r.error||"Added to posting queue");refresh()}
+var refresh=async function(){S=await api("/api/state");document.getElementById("chips").innerHTML=chips(S.connected);igbanner(S.connected);ytbanner(S.connected);
+ const j=S.job;const q=(l,t)=>(l.running?t+": running "+l.running:"")+(l.queued.length?" (next: "+l.queued.join(", ")+")":"");
+ document.getElementById("jobname").textContent=[q(j.make,"Making"),q(j.post,"Posting")].filter(x=>x).join("  |  ")||"Idle";
+ const lg=document.getElementById("log");const atEnd=lg.scrollTop+lg.clientHeight>=lg.scrollHeight-20;
+ lg.textContent=j.log.length?j.log.join("\n"):"Nothing running.";if(atEnd)lg.scrollTop=lg.scrollHeight;
+ const playing=[...document.querySelectorAll("video")].some(v=>!v.paused);const keys=S.clips.map(c=>c.folder).join("|");
+ if(keys!==lastClips&&!playing&&!typing){lastClips=keys;document.getElementById("clips").innerHTML=S.clips.length?S.clips.map(clipCard).join(""):"<p class='mut'>No clips yet. Press Make today's clips.</p>"}
+ else patchClips(S.clips);
+ if(!typing){
+  for(const k of ["make_at","slots_youtube","slots_instagram"]){const e=document.getElementById(k);if(document.activeElement!==e)e.value=S.settings[k]}
+  document.getElementById("appr").checked=!!S.settings.require_approval;document.getElementById("appr").disabled=!!S.settings.approval_locked;document.getElementById("apprlock").style.display=S.settings.approval_locked?"":"none"}
+ const c=S.connected;document.getElementById("acct").textContent=(c.youtube_keys?"":"YouTube: add YT_CLIENT_ID and YT_CLIENT_SECRET to .env first, then press Connect YouTube. ")+
+  (c.instagram?"":"Instagram: add IG_USER_ID and IG_ACCESS_TOKEN to .env (we'll do this together).")}
+let AGE="all",STAT="todo",DAY="";function filt(a,b){AGE=a;document.querySelectorAll(".tabs button").forEach(x=>x.classList.remove("on"));b.classList.add("on");applyFilt()}
+function sfilt(a,b){STAT=a;document.querySelectorAll(".tabs2 button").forEach(x=>x.classList.remove("on"));b.classList.add("on");applyFilt()}
+function posted(c){const ps=Object.values(c.platforms);return ps.length>0&&ps.every(x=>["published","scheduled","skipped"].includes(x.status))&&ps.some(x=>x.status!="skipped")}
+function dayOpts(){const e=document.getElementById("dayf");if(!e||!S||!S.clips)return;const ds=[...new Set(S.clips.map(c=>c.day.slice(0,10)))].sort().reverse();
+ const want=["<option value=''>Any date</option>"].concat(ds.map(d=>`<option value="${d}">${d} (${S.clips.filter(c=>c.day.slice(0,10)==d).length})</option>`)).join("");
+ if(e.dataset.k!==want){e.dataset.k=want;e.innerHTML=want;e.value=ds.includes(DAY)?DAY:"";DAY=e.value}}
+// approved for YouTube but not scheduled by the app (it schedules up to 6 a day, 2 days ahead): you upload these
+function mine(c){const y=c.platforms.youtube;return !!y&&y.status=="approved"&&y.qa}
+function applyFilt(){dayOpts();let shown=0;const by={};(S&&S.clips||[]).forEach(c=>by["card-"+c.folder.replace(/\W/g,"")]=c);
+ document.querySelectorAll("#clips .clip").forEach(el=>{const c=by[el.id];const ok=c&&(AGE=="all"||c.age==AGE)&&(!DAY||c.day.slice(0,10)==DAY)&&
+  (STAT=="mine"?mine(c):STAT=="every"||(STAT=="posted")==posted(c));el.style.display=ok?"":"none";if(ok)shown++});
+ const mn=document.getElementById("minen");if(mn)mn.textContent="("+(S&&S.clips||[]).filter(mine).length+")";
+ const n=document.getElementById("nofilt");if(n)n.style.display=(S&&S.clips&&S.clips.length&&!shown)?"":"none"}
+let CAP=null;
+async function editCaps(day,folder,platform){const r=await api("/api/captions",{day,folder,platform});if(r.error){toast(r.error);return}
+ CAP={day,folder,platform,items:r.items};typing=true;document.getElementById("mtitle").textContent="Edit on-screen text - "+platform;
+ document.getElementById("mhook").value=r.hook;
+ document.getElementById("mnote").textContent=r.items?"Captions (one box per caption, times in seconds). Clear a box to remove that caption.":
+  "This clip was made before caption editing existed. Save once (it re-renders and records its captions), then open this again to edit them.";
+ document.getElementById("mitems").innerHTML=(r.items||[]).map((e,i)=>`<div class="row" style="margin:4px 0"><span class="mut" style="width:90px">${(+e.start).toFixed(1)}-${(+e.end).toFixed(1)}s</span><input type="text" id="ci${i}" style="flex:1;width:auto" value="${esc(e.text)}"></div>`).join("");
+ document.getElementById("modal").style.display="block"}
+function closeCaps(){document.getElementById("modal").style.display="none";typing=false}
+async function saveCaps(){const items=CAP.items?CAP.items.map((e,i)=>Object.assign({},e,{text:document.getElementById("ci"+i).value.trim()})):null;
+ const r=await api("/api/captions",{save:1,day:CAP.day,folder:CAP.folder,platform:CAP.platform,hook:document.getElementById("mhook").value,items});
+ closeCaps();toast(r.error||"Saved - re-rendering the video now");refresh()}
+function renderProblems(){const P=S.problems||[];document.getElementById("pcount").textContent=P.length?"("+P.length+")":"(none)";
+ document.getElementById("problems").innerHTML=P.map(p=>`<div class="clip" style="border-color:#ff4d4d;margin-top:8px"><b class="failed">🔴 ${esc(p.job)}</b> <span class="mut">${esc(p.time)}</span><pre>${esc(p.output.slice(-12).join("\n"))}</pre></div>`).join("")}
+function copyProblems(){navigator.clipboard.writeText(JSON.stringify(S.problems||[],null,1)).then(()=>toast("Copied - paste it to Claude"))}
+async function clearProblems(){await api("/api/problems_clear",{});toast("Cleared (old ones kept in a backup file)");refresh()}
+const _r=refresh;refresh=async function(){await _r();applyFilt();document.getElementById("ver").textContent=S.version||"";renderProblems();renderCal()};
+function renderCal(){const E=S.calendar||[],el=document.getElementById("cal");if(!E.length){el.innerHTML='<p class="mut">Nothing approved in the queue.</p>';return}
+ const by={};E.forEach(e=>{(by[e.at.slice(0,10)]=by[e.at.slice(0,10)]||[]).push(e)});
+ el.innerHTML=Object.keys(by).map(d=>`<div class="day"><b>${new Date(d+"T00:00").toLocaleDateString([], {weekday:"short",day:"numeric",month:"short"})}</b>`+
+ by[d].map(e=>`<div class="ev ${e.platform}${e.fixed?" fixed":""}"><b>${e.at.slice(11,16)}</b> ${e.platform=="youtube"?"YouTube":"Instagram"} &middot; ${esc(e.streamer)}<br>${esc(e.hook).slice(0,70)}`+
+ (e.fixed?"":`<br><button class="small" onclick="postNow(this,'${e.day}','${e.folder}','${e.platform}')">Post now</button>`)+`</div>`).join("")+`</div>`).join("")}
+refresh();setInterval(refresh,3000);
+</script></body></html>

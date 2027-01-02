@@ -1,0 +1,28 @@
+{
+  "_note": "Apify actors + input templates used by `outliers`. Placeholders {urls} {usernames} {hashtags} {limit} are filled at run time. Field names were checked against the actor pages in Nov 2026 (clockworks: hashtags/resultsPerPage/profileScrapeSections confirmed; postURLs/profiles follow the Clockworks format other actors copy). If a run returns 0 items, open the actor's Input tab on apify.com and fix the field name here.",
+  "tiktok_urls": {
+    "actor": "clockworks/tiktok-scraper",
+    "input": {"postURLs": "{urls}", "shouldDownloadVideos": false, "shouldDownloadCovers": false, "shouldDownloadSubtitles": false}
+  },
+  "tiktok_profiles": {
+    "actor": "clockworks/tiktok-scraper",
+    "input": {"profiles": "{usernames}", "resultsPerPage": "{limit}", "profileScrapeSections": ["videos"], "excludePinnedPosts": true, "shouldDownloadVideos": false, "shouldDownloadCovers": false}
+  },
+  "tiktok_hashtags": {
+    "actor": "clockworks/tiktok-scraper",
+    "input": {"hashtags": "{hashtags}", "resultsPerPage": "{limit}", "shouldDownloadVideos": false, "shouldDownloadCovers": false}
+  },
+  "instagram_urls": {
+    "actor": "apify/instagram-scraper",
+    "input": {"directUrls": "{urls}", "resultsType": "posts", "resultsLimit": 1, "addParentData": false},
+    "_hint": "If reel URLs come back empty, try resultsType \"details\"."
+  },
+  "instagram_profiles": {
+    "actor": "apify/instagram-reel-scraper",
+    "input": {"username": "{usernames}", "resultsLimit": "{limit}"}
+  },
+  "instagram_hashtags": {
+    "actor": "apify/instagram-hashtag-scraper",
+    "input": {"hashtags": "{hashtags}", "resultsLimit": "{limit}"}
+  }
+}

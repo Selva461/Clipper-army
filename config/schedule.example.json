@@ -1,0 +1,32 @@
+{
+ "_note": "Copy to config/schedule.json. Times are laptop time (IST). Window 04:30-09:30 IST = US evening 7-11 PM Eastern (paying markets). Each lane is staggered stagger_min minutes after the previous one, so ig_speed posts 05:30, ig_kai 05:36, ... An account can set its own \"slots\" in accounts.json. late_posts: post = missed slots go out when the laptop is on (1 per account per run); hold = after the window closes they wait for tomorrow. pitch: set streamer + start date (YYYY-MM-DD) to get the day's pitch-plan step each run.",
+ "clips_per_lane": 2,
+ "window": [
+  "04:30",
+  "09:30"
+ ],
+ "slots": {
+  "instagram": [
+   "05:30",
+   "08:00"
+  ],
+  "youtube": [
+   "06:00",
+   "08:30"
+  ]
+ },
+ "stagger_min": 6,
+ "late_posts": "post",
+ "max_posts_per_run": 1,
+ "privacy": "public",
+ "lessons_day": "Sun",
+ "report_days": [
+  "Mon",
+  "Thu"
+ ],
+ "pitch": {
+  "streamer": "",
+  "start": "",
+  "free_days": 21
+ }
+}

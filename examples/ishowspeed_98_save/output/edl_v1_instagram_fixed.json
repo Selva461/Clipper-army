@@ -1,0 +1,44 @@
+{
+  "schema": "edl/1",
+  "platform": "instagram",
+  "segments": [
+    {
+      "src_in": 12490.0,
+      "src_out": null
+    }
+  ],
+  "beats": [
+    {
+      "t": "03:28:11.5",
+      "role": "stakes",
+      "label": "98% save highlighted"
+    },
+    {
+      "t": "03:28:13.5",
+      "role": "tension",
+      "label": "overwrite warning framed for phone",
+      "edit": [
+        "crop",
+        "zoom"
+      ]
+    },
+    {
+      "t": "03:28:17.0",
+      "role": "payoff",
+      "label": "two 57% slots, 98% gone"
+    },
+    {
+      "t": "03:28:21.5",
+      "role": "reaction",
+      "label": "Speed turns to neighbor / reaction"
+    }
+  ],
+  "source": {
+    "streamer": "IShowSpeed"
+  },
+  "retention_fix": {
+    "from_drop_at": 4.0,
+    "trimmed_s": 2.0,
+    "kind": "move_beat_earlier"
+  }
+}

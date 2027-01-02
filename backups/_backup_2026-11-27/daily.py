@@ -1,0 +1,575 @@
+"""The daily autopilot — what the scheduled task runs every morning.
+
+For each streamer on your watchlist it collects candidate moments from these sources (config/daily.json
+"sources"), cheapest and most crowd-proven first:
+
+  crowd_clips    Twitch / Kick: the most-viewed viewer clips of the last ~30 h. The audience already
+                 scanned the whole stream for us; clips of the same moment are merged and ranked by views.
+  most_replayed  YouTube: the "Most Replayed" peaks of the streamer's recent live VODs.
+  vod_radar      the full Moment Radar over a VOD (chat + emotes + clips + loudness) — slower, used as
+                 the fallback for streamers the crowd sources found nothing for (or "always").
+  live           moments the live watcher already cut from the rolling buffer.
+  trending       (off by default) clips of the streamer going viral on TikTok/IG/YouTube right now
+                 -> original VOD + timestamp -> our own cut. Costs Apify credits / YouTube quota.
+  archive        all-time favourites from OLD streams: Twitch/Kick most-viewed clips ever, and the
+                 Most Replayed peaks + liked timestamp comments of the streamer's most-viewed past
+                 YouTube livestreams. Gets its own daily slot ("archive.per_day") and fills the
+                 day when the fresh sources come up short ("archive.fill_when_quiet").
+
+Every crowd/replay/trending candidate is a WINDOW: only its audio is downloaded, the radar judge
+pins the reaction and pulls the quote, then only the final cut window is downloaded as video.
+Then: cut with the editor rules + your taste profile -> YouTube Shorts and Instagram Reels versions
+-> QA -> posts/<date>/ with titles, captions, hashtags, credit lines and a checklist.
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import glob
+import time
+from datetime import datetime, timedelta
+from pathlib import Path
+
+from .common import (DATA_DIR, ROOT, ClipperError, env, fmt_tc, iso, load_config, parse_dt, parse_tc, read_json, slug, utcnow,
+                     write_json, write_text)
+
+STATE = DATA_DIR / "daily_state.json"
+DEFAULT_SOURCES = ["crowd_clips", "most_replayed", "vod_radar"]
+ARCHIVE_DEFAULTS = {"enabled": True, "per_day": 1, "fill_when_quiet": True, "skip_most_viewed": 20,
+                    "max_candidates_per_streamer": 6, "youtube_top_vods": 10, "min_age_days": 7, "cache_days": 7}
+
+
+def load_state() -> dict:
+    return read_json(STATE) if STATE.exists() else {"vods_done": [], "moments_done": []}
+
+
+def moment_key(m: dict) -> str:
+    t = m.get("stakes_t") or m.get("timestamp") or "0"
+    src = m.get("vod_id") or m.get("file") or m.get("clip_url") or m.get("streamer")
+    return f"{src}@{int(parse_tc(t) // 30)}"
+
+
+def _display(s: dict, key: str) -> str:
+    return s.get("display", key)
+
+
+# ------------------------------------------------------------------- sources
+def collect_crowd_moments(cfg: dict, state: dict, streamers: dict, notes: list[str]) -> list[dict]:
+    from .platforms import stream_source
+    from .radar import cluster_clips
+    from .stream_finder import KEYS_NEEDED, channels_of
+    out = []
+    for key in cfg["streamers"]:
+        s = streamers.get(key) or {}
+        for plat, handle in channels_of(s).items():
+            if plat not in ("twitch", "kick"):
+                continue
+            if any(not env(k) for k in KEYS_NEEDED[plat]):
+                notes.append(f"{plat} keys not set: skipped crowd clips for {_display(s, key)}")
+                continue
+            try:
+                clips = stream_source(plat).top_clips(handle, hours=cfg["lookback_hours"])
+            except ClipperError as e:
+                notes.append(f"crowd clips {plat}/{handle}: {e}")
+                continue
+            for cl in cluster_clips(clips)[: cfg.get("max_clips_per_streamer", 3) * 2]:
+                out.append(clip_moment(cl, clips, plat, s, key, cfg, "crowd_clips"))
+    return out
+
+
+def clip_moment(cl: dict, clips: list[dict], plat: str, s: dict, key: str, cfg: dict, kind: str) -> dict:
+    """One cluster of viewer clips -> a candidate window (VOD time), or the clip itself when the VOD is gone."""
+    from .radar import fame_score
+    vod_url = None
+    if cl["video_id"]:
+        vod_url = (f"https://www.twitch.tv/videos/{cl['video_id']}" if plat == "twitch"
+                   else next((c.get("vod_url") for c in clips if c.get("video_id") == cl["video_id"]), None))
+    created = next((c.get("created_at") for c in clips if c.get("url") == cl["urls"][0]), None)
+    m = {"streamer": _display(s, key), "streamer_key": key, "stream_platform": plat, "source_kind": kind,
+         "needs_judging": True, "score": fame_score(cl["views"], cl["n_clips"]),
+         "fame": {"views": cl["views"], "clips": cl["n_clips"]}, "crowd_titles": cl["titles"],
+         "clip_url": cl["urls"][0], "type": None, "source_date": (created or "")[:10] or None}
+    if vod_url and cl["t"] is not None:
+        pad = cfg.get("judge_pad_s", 25)
+        m.update(vod_url=vod_url, vod_id=cl["video_id"], t=cl["t"], timestamp=fmt_tc(cl["t"]),
+                 window=[max(0.0, cl["t0"] - pad), cl["t1"] + pad / 2], search=[max(0.0, cl["t0"] - 5), cl["t1"] + 5])
+    else:  # VOD gone or not archived yet: the viewer clip itself is the source
+        m.update(t=None, timestamp=None, window=None)
+    return m
+
+
+def collect_replay_moments(cfg: dict, state: dict, streamers: dict, notes: list[str]) -> list[dict]:
+    from .radar import heatmap_peaks, youtube_heatmap
+    from .stream_finder import candidate_vods, channels_of
+    out = []
+    for key in cfg["streamers"]:
+        s = streamers.get(key) or {}
+        if "youtube" not in channels_of(s):
+            continue
+        for v in candidate_vods(s, None, cfg["lookback_hours"], "youtube", notes)[:2]:
+            hm = youtube_heatmap(v.url)
+            if not hm:
+                notes.append(f"no Most Replayed yet for {v.url} (YouTube shows it only once a video has enough views)")
+                continue
+            for p in heatmap_peaks(hm, top=cfg.get("max_clips_per_vod", 3)):
+                a, b = p["start"], p["end"]
+                if b - a > 420:  # never judge more than ~7 minutes of audio per peak
+                    mid = (a + b) / 2
+                    a, b = mid - 210, mid + 210
+                out.append({"streamer": _display(s, key), "streamer_key": key, "stream_platform": "youtube",
+                            "source_kind": "most_replayed", "needs_judging": True, "vod_url": v.url, "vod_id": v.vod_id,
+                            "vod_title": v.title, "t": (a + b) / 2, "timestamp": fmt_tc((a + b) / 2),
+                            "window": [max(0.0, a - 10), b + 10], "search": [a, b],
+                            "score": round(10 * p["value"], 2), "fame": {"most_replayed": round(p["value"], 2)}, "type": None})
+    return out
+
+
+def collect_vod_moments(cfg: dict, state: dict, streamers: dict, notes: list[str], only: set[str] | None = None) -> list[dict]:
+    from .scout import scan_vod
+    from .stream_finder import candidate_vods
+    out = []
+    for key in cfg["streamers"]:
+        if only is not None and key not in only:
+            continue
+        s = streamers.get(key)
+        if not s:
+            notes.append(f"streamer '{key}' missing from config/streamers.json")
+            continue
+        vods = [v for v in candidate_vods(s, None, cfg["lookback_hours"], "auto", notes) if v.vod_id not in state["vods_done"]]
+        seen = set()
+        for v in vods[:2]:
+            if (v.title, round(v.duration_s, -2)) in seen:  # multistream duplicate of the same broadcast
+                continue
+            seen.add((v.title, round(v.duration_s, -2)))
+            if v.duration_s > cfg.get("vod_radar_max_hours", 8) * 3600:
+                notes.append(f"vod_radar skipped {v.url}: {v.duration_s / 3600:.1f} h > vod_radar_max_hours "
+                             "(crowd clips / Most Replayed cover long streams more cheaply)")
+                continue
+            print(f"\n  radar: {_display(s, key)} — {v.platform} VOD {v.title[:60]} ({fmt_tc(v.duration_s, 0)})")
+            try:
+                ms = scan_vod(v.url, streamer=_display(s, key), stream_platform=v.platform,
+                              top=cfg["max_clips_per_vod"] * 2, use_llm=cfg.get("use_llm", True),
+                              out_dir=DATA_DIR / "scout" / slug(f"{key}-{v.vod_id}"))
+            except ClipperError as e:
+                notes.append(f"scout failed for {v.url}: {e}")
+                continue
+            for m in ms[: cfg["max_clips_per_vod"]]:
+                m.update(vod_id=v.vod_id, vod_url=v.url, vod_title=v.title, streamer_key=key, source_kind="vod_radar")
+                out.append(m)
+            state["vods_done"].append(v.vod_id)
+    return out
+
+
+def collect_live_moments(day: str) -> list[dict]:
+    files = glob.glob(str(DATA_DIR / "live" / "*" / day / "*" / "moment_*.json"))
+    return [{**read_json(f), "streamer_key": Path(f).parents[2].name, "source_kind": "live"} for f in files]
+
+
+def collect_trending_moments(cfg: dict, state: dict, streamers: dict, notes: list[str]) -> list[dict]:
+    """Clips of your streamers that are outliers on TikTok/IG/YouTube right now -> original VOD +
+    timestamp (stream finder, audio-refined) -> a window we judge and cut ourselves."""
+    from . import outlier_finder
+    from .radar import fame_score
+    from .stream_finder import find_stream, resolve_streamer
+    t = cfg.get("trending") or {}
+    terms = ",".join(_display(streamers[k], k).replace(" ", "").lower() for k in cfg["streamers"] if k in streamers)
+    p = argparse.ArgumentParser()
+    outlier_finder.add_args(p)
+    args = p.parse_args(["--search", terms, "--platforms", t.get("platforms", "youtube"),
+                         "--per-search", str(t.get("per_search", 30)), "--out", str(DATA_DIR / "trending_outliers.csv")])
+    try:
+        rows = outlier_finder.run(args)
+    except ClipperError as e:
+        notes.append(f"trending: {e}")
+        return []
+    out = []
+    for r in [r for r in rows if float(r.get("outlier_score") or 0) >= t.get("min_score", 5.0)][: t.get("max_checked", 6)]:
+        key, s = resolve_streamer(r.get("caption") or "", r.get("creator") or "")
+        if key not in cfg["streamers"]:
+            continue
+        try:
+            fs = find_stream(r.get("caption") or "", r.get("creator") or "", streamer=key, posted_at=r.get("posted_at_utc"),
+                             clip_url=r.get("url"), refine=True)
+        except ClipperError as e:
+            notes.append(f"trending {r.get('url')}: {e}")
+            continue
+        if fs.get("timestamp_sec") is None or not fs.get("stream_url"):
+            notes.append(f"trending {r.get('url')}: original stream/timestamp not found ({fs.get('method')})")
+            continue
+        ts = float(fs["timestamp_sec"])
+        out.append({"streamer": _display(s, key), "streamer_key": key, "stream_platform": fs["platform"],
+                    "source_kind": "trending", "needs_judging": True, "vod_url": fs["stream_url"], "vod_id": fs["vod_id"],
+                    "t": ts, "timestamp": fmt_tc(ts), "window": [max(0.0, ts - 25), ts + 35], "search": [ts - 5, ts + 30],
+                    "score": round(fame_score(float(r.get("views") or 0)) + min(5.0, float(r["outlier_score"]) / 2), 2),
+                    "fame": {"outlier_score": r["outlier_score"], "views": r.get("views"), "viral_on": r.get("platform")},
+                    "trending_from": r.get("url"), "type": None})
+    return out
+
+
+def archive_cfg(cfg: dict) -> dict:
+    return {**ARCHIVE_DEFAULTS, **(cfg.get("archive") or {})}
+
+
+def _archive_vods(handle: str, a: dict, notes: list[str]):
+    """Most-viewed past YouTube livestreams, cached (the lookup costs 100 of your 10k daily quota units)."""
+    from .platforms import Vod, stream_source
+    cache = DATA_DIR / "cache" / f"archive_yt_{slug(handle)}.json"
+    if cache.exists():
+        c = read_json(cache)
+        if (utcnow() - parse_dt(c["fetched_at"])).days < a["cache_days"]:
+            return [Vod(v["platform"], v["vod_id"], v["title"], v["url"], parse_dt(v["started_at"]), v["duration_s"])
+                    for v in c["vods"]]
+    vods = stream_source("youtube").archive_vods(handle, a["youtube_top_vods"])
+    write_json(cache, {"fetched_at": iso(utcnow()),
+                       "vods": [{**v.__dict__, "started_at": iso(v.started_at)} for v in vods]})
+    return vods
+
+
+def old_vod_moments(v, s: dict, key: str, a: dict) -> list[dict]:
+    """One old YouTube livestream -> candidate windows from liked timestamp comments ("3:28:08 💀")
+    and Most Replayed peaks; a comment group inside a replay peak gets both votes."""
+    import math
+    from .platforms import stream_source
+    from .radar import heatmap_peaks, timestamp_votes, youtube_heatmap
+    from .stream_finder import comment_timestamps
+    peaks = heatmap_peaks(youtube_heatmap(v.url), top=3)
+    try:
+        comments = stream_source("youtube").api.comments(v.vod_id, max_pages=2)
+    except ClipperError:
+        comments = []
+    out, used = [], set()
+    base = {"streamer": _display(s, key), "streamer_key": key, "stream_platform": "youtube", "source_kind": "archive",
+            "needs_judging": True, "vod_url": v.url, "vod_id": v.vod_id, "vod_title": v.title, "type": None,
+            "source_date": iso(v.started_at)[:10]}
+    for g in timestamp_votes(comment_timestamps(comments, v.duration_s))[:3]:
+        if g["likes"] < 5 and g["n"] < 2:
+            continue
+        hit = next((i for i, p in enumerate(peaks) if p["start"] - 15 <= g["t"] <= p["end"] + 15), None)
+        fame = {"comment_likes": g["likes"], "comments": g["n"]}
+        if hit is not None:
+            used.add(hit)
+            fame["most_replayed"] = round(peaks[hit]["value"], 2)
+        score = 3 * math.log10(10 + g["likes"]) + min(g["n"], 5) + 10 * fame.get("most_replayed", 0)
+        out.append({**base, "t": g["t"], "timestamp": fmt_tc(g["t"]), "window": [max(0.0, g["t"] - 25), g["t"] + 25],
+                    "search": [max(0.0, g["t"] - 5), g["t"] + 20], "score": round(score, 2), "fame": fame,
+                    "crowd_titles": g["texts"]})
+    for i, p in enumerate(peaks):
+        if i in used:
+            continue
+        a0, b0 = p["start"], p["end"]
+        if b0 - a0 > 420:  # never judge more than ~7 minutes of audio per peak
+            mid = (a0 + b0) / 2
+            a0, b0 = mid - 210, mid + 210
+        out.append({**base, "t": (a0 + b0) / 2, "timestamp": fmt_tc((a0 + b0) / 2), "window": [max(0.0, a0 - 10), b0 + 10],
+                    "search": [a0, b0], "score": round(10 * p["value"], 2), "fame": {"most_replayed": round(p["value"], 2)}})
+    return out
+
+
+def collect_archive_moments(cfg: dict, state: dict, streamers: dict, notes: list[str]) -> list[dict]:
+    """All-time favourites from OLD streams (older than archive.min_age_days)."""
+    from .platforms import stream_source
+    from .radar import cluster_clips
+    from .stream_finder import KEYS_NEEDED, channels_of
+    a = archive_cfg(cfg)
+    if not a["enabled"]:
+        return []
+    cutoff = utcnow() - timedelta(days=a["min_age_days"])
+    out = []
+    for key in cfg["streamers"]:
+        s = streamers.get(key) or {}
+        for plat, handle in channels_of(s).items():
+            if any(not env(k) for k in KEYS_NEEDED[plat]):
+                notes.append(f"{plat} keys not set: skipped archive for {_display(s, key)}")
+                continue
+            try:
+                if plat in ("twitch", "kick"):
+                    clips = [c for c in stream_source(plat).archive_clips(handle)
+                             if (parse_dt(c.get("created_at")) or utcnow()) <= cutoff]
+                    skip, n = a["skip_most_viewed"], a["max_candidates_per_streamer"]
+                    for cl in cluster_clips(clips)[skip: skip + n]:
+                        out.append(clip_moment(cl, clips, plat, s, key, cfg, "archive"))
+                else:
+                    got = []
+                    for v in _archive_vods(handle, a, notes):
+                        if v.started_at <= cutoff:
+                            got += old_vod_moments(v, s, key, a)
+                    out += sorted(got, key=lambda m: -m["score"])[: a["max_candidates_per_streamer"]]
+            except ClipperError as e:
+                notes.append(f"archive {plat}/{handle}: {e}")
+    return out
+
+
+SOURCES = {"crowd_clips": collect_crowd_moments, "most_replayed": collect_replay_moments,
+           "trending": collect_trending_moments, "archive": collect_archive_moments}
+
+
+# ------------------------------------------------------------------- produce
+def judge_remote(m: dict, folder: Path, cfg: dict) -> dict | None:
+    """Crowd / replay / trending window -> download its AUDIO only (or the viewer clip) -> radar judge."""
+    from .media import download, probe
+    from .scout import judge_window, loudness_curve
+    if m.get("vod_url") and m.get("window"):
+        a, b = m["window"]
+        audio = download(m["vod_url"], folder / "judge_audio", section=(a, b), audio_only=True)
+        off = a
+    else:
+        audio = download(m["clip_url"], folder / "clip_source")  # whole viewer clip; also the cut source
+        off = 0.0
+        dur = probe(audio)["duration"]
+        m = {**m, "file": str(audio), "file_offset_sec": 0.0, "t": 0.65 * dur, "search": [0.0, dur]}
+    cand = {"t": m["t"], "spike_t": m["t"], "anchor": m["source_kind"], "type": m.get("type"), "score": m.get("score"),
+            "fame": m.get("fame"), "crowd_titles": m.get("crowd_titles"), "search": m.get("search"),
+            "classic": m.get("source_kind") == "archive", "source_date": m.get("source_date")}
+    judged = judge_window(audio, off, cand, streamer=m.get("streamer") or "", platform=m.get("stream_platform") or "",
+                          use_llm=cfg.get("use_llm", True), loud=loudness_curve(audio))
+    if not judged:
+        return None
+    if m.get("vod_url") and Path(audio).exists():
+        Path(audio).unlink()
+    out = {**m, **judged[0], "score": judged[0].get("score", m.get("score")), "needs_judging": False}
+    out["fame"] = {**(m.get("fame") or {}), **(judged[0].get("fame") or {})}
+    return out
+
+
+def produce(m: dict, idx: int, day_dir: Path, cfg: dict, streamer: dict) -> dict | None:
+    from .cutter import load_taste, plan_cut, post_metadata
+    from .media import download
+    from .render import render
+    tmp = day_dir / f"_work_{idx:02d}"
+    tmp.mkdir(parents=True, exist_ok=True)
+    if m.get("needs_judging"):
+        m = judge_remote(m, tmp, cfg)
+        if m is None:
+            return None
+    hook = m.get("hook")
+    label = hook or m.get("quote") or m.get("type") or m.get("timestamp") or "moment"
+    folder = day_dir / f"{idx:02d}_{slug(m.get('streamer') or 'clip', 16)}_{slug(label, 32)}"
+    if folder.exists():
+        import shutil
+        shutil.rmtree(folder)
+    tmp.rename(folder)
+    stakes = parse_tc(m.get("stakes_t") or m["timestamp"])
+    end = parse_tc(m.get("reaction") or m.get("payoff") or m["timestamp"]) + 4.0
+    if m.get("file"):  # live moment (rolling buffer) or a whole viewer clip
+        src = Path(m["file"])
+        if not src.exists():
+            src = folder / Path(m["file"]).name
+        off = float(m.get("file_offset_sec") or 0.0)
+    else:
+        a, b = max(0.0, stakes - cfg["window_before_s"]), end + cfg["window_after_s"]
+        src, off = download(m["vod_url"], folder / "source", section=(a, b)), a
+    taste = load_taste()
+    result = {"folder": str(folder), "hook": hook, "quote": m.get("quote"), "type": m.get("type"),
+              "streamer": m.get("streamer"), "score": m.get("score"), "source_kind": m.get("source_kind"),
+              "fame": m.get("fame") or {}, "beats_source": m.get("beats_source"),
+              "stream_url": m.get("vod_url") or m.get("live_url") or m.get("clip_url"), "timestamp": m.get("timestamp"),
+              "crowd_titles": m.get("crowd_titles"), "source_date": m.get("source_date"), "files": {}}
+    tags = list(cfg.get("hashtags") or []) + list(streamer.get("hashtags") or [])
+    for plat in cfg["platforms"]:
+        edl, rep = plan_cut(m, source=src, file_offset=off, platform=plat, layout=cfg.get("layout", "fit"),
+                            facecam=streamer.get("facecam"), taste=taste, hook_text=hook)
+        write_json(folder / f"edl_{plat}.json", edl)
+        qa = render(edl, src, folder / f"{plat}.mp4", platform=plat)
+        meta = post_metadata(hook, m.get("streamer") or "", m.get("stream_platform"), tags, plat,
+                             quote=m.get("quote"), moment_type=m.get("type"))
+        result["files"][plat] = {"video": f"{plat}.mp4", "qa_passed": qa["passed"], **meta,
+                                 "warnings": [c["check"] for c in qa["checks"] if not c["ok"]]}
+        result.setdefault("cut_report", rep)
+    write_json(folder / "post.json", result)
+    write_text(folder / "post.md", post_markdown(result))
+    return result
+
+
+def post_markdown(r: dict) -> str:
+    L = [f"# {r['hook'] or r.get('quote') or 'Clip'}", "",
+         f"Streamer: {r['streamer']} — source: {r['stream_url']} at {r['timestamp']}",
+         f"Found by: {r.get('source_kind') or '?'}  ·  type: {r.get('type') or '?'}  ·  fame: "
+         + (", ".join(f"{k} {v}" for k, v in (r.get("fame") or {}).items()) or "-"), ""]
+    if r.get("source_kind") == "archive":
+        L += [f"> Classic from {r.get('source_date') or 'an old stream'}. Don't caption it as if it happened today.", ""]
+    if r.get("crowd_titles"):
+        L += ["What viewers said about it: " + " / ".join(f"“{t[:120]}”" for t in r["crowd_titles"] if t), ""]
+    if (r.get("beats_source") or "").startswith("heuristic"):
+        L += ["> ⚠ Beats were found by the radar heuristic (no LLM judge). Watch it once before posting, "
+              "and read the quote — it is the streamer's words, unfiltered.", ""]
+    for plat, f in r["files"].items():
+        L += [f"## {plat.capitalize()} — `{f['video']}` — QA {'PASS' if f['qa_passed'] else 'FAIL'}", ""]
+        if plat == "youtube":
+            L += ["**Title**", "", f"    {f['title']}", "", "**Description**", "", *[f"    {x}" for x in f["description"].splitlines()], ""]
+        else:
+            L += ["**Caption**", "", *[f"    {x}" for x in f["caption"].splitlines()], ""]
+        if f["warnings"]:
+            L += [f"QA warnings: {', '.join(f['warnings'])}", ""]
+    L += ["## Edit notes", "", *[f"- {x}" for x in r.get("cut_report", [])]]
+    return "\n".join(L) + "\n"
+
+
+def day_readme(day: str, results: list[dict], notes: list[str]) -> str:
+    L = [f"# Post pack — {day}", "", f"{len(results)} clip(s). Each folder has `youtube.mp4`, `instagram.mp4` and `post.md` "
+         "(title / caption / hashtags / credit, ready to paste).", "",
+         "## Your 5 minutes", "",
+         "1. Watch each clip once (QA already checked format, length, audio, hook timing).",
+         "2. **YouTube Studio** (desktop) → Create → Upload videos → select today's `youtube.mp4` files → paste each title/description from `post.md` → schedule them a few hours apart.",
+         "3. **Meta Business Suite** (desktop) → Create reel → upload `instagram.mp4` → paste the caption → schedule.",
+         "4. Tomorrow: `python -m clipper track ...` shows which ones beat your own average.", "",
+         "| # | streamer | type | found by | hook / quote | score | YouTube QA | Instagram QA |",
+         "|---|---|---|---|---|---|---|---|"]
+    for i, r in enumerate(results, 1):
+        f = r["files"]
+        L.append(f"| {i} | {r['streamer']} | {r.get('type') or '-'} | {r.get('source_kind') or '-'} | "
+                 f"{(r['hook'] or r.get('quote') or '-')[:60]} | {r['score']} | "
+                 f"{'PASS' if f.get('youtube', {}).get('qa_passed') else '-'} | "
+                 f"{'PASS' if f.get('instagram', {}).get('qa_passed') else '-'} |")
+    if notes:
+        L += ["", "## Notes", "", *[f"- {n}" for n in notes]]
+    return "\n".join(L) + "\n"
+
+
+def pick_moments(moments: list[dict], cfg: dict, state: dict, limit: int | None = None) -> list[dict]:
+    """Best first, one per 30 s of stream, at most max_clips_per_streamer each."""
+    fresh = [m for m in moments if moment_key(m) not in state["moments_done"]]
+    picked, keys, per = [], set(), {}
+    cap = cfg.get("max_clips_per_streamer", cfg["clips_per_day"])
+    limit = limit if limit is not None else cfg["clips_per_day"] + cfg.get("spare_candidates", 2)
+    for m in sorted(fresh, key=lambda m: -float(m.get("score") or 0)):
+        k, who = moment_key(m), m.get("streamer_key") or m.get("streamer")
+        if k in keys or per.get(who, 0) >= cap:
+            continue
+        keys.add(k)
+        per[who] = per.get(who, 0) + 1
+        picked.append(m)
+        if len(picked) >= limit:
+            break
+    return picked
+
+
+def plan_lanes(moments: list[dict], cfg: dict, state: dict) -> dict:
+    """Fresh moments first; classics get archive.per_day slots and, when fill_when_quiet is on, also
+    the slots the fresh sources couldn't fill. Both queues carry spares for cuts the judge rejects."""
+    a = archive_cfg(cfg)
+    spare = cfg.get("spare_candidates", 2)
+    fresh = pick_moments([m for m in moments if m.get("source_kind") != "archive"], cfg, state)
+    classics = pick_moments([m for m in moments if m.get("source_kind") == "archive"],
+                            {**cfg, "max_clips_per_streamer": max(1, cfg["clips_per_day"])}, state,
+                            limit=cfg["clips_per_day"] + spare)
+    per_day = min(a["per_day"], cfg["clips_per_day"]) if (a["enabled"] and classics) else 0
+    return {"fresh": fresh, "classics": classics, "fresh_target": cfg["clips_per_day"] - per_day,
+            "classic_target": per_day, "fill": bool(a["enabled"] and a["fill_when_quiet"])}
+
+
+def run_daily(dry_run: bool = False, day: str | None = None) -> list[dict]:
+    cfg = load_config("daily.json")
+    streamers = load_config("streamers.json")
+    state = load_state()
+    day = day or datetime.now().strftime("%Y-%m-%d")
+    day_dir = ROOT / "posts" / day
+    notes: list[str] = []
+    t0 = time.time()
+    sources = cfg.get("sources") or DEFAULT_SOURCES
+    moments: list[dict] = []
+    for name in sources:
+        if name in SOURCES and (name != "trending" or (cfg.get("trending") or {}).get("enabled", True)):
+            print(f"\n  source: {name}")
+            try:
+                got = SOURCES[name](cfg, state, streamers, notes)
+            except Exception as e:  # noqa: BLE001 - one platform being down must not stop the autopilot
+                notes.append(f"{name}: {type(e).__name__}: {e}")
+                got = []
+            print(f"  {name}: {len(got)} candidate(s)")
+            moments += got
+    if "vod_radar" in sources and cfg.get("vod_radar", "fallback") != "never":
+        found = {m.get("streamer_key") for m in moments if m.get("source_kind") != "archive"}
+        only = None if cfg.get("vod_radar") == "always" else {k for k in cfg["streamers"] if k not in found}
+        if only is None or only:
+            try:
+                moments += collect_vod_moments(cfg, state, streamers, notes, only)
+            except Exception as e:  # noqa: BLE001
+                notes.append(f"vod_radar: {type(e).__name__}: {e}")
+    if "live" in sources or cfg.get("include_live_moments"):
+        yday = (datetime.now() - timedelta(days=1)).strftime("%Y-%m-%d")
+        moments += collect_live_moments(day) + collect_live_moments(yday)
+    lanes = plan_lanes(moments, cfg, state)
+    print(f"\n  {len(moments)} candidate moment(s): {len(lanes['fresh'])} fresh + {len(lanes['classics'])} classic queued"
+          f" (targets: {lanes['fresh_target']} fresh, {lanes['classic_target']} classic"
+          f"{', classics fill gaps' if lanes['fill'] else ''})")
+    if dry_run:
+        for n in notes:
+            print(f"   note: {n}")
+        for lane in ("fresh", "classics"):
+            for m in lanes[lane]:
+                print(f"   - [{lane}] {m.get('streamer')} [{m.get('source_kind')}] {m.get('timestamp')} score {m.get('score')} "
+                      f"{m.get('hook') or m.get('quote') or (m.get('crowd_titles') or [''])[0][:70]}")
+        return []
+    results: list[dict] = []
+
+    def run_lane(queue: list[dict], target: int) -> int:
+        made = 0
+        for m in queue:
+            if made >= target or len(results) >= cfg["clips_per_day"]:
+                break
+            i = len(results) + 1
+            try:
+                r = produce(m, i, day_dir, cfg, streamers.get(m.get("streamer_key"), {}))
+                state["moments_done"].append(moment_key(m))
+                if r is None:
+                    notes.append(f"{m.get('streamer')} {m.get('source_kind')} {m.get('timestamp')}: the judge rejected it")
+                    continue
+                results.append(r)
+                made += 1
+            except Exception as e:  # noqa: BLE001 - log it, move on to the next clip
+                notes.append(f"clip {i} ({m.get('streamer')} {m.get('timestamp')}) failed: {type(e).__name__}: {e}")
+                print(f"  ! clip {i} failed: {e}")
+        return made
+
+    made_fresh = run_lane(lanes["fresh"], lanes["fresh_target"])
+    classic_target = lanes["classic_target"] + (lanes["fresh_target"] - made_fresh if lanes["fill"] else 0)
+    run_lane(lanes["classics"], classic_target)
+    for w in day_dir.glob("_work_*"):
+        import shutil
+        shutil.rmtree(w, ignore_errors=True)
+    write_json(STATE, state)
+    write_text(day_dir / "README.md", day_readme(day, results, notes))
+    with (day_dir / "queue.csv").open("w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        w.writerow(["folder", "platform", "video", "qa_passed", "status", "posted_url"])
+        for r in results:
+            for plat, fi in r["files"].items():
+                w.writerow([r["folder"], plat, fi["video"], fi["qa_passed"], "ready", ""])
+    write_json(day_dir / "run.json", {"day": day, "finished_at": iso(utcnow()), "minutes": round((time.time() - t0) / 60, 1),
+                                      "clips": len(results), "sources": sources, "notes": notes})
+    print(f"\n  done: {len(results)} clip(s) in {day_dir}  ({(time.time() - t0) / 60:.1f} min)")
+    if cfg.get("instagram_autopublish") and results:
+        print("  instagram_autopublish is on: the 'publish-instagram --next' task posts them one at a time")
+    return results
+
+
+def add_args(p) -> None:
+    p.add_argument("--dry-run", action="store_true", help="find and rank moments, don't download/render")
+    p.add_argument("--day", help="label for the output folder (default today)")
+
+
+def run(args):
+    return run_daily(dry_run=args.dry_run, day=args.day)
+
+
+def add_archive_args(p) -> None:
+    p.add_argument("--streamers", help="comma list of streamer keys (default: daily.json streamers)")
+    p.add_argument("--top", type=int, default=20)
+
+
+def run_archive(args) -> list[dict]:
+    """List the all-time favourites the archive source would pick (no downloads)."""
+    cfg = load_config("daily.json")
+    if args.streamers:
+        cfg = {**cfg, "streamers": [s.strip() for s in args.streamers.split(",") if s.strip()]}
+    notes: list[str] = []
+    ms = sorted(collect_archive_moments(cfg, load_state(), load_config("streamers.json"), notes),
+                key=lambda m: -float(m.get("score") or 0))
+    for n in notes:
+        print(f"   note: {n}")
+    for m in ms[: args.top]:
+        where = f"{m['vod_url']} @ {m['timestamp']}" if m.get("vod_url") else m.get("clip_url")
+        said = (m.get("crowd_titles") or [""])[0][:70]
+        print(f"  {m['score']:6.1f}  {m['streamer']:12} {m.get('source_date') or '?':10}  {where}  “{said}”")
+    print(f"\n  {len(ms)} classic candidate(s). The daily run posts archive.per_day of them (config/daily.json).")
+    return ms

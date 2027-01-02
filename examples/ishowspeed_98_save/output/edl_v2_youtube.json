@@ -1,0 +1,51 @@
+{
+  "schema": "edl/1",
+  "platform": "youtube",
+  "source": {
+    "file": null,
+    "file_offset_sec": 0.0,
+    "streamer": "IShowSpeed",
+    "stream_platform": "youtube",
+    "stream_url": null
+  },
+  "layout": "fit",
+  "facecam": null,
+  "split_ratio": 0.4,
+  "segments": [
+    {
+      "src_in": 12490.5,
+      "src_out": 12504.0,
+      "layout": "fit"
+    }
+  ],
+  "beats": [
+    {
+      "t": 12491.5,
+      "role": "stakes",
+      "label": "98% save highlighted"
+    },
+    {
+      "t": 12493.5,
+      "role": "tension",
+      "label": "overwrite warning framed for phone"
+    },
+    {
+      "t": 12497.0,
+      "role": "payoff",
+      "label": "two 57% slots, 98% gone"
+    },
+    {
+      "t": 12501.5,
+      "role": "reaction",
+      "label": "Speed turns to neighbor / reaction"
+    }
+  ],
+  "hook_text": "He had a 98% save. Then he pressed one button.",
+  "tag_text": null,
+  "style": null,
+  "hook_until": null,
+  "captions": {
+    "mode": "auto",
+    "uppercase": true
+  }
+}

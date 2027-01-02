@@ -1,0 +1,133 @@
+{
+  "_note": "What the crowd and the streamer say when a moment lands. Chat categories score messages (weight 0-1, max per category per message). Single short tokens (w, l, f, ?) only match as whole messages/words. Emotes/phrases are case-insensitive. Add your streamers' own emotes freely — that is how you tune it.",
+  "chat": {
+    "laugh": {
+      "kekw": 1.0,
+      "omegalul": 1.0,
+      "lulw": 0.9,
+      "lul": 0.8,
+      "icant": 0.9,
+      "kekl": 0.9,
+      "lmao": 0.8,
+      "lmfao": 0.9,
+      "lol": 0.5,
+      "haha": 0.5,
+      "hahaha": 0.7,
+      "xd": 0.5,
+      "😂": 0.8,
+      "🤣": 0.9,
+      "💀": 0.9,
+      "im dead": 0.9,
+      "i'm dead": 0.9,
+      "dead": 0.5,
+      "bro is done": 0.6,
+      "crying": 0.5,
+      "pepelaugh": 0.9,
+      "kekwait": 0.7
+    },
+    "hype": {
+      "pog": 0.8,
+      "pogchamp": 0.8,
+      "poggers": 0.8,
+      "pogu": 0.8,
+      "w": 0.5,
+      "lets go": 0.8,
+      "let's go": 0.8,
+      "letsgo": 0.8,
+      "🔥": 0.6,
+      "goat": 0.6,
+      "huge": 0.4,
+      "insane": 0.6,
+      "clean": 0.4,
+      "gg": 0.4,
+      "ez": 0.4
+    },
+    "shock": {
+      "?": 0.6,
+      "what": 0.5,
+      "wtf": 0.7,
+      "no way": 0.8,
+      "nah": 0.4,
+      "omg": 0.6,
+      "😳": 0.7,
+      "😱": 0.8,
+      "monkas": 0.7,
+      "monkaw": 0.8,
+      "holy": 0.6,
+      "bro what": 0.9,
+      "huh": 0.5,
+      "wait what": 0.9
+    },
+    "sad": {
+      "f": 0.6,
+      "rip": 0.7,
+      "sadge": 0.8,
+      "😭": 0.4,
+      "biblethump": 0.8,
+      "pain": 0.5,
+      "nooo": 0.6
+    },
+    "cringe": {
+      "l": 0.5,
+      "ratio": 0.5,
+      "😬": 0.7,
+      "cringe": 0.8,
+      "yikes": 0.7,
+      "awkward": 0.7
+    },
+    "clip_call": {
+      "clip it": 1.0,
+      "clip that": 1.0,
+      "clipped": 0.8,
+      "clip": 0.6,
+      "clipping": 0.6
+    }
+  },
+  "speech": {
+    "laugh": [
+      "(laughs)",
+      "[laughter]",
+      "(laughter)",
+      "[laughs]",
+      "hahaha",
+      "haha",
+      "i'm dead",
+      "i can't",
+      "stop"
+    ],
+    "stakes": [
+      "don't",
+      "do not",
+      "careful",
+      "please",
+      "last",
+      "all my",
+      "everything",
+      "lost",
+      "gone",
+      "million",
+      "dollars",
+      "save",
+      "delete",
+      "bet",
+      "if i",
+      "watch this"
+    ],
+    "reaction": [
+      "no no",
+      "oh my god",
+      "what",
+      "wait",
+      "why",
+      "chat",
+      "yo",
+      "bro",
+      "let's go",
+      "it's over",
+      "i'm done",
+      "nah",
+      "how",
+      "who"
+    ]
+  }
+}

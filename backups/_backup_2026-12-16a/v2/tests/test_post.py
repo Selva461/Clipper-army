@@ -1,0 +1,50 @@
+"""Posting order: new-format stories, then full-story long videos, then singles of 60 s or more; no parts."""
+import json
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import core  # noqa: E402
+import post  # noqa: E402
+
+
+def _meta(folder: Path, secs: float, **m):
+    folder.mkdir(parents=True)
+    (folder / "meta.json").write_text(json.dumps({"status": "ready", **m}), encoding="utf-8")
+    (folder / "final.mp4").write_text(str(secs))
+
+
+def test_queue_order(tmp_path, monkeypatch):
+    monkeypatch.setattr(post, "WORK", tmp_path)
+    monkeypatch.setattr(post, "DIRS", {"story": tmp_path / "stories"})
+    monkeypatch.setattr(core, "dur", lambda p: float(Path(p).read_text()))
+    _meta(tmp_path / "stories_series/001/long", 260, series="001", kind="long")
+    _meta(tmp_path / "stories_series/001/part2", 58, series="001", kind="part", part=2)
+    _meta(tmp_path / "stories_series/001/part1", 69, series="001", kind="part", part=1)
+    _meta(tmp_path / "stories/001", 45)  # too short: the old ~45 s batch is never posted
+    _meta(tmp_path / "stories/002", 80)
+    _meta(tmp_path / "stories_v3/001", 170, kind="v3")
+    got = [str(f.parent.relative_to(tmp_path)).replace("\\", "/") for f in post.queue("story")]
+    # Avles 15 Dec: new-format stories first, part Shorts never posted, full stories stay as long videos
+    assert got == ["stories_v3/001", "stories_series/001/long", "stories/002"]
+
+
+def test_next_steps_flags_sequel_and_retitle():
+    import stats
+    rows = [{"title": t, "yt": {"views": v, "averageViewPercentage": p}}
+            for t, v, p in [("hit", 900, 50), ("ok", 300, 40), ("mid", 250, 30), ("held", 100, 75), ("low", 90, 20)]]
+    got = stats.next_steps(rows)
+    assert got["median_views"] == 250
+    assert got["make_sequel"] == ["hit"]
+    assert got["new_title"] == ["held"]
+
+
+def test_reel_container_gets_ai_label(monkeypatch):
+    from clipper import publish_instagram as ig
+    seen = []
+    monkeypatch.setattr(ig, "_call", lambda method, url, **kw: seen.append(kw.get("params")) or {})
+    mod = post.ig_labelled()
+    mod._call("POST", "https://graph.facebook.com/v25.0/123/media", params={"media_type": "REELS"})
+    mod._call("GET", "https://graph.facebook.com/v25.0/456", params={"fields": "id"})
+    assert seen[0]["is_ai_generated"] == "true"
+    assert "is_ai_generated" not in seen[1]

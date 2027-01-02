@@ -1,0 +1,64 @@
+{
+  "drop_t": 4.0,
+  "lead": 0.5,
+  "t_in_old": 12488.0,
+  "old_beats": [
+    {
+      "label": "98% save highlighted",
+      "role": "stakes",
+      "clip_t": 3.5
+    },
+    {
+      "label": "overwrite warning framed for phone",
+      "role": "tension",
+      "clip_t": 5.5
+    },
+    {
+      "label": "two 57% slots, 98% gone",
+      "role": "payoff",
+      "clip_t": 9.0
+    },
+    {
+      "label": "Speed turns to neighbor / reaction",
+      "role": "reaction",
+      "clip_t": 13.5
+    }
+  ],
+  "kind": "move_beat_earlier",
+  "key_beat": {
+    "label": "overwrite warning framed for phone",
+    "role": "tension",
+    "clip_t": 5.5
+  },
+  "needed_for_drop": 2.0,
+  "needed_for_hook": 2.0,
+  "available": 3.5,
+  "trim": 2.0,
+  "t_in_new": 12490.0,
+  "new_beats": [
+    {
+      "label": "98% save highlighted",
+      "role": "stakes",
+      "clip_t": 1.5
+    },
+    {
+      "label": "overwrite warning framed for phone",
+      "role": "tension",
+      "clip_t": 3.5
+    },
+    {
+      "label": "two 57% slots, 98% gone",
+      "role": "payoff",
+      "clip_t": 7.0
+    },
+    {
+      "label": "Speed turns to neighbor / reaction",
+      "role": "reaction",
+      "clip_t": 11.5
+    }
+  ],
+  "hook_check": {
+    "stakes_at": 1.5,
+    "pass": true
+  }
+}

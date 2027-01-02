@@ -1,0 +1,15 @@
+{
+  "streamer": "IShowSpeed",
+  "stream_platform": "youtube",
+  "caption": "IShowSpeed 98% save deletion",
+  "clip_start": "03:28:08.0",
+  "beats": [
+    {"t": "03:28:11.5", "role": "stakes", "label": "98% save highlighted"},
+    {"t": "03:28:13.5", "role": "tension", "label": "overwrite warning framed for phone", "edit": ["crop", "zoom"]},
+    {"t": "03:28:17.0", "role": "payoff", "label": "two 57% slots, 98% gone"},
+    {"t": "03:28:21.5", "role": "reaction", "label": "Speed turns to neighbor / reaction"}
+  ],
+  "hook": "He had a 98% save. Then he pressed one button.",
+  "retention_v1": {"drop_at": "0:04", "note": "example drop given by the user: viewers leave before the overwrite warning"},
+  "provenance": "Timestamps, labels and the 0:04 drop were supplied by the user in the build request (2026-11-26). They are not machine-measured. The hook line is a suggestion written for this example. Roles (stakes/tension/payoff/reaction) are this tool's reading of the labels."
+}

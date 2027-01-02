@@ -1,0 +1,89 @@
+{
+  "_note": "Who streams where. 'aliases' are matched as whole words against the clip creator handle and caption, so a clip posted by a highlights page still maps to the right streamer. 'hashtags' are added to that streamer's posts. Check each handle on the platform before relying on it (add-streamer --verify).",
+  "ishowspeed": {
+    "display": "IShowSpeed",
+    "aliases": [
+      "ishowspeed",
+      "speed",
+      "darren watkins"
+    ],
+    "youtube_handle": "@IShowSpeed",
+    "twitch_login": "ishowspeed",
+    "_checked": "Nov 2026: streams mainly on YouTube (@IShowSpeed) and multistreams to twitch.tv/ishowspeed. His GTA 6 marathon (Nov 18-20, 2026) is split across several YouTube VODs.",
+    "hashtags": [
+      "ishowspeed",
+      "speed"
+    ]
+  },
+  "kaicenat": {
+    "display": "Kai Cenat",
+    "aliases": [
+      "kaicenat",
+      "kai cenat"
+    ],
+    "channels": {
+      "twitch": "kaicenat"
+    },
+    "hashtags": [
+      "kaicenat"
+    ],
+    "_checked": "Nov 2026: handle seen on TwitchTracker / Streams Charts / Complex coverage, not checked against the platform API from here. Run `python -m clipper add-streamer KEY --verify` once your keys are set; add the YouTube handle yourself if you want Most Replayed for them."
+  },
+  "xqc": {
+    "display": "xQc",
+    "aliases": [
+      "xqc",
+      "xqcow"
+    ],
+    "channels": {
+      "twitch": "xqc",
+      "kick": "xqc"
+    },
+    "hashtags": [
+      "xqc"
+    ],
+    "_checked": "Nov 2026: handle seen on TwitchTracker / Streams Charts / Complex coverage, not checked against the platform API from here. Run `python -m clipper add-streamer KEY --verify` once your keys are set; add the YouTube handle yourself if you want Most Replayed for them. Streams on Kick and Twitch; Kick is his main platform per Complex."
+  },
+  "adinross": {
+    "display": "Adin Ross",
+    "aliases": [
+      "adinross",
+      "adin ross"
+    ],
+    "channels": {
+      "kick": "adinross"
+    },
+    "hashtags": [
+      "adinross"
+    ],
+    "_checked": "Nov 2026: handle seen on TwitchTracker / Streams Charts / Complex coverage, not checked against the platform API from here. Run `python -m clipper add-streamer KEY --verify` once your keys are set; add the YouTube handle yourself if you want Most Replayed for them. Kick only here (most-watched American streamer on Kick per Streams Charts)."
+  },
+  "jynxzi": {
+    "display": "Jynxzi",
+    "aliases": [
+      "jynxzi"
+    ],
+    "channels": {
+      "twitch": "jynxzi"
+    },
+    "hashtags": [
+      "jynxzi"
+    ],
+    "_checked": "Nov 2026: handle seen on TwitchTracker / Streams Charts / Complex coverage, not checked against the platform API from here. Run `python -m clipper add-streamer KEY --verify` once your keys are set; add the YouTube handle yourself if you want Most Replayed for them."
+  },
+  "caseoh": {
+    "display": "CaseOh",
+    "aliases": [
+      "caseoh",
+      "caseoh_",
+      "case oh"
+    ],
+    "channels": {
+      "twitch": "caseoh_"
+    },
+    "hashtags": [
+      "caseoh"
+    ],
+    "_checked": "Nov 2026: handle seen on TwitchTracker / Streams Charts / Complex coverage, not checked against the platform API from here. Run `python -m clipper add-streamer KEY --verify` once your keys are set; add the YouTube handle yourself if you want Most Replayed for them."
+  }
+}
